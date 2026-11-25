@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<ruleset name="OTP Plugin">
+	<description>WordPress Coding Standards for production plugin PHP source.</description>
+
+	<file>includes</file>
+	<file>otp-plugin.php</file>
+
+	<config
+		name="installed_paths"
+		value="vendor-dev/wp-coding-standards/wpcs,vendor-dev/phpcsstandards/phpcsutils,vendor-dev/phpcsstandards/phpcsextra"
+	/>
+
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress"/>
+
+	<!-- Keep the established PSR-4 class filenames; exclude only these two naming sniffs. -->
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<severity>0</severity>
+	</rule>
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<severity>0</severity>
+	</rule>
+</ruleset>
