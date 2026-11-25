@@ -1,0 +1,206 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MeliPayamak OTP 0.1.0\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "MeliPayamak OTP"
+msgstr "ملی پیامک OTP"
+
+msgid "You are not allowed to access this page."
+msgstr "شما اجازه دسترسی به این صفحه را ندارید."
+
+msgid "The admin interface assets are not built yet. Run npm install and npm run build in the plugin directory."
+msgstr "فایل‌های رابط مدیریت هنوز ساخته نشده‌اند. در پوشه افزونه دستورهای npm install و npm run build را اجرا کنید."
+
+msgid "MeliPayamak"
+msgstr "ملی پیامک"
+
+msgid "OTP plugin"
+msgstr "افزونه OTP"
+
+msgid "Administration"
+msgstr "مدیریت"
+
+msgid "Settings sections"
+msgstr "بخش‌های تنظیمات"
+
+msgid "Back to sections"
+msgstr "بازگشت به بخش‌ها"
+
+msgid "Settings overview"
+msgstr "نمای کلی تنظیمات"
+
+msgid "Explore the planned sections. This screen is a static interface preview."
+msgstr "بخش‌های پیش‌بینی‌شده را مرور کنید. این صفحه فقط پیش‌نمایش رابط کاربری است."
+
+msgid "Preview only: settings are not saved and no messages or external actions are performed."
+msgstr "فقط پیش‌نمایش: تنظیمات ذخیره نمی‌شوند و هیچ پیام یا عملیات خارجی انجام نمی‌شود."
+
+msgid "Dashboard"
+msgstr "پیشخوان"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Login/Register"
+msgstr "ورود/ثبت‌نام"
+
+msgid "OTP Settings"
+msgstr "تنظیمات OTP"
+
+msgid "Styles"
+msgstr "استایل‌ها"
+
+msgid "WooCommerce Compatibility"
+msgstr "سازگاری با ووکامرس"
+
+msgid "Logs"
+msgstr "گزارش‌ها"
+
+msgid "Test"
+msgstr "آزمایش"
+
+msgid "Advanced"
+msgstr "پیشرفته"
+
+msgid "A preview of the dashboard sections planned for this plugin."
+msgstr "پیش‌نمایش بخش‌های پیشخوان برنامه‌ریزی‌شده برای این افزونه."
+
+msgid "A preview of general messaging options planned for this plugin."
+msgstr "پیش‌نمایش گزینه‌های عمومی پیام‌رسانی برنامه‌ریزی‌شده برای این افزونه."
+
+msgid "A preview of login and registration sections planned for this plugin."
+msgstr "پیش‌نمایش بخش‌های ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
+
+msgid "A preview of one-time passcode options planned for this plugin."
+msgstr "پیش‌نمایش گزینه‌های رمز یک‌بارمصرف برنامه‌ریزی‌شده برای این افزونه."
+
+msgid "A preview of login and registration appearance options planned for this plugin."
+msgstr "پیش‌نمایش گزینه‌های ظاهری ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
+
+msgid "A preview of possible WooCommerce-related settings. No WooCommerce behavior is active."
+msgstr "پیش‌نمایش تنظیمات احتمالی ووکامرس. هیچ قابلیتی برای ووکامرس فعال نیست."
+
+msgid "A preview of error reporting planned for future support workflows."
+msgstr "پیش‌نمایش گزارش خطا برای فرایندهای پشتیبانی آینده."
+
+msgid "A preview of an SMS delivery test panel. No test form or delivery action is available."
+msgstr "پیش‌نمایش پنل آزمایش ارسال پیامک. فرم آزمایش یا عملیات ارسال در دسترس نیست."
+
+msgid "A preview of advanced options planned for this plugin."
+msgstr "پیش‌نمایش گزینه‌های پیشرفته برنامه‌ریزی‌شده برای این افزونه."
+
+msgid "Dashboard checklist"
+msgstr "فهرست پیشخوان"
+
+msgid "Connection status"
+msgstr "وضعیت اتصال"
+
+msgid "Active lines"
+msgstr "خطوط فعال"
+
+msgid "Today SMS sent (counter)"
+msgstr "پیامک‌های ارسال‌شده امروز (شمارنده)"
+
+msgid "Today SMS received (counter)"
+msgstr "پیامک‌های دریافت‌شده امروز (شمارنده)"
+
+msgid "Purchased MeliPayamak panel credits and entitlements"
+msgstr "اعتبار و دسترسی‌های خریداری‌شده پنل ملی پیامک"
+
+msgid "General checklist"
+msgstr "فهرست عمومی"
+
+msgid "MeliPayamak requirements to send SMS"
+msgstr "الزامات ملی پیامک برای ارسال پیامک"
+
+msgid "MeliPayamak SendVoiceLogic"
+msgstr "منطق ارسال صوتی ملی پیامک"
+
+msgid "MeliPayamak SmartSMSLogic"
+msgstr "منطق پیامک هوشمند ملی پیامک"
+
+msgid "Login and registration checklist"
+msgstr "فهرست ورود و ثبت‌نام"
+
+msgid "Base section: template ID and line number"
+msgstr "بخش پایه: شناسه الگو و شماره خط"
+
+msgid "Login behavior and WordPress login path"
+msgstr "رفتار ورود و مسیر ورود وردپرس"
+
+msgid "Default user role after registration"
+msgstr "نقش پیش‌فرض کاربر پس از ثبت‌نام"
+
+msgid "Security settings and login attempt limits"
+msgstr "تنظیمات امنیت و محدودیت تلاش‌های ورود"
+
+msgid "Fallback login or registration methods"
+msgstr "روش‌های جایگزین ورود یا ثبت‌نام"
+
+msgid "OTP settings checklist"
+msgstr "فهرست تنظیمات OTP"
+
+msgid "OTP length"
+msgstr "طول OTP"
+
+msgid "OTP expiration time"
+msgstr "زمان انقضای OTP"
+
+msgid "Resend delay"
+msgstr "تأخیر ارسال مجدد"
+
+msgid "Send from: specific line, service, shared line, smart backup lines, or voice"
+msgstr "ارسال از: خط مشخص، سرویس، خط اشتراکی، خطوط پشتیبان هوشمند یا صوت"
+
+msgid "Styles checklist"
+msgstr "فهرست استایل‌ها"
+
+msgid "Enable or disable the logo"
+msgstr "فعال یا غیرفعال‌کردن نشان"
+
+msgid "Enable or disable MeliPayamak copyright on login and registration forms"
+msgstr "فعال یا غیرفعال‌کردن حق نشر ملی پیامک در فرم‌های ورود و ثبت‌نام"
+
+msgid "Select style variations"
+msgstr "انتخاب گونه‌های ظاهری"
+
+msgid "WooCommerce checklist"
+msgstr "فهرست ووکامرس"
+
+msgid "Change WooCommerce checkout behavior"
+msgstr "تغییر رفتار تسویه‌حساب ووکامرس"
+
+msgid "Compatibility with WooCommerce billing phone metadata"
+msgstr "سازگاری با داده شماره تلفن صورتحساب ووکامرس"
+
+msgid "Require login before checkout"
+msgstr "الزام ورود پیش از تسویه‌حساب"
+
+msgid "Logs checklist"
+msgstr "فهرست گزارش‌ها"
+
+msgid "Error reports to help debug end-user website issues"
+msgstr "گزارش خطا برای کمک به اشکال‌زدایی مشکلات وب‌سایت کاربران"
+
+msgid "Test checklist"
+msgstr "فهرست آزمایش"
+
+msgid "SMS delivery test for administrators"
+msgstr "آزمایش ارسال پیامک برای مدیران"
+
+msgid "Advanced checklist"
+msgstr "فهرست پیشرفته"
+
+msgid "Custom fields for login and registration forms"
+msgstr "فیلدهای سفارشی برای فرم‌های ورود و ثبت‌نام"
+
+msgid "Webhook during login or registration"
+msgstr "وب‌هوک هنگام ورود یا ثبت‌نام"
+
+msgid "Redirect after login"
+msgstr "تغییر مسیر پس از ورود"
