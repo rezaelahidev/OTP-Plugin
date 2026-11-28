@@ -1,0 +1,354 @@
+#otp-plugin-admin-app {
+	--otp-brand-50: #f3fbf4;
+	--otp-brand-100: #ecf7e8;
+	--otp-brand-500: #6ac847;
+	--otp-brand-600: #5ebe56;
+	--otp-neutral-0: #fff;
+	--otp-neutral-50: #f7f9fc;
+	--otp-neutral-75: #f5f8fc;
+	--otp-neutral-200: #eaeff5;
+	--otp-neutral-300: #d1d4de;
+	--otp-neutral-400: #949494;
+	--otp-neutral-500: #85878d;
+	--otp-neutral-700: #5e6168;
+	--otp-neutral-900: #474b53;
+	--otp-sidebar-bg: #1e1e1e;
+	--otp-sidebar-border: #3c434a;
+	--otp-sidebar-text: #c3c4c7;
+	--otp-sidebar-text-strong: #f0f0f1;
+	--otp-sidebar-hover: #2f2f2f;
+	--otp-space-1: 4px;
+	--otp-space-2: 8px;
+	--otp-space-3: 12px;
+	--otp-space-4: 15px;
+	--otp-space-5: 20px;
+	--otp-space-6: 25px;
+	--otp-space-7: 30px;
+	--otp-radius-card: 5px;
+	--otp-shadow-card: 0 3px 30px rgba(59, 101, 169, 0.12);
+	--otp-font-sans: tahoma, arial, sans-serif;
+	position: fixed;
+	z-index: 9990;
+	inset-block: var(--wp-admin--admin-bar--height, 32px) 0;
+	inset-inline: 0;
+	overflow: hidden;
+	background: var(--otp-neutral-75);
+	color: var(--otp-neutral-900);
+	font-family: var(--otp-font-sans);
+	font-size: 14px;
+	line-height: 1.65;
+	text-align: start;
+}
+
+#otp-plugin-admin-app *,
+#otp-plugin-admin-app *::before,
+#otp-plugin-admin-app *::after {
+	box-sizing: border-box;
+}
+
+#otp-plugin-admin-app .otp-app {
+	height: 100%;
+	min-height: 0;
+}
+
+#otp-plugin-admin-app .otp-app__layout {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr);
+	height: 100%;
+	min-height: 0;
+}
+
+#otp-plugin-admin-app .otp-app__sidebar {
+	overflow-y: auto;
+	border-inline-end: 1px solid var(--otp-sidebar-border);
+	padding: var(--otp-space-6) var(--otp-space-4);
+	background: var(--otp-sidebar-bg);
+}
+
+#otp-plugin-admin-app .otp-app__brand {
+	margin-block-end: var(--otp-space-6);
+	padding: 0 var(--otp-space-2) var(--otp-space-5);
+	border-block-end: 1px solid var(--otp-sidebar-border);
+}
+
+#otp-plugin-admin-app .otp-app__eyebrow {
+	margin: 0 0 var(--otp-space-1);
+	color: var(--otp-brand-600);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+#otp-plugin-admin-app .otp-app__brand-title {
+	margin: 0;
+	color: var(--otp-sidebar-text-strong);
+	font-size: 19px;
+	font-weight: 700;
+}
+
+#otp-plugin-admin-app .otp-app__brand-description {
+	margin: var(--otp-space-1) 0 0;
+	color: var(--otp-sidebar-text);
+	font-size: 13px;
+}
+
+#otp-plugin-admin-app .otp-app__tablist {
+	display: grid;
+	gap: var(--otp-space-1);
+}
+
+#otp-plugin-admin-app .otp-app__tab {
+	display: flex;
+	width: 100%;
+	min-height: 44px;
+	align-items: center;
+	gap: var(--otp-space-3);
+	border: 0;
+	border-radius: var(--otp-radius-card);
+	padding: 9px var(--otp-space-3);
+	background: transparent;
+	color: var(--otp-sidebar-text);
+	cursor: pointer;
+	font: inherit;
+	text-align: start;
+	transition: background-color 150ms ease-in-out, color 150ms ease-in-out;
+}
+
+#otp-plugin-admin-app .otp-app__tab:hover {
+	background: var(--otp-sidebar-hover);
+	color: var(--otp-sidebar-text-strong);
+}
+
+#otp-plugin-admin-app .otp-app__tab[aria-selected="true"] {
+	background: var(--otp-sidebar-hover);
+	color: var(--otp-sidebar-text-strong);
+	font-weight: 600;
+}
+
+#otp-plugin-admin-app .otp-app__tab-marker {
+	width: 8px;
+	height: 8px;
+	flex: 0 0 8px;
+	border: 1px solid var(--otp-sidebar-text);
+	border-radius: 50%;
+	background: var(--otp-sidebar-bg);
+}
+
+#otp-plugin-admin-app .otp-app__tab[aria-selected="true"] .otp-app__tab-marker {
+	border-color: var(--otp-brand-500);
+	background: var(--otp-brand-500);
+	box-shadow: 0 0 0 3px var(--otp-brand-100);
+}
+
+#otp-plugin-admin-app .otp-app__main {
+	overflow-y: auto;
+	padding: 38px clamp(20px, 4vw, 56px);
+}
+
+#otp-plugin-admin-app .otp-app__page-header {
+	margin: 0 auto var(--otp-space-6);
+	max-width: 1120px;
+}
+
+#otp-plugin-admin-app .otp-app__page-header h1 {
+	margin: 0 0 var(--otp-space-2);
+	color: var(--otp-neutral-900);
+	font-size: 30px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+#otp-plugin-admin-app .otp-app__panel {
+	max-width: 1120px;
+	min-height: 360px;
+	margin: 0 auto;
+	border-radius: var(--otp-radius-card);
+	padding: clamp(22px, 3vw, 40px);
+	background: var(--otp-neutral-0);
+	box-shadow: var(--otp-shadow-card);
+}
+
+#otp-plugin-admin-app .otp-app__panel-heading {
+	margin-block-end: var(--otp-space-5);
+}
+
+#otp-plugin-admin-app .otp-app__panel-heading h2 {
+	margin: 0 0 var(--otp-space-2);
+	color: var(--otp-neutral-900);
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+#otp-plugin-admin-app .otp-app__panel-heading p {
+	margin: 0;
+	color: var(--otp-neutral-500);
+}
+
+#otp-plugin-admin-app .otp-app__notice {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--otp-space-3);
+	margin-block-end: var(--otp-space-6);
+	border: 1px solid var(--otp-neutral-200);
+	border-radius: var(--otp-radius-card);
+	padding: var(--otp-space-4);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-700);
+}
+
+#otp-plugin-admin-app .otp-app__notice p {
+	margin: 0;
+}
+
+#otp-plugin-admin-app .otp-app__page-header > p:last-child {
+	margin: 0;
+	color: var(--otp-neutral-500);
+	font-size: 15px;
+}
+
+#otp-plugin-admin-app .otp-app__notice-icon {
+	display: inline-grid;
+	width: 22px;
+	height: 22px;
+	flex: 0 0 22px;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--otp-brand-100);
+	color: var(--otp-neutral-900);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+#otp-plugin-admin-app .otp-app__checklist h3 {
+	margin: 0 0 var(--otp-space-3);
+	color: var(--otp-neutral-900);
+	font-size: 17px;
+	font-weight: 600;
+}
+
+#otp-plugin-admin-app .otp-app__checklist ul {
+	display: grid;
+	gap: var(--otp-space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#otp-plugin-admin-app .otp-app__checklist li {
+	position: relative;
+	border-block-end: 1px solid var(--otp-neutral-200);
+	padding-block: var(--otp-space-3);
+	padding-inline-start: var(--otp-space-6);
+	padding-inline-end: 0;
+	color: var(--otp-neutral-700);
+}
+
+#otp-plugin-admin-app .otp-app__checklist li::before {
+	position: absolute;
+	inset-block-start: 20px;
+	inset-inline-start: 0;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--otp-brand-500);
+	content: "";
+}
+
+#otp-plugin-admin-app .otp-app__mobile-back {
+	display: none;
+}
+
+#otp-plugin-admin-app .otp-app__tab:focus-visible,
+#otp-plugin-admin-app .otp-app__mobile-back:focus-visible,
+#otp-plugin-admin-app .otp-app__panel:focus-visible {
+	outline: 3px solid var(--otp-brand-500);
+	outline-offset: 2px;
+}
+
+@media (max-width: 782px) {
+
+	#otp-plugin-admin-app {
+		inset-block-start: 46px;
+		overflow-y: auto;
+	}
+
+	#otp-plugin-admin-app .otp-app__layout {
+		display: block;
+		min-height: 100%;
+		height: auto;
+	}
+
+	#otp-plugin-admin-app .otp-app__sidebar {
+		min-height: 100%;
+		border: 0;
+		padding: 26px 20px;
+	}
+
+	#otp-plugin-admin-app .otp-app__brand {
+		margin-block-end: 20px;
+	}
+
+	#otp-plugin-admin-app .otp-app__tablist {
+		gap: 5px;
+	}
+
+	#otp-plugin-admin-app .otp-app__tab {
+		min-height: 50px;
+		padding: 12px 14px;
+	}
+
+	#otp-plugin-admin-app .otp-app__main {
+		padding: 0 20px 28px;
+	}
+
+	#otp-plugin-admin-app .otp-app__page-header {
+		margin-block-end: 18px;
+	}
+
+	#otp-plugin-admin-app .otp-app__page-header h1 {
+		font-size: 25px;
+	}
+
+	#otp-plugin-admin-app .otp-app__panel {
+		min-height: 0;
+		padding: 22px 18px;
+	}
+
+	#otp-plugin-admin-app .otp-app.is-mobile-navigation .otp-app__main {
+		display: none;
+	}
+
+	#otp-plugin-admin-app .otp-app.is-mobile-panel .otp-app__sidebar {
+		display: none;
+	}
+
+	#otp-plugin-admin-app .otp-app.is-mobile-panel .otp-app__main {
+		display: block;
+	}
+
+	#otp-plugin-admin-app .otp-app__mobile-back {
+		display: inline-flex;
+		min-height: 44px;
+		align-items: center;
+		gap: 8px;
+		margin: 10px 0 20px;
+		border: 0;
+		border-radius: var(--otp-radius-card);
+		padding: 8px 12px;
+		background: transparent;
+		color: var(--otp-neutral-700);
+		cursor: pointer;
+		font: inherit;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	#otp-plugin-admin-app *,
+	#otp-plugin-admin-app *::before,
+	#otp-plugin-admin-app *::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,6 @@
+task-details.json
+node_modules/
+playwright-report/
+test-results/
+.phpunit.result.cache
+vendor

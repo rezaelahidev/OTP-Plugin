@@ -1,0 +1,29 @@
+{
+  "name": "otp-plugin-admin-shell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build tooling for the OTP Plugin WordPress admin shell.",
+  "scripts": {
+    "build": "wp-scripts build src/admin/index --output-path=build",
+    "test": "wp-scripts test-unit-js --runInBand",
+    "test:unit": "npm test",
+    "test:e2e": "playwright test --config=playwright.config.ts",
+    "lint:js": "wp-scripts lint-js src/admin tests/admin-tabs.test.ts tests/local-target.test.ts playwright.config.ts tests/e2e",
+    "lint:css": "wp-scripts lint-style assets/css/admin.css assets/fonts.css",
+    "typecheck": "tsc --noEmit",
+    "check:local": "npm run lint:js && npm run lint:css && npm run typecheck && npm run test:unit && composer phpcs && composer phpunit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@wordpress/scripts": "30.27.0",
+    "typescript": "~5.3.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "prettier": {
+    "endOfLine": "auto"
+  }
+}

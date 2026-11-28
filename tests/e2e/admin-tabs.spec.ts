@@ -1,0 +1,75 @@
+import { expect, test } from '@playwright/test';
+import {
+	assertLocalTargetResolvesLocally,
+	getLocalBaseUrl,
+} from './local-target';
+
+const baseUrl = getLocalBaseUrl();
+const tabIds = [
+	'dashboard',
+	'general',
+	'login-register',
+	'otp-settings',
+	'styles',
+	'woocommerce',
+	'logs',
+	'test',
+	'advanced',
+];
+
+test.beforeEach( async ( { page } ) => {
+	await assertLocalTargetResolvesLocally( baseUrl );
+
+	await page.route( '**/*', async ( route ) => {
+		const requestUrl = new URL( route.request().url() );
+
+		if ( requestUrl.origin !== baseUrl.origin ) {
+			await route.abort( 'blockedbyclient' );
+			return;
+		}
+
+		await assertLocalTargetResolvesLocally( baseUrl );
+		await route.continue();
+	} );
+} );
+
+test( 'selecting each admin tab displays its matching panel', async ( {
+	page,
+} ) => {
+	await page.goto( 'wp-login.php' );
+	await page
+		.locator( '#user_login' )
+		.fill( process.env.WP_ADMIN_USERNAME as string );
+	await page
+		.locator( '#user_pass' )
+		.fill( process.env.WP_ADMIN_PASSWORD as string );
+	await page.locator( '#wp-submit' ).click();
+	await expect( page ).toHaveURL( /\/wp-admin(?:\/|$)/ );
+
+	await page.goto( 'wp-admin/admin.php?page=melipayamak-otp' );
+
+	const adminApp = page.locator( '#otp-plugin-admin-app' );
+	await expect( adminApp ).toBeVisible();
+
+	const tabs = adminApp.getByRole( 'tab' );
+	await expect( tabs ).toHaveCount( tabIds.length );
+
+	for ( const tabId of tabIds ) {
+		const tab = adminApp.locator( `#otp-tab-${ tabId }` );
+		await tab.click();
+
+		await expect( tab ).toHaveAttribute( 'aria-selected', 'true' );
+
+		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
+		await expect( panel ).toBeVisible();
+		await expect( tab ).toHaveAttribute(
+			'aria-controls',
+			`otp-panel-${ tabId }`
+		);
+		await expect( panel ).toHaveAttribute(
+			'aria-labelledby',
+			`otp-tab-${ tabId }`
+		);
+		await expect( panel.locator( 'h2' ) ).toBeVisible();
+	}
+} );
