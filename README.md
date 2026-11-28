@@ -6,7 +6,7 @@ The current first-stage implementation is a WordPress administration shell with 
 
 - WordPress with the `@wordpress/element` and `@wordpress/i18n` packages available in the admin runtime.
 - Node.js LTS and npm to build the admin assets.
-- Composer 2 for local PHP quality tools. Development dependencies are installed under `vendor-dev/`; the checked-in `vendor/autoload.php` remains the site-runtime autoloader.
+- Composer 2 for local PHP quality tools. Development dependencies are installed under the standard `vendor/` directory.
 - PHP CLI for syntax and bootstrap checks.
 
 From the plugin directory:
@@ -33,7 +33,7 @@ The app uses selected Melipayamak UI Kit color, spacing, radius, and shadow toke
 
 ## Local quality checks
 
-Install the JavaScript and PHP development dependencies before running the checks. Composer keeps these tools under the ignored `vendor-dev/` directory so they do not rewrite or enter the plugin's site-runtime autoloader:
+Install the JavaScript and PHP development dependencies before running the checks:
 
 ```sh
 npm install

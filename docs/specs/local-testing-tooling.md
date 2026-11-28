@@ -59,7 +59,7 @@ The user approved this specification and the implementation plan on 2026-11-25. 
 - Correct the reported CSS lint violations without disabling rules or applying broad suppressions.
 - Add development-only PHPUnit 9.6, PHP_CodeSniffer 3.x, and WordPress Coding Standards 3.x, with isolated WordPress stubs for focused tests of existing plugin behavior.
 - Add `@playwright/test` 1.65.x and local end-to-end coverage. Base URL and test-account credentials must be provided through environment variables; never commit credentials or browser state.
-- Keep PHP quality-tool dependencies under ignored `vendor-dev/` so installing or running them cannot add development-only mappings to the checked-in site-runtime `vendor/autoload.php`.
+- Keep PHP quality-tool dependencies under the standard ignored `vendor/` directory.
 - Keep each local check independently runnable and provide one aggregate command for non-browser checks. Document local environment prerequisites and commands.
 - Preserve PSR-4 class filenames; the PHPCS ruleset excludes only the two WordPress filename sniffs that conflict with this existing autoloading convention. Keep the tests outside the production PHP WPCS ruleset.
 - Disable execution of the optional PHPCS Composer installer plugin and configure PHPCS standards paths explicitly instead.
@@ -89,13 +89,13 @@ The user approved this specification and the implementation plan on 2026-11-25. 
 | AC-05 | Partial | Playwright test discovery passed with local-only test configuration; the authenticated E2E run remains for the user because credentials were not supplied. |
 | AC-06 | Passed | `npm run check:local` passed all non-browser checks. |
 | AC-07 | Passed | README documents install, individual and aggregate commands, local credentials, and browser prerequisites. |
-| AC-08 | Passed | Independent review findings were corrected; no CI, live API activity, or runtime behavior changes remain. PHP development tools install to ignored `vendor-dev/`, and the site-runtime autoloader contains no development-tool mappings. |
+| AC-08 | Passed | Independent review findings were corrected; no CI, live API activity, or runtime behavior changes remain. PHP development tools install to the standard ignored `vendor/` directory. |
 
 ## Validation Evidence
 
 - `npm run check:local`: passed; includes JavaScript/CSS lint, typecheck, Jest (2 suites / 20 tests), PHPCS (4 production PHP files), and PHPUnit (7 tests / 21 assertions).
 - `npm run test:e2e -- --list`: passed and discovered one Chromium test. The browser test itself was not run without the user's local WordPress test-account environment variables.
-- `composer install --no-interaction --prefer-dist`: passed with PHP tools installed under ignored `vendor-dev/`; the checked-in site-runtime `vendor/autoload.php` and Composer autoload files remain production-only.
+- `composer install --no-interaction --prefer-dist`: passed with PHP tools installed under the standard ignored `vendor/` directory.
 - `npm run build -- --output-path=<temporary directory>`: passed; the existing `build/` outputs were not overwritten.
 - PHP syntax checks passed for the plugin entry, production classes, PHPUnit tests, smoke test, and built asset manifest.
 - `php tests/php-bootstrap-smoke.php`: passed.

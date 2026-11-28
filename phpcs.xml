@@ -7,7 +7,7 @@
 
 	<config
 		name="installed_paths"
-		value="vendor-dev/wp-coding-standards/wpcs,vendor-dev/phpcsstandards/phpcsutils,vendor-dev/phpcsstandards/phpcsextra"
+		value="vendor/wp-coding-standards/wpcs,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra"
 	/>
 
 	<arg name="basepath" value="."/>
