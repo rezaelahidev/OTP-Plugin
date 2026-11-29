@@ -5,6 +5,7 @@
   "description": "Build tooling for the OTP Plugin WordPress admin shell.",
   "scripts": {
     "build": "wp-scripts build src/admin/index --output-path=build",
+    "start": "wp-scripts start src/admin/index --output-path=build",
     "test": "wp-scripts test-unit-js --runInBand",
     "test:unit": "npm test",
     "test:e2e": "playwright test --config=playwright.config.ts",
