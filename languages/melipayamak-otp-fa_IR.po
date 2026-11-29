@@ -204,3 +204,492 @@ msgstr "وب‌هوک هنگام ورود یا ثبت‌نام"
 
 msgid "Redirect after login"
 msgstr "تغییر مسیر پس از ورود"
+
+msgid "A select field can have no more than 50 choices."
+msgstr "هر فیلد انتخابی حداکثر ۵۰ گزینه می‌تواند داشته باشد."
+
+msgid "Add choice"
+msgstr "افزودن گزینه"
+
+msgid "Add custom field"
+msgstr "افزودن فیلد سفارشی"
+
+msgid "Administrator cannot be used as the automatic registration role."
+msgstr "نقش مدیر نمی‌تواند به‌عنوان نقش خودکار ثبت‌نام انتخاب شود."
+
+msgid "After-login destination"
+msgstr "مقصد پس از ورود"
+
+msgid "Backup line %d"
+msgstr "خط پشتیبان %d"
+
+msgid "Backup line 1"
+msgstr "خط پشتیبان ۱"
+
+msgid "Backup line 2"
+msgstr "خط پشتیبان ۲"
+
+msgid "Backup line 3"
+msgstr "خط پشتیبان ۳"
+
+msgid "Bale Bot fallback"
+msgstr "روش جایگزین ربات بله"
+
+msgid "Billing phone metadata compatibility"
+msgstr "سازگاری فراداده تلفن صورتحساب"
+
+msgid "Checkbox"
+msgstr "چک‌باکس"
+
+msgid "Choice"
+msgstr "گزینه"
+
+msgid "Choose a sender mode when you are ready to configure a line. No provider connection is attempted."
+msgstr "هر زمان آماده پیکربندی خط بودید، حالت فرستنده را انتخاب کنید. هیچ اتصالی به ارائه‌دهنده برقرار نمی‌شود."
+
+msgid "Choose a valid local page destination."
+msgstr "یک صفحه محلی معتبر برای مقصد انتخاب کنید."
+
+msgid "Code timing and security"
+msgstr "زمان‌بندی و امنیت کد"
+
+msgid "Compact"
+msgstr "فشرده"
+
+msgid "Configuration is stored only. No OTP delivery or other runtime behavior is activated."
+msgstr "پیکربندی فقط ذخیره می‌شود. ارسال رمز یک‌بارمصرف یا هیچ رفتار اجرایی دیگری فعال نیست."
+
+msgid "Credits and entitlements"
+msgstr "اعتبار و دسترسی‌های خریداری‌شده"
+
+msgid "Current page ID"
+msgstr "شناسه صفحه فعلی"
+
+msgid "Custom field"
+msgstr "فیلد سفارشی"
+
+msgid "Custom fields"
+msgstr "فیلدهای سفارشی"
+
+msgid "Custom fields are stored only. They are not added to login or registration forms."
+msgstr "فیلدهای سفارشی فقط ذخیره می‌شوند و به فرم‌های ورود یا ثبت‌نام افزوده نمی‌شوند."
+
+msgid "Custom login path"
+msgstr "مسیر سفارشی ورود"
+
+msgid "Default registration role"
+msgstr "نقش پیش‌فرض ثبت‌نام"
+
+msgid "Each custom field key must be unique."
+msgstr "کلید هر فیلد سفارشی باید یکتا باشد."
+
+msgid "Email"
+msgstr "ایمیل"
+
+msgid "Enable custom login path"
+msgstr "فعال‌کردن مسیر سفارشی ورود"
+
+msgid "Enable future error reports"
+msgstr "فعال‌کردن گزارش خطا در آینده"
+
+msgid "Enable webhook"
+msgstr "فعال‌کردن وب‌هوک"
+
+msgid "Enter a label for this custom field."
+msgstr "برای این فیلد سفارشی یک برچسب وارد کنید."
+
+msgid "Enter a value for every select choice."
+msgstr "برای همه گزینه‌های فهرست انتخابی مقدار وارد کنید."
+
+msgid "Enter a whole number within the allowed range."
+msgstr "یک عدد صحیح در محدوده مجاز وارد کنید."
+
+msgid "Fallback methods"
+msgstr "روش‌های جایگزین"
+
+msgid "Field type"
+msgstr "نوع فیلد"
+
+msgid "Future error reporting"
+msgstr "گزارش خطا در آینده"
+
+msgid "Label"
+msgstr "برچسب"
+
+msgid "Line number"
+msgstr "شماره خط"
+
+msgid "Login form appearance"
+msgstr "ظاهر فرم ورود"
+
+msgid "Login path"
+msgstr "مسیر ورود"
+
+msgid "Machine key"
+msgstr "کلید ماشینی"
+
+msgid "Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior."
+msgstr "پیکربندی ذخیره‌شده را مدیریت کنید. این تنظیمات ارسال رمز یک‌بارمصرف یا رفتار اجرایی دیگری را فعال نمی‌کنند."
+
+msgid "Maximum failed attempts"
+msgstr "حداکثر تلاش ناموفق"
+
+msgid "Message"
+msgstr "پیام"
+
+msgid "Message routing options"
+msgstr "گزینه‌های مسیریابی پیام"
+
+msgid "Minimal"
+msgstr "ساده"
+
+msgid "No destination"
+msgstr "بدون مقصد"
+
+msgid "No unsaved changes."
+msgstr "تغییر ذخیره‌نشده‌ای وجود ندارد."
+
+msgid "Not configured"
+msgstr "پیکربندی نشده"
+
+msgid "Not connected"
+msgstr "متصل نیست"
+
+msgid "OTP expiry"
+msgstr "انقضای رمز یک‌بارمصرف"
+
+msgid "OTP settings"
+msgstr "تنظیمات رمز یک‌بارمصرف"
+
+msgid "Only the subscriber role is guaranteed by the settings bootstrap. Installed role choices are not currently provided."
+msgstr "فقط نقش مشترک در داده‌های اولیه تنظیمات تضمین شده است. فهرست نقش‌های نصب‌شده در حال حاضر ارائه نمی‌شود."
+
+msgid "Phone"
+msgstr "تلفن"
+
+msgid "Provider credentials and integration are not configured. No connection is attempted."
+msgstr "اطلاعات ورود و یکپارچه‌سازی ارائه‌دهنده پیکربندی نشده‌اند. هیچ اتصالی برقرار نمی‌شود."
+
+msgid "Recipient phone number"
+msgstr "شماره تلفن گیرنده"
+
+msgid "Redirect page"
+msgstr "صفحه مقصد"
+
+msgid "Registration and security"
+msgstr "ثبت‌نام و امنیت"
+
+msgid "Remove choice"
+msgstr "حذف گزینه"
+
+msgid "Remove custom fields until there are no more than 20."
+msgstr "تعداد فیلدهای سفارشی را به حداکثر ۲۰ مورد کاهش دهید."
+
+msgid "Remove field"
+msgstr "حذف فیلد"
+
+msgid "Required field"
+msgstr "فیلد الزامی"
+
+msgid "Reset all"
+msgstr "بازنشانی همه"
+
+msgid "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings."
+msgstr "همه تنظیمات به مقادیر پیش‌فرض افزونه بازنشانی شوند؟ تغییرات تا زمان انتخاب «ذخیره تنظیمات» ذخیره نخواهند شد."
+
+msgid "Reset this tab"
+msgstr "بازنشانی این زبانه"
+
+msgid "SMS received today"
+msgstr "پیامک‌های دریافتی امروز"
+
+msgid "SMS sent today"
+msgstr "پیامک‌های ارسالی امروز"
+
+msgid "Save settings"
+msgstr "ذخیره تنظیمات"
+
+msgid "Saved"
+msgstr "ذخیره شد"
+
+msgid "Saving settings…"
+msgstr "در حال ذخیره تنظیمات…"
+
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+msgid "Select"
+msgstr "انتخاب"
+
+msgid "Select choices"
+msgstr "گزینه‌های فهرست"
+
+msgid "Send test message"
+msgstr "ارسال پیام آزمایشی"
+
+msgid "SendVoiceLogic"
+msgstr "SendVoiceLogic"
+
+msgid "Sender line"
+msgstr "خط فرستنده"
+
+msgid "Sender mode"
+msgstr "حالت فرستنده"
+
+msgid "Sender settings"
+msgstr "تنظیمات فرستنده"
+
+msgid "Sending is unavailable until provider credentials and integration are configured and separate approval for a live message is given."
+msgstr "ارسال تا زمان پیکربندی اطلاعات ورود و یکپارچه‌سازی ارائه‌دهنده و دریافت تأیید جداگانه برای ارسال پیام واقعی در دسترس نیست."
+
+msgid "Service or shared line"
+msgstr "خط سرویس یا اشتراکی"
+
+msgid "Settings are unavailable."
+msgstr "تنظیمات در دسترس نیست."
+
+msgid "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator."
+msgstr "تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. با مدیر سایت تماس بگیرید."
+
+msgid "Settings saved."
+msgstr "تنظیمات ذخیره شدند."
+
+msgid "Settings were not saved."
+msgstr "تنظیمات ذخیره نشدند."
+
+msgid "Show MeliPayamak copyright"
+msgstr "نمایش حق نشر ملی پیامک"
+
+msgid "Show logo"
+msgstr "نمایش نشان"
+
+msgid "Smart with backup lines"
+msgstr "هوشمند با خطوط پشتیبان"
+
+msgid "SmartSMSLogic"
+msgstr "SmartSMSLogic"
+
+msgid "Specific line"
+msgstr "خط اختصاصی"
+
+msgid "Standard"
+msgstr "استاندارد"
+
+msgid "Stored choice only; existing login forms are unchanged."
+msgstr "این انتخاب فقط ذخیره می‌شود و فرم‌های ورود فعلی تغییری نمی‌کنند."
+
+msgid "Stored for future configuration only; it does not send voice messages."
+msgstr "این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و پیام صوتی ارسال نمی‌کند."
+
+msgid "Stored for future configuration only; provider behavior is not active."
+msgstr "این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و رفتار ارائه‌دهنده فعال نیست."
+
+msgid "Stored only. No Bale Bot connection or message is activated."
+msgstr "فقط ذخیره می‌شود. هیچ اتصالی به ربات بله یا پیامی فعال نمی‌شود."
+
+msgid "Stored only. No webhook requests are made."
+msgstr "فقط ذخیره می‌شود. هیچ درخواستی به وب‌هوک ارسال نمی‌شود."
+
+msgid "Stored only. Voice delivery is not activated."
+msgstr "فقط ذخیره می‌شود. ارسال صوتی فعال نیست."
+
+msgid "Stored opt-in only. This setting does not enable logging, retention, or remote reporting."
+msgstr "این انتخاب فقط ذخیره می‌شود و ثبت، نگهداری یا گزارش‌دهی از راه دور را فعال نمی‌کند."
+
+msgid "Style variation"
+msgstr "گونه ظاهری"
+
+msgid "Subscriber"
+msgstr "مشترک"
+
+msgid "Template ID"
+msgstr "شناسه الگو"
+
+msgid "Template and line"
+msgstr "الگو و خط"
+
+msgid "Temporary lockout duration"
+msgstr "مدت قفل موقت"
+
+msgid "Test message"
+msgstr "پیام آزمایشی"
+
+msgid "Text"
+msgstr "متن"
+
+msgid "The server returned an invalid settings response. Your draft is still available."
+msgstr "پاسخ تنظیمات دریافتی از سرور معتبر نیست. پیش‌نویس شما همچنان در دسترس است."
+
+msgid "The settings bootstrap does not include local WordPress page choices. Add a page-list field to the bootstrap contract to choose another page."
+msgstr "داده‌های اولیه تنظیمات فهرست صفحات محلی وردپرس را ندارند. برای انتخاب صفحه دیگر، فهرست صفحات باید به قرارداد داده‌های اولیه افزوده شود."
+
+msgid "The settings could not be saved because the request failed. Your draft is still available."
+msgstr "به‌دلیل ناموفق‌بودن درخواست، تنظیمات ذخیره نشدند. پیش‌نویس شما همچنان در دسترس است."
+
+msgid "The settings could not be saved. Try again."
+msgstr "تنظیمات ذخیره نشدند. دوباره تلاش کنید."
+
+msgid "These preferences are stored only. No WooCommerce hooks or checkout behavior are active."
+msgstr "این ترجیحات فقط ذخیره می‌شوند. هیچ هوک یا رفتاری برای تسویه‌حساب ووکامرس فعال نیست."
+
+msgid "These sender options are also available under OTP Settings and share the same saved values."
+msgstr "این گزینه‌های فرستنده در بخش تنظیمات رمز یک‌بارمصرف نیز در دسترس هستند و مقادیر ذخیره‌شده یکسانی دارند."
+
+msgid "This option is stored only. WordPress login URLs are not changed."
+msgstr "این گزینه فقط ذخیره می‌شود و نشانی‌های ورود وردپرس تغییر نمی‌کنند."
+
+msgid "Toggle"
+msgstr "تغییر وضعیت"
+
+msgid "Unavailable"
+msgstr "در دسترس نیست"
+
+msgid "Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores."
+msgstr "کلیدی یکتا وارد کنید که با حرف کوچک آغاز شود و فقط شامل حروف کوچک، عدد و زیرخط باشد."
+
+msgid "Voice"
+msgstr "صوتی"
+
+msgid "Voice OTP fallback"
+msgstr "روش جایگزین رمز صوتی"
+
+msgid "Webhook"
+msgstr "وب‌هوک"
+
+msgid "Webhook URL"
+msgstr "نشانی وب‌هوک"
+
+msgid "WooCommerce settings"
+msgstr "تنظیمات ووکامرس"
+
+msgid "You have unsaved changes."
+msgstr "تغییرات ذخیره‌نشده دارید."
+
+msgid "digits"
+msgstr "رقم"
+
+msgid "minutes"
+msgstr "دقیقه"
+
+msgid "seconds"
+msgstr "ثانیه"
+
+msgid "Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server."
+msgstr "فقط نقش‌های ارائه‌شده توسط سرور در دسترس هستند. نقش مدیر و سایر نقش‌های ناامن توسط سرور حذف می‌شوند."
+
+msgid "Choose an eligible role"
+msgstr "یک نقش مجاز انتخاب کنید"
+
+msgid "No safe roles were provided."
+msgstr "هیچ نقش امنی ارائه نشده است."
+
+msgid "The saved role is not in the current safe role list. Choose an available role to replace it."
+msgstr "نقش ذخیره‌شده در فهرست نقش‌های امن فعلی نیست. برای جایگزینی آن یک نقش موجود انتخاب کنید."
+
+msgid "Role choices are unavailable until the server supplies safe role options."
+msgstr "تا زمانی که سرور گزینه‌های نقش امن را ارائه نکند، انتخاب نقش در دسترس نیست."
+
+msgid "Only local page choices supplied by WordPress are listed. No external page destinations are accepted."
+msgstr "فقط صفحات محلی ارائه‌شده توسط وردپرس فهرست می‌شوند. مقصدهای خارجی پذیرفته نمی‌شوند."
+
+msgid "Saved page is not in the local page list."
+msgstr "صفحه ذخیره‌شده در فهرست صفحات محلی نیست."
+
+msgid "Local page choices are unavailable until the server supplies page options."
+msgstr "تا زمانی که سرور گزینه‌های صفحه را ارائه نکند، انتخاب صفحه محلی در دسترس نیست."
+
+msgid "Credential profiles may be stored, but they are unverified. No connection or API request is attempted."
+msgstr "ممکن است نمایه‌های اطلاعات ورود ذخیره شده باشند، اما تأیید نشده‌اند. هیچ اتصالی برقرار یا درخواستی به API ارسال نمی‌شود."
+
+msgid "MeliPayamak Authentication"
+msgstr "احراز هویت ملی پیامک"
+
+msgid "Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted."
+msgstr "اطلاعات ورود بدون رمزنگاری در پایگاه داده وردپرس ذخیره می‌شوند. مقادیر ذخیره‌شده هرگز به مرورگر بازگردانده نمی‌شوند. هیچ اتصالی برقرار نمی‌شود."
+
+msgid "Choose the authentication profile a future integration would use. This selection does not make an API request."
+msgstr "نمایه احراز هویتی را انتخاب کنید که یکپارچه‌سازی آینده از آن استفاده خواهد کرد. این انتخاب درخواستی به API ارسال نمی‌کند."
+
+msgid "Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development."
+msgstr "تغییر اطلاعات ورود در دسترس نیست، زیرا این سایت از HTTPS استفاده نمی‌کند و به‌عنوان محیط توسعه محلی تأیید نشده است."
+
+msgid "Credentials can be saved only over HTTPS, except on verified local development sites."
+msgstr "ذخیره اطلاعات ورود فقط از طریق HTTPS امکان‌پذیر است، مگر در سایت‌های توسعه محلی تأییدشده."
+
+msgid "Legacy WebService"
+msgstr "وب‌سرویس قدیمی"
+
+msgid "Authentication model"
+msgstr "مدل احراز هویت"
+
+msgid "Username"
+msgstr "نام کاربری"
+
+msgid "Saved; value hidden and unverified."
+msgstr "ذخیره شده؛ مقدار پنهان و تأییدنشده است."
+
+msgid "Not configured."
+msgstr "پیکربندی نشده است."
+
+msgid "Leave blank to keep the saved username."
+msgstr "برای حفظ نام کاربری ذخیره‌شده، این فیلد را خالی بگذارید."
+
+msgid "Password / API key"
+msgstr "گذرواژه / کلید API"
+
+msgid "Leave blank to keep the saved password / API key."
+msgstr "برای حفظ گذرواژه / کلید API ذخیره‌شده، این فیلد را خالی بگذارید."
+
+msgid "Console REST Auth Token"
+msgstr "توکن احراز هویت REST کنسول"
+
+msgid "Auth Token"
+msgstr "توکن احراز هویت"
+
+msgid "Leave blank to keep the saved Auth Token."
+msgstr "برای حفظ توکن احراز هویت ذخیره‌شده، این فیلد را خالی بگذارید."
+
+msgid "Clear this credential profile? The change will remain unsaved until you choose Save settings."
+msgstr "اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
+
+msgid "This profile will be cleared when you save settings."
+msgstr "این نمایه هنگام ذخیره تنظیمات پاک خواهد شد."
+
+msgid "Undo staged clear"
+msgstr "لغو پاک‌سازی در انتظار ذخیره"
+
+msgid "Clear profile credentials"
+msgstr "پاک‌کردن اطلاعات ورود نمایه"
+
+msgid "Unconfigured"
+msgstr "پیکربندی‌نشده"
+
+msgid "This value must be true or false."
+msgstr "این مقدار باید درست یا نادرست باشد."
+
+msgid "Choose an allowed authentication model."
+msgstr "یک مدل احراز هویت مجاز انتخاب کنید."
+
+msgid "Credential updates must be an object."
+msgstr "به‌روزرسانی اطلاعات ورود باید یک شیء معتبر باشد."
+
+msgid "Choose a supported credential profile."
+msgstr "یک نمایه اطلاعات ورود پشتیبانی‌شده انتخاب کنید."
+
+msgid "Credential fields must be an object."
+msgstr "فیلدهای اطلاعات ورود باید یک شیء معتبر باشند."
+
+msgid "Unknown credential field."
+msgstr "فیلد اطلاعات ورود ناشناخته است."
+
+msgid "Credential text exceeds the allowed length or has an invalid type."
+msgstr "متن اطلاعات ورود از طول مجاز فراتر رفته یا نوع نامعتبری دارد."
+
+msgid "Profile clear flags must be an object."
+msgstr "پرچم‌های پاک‌سازی نمایه باید یک شیء معتبر باشند."
+
+msgid "A profile cannot be cleared and updated in the same request."
+msgstr "نمی‌توان یک نمایه را در همان درخواست هم پاک کرد و هم به‌روزرسانی کرد."
+
+msgid "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses."
+msgstr "برای ذخیره یا پاک‌کردن اطلاعات ورود از HTTPS استفاده کنید. برای توسعه محلی، نوع محیط وردپرس را روی local تنظیم کنید یا میزبان سایت را طوری پیکربندی کنید که فقط به localhost یا نشانی‌های loopback ترجمه شود."

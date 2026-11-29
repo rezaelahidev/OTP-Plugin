@@ -1,0 +1,249 @@
+# OTP Admin Settings Panel — Requirements Specification
+
+## Document control
+
+- Specification ID: `otp-admin-settings-panel`
+- Project: OTP-Plugin
+- Status: approved; implementation in progress
+- Version: 1.2
+- Date: 2026-11-28
+- Target branch: `feat/otp-admin-settings`
+- Predecessor: [OTP Plugin Admin Shell](./admin-shell.md)
+- Discovery: confirmed by the user on 2026-11-28, with the save-status interaction refined in the user's confirmation
+- Approval: user approved this specification on 2026-11-28; the user separately approved the numeric validation bounds and the implementation plan.
+
+## 1. Objective
+
+Replace the nine static checklist panels with a complete, accessible settings interface based on `task-details.json` and the Melipayamak UI Kit. Store settings in WordPress, provide explicit save and reset interactions, and add GitHub Actions validation. This stage delivers configuration and its administration only; it does not activate OTP authentication or other configured runtime behaviors.
+
+## 2. Confirmed scope and non-goals
+
+### Included
+
+- Keep the existing WordPress 7.1.5-inspired shell, nine-tab order, user-locale language/direction, and capability boundary.
+- Add the inputs, selects, checkboxes/toggles, repeaters, informational states, and disabled test form required by the task checklists.
+- Initialize documented safe defaults in one WordPress option without overwriting existing settings on activation or upgrade.
+- Load and save the complete settings object using a same-site, authenticated WordPress REST settings endpoint with capability checks, nonce protection, and server-side validation.
+- Provide one primary **Save settings** control in a persistent footer below the sidebar tabs, with truthful dirty/saving/saved/error states.
+- Reset the current tab to plugin defaults; stage Reset All behind confirmation. Reset actions update the unsaved draft, and only Save persists them.
+- Store both approved MeliPayamak credential profiles in the non-autoloaded settings option; keep secrets redacted from browser bootstrap and REST responses. See the approved [credential addendum](./provider-credentials-addendum.md).
+- Add GitHub Actions for linting, type-checking, building, Jest, PHPCS, and PHPUnit. Do not execute test suites locally for this task.
+- Use UI Kit colors, typography, form dimensions, cards, focus treatment, and responsive patterns without importing global kit styles or modifying the kit.
+
+### Explicitly excluded
+
+- OTP generation/verification/delivery; login or registration changes; login-path changes; role assignment; lockout enforcement; WooCommerce checkout behavior; webhook invocation; redirects; and dynamic custom-field rendering. Related settings are stored only.
+- MeliPayamak account connection, live metrics, provider API requests, and SMS/voice sending. Credential entry and persistence are included only as defined by the approved addendum; the Test tab's send action remains disabled.
+- CI deployment, release, publishing, remote Git operations, or use of production/customer data.
+- Public redistribution approval for the existing UI Kit fonts; the existing licensing restriction remains in force.
+
+## 3. User-confirmed decisions
+
+| Topic | Decision |
+|---|---|
+| Persistence | Save settings in the WordPress database. |
+| Defaults | Store defaults in the database on activation if no settings option exists. Preserve user settings on later activations/upgrades. |
+| Save location and feedback | One WordPress-primary button below the sidebar tabs. Show **Save settings**, **Saving…**, **Saved**, or an actionable failure state. Disable it when there are no actual unsaved changes and while a save is in flight. |
+| Reset | Reset edits the active tab's draft to plugin defaults. Reset All asks for confirmation and stages all defaults. Save is still required to persist either reset. |
+| Runtime effects | Settings-only. No authentication, checkout, webhook, redirect, or message behavior is enabled by stored values in this milestone. |
+| Provider | Store the two approved MeliPayamak credential profiles only; make no connection or API request. Keep legacy WebService and Console REST/Auth Token credentials distinct as defined in the approved addendum. |
+| Test tab | Show a test-message form but do not allow sending or make network/API calls. |
+| Defaults | OTP length 6; expiry 300 seconds; resend delay 60 seconds; failed attempts 5; temporary lockout 15 minutes. |
+| Login form styles | Standard, Compact, and Minimal. |
+| Custom fields | Label, machine key, type (text, email, phone, select, checkbox), required toggle, and option entries for select fields. Stored only. |
+| Local tests | Do not run tests locally. CI runs Jest and PHPUnit along with lint, type-check, build, and PHPCS. |
+
+## 4. Settings inventory
+
+Use the task's checklist names as the source for coverage. A blank optional value must be presented as unconfigured, not as a successful provider connection.
+
+| Tab | Controls and behavior in this milestone |
+|---|---|
+| Dashboard | Non-editable connection state explains that saved credentials remain unverified and integration is inactive. Account lines, SMS counters, and credit/entitlement values show an unavailable/not connected state; no fabricated live metrics. |
+| General | Store SendVoiceLogic and SmartSMSLogic choices, sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
+| Login/Register | Template ID and line number; disabled-by-default custom login-path toggle and path field; default registration role selected from installed non-administrator roles; failed-attempt limit and temporary-lockout duration; stored-only fallback toggles for Bale Bot and Voice OTP. |
+| OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode (specific line, service/shared line, smart with three backup-line inputs, or voice), and conditional sender/line inputs. All values are configuration only. |
+| Styles | Show/hide logo and Melipayamak copyright toggles; style selector with Standard, Compact, and Minimal. These are stored choices; runtime login forms are not changed in this milestone. |
+| WooCommerce Compatibility | Stored toggles for checkout-system change, billing-phone metadata compatibility, and login-before-checkout. No WooCommerce hooks or behavior are activated. |
+| Logs | Stored opt-in setting for future error reporting. No new logging, retention, or remote reporting is enabled. |
+| Test | Recipient and message inputs with a disabled send control and an explanation that provider credentials/integration and separate live-message approval are required. No API call is made. |
+| Advanced | Repeater for the agreed custom-field types; webhook URL and enable toggle; post-login destination selector backed by local WordPress pages. Values are stored only; no field injection, webhook request, or redirect occurs. |
+
+### Initial values
+
+- OTP length: `6`.
+- OTP expiry: `300` seconds.
+- Resend delay: `60` seconds.
+- Maximum failed attempts: `5`.
+- Temporary lockout: `15` minutes.
+- Validation bounds: OTP length 4–8 digits; expiry 30–3600 seconds; resend delay 1–600 seconds; failed attempts 1–20; lockout 1–1440 minutes.
+- Registration role: `subscriber` when available; the administrator role is never offered as an automatic registration role.
+- Sender mode: unconfigured; line numbers, template ID, URLs, and custom-field list: empty.
+- Runtime-affecting toggles, WooCommerce toggles, fallback methods, webhook, and error reporting: off.
+- Logo and provider copyright display preferences: on; form style: Standard.
+
+### Persisted option shape
+
+The option is versioned and has one owner. Test-tab recipient/message fields are transient browser state and are never saved.
+
+```json
+{
+  "schema_version": 1,
+  "general": {
+    "send_voice_logic": false,
+    "smart_sms_logic": false
+  },
+  "credentials": {
+    "auth_model": "unconfigured",
+    "legacy_webservice": {
+      "username": "",
+      "password": ""
+    },
+    "console_rest": {
+      "auth_token": ""
+    }
+  },
+  "login_register": {
+    "template_id": "",
+    "line_number": "",
+    "login_path_enabled": false,
+    "login_path": "",
+    "default_role": "subscriber",
+    "max_failed_attempts": 5,
+    "lockout_minutes": 15,
+    "fallback_bale_enabled": false,
+    "fallback_voice_enabled": false
+  },
+  "otp": {
+    "length": 6,
+    "expiry_seconds": 300,
+    "resend_delay_seconds": 60,
+    "sender_mode": "unconfigured",
+    "sender_line": "",
+    "smart_backup_lines": ["", "", ""]
+  },
+  "styles": {
+    "logo_enabled": true,
+    "copyright_enabled": true,
+    "variation": "standard"
+  },
+  "woocommerce": {
+    "checkout_enabled": false,
+    "billing_phone_compatibility": false,
+    "force_login_before_checkout": false
+  },
+  "logs": {
+    "error_reports_enabled": false
+  },
+  "advanced": {
+    "custom_fields": [],
+    "webhook_enabled": false,
+    "webhook_url": "",
+    "redirect_page_id": 0
+  }
+}
+```
+
+This is the internal persisted shape. The localized and REST response DTO replaces each credential value with a configured boolean and never returns credential contents. Server-side validation must enforce the contract for every nested group and reject unknown keys. The administrator role is not permitted as the automatic registration role. Line values remain strings to preserve leading zeroes. Bound custom-field collections to 20 entries and select choices to 50 entries; require unique sanitized machine keys and non-empty labels. Numeric values must stay within the user-approved bounds listed above.
+
+## 5. Contracts and quality requirements
+
+### Persistence and REST
+
+- Store settings in one namespaced WordPress option, `melipayamak_otp_settings`, as a versionable associative object.
+- Register the option only if absent during plugin activation. Never reset an existing value during activation or upgrade.
+- Localize redacted `settings`, `saveUrl`, the WordPress REST `nonce`, the credential transport allowance, and safe role/page options inside a nested `bootstrap` object on `window.melipayamakOtpAdmin`. Nesting preserves JSON booleans through WordPress script localization. The React app uses that initial snapshot and sends the complete normalized settings object plus explicit credential updates/clear flags as the JSON body to the local authenticated save endpoint.
+- Register `POST /wp-json/melipayamak-otp/v1/settings` with a `permission_callback` that checks `manage_options`; require WordPress cookie authentication and the `X-WP-Nonce` REST nonce header.
+- Return the normalized persisted settings object directly on success. Return field-specific REST errors on invalid input; do not partially update the stored option.
+- Validate the complete submitted settings object against allowlisted keys, types, enums, ranges, and collection limits before updating the option. Reject invalid input with field-specific errors; do not silently coerce invalid requests into success.
+- Sanitize text and URLs for their intended use. Restrict page destinations to local WordPress pages. Validate custom field keys, reject duplicates/reserved keys, validate select choices, and bound repeatable collections.
+- A failed load/save is visible, does not clear dirty edits, and does not display a success-shaped fallback.
+- Compare normalized draft and persisted settings so the save button is disabled only when values are genuinely unchanged (or a save is in progress).
+
+### Authorization, privacy, and scope
+
+- Require `manage_options` for the settings screen and every settings read/write operation. A nonce supplements, but never replaces, the capability check.
+- Accept only the credential fields in the approved addendum. Never return credential values to the browser, include them in logs/errors, or claim encryption at rest. Enforce the approved HTTPS/local-development transport rule on credential writes.
+- Do not perform outbound HTTP, invoke callbacks, send messages, change WordPress login, assign roles at runtime, or alter WooCommerce.
+- Ensure database defaults and schema changes are additive and preserve existing settings. No uninstall deletion is added.
+
+### UI, accessibility, and localization
+
+- Keep styling under `#otp-plugin-admin-app`; use kit tokens and the nearest supported kit patterns for switches where the kit has no dedicated switch component.
+- Use associated labels, descriptions, field-level errors, keyboard-operable controls, visible focus, and polite live status announcements for save states. Honor reduced-motion preferences.
+- Keep English source strings and Persian translations; set direction from the current WordPress user locale, preserve RTL behavior, and avoid global page direction/style changes.
+- Keep the Save button visible at the bottom of the navigation rail at desktop and mobile layouts.
+- Never show a saved indicator before the server confirms the save. After editing a saved draft, return to the enabled Save state.
+
+## 6. Architecture and implementation plan
+
+- WordPress owns persistence and validation. React owns the edit draft, normalized dirty state, reset staging, and request lifecycle. The REST boundary is the only settings write path.
+- Keep the established `otp-plugin.php` composition root and focused PSR-4 PHP classes under `includes/`. Add only the settings/repository/REST responsibilities needed for this contract; do not introduce a broader application framework.
+- Keep React/TypeScript source under `src/`, separate settings definitions/state from panel rendering, and preserve the existing tab navigation.
+- The single option is the authoritative persisted state. React drafts are temporary and become persisted only on successful Save.
+- GitHub Actions triggers on pushes and pull requests to `main`, uses read-only repository permissions, installs locked dependencies, and runs existing package/composer quality commands. It does not need WordPress credentials or run the local authenticated Playwright suite.
+- CI matrix baseline: Node.js 22 and PHP 8.0, matching repository declarations. No deployment job or write token.
+
+### Selected engineering profiles and evidence
+
+| Profile | Evidence | Application |
+|---|---|---|
+| PHP | `composer.json` platform PHP 8.0.30; existing PSR-4 classes under `includes/` | Typed cohesive settings boundary, strict validation, safe option updates, project PHPCS rules. |
+| WordPress | Local admin reports WordPress 7.1.5; capability-guarded admin page and core REST APIs | `manage_options` authorization, nonce-aware cookie-authenticated REST, option lifecycle preservation, i18n and safe page/role lookup. |
+| TypeScript | `package.json` pins TypeScript `~5.3.3`; strict `tsconfig.json` | Typed settings contract and explicit nullable/error states without unsafe casts. |
+| React | `@wordpress/element` and existing React shell | State-derived controls, one draft owner, stable list keys, accessible native interaction. |
+| CSS | Existing scoped `assets/css/admin.css`; UI Kit CSS/tokens source | UI Kit tokens, scoped form styles, responsive and RTL-aware layout, focus and reduced-motion states. |
+| YAML/GitHub Actions | New `.github/workflows/ci.yml` target | Read-only workflow permissions, no secrets, PR/main-push triggers, deterministic locked dependency installs. |
+
+Use the existing project commands and tests in CI. No dependency or CI action runs have been executed for this feature; no local test suite will be run by the implementer.
+
+### M11 execution graph (plan; implementation is gated on specification and design approval)
+
+| Node | Objective | Depends on | Output / gate |
+|---|---|---|---|
+| `settings-spec` | Approve exact field, persistence, security, reset, and CI contracts | None | User-approved specification |
+| `settings-contract` | Define option schema, defaults, validation, REST contract, and UI data shape | `settings-spec` | Reviewed interface/default contract |
+| `settings-backend` | Add activation defaults, capability-checked REST read/write, and server validation | `settings-contract` | PHP settings boundary |
+| `settings-frontend` | Build localized controls, tabs, staged resets, dirty tracking, and save lifecycle | `settings-contract` | Responsive, accessible UI |
+| `settings-ci` | Add least-privilege GitHub Actions quality workflow | `settings-spec` | Workflow for pull requests and main pushes |
+| `settings-integrate-gate` | Integrate, inspect diff, and run only locally authorized non-test checks; use CI for test execution | `settings-backend`, `settings-frontend`, `settings-ci` | Terminal quality gate and evidence |
+
+Only dependency-ready work with disjoint ownership may proceed in parallel. No CI success is claimed before a remote run. Learning is a proposed user-reviewed note, not automatic policy or code mutation.
+
+## 7. Acceptance criteria
+
+| ID | Criterion | Evidence expected |
+|---|---|---|
+| AC-01 | All nine tabs render controls or truthful status displays for their `task-details.json` checklist entries. | Specification-to-field traceability; CI build |
+| AC-02 | Defaults are stored once and existing settings survive activation/upgrade. | Focused PHPUnit coverage in CI |
+| AC-03 | Unauthorized users cannot read or save settings; invalid nonce/request or invalid values are rejected. | Permission, nonce, schema, and sanitization tests in CI |
+| AC-04 | Valid settings save atomically and reload from the WordPress option. | REST/PHP integration or focused boundary tests in CI |
+| AC-05 | Save state is truthful, announces progress/results, preserves edits on failure, and stays disabled for a clean draft. | React tests in CI; static inspection |
+| AC-06 | Current-tab Reset and confirmed Reset All stage defaults; neither persists until Save. | React tests in CI |
+| AC-07 | Credential profiles may be stored securely as specified, but test sending, provider API calls, login/OTP behavior, WooCommerce, hooks, and redirects remain inactive. | Diff/security review; no live calls |
+| AC-08 | Controls are keyboard/accessibility/localization/RTL-compatible and use UI Kit patterns within the plugin root. | Review and CI build; runtime manual checks remain separately documented |
+| AC-09 | GitHub Actions runs lint, type-check, build, Jest, PHPCS, and PHPUnit with least privilege and no secrets. | Workflow review; later GitHub Actions run |
+
+## 8. Risks and open verification limits
+
+- The current environment reports WordPress 7.1.5 and PHP 8.0.30; no other WordPress/PHP matrix is confirmed.
+- The independent security design review found no specification/bootstrap blockers. It occurred before the new settings endpoint existed; endpoint implementation and runtime controls still require review.
+- The local authenticated Playwright test remains unsuitable for hosted CI because it depends on an explicitly configured local WordPress site/account; it is not run in this milestone's workflow.
+- Settings may be mistaken for active product behavior; label the settings-only status clearly until later runtime milestones implement them.
+- Provider behavior must be researched from the exact selected official API family in a separate integration task. This milestone stores two distinct credential profiles only; neither provider interface is called.
+- IRANSans public redistribution rights remain unconfirmed.
+
+### Official MeliPayamak source evidence (2026-11-28)
+
+- [MeliPayamak API overview](https://www.melipayamak.com/api/) describes a username/password webservice client and separately identifies the newer REST-based console using Auth Token.
+- [MeliPayamak REST API documentation](https://docs.melipayamak.com/) documents the REST base `https://rest.payamak-panel.com`, HTTPS POST requests, and username/password fields for its documented methods. It warns that the password is the webservice API key and must not be exposed in source or logs.
+- These sources justify the distinct credential profiles only. Exact request behavior, endpoint use, and connection testing remain deferred to a separately approved integration task; do not combine the distinct credential/authentication models.
+
+## 9. Approval gates and traceability
+
+- Discovery and specification approved on 2026-11-28. User approved the implementation plan and the required source/test/CI work; no local test runs, commits, pushes, PRs, external actions, or live messages are authorized.
+- Version 1.1 records the user's approved numeric validation bounds and clarifies the localized bootstrap/POST response contract without changing the approved defaults or scope.
+- Version 1.2 incorporates the separately approved credential-profile addendum; persistence remains settings-only and all provider requests remain out of scope.
+- After specification approval, present the technical plan and obtain approval for source/config writes, dependencies, and any commands. The user has authorized creating local branch `feat/otp-admin-settings` from the updated local `main`; no commit, push, PR, or remote write is authorized.
+- User explicitly requested not to run tests locally. The implementation may add focused tests to be run by the approved GitHub Actions workflow; do not execute test commands in the local environment.
+- No build, linters, or CI run has yet been performed for this feature.

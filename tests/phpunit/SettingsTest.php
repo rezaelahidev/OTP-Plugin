@@ -1,0 +1,321 @@
+<?php
+/**
+ * Tests settings defaults, authorization, validation, and persistence.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare( strict_types=1 );
+
+namespace Melipayamak\Otp\Tests;
+
+use Melipayamak\Otp\Admin\Settings;
+use PHPUnit\Framework\TestCase;
+use WP_Error;
+use WP_REST_Request;
+
+final class SettingsTest extends TestCase {
+	protected function setUp(): void {
+		melipayamak_otp_test_reset_state();
+	}
+
+	public function test_activation_adds_defaults_without_overwriting_existing_settings(): void {
+		$settings = new Settings();
+
+		$settings->activate();
+
+		$this->assertSame( Settings::defaults(), Settings::get_settings() );
+		$this->assertSame(
+			array(
+				'auth_model'        => 'unconfigured',
+				'legacy_webservice' => array(
+					'username' => '',
+					'password' => '',
+				),
+				'console_rest'      => array(
+					'auth_token' => '',
+				),
+			),
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']
+		);
+
+		$existing = array( 'preserve' => 'existing settings' );
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $existing;
+
+		$settings->activate();
+
+		$this->assertSame( $existing, $GLOBALS['otp_test_options']['melipayamak_otp_settings'] );
+	}
+
+	public function test_permission_requires_manage_options_and_a_rest_nonce(): void {
+		$settings = new Settings();
+		$request  = new WP_REST_Request(
+			array(),
+			array( 'X-WP-Nonce' => 'valid-rest-nonce' )
+		);
+
+		$GLOBALS['otp_test_capabilities']['manage_options'] = false;
+		$permission = $settings->permissions_check( $request );
+
+		$this->assertInstanceOf( WP_Error::class, $permission );
+		$this->assertSame( 'rest_forbidden', $permission->get_error_code() );
+
+		$GLOBALS['otp_test_capabilities']['manage_options'] = true;
+		$invalid_nonce_request = new WP_REST_Request( array(), array( 'X-WP-Nonce' => 'wrong-nonce' ) );
+		$permission            = $settings->permissions_check( $invalid_nonce_request );
+
+		$this->assertInstanceOf( WP_Error::class, $permission );
+		$this->assertSame( 'rest_cookie_invalid_nonce', $permission->get_error_code() );
+		$this->assertTrue( $settings->permissions_check( $request ) );
+	}
+
+	public function test_invalid_settings_are_rejected_without_partial_update(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$existing                   = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+		$submitted                 = Settings::defaults();
+		$submitted['otp']['length'] = 9;
+
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'invalid_otp_setting', $error->get_error_code() );
+		$this->assertSame( 'otp.length', $error->get_error_data()['field'] );
+		$this->assertArrayHasKey( 'otp.length', $error->get_error_data()['params'] );
+		$this->assertSame( $existing, $GLOBALS['otp_test_options']['melipayamak_otp_settings'] );
+	}
+
+	public function test_custom_role_with_sensitive_capabilities_cannot_be_selected(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$GLOBALS['otp_test_roles']['privileged_editor'] = array(
+			'name'         => 'Privileged Editor',
+			'capabilities' => array( 'manage_options' => true ),
+		);
+		$submitted                                      = Settings::defaults();
+		$submitted['login_register']['default_role']   = 'privileged_editor';
+
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'login_register.default_role', $error->get_error_data()['field'] );
+		$this->assertSame(
+			'subscriber',
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['login_register']['default_role']
+		);
+	}
+
+	public function test_privileged_subscriber_is_not_selected_as_default_registration_role(): void {
+		$GLOBALS['otp_test_roles']['subscriber'] = array(
+			'name'         => 'Subscriber',
+			'capabilities' => array( 'manage_options' => true ),
+		);
+
+		$this->assertSame( 'editor', Settings::defaults()['login_register']['default_role'] );
+	}
+
+	public function test_valid_complete_settings_are_saved_and_returned_normalized(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted                         = Settings::defaults();
+		$submitted['login_register']['line_number'] = '001234567';
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( $submitted, $result );
+		$this->assertSame( 'unconfigured', $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['auth_model'] );
+		$this->assertSame( array( 'username' => '', 'password' => '' ), $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice'] );
+		$this->assertSame( array( 'auth_token' => '' ), $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['console_rest'] );
+		$this->assertSame( '001234567', $result['login_register']['line_number'] );
+	}
+
+	public function test_credential_values_are_persisted_but_redacted_from_public_settings(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$GLOBALS['otp_test_is_ssl'] = true;
+		$submitted                  = Settings::defaults();
+		$submitted['credentials']['auth_model'] = 'legacy_webservice';
+		$submitted['credential_updates'] = array(
+			'legacy_webservice' => array(
+				'username' => 'synthetic-user-fixture',
+				'password' => ' synthetic-password-fixture ',
+			),
+			'console_rest' => array(
+				'auth_token' => 'synthetic-auth-token-fixture',
+			),
+		);
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'legacy_webservice', $result['credentials']['auth_model'] );
+		$this->assertTrue( $result['credentials']['legacy_webservice']['username_configured'] );
+		$this->assertTrue( $result['credentials']['legacy_webservice']['password_configured'] );
+		$this->assertTrue( $result['credentials']['console_rest']['auth_token_configured'] );
+		$this->assertStringNotContainsString( 'synthetic-user-fixture', serialize( $result ) );
+		$this->assertStringNotContainsString( 'synthetic-password-fixture', serialize( $result ) );
+		$this->assertStringNotContainsString( 'synthetic-auth-token-fixture', serialize( $result ) );
+		$this->assertStringNotContainsString( 'synthetic-user-fixture', serialize( Settings::get_settings() ) );
+		$this->assertSame(
+			'synthetic-user-fixture',
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice']['username']
+		);
+		$this->assertSame(
+			' synthetic-password-fixture ',
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice']['password']
+		);
+	}
+
+	public function test_blank_credential_updates_preserve_existing_profile_values(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$stored = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+		$stored['credentials'] = array(
+			'auth_model'        => 'legacy_webservice',
+			'legacy_webservice' => array(
+				'username' => 'synthetic-existing-user',
+				'password' => 'synthetic-existing-password',
+			),
+			'console_rest'      => array(
+				'auth_token' => 'synthetic-existing-token',
+			),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $stored;
+
+		$submitted = Settings::get_settings();
+		$submitted['credential_updates'] = array(
+			'legacy_webservice' => array(
+				'username' => '',
+				'password' => '',
+			),
+			'console_rest' => array(
+				'auth_token' => '',
+			),
+		);
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'synthetic-existing-user', $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice']['username'] );
+		$this->assertSame( 'synthetic-existing-password', $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice']['password'] );
+		$this->assertSame( 'synthetic-existing-token', $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['console_rest']['auth_token'] );
+		$this->assertTrue( $result['credentials']['legacy_webservice']['username_configured'] );
+		$this->assertTrue( $result['credentials']['console_rest']['auth_token_configured'] );
+	}
+
+	public function test_clear_profile_removes_only_that_profile_on_save(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$GLOBALS['otp_test_is_ssl'] = true;
+		$stored = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+		$stored['credentials'] = array(
+			'auth_model'        => 'console_rest_auth_token',
+			'legacy_webservice' => array(
+				'username' => 'synthetic-clear-user',
+				'password' => 'synthetic-clear-password',
+			),
+			'console_rest'      => array(
+				'auth_token' => 'synthetic-preserved-token',
+			),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $stored;
+		$submitted = Settings::get_settings();
+		$submitted['clear_profiles'] = array(
+			'legacy_webservice' => true,
+			'console_rest'      => false,
+		);
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame(
+			array( 'username' => '', 'password' => '' ),
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice']
+		);
+		$this->assertSame(
+			'synthetic-preserved-token',
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['console_rest']['auth_token']
+		);
+		$this->assertFalse( $result['credentials']['legacy_webservice']['username_configured'] );
+		$this->assertTrue( $result['credentials']['console_rest']['auth_token_configured'] );
+	}
+
+	public function test_credential_writes_require_https_outside_approved_local_conditions(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['credential_updates'] = array(
+			'console_rest' => array( 'auth_token' => 'synthetic-http-token' ),
+		);
+
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'otp_credentials_require_https', $error->get_error_code() );
+		$this->assertStringContainsString( 'HTTPS', $error->get_error_message() );
+		$this->assertSame( Settings::defaults(), Settings::get_settings() );
+		$this->assertSame(
+			'',
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['console_rest']['auth_token']
+		);
+
+		$public_settings = Settings::defaults();
+		$public_settings['credentials']['auth_model'] = 'legacy_webservice';
+		$public_result = $settings->save_settings( new WP_REST_Request( $public_settings ) );
+		$this->assertSame( 'legacy_webservice', $public_result['credentials']['auth_model'] );
+
+		$GLOBALS['otp_test_environment_type'] = 'local';
+		$local_result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertIsArray( $local_result );
+		$this->assertTrue( $local_result['credentials']['console_rest']['auth_token_configured'] );
+	}
+
+	public function test_literal_loopback_hosts_allow_insecure_credential_writes_but_private_hosts_do_not(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['credential_updates'] = array(
+			'legacy_webservice' => array( 'username' => 'synthetic-loopback-user' ),
+		);
+
+		$GLOBALS['otp_test_site_url'] = 'http://localhost/';
+		$this->assertIsArray( $settings->save_settings( new WP_REST_Request( $submitted ) ) );
+
+		$GLOBALS['otp_test_site_url'] = 'http://127.0.0.1:8080/';
+		$this->assertIsArray( $settings->save_settings( new WP_REST_Request( $submitted ) ) );
+
+		$GLOBALS['otp_test_site_url'] = 'http://[::1]:8080/';
+		$this->assertIsArray( $settings->save_settings( new WP_REST_Request( $submitted ) ) );
+
+		$GLOBALS['otp_test_site_url'] = 'http://192.168.1.50/';
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'otp_credentials_require_https', $error->get_error_code() );
+	}
+
+	public function test_credential_payload_types_unknown_keys_and_lengths_are_rejected(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['credential_updates'] = array(
+			'legacy_webservice' => array( 'password' => array( 'not', 'a', 'string' ) ),
+		);
+
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'credential_updates.legacy_webservice.password', $error->get_error_data()['field'] );
+		$this->assertStringNotContainsString( 'not', $error->get_error_message() );
+
+		$submitted = Settings::defaults();
+		$submitted['credential_updates'] = array(
+			'legacy_webservice' => array( 'unknown_field' => 'synthetic-value' ),
+		);
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+
+		$submitted = Settings::defaults();
+		$submitted['credential_updates'] = array(
+			'console_rest' => array( 'auth_token' => str_repeat( 'x', 4097 ) ),
+		);
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'credential_updates.console_rest.auth_token', $error->get_error_data()['field'] );
+	}
+}

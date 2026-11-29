@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace Melipayamak\Otp\Admin;
 
+use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Plugin;
 
 /**
@@ -82,6 +83,21 @@ final class Assets {
 			true
 		);
 
+		wp_localize_script(
+			'melipayamak-otp-admin',
+			'melipayamakOtpAdmin',
+			array(
+				'bootstrap' => array(
+					'settings'               => Settings::get_settings(),
+					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
+					'nonce'                  => wp_create_nonce( 'wp_rest' ),
+					'credentialsSaveAllowed' => Settings::credentials_may_be_saved_over_current_transport(),
+					'roleOptions'            => Settings::get_allowed_role_options(),
+					'pageOptions'            => $this->get_page_options(),
+				),
+			)
+		);
+
 		$style_dependencies = array();
 
 		if ( 0 === strpos( strtolower( get_user_locale() ), 'fa' ) ) {
@@ -114,5 +130,35 @@ final class Assets {
 			'melipayamak-otp',
 			$this->plugin_directory . 'languages'
 		);
+	}
+
+	/**
+	 * Returns published local pages for the admin destination selector.
+	 *
+	 * @return array Page options.
+	 */
+	private function get_page_options(): array {
+		$options = array();
+
+		foreach (
+			get_pages(
+				array(
+					'sort_column' => 'post_title',
+					'sort_order'  => 'ASC',
+				)
+			) as $page
+		) {
+			$title = get_the_title( $page );
+			if ( ! is_string( $title ) || '' === $title ) {
+				continue;
+			}
+
+			$options[] = array(
+				'value' => (string) $page->ID,
+				'label' => $title,
+			);
+		}
+
+		return $options;
 	}
 }

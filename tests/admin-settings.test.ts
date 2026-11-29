@@ -1,0 +1,232 @@
+jest.mock( '@wordpress/i18n', () => ( {
+	__: ( message: string ) => message,
+} ) );
+
+import { cloneSettings, DEFAULT_SETTINGS } from '../src/admin/settings';
+import {
+	createSettingsState,
+	hasCredentialChanges,
+	isSaveDisabled,
+	isSettingsDirty,
+	settingsReducer,
+} from '../src/admin/settingsState';
+
+describe( 'OTP admin settings draft state', () => {
+	it( 'compares the draft with the last persisted settings', () => {
+		const clean = createSettingsState();
+		expect( isSettingsDirty( clean ) ).toBe( false );
+		expect( isSaveDisabled( clean ) ).toBe( true );
+
+		const changed = cloneSettings( clean.draft );
+		changed.otp.length = 8;
+		const dirty = settingsReducer( clean, {
+			type: 'update',
+			draft: changed,
+		} );
+
+		expect( isSettingsDirty( dirty ) ).toBe( true );
+		expect( isSaveDisabled( dirty ) ).toBe( false );
+
+		const restored = settingsReducer( dirty, {
+			type: 'update',
+			draft: cloneSettings( DEFAULT_SETTINGS ),
+		} );
+		expect( isSettingsDirty( restored ) ).toBe( false );
+		expect( isSaveDisabled( restored ) ).toBe( true );
+	} );
+
+	it( 'resets the current tab to defaults without changing persisted settings', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.otp.length = 8;
+		initial.styles.variation = 'minimal';
+		const state = createSettingsState( initial );
+		const reset = settingsReducer( state, {
+			type: 'reset-tab',
+			tabId: 'otp-settings',
+		} );
+
+		expect( reset.draft.otp ).toEqual( DEFAULT_SETTINGS.otp );
+		expect( reset.draft.styles ).toEqual( initial.styles );
+		expect( reset.persisted ).toEqual( initial );
+		expect( isSettingsDirty( reset ) ).toBe( true );
+	} );
+
+	it( 'stages Reset All as a draft change only', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.general.smart_sms_logic = true;
+		const state = createSettingsState( initial );
+		const reset = settingsReducer( state, { type: 'reset-all' } );
+
+		expect( reset.draft ).toEqual( DEFAULT_SETTINGS );
+		expect( reset.persisted ).toEqual( initial );
+		expect( isSettingsDirty( reset ) ).toBe( true );
+	} );
+
+	it( 'preserves saved credential status when resetting General or all settings', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.credentials.auth_model = 'legacy_webservice';
+		initial.credentials.legacy_webservice = {
+			username_configured: true,
+			password_configured: true,
+		};
+		const state = createSettingsState( initial );
+
+		const resetGeneral = settingsReducer( state, {
+			type: 'reset-tab',
+			tabId: 'general',
+		} );
+		expect( resetGeneral.draft.credentials.auth_model ).toBe(
+			'unconfigured'
+		);
+		expect( resetGeneral.draft.credentials ).toEqual( {
+			...initial.credentials,
+			auth_model: 'unconfigured',
+		} );
+
+		const resetAll = settingsReducer( state, { type: 'reset-all' } );
+		expect( resetAll.draft.credentials.auth_model ).toBe( 'unconfigured' );
+		expect( resetAll.draft.credentials ).toEqual( {
+			...initial.credentials,
+			auth_model: 'unconfigured',
+		} );
+	} );
+
+	it( 'treats credential input and staged profile clears as dirty changes', () => {
+		const updates = {
+			legacy_webservice: { username: '', password: '' },
+			console_rest: { auth_token: '' },
+		};
+		const clearProfiles = {
+			legacy_webservice: false,
+			console_rest: false,
+		};
+		expect( hasCredentialChanges( updates, clearProfiles ) ).toBe( false );
+		expect(
+			hasCredentialChanges(
+				{
+					...updates,
+					console_rest: { auth_token: 'temporary-token' },
+				},
+				clearProfiles
+			)
+		).toBe( true );
+		expect(
+			hasCredentialChanges( updates, {
+				...clearProfiles,
+				legacy_webservice: true,
+			} )
+		).toBe( true );
+	} );
+
+	it( 'disables saving while clean or saving, and confirms only after success', () => {
+		const clean = createSettingsState();
+		const draft = cloneSettings( clean.draft );
+		draft.general.send_voice_logic = true;
+		const edited = settingsReducer( clean, { type: 'update', draft } );
+		const saving = settingsReducer( edited, { type: 'save-start' } );
+
+		expect( isSaveDisabled( saving ) ).toBe( true );
+		expect( saving.lifecycle ).toBe( 'saving' );
+
+		const normalized = cloneSettings( draft );
+		const saved = settingsReducer( saving, {
+			type: 'save-success',
+			submitted: draft,
+			normalized,
+		} );
+		expect( saved.lifecycle ).toBe( 'saved' );
+		expect( isSettingsDirty( saved ) ).toBe( false );
+		expect( isSaveDisabled( saved ) ).toBe( true );
+
+		const changedAgain = cloneSettings( saved.draft );
+		changedAgain.general.smart_sms_logic = true;
+		const editedAfterSave = settingsReducer( saved, {
+			type: 'update',
+			draft: changedAgain,
+		} );
+		expect( editedAfterSave.lifecycle ).toBe( 'idle' );
+		expect( isSettingsDirty( editedAfterSave ) ).toBe( true );
+		expect( isSaveDisabled( editedAfterSave ) ).toBe( false );
+	} );
+
+	it( 'retains a dirty draft and field errors when saving fails', () => {
+		const initial = createSettingsState();
+		const draft = cloneSettings( initial.draft );
+		draft.otp.length = 7;
+		const edited = settingsReducer( initial, { type: 'update', draft } );
+		const saving = settingsReducer( edited, { type: 'save-start' } );
+		const failed = settingsReducer( saving, {
+			type: 'save-error',
+			message: 'Invalid settings.',
+			fieldErrors: { 'otp.length': 'Choose a valid length.' },
+		} );
+
+		expect( failed.draft ).toEqual( draft );
+		expect( failed.persisted ).toEqual( initial.persisted );
+		expect( failed.lifecycle ).toBe( 'error' );
+		expect( failed.error ).toBe( 'Invalid settings.' );
+		expect( failed.fieldErrors[ 'otp.length' ] ).toBe(
+			'Choose a valid length.'
+		);
+		expect( isSettingsDirty( failed ) ).toBe( true );
+		expect( isSaveDisabled( failed ) ).toBe( false );
+	} );
+
+	it( 'keeps changes made during a request after accepting the server response', () => {
+		const initial = createSettingsState();
+		const submitted = cloneSettings( initial.draft );
+		submitted.general.send_voice_logic = true;
+		const edited = settingsReducer( initial, {
+			type: 'update',
+			draft: submitted,
+		} );
+		const saving = settingsReducer( edited, { type: 'save-start' } );
+		const laterDraft = cloneSettings( submitted );
+		laterDraft.general.smart_sms_logic = true;
+		const editedWhileSaving = settingsReducer( saving, {
+			type: 'update',
+			draft: laterDraft,
+		} );
+		expect( editedWhileSaving.lifecycle ).toBe( 'saving' );
+		expect( isSaveDisabled( editedWhileSaving ) ).toBe( true );
+		const saved = settingsReducer( editedWhileSaving, {
+			type: 'save-success',
+			submitted,
+			normalized: submitted,
+		} );
+
+		expect( saved.persisted ).toEqual( submitted );
+		expect( saved.draft ).toEqual( laterDraft );
+		expect( saved.lifecycle ).toBe( 'idle' );
+		expect( isSettingsDirty( saved ) ).toBe( true );
+	} );
+
+	it( 'reconciles credential status after edits made while saving', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.credentials.auth_model = 'legacy_webservice';
+		const state = createSettingsState( initial );
+		const submitted = cloneSettings( initial );
+		const editedDraft = cloneSettings( initial );
+		editedDraft.credentials.auth_model = 'unconfigured';
+		editedDraft.general.smart_sms_logic = true;
+		const savingState = {
+			...state,
+			draft: editedDraft,
+			lifecycle: 'saving' as const,
+		};
+		const normalized = cloneSettings( initial );
+		normalized.credentials.legacy_webservice.username_configured = true;
+
+		const saved = settingsReducer( savingState, {
+			type: 'save-success',
+			submitted,
+			normalized,
+		} );
+
+		expect( saved.draft.general.smart_sms_logic ).toBe( true );
+		expect( saved.draft.credentials.auth_model ).toBe( 'unconfigured' );
+		expect(
+			saved.draft.credentials.legacy_webservice.username_configured
+		).toBe( true );
+	} );
+} );

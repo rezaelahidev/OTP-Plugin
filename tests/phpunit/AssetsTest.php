@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Admin\Assets;
+use Melipayamak\Otp\Admin\Settings;
 use PHPUnit\Framework\TestCase;
 
 final class AssetsTest extends TestCase {
@@ -33,6 +34,23 @@ final class AssetsTest extends TestCase {
 		);
 		file_put_contents( $this->plugin_directory . 'build/index.js', '' );
 		file_put_contents( $this->plugin_directory . 'build/index.css', '' );
+
+		$stored_settings = Settings::defaults();
+		$stored_settings['credentials'] = array(
+			'auth_model'        => 'legacy_webservice',
+			'legacy_webservice' => array(
+				'username' => 'synthetic-private-user',
+				'password' => 'synthetic-private-password',
+			),
+			'console_rest'      => array( 'auth_token' => '' ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $stored_settings;
+		$GLOBALS['otp_test_pages'] = array(
+			(object) array(
+				'ID'         => 27,
+				'post_title' => 'Local Login Page',
+			),
+		);
 	}
 
 	protected function tearDown(): void {
@@ -88,5 +106,15 @@ final class AssetsTest extends TestCase {
 			array( 'melipayamak-otp-admin', 'melipayamak-otp', $this->plugin_directory . 'languages' ),
 			$GLOBALS['otp_test_translations'][0]
 		);
+		$localized_data = $GLOBALS['otp_test_localized_scripts'][0][2]['bootstrap'];
+		$this->assertFalse( $localized_data['credentialsSaveAllowed'] );
+		$this->assertIsBool( $localized_data['credentialsSaveAllowed'] );
+		$this->assertSame( array( 'subscriber', 'editor' ), array_column( $localized_data['roleOptions'], 'value' ) );
+		$this->assertSame(
+			array( array( 'value' => '27', 'label' => 'Local Login Page' ) ),
+			$localized_data['pageOptions']
+		);
+		$this->assertStringNotContainsString( 'synthetic-private-user', serialize( $localized_data ) );
+		$this->assertStringNotContainsString( 'synthetic-private-password', serialize( $localized_data ) );
 	}
 }
