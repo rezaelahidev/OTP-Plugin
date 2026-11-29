@@ -40,6 +40,10 @@
 	text-align: start;
 }
 
+#otp-plugin-admin-app h1,h2,h3,h4,h5,h6 {
+	font-family: var(--otp-font-sans);
+}
+
 #otp-plugin-admin-app *,
 #otp-plugin-admin-app *::before,
 #otp-plugin-admin-app *::after {
@@ -424,12 +428,13 @@
 	background: var(--otp-brand-600);
 }
 
-#otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track::before {
-	transform: translateX(18px);
+#otp-plugin-admin-app .otp-app__switch-track::before {
+    inset-inline-start: 0;
+    transition: inset-inline-start 0.2s ease;
 }
 
-#otp-plugin-admin-app .otp-app[dir="rtl"] .otp-app__switch input:checked + .otp-app__switch-track::before {
-	transform: translateX(-18px);
+#otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track::before {
+    inset-inline-start: 18px;
 }
 
 #otp-plugin-admin-app .otp-app__switch input:focus-visible + .otp-app__switch-track {
