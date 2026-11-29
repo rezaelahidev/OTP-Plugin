@@ -40,7 +40,12 @@
 	text-align: start;
 }
 
-#otp-plugin-admin-app h1,h2,h3,h4,h5,h6 {
+#otp-plugin-admin-app h1,
+#otp-plugin-admin-app h2,
+#otp-plugin-admin-app h3,
+#otp-plugin-admin-app h4,
+#otp-plugin-admin-app h5,
+#otp-plugin-admin-app h6 {
 	font-family: var(--otp-font-sans);
 }
 
