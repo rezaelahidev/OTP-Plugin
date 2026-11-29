@@ -1,6 +1,6 @@
 {
-  "translation-revision-date": "2026-11-25 00:00:00+0000",
-  "generator": "Manual WordPress script translation catalog",
+  "translation-revision-date": "2026-11-28 00:00:00+0000",
+  "generator": "gettext-parser",
   "source": "build/index.js",
   "domain": "melipayamak-otp",
   "locale_data": {
@@ -10,71 +10,693 @@
         "lang": "fa_IR",
         "plural-forms": "nplurals=1; plural=0;"
       },
-      "MeliPayamak OTP": ["ملی پیامک OTP"],
-      "The admin interface assets are not built yet. Run npm install and npm run build in the plugin directory.": ["فایل‌های رابط مدیریت هنوز ساخته نشده‌اند. در پوشه افزونه دستورهای npm install و npm run build را اجرا کنید."],
-      "MeliPayamak": ["ملی پیامک"],
-      "OTP plugin": ["افزونه OTP"],
-      "Administration": ["مدیریت"],
-      "Settings sections": ["بخش‌های تنظیمات"],
-      "Back to sections": ["بازگشت به بخش‌ها"],
-      "Settings overview": ["نمای کلی تنظیمات"],
-      "Explore the planned sections. This screen is a static interface preview.": ["بخش‌های پیش‌بینی‌شده را مرور کنید. این صفحه فقط پیش‌نمایش رابط کاربری است."],
-      "Preview only: settings are not saved and no messages or external actions are performed.": ["فقط پیش‌نمایش: تنظیمات ذخیره نمی‌شوند و هیچ پیام یا عملیات خارجی انجام نمی‌شود."],
-      "Dashboard": ["پیشخوان"],
-      "General": ["عمومی"],
-      "Login/Register": ["ورود/ثبت‌نام"],
-      "OTP Settings": ["تنظیمات OTP"],
-      "Styles": ["استایل‌ها"],
-      "WooCommerce Compatibility": ["سازگاری با ووکامرس"],
-      "Logs": ["گزارش‌ها"],
-      "Test": ["آزمایش"],
-      "Advanced": ["پیشرفته"],
-      "A preview of the dashboard sections planned for this plugin.": ["پیش‌نمایش بخش‌های پیشخوان برنامه‌ریزی‌شده برای این افزونه."],
-      "A preview of general messaging options planned for this plugin.": ["پیش‌نمایش گزینه‌های عمومی پیام‌رسانی برنامه‌ریزی‌شده برای این افزونه."],
-      "A preview of login and registration sections planned for this plugin.": ["پیش‌نمایش بخش‌های ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."],
-      "A preview of one-time passcode options planned for this plugin.": ["پیش‌نمایش گزینه‌های رمز یک‌بارمصرف برنامه‌ریزی‌شده برای این افزونه."],
-      "A preview of login and registration appearance options planned for this plugin.": ["پیش‌نمایش گزینه‌های ظاهری ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."],
-      "A preview of possible WooCommerce-related settings. No WooCommerce behavior is active.": ["پیش‌نمایش تنظیمات احتمالی ووکامرس. هیچ قابلیتی برای ووکامرس فعال نیست."],
-      "A preview of error reporting planned for future support workflows.": ["پیش‌نمایش گزارش خطا برای فرایندهای پشتیبانی آینده."],
-      "A preview of an SMS delivery test panel. No test form or delivery action is available.": ["پیش‌نمایش پنل آزمایش ارسال پیامک. فرم آزمایش یا عملیات ارسال در دسترس نیست."],
-      "A preview of advanced options planned for this plugin.": ["پیش‌نمایش گزینه‌های پیشرفته برنامه‌ریزی‌شده برای این افزونه."],
-      "Dashboard checklist": ["فهرست پیشخوان"],
-      "Connection status": ["وضعیت اتصال"],
-      "Active lines": ["خطوط فعال"],
-      "Today SMS sent (counter)": ["پیامک‌های ارسال‌شده امروز (شمارنده)"],
-      "Today SMS received (counter)": ["پیامک‌های دریافت‌شده امروز (شمارنده)"],
-      "Purchased MeliPayamak panel credits and entitlements": ["اعتبار و دسترسی‌های خریداری‌شده پنل ملی پیامک"],
-      "General checklist": ["فهرست عمومی"],
-      "MeliPayamak requirements to send SMS": ["الزامات ملی پیامک برای ارسال پیامک"],
-      "MeliPayamak SendVoiceLogic": ["منطق ارسال صوتی ملی پیامک"],
-      "MeliPayamak SmartSMSLogic": ["منطق پیامک هوشمند ملی پیامک"],
-      "Login and registration checklist": ["فهرست ورود و ثبت‌نام"],
-      "Base section: template ID and line number": ["بخش پایه: شناسه الگو و شماره خط"],
-      "Login behavior and WordPress login path": ["رفتار ورود و مسیر ورود وردپرس"],
-      "Default user role after registration": ["نقش پیش‌فرض کاربر پس از ثبت‌نام"],
-      "Security settings and login attempt limits": ["تنظیمات امنیت و محدودیت تلاش‌های ورود"],
-      "Fallback login or registration methods": ["روش‌های جایگزین ورود یا ثبت‌نام"],
-      "OTP settings checklist": ["فهرست تنظیمات OTP"],
-      "OTP length": ["طول OTP"],
-      "OTP expiration time": ["زمان انقضای OTP"],
-      "Resend delay": ["تأخیر ارسال مجدد"],
-      "Send from: specific line, service, shared line, smart backup lines, or voice": ["ارسال از: خط مشخص، سرویس، خط اشتراکی، خطوط پشتیبان هوشمند یا صوت"],
-      "Styles checklist": ["فهرست استایل‌ها"],
-      "Enable or disable the logo": ["فعال یا غیرفعال‌کردن نشان"],
-      "Enable or disable MeliPayamak copyright on login and registration forms": ["فعال یا غیرفعال‌کردن حق نشر ملی پیامک در فرم‌های ورود و ثبت‌نام"],
-      "Select style variations": ["انتخاب گونه‌های ظاهری"],
-      "WooCommerce checklist": ["فهرست ووکامرس"],
-      "Change WooCommerce checkout behavior": ["تغییر رفتار تسویه‌حساب ووکامرس"],
-      "Compatibility with WooCommerce billing phone metadata": ["سازگاری با داده شماره تلفن صورتحساب ووکامرس"],
-      "Require login before checkout": ["الزام ورود پیش از تسویه‌حساب"],
-      "Logs checklist": ["فهرست گزارش‌ها"],
-      "Error reports to help debug end-user website issues": ["گزارش خطا برای کمک به اشکال‌زدایی مشکلات وب‌سایت کاربران"],
-      "Test checklist": ["فهرست آزمایش"],
-      "SMS delivery test for administrators": ["آزمایش ارسال پیامک برای مدیران"],
-      "Advanced checklist": ["فهرست پیشرفته"],
-      "Custom fields for login and registration forms": ["فیلدهای سفارشی برای فرم‌های ورود و ثبت‌نام"],
-      "Webhook during login or registration": ["وب‌هوک هنگام ورود یا ثبت‌نام"],
-      "Redirect after login": ["تغییر مسیر پس از ورود"]
+      "MeliPayamak OTP": [
+        "ملی پیامک OTP"
+      ],
+      "You are not allowed to access this page.": [
+        "شما اجازه دسترسی به این صفحه را ندارید."
+      ],
+      "The admin interface assets are not built yet. Run npm install and npm run build in the plugin directory.": [
+        "فایل‌های رابط مدیریت هنوز ساخته نشده‌اند. در پوشه افزونه دستورهای npm install و npm run build را اجرا کنید."
+      ],
+      "MeliPayamak": [
+        "ملی پیامک"
+      ],
+      "OTP plugin": [
+        "افزونه OTP"
+      ],
+      "Administration": [
+        "مدیریت"
+      ],
+      "Settings sections": [
+        "بخش‌های تنظیمات"
+      ],
+      "Back to sections": [
+        "بازگشت به بخش‌ها"
+      ],
+      "Settings overview": [
+        "نمای کلی تنظیمات"
+      ],
+      "Explore the planned sections. This screen is a static interface preview.": [
+        "بخش‌های پیش‌بینی‌شده را مرور کنید. این صفحه فقط پیش‌نمایش رابط کاربری است."
+      ],
+      "Preview only: settings are not saved and no messages or external actions are performed.": [
+        "فقط پیش‌نمایش: تنظیمات ذخیره نمی‌شوند و هیچ پیام یا عملیات خارجی انجام نمی‌شود."
+      ],
+      "Dashboard": [
+        "پیشخوان"
+      ],
+      "General": [
+        "عمومی"
+      ],
+      "Login/Register": [
+        "ورود/ثبت‌نام"
+      ],
+      "OTP Settings": [
+        "تنظیمات OTP"
+      ],
+      "Styles": [
+        "استایل‌ها"
+      ],
+      "WooCommerce Compatibility": [
+        "سازگاری با ووکامرس"
+      ],
+      "Logs": [
+        "گزارش‌ها"
+      ],
+      "Test": [
+        "آزمایش"
+      ],
+      "Advanced": [
+        "پیشرفته"
+      ],
+      "A preview of the dashboard sections planned for this plugin.": [
+        "پیش‌نمایش بخش‌های پیشخوان برنامه‌ریزی‌شده برای این افزونه."
+      ],
+      "A preview of general messaging options planned for this plugin.": [
+        "پیش‌نمایش گزینه‌های عمومی پیام‌رسانی برنامه‌ریزی‌شده برای این افزونه."
+      ],
+      "A preview of login and registration sections planned for this plugin.": [
+        "پیش‌نمایش بخش‌های ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
+      ],
+      "A preview of one-time passcode options planned for this plugin.": [
+        "پیش‌نمایش گزینه‌های رمز یک‌بارمصرف برنامه‌ریزی‌شده برای این افزونه."
+      ],
+      "A preview of login and registration appearance options planned for this plugin.": [
+        "پیش‌نمایش گزینه‌های ظاهری ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
+      ],
+      "A preview of possible WooCommerce-related settings. No WooCommerce behavior is active.": [
+        "پیش‌نمایش تنظیمات احتمالی ووکامرس. هیچ قابلیتی برای ووکامرس فعال نیست."
+      ],
+      "A preview of error reporting planned for future support workflows.": [
+        "پیش‌نمایش گزارش خطا برای فرایندهای پشتیبانی آینده."
+      ],
+      "A preview of an SMS delivery test panel. No test form or delivery action is available.": [
+        "پیش‌نمایش پنل آزمایش ارسال پیامک. فرم آزمایش یا عملیات ارسال در دسترس نیست."
+      ],
+      "A preview of advanced options planned for this plugin.": [
+        "پیش‌نمایش گزینه‌های پیشرفته برنامه‌ریزی‌شده برای این افزونه."
+      ],
+      "Dashboard checklist": [
+        "فهرست پیشخوان"
+      ],
+      "Connection status": [
+        "وضعیت اتصال"
+      ],
+      "Active lines": [
+        "خطوط فعال"
+      ],
+      "Today SMS sent (counter)": [
+        "پیامک‌های ارسال‌شده امروز (شمارنده)"
+      ],
+      "Today SMS received (counter)": [
+        "پیامک‌های دریافت‌شده امروز (شمارنده)"
+      ],
+      "Purchased MeliPayamak panel credits and entitlements": [
+        "اعتبار و دسترسی‌های خریداری‌شده پنل ملی پیامک"
+      ],
+      "General checklist": [
+        "فهرست عمومی"
+      ],
+      "MeliPayamak requirements to send SMS": [
+        "الزامات ملی پیامک برای ارسال پیامک"
+      ],
+      "MeliPayamak SendVoiceLogic": [
+        "منطق ارسال صوتی ملی پیامک"
+      ],
+      "MeliPayamak SmartSMSLogic": [
+        "منطق پیامک هوشمند ملی پیامک"
+      ],
+      "Login and registration checklist": [
+        "فهرست ورود و ثبت‌نام"
+      ],
+      "Base section: template ID and line number": [
+        "بخش پایه: شناسه الگو و شماره خط"
+      ],
+      "Login behavior and WordPress login path": [
+        "رفتار ورود و مسیر ورود وردپرس"
+      ],
+      "Default user role after registration": [
+        "نقش پیش‌فرض کاربر پس از ثبت‌نام"
+      ],
+      "Security settings and login attempt limits": [
+        "تنظیمات امنیت و محدودیت تلاش‌های ورود"
+      ],
+      "Fallback login or registration methods": [
+        "روش‌های جایگزین ورود یا ثبت‌نام"
+      ],
+      "OTP settings checklist": [
+        "فهرست تنظیمات OTP"
+      ],
+      "OTP length": [
+        "طول OTP"
+      ],
+      "OTP expiration time": [
+        "زمان انقضای OTP"
+      ],
+      "Resend delay": [
+        "تأخیر ارسال مجدد"
+      ],
+      "Send from: specific line, service, shared line, smart backup lines, or voice": [
+        "ارسال از: خط مشخص، سرویس، خط اشتراکی، خطوط پشتیبان هوشمند یا صوت"
+      ],
+      "Styles checklist": [
+        "فهرست استایل‌ها"
+      ],
+      "Enable or disable the logo": [
+        "فعال یا غیرفعال‌کردن نشان"
+      ],
+      "Enable or disable MeliPayamak copyright on login and registration forms": [
+        "فعال یا غیرفعال‌کردن حق نشر ملی پیامک در فرم‌های ورود و ثبت‌نام"
+      ],
+      "Select style variations": [
+        "انتخاب گونه‌های ظاهری"
+      ],
+      "WooCommerce checklist": [
+        "فهرست ووکامرس"
+      ],
+      "Change WooCommerce checkout behavior": [
+        "تغییر رفتار تسویه‌حساب ووکامرس"
+      ],
+      "Compatibility with WooCommerce billing phone metadata": [
+        "سازگاری با داده شماره تلفن صورتحساب ووکامرس"
+      ],
+      "Require login before checkout": [
+        "الزام ورود پیش از تسویه‌حساب"
+      ],
+      "Logs checklist": [
+        "فهرست گزارش‌ها"
+      ],
+      "Error reports to help debug end-user website issues": [
+        "گزارش خطا برای کمک به اشکال‌زدایی مشکلات وب‌سایت کاربران"
+      ],
+      "Test checklist": [
+        "فهرست آزمایش"
+      ],
+      "SMS delivery test for administrators": [
+        "آزمایش ارسال پیامک برای مدیران"
+      ],
+      "Advanced checklist": [
+        "فهرست پیشرفته"
+      ],
+      "Custom fields for login and registration forms": [
+        "فیلدهای سفارشی برای فرم‌های ورود و ثبت‌نام"
+      ],
+      "Webhook during login or registration": [
+        "وب‌هوک هنگام ورود یا ثبت‌نام"
+      ],
+      "Redirect after login": [
+        "تغییر مسیر پس از ورود"
+      ],
+      "A select field can have no more than 50 choices.": [
+        "هر فیلد انتخابی حداکثر ۵۰ گزینه می‌تواند داشته باشد."
+      ],
+      "Add choice": [
+        "افزودن گزینه"
+      ],
+      "Add custom field": [
+        "افزودن فیلد سفارشی"
+      ],
+      "Administrator cannot be used as the automatic registration role.": [
+        "نقش مدیر نمی‌تواند به‌عنوان نقش خودکار ثبت‌نام انتخاب شود."
+      ],
+      "After-login destination": [
+        "مقصد پس از ورود"
+      ],
+      "Backup line %d": [
+        "خط پشتیبان %d"
+      ],
+      "Backup line 1": [
+        "خط پشتیبان ۱"
+      ],
+      "Backup line 2": [
+        "خط پشتیبان ۲"
+      ],
+      "Backup line 3": [
+        "خط پشتیبان ۳"
+      ],
+      "Bale Bot fallback": [
+        "روش جایگزین ربات بله"
+      ],
+      "Billing phone metadata compatibility": [
+        "سازگاری فراداده تلفن صورتحساب"
+      ],
+      "Checkbox": [
+        "چک‌باکس"
+      ],
+      "Choice": [
+        "گزینه"
+      ],
+      "Choose a sender mode when you are ready to configure a line. No provider connection is attempted.": [
+        "هر زمان آماده پیکربندی خط بودید، حالت فرستنده را انتخاب کنید. هیچ اتصالی به ارائه‌دهنده برقرار نمی‌شود."
+      ],
+      "Choose a valid local page destination.": [
+        "یک صفحه محلی معتبر برای مقصد انتخاب کنید."
+      ],
+      "Code timing and security": [
+        "زمان‌بندی و امنیت کد"
+      ],
+      "Compact": [
+        "فشرده"
+      ],
+      "Configuration is stored only. No OTP delivery or other runtime behavior is activated.": [
+        "پیکربندی فقط ذخیره می‌شود. ارسال رمز یک‌بارمصرف یا هیچ رفتار اجرایی دیگری فعال نیست."
+      ],
+      "Credits and entitlements": [
+        "اعتبار و دسترسی‌های خریداری‌شده"
+      ],
+      "Current page ID": [
+        "شناسه صفحه فعلی"
+      ],
+      "Custom field": [
+        "فیلد سفارشی"
+      ],
+      "Custom fields": [
+        "فیلدهای سفارشی"
+      ],
+      "Custom fields are stored only. They are not added to login or registration forms.": [
+        "فیلدهای سفارشی فقط ذخیره می‌شوند و به فرم‌های ورود یا ثبت‌نام افزوده نمی‌شوند."
+      ],
+      "Custom login path": [
+        "مسیر سفارشی ورود"
+      ],
+      "Default registration role": [
+        "نقش پیش‌فرض ثبت‌نام"
+      ],
+      "Each custom field key must be unique.": [
+        "کلید هر فیلد سفارشی باید یکتا باشد."
+      ],
+      "Email": [
+        "ایمیل"
+      ],
+      "Enable custom login path": [
+        "فعال‌کردن مسیر سفارشی ورود"
+      ],
+      "Enable future error reports": [
+        "فعال‌کردن گزارش خطا در آینده"
+      ],
+      "Enable webhook": [
+        "فعال‌کردن وب‌هوک"
+      ],
+      "Enter a label for this custom field.": [
+        "برای این فیلد سفارشی یک برچسب وارد کنید."
+      ],
+      "Enter a value for every select choice.": [
+        "برای همه گزینه‌های فهرست انتخابی مقدار وارد کنید."
+      ],
+      "Enter a whole number within the allowed range.": [
+        "یک عدد صحیح در محدوده مجاز وارد کنید."
+      ],
+      "Fallback methods": [
+        "روش‌های جایگزین"
+      ],
+      "Field type": [
+        "نوع فیلد"
+      ],
+      "Future error reporting": [
+        "گزارش خطا در آینده"
+      ],
+      "Label": [
+        "برچسب"
+      ],
+      "Line number": [
+        "شماره خط"
+      ],
+      "Login form appearance": [
+        "ظاهر فرم ورود"
+      ],
+      "Login path": [
+        "مسیر ورود"
+      ],
+      "Machine key": [
+        "کلید ماشینی"
+      ],
+      "Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior.": [
+        "پیکربندی ذخیره‌شده را مدیریت کنید. این تنظیمات ارسال رمز یک‌بارمصرف یا رفتار اجرایی دیگری را فعال نمی‌کنند."
+      ],
+      "Maximum failed attempts": [
+        "حداکثر تلاش ناموفق"
+      ],
+      "Message": [
+        "پیام"
+      ],
+      "Message routing options": [
+        "گزینه‌های مسیریابی پیام"
+      ],
+      "Minimal": [
+        "ساده"
+      ],
+      "No destination": [
+        "بدون مقصد"
+      ],
+      "No unsaved changes.": [
+        "تغییر ذخیره‌نشده‌ای وجود ندارد."
+      ],
+      "Not configured": [
+        "پیکربندی نشده"
+      ],
+      "Not connected": [
+        "متصل نیست"
+      ],
+      "OTP expiry": [
+        "انقضای رمز یک‌بارمصرف"
+      ],
+      "OTP settings": [
+        "تنظیمات رمز یک‌بارمصرف"
+      ],
+      "Only the subscriber role is guaranteed by the settings bootstrap. Installed role choices are not currently provided.": [
+        "فقط نقش مشترک در داده‌های اولیه تنظیمات تضمین شده است. فهرست نقش‌های نصب‌شده در حال حاضر ارائه نمی‌شود."
+      ],
+      "Phone": [
+        "تلفن"
+      ],
+      "Provider credentials and integration are not configured. No connection is attempted.": [
+        "اطلاعات ورود و یکپارچه‌سازی ارائه‌دهنده پیکربندی نشده‌اند. هیچ اتصالی برقرار نمی‌شود."
+      ],
+      "Recipient phone number": [
+        "شماره تلفن گیرنده"
+      ],
+      "Redirect page": [
+        "صفحه مقصد"
+      ],
+      "Registration and security": [
+        "ثبت‌نام و امنیت"
+      ],
+      "Remove choice": [
+        "حذف گزینه"
+      ],
+      "Remove custom fields until there are no more than 20.": [
+        "تعداد فیلدهای سفارشی را به حداکثر ۲۰ مورد کاهش دهید."
+      ],
+      "Remove field": [
+        "حذف فیلد"
+      ],
+      "Required field": [
+        "فیلد الزامی"
+      ],
+      "Reset all": [
+        "بازنشانی همه"
+      ],
+      "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.": [
+        "همه تنظیمات به مقادیر پیش‌فرض افزونه بازنشانی شوند؟ تغییرات تا زمان انتخاب «ذخیره تنظیمات» ذخیره نخواهند شد."
+      ],
+      "Reset this tab": [
+        "بازنشانی این زبانه"
+      ],
+      "SMS received today": [
+        "پیامک‌های دریافتی امروز"
+      ],
+      "SMS sent today": [
+        "پیامک‌های ارسالی امروز"
+      ],
+      "Save settings": [
+        "ذخیره تنظیمات"
+      ],
+      "Saved": [
+        "ذخیره شد"
+      ],
+      "Saving settings…": [
+        "در حال ذخیره تنظیمات…"
+      ],
+      "Saving…": [
+        "در حال ذخیره…"
+      ],
+      "Select": [
+        "انتخاب"
+      ],
+      "Select choices": [
+        "گزینه‌های فهرست"
+      ],
+      "Send test message": [
+        "ارسال پیام آزمایشی"
+      ],
+      "SendVoiceLogic": [
+        "SendVoiceLogic"
+      ],
+      "Sender line": [
+        "خط فرستنده"
+      ],
+      "Sender mode": [
+        "حالت فرستنده"
+      ],
+      "Sender settings": [
+        "تنظیمات فرستنده"
+      ],
+      "Sending is unavailable until provider credentials and integration are configured and separate approval for a live message is given.": [
+        "ارسال تا زمان پیکربندی اطلاعات ورود و یکپارچه‌سازی ارائه‌دهنده و دریافت تأیید جداگانه برای ارسال پیام واقعی در دسترس نیست."
+      ],
+      "Service or shared line": [
+        "خط سرویس یا اشتراکی"
+      ],
+      "Settings are unavailable.": [
+        "تنظیمات در دسترس نیست."
+      ],
+      "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator.": [
+        "تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. با مدیر سایت تماس بگیرید."
+      ],
+      "Settings saved.": [
+        "تنظیمات ذخیره شدند."
+      ],
+      "Settings were not saved.": [
+        "تنظیمات ذخیره نشدند."
+      ],
+      "Show MeliPayamak copyright": [
+        "نمایش حق نشر ملی پیامک"
+      ],
+      "Show logo": [
+        "نمایش نشان"
+      ],
+      "Smart with backup lines": [
+        "هوشمند با خطوط پشتیبان"
+      ],
+      "SmartSMSLogic": [
+        "SmartSMSLogic"
+      ],
+      "Specific line": [
+        "خط اختصاصی"
+      ],
+      "Standard": [
+        "استاندارد"
+      ],
+      "Stored choice only; existing login forms are unchanged.": [
+        "این انتخاب فقط ذخیره می‌شود و فرم‌های ورود فعلی تغییری نمی‌کنند."
+      ],
+      "Stored for future configuration only; it does not send voice messages.": [
+        "این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و پیام صوتی ارسال نمی‌کند."
+      ],
+      "Stored for future configuration only; provider behavior is not active.": [
+        "این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و رفتار ارائه‌دهنده فعال نیست."
+      ],
+      "Stored only. No Bale Bot connection or message is activated.": [
+        "فقط ذخیره می‌شود. هیچ اتصالی به ربات بله یا پیامی فعال نمی‌شود."
+      ],
+      "Stored only. No webhook requests are made.": [
+        "فقط ذخیره می‌شود. هیچ درخواستی به وب‌هوک ارسال نمی‌شود."
+      ],
+      "Stored only. Voice delivery is not activated.": [
+        "فقط ذخیره می‌شود. ارسال صوتی فعال نیست."
+      ],
+      "Stored opt-in only. This setting does not enable logging, retention, or remote reporting.": [
+        "این انتخاب فقط ذخیره می‌شود و ثبت، نگهداری یا گزارش‌دهی از راه دور را فعال نمی‌کند."
+      ],
+      "Style variation": [
+        "گونه ظاهری"
+      ],
+      "Subscriber": [
+        "مشترک"
+      ],
+      "Template ID": [
+        "شناسه الگو"
+      ],
+      "Template and line": [
+        "الگو و خط"
+      ],
+      "Temporary lockout duration": [
+        "مدت قفل موقت"
+      ],
+      "Test message": [
+        "پیام آزمایشی"
+      ],
+      "Text": [
+        "متن"
+      ],
+      "The server returned an invalid settings response. Your draft is still available.": [
+        "پاسخ تنظیمات دریافتی از سرور معتبر نیست. پیش‌نویس شما همچنان در دسترس است."
+      ],
+      "The settings bootstrap does not include local WordPress page choices. Add a page-list field to the bootstrap contract to choose another page.": [
+        "داده‌های اولیه تنظیمات فهرست صفحات محلی وردپرس را ندارند. برای انتخاب صفحه دیگر، فهرست صفحات باید به قرارداد داده‌های اولیه افزوده شود."
+      ],
+      "The settings could not be saved because the request failed. Your draft is still available.": [
+        "به‌دلیل ناموفق‌بودن درخواست، تنظیمات ذخیره نشدند. پیش‌نویس شما همچنان در دسترس است."
+      ],
+      "The settings could not be saved. Try again.": [
+        "تنظیمات ذخیره نشدند. دوباره تلاش کنید."
+      ],
+      "These preferences are stored only. No WooCommerce hooks or checkout behavior are active.": [
+        "این ترجیحات فقط ذخیره می‌شوند. هیچ هوک یا رفتاری برای تسویه‌حساب ووکامرس فعال نیست."
+      ],
+      "These sender options are also available under OTP Settings and share the same saved values.": [
+        "این گزینه‌های فرستنده در بخش تنظیمات رمز یک‌بارمصرف نیز در دسترس هستند و مقادیر ذخیره‌شده یکسانی دارند."
+      ],
+      "This option is stored only. WordPress login URLs are not changed.": [
+        "این گزینه فقط ذخیره می‌شود و نشانی‌های ورود وردپرس تغییر نمی‌کنند."
+      ],
+      "Toggle": [
+        "تغییر وضعیت"
+      ],
+      "Unavailable": [
+        "در دسترس نیست"
+      ],
+      "Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores.": [
+        "کلیدی یکتا وارد کنید که با حرف کوچک آغاز شود و فقط شامل حروف کوچک، عدد و زیرخط باشد."
+      ],
+      "Voice": [
+        "صوتی"
+      ],
+      "Voice OTP fallback": [
+        "روش جایگزین رمز صوتی"
+      ],
+      "Webhook": [
+        "وب‌هوک"
+      ],
+      "Webhook URL": [
+        "نشانی وب‌هوک"
+      ],
+      "WooCommerce settings": [
+        "تنظیمات ووکامرس"
+      ],
+      "You have unsaved changes.": [
+        "تغییرات ذخیره‌نشده دارید."
+      ],
+      "digits": [
+        "رقم"
+      ],
+      "minutes": [
+        "دقیقه"
+      ],
+      "seconds": [
+        "ثانیه"
+      ],
+      "Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server.": [
+        "فقط نقش‌های ارائه‌شده توسط سرور در دسترس هستند. نقش مدیر و سایر نقش‌های ناامن توسط سرور حذف می‌شوند."
+      ],
+      "Choose an eligible role": [
+        "یک نقش مجاز انتخاب کنید"
+      ],
+      "No safe roles were provided.": [
+        "هیچ نقش امنی ارائه نشده است."
+      ],
+      "The saved role is not in the current safe role list. Choose an available role to replace it.": [
+        "نقش ذخیره‌شده در فهرست نقش‌های امن فعلی نیست. برای جایگزینی آن یک نقش موجود انتخاب کنید."
+      ],
+      "Role choices are unavailable until the server supplies safe role options.": [
+        "تا زمانی که سرور گزینه‌های نقش امن را ارائه نکند، انتخاب نقش در دسترس نیست."
+      ],
+      "Only local page choices supplied by WordPress are listed. No external page destinations are accepted.": [
+        "فقط صفحات محلی ارائه‌شده توسط وردپرس فهرست می‌شوند. مقصدهای خارجی پذیرفته نمی‌شوند."
+      ],
+      "Saved page is not in the local page list.": [
+        "صفحه ذخیره‌شده در فهرست صفحات محلی نیست."
+      ],
+      "Local page choices are unavailable until the server supplies page options.": [
+        "تا زمانی که سرور گزینه‌های صفحه را ارائه نکند، انتخاب صفحه محلی در دسترس نیست."
+      ],
+      "Credential profiles may be stored, but they are unverified. No connection or API request is attempted.": [
+        "ممکن است نمایه‌های اطلاعات ورود ذخیره شده باشند، اما تأیید نشده‌اند. هیچ اتصالی برقرار یا درخواستی به API ارسال نمی‌شود."
+      ],
+      "MeliPayamak Authentication": [
+        "احراز هویت ملی پیامک"
+      ],
+      "Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted.": [
+        "اطلاعات ورود بدون رمزنگاری در پایگاه داده وردپرس ذخیره می‌شوند. مقادیر ذخیره‌شده هرگز به مرورگر بازگردانده نمی‌شوند. هیچ اتصالی برقرار نمی‌شود."
+      ],
+      "Choose the authentication profile a future integration would use. This selection does not make an API request.": [
+        "نمایه احراز هویتی را انتخاب کنید که یکپارچه‌سازی آینده از آن استفاده خواهد کرد. این انتخاب درخواستی به API ارسال نمی‌کند."
+      ],
+      "Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development.": [
+        "تغییر اطلاعات ورود در دسترس نیست، زیرا این سایت از HTTPS استفاده نمی‌کند و به‌عنوان محیط توسعه محلی تأیید نشده است."
+      ],
+      "Credentials can be saved only over HTTPS, except on verified local development sites.": [
+        "ذخیره اطلاعات ورود فقط از طریق HTTPS امکان‌پذیر است، مگر در سایت‌های توسعه محلی تأییدشده."
+      ],
+      "Legacy WebService": [
+        "وب‌سرویس قدیمی"
+      ],
+      "Authentication model": [
+        "مدل احراز هویت"
+      ],
+      "Username": [
+        "نام کاربری"
+      ],
+      "Saved; value hidden and unverified.": [
+        "ذخیره شده؛ مقدار پنهان و تأییدنشده است."
+      ],
+      "Not configured.": [
+        "پیکربندی نشده است."
+      ],
+      "Leave blank to keep the saved username.": [
+        "برای حفظ نام کاربری ذخیره‌شده، این فیلد را خالی بگذارید."
+      ],
+      "Password / API key": [
+        "گذرواژه / کلید API"
+      ],
+      "Leave blank to keep the saved password / API key.": [
+        "برای حفظ گذرواژه / کلید API ذخیره‌شده، این فیلد را خالی بگذارید."
+      ],
+      "Console REST Auth Token": [
+        "توکن احراز هویت REST کنسول"
+      ],
+      "Auth Token": [
+        "توکن احراز هویت"
+      ],
+      "Leave blank to keep the saved Auth Token.": [
+        "برای حفظ توکن احراز هویت ذخیره‌شده، این فیلد را خالی بگذارید."
+      ],
+      "Clear this credential profile? The change will remain unsaved until you choose Save settings.": [
+        "اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
+      ],
+      "This profile will be cleared when you save settings.": [
+        "این نمایه هنگام ذخیره تنظیمات پاک خواهد شد."
+      ],
+      "Undo staged clear": [
+        "لغو پاک‌سازی در انتظار ذخیره"
+      ],
+      "Clear profile credentials": [
+        "پاک‌کردن اطلاعات ورود نمایه"
+      ],
+      "Unconfigured": [
+        "پیکربندی‌نشده"
+      ],
+      "This value must be true or false.": [
+        "این مقدار باید درست یا نادرست باشد."
+      ],
+      "Choose an allowed authentication model.": [
+        "یک مدل احراز هویت مجاز انتخاب کنید."
+      ],
+      "Credential updates must be an object.": [
+        "به‌روزرسانی اطلاعات ورود باید یک شیء معتبر باشد."
+      ],
+      "Choose a supported credential profile.": [
+        "یک نمایه اطلاعات ورود پشتیبانی‌شده انتخاب کنید."
+      ],
+      "Credential fields must be an object.": [
+        "فیلدهای اطلاعات ورود باید یک شیء معتبر باشند."
+      ],
+      "Unknown credential field.": [
+        "فیلد اطلاعات ورود ناشناخته است."
+      ],
+      "Credential text exceeds the allowed length or has an invalid type.": [
+        "متن اطلاعات ورود از طول مجاز فراتر رفته یا نوع نامعتبری دارد."
+      ],
+      "Profile clear flags must be an object.": [
+        "پرچم‌های پاک‌سازی نمایه باید یک شیء معتبر باشند."
+      ],
+      "A profile cannot be cleared and updated in the same request.": [
+        "نمی‌توان یک نمایه را در همان درخواست هم پاک کرد و هم به‌روزرسانی کرد."
+      ],
+      "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses.": [
+        "برای ذخیره یا پاک‌کردن اطلاعات ورود از HTTPS استفاده کنید. برای توسعه محلی، نوع محیط وردپرس را روی local تنظیم کنید یا میزبان سایت را طوری پیکربندی کنید که فقط به localhost یا نشانی‌های loopback ترجمه شود."
+      ]
     }
   }
 }

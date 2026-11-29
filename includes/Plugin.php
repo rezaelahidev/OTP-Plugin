@@ -11,6 +11,7 @@ namespace Melipayamak\Otp;
 
 use Melipayamak\Otp\Admin\AdminPage;
 use Melipayamak\Otp\Admin\Assets;
+use Melipayamak\Otp\Admin\Settings;
 
 /**
  * Boots plugin components and registers their WordPress hooks.
@@ -40,6 +41,13 @@ final class Plugin {
 	private $assets;
 
 	/**
+	 * Plugin settings and REST boundary.
+	 *
+	 * @var Settings
+	 */
+	private $settings;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -50,6 +58,7 @@ final class Plugin {
 
 		$this->admin_page = new AdminPage( $plugin_directory );
 		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
+		$this->settings   = new Settings();
 	}
 
 	/**
@@ -59,6 +68,8 @@ final class Plugin {
 		add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
 		$this->admin_page->register();
 		$this->assets->register();
+		$this->settings->register();
+		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 	}
 
 	/**

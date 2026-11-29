@@ -1,6 +1,8 @@
 # MeliPayamak OTP Plugin
 
-The current first-stage implementation is a WordPress administration shell with nine static checklist panels. It does not generate or verify OTPs, send SMS, call an API, persist settings, modify login behavior, or implement WooCommerce behavior.
+The plugin provides a nine-tab WordPress administration interface for OTP settings. Settings and the two documented MeliPayamak credential profiles can be stored, but credentials are never returned to the browser and are not verified. The plugin does not generate or verify OTPs, call provider APIs, send SMS/voice messages, modify login behavior, or implement WooCommerce behavior.
+
+See the [admin settings specification](docs/specs/admin-settings-panel.md) and [credential profiles addendum](docs/specs/provider-credentials-addendum.md) for the approved scope and security contract.
 
 ## Requirements and setup
 
@@ -9,15 +11,13 @@ The current first-stage implementation is a WordPress administration shell with 
 - Composer 2 for local PHP quality tools. Development dependencies are installed under the standard `vendor/` directory.
 - PHP CLI for syntax and bootstrap checks.
 
-From the plugin directory:
+From the plugin directory, install dependencies and build the admin assets:
 
 ```sh
 npm install
 npm run typecheck
 npm run build
-npm test
 php -l otp-plugin.php
-php tests/php-bootstrap-smoke.php
 ```
 
 Activate **MeliPayamak OTP** from the WordPress Plugins screen after building. The page is limited to users with `manage_options`, and the shell assets are enqueued only on its admin screen. The native WordPress admin toolbar remains visible. At narrow viewports, the sidebar becomes a full-screen section list; selecting a section opens its panel with a keyboard-accessible “Back to sections” control.
@@ -40,7 +40,7 @@ npm install
 composer install
 ```
 
-Run individual suites or the aggregate non-browser check:
+GitHub Actions runs the JavaScript and PHP suites, linting, type-checking, and production build for pull requests and pushes to `main`. For local quality checks:
 
 ```sh
 npm run lint:js
@@ -49,7 +49,6 @@ npm run typecheck
 npm test
 composer phpcs
 composer phpunit
-npm run check:local
 ```
 
 The Playwright end-to-end suite targets the existing local WordPress installation. Activate the plugin, build its assets, and provide a local administrator test account through environment variables; do not put credentials in the repository. The test runner accepts only local hostnames resolving to loopback/private addresses, blocks requests outside the configured origin, and disables trace capture so authentication values are not retained:
@@ -67,8 +66,8 @@ Install the Playwright Chromium browser once if it is not already available:
 npx playwright install chromium
 ```
 
-The browser suite checks the static admin shell only. It does not send SMS, call external APIs, or change plugin settings. These quality checks are local-only; this setup does not add a CI workflow.
+The browser suite checks the admin shell only. It does not send SMS or call external APIs. Do not use real provider credentials in tests or commit them to the repository.
 
 ## Scope limitations
 
-Dashboard values and all checklist entries are informational placeholders. There are no save/reset controls, test-SMS form, REST/AJAX write endpoints, login/front-end forms, or WooCommerce integration. Browser, locale, and viewport smoke testing must be performed separately in the target WordPress site.
+Dashboard metrics remain unavailable until a separately approved provider integration exists. Credential values are saved in the site's non-autoloaded WordPress option without encryption at rest; credential writes require HTTPS except for the verified local-development allowance. Saved values are never sent back to the browser. Do not treat stored credentials as verified or make a provider request without separate scope and approval.
