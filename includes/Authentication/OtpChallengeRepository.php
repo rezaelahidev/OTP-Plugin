@@ -25,6 +25,7 @@ final class OtpChallengeRepository {
 	 * Creates the challenge repository.
 	 *
 	 * @param object|null $database Optional wpdb-compatible connection.
+	 * @throws \\InvalidArgumentException When no database connection is available.
 	 */
 	public function __construct( $database = null ) {
 		if ( null === $database ) {
@@ -73,8 +74,8 @@ final class OtpChallengeRepository {
 			gmdate( 'Y-m-d H:i:s', time() - $cooldown_seconds )
 		);
 
-		$phone_count = $this->database->get_var( $phone );
-		$ip_count    = $this->database->get_var( $ip );
+		$phone_count  = $this->database->get_var( $phone );
+		$ip_count     = $this->database->get_var( $ip );
 		$recent_count = $this->database->get_var( $recent );
 
 		if ( false === $phone_count || null === $phone_count || false === $ip_count || null === $ip_count || false === $recent_count || null === $recent_count ) {
@@ -132,12 +133,12 @@ final class OtpChallengeRepository {
 	public function record_failed_attempt( string $id, int $maximum_attempts ): bool {
 		$result = $this->database->query(
 			$this->database->prepare(
-			'UPDATE ' . $this->get_table_name() . ' SET consumed_at = IF(attempts >= %d, %s, consumed_at), attempts = attempts + 1 WHERE id = %s AND consumed_at IS NULL AND expires_at > %s AND attempts < %d',
-			$maximum_attempts - 1,
-			gmdate( 'Y-m-d H:i:s' ),
-			$id,
-			gmdate( 'Y-m-d H:i:s' ),
-			$maximum_attempts
+				'UPDATE ' . $this->get_table_name() . ' SET consumed_at = IF(attempts >= %d, %s, consumed_at), attempts = attempts + 1 WHERE id = %s AND consumed_at IS NULL AND expires_at > %s AND attempts < %d',
+				$maximum_attempts - 1,
+				gmdate( 'Y-m-d H:i:s' ),
+				$id,
+				gmdate( 'Y-m-d H:i:s' ),
+				$maximum_attempts
 			)
 		);
 
@@ -153,10 +154,10 @@ final class OtpChallengeRepository {
 	public function consume( string $id ): bool {
 		$result = $this->database->query(
 			$this->database->prepare(
-			'UPDATE ' . $this->get_table_name() . ' SET consumed_at = %s WHERE id = %s AND consumed_at IS NULL AND expires_at > %s',
-			gmdate( 'Y-m-d H:i:s' ),
-			$id,
-			gmdate( 'Y-m-d H:i:s' )
+				'UPDATE ' . $this->get_table_name() . ' SET consumed_at = %s WHERE id = %s AND consumed_at IS NULL AND expires_at > %s',
+				gmdate( 'Y-m-d H:i:s' ),
+				$id,
+				gmdate( 'Y-m-d H:i:s' )
 			)
 		);
 
