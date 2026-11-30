@@ -81,6 +81,13 @@ final class Plugin {
 	private $phone_identity_service;
 
 	/**
+	 * Legacy phone metadata migration service.
+	 *
+	 * @var LegacyPhoneMetadataMigrator
+	 */
+	private $legacy_phone_metadata_migrator;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -97,6 +104,10 @@ final class Plugin {
 		$this->phone_identity_repository = new PhoneIdentityRepository();
 		$this->phone_identity_service    = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
+			$this->phone_identity_repository
+		);
+		$this->legacy_phone_metadata_migrator = new LegacyPhoneMetadataMigrator(
+			$this->phone_identity_service,
 			$this->phone_identity_repository
 		);
 	}
@@ -138,6 +149,15 @@ final class Plugin {
 	 */
 	public function get_phone_identity_service(): PhoneIdentityService {
 		return $this->phone_identity_service;
+	}
+
+	/**
+	 * Returns the legacy phone metadata migration service.
+	 *
+	 * @return LegacyPhoneMetadataMigrator
+	 */
+	public function get_legacy_phone_metadata_migrator(): LegacyPhoneMetadataMigrator {
+		return $this->legacy_phone_metadata_migrator;
 	}
 
 	/**
