@@ -124,7 +124,11 @@ The first implementation MUST define and test site-scoped identity behavior:
 - A user ID in one site MUST NOT implicitly establish ownership in another site's identity table.
 - Network-wide sharing, if ever required, is a separate architecture decision and MUST NOT be inferred from WordPress multisite membership.
 
-### 5.4 Schema lifecycle
+### 5.4 Charset and collation
+
+The table MUST use the database charset and collation returned by WordPress for the current site (for example, via the supported WordPress database charset/collation helpers). The implementation MUST NOT hard-code a server-specific charset or collation. The canonical phone column MUST use a collation/representation that preserves exact canonical-string equality for uniqueness checks; normalization happens before persistence, and the unique index remains the final authority.
+
+### 5.5 Schema lifecycle
 
 The implementation MUST:
 
@@ -132,7 +136,9 @@ The implementation MUST:
 - Preserve existing records during upgrades.
 - Avoid destructive schema changes without a separately reviewed migration.
 - Handle activation and normal plugin upgrade paths safely.
-- Include a documented uninstall/data-retention policy decision before any destructive cleanup is implemented.
+- On WordPress user deletion, remove that user's active phone-identity row so the deleted account cannot retain an authentication identity. Any retained audit event MUST be minimal, access-controlled, and must not retain the full phone number unless a separately approved retention requirement exists.
+- On plugin deactivation, preserve identity data.
+- On plugin uninstall, preserve identity data by default; destructive removal requires an explicit, clearly documented administrator choice and a deliberate confirmation. The uninstall path MUST NOT silently erase identity records or migration audit history.
 
 ## 6. Legacy user-meta compatibility
 
@@ -250,7 +256,7 @@ Public responses MUST avoid account enumeration. Detailed conflict information b
 - Phone numbers are personal data. Logs and reports SHOULD mask values by default and MUST avoid unnecessary retention.
 - OTP values, passwords, provider credentials, and authentication tokens MUST never be written to migration logs.
 - Migration output MUST be escaped in the admin UI.
-- User deletion and identity cleanup behavior MUST be explicitly defined and tested.
+- User deletion, plugin deactivation, and uninstall/data-retention behavior MUST follow the schema-lifecycle policy above and be tested.
 - Errors MUST be actionable for administrators without leaking account ownership to public callers.
 
 ## 10. Admin experience requirements
