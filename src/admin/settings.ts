@@ -253,6 +253,7 @@ export function resetSettingsTab(
 		case 'general':
 			next.general = { ...defaults.general };
 			next.credentials = {
+				auth_model: defaults.credentials.auth_model,
 				legacy_webservice: {
 					...next.credentials.legacy_webservice,
 				},
