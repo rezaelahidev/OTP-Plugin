@@ -141,8 +141,8 @@ final class OtpChallengeRepository {
 	public function record_failed_attempt( string $id, int $maximum_attempts ): bool {
 		$result = $this->database->query(
 			$this->database->prepare(
-			'UPDATE ' . $this->get_table_name() . ' SET attempts = attempts + 1, consumed_at = IF(attempts + 1 >= %d, %s, consumed_at) WHERE id = %s AND consumed_at IS NULL AND expires_at > %s AND attempts < %d',
-			$maximum_attempts,
+			'UPDATE ' . $this->get_table_name() . ' SET consumed_at = IF(attempts >= %d, %s, consumed_at), attempts = attempts + 1 WHERE id = %s AND consumed_at IS NULL AND expires_at > %s AND attempts < %d',
+			$maximum_attempts - 1,
 			gmdate( 'Y-m-d H:i:s' ),
 			$id,
 			gmdate( 'Y-m-d H:i:s' ),
