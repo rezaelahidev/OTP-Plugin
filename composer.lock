@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f387ce10472cc6929f0c7787b9f4ace3",
+    "content-hash": "a20dd5957d874993f166e99efb19f0e7",
     "packages": [
         {
             "name": "giggsey/libphonenumber-for-php",
