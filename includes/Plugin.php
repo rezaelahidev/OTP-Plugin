@@ -136,7 +136,7 @@ final class Plugin {
 			new OtpChallengeRepository(),
 			new UnavailableOtpDeliveryGateway()
 		);
-		$this->authentication_controller       = new AuthenticationController( $authentication_service );
+		$this->authentication_controller      = new AuthenticationController( $authentication_service );
 	}
 
 	/**
