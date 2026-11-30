@@ -137,13 +137,6 @@ final class LegacyPhoneMetadataMigrator {
 			$records[] = $this->inspect_user( (int) $user_id, $validated_keys );
 		}
 
-		$counts = array();
-
-		foreach ( $records as $record ) {
-			$status           = $record['status'];
-			$counts[ $status ] = isset( $counts[ $status ] ) ? $counts[ $status ] + 1 : 1;
-		}
-
 		// Detect duplicate canonical values within this preview page. The full
 		// migration detects duplicates across all pages after staging is complete.
 		$phone_counts = array();
@@ -162,6 +155,12 @@ final class LegacyPhoneMetadataMigrator {
 			unset( $record['phone_e164'] );
 		}
 		unset( $record );
+
+		$counts = array();
+		foreach ( $records as $record ) {
+			$status            = $record['status'];
+			$counts[ $status ] = isset( $counts[ $status ] ) ? $counts[ $status ] + 1 : 1;
+		}
 
 		return array(
 			'after_user_id' => $after_user_id,
@@ -203,7 +202,7 @@ final class LegacyPhoneMetadataMigrator {
 		foreach ( $user_ids as $user_id ) {
 			$record = $this->inspect_user( (int) $user_id, $state['source_keys'] );
 
-			$this->database->replace(
+			$staged = $this->database->replace(
 				$this->get_table_name(),
 				array(
 					'user_id'    => (int) $user_id,
@@ -215,7 +214,7 @@ final class LegacyPhoneMetadataMigrator {
 				array( '%d', '%s', '%s', '%s', '%s' )
 			);
 
-			if ( false === $this->database->last_error && '' !== $this->database->last_error ) {
+			if ( false === $staged ) {
 				return new WP_Error( 'phone_migration_stage_failed', 'A migration candidate could not be staged.' );
 			}
 		}
@@ -417,7 +416,14 @@ final class LegacyPhoneMetadataMigrator {
 	 */
 	private function validate_source_keys( array $source_keys ) {
 		$allowed = self::DEFAULT_SOURCE_KEYS;
-		$keys    = array_values( array_unique( $source_keys ) );
+
+		foreach ( $source_keys as $key ) {
+			if ( ! is_string( $key ) ) {
+				return new WP_Error( 'invalid_phone_migration_keys', 'A legacy metadata key is not allowlisted.' );
+			}
+		}
+
+		$keys = array_values( array_unique( $source_keys ) );
 
 		if ( empty( $keys ) || count( $keys ) > count( $allowed ) ) {
 			return new WP_Error( 'invalid_phone_migration_keys', 'Select one or more supported legacy phone metadata keys.' );
