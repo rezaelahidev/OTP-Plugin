@@ -895,7 +895,11 @@ final class Settings
 		$public = self::defaults();
 		foreach ($public as $key => $default_value) {
 			if ('credentials' !== $key && array_key_exists($key, $settings)) {
-				$public[$key] = $settings[$key];
+				if ( 'login_register' === $key && is_array( $settings[$key] ) ) {
+					$public[$key] = array_merge( $default_value, $settings[$key] );
+				} else {
+					$public[$key] = $settings[$key];
+				}
 			}
 		}
 
