@@ -8,6 +8,7 @@
   margin-inline: auto;
   font: inherit;
 }
+.mp-otp-auth--separate { max-width: 64rem; }
 .mp-otp-auth *, .mp-otp-auth *::before, .mp-otp-auth *::after { box-sizing: border-box; }
 .mp-otp-auth__forms { display: grid; gap: 2rem; }
 .mp-otp-auth__panel { min-width: 0; }
