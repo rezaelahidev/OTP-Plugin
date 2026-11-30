@@ -72,4 +72,48 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $html );
 		$this->assertStringNotContainsString( 'data-custom-field=', $html );
 	}
+
+	public function test_supported_templates_use_the_same_shared_authentication_markup(): void {
+		$settings = Settings::defaults();
+
+		foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi' ) as $template_id ) {
+			$settings['login_register']['template_id'] = $template_id;
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+			$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+			$this->assertStringContainsString( 'mp-otp-auth--template-' . $template_id, $html );
+			$this->assertStringContainsString( 'data-template-id="' . $template_id . '"', $html );
+			$this->assertStringContainsString( 'data-rest-base="https://example.test/wp-json/melipayamak-otp/v1"', $html );
+			$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
+			$this->assertStringContainsString( 'MeliPayamak', $html );
+			$this->assertStringContainsString( 'Powered by MeliPayamak', $html );
+		}
+	}
+
+	public function test_unknown_template_falls_back_to_basic_without_changing_authentication_markup(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['template_id'] = '../unexpected-template';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'mp-otp-auth--template-basic', $html );
+		$this->assertStringNotContainsString( 'unexpected-template', $html );
+	}
+
+	public function test_template_branding_respects_existing_display_toggles(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['template_id'] = 'snapp';
+		$settings['styles']['logo_enabled'] = false;
+		$settings['styles']['copyright_enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringNotContainsString( 'mp-otp-auth__brand', $html );
+		$this->assertStringNotContainsString( 'Powered by MeliPayamak', $html );
+		$this->assertStringContainsString( 'data-template-id="snapp"', $html );
+	}
+
 }

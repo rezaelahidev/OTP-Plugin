@@ -41,18 +41,27 @@ final class AuthenticationFormRenderer {
 		$settings = Settings::get_settings();
 		$login    = $settings['login_register'];
 		$fields   = is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
-		$mode     = in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
+		$mode        = in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
+		$template_id = isset( $login['template_id'] ) && is_string( $login['template_id'] ) ? $login['template_id'] : 'basic';
+		$template_id = in_array( $template_id, array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ? $template_id : 'basic';
 		$enabled  = ! empty( $login['registration_enabled'] );
 		$separate = $enabled && ! empty( $fields );
 
 		$this->enqueue_assets();
 		$direction = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
 		$base_url  = rest_url( 'melipayamak-otp/v1' );
-		$classes   = $separate ? 'mp-otp-auth mp-otp-auth--separate' : 'mp-otp-auth mp-otp-auth--unified';
+		$layout_class = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
+		$classes      = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id;
+		$styles       = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+		$show_logo    = ! array_key_exists( 'logo_enabled', $styles ) || ! empty( $styles['logo_enabled'] );
+		$show_copyright = ! array_key_exists( 'copyright_enabled', $styles ) || ! empty( $styles['copyright_enabled'] );
 
 		ob_start();
 		?>
-		<div class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
+		<div class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
+			<?php if ( $show_logo ) : ?>
+				<div class="mp-otp-auth__brand" aria-label="<?php esc_attr_e( 'MeliPayamak', 'melipayamak-otp' ); ?>"><span class="mp-otp-auth__brand-mark" aria-hidden="true">M</span><span class="mp-otp-auth__brand-name">MeliPayamak</span></div>
+			<?php endif; ?>
 			<?php if ( $separate ) : ?>
 				<div class="mp-otp-auth__forms">
 					<section class="mp-otp-auth__panel" aria-labelledby="mp-otp-login-heading">
@@ -72,6 +81,9 @@ final class AuthenticationFormRenderer {
 					</div>
 				<?php endif; ?>
 				<?php echo $this->render_form( 'login', array(), $mode, $enabled ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php endif; ?>
+			<?php if ( $show_copyright ) : ?>
+				<footer class="mp-otp-auth__copyright"><?php esc_html_e( 'Powered by MeliPayamak', 'melipayamak-otp' ); ?></footer>
 			<?php endif; ?>
 		</div>
 		<?php

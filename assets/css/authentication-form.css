@@ -41,3 +41,116 @@
 @media (min-width: 48rem) {
   .mp-otp-auth--separate .mp-otp-auth__forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 }
+
+
+/* Shared template shell. Each variation changes presentation only. */
+.mp-otp-auth__brand {
+  align-items: center;
+  display: flex;
+  gap: .65rem;
+  justify-content: center;
+  margin-block-end: 1.25rem;
+}
+.mp-otp-auth__brand-mark {
+  align-items: center;
+  background: var(--mp-otp-accent);
+  border-radius: .65rem;
+  color: #fff;
+  display: inline-flex;
+  font-size: 1.1rem;
+  font-weight: 800;
+  height: 2.4rem;
+  justify-content: center;
+  width: 2.4rem;
+}
+.mp-otp-auth__brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -.025em; }
+.mp-otp-auth__copyright {
+  color: var(--mp-otp-muted);
+  font-size: .78rem;
+  margin-block-start: 1.25rem;
+  text-align: center;
+}
+
+/* Basic: neutral, compact card with a restrained blue accent. */
+.mp-otp-auth--template-basic {
+  --mp-otp-accent: #1769aa;
+  background: #fff;
+  border: 1px solid var(--mp-otp-border);
+  border-radius: .85rem;
+  box-shadow: 0 8px 28px rgb(16 24 40 / 7%);
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+.mp-otp-auth--template-basic .mp-otp-auth__panel {
+  background: #fff;
+}
+
+/* Digikala-inspired: crisp commerce layout and warm red action color. */
+.mp-otp-auth--template-digikala {
+  --mp-otp-accent: #e5322a;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: .35rem;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
+  padding: clamp(1rem, 3vw, 1.8rem);
+}
+.mp-otp-auth--template-digikala .mp-otp-auth__brand {
+  border-block-end: 3px solid var(--mp-otp-accent);
+  justify-content: flex-start;
+  padding-block-end: 1rem;
+}
+.mp-otp-auth--template-digikala .mp-otp-auth__tab,
+.mp-otp-auth--template-digikala .mp-otp-auth__submit { border-radius: .3rem; }
+.mp-otp-auth--template-digikala .mp-otp-auth__submit { box-shadow: 0 3px 0 #b71f19; }
+
+/* Snapp-inspired: friendly centered layout with a fresh green palette. */
+.mp-otp-auth--template-snapp {
+  --mp-otp-accent: #16a34a;
+  background: #f3fbf5;
+  border: 1px solid #d9f0df;
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+.mp-otp-auth--template-snapp .mp-otp-auth__brand { margin-block-end: 1.75rem; }
+.mp-otp-auth--template-snapp .mp-otp-auth__panel {
+  background: #fff;
+  border: 1px solid #e3f1e6;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+.mp-otp-auth--template-snapp .mp-otp-auth__tab,
+.mp-otp-auth--template-snapp .mp-otp-auth__submit { border-radius: 999px; }
+
+/* Tapsi-inspired: high-contrast night palette with a warm amber accent. */
+.mp-otp-auth--template-tapsi {
+  --mp-otp-border: #394253;
+  --mp-otp-text: #f4f6fa;
+  --mp-otp-muted: #b6c0ce;
+  --mp-otp-accent: #f5a623;
+  background: #202938;
+  border: 1px solid #394253;
+  border-radius: .8rem;
+  color: var(--mp-otp-text);
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+.mp-otp-auth--template-tapsi .mp-otp-auth__panel {
+  background: #293445;
+  border: 1px solid #394253;
+  border-radius: .65rem;
+  padding: 1.1rem;
+}
+.mp-otp-auth--template-tapsi .mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth--template-tapsi .mp-otp-auth__field select {
+  background: #17202d;
+  border-color: #566276;
+  color: #f4f6fa;
+}
+.mp-otp-auth--template-tapsi .mp-otp-auth__tab { border-color: #566276; }
+.mp-otp-auth--template-tapsi .mp-otp-auth__tab.is-active { color: #ffd27a; }
+.mp-otp-auth--template-tapsi .mp-otp-auth__submit { color: #202938; }
+.mp-otp-auth--template-tapsi .mp-otp-auth__message.is-error,
+.mp-otp-auth--template-tapsi .mp-otp-auth__field-error { color: #ffaaa4; }
+@media (max-width: 32rem) {
+  .mp-otp-auth { padding: 1rem; }
+  .mp-otp-auth__tabs { flex-wrap: wrap; }
+  .mp-otp-auth__tab { flex: 1 1 auto; }
+}
