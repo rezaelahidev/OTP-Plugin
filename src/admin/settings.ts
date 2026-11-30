@@ -56,6 +56,8 @@ export interface OtpSettings {
   };
   login_register: {
     template_id: string;
+    verification_mode: 'otp' | 'password' | 'both';
+    registration_enabled: boolean;
     line_number: string;
     login_path_enabled: boolean;
     login_path: string;
@@ -133,6 +135,8 @@ export const DEFAULT_SETTINGS: OtpSettings = {
   },
   login_register: {
     template_id: "",
+    verification_mode: 'otp',
+    registration_enabled: true,
     line_number: "",
     login_path_enabled: false,
     login_path: "",
@@ -309,6 +313,9 @@ export function isOtpSettings(value: unknown): value is OtpSettings {
     isBoolean(settings.credentials.console_rest.auth_token_configured) &&
     isRecord(settings.login_register) &&
     isString(settings.login_register.template_id) &&
+    typeof settings.login_register.verification_mode === 'string' &&
+    ['otp', 'password', 'both'].includes(settings.login_register.verification_mode) &&
+    isBoolean(settings.login_register.registration_enabled) &&
     isString(settings.login_register.line_number) &&
     isBoolean(settings.login_register.login_path_enabled) &&
     isString(settings.login_register.login_path) &&
