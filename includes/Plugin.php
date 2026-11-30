@@ -130,14 +130,14 @@ final class Plugin {
 	 */
 	protected function __construct( string $plugin_file ) {
 		$this->plugin_file = $plugin_file;
-		$plugin_directory  = plugin_dir_path( $plugin_file );
+		$plugin_directory   = plugin_dir_path( $plugin_file );
 
-		$this->admin_page = new AdminPage( $plugin_directory );
-		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
-		$this->settings   = new Settings();
+		$this->admin_page  = new AdminPage( $plugin_directory );
+		$this->assets      = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
+		$this->settings    = new Settings();
 
-		$this->phone_identity_schema          = new PhoneIdentitySchema();
-		$this->phone_identity_repository      = new PhoneIdentityRepository();
+		$this->phone_identity_schema           = new PhoneIdentitySchema();
+		$this->phone_identity_repository       = new PhoneIdentityRepository();
 		$this->phone_identity_service         = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
 			$this->phone_identity_repository
@@ -146,8 +146,8 @@ final class Plugin {
 			$this->phone_identity_service,
 			$this->phone_identity_repository
 		);
-		$this->authentication_schema          = new AuthenticationSchema();
-		$authentication_service               = new AuthenticationService(
+		$this->authentication_schema           = new AuthenticationSchema();
+		$authentication_service                = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
 			new UnavailableOtpDeliveryGateway()
