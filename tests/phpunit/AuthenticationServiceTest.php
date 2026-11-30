@@ -1,0 +1,215 @@
+<?php
+/**
+ * Tests authentication lifecycle and identity/session integration.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare(strict_types=1);
+
+namespace Melipayamak\Otp\Tests;
+
+use Melipayamak\Otp\Authentication\AuthenticationService;
+use Melipayamak\Otp\Authentication\OtpChallengeRepository;
+use Melipayamak\Otp\Authentication\OtpDeliveryGateway;
+use Melipayamak\Otp\Phone\PhoneIdentityRepository;
+use Melipayamak\Otp\Phone\PhoneIdentityService;
+use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
+use PHPUnit\Framework\TestCase;
+use WP_Error;
+
+final class FakeOtpAuthenticationDatabase {
+	public $prefix = 'wp_';
+	public $insert_id = 0;
+	public $identities = array();
+	public $challenges = array();
+
+	public function prepare( string $query, ...$arguments ): string {
+		$index = 0;
+		return preg_replace_callback(
+			'/%[ds]/',
+			static function ( array $matches ) use ( $arguments, &$index ): string {
+				$value = $arguments[ $index++ ];
+				return '%d' === $matches[0] ? (string) (int) $value : "'" . addslashes( (string) $value ) . "'";
+			},
+			$query
+		);
+	}
+
+	public function insert( string $table, array $data, array $format = array() ) {
+		if ( isset( $data['user_id'] ) ) {
+			foreach ( $this->identities as $row ) {
+				if ( $row->user_id === $data['user_id'] || $row->phone_e164 === $data['phone_e164'] ) {
+					return false;
+				}
+			}
+			$data['id'] = ++$this->insert_id;
+			$this->identities[] = (object) $data;
+			return 1;
+		}
+
+		$this->challenges[ $data['id'] ] = (object) $data;
+		return 1;
+	}
+
+	public function get_row( string $query ) {
+		if ( false !== strpos( $query, 'phone_e164 =' ) || false !== strpos( $query, 'user_id =' ) ) {
+			$user_id = null;
+			$phone = null;
+			if ( preg_match( '/user_id = ([0-9]+)/', $query, $matches ) ) {
+				$user_id = (int) $matches[1];
+			}
+			if ( preg_match( "/phone_e164 = '([^']+)'/", $query, $matches ) ) {
+				$phone = stripslashes( $matches[1] );
+			}
+			foreach ( $this->identities as $row ) {
+				if ( null !== $user_id && $row->user_id !== $user_id ) continue;
+				if ( null !== $phone && $row->phone_e164 !== $phone ) continue;
+				if ( false !== strpos( $query, 'verified_at IS NOT NULL' ) && null === $row->verified_at ) continue;
+				return clone $row;
+			}
+			return null;
+		}
+
+		if ( preg_match( "/id = '([a-f0-9]{64})'/", $query, $matches ) ) {
+			$row = $this->challenges[ $matches[1] ] ?? null;
+			if ( ! $row ) return null;
+			if ( preg_match( "/phone_hash = '([^']+)'/", $query, $phone_matches ) && $row->phone_hash !== $phone_matches[1] ) return null;
+			if ( false !== strpos( $query, 'consumed_at IS NULL' ) && null !== $row->consumed_at ) return null;
+			if ( preg_match( "/expires_at > '([^']+)'/", $query, $date_matches ) && $row->expires_at <= $date_matches[1] ) return null;
+			return clone $row;
+		}
+		return null;
+	}
+
+	public function update( string $table, array $data, array $where, array $format = array(), array $where_format = array() ) {
+		foreach ( $this->identities as $row ) {
+			$matches = true;
+			foreach ( $where as $key => $value ) {
+				if ( $row->{$key} !== $value ) $matches = false;
+			}
+			if ( $matches ) {
+				foreach ( $data as $key => $value ) $row->{$key} = $value;
+				return 1;
+			}
+		}
+		return 0;
+	}
+
+	public function delete( string $table, array $where, array $where_format = array() ) {
+		foreach ( $this->identities as $index => $row ) {
+			$matches = true;
+			foreach ( $where as $key => $value ) {
+				if ( $row->{$key} !== $value ) $matches = false;
+			}
+			if ( $matches ) {
+				unset( $this->identities[ $index ] );
+				return 1;
+			}
+		}
+		return 0;
+	}
+
+	public function get_var( string $query ) {
+		if ( false === strpos( $query, 'SELECT COUNT(*)' ) ) return null;
+		$field = false !== strpos( $query, 'phone_hash =' ) ? 'phone_hash' : 'ip_hash';
+		preg_match( "/{$field} = '([^']+)'/", $query, $hash );
+		preg_match( "/created_at >= '([^']+)'/", $query, $date );
+		$count = 0;
+		foreach ( $this->challenges as $row ) {
+			if ( $row->{$field} === $hash[1] && $row->created_at >= $date[1] ) ++$count;
+		}
+		return $count;
+	}
+
+	public function query( string $query ) {
+		if ( preg_match( "/DELETE FROM [^ ]+ WHERE id = '([a-f0-9]{64})'/", $query, $matches ) ) {
+			unset( $this->challenges[ $matches[1] ] );
+			return 1;
+		}
+		if ( preg_match( "/SET consumed_at = IF\\(attempts >= ([0-9]+), '([^']+)', consumed_at\\), attempts = attempts \\+ 1 WHERE id = '([a-f0-9]{64})'.*attempts < ([0-9]+)/", $query, $matches ) ) {
+			$row = $this->challenges[ $matches[3] ] ?? null;
+			if ( ! $row || null !== $row->consumed_at || $row->attempts >= (int) $matches[4] ) return 0;
+			++$row->attempts;
+			if ( $row->attempts > (int) $matches[1] ) $row->consumed_at = $matches[2];
+			return 1;
+		}
+		if ( preg_match( "/SET consumed_at = '([^']+)' WHERE id = '([a-f0-9]{64})'.*expires_at > '([^']+)'/", $query, $matches ) ) {
+			$row = $this->challenges[ $matches[2] ] ?? null;
+			if ( ! $row || null !== $row->consumed_at || $row->expires_at <= $matches[3] ) return 0;
+			$row->consumed_at = $matches[1];
+			return 1;
+		}
+		return 0;
+	}
+}
+
+final class FakeOtpAuthenticationDelivery implements OtpDeliveryGateway {
+	public $code = '';
+	public $fail = false;
+
+	public function deliver( string $phone_e164, string $code ) {
+		if ( $this->fail ) return new WP_Error( 'delivery_failed', 'Delivery failed.' );
+		$this->code = $code;
+		return true;
+	}
+}
+
+final class AuthenticationServiceTest extends TestCase {
+	private $database;
+	private $repository;
+	private $service;
+	private $delivery;
+
+	protected function setUp(): void {
+		melipayamak_otp_test_reset_state();
+		$this->database = new FakeOtpAuthenticationDatabase();
+		$GLOBALS['wpdb'] = $this->database;
+		$this->repository = new PhoneIdentityRepository( $this->database );
+		$identity_service = new PhoneIdentityService( new PhoneNumberNormalizer(), $this->repository );
+		$this->delivery = new FakeOtpAuthenticationDelivery();
+		$this->service = new AuthenticationService( $identity_service, new OtpChallengeRepository( $this->database ), $this->delivery );
+	}
+
+	private function add_verified_user( int $user_id, string $phone, string $password ): void {
+		$this->repository->claim_unverified( $user_id, $phone );
+		$this->repository->mark_verified( $user_id, $phone );
+		$GLOBALS['otp_test_users'][ $user_id ] = (object) array(
+			'ID' => $user_id,
+			'user_login' => 'user_' . $user_id,
+			'user_pass' => password_hash( $password, PASSWORD_DEFAULT ),
+		);
+	}
+
+	public function test_otp_login_requires_a_verified_identity_and_sets_a_wordpress_session(): void {
+		$this->add_verified_user( 15, '+989123456789', 'strong-password-123' );
+		$challenge = $this->service->request_otp( '09123456789', '192.0.2.10' );
+		$result = $this->service->verify_otp( '09123456789', $challenge['challenge_id'], $this->delivery->code, '192.0.2.10' );
+		$this->assertSame( array( 'authenticated' => true ), $result );
+		$this->assertSame( 15, $GLOBALS['otp_test_auth_cookie'][0] );
+		$this->assertNotNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
+	}
+
+	public function test_otp_registration_creates_a_verified_identity_and_uses_wordpress_password_storage(): void {
+		$challenge = $this->service->request_otp( '09123456788', '192.0.2.11', 'registration' );
+		$result = $this->service->verify_otp( '09123456788', $challenge['challenge_id'], $this->delivery->code, '192.0.2.11', 'another-strong-password' );
+		$this->assertSame( array( 'authenticated' => true ), $result );
+		$this->assertCount( 1, $this->database->identities );
+		$identity = reset( $this->database->identities );
+		$this->assertSame( '+989123456788', $identity->phone_e164 );
+		$this->assertNotNull( $identity->verified_at );
+		$user = get_user_by( 'id', $identity->user_id );
+		$this->assertNotSame( 'another-strong-password', $user->user_pass );
+		$this->assertTrue( wp_check_password( 'another-strong-password', $user->user_pass, $user->ID ) );
+	}
+
+	public function test_password_login_only_works_with_verified_identity_and_enabled_mode(): void {
+		$this->add_verified_user( 20, '+989123456787', 'strong-password-123' );
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = array(
+			'login_register' => array( 'verification_mode' => 'both', 'registration_enabled' => true ),
+		);
+		$result = $this->service->password_login( '09123456787', 'strong-password-123', '192.0.2.12' );
+		$this->assertSame( array( 'authenticated' => true ), $result );
+		$this->assertSame( 20, $GLOBALS['otp_test_current_user'] );
+	}
+}
