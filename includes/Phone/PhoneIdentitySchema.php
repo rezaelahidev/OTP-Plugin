@@ -153,17 +153,18 @@ final class PhoneIdentitySchema {
 		}
 
 		$required_indexes = array(
-			'PRIMARY'    => false,
-			'user_id'    => false,
-			'phone_e164' => false,
+			'PRIMARY'    => 'id',
+			'user_id'    => 'user_id',
+			'phone_e164' => 'phone_e164',
 		);
 
 		foreach ( $indexes as $index ) {
 			$index_data = is_object( $index ) ? get_object_vars( $index ) : (array) $index;
 
 			if (
-				isset( $index_data['Key_name'], $index_data['Non_unique'] )
+				isset( $index_data['Key_name'], $index_data['Column_name'], $index_data['Non_unique'] )
 				&& array_key_exists( $index_data['Key_name'], $required_indexes )
+				&& $required_indexes[ $index_data['Key_name'] ] === $index_data['Column_name']
 				&& 0 === (int) $index_data['Non_unique']
 			) {
 				$required_indexes[ $index_data['Key_name'] ] = true;
