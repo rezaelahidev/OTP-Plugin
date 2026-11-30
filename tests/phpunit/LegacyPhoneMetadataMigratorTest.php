@@ -171,8 +171,8 @@ final class FakeLegacyMigrationDatabase {
 	}
 
 	public function get_var( string $query ) {
-		if ( 1 === preg_match( "/SHOW TABLES LIKE '([^']+)'/", $query, $matches ) ) {
-			return stripslashes( $matches[1] );
+		if ( false !== strpos( $query, 'SHOW TABLES LIKE' ) ) {
+			return 'wp_melipayamak_otp_phone_migration';
 		}
 
 		if ( 1 === preg_match( "/phone_e164 = '([^']+)'/", $query, $matches ) ) {
