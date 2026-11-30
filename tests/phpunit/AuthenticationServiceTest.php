@@ -282,6 +282,7 @@ final class AuthenticationServiceTest extends TestCase {
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
 		$challenge = $this->service->request_otp( '09123456784', '192.0.2.22', 'login' );
+		$this->assertSame( '', $this->delivery->code );
 		$result = $this->service->verify_otp(
 			'09123456784',
 			$challenge['challenge_id'],

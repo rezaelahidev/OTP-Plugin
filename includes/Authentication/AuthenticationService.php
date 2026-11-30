@@ -89,7 +89,10 @@ final class AuthenticationService {
 			return new WP_Error( 'otp_rate_limited', __( 'Please wait before requesting another code.', 'melipayamak-otp' ), array( 'status' => 429 ) );
 		}
 
-		if ( ( 'registration' === $purpose && ! is_wp_error( $identity ) && null !== $identity ) || ( 'login' === $purpose && ! $enabled && ( is_wp_error( $identity ) || null === $identity ) ) ) {
+		if (
+			( 'registration' === $purpose && ! is_wp_error( $identity ) && null !== $identity )
+			|| ( 'login' === $purpose && ( ! $enabled || ! empty( $settings['advanced']['custom_fields'] ) ) && ( is_wp_error( $identity ) || null === $identity ) )
+		) {
 			return $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, (int) $settings['otp']['expiry_seconds'], $cooldown );
 		}
 
@@ -164,15 +167,6 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		if ( 'registration' === $challenge->purpose ) {
-			$custom_fields = $this->validate_registration_fields( $custom_fields );
-			if ( is_wp_error( $custom_fields ) ) {
-				return $custom_fields;
-			}
-		} elseif ( ! empty( $custom_fields ) ) {
-			return $this->generic_failure();
-		}
-
 		if ( 'registration' === $challenge->purpose && 'password' === $settings['login_register']['verification_mode'] && '' === $password ) {
 			return new WP_Error( 'registration_password_required', __( 'Choose a password to complete registration.', 'melipayamak-otp' ), array( 'status' => 400 ) );
 		}
@@ -183,6 +177,15 @@ final class AuthenticationService {
 
 		if ( ! hash_equals( (string) $challenge->code_hash, $this->code_hash( $challenge_id, $code ) ) ) {
 			$this->challenges->record_failed_attempt( $challenge_id, (int) $settings['login_register']['max_failed_attempts'] );
+			return $this->generic_failure();
+		}
+
+		if ( 'registration' === $challenge->purpose ) {
+			$custom_fields = $this->validate_registration_fields( $custom_fields );
+			if ( is_wp_error( $custom_fields ) ) {
+				return $custom_fields;
+			}
+		} elseif ( ! empty( $custom_fields ) ) {
 			return $this->generic_failure();
 		}
 
