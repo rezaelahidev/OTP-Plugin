@@ -262,6 +262,7 @@ final class AuthenticationService {
 	 *
 	 * @param string $phone_e164 Verified canonical phone.
 	 * @param string $password Optional password selected during registration.
+	 * @param array  $custom_fields Validated registration field values.
 	 * @return array|WP_Error
 	 */
 	private function register_verified_phone( string $phone_e164, string $password, array $custom_fields = array() ) {
@@ -327,7 +328,14 @@ final class AuthenticationService {
 	 */
 	private function validate_registration_fields( $submitted ) {
 		if ( ! is_array( $submitted ) ) {
-			return new WP_Error( 'registration_fields_invalid', __( 'Registration details are invalid.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => 'custom_fields' ) );
+			return new WP_Error(
+				'registration_fields_invalid',
+				__( 'Registration details are invalid.', 'melipayamak-otp' ),
+				array(
+					'status' => 400,
+					'field'  => 'custom_fields',
+				)
+			);
 		}
 
 		$settings = Settings::get_settings();
@@ -336,7 +344,14 @@ final class AuthenticationService {
 
 		foreach ( array_keys( $submitted ) as $key ) {
 			if ( ! is_string( $key ) || ! in_array( $key, $allowed, true ) ) {
-				return new WP_Error( 'registration_field_unknown', __( 'A registration field is not recognized.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => 'custom_fields' ) );
+				return new WP_Error(
+					'registration_field_unknown',
+					__( 'A registration field is not recognized.', 'melipayamak-otp' ),
+					array(
+						'status' => 400,
+						'field'  => 'custom_fields',
+					)
+				);
 			}
 		}
 
@@ -404,7 +419,14 @@ final class AuthenticationService {
 	 * @return WP_Error
 	 */
 	private function registration_field_error( string $key ): WP_Error {
-		return new WP_Error( 'registration_field_invalid', __( 'Please check this registration field.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => 'custom_fields.' . $key ) );
+		return new WP_Error(
+			'registration_field_invalid',
+			__( 'Please check this registration field.', 'melipayamak-otp' ),
+			array(
+				'status' => 400,
+				'field'  => 'custom_fields.' . $key,
+			)
+		);
 	}
 
 	/**

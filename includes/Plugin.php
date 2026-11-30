@@ -145,7 +145,7 @@ final class Plugin {
 			new UnavailableOtpDeliveryGateway()
 		);
 		$this->authentication_controller      = new AuthenticationController( $authentication_service );
-		$this->authentication_form_renderer  = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
+		$this->authentication_form_renderer   = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
 	}
 
 	/**
