@@ -7,13 +7,13 @@
 
 declare(strict_types=1);
 
-namespace Melipayamak\\Otp\\Tests;
+namespace Melipayamak\Otp\Tests;
 
-use Melipayamak\\Otp\\Phone\\LegacyPhoneMetadataMigrator;
-use Melipayamak\\Otp\\Phone\\PhoneIdentityRepository;
-use Melipayamak\\Otp\\Phone\\PhoneIdentityService;
-use Melipayamak\\Otp\\Phone\\PhoneNumberNormalizer;
-use PHPUnit\\Framework\\TestCase;
+use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
+use Melipayamak\Otp\Phone\PhoneIdentityRepository;
+use Melipayamak\Otp\Phone\PhoneIdentityService;
+use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
+use PHPUnit\Framework\TestCase;
 use WP_Error;
 
 final class FakeLegacyMigrationDatabase {
@@ -50,8 +50,8 @@ final class LegacyPhoneMetadataMigratorTest extends TestCase {
 
 	protected function setUp(): void {
 		melipayamak_otp_test_reset_state();
-		$this->database = new FakeLegacyMigrationDatabase();
-		$repository    = new PhoneIdentityRepository( $this->database );
+		$this->database  = new FakeLegacyMigrationDatabase();
+		$repository     = new PhoneIdentityRepository( $this->database );
 		$service       = new PhoneIdentityService( new PhoneNumberNormalizer(), $repository );
 		$this->migrator = new LegacyPhoneMetadataMigrator( $service, $repository, $this->database );
 	}
