@@ -18,7 +18,11 @@ final class AuthenticationController {
 
 	private const REST_NAMESPACE = 'melipayamak-otp/v1';
 
-	/** @var AuthenticationService */
+	/**
+	 * Shared application service for authentication actions.
+	 *
+	 * @var AuthenticationService
+	 */
 	private $authentication;
 
 	/**
