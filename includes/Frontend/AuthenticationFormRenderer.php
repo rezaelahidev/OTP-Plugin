@@ -141,6 +141,10 @@ final class AuthenticationFormRenderer {
 				'registration_success' => __( 'Your account is ready. You are now signed in.', 'melipayamak-otp' ),
 				'request_error'        => __( 'The request could not be completed. Please try again.', 'melipayamak-otp' ),
 				'field_error'          => __( 'Please check this field.', 'melipayamak-otp' ),
+				'resend_code'          => __( 'Resend code', 'melipayamak-otp' ),
+				'resend_in'            => __( 'Resend in', 'melipayamak-otp' ),
+				'back_to_login'        => __( 'Back to login', 'melipayamak-otp' ),
+				'create_account_cta'   => __( 'New here? Create an account', 'melipayamak-otp' ),
 			)
 		);
 	}
