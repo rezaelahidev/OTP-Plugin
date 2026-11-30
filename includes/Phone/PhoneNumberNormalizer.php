@@ -108,7 +108,7 @@ final class PhoneNumberNormalizer
 
 		if (0 === strpos($value, '00')) {
 			$value = '+' . substr($value, 2);
-		} elseif (1 !== strpos($value, '+') && 1 === preg_match('/^98[0-9]{10}$/D', $value)) {
+		} elseif (false === strpos($value, '+') && 1 === preg_match('/^98[0-9]{10}$/D', $value)) {
 			// Support the common Iranian international form without a plus sign.
 			$value = '+' . $value;
 		}
