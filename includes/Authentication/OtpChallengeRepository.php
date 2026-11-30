@@ -59,7 +59,7 @@ final class OtpChallengeRepository {
 		$phone = $this->database->prepare(
 			'SELECT COUNT(*) FROM ' . $table . ' WHERE phone_hash = %s AND created_at >= %s',
 			$phone_hash,
-			gmdate( 'Y-m-d H:i:s', time() - HOUR_IN_SECONDS )
+			gmdate( 'Y-m-d H:i:s', time() - 3600 )
 		);
 		$ip = $this->database->prepare(
 			'SELECT COUNT(*) FROM ' . $table . ' WHERE ip_hash = %s AND created_at >= %s',
@@ -87,7 +87,7 @@ final class OtpChallengeRepository {
 		$result = $this->database->insert(
 			$this->get_table_name(),
 			$challenge,
-			array( '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
 		);
 
 		return false !== $result;
