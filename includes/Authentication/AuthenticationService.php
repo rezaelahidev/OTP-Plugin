@@ -310,7 +310,10 @@ final class AuthenticationService {
 		}
 
 		foreach ( $custom_fields as $key => $value ) {
-			if ( ! update_user_meta( (int) $user_id, 'melipayamak_otp_field_' . $key, $value ) ) {
+			$meta_key = 'melipayamak_otp_field_' . $key;
+			$updated  = update_user_meta( (int) $user_id, $meta_key, $value );
+
+			if ( false === $updated && get_user_meta( (int) $user_id, $meta_key, true ) !== $value ) {
 				$this->identities->release( (int) $user_id );
 				$this->delete_new_user( (int) $user_id );
 				return $this->generic_failure();
@@ -398,6 +401,9 @@ final class AuthenticationService {
 				}
 			} else {
 				$value = sanitize_text_field( $value );
+				if ( $required && '' === $value ) {
+					return $this->registration_field_error( $key );
+				}
 				if ( strlen( $value ) > 500 ) {
 					return $this->registration_field_error( $key );
 				}

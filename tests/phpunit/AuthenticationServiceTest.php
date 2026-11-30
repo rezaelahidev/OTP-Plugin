@@ -311,4 +311,28 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertArrayNotHasKey( 101, $GLOBALS['otp_test_users'] );
 	}
 
+
+	public function test_required_text_field_is_rechecked_after_sanitization(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$challenge = $this->service->request_otp( '09123456783', '192.0.2.23', 'registration' );
+		$result = $this->service->verify_otp(
+			'09123456783',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'192.0.2.23',
+			'',
+			array( 'display_name' => '<script></script>' )
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'registration_field_invalid', $result->get_error_code() );
+		$this->assertSame( 'custom_fields.display_name', $result->get_error_data()['field'] );
+		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
+	}
+
 }
