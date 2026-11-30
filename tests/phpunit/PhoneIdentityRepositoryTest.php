@@ -19,6 +19,7 @@ final class FakePhoneIdentityDatabase {
 	public $insert_id = 0;
 	public $last_error = '';
 	public $missing_phone_index = false;
+	public $simulate_concurrent_claim = false;
 
 	/**
 	 * Stored fake identity rows.
@@ -73,6 +74,16 @@ final class FakePhoneIdentityDatabase {
 	}
 
 	public function insert( string $table, array $data, array $format = array() ) {
+		if ( $this->simulate_concurrent_claim ) {
+			$this->simulate_concurrent_claim = false;
+			$this->insert_id                  = count( $this->rows ) + 1;
+			$data['id']                       = $this->insert_id;
+			$data['user_id']                 += 1;
+			$this->rows[]                     = (object) $data;
+
+			return false;
+		}
+
 		foreach ( $this->rows as $row ) {
 			if ( $row->user_id === $data['user_id'] || $row->phone_e164 === $data['phone_e164'] ) {
 				$this->last_error = 'Duplicate unique key.';
@@ -236,6 +247,16 @@ final class PhoneIdentityRepositoryTest extends TestCase {
 		$this->assertInstanceOf( WP_Error::class, $duplicate_phone );
 		$this->assertInstanceOf( WP_Error::class, $different_phone );
 		$this->assertSame( 'phone_identity_conflict', $duplicate_phone->get_error_code() );
+	}
+
+	public function test_database_unique_constraint_rejects_a_concurrent_phone_claim(): void {
+		$this->database->simulate_concurrent_claim = true;
+
+		$result = $this->repository->claim_unverified( 10, '+989123456789' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'phone_identity_conflict', $result->get_error_code() );
+		$this->assertSame( 11, $this->repository->find_by_phone( '+989123456789' )->user_id );
 	}
 
 	public function test_only_verified_identities_are_returned_for_authentication_lookup(): void {
