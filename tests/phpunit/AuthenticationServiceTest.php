@@ -283,12 +283,28 @@ final class AuthenticationServiceTest extends TestCase {
 
 		$challenge = $this->service->request_otp( '09123456784', '192.0.2.22', 'login' );
 		$this->assertSame( '', $this->delivery->code );
-		$result = $this->service->verify_otp(
-			'09123456784',
-			$challenge['challenge_id'],
-			$this->delivery->code,
-			'192.0.2.22'
+
+		$id        = str_repeat( 'a', 64 );
+		$code      = '123456';
+		$phone     = '+989123456784';
+		$now       = time();
+		$challenge_repository = new OtpChallengeRepository( $this->database );
+		$challenge_repository->create(
+			array(
+				'id'           => $id,
+				'phone_hash'   => hash_hmac( 'sha256', $phone, wp_salt( 'auth' ) ),
+				'code_hash'    => hash_hmac( 'sha256', $id . ':' . $code, wp_salt( 'secure_auth' ) ),
+				'purpose'      => 'login',
+				'ip_hash'      => hash_hmac( 'sha256', '192.0.2.22', wp_salt( 'auth' ) ),
+				'attempts'     => 0,
+				'expires_at'   => gmdate( 'Y-m-d H:i:s', $now + 300 ),
+				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + 60 ),
+				'consumed_at'  => null,
+				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+			)
 		);
+
+		$result = $this->service->verify_otp( '09123456784', $id, $code, '192.0.2.22' );
 
 		$this->assertInstanceOf( WP_Error::class, $result );
 		$this->assertSame( 'authentication_failed', $result->get_error_code() );
