@@ -56,6 +56,7 @@ final class OtpChallengeRepository {
 	 */
 	public function may_request( string $phone_hash, string $ip_hash, int $cooldown_seconds ): bool {
 		$table = $this->get_table_name();
+		$this->database->query( $this->database->prepare( 'DELETE FROM ' . $table . ' WHERE created_at < %s', gmdate( 'Y-m-d H:i:s', time() - 86400 ) ) );
 		$phone = $this->database->prepare(
 			'SELECT COUNT(*) FROM ' . $table . ' WHERE phone_hash = %s AND created_at >= %s',
 			$phone_hash,
@@ -72,9 +73,15 @@ final class OtpChallengeRepository {
 			gmdate( 'Y-m-d H:i:s', time() - $cooldown_seconds )
 		);
 
-		return (int) $this->database->get_var( $phone ) < 5
-			&& (int) $this->database->get_var( $ip ) < 20
-			&& 0 === (int) $this->database->get_var( $recent );
+		$phone_count = $this->database->get_var( $phone );
+		$ip_count    = $this->database->get_var( $ip );
+		$recent_count = $this->database->get_var( $recent );
+
+		if ( false === $phone_count || null === $phone_count || false === $ip_count || null === $ip_count || false === $recent_count || null === $recent_count ) {
+			return false;
+		}
+
+		return (int) $phone_count < 5 && (int) $ip_count < 20 && 0 === (int) $recent_count;
 	}
 
 	/**
@@ -84,6 +91,14 @@ final class OtpChallengeRepository {
 	 * @return bool
 	 */
 	public function create( array $challenge ): bool {
+		$this->database->query(
+			$this->database->prepare(
+				'UPDATE ' . $this->get_table_name() . ' SET consumed_at = %s WHERE phone_hash = %s AND consumed_at IS NULL',
+				gmdate( 'Y-m-d H:i:s' ),
+				$challenge['phone_hash']
+			)
+		);
+
 		$result = $this->database->insert(
 			$this->get_table_name(),
 			$challenge,
@@ -119,16 +134,18 @@ final class OtpChallengeRepository {
 	 * @return bool
 	 */
 	public function record_failed_attempt( string $id, int $maximum_attempts ): bool {
-		$query = $this->database->prepare(
+		$result = $this->database->query(
+			$this->database->prepare(
 			'UPDATE ' . $this->get_table_name() . ' SET attempts = attempts + 1, consumed_at = IF(attempts + 1 >= %d, %s, consumed_at) WHERE id = %s AND consumed_at IS NULL AND expires_at > %s AND attempts < %d',
 			$maximum_attempts,
 			gmdate( 'Y-m-d H:i:s' ),
 			$id,
 			gmdate( 'Y-m-d H:i:s' ),
 			$maximum_attempts
+			)
 		);
 
-		return false !== $query && 1 === (int) $query;
+		return false !== $result && 1 === (int) $result;
 	}
 
 	/**
@@ -138,14 +155,16 @@ final class OtpChallengeRepository {
 	 * @return bool
 	 */
 	public function consume( string $id ): bool {
-		$query = $this->database->prepare(
+		$result = $this->database->query(
+			$this->database->prepare(
 			'UPDATE ' . $this->get_table_name() . ' SET consumed_at = %s WHERE id = %s AND consumed_at IS NULL AND expires_at > %s',
 			gmdate( 'Y-m-d H:i:s' ),
 			$id,
 			gmdate( 'Y-m-d H:i:s' )
+			)
 		);
 
-		return false !== $query && 1 === (int) $query;
+		return false !== $result && 1 === (int) $result;
 	}
 
 	/**
