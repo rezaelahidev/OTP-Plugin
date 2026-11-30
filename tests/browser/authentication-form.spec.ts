@@ -194,7 +194,10 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		.fill( '09123456789' );
 	await page.getByLabel( 'Display name' ).fill( 'Example User' );
 	await page.getByRole( 'button', { name: 'Create account' } ).click();
-	await page.locator( '[data-auth-panel="registration"]' ).getByLabel( 'Verification code' ).fill( '123456' );
+	await page
+		.locator( '[data-auth-panel="registration"]' )
+		.getByLabel( 'Verification code' )
+		.fill( '123456' );
 	await page.getByRole( 'button', { name: 'Verify code' } ).click();
 
 	await expect( page.getByLabel( 'Display name' ) ).toHaveAttribute(
