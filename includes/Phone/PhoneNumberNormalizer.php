@@ -67,12 +67,16 @@ final class PhoneNumberNormalizer
 	 * @param PhoneNumberUtil|null $phone_number_util Optional parser for tests.
 	 * @param string               $default_region    ISO 3166-1 alpha-2 default region.
 	 */
-	public function __construct(\n\t\t?PhoneNumberUtil $phone_number_util = null,\n\t\tstring $default_region = 'IR'\n\t)
-	{
+	public function __construct(
+		?PhoneNumberUtil $phone_number_util = null,
+		string $default_region = 'IR'
+	) {
 		$default_region = strtoupper($default_region);
 
 		if (1 !== preg_match('/^[A-Z]{2}$/D', $default_region)) {
-			throw new \InvalidArgumentException('The default phone region must be a two-letter ISO region code.');
+			throw new \InvalidArgumentException(
+				'The default phone region must be a two-letter ISO region code.'
+			);
 		}
 
 		$this->phone_number_util = $phone_number_util ?? PhoneNumberUtil::getInstance();
@@ -103,12 +107,18 @@ final class PhoneNumberNormalizer
 		$value = preg_replace('/[\s\p{Z}().-]+/u', '', $value);
 
 		if (! is_string($value) || 1 !== preg_match('/^\+?[0-9]+$/D', $value)) {
-			return new WP_Error(\n\t\t\t\t'invalid_phone_number',\n\t\t\t\t'Enter a valid phone number without extensions or letters.'\n\t\t\t);
+			return new WP_Error(
+				'invalid_phone_number',
+				'Enter a valid phone number without extensions or letters.'
+			);
 		}
 
 		if (0 === strpos($value, '00')) {
 			$value = '+' . substr($value, 2);
-		} elseif (false === strpos($value, '+') && 1 === preg_match('/^98[0-9]{10}$/D', $value)) {
+		} elseif (
+			false === strpos($value, '+')
+			&& 1 === preg_match('/^98[0-9]{10}$/D', $value)
+		) {
 			// Support the common Iranian international form without a plus sign.
 			$value = '+' . $value;
 		}
