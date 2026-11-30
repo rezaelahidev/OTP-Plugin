@@ -109,7 +109,7 @@ final class AuthenticationService {
 
 		try {
 			$sent = $this->delivery->deliver( $phone_e164, $code );
-		} catch ( \\Throwable $exception ) {
+		} catch ( \Throwable $exception ) {
 			$sent = new WP_Error( 'otp_delivery_failed', 'The OTP transport failed.' );
 		}
 		if ( is_wp_error( $sent ) || true !== $sent ) {
