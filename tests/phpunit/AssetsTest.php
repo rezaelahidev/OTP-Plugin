@@ -69,6 +69,7 @@ final class AssetsTest extends TestCase {
 
 		$this->assertSame( array(), $GLOBALS['otp_test_scripts'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_styles'] );
+		$this->assertFalse( $GLOBALS['otp_test_media_enqueued'] );
 	}
 
 	public function test_enqueue_requires_manage_options_capability(): void {
@@ -82,6 +83,7 @@ final class AssetsTest extends TestCase {
 
 		$this->assertSame( array(), $GLOBALS['otp_test_scripts'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_styles'] );
+		$this->assertFalse( $GLOBALS['otp_test_media_enqueued'] );
 	}
 
 	public function test_enqueue_loads_plugin_assets_on_its_admin_page(): void {
@@ -89,6 +91,7 @@ final class AssetsTest extends TestCase {
 
 		$assets->enqueue( 'toplevel_page_melipayamak-otp' );
 
+		$this->assertTrue( $GLOBALS['otp_test_media_enqueued'] );
 		$this->assertSame( 'melipayamak-otp-admin', $GLOBALS['otp_test_scripts'][0][0] );
 		$this->assertSame( array( 'wp-element' ), $GLOBALS['otp_test_scripts'][0][2] );
 		$this->assertSame( 'asset-version', $GLOBALS['otp_test_scripts'][0][3] );
@@ -117,4 +120,14 @@ final class AssetsTest extends TestCase {
 		$this->assertStringNotContainsString( 'synthetic-private-user', serialize( $localized_data ) );
 		$this->assertStringNotContainsString( 'synthetic-private-password', serialize( $localized_data ) );
 	}
+
+	public function test_media_library_is_not_enqueued_when_built_admin_assets_are_missing(): void {
+		$assets = new Assets( sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'otp-plugin-missing-assets' . DIRECTORY_SEPARATOR, 'https://example.test/plugin/' );
+
+		$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+
+		$this->assertFalse( $GLOBALS['otp_test_media_enqueued'] );
+		$this->assertSame( array(), $GLOBALS['otp_test_scripts'] );
+	}
+
 }

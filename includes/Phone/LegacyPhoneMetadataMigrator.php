@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Melipayamak\Otp\Phone;
 
 use WP_Error;
+use Melipayamak\Otp\Logging\PrivacySafeLogger;
 
 /**
  * Two-phase legacy phone migration.
@@ -52,17 +53,26 @@ final class LegacyPhoneMetadataMigrator {
 	private $database;
 
 	/**
+	 * Privacy-conscious operational logger.
+	 *
+	 * @var PrivacySafeLogger
+	 */
+	private $logger;
+
+	/**
 	 * Creates the migrator.
 	 *
 	 * @param PhoneIdentityService    $identity_service    Shared identity service.
 	 * @param PhoneIdentityRepository $identity_repository Identity repository.
 	 * @param object|null             $database            Optional wpdb-compatible connection.
+	 * @param PrivacySafeLogger|null  $logger              Optional privacy-safe logger.
 	 * @throws \InvalidArgumentException When no database connection is available.
 	 */
 	public function __construct(
 		PhoneIdentityService $identity_service,
 		PhoneIdentityRepository $identity_repository,
-		$database = null
+		$database = null,
+		?PrivacySafeLogger $logger = null
 	) {
 		if ( null === $database ) {
 			global $wpdb;
@@ -76,6 +86,7 @@ final class LegacyPhoneMetadataMigrator {
 		$this->identity_service    = $identity_service;
 		$this->identity_repository = $identity_repository;
 		$this->database            = $database;
+		$this->logger              = $logger instanceof PrivacySafeLogger ? $logger : new PrivacySafeLogger();
 	}
 
 	/**
@@ -363,6 +374,25 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		update_option( self::STATE_OPTION, $state, false );
+
+		if ( 0 < $counts['duplicate'] || 0 < $counts['identity_conflict'] ) {
+			$this->logger->log(
+				'phone_migration.conflict',
+				array(
+					'component' => 'migration',
+					'reason'    => 0 < $counts['duplicate'] ? 'duplicate_phone' : 'identity_conflict',
+					'count'     => $counts['duplicate'] + $counts['identity_conflict'],
+				)
+			);
+		}
+		$this->logger->log(
+			'phone_migration.batch_completed',
+			array(
+				'component' => 'migration',
+				'status'    => $state['status'],
+				'count'     => $counts['migrated'],
+			)
+		);
 
 		return array(
 			'status'      => $state['status'],

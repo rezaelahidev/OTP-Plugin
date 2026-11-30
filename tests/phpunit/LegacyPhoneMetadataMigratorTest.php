@@ -12,6 +12,7 @@ namespace Melipayamak\Otp\Tests;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
+use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
 use PHPUnit\Framework\TestCase;
 use WP_Error;
@@ -306,6 +307,9 @@ final class LegacyPhoneMetadataMigratorTest extends TestCase {
 	}
 
 	public function test_migration_detects_cross_batch_duplicates_and_requires_review_before_retry(): void {
+		$settings = Settings::defaults();
+		$settings['logs']['error_reports_enabled'] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$GLOBALS['otp_test_user_meta'] = array(
 			1 => array( 'billing_phone' => array( '09123456789' ) ),
 			2 => array( 'phone' => array( '+989123456789' ) ),
@@ -328,6 +332,17 @@ final class LegacyPhoneMetadataMigratorTest extends TestCase {
 		$this->assertNull( $this->repository->find_verified_by_phone( '+989123456788' ) );
 		$review_summary = $this->migrator->get_summary();
 		$this->assertSame( 2, $review_summary['counts']['duplicate'] );
+		$log_events = array_values(
+			array_filter(
+				$GLOBALS['otp_test_fired_actions'],
+				static function ( array $action ): bool {
+					return 'melipayamak_otp_log_event' === $action[0];
+				}
+			)
+		);
+		$this->assertNotEmpty( $log_events );
+		$this->assertSame( 'phone_migration.conflict', $log_events[0][1][0] );
+		$this->assertStringNotContainsString( '09123456789', serialize( $log_events ) );
 
 		$GLOBALS['otp_test_user_meta'][1]['billing_phone'] = array( '09123456787' );
 		$this->assertSame( 'eligible', $this->migrator->retry_candidate( 1 )['status'] );

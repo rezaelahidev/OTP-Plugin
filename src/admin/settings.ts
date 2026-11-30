@@ -1,467 +1,529 @@
-import { __ } from "@wordpress/i18n";
+import { __ } from '@wordpress/i18n';
 
 export type SenderMode =
-  | "unconfigured"
-  | "specific"
-  | "service"
-  | "smart"
-  | "voice";
+	| 'unconfigured'
+	| 'specific'
+	| 'service'
+	| 'smart'
+	| 'voice';
 
-export type CredentialProfile = "legacy_webservice" | "console_rest";
+export type CredentialProfile = 'legacy_webservice' | 'console_rest';
+
+export type AuthModel = 'unconfigured' | CredentialProfile;
 
 export type CustomFieldType =
-  | "text"
-  | "email"
-  | "phone"
-  | "select"
-  | "checkbox";
+	| 'text'
+	| 'email'
+	| 'phone'
+	| 'select'
+	| 'checkbox';
 
 export interface CustomFieldSetting {
-  label: string;
-  key: string;
-  type: CustomFieldType;
-  required: boolean;
-  options: string[];
+	label: string;
+	key: string;
+	type: CustomFieldType;
+	required: boolean;
+	options: string[];
 }
 
 export interface CredentialUpdates {
-  legacy_webservice: {
-    username: string;
-    password: string;
-  };
-  console_rest: {
-    auth_token: string;
-  };
+	legacy_webservice: {
+		username: string;
+		password: string;
+	};
+	console_rest: {
+		auth_token: string;
+	};
 }
 
 export interface ClearCredentialProfiles {
-  legacy_webservice: boolean;
-  console_rest: boolean;
+	legacy_webservice: boolean;
+	console_rest: boolean;
 }
 
 export interface OtpSettings {
-  schema_version: 1;
-  general: {
-    send_voice_logic: boolean;
-    smart_sms_logic: boolean;
-  };
-  credentials: {
-    legacy_webservice: {
-      username_configured: boolean;
-      password_configured: boolean;
-    };
-    console_rest: {
-      auth_token_configured: boolean;
-    };
-  };
-  login_register: {
-    template_id: string;
+	schema_version: 1;
+	general: {
+		send_voice_logic: boolean;
+		smart_sms_logic: boolean;
+	};
+	credentials: {
+		auth_model: AuthModel;
+		legacy_webservice: {
+			username_configured: boolean;
+			password_configured: boolean;
+		};
+		console_rest: {
+			auth_token_configured: boolean;
+		};
+	};
+	login_register: {
+		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi';
 		verification_mode: 'otp' | 'password' | 'both';
 		registration_enabled: boolean;
-    line_number: string;
-    login_path_enabled: boolean;
-    login_path: string;
-    default_role: string;
-    max_failed_attempts: number;
-    lockout_minutes: number;
-    fallback_bale_enabled: boolean;
-    fallback_voice_enabled: boolean;
-  };
-  otp: {
-    length: number;
-    expiry_seconds: number;
-    resend_delay_seconds: number;
-    sender_mode: SenderMode;
-    sender_line: string;
-    smart_backup_lines: [string, string, string];
-  };
-  styles: {
-    logo_enabled: boolean;
-    copyright_enabled: boolean;
-    variation: "standard" | "compact" | "minimal";
-  };
-  woocommerce: {
-    checkout_enabled: boolean;
-    billing_phone_compatibility: boolean;
-    force_login_before_checkout: boolean;
-  };
-  logs: {
-    error_reports_enabled: boolean;
-  };
-  advanced: {
-    custom_fields: CustomFieldSetting[];
-    webhook_enabled: boolean;
-    webhook_url: string;
-    redirect_page_id: number;
-  };
+		line_number: string;
+		login_path_enabled: boolean;
+		login_path: string;
+		default_role: string;
+		max_failed_attempts: number;
+		lockout_minutes: number;
+		fallback_bale_enabled: boolean;
+		fallback_voice_enabled: boolean;
+	};
+	otp: {
+		length: number;
+		expiry_seconds: number;
+		resend_delay_seconds: number;
+		sender_mode: SenderMode;
+		sender_line: string;
+		smart_backup_lines: [ string, string, string ];
+	};
+	styles: {
+		logo_enabled: boolean;
+		logo_attachment_id: number;
+		copyright_enabled: boolean;
+		copyright_text: string;
+		variation: 'standard' | 'compact' | 'minimal';
+	};
+	woocommerce: {
+		checkout_enabled: boolean;
+		billing_phone_compatibility: boolean;
+		force_login_before_checkout: boolean;
+	};
+	logs: {
+		error_reports_enabled: boolean;
+	};
+	advanced: {
+		custom_fields: CustomFieldSetting[];
+		webhook_enabled: boolean;
+		webhook_url: string;
+		redirect_page_id: number;
+	};
 }
 
 export interface AdminBootstrap {
-  settings: OtpSettings;
-  saveUrl: string;
-  nonce: string;
-  credentialsSaveAllowed: boolean;
-  roleOptions?: Array<{ value: string; label: string }>;
-  pageOptions?: Array<{ value: string | number; label: string }>;
+	settings: OtpSettings;
+	saveUrl: string;
+	nonce: string;
+	credentialsSaveAllowed: boolean;
+	roleOptions?: Array< { value: string; label: string } >;
+	pageOptions?: Array< { value: string | number; label: string } >;
 }
 
 export interface AdminOption {
-  value: string;
-  label: string;
+	value: string;
+	label: string;
 }
 
 declare global {
-  interface Window {
-    melipayamakOtpAdmin?: {
-      bootstrap: AdminBootstrap;
-    };
-  }
+	interface Window {
+		melipayamakOtpAdmin?: {
+			bootstrap: AdminBootstrap;
+		};
+	}
 }
 
 export const DEFAULT_SETTINGS: OtpSettings = {
-  schema_version: 1,
-  general: {
-    send_voice_logic: false,
-    smart_sms_logic: false,
-  },
-  credentials: {
-    legacy_webservice: {
-      username_configured: false,
-      password_configured: false,
-    },
-    console_rest: {
-      auth_token_configured: false,
-    },
-  },
-  login_register: {
-    template_id: "",
+	schema_version: 1,
+	general: {
+		send_voice_logic: false,
+		smart_sms_logic: false,
+	},
+	credentials: {
+		auth_model: 'unconfigured',
+		legacy_webservice: {
+			username_configured: false,
+			password_configured: false,
+		},
+		console_rest: {
+			auth_token_configured: false,
+		},
+	},
+	login_register: {
+		template_id: 'basic',
 		verification_mode: 'otp',
 		registration_enabled: true,
-    line_number: "",
-    login_path_enabled: false,
-    login_path: "",
-    default_role: "subscriber",
-    max_failed_attempts: 5,
-    lockout_minutes: 15,
-    fallback_bale_enabled: false,
-    fallback_voice_enabled: false,
-  },
-  otp: {
-    length: 6,
-    expiry_seconds: 300,
-    resend_delay_seconds: 60,
-    sender_mode: "unconfigured",
-    sender_line: "",
-    smart_backup_lines: ["", "", ""],
-  },
-  styles: {
-    logo_enabled: true,
-    copyright_enabled: true,
-    variation: "standard",
-  },
-  woocommerce: {
-    checkout_enabled: false,
-    billing_phone_compatibility: false,
-    force_login_before_checkout: false,
-  },
-  logs: {
-    error_reports_enabled: false,
-  },
-  advanced: {
-    custom_fields: [],
-    webhook_enabled: false,
-    webhook_url: "",
-    redirect_page_id: 0,
-  },
+		line_number: '',
+		login_path_enabled: false,
+		login_path: '',
+		default_role: 'subscriber',
+		max_failed_attempts: 5,
+		lockout_minutes: 15,
+		fallback_bale_enabled: false,
+		fallback_voice_enabled: false,
+	},
+	otp: {
+		length: 6,
+		expiry_seconds: 300,
+		resend_delay_seconds: 60,
+		sender_mode: 'unconfigured',
+		sender_line: '',
+		smart_backup_lines: [ '', '', '' ],
+	},
+	styles: {
+		logo_enabled: true,
+		logo_attachment_id: 0,
+		copyright_enabled: true,
+		copyright_text: 'Powered by MeliPayamak',
+		variation: 'standard',
+	},
+	woocommerce: {
+		checkout_enabled: false,
+		billing_phone_compatibility: false,
+		force_login_before_checkout: false,
+	},
+	logs: {
+		error_reports_enabled: false,
+	},
+	advanced: {
+		custom_fields: [],
+		webhook_enabled: false,
+		webhook_url: '',
+		redirect_page_id: 0,
+	},
 };
 
-export function cloneSettings(settings: OtpSettings): OtpSettings {
-  return {
-    ...settings,
-    general: { ...settings.general },
-    credentials: {
-      ...settings.credentials,
-      legacy_webservice: {
-        ...settings.credentials.legacy_webservice,
-      },
-      console_rest: { ...settings.credentials.console_rest },
-    },
-    login_register: { ...settings.login_register },
-    otp: {
-      ...settings.otp,
-      smart_backup_lines: [...settings.otp.smart_backup_lines] as [
-        string,
-        string,
-        string,
-      ],
-    },
-    styles: { ...settings.styles },
-    woocommerce: { ...settings.woocommerce },
-    logs: { ...settings.logs },
-    advanced: {
-      ...settings.advanced,
-      custom_fields: settings.advanced.custom_fields.map((field) => ({
-        ...field,
-        options: [...field.options],
-      })),
-    },
-  };
+export function cloneSettings( settings: OtpSettings ): OtpSettings {
+	return {
+		...settings,
+		general: { ...settings.general },
+		credentials: {
+			...settings.credentials,
+			legacy_webservice: {
+				...settings.credentials.legacy_webservice,
+			},
+			console_rest: { ...settings.credentials.console_rest },
+		},
+		login_register: { ...settings.login_register },
+		otp: {
+			...settings.otp,
+			smart_backup_lines: [ ...settings.otp.smart_backup_lines ] as [
+				string,
+				string,
+				string,
+			],
+		},
+		styles: { ...settings.styles },
+		woocommerce: { ...settings.woocommerce },
+		logs: { ...settings.logs },
+		advanced: {
+			...settings.advanced,
+			custom_fields: settings.advanced.custom_fields.map( ( field ) => ( {
+				...field,
+				options: [ ...field.options ],
+			} ) ),
+		},
+	};
 }
 
-function stableValue(value: unknown): unknown {
-  if (Array.isArray(value)) {
-    return value.map(stableValue);
-  }
+function stableValue( value: unknown ): unknown {
+	if ( Array.isArray( value ) ) {
+		return value.map( stableValue );
+	}
 
-  if (value && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, entry]) => [key, stableValue(entry)]),
-    );
-  }
+	if ( value && typeof value === 'object' ) {
+		return Object.fromEntries(
+			Object.entries( value )
+				.sort( ( [ left ], [ right ] ) => left.localeCompare( right ) )
+				.map( ( [ key, entry ] ) => [ key, stableValue( entry ) ] )
+		);
+	}
 
-  return value;
+	return value;
 }
 
-export function settingsEqual(left: OtpSettings, right: OtpSettings): boolean {
-  return (
-    JSON.stringify(stableValue(left)) === JSON.stringify(stableValue(right))
-  );
+export function settingsEqual(
+	left: OtpSettings,
+	right: OtpSettings
+): boolean {
+	return (
+		JSON.stringify( stableValue( left ) ) ===
+		JSON.stringify( stableValue( right ) )
+	);
 }
 
 export function resetSettingsTab(
-  draft: OtpSettings,
-  tabId: string,
+	draft: OtpSettings,
+	tabId: string
 ): OtpSettings {
-  const next = cloneSettings(draft);
-  const defaults = DEFAULT_SETTINGS;
+	const next = cloneSettings( draft );
+	const defaults = DEFAULT_SETTINGS;
 
-  switch (tabId) {
-    case "general":
-      next.general = { ...defaults.general };
-      next.credentials = {
-        legacy_webservice: {
-          ...next.credentials.legacy_webservice,
-        },
-        console_rest: {
-          ...next.credentials.console_rest,
-        },
-      };
-      next.otp.sender_mode = defaults.otp.sender_mode;
-      next.otp.sender_line = defaults.otp.sender_line;
-      next.otp.smart_backup_lines = [...defaults.otp.smart_backup_lines];
-      break;
-    case "login-register":
-      next.login_register = { ...defaults.login_register };
-      break;
-    case "otp-settings":
-      next.otp = cloneSettings(defaults).otp;
-      break;
-    case "styles":
-      next.styles = { ...defaults.styles };
-      break;
-    case "woocommerce":
-      next.woocommerce = { ...defaults.woocommerce };
-      break;
-    case "logs":
-      next.logs = { ...defaults.logs };
-      break;
-    case "advanced":
-      next.advanced = {
-        ...defaults.advanced,
-        custom_fields: [],
-      };
-      break;
-    default:
-      break;
-  }
+	switch ( tabId ) {
+		case 'general':
+			next.general = { ...defaults.general };
+			next.credentials = {
+				auth_model: defaults.credentials.auth_model,
+				legacy_webservice: {
+					...next.credentials.legacy_webservice,
+				},
+				console_rest: {
+					...next.credentials.console_rest,
+				},
+			};
+			next.otp.sender_mode = defaults.otp.sender_mode;
+			next.otp.sender_line = defaults.otp.sender_line;
+			next.otp.smart_backup_lines = [
+				...defaults.otp.smart_backup_lines,
+			];
+			break;
+		case 'login-register':
+			next.login_register = { ...defaults.login_register };
+			break;
+		case 'otp-settings':
+			next.otp = cloneSettings( defaults ).otp;
+			break;
+		case 'styles':
+			next.styles = { ...defaults.styles };
+			break;
+		case 'woocommerce':
+			next.woocommerce = { ...defaults.woocommerce };
+			break;
+		case 'logs':
+			next.logs = { ...defaults.logs };
+			break;
+		case 'advanced':
+			next.advanced = {
+				...defaults.advanced,
+				custom_fields: [],
+			};
+			break;
+		default:
+			break;
+	}
 
-  return next;
+	return next;
 }
 
-export function isOtpSettings(value: unknown): value is OtpSettings {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
+export function isOtpSettings( value: unknown ): value is OtpSettings {
+	if ( ! value || typeof value !== 'object' ) {
+		return false;
+	}
 
-  const settings = value as Partial<OtpSettings>;
-  const isRecord = (candidate: unknown): candidate is Record<string, unknown> =>
-    Boolean(
-      candidate && typeof candidate === "object" && !Array.isArray(candidate),
-    );
-  const isBoolean = (candidate: unknown) => typeof candidate === "boolean";
-  const isString = (candidate: unknown) => typeof candidate === "string";
-  const isNumber = (candidate: unknown) =>
-    typeof candidate === "number" && Number.isFinite(candidate);
+	const settings = value as Partial< OtpSettings >;
+	const isRecord = (
+		candidate: unknown
+	): candidate is Record< string, unknown > =>
+		Boolean(
+			candidate &&
+				typeof candidate === 'object' &&
+				! Array.isArray( candidate )
+		);
+	const isBoolean = ( candidate: unknown ) => typeof candidate === 'boolean';
+	const isString = ( candidate: unknown ) => typeof candidate === 'string';
+	const isNumber = ( candidate: unknown ) =>
+		typeof candidate === 'number' && Number.isFinite( candidate );
 
-  return (
-    settings.schema_version === 1 &&
-    isRecord(settings.general) &&
-    isBoolean(settings.general.send_voice_logic) &&
-    isBoolean(settings.general.smart_sms_logic) &&
-    isRecord(settings.credentials) &&
-    isRecord(settings.credentials.legacy_webservice) &&
-    isBoolean(settings.credentials.legacy_webservice.username_configured) &&
-    isBoolean(settings.credentials.legacy_webservice.password_configured) &&
-    isRecord(settings.credentials.console_rest) &&
-    isBoolean(settings.credentials.console_rest.auth_token_configured) &&
-    isRecord(settings.login_register) &&
-    isString(settings.login_register.template_id) &&
+	return (
+		settings.schema_version === 1 &&
+		isRecord( settings.general ) &&
+		isBoolean( settings.general.send_voice_logic ) &&
+		isBoolean( settings.general.smart_sms_logic ) &&
+		isRecord( settings.credentials ) &&
+		isRecord( settings.credentials.legacy_webservice ) &&
+		isBoolean(
+			settings.credentials.legacy_webservice.username_configured
+		) &&
+		isBoolean(
+			settings.credentials.legacy_webservice.password_configured
+		) &&
+		isRecord( settings.credentials.console_rest ) &&
+		isBoolean( settings.credentials.console_rest.auth_token_configured ) &&
+		isRecord( settings.login_register ) &&
+		isString( settings.login_register.template_id ) &&
+		[ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
+			settings.login_register.template_id
+		) &&
 		typeof settings.login_register.verification_mode === 'string' &&
 		[ 'otp', 'password', 'both' ].includes(
 			settings.login_register.verification_mode
 		) &&
 		isBoolean( settings.login_register.registration_enabled ) &&
-    isString(settings.login_register.line_number) &&
-    isBoolean(settings.login_register.login_path_enabled) &&
-    isString(settings.login_register.login_path) &&
-    isString(settings.login_register.default_role) &&
-    isNumber(settings.login_register.max_failed_attempts) &&
-    isNumber(settings.login_register.lockout_minutes) &&
-    isBoolean(settings.login_register.fallback_bale_enabled) &&
-    isBoolean(settings.login_register.fallback_voice_enabled) &&
-    isRecord(settings.otp) &&
-    isNumber(settings.otp.length) &&
-    isNumber(settings.otp.expiry_seconds) &&
-    isNumber(settings.otp.resend_delay_seconds) &&
-    typeof settings.otp.sender_mode === "string" &&
-    ["unconfigured", "specific", "service", "smart", "voice"].includes(
-      settings.otp.sender_mode,
-    ) &&
-    isString(settings.otp.sender_line) &&
-    Array.isArray(settings.otp.smart_backup_lines) &&
-    settings.otp.smart_backup_lines.length === 3 &&
-    settings.otp.smart_backup_lines.every(isString) &&
-    isRecord(settings.styles) &&
-    isBoolean(settings.styles.logo_enabled) &&
-    isBoolean(settings.styles.copyright_enabled) &&
-    typeof settings.styles.variation === "string" &&
-    ["standard", "compact", "minimal"].includes(settings.styles.variation) &&
-    isRecord(settings.woocommerce) &&
-    isBoolean(settings.woocommerce.checkout_enabled) &&
-    isBoolean(settings.woocommerce.billing_phone_compatibility) &&
-    isBoolean(settings.woocommerce.force_login_before_checkout) &&
-    isRecord(settings.logs) &&
-    isBoolean(settings.logs.error_reports_enabled) &&
-    isRecord(settings.advanced) &&
-    Array.isArray(settings.advanced.custom_fields) &&
-    settings.advanced.custom_fields.every(
-      (field) =>
-        isRecord(field) &&
-        isString(field.label) &&
-        isString(field.key) &&
-        typeof field.type === "string" &&
-        ["text", "email", "phone", "select", "checkbox"].includes(field.type) &&
-        isBoolean(field.required) &&
-        Array.isArray(field.options) &&
-        field.options.every(isString),
-    ) &&
-    isBoolean(settings.advanced.webhook_enabled) &&
-    isString(settings.advanced.webhook_url) &&
-    isNumber(settings.advanced.redirect_page_id)
-  );
+		isString( settings.login_register.line_number ) &&
+		isBoolean( settings.login_register.login_path_enabled ) &&
+		isString( settings.login_register.login_path ) &&
+		isString( settings.login_register.default_role ) &&
+		isNumber( settings.login_register.max_failed_attempts ) &&
+		isNumber( settings.login_register.lockout_minutes ) &&
+		isBoolean( settings.login_register.fallback_bale_enabled ) &&
+		isBoolean( settings.login_register.fallback_voice_enabled ) &&
+		isRecord( settings.otp ) &&
+		isNumber( settings.otp.length ) &&
+		isNumber( settings.otp.expiry_seconds ) &&
+		isNumber( settings.otp.resend_delay_seconds ) &&
+		typeof settings.otp.sender_mode === 'string' &&
+		[ 'unconfigured', 'specific', 'service', 'smart', 'voice' ].includes(
+			settings.otp.sender_mode
+		) &&
+		isString( settings.otp.sender_line ) &&
+		Array.isArray( settings.otp.smart_backup_lines ) &&
+		settings.otp.smart_backup_lines.length === 3 &&
+		settings.otp.smart_backup_lines.every( isString ) &&
+		isRecord( settings.styles ) &&
+		isBoolean( settings.styles.logo_enabled ) &&
+		isNumber( settings.styles.logo_attachment_id ) &&
+		Number.isInteger( settings.styles.logo_attachment_id ) &&
+		settings.styles.logo_attachment_id >= 0 &&
+		isBoolean( settings.styles.copyright_enabled ) &&
+		isString( settings.styles.copyright_text ) &&
+		typeof settings.styles.variation === 'string' &&
+		[ 'standard', 'compact', 'minimal' ].includes(
+			settings.styles.variation
+		) &&
+		isRecord( settings.woocommerce ) &&
+		isBoolean( settings.woocommerce.checkout_enabled ) &&
+		isBoolean( settings.woocommerce.billing_phone_compatibility ) &&
+		isBoolean( settings.woocommerce.force_login_before_checkout ) &&
+		isRecord( settings.logs ) &&
+		isBoolean( settings.logs.error_reports_enabled ) &&
+		isRecord( settings.advanced ) &&
+		Array.isArray( settings.advanced.custom_fields ) &&
+		settings.advanced.custom_fields.every(
+			( field ) =>
+				isRecord( field ) &&
+				isString( field.label ) &&
+				isString( field.key ) &&
+				typeof field.type === 'string' &&
+				[ 'text', 'email', 'phone', 'select', 'checkbox' ].includes(
+					field.type
+				) &&
+				isBoolean( field.required ) &&
+				Array.isArray( field.options ) &&
+				field.options.every( isString )
+		) &&
+		isBoolean( settings.advanced.webhook_enabled ) &&
+		isString( settings.advanced.webhook_url ) &&
+		isNumber( settings.advanced.redirect_page_id )
+	);
 }
 
 export function validateSettings(
-  settings: OtpSettings,
-): Record<string, string> {
-  const errors: Record<string, string> = {};
-  const checkInteger = (
-    path: string,
-    value: number,
-    min: number,
-    max: number,
-  ) => {
-    if (!Number.isInteger(value) || value < min || value > max) {
-      errors[path] = __(
-        "Enter a whole number within the allowed range.",
-        "melipayamak-otp",
-      );
-    }
-  };
+	settings: OtpSettings
+): Record< string, string > {
+	const errors: Record< string, string > = {};
+	const checkInteger = (
+		path: string,
+		value: number,
+		min: number,
+		max: number
+	) => {
+		if ( ! Number.isInteger( value ) || value < min || value > max ) {
+			errors[ path ] = __(
+				'Enter a whole number within the allowed range.',
+				'melipayamak-otp'
+			);
+		}
+	};
 
-  checkInteger("otp.length", settings.otp.length, 4, 8);
-  checkInteger("otp.expiry_seconds", settings.otp.expiry_seconds, 30, 3600);
-  checkInteger(
-    "otp.resend_delay_seconds",
-    settings.otp.resend_delay_seconds,
-    1,
-    600,
-  );
-  checkInteger(
-    "login_register.max_failed_attempts",
-    settings.login_register.max_failed_attempts,
-    1,
-    20,
-  );
-  checkInteger(
-    "login_register.lockout_minutes",
-    settings.login_register.lockout_minutes,
-    1,
-    1440,
-  );
+	checkInteger( 'otp.length', settings.otp.length, 4, 8 );
+	checkInteger( 'otp.expiry_seconds', settings.otp.expiry_seconds, 30, 3600 );
+	checkInteger(
+		'otp.resend_delay_seconds',
+		settings.otp.resend_delay_seconds,
+		1,
+		600
+	);
+	checkInteger(
+		'login_register.max_failed_attempts',
+		settings.login_register.max_failed_attempts,
+		1,
+		20
+	);
+	checkInteger(
+		'login_register.lockout_minutes',
+		settings.login_register.lockout_minutes,
+		1,
+		1440
+	);
 
-  if (settings.login_register.default_role === "administrator") {
-    errors["login_register.default_role"] = __(
-      "Administrator cannot be used as the automatic registration role.",
-      "melipayamak-otp",
-    );
-  }
+	if ( settings.login_register.default_role === 'administrator' ) {
+		errors[ 'login_register.default_role' ] = __(
+			'Administrator cannot be used as the automatic registration role.',
+			'melipayamak-otp'
+		);
+	}
 
-  if (settings.advanced.custom_fields.length > 20) {
-    errors["advanced.custom_fields"] = __(
-      "Remove custom fields until there are no more than 20.",
-      "melipayamak-otp",
-    );
-  }
+	if ( settings.advanced.custom_fields.length > 20 ) {
+		errors[ 'advanced.custom_fields' ] = __(
+			'Remove custom fields until there are no more than 20.',
+			'melipayamak-otp'
+		);
+	}
 
-  const seenKeys = new Set<string>();
-  settings.advanced.custom_fields.forEach((field, index) => {
-    const prefix = `advanced.custom_fields.${index}`;
-    if (!field.label.trim()) {
-      errors[`${prefix}.label`] = __(
-        "Enter a label for this custom field.",
-        "melipayamak-otp",
-      );
-    }
-    if (!/^[a-z][a-z0-9_]*$/.test(field.key)) {
-      errors[`${prefix}.key`] = __(
-        "Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores.",
-        "melipayamak-otp",
-      );
-    } else if (seenKeys.has(field.key)) {
-      errors[`${prefix}.key`] = __(
-        "Each custom field key must be unique.",
-        "melipayamak-otp",
-      );
-    }
-    seenKeys.add(field.key);
+	if (
+		! [ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
+			settings.login_register.template_id
+		)
+	) {
+		errors[ 'login_register.template_id' ] = __(
+			'Choose one of the available authentication templates.',
+			'melipayamak-otp'
+		);
+	}
 
-    if (field.type === "select") {
-      if (field.options.length > 50) {
-        errors[`${prefix}.options`] = __(
-          "A select field can have no more than 50 choices.",
-          "melipayamak-otp",
-        );
-      } else if (field.options.some((option) => !option.trim())) {
-        errors[`${prefix}.options`] = __(
-          "Enter a value for every select choice.",
-          "melipayamak-otp",
-        );
-      }
-    }
-  });
+	if (
+		! Number.isInteger( settings.styles.logo_attachment_id ) ||
+		settings.styles.logo_attachment_id < 0
+	) {
+		errors[ 'styles.logo_attachment_id' ] = __(
+			'Choose a valid image from the media library.',
+			'melipayamak-otp'
+		);
+	}
 
-  if (
-    !Number.isInteger(settings.advanced.redirect_page_id) ||
-    settings.advanced.redirect_page_id < 0
-  ) {
-    errors["advanced.redirect_page_id"] = __(
-      "Choose a valid local page destination.",
-      "melipayamak-otp",
-    );
-  }
+	if ( settings.styles.copyright_text.length > 250 ) {
+		errors[ 'styles.copyright_text' ] = __(
+			'Keep copyright text within 250 characters.',
+			'melipayamak-otp'
+		);
+	}
 
-  return errors;
+	const seenKeys = new Set< string >();
+	settings.advanced.custom_fields.forEach( ( field, index ) => {
+		const prefix = `advanced.custom_fields.${ index }`;
+		if ( ! field.label.trim() ) {
+			errors[ `${ prefix }.label` ] = __(
+				'Enter a label for this custom field.',
+				'melipayamak-otp'
+			);
+		}
+		if ( ! /^[a-z][a-z0-9_]*$/.test( field.key ) ) {
+			errors[ `${ prefix }.key` ] = __(
+				'Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores.',
+				'melipayamak-otp'
+			);
+		} else if ( seenKeys.has( field.key ) ) {
+			errors[ `${ prefix }.key` ] = __(
+				'Each custom field key must be unique.',
+				'melipayamak-otp'
+			);
+		}
+		seenKeys.add( field.key );
+
+		if ( field.type === 'select' ) {
+			if ( field.options.length > 50 ) {
+				errors[ `${ prefix }.options` ] = __(
+					'A select field can have no more than 50 choices.',
+					'melipayamak-otp'
+				);
+			} else if ( field.options.some( ( option ) => ! option.trim() ) ) {
+				errors[ `${ prefix }.options` ] = __(
+					'Enter a value for every select choice.',
+					'melipayamak-otp'
+				);
+			}
+		}
+	} );
+
+	if (
+		! Number.isInteger( settings.advanced.redirect_page_id ) ||
+		settings.advanced.redirect_page_id < 0
+	) {
+		errors[ 'advanced.redirect_page_id' ] = __(
+			'Choose a valid local page destination.',
+			'melipayamak-otp'
+		);
+	}
+
+	return errors;
 }

@@ -159,9 +159,25 @@
 	box-shadow: 0 0 0 3px var(--otp-brand-100);
 }
 
-.otp-tab-panel .components-tab-panel__tabs { display: flex; flex-wrap: wrap; margin-bottom: var(--otp-space-7); }
-.otp-tab-panel .components-tab-panel__tabs button { border: 0; border-bottom: 2px solid var(--otp-neutral-200); padding: 12px 25px; background: transparent; color: var(--otp-neutral-400); cursor: pointer; }
-.otp-tab-panel .components-tab-panel__tabs button.active-tab { border-bottom-color: var(--otp-brand-500); color: var(--otp-brand-500); }
+.otp-tab-panel .components-tab-panel__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	margin-bottom: var(--otp-space-7);
+}
+
+.otp-tab-panel .components-tab-panel__tabs button {
+	border: 0;
+	border-bottom: 2px solid var(--otp-neutral-200);
+	padding: 12px 25px;
+	background: transparent;
+	color: var(--otp-neutral-400);
+	cursor: pointer;
+}
+
+.otp-tab-panel .components-tab-panel__tabs button.active-tab {
+	border-bottom-color: var(--otp-brand-500);
+	color: var(--otp-brand-500);
+}
 
 #otp-plugin-admin-app .otp-app__sidebar-footer {
 	flex: 0 0 auto;
@@ -422,14 +438,14 @@
 #otp-plugin-admin-app .otp-app__switch-track::before {
 	position: absolute;
 	inset-block-start: 3px;
-	inset-inline-start: 3px;
+	inset-inline-start: 0;
 	width: 18px;
 	height: 18px;
 	border-radius: 50%;
 	background: var(--otp-neutral-0);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 	content: "";
-	transition: transform 150ms ease-in-out;
+	transition: inset-inline-start 0.2s ease;
 }
 
 #otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track {
@@ -437,13 +453,8 @@
 	background: var(--otp-brand-600);
 }
 
-#otp-plugin-admin-app .otp-app__switch-track::before {
-    inset-inline-start: 0;
-    transition: inset-inline-start 0.2s ease;
-}
-
 #otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track::before {
-    inset-inline-start: 18px;
+	inset-inline-start: 18px;
 }
 
 #otp-plugin-admin-app .otp-app__switch input:focus-visible + .otp-app__switch-track {
@@ -654,4 +665,12 @@
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 	}
+}
+
+
+.otp-app__media-picker-actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
 }

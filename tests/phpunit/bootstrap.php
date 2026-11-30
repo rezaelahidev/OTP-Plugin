@@ -473,6 +473,59 @@ if ( ! function_exists( 'wp_set_auth_cookie' ) ) {
 	}
 }
 
+
+if ( ! function_exists( 'wp_attachment_is_image' ) ) {
+	function wp_attachment_is_image( int $attachment_id ): bool {
+		return ! empty( $GLOBALS['otp_test_image_attachments'][ $attachment_id ] );
+	}
+}
+
+
+if ( ! function_exists( 'wp_get_attachment_image' ) ) {
+	function wp_get_attachment_image( int $attachment_id, $size = 'thumbnail', bool $icon = false, array $attr = array() ): string {
+		if ( ! wp_attachment_is_image( $attachment_id ) ) {
+			return '';
+		}
+		$class = isset( $attr['class'] ) ? esc_attr( $attr['class'] ) : '';
+		$alt   = isset( $attr['alt'] ) ? esc_attr( $attr['alt'] ) : '';
+		return '<img src="' . esc_url( 'https://example.test/media/' . $attachment_id . '.png' ) . '" class="' . $class . '" alt="' . $alt . '" />';
+	}
+}
+
+if ( ! function_exists( 'wp_enqueue_media' ) ) {
+	function wp_enqueue_media(): void {
+		$GLOBALS['otp_test_media_enqueued'] = true;
+	}
+}
+
+
+
+if ( ! function_exists( 'wp_json_encode' ) ) {
+	function wp_json_encode( $data, int $options = 0, int $depth = 512 ) {
+		return json_encode( $data, $options, $depth );
+	}
+}
+
+if ( ! function_exists( 'wp_unique_id' ) ) {
+	function wp_unique_id( string $prefix = '' ): string {
+		$GLOBALS['otp_test_unique_id']++;
+		return $prefix . $GLOBALS['otp_test_unique_id'];
+	}
+}
+
+if ( ! function_exists( 'register_block_type' ) ) {
+	function register_block_type( string $block_type, array $args = array() ): bool {
+		$GLOBALS['otp_test_registered_blocks'][] = array( $block_type, $args );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'add_shortcode' ) ) {
+	function add_shortcode( string $tag, $callback ): void {
+		$GLOBALS['otp_test_shortcodes'][ $tag ] = $callback;
+	}
+}
+
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_fired_actions'] = array();
@@ -497,6 +550,12 @@ function melipayamak_otp_test_reset_state(): void {
 		'editor'        => array( 'name' => 'Editor', 'capabilities' => array() ),
 	);
 	$GLOBALS['otp_test_pages'] = array();
+	$GLOBALS['otp_test_image_attachments'] = array();
+	$GLOBALS['otp_test_media_enqueued'] = false;
+	$GLOBALS['otp_test_unique_id'] = 0;
+	$GLOBALS['otp_test_is_rtl'] = false;
+	$GLOBALS['otp_test_registered_blocks'] = array();
+	$GLOBALS['otp_test_shortcodes'] = array();
 	$GLOBALS['otp_test_scripts']      = array();
 	$GLOBALS['otp_test_styles']       = array();
 	$GLOBALS['otp_test_style_data']   = array();

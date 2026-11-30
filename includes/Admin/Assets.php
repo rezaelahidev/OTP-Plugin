@@ -73,6 +73,8 @@ final class Assets {
 			return;
 		}
 
+		wp_enqueue_media();
+
 		$asset = require $asset_file;
 
 		wp_enqueue_script(

@@ -1,0 +1,19 @@
+{
+  "apiVersion": 3,
+  "name": "melipayamak-otp/authentication",
+  "title": "MeliPayamak Login/Register",
+  "category": "widgets",
+  "description": "Render the shared MeliPayamak phone login and registration form.",
+  "textdomain": "melipayamak-otp",
+  "attributes": {
+    "template": {
+      "type": "string",
+      "default": "",
+      "enum": ["", "basic", "digikala", "snapp", "tapsi"]
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js"
+}

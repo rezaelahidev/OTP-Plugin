@@ -1,6 +1,6 @@
 {
   "name": "melipayamak/otp-plugin",
-  "description": "A WordPress OTP administration shell.",
+  "description": "A WordPress OTP and password authentication plugin with canonical phone identity, migration, shared login/register forms, templates, and native content embeds.",
   "type": "wordpress-plugin",
   "autoload": {
     "psr-4": {

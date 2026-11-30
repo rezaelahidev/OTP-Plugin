@@ -1,0 +1,72 @@
+<?php
+/**
+ * Tests Gutenberg and shortcode integration with the shared authentication renderer.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare(strict_types=1);
+
+namespace Melipayamak\Otp\Tests;
+
+use Melipayamak\Otp\Admin\Settings;
+use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
+use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
+use PHPUnit\Framework\TestCase;
+
+final class AuthenticationEmbedControllerTest extends TestCase {
+
+	protected function setUp(): void {
+		melipayamak_otp_test_reset_state();
+	}
+
+	public function test_registers_dynamic_block_and_documented_shortcode(): void {
+		$plugin_directory = dirname( __DIR__, 2 ) . DIRECTORY_SEPARATOR;
+		$controller       = new AuthenticationEmbedController(
+			new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ),
+			$plugin_directory
+		);
+
+		$controller->register();
+		$controller->register_block();
+		$controller->register_shortcode();
+
+		$this->assertCount( 1, $GLOBALS['otp_test_registered_blocks'] );
+		$this->assertSame( $plugin_directory . 'blocks/authentication', $GLOBALS['otp_test_registered_blocks'][0][0] );
+		$this->assertFileExists( $plugin_directory . 'blocks/authentication/block.json' );
+		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
+		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
+		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
+	}
+
+	public function test_block_and_shortcode_share_renderer_with_presentation_only_overrides(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['template_id'] = 'basic';
+		$settings['login_register']['registration_enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$controller = new AuthenticationEmbedController(
+			new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ),
+			dirname( __DIR__, 2 )
+		);
+		$controller->register_block();
+		$controller->register_shortcode();
+
+		$this->assertSame( array(), $GLOBALS['otp_test_scripts'] );
+		$this->assertSame( array(), $GLOBALS['otp_test_styles'] );
+
+		$block_callback = $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'];
+		$shortcode      = $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'];
+		$block_html     = call_user_func( $block_callback, array( 'template' => 'snapp' ) );
+		$shortcode_html = call_user_func( $shortcode, array( 'template' => 'tapsi' ) );
+		$invalid_html   = call_user_func( $shortcode, array( 'template' => '<script>' ) );
+
+		$this->assertStringContainsString( 'data-template-id="snapp"', $block_html );
+		$this->assertStringContainsString( 'data-template-id="tapsi"', $shortcode_html );
+		$this->assertStringContainsString( 'data-template-id="basic"', $invalid_html );
+		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $block_html );
+		$this->assertStringNotContainsString( '<script>', $invalid_html );
+		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_scripts'][0][0] );
+		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_styles'][0][0] );
+	}
+}

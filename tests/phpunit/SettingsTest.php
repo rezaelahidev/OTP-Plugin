@@ -336,4 +336,56 @@ final class SettingsTest extends TestCase {
 		$this->assertInstanceOf( WP_Error::class, $error );
 		$this->assertSame( 'credential_updates.console_rest.auth_token', $error->get_error_data()['field'] );
 	}
+
+	public function test_template_and_branding_settings_are_allowlisted_and_persisted(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$GLOBALS['otp_test_image_attachments'][73] = true;
+		$submitted = Settings::defaults();
+		$submitted['login_register']['template_id'] = 'snapp';
+		$submitted['login_register']['verification_mode'] = 'both';
+		$submitted['login_register']['registration_enabled'] = false;
+		$submitted['styles']['logo_attachment_id'] = 73;
+		$submitted['styles']['copyright_text'] = 'Copyright Example';
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'snapp', $result['login_register']['template_id'] );
+		$this->assertSame( 'both', $result['login_register']['verification_mode'] );
+		$this->assertFalse( $result['login_register']['registration_enabled'] );
+		$this->assertSame( 73, $result['styles']['logo_attachment_id'] );
+		$this->assertSame( 'Copyright Example', $result['styles']['copyright_text'] );
+	}
+
+	public function test_unknown_template_and_non_image_logo_are_rejected(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['login_register']['template_id'] = 'external-theme';
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'login_register.template_id', $error->get_error_data()['field'] );
+
+		$submitted = Settings::defaults();
+		$submitted['styles']['logo_attachment_id'] = 404;
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'styles.logo_attachment_id', $error->get_error_data()['field'] );
+	}
+
+	public function test_legacy_saved_style_settings_receive_safe_new_defaults(): void {
+		$stored = Settings::defaults();
+		unset( $stored['styles']['logo_attachment_id'], $stored['styles']['copyright_text'] );
+		$stored['login_register']['template_id'] = '';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $stored;
+
+		$public = Settings::get_settings();
+
+		$this->assertSame( 0, $public['styles']['logo_attachment_id'] );
+		$this->assertSame( 'Powered by MeliPayamak', $public['styles']['copyright_text'] );
+		$this->assertSame( 'basic', $public['login_register']['template_id'] );
+	}
+
 }

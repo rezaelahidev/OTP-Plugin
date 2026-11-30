@@ -25,7 +25,9 @@ jobs:
           cache: npm
       - name: Install JavaScript dependencies
         run: npm ci
-      - name: Lint JavaScript
+      - name: Lint M11 frontend assets
+        run: npx wp-scripts lint-js assets/js/authentication-form.js blocks/authentication/index.js src/admin/components/MediaPickerControl.tsx
+      - name: Lint repository-wide JavaScript
         run: npm run lint:js
       - name: Lint CSS
         run: npm run lint:css
@@ -35,24 +37,34 @@ jobs:
         run: npm run build
       - name: Run JavaScript tests
         run: npm test
+      - name: Install Chromium for authentication browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run frontend authentication browser tests
+        run: npm run test:auth-browser
 
   php:
-    name: PHP quality
+    name: PHP quality (PHP ${{ matrix.php-version }})
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.3', '8.4']
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php-version }}
           coverage: none
           tools: composer:v2
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Run PHP tests
         run: composer phpunit
-      - name: Check M11.2 PHP coding standards
-        run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Plugin.php otp-plugin.php
+      - name: Syntax check PHP source and tests
+        run: find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check M11 PHP coding standards
+        run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php
       - name: Check repository-wide PHP coding standards
         run: composer phpcs
