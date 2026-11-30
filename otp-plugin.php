@@ -34,7 +34,14 @@ if ( ! is_readable( $autoload_file ) ) {
 			}
 			?>
 			<div class="notice notice-error">
-				<p><?php esc_html_e( 'Composer dependencies are missing. Run composer install in the plugin directory.', 'melipayamak-otp' ); ?></p>
+				<p>
+					<?php
+					esc_html_e(
+						'Composer dependencies are missing. Run composer install in the plugin directory.',
+						'melipayamak-otp'
+					);
+					?>
+				</p>
 			</div>
 			<?php
 		}
