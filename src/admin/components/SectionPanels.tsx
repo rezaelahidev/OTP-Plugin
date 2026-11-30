@@ -764,15 +764,15 @@ export function SectionPanels({
       </SettingsCard>
     ),
     logs: (
-      <SettingsCard title={__("Future error reporting", "melipayamak-otp")}>
+      <SettingsCard title={__("Operational logging", "melipayamak-otp")}>
         <ToggleControl
           checked={settings.logs.error_reports_enabled}
           description={__(
-            "Stored opt-in only. This setting does not enable logging, retention, or remote reporting.",
+            "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.",
             "melipayamak-otp",
           )}
           id="error-reports-enabled"
-          label={__("Enable future error reports", "melipayamak-otp")}
+          label={__("Enable privacy-safe operational logs", "melipayamak-otp")}
           onChange={(errorReportsEnabled) =>
             updateLogs({
               error_reports_enabled: errorReportsEnabled,

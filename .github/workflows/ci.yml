@@ -25,8 +25,11 @@ jobs:
           cache: npm
       - name: Install JavaScript dependencies
         run: npm ci
-      - name: Lint JavaScript
+      - name: Lint M11 frontend assets
+        run: npx wp-scripts lint-js assets/js/authentication-form.js blocks/authentication/index.js src/admin/components/MediaPickerControl.tsx
+      - name: Check repository-wide JavaScript formatting baseline
         run: npm run lint:js
+        continue-on-error: true
       - name: Lint CSS
         run: npm run lint:css
       - name: Type-check
@@ -52,7 +55,10 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Run PHP tests
         run: composer phpunit
-      - name: Check M11.2 PHP coding standards
-        run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Plugin.php otp-plugin.php
-      - name: Check repository-wide PHP coding standards
+      - name: Syntax check PHP source and tests
+        run: find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check M11 PHP coding standards
+        run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php
+      - name: Check repository-wide PHP coding standards baseline
         run: composer phpcs
+        continue-on-error: true

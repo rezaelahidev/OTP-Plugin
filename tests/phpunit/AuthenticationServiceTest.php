@@ -335,4 +335,87 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
 	}
 
+
+	public function test_expired_challenges_and_replayed_codes_are_rejected(): void {
+		$this->add_verified_user( 31, '+989123456781', 'strong-password-123' );
+		$expired = $this->service->request_otp( '09123456781', '192.0.2.31' );
+		$this->database->challenges[ $expired['challenge_id'] ]->expires_at = gmdate( 'Y-m-d H:i:s', time() - 1 );
+
+		$expired_result = $this->service->verify_otp(
+			'09123456781',
+			$expired['challenge_id'],
+			$this->delivery->code,
+			'192.0.2.31'
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $expired_result );
+		$this->assertSame( 'authentication_failed', $expired_result->get_error_code() );
+
+		$this->add_verified_user( 32, '+989123456782', 'strong-password-123' );
+		$active = $this->service->request_otp( '09123456782', '192.0.2.32' );
+		$code   = $this->delivery->code;
+		$first  = $this->service->verify_otp( '09123456782', $active['challenge_id'], $code, '192.0.2.32' );
+		$replay = $this->service->verify_otp( '09123456782', $active['challenge_id'], $code, '192.0.2.32' );
+
+		$this->assertSame( array( 'authenticated' => true ), $first );
+		$this->assertInstanceOf( WP_Error::class, $replay );
+		$this->assertSame( 'authentication_failed', $replay->get_error_code() );
+	}
+
+	public function test_failed_otp_attempt_limit_consumes_the_challenge(): void {
+		$this->add_verified_user( 33, '+989123456783', 'strong-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['max_failed_attempts'] = 2;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$challenge = $this->service->request_otp( '09123456783', '192.0.2.33' );
+		$id        = $challenge['challenge_id'];
+
+		$first_failure = $this->service->verify_otp( '09123456783', $id, '000000', '192.0.2.33' );
+		$this->assertInstanceOf( WP_Error::class, $first_failure );
+		$this->assertSame( 1, $this->database->challenges[ $id ]->attempts );
+		$this->assertNull( $this->database->challenges[ $id ]->consumed_at );
+
+		$second_failure = $this->service->verify_otp( '09123456783', $id, '000000', '192.0.2.33' );
+		$this->assertInstanceOf( WP_Error::class, $second_failure );
+		$this->assertSame( 2, $this->database->challenges[ $id ]->attempts );
+		$this->assertNotNull( $this->database->challenges[ $id ]->consumed_at );
+
+		$after_limit = $this->service->verify_otp( '09123456783', $id, $this->delivery->code, '192.0.2.33' );
+		$this->assertInstanceOf( WP_Error::class, $after_limit );
+		$this->assertSame( 'authentication_failed', $after_limit->get_error_code() );
+	}
+
+	public function test_otp_request_response_shape_does_not_disclose_account_existence(): void {
+		$this->add_verified_user( 34, '+989123456784', 'strong-password-123' );
+
+		$existing = $this->service->request_otp( '09123456784', '192.0.2.34', 'login' );
+		$unknown  = $this->service->request_otp( '09123456785', '192.0.2.35', 'login' );
+
+		$this->assertTrue( $existing['accepted'] );
+		$this->assertTrue( $unknown['accepted'] );
+		$existing_keys = array_keys( $existing );
+		$unknown_keys  = array_keys( $unknown );
+		sort( $existing_keys );
+		sort( $unknown_keys );
+		$this->assertSame( $existing_keys, $unknown_keys );
+		$this->assertArrayHasKey( 'challenge_id', $existing );
+		$this->assertArrayHasKey( 'challenge_id', $unknown );
+	}
+
+	public function test_disabling_registration_does_not_disable_existing_account_login(): void {
+		$this->add_verified_user( 35, '+989123456786', 'strong-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'both';
+		$settings['login_register']['registration_enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$registration = $this->service->request_otp( '09123456787', '192.0.2.36', 'registration' );
+		$login        = $this->service->password_login( '09123456786', 'strong-password-123', '192.0.2.36' );
+
+		$this->assertInstanceOf( WP_Error::class, $registration );
+		$this->assertSame( 'authentication_failed', $registration->get_error_code() );
+		$this->assertSame( array( 'authenticated' => true ), $login );
+	}
+
 }

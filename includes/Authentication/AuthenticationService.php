@@ -11,6 +11,7 @@ namespace Melipayamak\Otp\Authentication;
 
 use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
+use Melipayamak\Otp\Logging\PrivacySafeLogger;
 use WP_Error;
 
 /**
@@ -42,16 +43,24 @@ final class AuthenticationService {
 	private $delivery;
 
 	/**
+	 * Privacy-conscious operational logger.
+	 *
+	 * @var PrivacySafeLogger
+	 */
+	private $logger;
+
+	/**
 	 * Creates the authentication service.
 	 *
 	 * @param PhoneIdentityService   $identities Canonical identity service.
 	 * @param OtpChallengeRepository $challenges Challenge persistence.
 	 * @param OtpDeliveryGateway     $delivery Delivery adapter.
 	 */
-	public function __construct( PhoneIdentityService $identities, OtpChallengeRepository $challenges, OtpDeliveryGateway $delivery ) {
+	public function __construct( PhoneIdentityService $identities, OtpChallengeRepository $challenges, OtpDeliveryGateway $delivery, ?PrivacySafeLogger $logger = null ) {
 		$this->identities = $identities;
 		$this->challenges = $challenges;
 		$this->delivery   = $delivery;
+		$this->logger     = $logger instanceof PrivacySafeLogger ? $logger : new PrivacySafeLogger();
 	}
 
 	/**
@@ -69,6 +78,7 @@ final class AuthenticationService {
 		$phone_e164 = $this->identities->normalize( $phone );
 
 		if ( is_wp_error( $phone_e164 ) || ! in_array( $purpose, array( 'login', 'registration' ), true ) ) {
+			$this->logger->log( 'authentication.request_blocked', array( 'component' => 'otp', 'reason' => 'invalid_request' ) );
 			return $this->generic_failure();
 		}
 
@@ -77,6 +87,7 @@ final class AuthenticationService {
 		$enabled  = $settings['login_register']['registration_enabled'];
 
 		if ( ( 'login' === $purpose && ! in_array( $mode, array( 'otp', 'both' ), true ) ) || ( 'registration' === $purpose && ! $enabled ) ) {
+			$this->logger->log( 'authentication.request_blocked', array( 'component' => 'otp', 'reason' => 'mode_disabled' ) );
 			return $this->generic_failure();
 		}
 
@@ -86,6 +97,7 @@ final class AuthenticationService {
 		$cooldown   = (int) $settings['otp']['resend_delay_seconds'];
 
 		if ( ! $this->challenges->may_request( $phone_hash, $ip_hash, $cooldown ) ) {
+			$this->logger->log( 'authentication.request_blocked', array( 'component' => 'otp', 'reason' => 'rate_limited' ) );
 			return new WP_Error( 'otp_rate_limited', __( 'Please wait before requesting another code.', 'melipayamak-otp' ), array( 'status' => 429 ) );
 		}
 
@@ -118,6 +130,7 @@ final class AuthenticationService {
 		);
 
 		if ( ! $created ) {
+			$this->logger->log( 'authentication.request_blocked', array( 'component' => 'otp', 'reason' => 'challenge_unavailable' ) );
 			return new WP_Error( 'otp_challenge_unavailable', __( 'A verification challenge could not be created.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
 
@@ -127,6 +140,7 @@ final class AuthenticationService {
 			$sent = new WP_Error( 'otp_delivery_failed', 'The OTP transport failed.' );
 		}
 		if ( is_wp_error( $sent ) || true !== $sent ) {
+			$this->logger->log( 'authentication.delivery_failed', array( 'component' => 'otp', 'reason' => 'transport_unavailable' ) );
 			$this->challenges->delete( $id );
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
@@ -154,12 +168,14 @@ final class AuthenticationService {
 		$phone_e164 = $this->identities->normalize( $phone );
 		$code       = $this->normalize_code( $code );
 		if ( is_wp_error( $phone_e164 ) || ! is_string( $challenge_id ) || ! preg_match( '/^[a-f0-9]{64}$/', $challenge_id ) || ! is_string( $code ) || strlen( $code ) > 8 ) {
+			$this->logger->log( 'authentication.verification_failed', array( 'component' => 'otp', 'reason' => 'invalid_request' ) );
 			return $this->generic_failure();
 		}
 
 		$settings  = $this->authentication_settings();
 		$challenge = $this->challenges->find_active( $challenge_id, $this->keyed_hash( $phone_e164 ) );
 		if ( null === $challenge || (int) $challenge->attempts >= (int) $settings['login_register']['max_failed_attempts'] ) {
+			$this->logger->log( 'authentication.verification_failed', array( 'component' => 'otp', 'reason' => 'challenge_unavailable' ) );
 			return $this->generic_failure();
 		}
 
@@ -176,6 +192,7 @@ final class AuthenticationService {
 		}
 
 		if ( ! hash_equals( (string) $challenge->code_hash, $this->code_hash( $challenge_id, $code ) ) ) {
+			$this->logger->log( 'authentication.verification_failed', array( 'component' => 'otp', 'reason' => 'invalid_code' ) );
 			$this->challenges->record_failed_attempt( $challenge_id, (int) $settings['login_register']['max_failed_attempts'] );
 			return $this->generic_failure();
 		}
@@ -224,11 +241,13 @@ final class AuthenticationService {
 	public function password_login( $phone, $password, string $ip_address ) {
 		$settings = $this->authentication_settings();
 		if ( ! in_array( $settings['login_register']['verification_mode'], array( 'password', 'both' ), true ) || ! is_string( $password ) || '' === $password || strlen( $password ) > self::MAX_PASSWORD_LENGTH ) {
+			$this->logger->log( 'authentication.verification_failed', array( 'component' => 'password', 'reason' => 'mode_or_input_invalid' ) );
 			return $this->generic_failure();
 		}
 
 		$phone_e164 = $this->identities->normalize( $phone );
 		if ( is_wp_error( $phone_e164 ) ) {
+			$this->logger->log( 'authentication.verification_failed', array( 'component' => 'password', 'reason' => 'invalid_request' ) );
 			return $this->generic_failure();
 		}
 
@@ -239,6 +258,7 @@ final class AuthenticationService {
 		$maximum        = (int) $settings['login_register']['max_failed_attempts'];
 
 		if ( $attempts >= $maximum || $ip_attempts >= 20 ) {
+			$this->logger->log( 'authentication.verification_failed', array( 'component' => 'password', 'reason' => 'rate_limited' ) );
 			return $this->generic_failure();
 		}
 
@@ -246,6 +266,7 @@ final class AuthenticationService {
 		$user     = ( ! is_wp_error( $identity ) && null !== $identity ) ? get_user_by( 'id', (int) $identity->user_id ) : false;
 
 		if ( ! $user || ! wp_check_password( $password, $user->user_pass, $user->ID ) ) {
+			$this->logger->log( 'authentication.verification_failed', array( 'component' => 'password', 'reason' => 'invalid_credentials' ) );
 			$lockout_seconds = (int) $settings['login_register']['lockout_minutes'] * 60;
 			set_transient( $lockout_key, $attempts + 1, $lockout_seconds );
 			set_transient( $ip_lockout_key, $ip_attempts + 1, $lockout_seconds );
@@ -299,6 +320,7 @@ final class AuthenticationService {
 
 		$claimed = $this->identities->claim_unverified( (int) $user_id, $phone_e164 );
 		if ( is_wp_error( $claimed ) ) {
+			$this->logger->log( 'phone_identity.conflict', array( 'component' => 'registration', 'reason' => 'identity_claim_conflict' ) );
 			$this->delete_new_user( (int) $user_id );
 			return $this->generic_failure();
 		}
@@ -320,7 +342,12 @@ final class AuthenticationService {
 			}
 		}
 
-		return $this->authenticate_user( (int) $user_id );
+		$result = $this->authenticate_user( (int) $user_id );
+		if ( is_array( $result ) && ! empty( $result['authenticated'] ) ) {
+			$this->logger->log( 'authentication.registration_succeeded', array( 'component' => 'registration', 'reason' => 'verified_phone' ) );
+		}
+
+		return $result;
 	}
 
 	/**
@@ -525,6 +552,7 @@ final class AuthenticationService {
 		wp_set_current_user( $user_id );
 		wp_set_auth_cookie( $user_id, false, is_ssl() );
 		do_action( 'wp_login', $user->user_login, $user );
+		$this->logger->log( 'authentication.succeeded', array( 'component' => 'authentication', 'reason' => 'verified_identity' ) );
 
 		return array( 'authenticated' => true );
 	}

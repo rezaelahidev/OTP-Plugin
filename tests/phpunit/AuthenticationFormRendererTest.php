@@ -164,4 +164,36 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'mp-otp-phone-login-' . $second_root[1], $second );
 	}
 
+
+	public function test_accessible_markup_and_rtl_ltr_direction_are_preserved(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
+		$GLOBALS['otp_test_is_rtl'] = false;
+		$ltr = $renderer->render();
+
+		$GLOBALS['otp_test_is_rtl'] = true;
+		$rtl = $renderer->render();
+
+		$this->assertStringContainsString( 'dir="ltr"', $ltr );
+		$this->assertStringContainsString( 'dir="rtl"', $rtl );
+		$this->assertStringContainsString( 'role="status" aria-live="polite"', $ltr );
+		$this->assertStringContainsString( 'autocomplete="one-time-code"', $ltr );
+		$this->assertStringContainsString( 'type="submit"', $ltr );
+		$this->assertStringContainsString( 'aria-labelledby="mp-otp-login-heading-', $ltr );
+		$this->assertStringContainsString( 'for="mp-otp-phone-login-', $ltr );
+	}
+
+	public function test_authentication_styles_include_mobile_responsive_rules(): void {
+		$css = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-form.css' );
+
+		$this->assertIsString( $css );
+		$this->assertStringContainsString( '@media (max-width: 32rem)', $css );
+		$this->assertStringContainsString( 'margin-block', $css );
+		$this->assertStringContainsString( 'padding-block', $css );
+	}
+
 }

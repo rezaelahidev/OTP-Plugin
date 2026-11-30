@@ -23,6 +23,7 @@ use Melipayamak\Otp\Phone\PhoneIdentitySchema;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
 use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
+use Melipayamak\Otp\Logging\PrivacySafeLogger;
 use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
 
 /**
@@ -124,6 +125,13 @@ final class Plugin {
 	private $authentication_embed_controller;
 
 	/**
+	 * Privacy-conscious operational logger shared by backend services.
+	 *
+	 * @var PrivacySafeLogger
+	 */
+	private $privacy_safe_logger;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -132,9 +140,10 @@ final class Plugin {
 		$this->plugin_file = $plugin_file;
 		$plugin_directory  = plugin_dir_path( $plugin_file );
 
-		$this->admin_page = new AdminPage( $plugin_directory );
-		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
-		$this->settings   = new Settings();
+		$this->admin_page          = new AdminPage( $plugin_directory );
+		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
+		$this->settings            = new Settings();
+		$this->privacy_safe_logger = new PrivacySafeLogger();
 
 		$this->phone_identity_schema           = new PhoneIdentitySchema();
 		$this->phone_identity_repository       = new PhoneIdentityRepository();
@@ -144,13 +153,16 @@ final class Plugin {
 		);
 		$this->legacy_phone_metadata_migrator  = new LegacyPhoneMetadataMigrator(
 			$this->phone_identity_service,
-			$this->phone_identity_repository
+			$this->phone_identity_repository,
+			null,
+			$this->privacy_safe_logger
 		);
 		$this->authentication_schema           = new AuthenticationSchema();
 		$authentication_service                = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
-			new UnavailableOtpDeliveryGateway()
+			new UnavailableOtpDeliveryGateway(),
+			$this->privacy_safe_logger
 		);
 		$this->authentication_controller       = new AuthenticationController( $authentication_service );
 		$this->authentication_form_renderer    = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );

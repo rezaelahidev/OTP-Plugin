@@ -1,34 +1,48 @@
-( function ( wp ) {
+( ( wp ) => {
 	'use strict';
 
-	if ( ! wp || ! wp.blocks || ! wp.element || ! wp.components || ! wp.blockEditor ) {
+	if (
+		! wp ||
+		! wp.blocks ||
+		! wp.element ||
+		! wp.components ||
+		! wp.blockEditor
+	) {
 		return;
 	}
 
-	var el = wp.element.createElement;
-	var Fragment = wp.element.Fragment;
-	var InspectorControls = wp.blockEditor.InspectorControls;
-	var PanelBody = wp.components.PanelBody;
-	var SelectControl = wp.components.SelectControl;
-	var ServerSideRender = wp.serverSideRender;
-	var __ = wp.i18n.__;
+	const { createElement: el, Fragment } = wp.element;
+	const { InspectorControls } = wp.blockEditor;
+	const { PanelBody, SelectControl } = wp.components;
+	const ServerSideRender = wp.serverSideRender;
+	const { __ } = wp.i18n;
 
-	var templateOptions = [
+	const templateOptions = [
 		{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
 		{ label: __( 'Basic', 'melipayamak-otp' ), value: 'basic' },
-		{ label: __( 'Digikala-inspired', 'melipayamak-otp' ), value: 'digikala' },
+		{
+			label: __( 'Digikala-inspired', 'melipayamak-otp' ),
+			value: 'digikala',
+		},
 		{ label: __( 'Snapp-inspired', 'melipayamak-otp' ), value: 'snapp' },
 		{ label: __( 'Tapsi-inspired', 'melipayamak-otp' ), value: 'tapsi' },
 	];
 
 	wp.blocks.registerBlockType( 'melipayamak-otp/authentication', {
-		edit: function ( props ) {
-			var preview = ServerSideRender
+		edit( props ) {
+			const preview = ServerSideRender
 				? el( ServerSideRender, {
-					block: 'melipayamak-otp/authentication',
-					attributes: props.attributes,
-				} )
-				: el( 'p', {}, __( 'The authentication preview is unavailable in this editor context.', 'melipayamak-otp' ) );
+						block: 'melipayamak-otp/authentication',
+						attributes: props.attributes,
+					} )
+				: el(
+						'p',
+						{},
+						__(
+							'The authentication preview is unavailable in this editor context.',
+							'melipayamak-otp',
+						),
+					);
 
 			return el(
 				Fragment,
@@ -39,23 +53,26 @@
 					el(
 						PanelBody,
 						{
-							title: __( 'Authentication presentation', 'melipayamak-otp' ),
+							title: __(
+								'Authentication presentation',
+								'melipayamak-otp',
+							),
 							initialOpen: true,
 						},
 						el( SelectControl, {
 							label: __( 'Template', 'melipayamak-otp' ),
 							value: props.attributes.template || '',
 							options: templateOptions,
-							onChange: function ( template ) {
-								props.setAttributes( { template: template } );
+							onChange( template ) {
+								props.setAttributes( { template } );
 							},
-						} )
-					)
+						} ),
+					),
 				),
-				preview
+				preview,
 			);
 		},
-		save: function () {
+		save() {
 			return null;
 		},
 	} );

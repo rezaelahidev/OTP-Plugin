@@ -92,7 +92,7 @@ final class AuthenticationEmbedController {
 	 * Renders the authentication shortcode.
 	 *
 	 * @param mixed  $attributes Shortcode attributes.
-	 * @param string $content Enclosed shortcode content.
+	 * @param mixed  $content Enclosed shortcode content.
 	 * @param string $tag Shortcode tag.
 	 * @return string
 	 */
