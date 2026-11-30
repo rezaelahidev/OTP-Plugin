@@ -349,8 +349,7 @@
 }
 
 .mp-otp-auth__field,
-.mp-otp-auth__message,
-.mp-otp-auth__panel {
+.mp-otp-auth__message {
 	transition: opacity 160ms ease, transform 160ms ease;
 }
 
@@ -361,6 +360,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.mp-otp-auth *,
 	.mp-otp-auth *::before,
 	.mp-otp-auth *::after {
