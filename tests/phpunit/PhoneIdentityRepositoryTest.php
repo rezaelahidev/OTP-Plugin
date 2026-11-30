@@ -31,6 +31,8 @@ final class FakePhoneIdentityDatabase {
 		foreach ( $arguments as $argument ) {
 			if ( false !== strpos( $query, '%d' ) ) {
 				$query = preg_replace( '/%d/', (string) (int) $argument, $query, 1 );
+			} elseif ( false !== strpos( $query, '%i' ) ) {
+				$query = preg_replace( '/%i/', '`' . str_replace( '`', '``', (string) $argument ) . '`', $query, 1 );
 			} else {
 				$query = preg_replace( '/%s/', "'" . addslashes( (string) $argument ) . "'", $query, 1 );
 			}
