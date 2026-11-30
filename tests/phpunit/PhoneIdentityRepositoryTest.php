@@ -17,7 +17,7 @@ use WP_Error;
 final class FakePhoneIdentityDatabase {
 	public $prefix = 'wp_';
 	public $insert_id = 0;
-	public $last_error = '';
+	public $last_error = '';\n\tpublic $missing_phone_index = false;
 
 	/**
 	 * Stored fake identity rows.
@@ -156,10 +156,38 @@ final class FakePhoneIdentityDatabase {
 
 	public function get_var( string $query ) {
 		if ( 1 === preg_match( "/SHOW TABLES LIKE '([^']+)'/", $query, $matches ) ) {
-			return $matches[1];
+			return stripslashes( $matches[1] );
 		}
 
 		return null;
+	}
+
+	public function get_results( string $query ): array {
+		if ( false !== strpos( $query, 'SHOW COLUMNS' ) ) {
+			$fields = array( 'id', 'user_id', 'phone_e164', 'verified_at', 'created_at', 'updated_at' );
+
+			return array_map(
+				static function ( string $field ): object {
+					return (object) array( 'Field' => $field );
+				},
+				$fields
+			);
+		}
+
+		if ( false !== strpos( $query, 'SHOW INDEX' ) ) {
+			$indexes = array(
+				(object) array( 'Key_name' => 'PRIMARY', 'Non_unique' => 0 ),
+				(object) array( 'Key_name' => 'user_id', 'Non_unique' => 0 ),
+			);
+
+			if ( ! $this->missing_phone_index ) {
+				$indexes[] = (object) array( 'Key_name' => 'phone_e164', 'Non_unique' => 0 );
+			}
+
+			return $indexes;
+		}
+
+		return array();
 	}
 
 	public function get_charset_collate(): string {
@@ -234,6 +262,14 @@ final class PhoneIdentityRepositoryTest extends TestCase {
 		$this->assertTrue( $this->repository->release( 10 ) );
 		$this->assertTrue( $this->repository->release( 10 ) );
 		$this->assertNull( $this->repository->find_by_user( 10 ) );
+	}
+
+	public function test_schema_does_not_store_version_when_a_unique_index_is_missing(): void {
+		$this->database->missing_phone_index = true;
+		$schema = new PhoneIdentitySchema();
+
+		$this->assertFalse( $schema->maybe_upgrade() );
+		$this->assertSame( '', get_option( PhoneIdentitySchema::OPTION_NAME, '' ) );
 	}
 
 	public function test_schema_installs_once_and_uses_the_active_site_prefix(): void {
