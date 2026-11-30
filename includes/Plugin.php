@@ -130,8 +130,8 @@ final class Plugin {
 			$this->phone_identity_service,
 			$this->phone_identity_repository
 		);
-		$this->authentication_schema     = new AuthenticationSchema();
-		$authentication_service          = new AuthenticationService(
+		$this->authentication_schema    = new AuthenticationSchema();
+		$authentication_service         = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
 			new UnavailableOtpDeliveryGateway()
