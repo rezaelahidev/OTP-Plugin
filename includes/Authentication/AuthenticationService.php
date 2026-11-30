@@ -1,0 +1,370 @@
+<?php
+/**
+ * Coordinates OTP and password authentication using WordPress identities.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare(strict_types=1);
+
+namespace Melipayamak\Otp\Authentication;
+
+use Melipayamak\Otp\Admin\Settings;
+use Melipayamak\Otp\Phone\PhoneIdentityService;
+use WP_Error;
+
+/**
+ * Authentication application service, independent of form templates and delivery transport.
+ */
+final class AuthenticationService {
+
+	private const REST_NAMESPACE = 'melipayamak-otp/v1';
+	private const GENERIC_FAILURE = 'The phone number or verification details are invalid. Please try again.';
+	private const MAX_PASSWORD_LENGTH = 4096;
+
+	/** @var PhoneIdentityService */
+	private $identities;
+
+	/** @var OtpChallengeRepository */
+	private $challenges;
+
+	/** @var OtpDeliveryGateway */
+	private $delivery;
+
+	/**
+	 * Creates the authentication service.
+	 *
+	 * @param PhoneIdentityService    $identities Canonical identity service.
+	 * @param OtpChallengeRepository $challenges Challenge persistence.
+	 * @param OtpDeliveryGateway     $delivery Delivery adapter.
+	 */
+	public function __construct( PhoneIdentityService $identities, OtpChallengeRepository $challenges, OtpDeliveryGateway $delivery ) {
+		$this->identities = $identities;
+		$this->challenges = $challenges;
+		$this->delivery  = $delivery;
+	}
+
+	/**
+	 * Requests a code for login or registration without exposing account existence.
+	 *
+	 * Registration ownership checks may use OTP even when password is the selected
+	 * login method. OTP-based login itself is still controlled by verification_mode.
+	 *
+	 * @param mixed  $phone User-supplied phone number.
+	 * @param string $ip_address Remote address used only for a keyed rate-limit hash.
+	 * @param string $purpose login or registration.
+	 * @return array|WP_Error
+	 */
+	public function request_otp( $phone, string $ip_address, string $purpose = 'login' ) {
+		$phone_e164 = $this->identities->normalize( $phone );
+
+		if ( is_wp_error( $phone_e164 ) || ! in_array( $purpose, array( 'login', 'registration' ), true ) ) {
+			return $this->generic_failure();
+		}
+
+		$settings = $this->authentication_settings();
+		$mode     = $settings['login_register']['verification_mode'];
+		$enabled  = $settings['login_register']['registration_enabled'];
+
+		if ( ( 'login' === $purpose && ! in_array( $mode, array( 'otp', 'both' ), true ) ) || ( 'registration' === $purpose && ! $enabled ) ) {
+			return $this->generic_failure();
+		}
+
+		$identity = $this->identities->find_verified_identity( $phone_e164 );
+		if ( 'registration' === $purpose && ! is_wp_error( $identity ) && null !== $identity ) {
+			// Keep the response shape identical; do not send a registration code to an existing identity.
+			return array(
+				'accepted'      => true,
+				'challenge_id'  => bin2hex( random_bytes( 32 ) ),
+				'expires_in'    => (int) $settings['otp']['expiry_seconds'],
+				'resend_after' => (int) $settings['otp']['resend_delay_seconds'],
+			);
+		}
+
+		$phone_hash = $this->keyed_hash( $phone_e164 );
+		$ip_hash    = $this->keyed_hash( $ip_address );
+		$cooldown   = (int) $settings['otp']['resend_delay_seconds'];
+
+		if ( ! $this->challenges->may_request( $phone_hash, $ip_hash, $cooldown ) ) {
+			return new WP_Error( 'otp_rate_limited', __( 'Please wait before requesting another code.', 'melipayamak-otp' ), array( 'status' => 429 ) );
+		}
+
+		// With registration disabled, unknown numbers receive the same accepted
+		// response but no challenge or delivery. This avoids account enumeration.
+		if ( 'login' === $purpose && ! $enabled && ( is_wp_error( $identity ) || null === $identity ) ) {
+			return array(
+				'accepted'      => true,
+				'challenge_id'  => bin2hex( random_bytes( 32 ) ),
+				'expires_in'    => (int) $settings['otp']['expiry_seconds'],
+				'resend_after' => $cooldown,
+			);
+		}
+
+		$length = (int) $settings['otp']['length'];
+		$code   = str_pad( (string) random_int( 0, ( 10 ** $length ) - 1 ), $length, '0', STR_PAD_LEFT );
+		$id     = bin2hex( random_bytes( 32 ) );
+		$now    = time();
+		$expires = (int) $settings['otp']['expiry_seconds'];
+
+		$created = $this->challenges->create(
+			array(
+				'id'          => $id,
+				'phone_hash'  => $phone_hash,
+				'code_hash'   => $this->code_hash( $id, $code ),
+				'purpose'     => $purpose,
+				'ip_hash'     => $ip_hash,
+				'attempts'    => 0,
+				'expires_at'  => gmdate( 'Y-m-d H:i:s', $now + $expires ),
+				'resend_after'=> gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
+				'consumed_at' => null,
+				'created_at'  => gmdate( 'Y-m-d H:i:s', $now ),
+			)
+		);
+
+		if ( ! $created ) {
+			return new WP_Error( 'otp_challenge_unavailable', __( 'A verification challenge could not be created.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+		}
+
+		$sent = $this->delivery->deliver( $phone_e164, $code );
+		if ( is_wp_error( $sent ) || true !== $sent ) {
+			$this->challenges->delete( $id );
+			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+		}
+
+		return array(
+			'accepted'      => true,
+			'challenge_id'  => $id,
+			'expires_in'    => $expires,
+			'resend_after' => $cooldown,
+		);
+	}
+
+	/**
+	 * Verifies a one-time code and either authenticates or creates an account.
+	 *
+	 * @param mixed  $phone User-supplied phone.
+	 * @param mixed  $challenge_id Challenge identifier.
+	 * @param mixed  $code User-supplied OTP.
+	 * @param string $ip_address Remote address.
+	 * @param string $password Optional registration password.
+	 * @return array|WP_Error
+	 */
+	public function verify_otp( $phone, $challenge_id, $code, string $ip_address, string $password = '' ) {
+		$phone_e164 = $this->identities->normalize( $phone );
+		if ( is_wp_error( $phone_e164 ) || ! is_string( $challenge_id ) || ! preg_match( '/^[a-f0-9]{64}$/', $challenge_id ) || ! is_string( $code ) || ! preg_match( '/^[0-9]{4,8}$/', $code ) ) {
+			return $this->generic_failure();
+		}
+
+		$challenge = $this->challenges->find_active( $challenge_id, $this->keyed_hash( $phone_e164 ) );
+		if ( null === $challenge || (int) $challenge->attempts >= (int) $this->authentication_settings()['login_register']['max_failed_attempts'] ) {
+			return $this->generic_failure();
+		}
+
+		if ( ! hash_equals( (string) $challenge->code_hash, $this->code_hash( $challenge_id, $code ) ) ) {
+			$this->challenges->record_failed_attempt( $challenge_id, (int) $this->authentication_settings()['login_register']['max_failed_attempts'] );
+			return $this->generic_failure();
+		}
+
+		if ( ! $this->challenges->consume( $challenge_id ) ) {
+			return $this->generic_failure();
+		}
+
+		$settings = $this->authentication_settings();
+		$identity = $this->identities->find_verified_identity( $phone_e164 );
+
+		if ( 'registration' === $challenge->purpose ) {
+			if ( empty( $settings['login_register']['registration_enabled'] ) || ( ! is_wp_error( $identity ) && null !== $identity ) ) {
+				return $this->generic_failure();
+			}
+			return $this->register_verified_phone( $phone_e164, $password );
+		}
+
+		if ( ! is_wp_error( $identity ) && null !== $identity ) {
+			return $this->authenticate_user( (int) $identity->user_id );
+		}
+
+		if ( empty( $settings['login_register']['registration_enabled'] ) ) {
+			return $this->generic_failure();
+		}
+
+		return $this->register_verified_phone( $phone_e164, $password );
+	}
+
+	/**
+	 * Authenticates with a password only when the phone identity is verified.
+	 *
+	 * @param mixed  $phone User-supplied phone.
+	 * @param mixed  $password User-supplied password.
+	 * @param string $ip_address Remote address.
+	 * @return array|WP_Error
+	 */
+	public function password_login( $phone, $password, string $ip_address ) {
+		$settings = $this->authentication_settings();
+		if ( ! in_array( $settings['login_register']['verification_mode'], array( 'password', 'both' ), true ) || ! is_string( $password ) || '' === $password || strlen( $password ) > self::MAX_PASSWORD_LENGTH ) {
+			return $this->generic_failure();
+		}
+
+		$phone_e164 = $this->identities->normalize( $phone );
+		if ( is_wp_error( $phone_e164 ) ) {
+			return $this->generic_failure();
+		}
+
+		$lockout_key = 'mpotp_' . substr( $this->keyed_hash( $phone_e164 . '|' . $ip_address ), 0, 40 );
+		$attempts    = (int) get_transient( $lockout_key );
+		$maximum     = (int) $settings['login_register']['max_failed_attempts'];
+
+		if ( $attempts >= $maximum ) {
+			return $this->generic_failure();
+		}
+
+		$identity = $this->identities->find_verified_identity( $phone_e164 );
+		$user     = ( ! is_wp_error( $identity ) && null !== $identity ) ? get_user_by( 'id', (int) $identity->user_id ) : false;
+
+		if ( ! $user || ! wp_check_password( $password, $user->user_pass, $user->ID ) ) {
+			set_transient( $lockout_key, $attempts + 1, (int) $settings['login_register']['lockout_minutes'] * 60 );
+			return $this->generic_failure();
+		}
+
+		delete_transient( $lockout_key );
+
+		return $this->authenticate_user( (int) $user->ID );
+	}
+
+	/**
+	 * Creates an account only after the supplied phone has been OTP-verified.
+	 *
+	 * @param string $phone_e164 Verified canonical phone.
+	 * @param string $password Optional password selected during registration.
+	 * @return array|WP_Error
+	 */
+	private function register_verified_phone( string $phone_e164, string $password ) {
+		if ( strlen( $password ) > self::MAX_PASSWORD_LENGTH || ( '' !== $password && strlen( $password ) < 12 ) ) {
+			return new WP_Error( 'registration_password_invalid', __( 'Use a password containing at least 12 characters.', 'melipayamak-otp' ), array( 'status' => 400 ) );
+		}
+
+		$existing = $this->identities->find_verified_identity( $phone_e164 );
+		if ( ! is_wp_error( $existing ) && null !== $existing ) {
+			return $this->generic_failure();
+		}
+
+		$login = 'mpotp_' . substr( hash( 'sha256', $phone_e164 ), 0, 24 );
+		if ( get_user_by( 'login', $login ) ) {
+			return $this->generic_failure();
+		}
+
+		$role = $this->safe_registration_role();
+		$user_id = wp_insert_user(
+			array(
+				'user_login' => $login,
+				'user_pass'  => '' === $password ? wp_generate_password( 48, true, true ) : $password,
+				'role'       => $role,
+			)
+		);
+
+		if ( is_wp_error( $user_id ) || ! is_numeric( $user_id ) || (int) $user_id < 1 ) {
+			return $this->generic_failure();
+		}
+
+		$claimed = $this->identities->claim_unverified( (int) $user_id, $phone_e164 );
+		if ( is_wp_error( $claimed ) ) {
+			wp_delete_user( (int) $user_id );
+			return $this->generic_failure();
+		}
+
+		$verified = $this->identities->mark_verified( (int) $user_id, $phone_e164 );
+		if ( is_wp_error( $verified ) ) {
+			wp_delete_user( (int) $user_id );
+			return $this->generic_failure();
+		}
+
+		return $this->authenticate_user( (int) $user_id );
+	}
+
+	/**
+	 * Applies the configured default role only when it is non-privileged.
+	 *
+	 * @return string
+	 */
+	private function safe_registration_role(): string {
+		$settings = $this->authentication_settings();
+		$role     = (string) $settings['login_register']['default_role'];
+		$roles    = function_exists( 'wp_roles' ) ? wp_roles()->roles : array();
+
+		if ( 'administrator' === $role || ! isset( $roles[ $role ]['capabilities'] ) ) {
+			return 'subscriber';
+		}
+
+		$restricted = array( 'manage_options', 'manage_network_options', 'create_users', 'promote_users', 'edit_users', 'delete_users', 'install_plugins', 'activate_plugins', 'unfiltered_html' );
+		foreach ( $restricted as $capability ) {
+			if ( ! empty( $roles[ $role ]['capabilities'][ $capability ] ) ) {
+				return 'subscriber';
+			}
+		}
+
+		return $role;
+	}
+
+	/**
+	 * Establishes a standard WordPress authenticated session.
+	 *
+	 * @param int $user_id Authenticated user ID.
+	 * @return array|WP_Error
+	 */
+	private function authenticate_user( int $user_id ) {
+		$user = get_user_by( 'id', $user_id );
+		if ( ! $user ) {
+			return $this->generic_failure();
+		}
+
+		wp_set_current_user( $user_id );
+		wp_set_auth_cookie( $user_id, true, is_ssl() );
+		do_action( 'wp_login', $user->user_login, $user );
+
+		return array( 'authenticated' => true );
+	}
+
+	/**
+	 * Returns current authentication settings with fail-safe defaults.
+	 *
+	 * @return array
+	 */
+	private function authentication_settings(): array {
+		$settings = Settings::get_settings();
+		$stored   = get_option( 'melipayamak_otp_settings', array() );
+		$login    = isset( $stored['login_register'] ) && is_array( $stored['login_register'] ) ? $stored['login_register'] : array();
+		$settings['login_register']['verification_mode'] = isset( $login['verification_mode'] ) && in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
+		$settings['login_register']['registration_enabled'] = isset( $login['registration_enabled'] ) ? (bool) $login['registration_enabled'] : true;
+
+		return $settings;
+	}
+
+	/**
+	 * Produces a keyed digest without retaining phone numbers or plaintext OTPs.
+	 *
+	 * @param string $value Sensitive value.
+	 * @return string
+	 */
+	private function keyed_hash( string $value ): string {
+		return hash_hmac( 'sha256', $value, wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * Binds a code digest to its unpredictable challenge identifier.
+	 *
+	 * @param string $id Challenge identifier.
+	 * @param string $code OTP.
+	 * @return string
+	 */
+	private function code_hash( string $id, string $code ): string {
+		return hash_hmac( 'sha256', $id . ':' . $code, wp_salt( 'secure_auth' ) );
+	}
+
+	/**
+	 * Returns a uniform authentication failure.
+	 *
+	 * @return WP_Error
+	 */
+	private function generic_failure(): WP_Error {
+		return new WP_Error( 'authentication_failed', __( self::GENERIC_FAILURE, 'melipayamak-otp' ), array( 'status' => 400 ) );
+	}
+}
