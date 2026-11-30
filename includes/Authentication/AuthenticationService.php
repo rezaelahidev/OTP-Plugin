@@ -151,17 +151,27 @@ final class AuthenticationService {
 	 */
 	public function verify_otp( $phone, $challenge_id, $code, string $ip_address, string $password = '' ) {
 		$phone_e164 = $this->identities->normalize( $phone );
+		$code       = $this->normalize_code( $code );
 		if ( is_wp_error( $phone_e164 ) || ! is_string( $challenge_id ) || ! preg_match( '/^[a-f0-9]{64}$/', $challenge_id ) || ! is_string( $code ) || ! preg_match( '/^[0-9]{4,8}$/', $code ) ) {
 			return $this->generic_failure();
 		}
 
+		$settings = $this->authentication_settings();
 		$challenge = $this->challenges->find_active( $challenge_id, $this->keyed_hash( $phone_e164 ) );
-		if ( null === $challenge || (int) $challenge->attempts >= (int) $this->authentication_settings()['login_register']['max_failed_attempts'] ) {
+		if ( null === $challenge || (int) $challenge->attempts >= (int) $settings['login_register']['max_failed_attempts'] ) {
 			return $this->generic_failure();
 		}
 
+		if ( 'login' === $challenge->purpose && ! in_array( $settings['login_register']['verification_mode'], array( 'otp', 'both' ), true ) ) {
+			return $this->generic_failure();
+		}
+
+		if ( '' !== $password && ( strlen( $password ) < 12 || strlen( $password ) > self::MAX_PASSWORD_LENGTH ) ) {
+			return new WP_Error( 'registration_password_invalid', __( 'Use a password containing at least 12 characters.', 'melipayamak-otp' ), array( 'status' => 400 ) );
+		}
+
 		if ( ! hash_equals( (string) $challenge->code_hash, $this->code_hash( $challenge_id, $code ) ) ) {
-			$this->challenges->record_failed_attempt( $challenge_id, (int) $this->authentication_settings()['login_register']['max_failed_attempts'] );
+			$this->challenges->record_failed_attempt( $challenge_id, (int) $settings['login_register']['max_failed_attempts'] );
 			return $this->generic_failure();
 		}
 
@@ -169,7 +179,6 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$settings = $this->authentication_settings();
 		$identity = $this->identities->find_verified_identity( $phone_e164 );
 
 		if ( 'registration' === $challenge->purpose ) {
@@ -336,6 +345,28 @@ final class AuthenticationService {
 		$settings['login_register']['registration_enabled'] = isset( $login['registration_enabled'] ) ? (bool) $login['registration_enabled'] : true;
 
 		return $settings;
+	}
+
+	/**
+	 * Converts Persian and Arabic-Indic numerals before validating a code.
+	 *
+	 * @param mixed $code Submitted code.
+	 * @return mixed
+	 */
+	private function normalize_code( $code ) {
+		if ( ! is_string( $code ) ) {
+			return $code;
+		}
+
+		return strtr(
+			$code,
+			array(
+				'۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+				'۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+				'٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+				'٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+			)
+		);
 	}
 
 	/**
