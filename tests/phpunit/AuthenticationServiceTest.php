@@ -418,4 +418,18 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertSame( array( 'authenticated' => true ), $login );
 	}
 
+
+	public function test_otp_requests_are_rate_limited_per_ip(): void {
+		for ( $index = 0; $index < 20; $index++ ) {
+			$phone  = sprintf( '09123456%03d', $index );
+			$result = $this->service->request_otp( $phone, '192.0.2.40', 'login' );
+			$this->assertTrue( $result['accepted'] );
+		}
+
+		$blocked = $this->service->request_otp( '09123456020', '192.0.2.40', 'login' );
+
+		$this->assertInstanceOf( WP_Error::class, $blocked );
+		$this->assertSame( 'authentication_failed', $blocked->get_error_code() );
+	}
+
 }
