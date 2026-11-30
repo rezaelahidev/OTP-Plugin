@@ -14,8 +14,8 @@ namespace Melipayamak\Otp\Authentication;
  */
 final class AuthenticationSchema {
 
-	public const VERSION     = '1.0.0';
-	public const OPTION_NAME = 'melipayamak_otp_authentication_schema_version';
+	public const VERSION      = '1.0.0';
+	public const OPTION_NAME  = 'melipayamak_otp_authentication_schema_version';
 	public const TABLE_SUFFIX = 'melipayamak_otp_challenges';
 
 	/**
@@ -73,8 +73,8 @@ final class AuthenticationSchema {
 		$table_exists = $wpdb->get_var(
 			$wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table_name ) )
 		);
-		$columns = $wpdb->get_results( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table_name ) );
-		$indexes = $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i', $table_name ) );
+		$columns      = $wpdb->get_results( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table_name ) );
+		$indexes      = $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i', $table_name ) );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		if ( $table_name !== $table_exists || ! $this->has_required_columns( $columns ) || ! $this->has_required_indexes( $indexes ) ) {
