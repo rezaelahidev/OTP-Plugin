@@ -12,58 +12,12 @@ permissions:
   contents: read
 
 jobs:
-  format-m11:
-    name: Normalize M11 formatting baseline
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out the pull request branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install JavaScript dependencies
-        run: npm ci
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          coverage: none
-          tools: composer:v2
-      - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist --no-progress
-      - name: Apply repository JavaScript and CSS lint autofixes
-        run: |
-          npx wp-scripts lint-js --fix src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts playwright.auth.config.ts tests/e2e tests/browser
-          npx wp-scripts lint-style --fix assets/css/admin.css assets/css/authentication-form.css
-      - name: Fix the legacy admin settings PHP baseline
-        run: vendor/bin/phpcbf --standard=phpcs.xml includes/Admin/Settings.php || true
-      - name: Commit formatting fixes to the pull request branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts playwright.auth.config.ts tests/e2e tests/browser assets/css/admin.css assets/css/authentication-form.css includes/Admin/Settings.php package.json
-          if ! git diff --cached --quiet; then
-            git commit -m "style: normalize M11 frontend and admin code"
-            git push origin "HEAD:${GITHUB_HEAD_REF}"
-          fi
-
   javascript:
-    needs: format-m11
-    if: always() && (needs.format-m11.result == 'success' || needs.format-m11.result == 'skipped')
     name: JavaScript quality
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -73,9 +27,8 @@ jobs:
         run: npm ci
       - name: Lint M11 frontend assets
         run: npx wp-scripts lint-js assets/js/authentication-form.js blocks/authentication/index.js src/admin/components/MediaPickerControl.tsx
-      - name: Check repository-wide JavaScript formatting baseline
+      - name: Lint repository-wide JavaScript
         run: npm run lint:js
-        continue-on-error: true
       - name: Lint CSS
         run: npm run lint:css
       - name: Type-check
@@ -91,8 +44,6 @@ jobs:
 
   php:
     name: PHP quality (PHP ${{ matrix.php-version }})
-    needs: format-m11
-    if: always() && (needs.format-m11.result == 'success' || needs.format-m11.result == 'skipped')
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
@@ -101,8 +52,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.sha }}
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -117,6 +66,5 @@ jobs:
         run: find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Check M11 PHP coding standards
         run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php
-      - name: Check repository-wide PHP coding standards baseline
+      - name: Check repository-wide PHP coding standards
         run: composer phpcs
-        continue-on-error: true
