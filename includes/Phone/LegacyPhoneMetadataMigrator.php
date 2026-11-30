@@ -210,10 +210,10 @@ final class LegacyPhoneMetadataMigrator {
 			update_option( self::STATE_OPTION, $state, false );
 
 			return array(
-				'status'       => 'ready',
-				'next_cursor'  => (int) $state['cursor'],
-				'processed'    => 0,
-				'has_more'     => false,
+				'status'      => 'ready',
+				'next_cursor' => (int) $state['cursor'],
+				'processed'   => 0,
+				'has_more'    => false,
 			);
 		}
 
@@ -352,7 +352,7 @@ final class LegacyPhoneMetadataMigrator {
 				'stale',
 				'failed'
 			);
-			$unresolved = (int) $this->database->get_var( $unresolved_query );
+			$unresolved       = (int) $this->database->get_var( $unresolved_query );
 
 			if ( 0 < $unresolved ) {
 				$state['status'] = 'needs_review';
@@ -365,7 +365,7 @@ final class LegacyPhoneMetadataMigrator {
 		update_option( self::STATE_OPTION, $state, false );
 
 		return array(
-			'status'       => $state['status'],
+			'status'      => $state['status'],
 			'next_cursor' => (int) $state['final_cursor'],
 			'counts'      => $counts,
 			'has_more'    => 'completed' !== $state['status'],
@@ -415,7 +415,7 @@ final class LegacyPhoneMetadataMigrator {
 		$conflicts = array();
 
 		foreach ( $rows as $row ) {
-			$phone = (string) $row->phone_e164;
+			$phone      = (string) $row->phone_e164;
 			$conflicts[] = array(
 				'user_id'      => (int) $row->user_id,
 				'status'       => (string) $row->status,
