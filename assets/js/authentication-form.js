@@ -19,25 +19,21 @@
 				const submit = form.querySelector( '.mp-otp-auth__submit' );
 				const codeStep = form.querySelector( '[data-otp-step]' );
 				const challengeInput = form.querySelector(
-					'input[name="challenge_id"]',
+					'input[name="challenge_id"]'
 				);
 				const codeInput = form.querySelector( 'input[name="code"]' );
 				const phoneInput = form.querySelector( 'input[name="phone"]' );
 				const passwordInput = form.querySelector(
-					'input[name="password"]',
+					'input[name="password"]'
 				);
 				const methodControl = form.querySelector( '[data-auth-method]' );
 
 				const clearFieldErrors = () => {
-					form
-						.querySelectorAll( '[data-field-error]' )
-						.forEach( ( item ) => item.remove() );
-					form
-						.querySelectorAll( '[aria-invalid="true"]' )
-						.forEach( ( item ) => {
-							item.removeAttribute( 'aria-invalid' );
-							item.removeAttribute( 'aria-describedby' );
-						} );
+					form.querySelectorAll( '[data-field-error]' ).forEach( ( item ) => item.remove() );
+					form.querySelectorAll( '[aria-invalid="true"]' ).forEach( ( item ) => {
+						item.removeAttribute( 'aria-invalid' );
+						item.removeAttribute( 'aria-describedby' );
+					} );
 				};
 
 				const showMessage = ( text, isError = false, focus = true ) => {
@@ -48,7 +44,7 @@
 					message.classList.toggle( 'is-error', isError );
 					message.classList.toggle(
 						'is-success',
-						! isError && Boolean( text ),
+						! isError && Boolean( text )
 					);
 					if ( text && focus ) {
 						message.focus();
@@ -63,9 +59,9 @@
 						return;
 					}
 					const key = field.slice( 'custom_fields.'.length );
-					const wrapper = Array.from(
-						form.querySelectorAll( '[data-custom-field]' ),
-					).find( ( item ) => item.dataset.customField === key );
+					const wrapper = Array.from( form.querySelectorAll( '[data-custom-field]' ) ).find(
+						( item ) => item.dataset.customField === key
+					);
 					if ( ! wrapper ) {
 						return;
 					}
@@ -81,7 +77,7 @@
 					error.setAttribute( 'role', 'alert' );
 					error.textContent = translate(
 						'field_error',
-						'Please check this field.',
+						'Please check this field.'
 					);
 					input.setAttribute( 'aria-describedby', error.id );
 					wrapper.appendChild( error );
@@ -95,8 +91,8 @@
 							method: 'POST',
 							credentials: 'same-origin',
 							headers: { 'Content-Type': 'application/json' },
-							body: JSON.stringify( payload ),
-						},
+							body: JSON.stringify( payload )
+						}
 					);
 					const result = await response.json();
 					if ( ! response.ok ) {
@@ -104,8 +100,8 @@
 							result.message ||
 								translate(
 									'request_error',
-									'The request could not be completed. Please try again.',
-								),
+									'The request could not be completed. Please try again.'
+								)
 						);
 						error.field =
 							result.data && result.data.field
@@ -118,12 +114,10 @@
 
 				const registrationValues = () => {
 					const values = {};
-					form
-						.querySelectorAll( '[data-custom-field]' )
-						.forEach( ( wrapper ) => {
+					form.querySelectorAll( '[data-custom-field]' ).forEach( ( wrapper ) => {
 							const key = wrapper.dataset.customField;
 							const input = wrapper.querySelector(
-								'input, select, textarea',
+								'input, select, textarea'
 							);
 							if ( input ) {
 								values[ key ] =
@@ -178,11 +172,7 @@
 						}
 					} );
 				}
-				form
-					.querySelectorAll(
-						'[data-custom-field] input, [data-custom-field] select',
-					)
-					.forEach( ( input ) => {
+				form.querySelectorAll( '[data-custom-field] input, [data-custom-field] select' ).forEach( ( input ) => {
 						input.addEventListener( 'input', () => {
 							input.removeAttribute( 'aria-invalid' );
 							const wrapper = input.closest( '[data-custom-field]' );
@@ -209,19 +199,17 @@
 					const purpose = form.dataset.purpose;
 					const phone = phoneInput.value.trim();
 					const password = passwordInput ? passwordInput.value : '';
-					const method =
-						purpose === 'registration'
-							? 'otp'
-							: methodControl
-								? methodControl.value
-								: form.dataset.mode;
+					let method = form.dataset.mode;
+					if ( purpose === 'registration' ) {
+						method = 'otp';
+					} else if ( methodControl ) {
+						method = methodControl.value;
+					}
 
 					try {
 						if ( purpose === 'login' && method === 'password' ) {
 							await request( 'password/login', { phone, password } );
-							showMessage(
-								translate( 'login_success', 'You are now signed in.' ),
-							);
+							showMessage( translate( 'login_success', 'You are now signed in.' ) );
 							window.location.reload();
 							return;
 						}
@@ -229,7 +217,7 @@
 						if ( ! challengeInput.value ) {
 							const result = await request( 'otp/request', {
 								phone,
-								purpose,
+								purpose
 							} );
 							challengeInput.value = result.challenge_id;
 							if ( codeStep ) {
@@ -242,14 +230,14 @@
 							if ( submit ) {
 								submit.textContent = translate(
 									'verify_code',
-									'Verify code',
+									'Verify code'
 								);
 							}
 							showMessage(
 								translate(
 									'otp_prompt',
-									'If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.',
-								),
+									'If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.'
+								)
 							);
 							return;
 						}
@@ -259,7 +247,7 @@
 							challenge_id: challengeInput.value,
 							code: codeInput ? codeInput.value.trim() : '',
 							password:
-								purpose === 'registration' ? password : '',
+								purpose === 'registration' ? password : ''
 						};
 						if ( purpose === 'registration' ) {
 							payload.custom_fields = registrationValues();
@@ -268,8 +256,8 @@
 						showMessage(
 							translate(
 								'registration_success',
-								'Your account is ready. You are now signed in.',
-							),
+								'Your account is ready. You are now signed in.'
+							)
 						);
 						window.location.reload();
 					} catch ( error ) {
@@ -280,10 +268,10 @@
 								? error.message
 								: translate(
 										'request_error',
-										'The request could not be completed.',
+										'The request could not be completed.'
 									),
 							true,
-							! field.startsWith( 'custom_fields.' ),
+							! field.startsWith( 'custom_fields.' )
 						);
 					} finally {
 						if ( submit ) {
@@ -297,9 +285,7 @@
 
 			if ( forms.length && tabs.length ) {
 				const form = forms[ 0 ];
-				const password = form.querySelector(
-					'input[name="password"]',
-				);
+				const password = form.querySelector( 'input[name="password"]' );
 				const methodControl = form.querySelector( '[data-auth-method]' );
 
 				tabs.forEach( ( tab ) =>
@@ -307,7 +293,7 @@
 						form.dataset.purpose = tab.dataset.authPurpose;
 						if ( methodControl ) {
 							const methodField = methodControl.closest(
-								'.mp-otp-auth__field',
+								'.mp-otp-auth__field'
 							);
 							if ( methodField ) {
 								methodField.hidden =
@@ -323,9 +309,7 @@
 									? form.dataset.mode === 'password'
 									: method === 'password';
 						}
-						const challenge = form.querySelector(
-							'input[name="challenge_id"]',
-						);
+						const challenge = form.querySelector( 'input[name="challenge_id"]' );
 						challenge.value = '';
 						const code = form.querySelector( 'input[name="code"]' );
 						if ( code ) {
@@ -336,29 +320,23 @@
 						if ( codeStep ) {
 							codeStep.hidden = true;
 						}
-						const message = form.querySelector(
-							'[data-auth-message]',
-						);
+						const message = form.querySelector( '[data-auth-message]' );
 						if ( message ) {
 							message.textContent = '';
 						}
-						form
-							.querySelectorAll( '[data-field-error]' )
-							.forEach( ( item ) => item.remove() );
-						form
-							.querySelectorAll( '[aria-invalid="true"]' )
-							.forEach( ( item ) =>
-								item.removeAttribute( 'aria-invalid' ),
-							);
+						form.querySelectorAll( '[data-field-error]' ).forEach( ( item ) => item.remove() );
+						form.querySelectorAll( '[aria-invalid="true"]' ).forEach( ( item ) => {
+							item.removeAttribute( 'aria-invalid' );
+						} );
 						const submit = form.querySelector(
-							'.mp-otp-auth__submit',
+							'.mp-otp-auth__submit'
 						);
 						if ( submit ) {
 							submit.textContent =
 								form.dataset.purpose === 'registration'
 									? translate(
 											'create_account',
-											'Create account',
+											'Create account'
 										)
 									: translate( 'continue', 'Continue' );
 						}
@@ -367,13 +345,11 @@
 							item.classList.toggle( 'is-active', active );
 							item.setAttribute(
 								'aria-pressed',
-								active ? 'true' : 'false',
+								active ? 'true' : 'false'
 							);
 						} );
-						form
-							.querySelector( 'input[name="phone"]' )
-							.focus();
-					} ),
+						form.querySelector( 'input[name="phone"]' ).focus();
+					} )
 				);
 			}
 		} );
