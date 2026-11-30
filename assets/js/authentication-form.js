@@ -347,7 +347,7 @@
 				} );
 			}
 
-			const registrationTrigger = this.form.querySelector( '[data-auth-register-trigger]' );
+			const registrationTrigger = this.root.querySelector( '[data-auth-register-trigger]' );
 			if ( registrationTrigger ) {
 				registrationTrigger.addEventListener( 'click', () => {
 					this.form.dataset.purpose = 'registration';
