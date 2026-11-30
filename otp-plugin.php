@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: MeliPayamak OTP
- * Description: A WordPress plugin for providing Login/Register forms based on integrated OTP/Password verification.
+ * Description: A WordPress plugin providing Login/Register forms with OTP and password verification.
  * Version: 0.1.0
  * Author: Melipayamak
  * Requires at least: 7.1.5
