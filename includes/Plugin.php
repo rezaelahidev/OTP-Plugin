@@ -68,7 +68,7 @@ final class Plugin
 
 		$this->admin_page = new AdminPage($plugin_directory);
 		$this->assets     = new Assets($plugin_directory, plugin_dir_url($plugin_file));
-		$this->settings   = new Settings();
+		$this->settings                  = new Settings();\n\t\t$this->phone_identity_schema     = new PhoneIdentitySchema();\n\t\t$this->phone_identity_repository = new PhoneIdentityRepository();\n\t\t$this->phone_identity_service    = new PhoneIdentityService(\n\t\t\tnew PhoneNumberNormalizer(),\n\t\t\t$this->phone_identity_repository\n\t\t);
 	}
 
 	/**
