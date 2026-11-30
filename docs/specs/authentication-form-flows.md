@@ -9,8 +9,8 @@ M11.5 provides a shared frontend authentication form renderer over the M11.4 aut
 The renderer reads the persisted login/register registration-enabled setting and Advanced custom-field settings:
 
 - Registration disabled: render the login form only.
-- Registration enabled and no configured custom fields: render one integrated form with Login and Create an account choices. Both choices share the phone input and form container.
-- Registration enabled and one or more configured custom fields: render separate Login and Create an account forms. The login form contains only the phone number and the configured login method. Configured fields are rendered only in registration.
+- Registration enabled and no configured custom fields: render one integrated form without Login/Create-account tabs. In OTP and combined modes, the backend can complete login or registration after phone verification without disclosing account existence. In password-only mode, a small non-tab registration action switches the same form to the OTP-protected registration purpose.
+- Registration enabled and one or more configured custom fields: render separate Login and Create-account forms behind accessible tabs. The login form contains only the phone number and the configured verification inputs. Configured fields are rendered only in registration.
 
 The supported custom field types are text, email, phone, select, and checkbox. Field keys, labels, required flags, choices, and limits come from the validated Advanced settings contract. The renderer escapes all labels, keys, choices, URLs, and attributes.
 
@@ -32,3 +32,10 @@ The renderer uses explicit labels, semantic sections, keyboard-operable buttons,
 The current production composition root still uses UnavailableOtpDeliveryGateway. Rendering a form does not enable message delivery and does not make a provider request. OTP requests will return the backend's delivery-unavailable response until a delivery adapter is separately authorized and configured.
 
 M11.6 owns the presentation template collection. M11.8 owns the Gutenberg block and shortcode integration. The renderer is exposed from the plugin composition root for those later entry points to reuse.
+
+
+## MVC and adaptive combined mode
+
+The PHP `AuthenticationFormModel` is the read-only settings/view model, `AuthenticationFormRenderer` is the View, and `AuthenticationController` delegates server requests to `AuthenticationService`. The browser script uses separate `AuthenticationFormModel`, `AuthenticationFormView`, and `AuthenticationFormController` classes. The server remains authoritative for all authentication policy and validation.
+
+When verification mode is `both`, no visible Login method selector is rendered. The password input is progressively revealed after plausible phone input; entering a password selects password login, while leaving it empty continues through OTP. This client-side behavior never checks account existence. See [authentication MVC architecture and UX reference audit](authentication-mvc-and-ux.md).

@@ -25,8 +25,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$html     = $renderer->render();
 
 		$this->assertStringContainsString( 'mp-otp-auth--unified', $html );
-		$this->assertStringContainsString( 'data-auth-purpose="login"', $html );
-		$this->assertStringContainsString( 'data-auth-purpose="registration"', $html );
+		$this->assertStringNotContainsString( 'data-auth-tab', $html );
+		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $html );
 		$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
 		$this->assertStringNotContainsString( 'data-custom-field=', $html );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_scripts'], 0 ) );
@@ -49,6 +49,10 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$register = substr( $html, strpos( $html, 'mp-otp-registration-heading' ) );
 
 		$this->assertStringContainsString( 'mp-otp-auth--separate', $html );
+		$this->assertStringContainsString( 'role="tablist"', $html );
+		$this->assertSame( 2, substr_count( $html, 'data-auth-tab' ) );
+		$this->assertStringContainsString( 'data-auth-panel="login"', $html );
+		$this->assertStringContainsString( 'data-auth-panel="registration"', $html );
 		$this->assertSame( 2, substr_count( $html, 'data-otp-auth-form' ) );
 		$this->assertStringNotContainsString( 'data-custom-field=', $login );
 		$this->assertStringContainsString( 'data-custom-field="display_name"', $register );
@@ -185,6 +189,20 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'type="submit"', $ltr );
 		$this->assertStringContainsString( 'aria-labelledby="mp-otp-login-heading-', $ltr );
 		$this->assertStringContainsString( 'for="mp-otp-phone-login-', $ltr );
+	}
+
+	public function test_both_verification_mode_has_no_method_selector_and_uses_progressive_password_input(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'both';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringNotContainsString( 'Login method', $html );
+		$this->assertStringNotContainsString( 'data-auth-method', $html );
+		$this->assertStringContainsString( 'data-password-step hidden', $html );
+		$this->assertStringContainsString( 'leave it empty to receive a one-time code', $html );
+		$this->assertStringContainsString( 'data-mode="both"', $html );
 	}
 
 	public function test_authentication_styles_include_mobile_responsive_rules(): void {

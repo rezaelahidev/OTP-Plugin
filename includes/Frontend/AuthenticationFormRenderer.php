@@ -47,16 +47,12 @@ final class AuthenticationFormRenderer {
 	 */
 	public function render( array $attributes = array() ): string {
 		$settings    = Settings::get_settings();
-		$login       = $settings['login_register'];
-		$fields      = is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
-		$mode        = in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
-		$template_id = isset( $login['template_id'] ) && is_string( $login['template_id'] ) ? $login['template_id'] : 'basic';
-		if ( isset( $attributes['template'] ) && is_string( $attributes['template'] ) && in_array( $attributes['template'], array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ) {
-			$template_id = $attributes['template'];
-		}
-		$template_id = in_array( $template_id, array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ? $template_id : 'basic';
-		$enabled     = ! empty( $login['registration_enabled'] );
-		$separate    = $enabled && ! empty( $fields );
+		$model       = new AuthenticationFormModel( $settings );
+		$fields      = $model->custom_fields();
+		$mode        = $model->verification_mode();
+		$template_id = $model->template_id( $attributes );
+		$enabled     = $model->registration_enabled();
+		$separate    = $model->uses_separate_forms();
 
 		$this->enqueue_assets();
 		$direction               = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
@@ -101,24 +97,23 @@ final class AuthenticationFormRenderer {
 				</div>
 			<?php endif; ?>
 			<?php if ( $separate ) : ?>
+				<div class="mp-otp-auth__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Choose an account action', 'melipayamak-otp' ); ?>">
+					<button type="button" class="mp-otp-auth__tab is-active" role="tab" id="<?php echo esc_attr( $login_heading_id ); ?>" data-auth-purpose="login" data-auth-tab aria-selected="true" aria-controls="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" tabindex="0"><?php esc_html_e( 'Login', 'melipayamak-otp' ); ?></button>
+					<button type="button" class="mp-otp-auth__tab" role="tab" id="<?php echo esc_attr( $registration_heading_id ); ?>" data-auth-purpose="registration" data-auth-tab aria-selected="false" aria-controls="<?php echo esc_attr( $instance_id . '-registration-panel' ); ?>" tabindex="-1"><?php esc_html_e( 'Create an account', 'melipayamak-otp' ); ?></button>
+				</div>
 				<div class="mp-otp-auth__forms">
-					<section class="mp-otp-auth__panel" aria-labelledby="<?php echo esc_attr( $login_heading_id ); ?>">
-						<h2 id="<?php echo esc_attr( $login_heading_id ); ?>"><?php esc_html_e( 'Login', 'melipayamak-otp' ); ?></h2>
+					<section class="mp-otp-auth__panel" id="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" role="tabpanel" data-auth-panel="login" aria-labelledby="<?php echo esc_attr( $login_heading_id ); ?>">
 						<?php echo $this->render_form( 'login', array(), $mode, true, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</section>
-					<section class="mp-otp-auth__panel" aria-labelledby="<?php echo esc_attr( $registration_heading_id ); ?>">
-						<h2 id="<?php echo esc_attr( $registration_heading_id ); ?>"><?php esc_html_e( 'Create an account', 'melipayamak-otp' ); ?></h2>
+					<section class="mp-otp-auth__panel" id="<?php echo esc_attr( $instance_id . '-registration-panel' ); ?>" role="tabpanel" data-auth-panel="registration" aria-labelledby="<?php echo esc_attr( $registration_heading_id ); ?>" hidden>
 						<?php echo $this->render_form( 'registration', $fields, $mode, true, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</section>
 				</div>
 			<?php else : ?>
-				<?php if ( $enabled ) : ?>
-					<div class="mp-otp-auth__tabs" role="group" aria-label="<?php esc_attr_e( 'Choose an account action', 'melipayamak-otp' ); ?>">
-						<button type="button" class="mp-otp-auth__tab is-active" data-auth-purpose="login" aria-pressed="true"><?php esc_html_e( 'Login', 'melipayamak-otp' ); ?></button>
-						<button type="button" class="mp-otp-auth__tab" data-auth-purpose="registration" aria-pressed="false"><?php esc_html_e( 'Create an account', 'melipayamak-otp' ); ?></button>
-					</div>
-				<?php endif; ?>
 				<?php echo $this->render_form( 'login', array(), $mode, $enabled, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php if ( $enabled && 'password' === $mode ) : ?>
+					<button type="button" class="mp-otp-auth__register-link" data-auth-register-trigger><?php esc_html_e( 'New here? Create an account', 'melipayamak-otp' ); ?></button>
+				<?php endif; ?>
 			<?php endif; ?>
 			<?php if ( $show_copyright ) : ?>
 				<footer class="mp-otp-auth__copyright"><?php echo esc_html( $copyright_text ); ?></footer>
@@ -146,6 +141,10 @@ final class AuthenticationFormRenderer {
 				'registration_success' => __( 'Your account is ready. You are now signed in.', 'melipayamak-otp' ),
 				'request_error'        => __( 'The request could not be completed. Please try again.', 'melipayamak-otp' ),
 				'field_error'          => __( 'Please check this field.', 'melipayamak-otp' ),
+				'resend_code'          => __( 'Resend code', 'melipayamak-otp' ),
+				'resend_in'            => __( 'Resend in', 'melipayamak-otp' ),
+				'back_to_login'        => __( 'Back to login', 'melipayamak-otp' ),
+				'create_account_cta'   => __( 'New here? Create an account', 'melipayamak-otp' ),
 			)
 		);
 	}
@@ -162,7 +161,6 @@ final class AuthenticationFormRenderer {
 	 */
 	private function render_form( string $purpose, array $fields, string $mode, bool $registration_enabled, string $instance_id ): string {
 		$is_registration = 'registration' === $purpose;
-		$method          = 'password' === $mode ? 'password' : 'otp';
 		$password_needed = 'password' === $mode;
 		$show_password   = in_array( $mode, array( 'password', 'both' ), true );
 
@@ -173,26 +171,18 @@ final class AuthenticationFormRenderer {
 				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Phone number', 'melipayamak-otp' ); ?></label>
 				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />
 			</div>
-			<?php if ( ! $is_registration && 'both' === $mode ) : ?>
-				<div class="mp-otp-auth__field">
-					<label for="<?php echo esc_attr( 'mp-otp-login-method-' . $instance_id ); ?>"><?php esc_html_e( 'Login method', 'melipayamak-otp' ); ?></label>
-					<select id="<?php echo esc_attr( 'mp-otp-login-method-' . $instance_id ); ?>" data-auth-method>
-						<option value="otp"><?php esc_html_e( 'One-time code', 'melipayamak-otp' ); ?></option>
-						<option value="password"><?php esc_html_e( 'Password', 'melipayamak-otp' ); ?></option>
-					</select>
-				</div>
-			<?php elseif ( ! $is_registration ) : ?>
-				<input type="hidden" data-auth-method value="<?php echo esc_attr( $method ); ?>" />
-			<?php endif; ?>
 			<?php if ( $is_registration ) : ?>
 				<?php foreach ( $fields as $field ) : ?>
 					<?php echo $this->render_custom_field( $field, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endforeach; ?>
 			<?php endif; ?>
 			<?php if ( $show_password ) : ?>
-				<div class="mp-otp-auth__field">
+				<div class="mp-otp-auth__field" data-password-step <?php echo ! $is_registration && 'both' === $mode ? 'hidden' : ''; ?>>
 					<label for="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Password', 'melipayamak-otp' ); ?></label>
 					<input id="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>" name="password" type="password" autocomplete="<?php echo $is_registration ? 'new-password' : 'current-password'; ?>" <?php echo $is_registration ? 'minlength="12"' : ''; ?> maxlength="4096" <?php echo $password_needed ? 'required' : ''; ?> />
+					<?php if ( ! $is_registration && 'both' === $mode ) : ?>
+						<p class="mp-otp-auth__hint"><?php esc_html_e( 'Enter a password to sign in with your password, or leave it empty to receive a one-time code.', 'melipayamak-otp' ); ?></p>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 			<div class="mp-otp-auth__field" data-otp-step hidden>
@@ -202,6 +192,7 @@ final class AuthenticationFormRenderer {
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
 			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'Create account', 'melipayamak-otp' ) : esc_html__( 'Continue', 'melipayamak-otp' ); ?></button>
+			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'Resend code', 'melipayamak-otp' ); ?></button>
 		</form>
 		<?php
 		return (string) ob_get_clean();

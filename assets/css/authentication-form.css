@@ -309,3 +309,64 @@
 .mp-otp-auth__brand .mp-otp-auth__logo {
 	min-height: 2.4rem;
 }
+
+
+/* Progressive authentication feedback and accessible motion. */
+.mp-otp-auth__hint {
+	color: var(--mp-otp-muted);
+	font-size: 0.875rem;
+	margin: 0;
+}
+
+.mp-otp-auth__register-link,
+.mp-otp-auth__resend {
+	appearance: none;
+	background: transparent;
+	border: 0;
+	color: var(--mp-otp-accent);
+	cursor: pointer;
+	font: inherit;
+	font-weight: 600;
+	padding: 0.5rem 0;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.mp-otp-auth__resend:disabled {
+	color: var(--mp-otp-muted);
+	cursor: not-allowed;
+	text-decoration: none;
+}
+
+.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit {
+	cursor: progress;
+	opacity: 0.7;
+}
+
+.mp-otp-auth__panel[hidden],
+.mp-otp-auth [hidden] {
+	display: none !important;
+}
+
+.mp-otp-auth__field,
+.mp-otp-auth__message {
+	transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.mp-otp-auth__tab[aria-selected="true"] {
+	border-color: var(--mp-otp-accent);
+	color: var(--mp-otp-accent);
+	font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mp-otp-auth *,
+	.mp-otp-auth *::before,
+	.mp-otp-auth *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
