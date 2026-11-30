@@ -56,8 +56,8 @@ export interface OtpSettings {
   };
   login_register: {
     template_id: "basic" | "digikala" | "snapp" | "tapsi";
-		verification_mode: 'otp' | 'password' | 'both';
-		registration_enabled: boolean;
+    verification_mode: "otp" | "password" | "both";
+    registration_enabled: boolean;
     line_number: string;
     login_path_enabled: boolean;
     login_path: string;
@@ -137,8 +137,8 @@ export const DEFAULT_SETTINGS: OtpSettings = {
   },
   login_register: {
     template_id: "basic",
-		verification_mode: 'otp',
-		registration_enabled: true,
+    verification_mode: "otp",
+    registration_enabled: true,
     line_number: "",
     login_path_enabled: false,
     login_path: "",
@@ -312,12 +312,14 @@ export function isOtpSettings(value: unknown): value is OtpSettings {
     isBoolean(settings.credentials.console_rest.auth_token_configured) &&
     isRecord(settings.login_register) &&
     isString(settings.login_register.template_id) &&
-    ["basic", "digikala", "snapp", "tapsi"].includes(settings.login_register.template_id) &&
-		typeof settings.login_register.verification_mode === 'string' &&
-		[ 'otp', 'password', 'both' ].includes(
-			settings.login_register.verification_mode
-		) &&
-		isBoolean( settings.login_register.registration_enabled ) &&
+    ["basic", "digikala", "snapp", "tapsi"].includes(
+      settings.login_register.template_id,
+    ) &&
+    typeof settings.login_register.verification_mode === "string" &&
+    ["otp", "password", "both"].includes(
+      settings.login_register.verification_mode,
+    ) &&
+    isBoolean(settings.login_register.registration_enabled) &&
     isString(settings.login_register.line_number) &&
     isBoolean(settings.login_register.login_path_enabled) &&
     isString(settings.login_register.login_path) &&
@@ -425,33 +427,33 @@ export function validateSettings(
     );
   }
 
-	if (
-		! [ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
-			settings.login_register.template_id,
-		)
-	) {
-		errors[ 'login_register.template_id' ] = __(
-			'Choose one of the available authentication templates.',
-			'melipayamak-otp',
-		);
-	}
+  if (
+    !["basic", "digikala", "snapp", "tapsi"].includes(
+      settings.login_register.template_id,
+    )
+  ) {
+    errors["login_register.template_id"] = __(
+      "Choose one of the available authentication templates.",
+      "melipayamak-otp",
+    );
+  }
 
-	if (
-		! Number.isInteger( settings.styles.logo_attachment_id ) ||
-		settings.styles.logo_attachment_id < 0
-	) {
-		errors[ 'styles.logo_attachment_id' ] = __(
-			'Choose a valid image from the media library.',
-			'melipayamak-otp',
-		);
-	}
+  if (
+    !Number.isInteger(settings.styles.logo_attachment_id) ||
+    settings.styles.logo_attachment_id < 0
+  ) {
+    errors["styles.logo_attachment_id"] = __(
+      "Choose a valid image from the media library.",
+      "melipayamak-otp",
+    );
+  }
 
-	if ( settings.styles.copyright_text.length > 250 ) {
-		errors[ 'styles.copyright_text' ] = __(
-			'Keep copyright text within 250 characters.',
-			'melipayamak-otp',
-		);
-	}
+  if (settings.styles.copyright_text.length > 250) {
+    errors["styles.copyright_text"] = __(
+      "Keep copyright text within 250 characters.",
+      "melipayamak-otp",
+    );
+  }
 
   const seenKeys = new Set<string>();
   settings.advanced.custom_fields.forEach((field, index) => {
