@@ -343,9 +343,16 @@ final class LegacyPhoneMetadataMigrator {
 		);
 
 		if ( 0 === $remaining && count( $candidates ) < $batch_size ) {
-			$unresolved = (int) $this->database->get_var(
-				"SELECT COUNT(*) FROM " . $this->get_table_name() . " WHERE status IN ('invalid', 'multiple_values', 'duplicate', 'identity_conflict', 'stale', 'failed')"
+			$unresolved_query = $this->database->prepare(
+				'SELECT COUNT(*) FROM ' . $this->get_table_name() . ' WHERE status IN (%s, %s, %s, %s, %s, %s)',
+				'invalid',
+				'multiple_values',
+				'duplicate',
+				'identity_conflict',
+				'stale',
+				'failed'
 			);
+			$unresolved = (int) $this->database->get_var( $unresolved_query );
 
 			if ( 0 < $unresolved ) {
 				$state['status'] = 'needs_review';
