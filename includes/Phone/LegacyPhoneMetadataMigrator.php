@@ -32,18 +32,21 @@ final class LegacyPhoneMetadataMigrator {
 
 	/**
 	 * Shared phone identity service.
+	 *
 	 * @var PhoneIdentityService
 	 */
 	private $identity_service;
 
 	/**
 	 * Authoritative identity repository.
+	 *
 	 * @var PhoneIdentityRepository
 	 */
 	private $identity_repository;
 
 	/**
 	 * WordPress database connection.
+	 *
 	 * @var object
 	 */
 	private $database;
@@ -52,8 +55,8 @@ final class LegacyPhoneMetadataMigrator {
 	 * Creates the migrator.
 	 *
 	 * @param PhoneIdentityService    $identity_service    Shared identity service.
-	 * @param PhoneIdentityRepository   $identity_repository Identity repository.
-	 * @param object|null            $database            Optional wpdb-compatible connection.
+	 * @param PhoneIdentityRepository $identity_repository Identity repository.
+	 * @param object|null             $database            Optional wpdb-compatible connection.
 	 * @throws \\InvalidArgumentException When no database connection is available.
 	 */
 	public function __construct(
@@ -264,15 +267,15 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		$state['status'] = 'finalizing';
-		$batch_size = $this->normalize_batch_size( $batch_size );
-		$query      = $this->database->prepare(
+		$batch_size      = $this->normalize_batch_size( $batch_size );
+		$query           = $this->database->prepare(
 			'SELECT user_id, phone_e164 FROM ' . $this->get_table_name() . ' WHERE status = %s AND user_id > %d ORDER BY user_id ASC LIMIT %d',
 			'eligible',
 			(int) $state['final_cursor'],
 			$batch_size
 		);
-		$candidates = $this->database->get_results( $query );
-		$counts     = array(
+		$candidates      = $this->database->get_results( $query );
+		$counts          = array(
 			'migrated'          => 0,
 			'duplicate'         => 0,
 			'identity_conflict' => 0,
@@ -348,9 +351,9 @@ final class LegacyPhoneMetadataMigrator {
 
 		return array(
 			'status'       => $state['status'],
-			'next_cursor'  => (int) $state['final_cursor'],
-			'counts'       => $counts,
-			'has_more'     => 'completed' !== $state['status'],
+			'next_cursor' => (int) $state['final_cursor'],
+			'counts'      => $counts,
+			'has_more'    => 'completed' !== $state['status'],
 		);
 	}
 
@@ -381,8 +384,8 @@ final class LegacyPhoneMetadataMigrator {
 	 * @return array
 	 */
 	public function get_conflicts( int $after_user_id = 0, int $limit = 100 ): array {
-		$limit = $this->normalize_batch_size( $limit );
-		$query = $this->database->prepare(
+		$limit     = $this->normalize_batch_size( $limit );
+		$query     = $this->database->prepare(
 			'SELECT user_id, phone_e164, status, source_key FROM ' . $this->get_table_name() . ' WHERE status IN (%s, %s, %s, %s, %s, %s) AND user_id > %d ORDER BY user_id ASC LIMIT %d',
 			'invalid',
 			'multiple_values',
