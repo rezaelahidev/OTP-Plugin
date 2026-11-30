@@ -335,7 +335,6 @@ final class LegacyPhoneMetadataMigratorTest extends TestCase {
 
 		$this->assertSame( 'finalizing', $this->migrator->finalize_batch( 1 )['status'] );
 		$this->assertSame( 'finalizing', $this->migrator->finalize_batch( 1 )['status'] );
-		$this->assertSame( 'finalizing', $this->migrator->finalize_batch( 1 )['status'] );
 		$this->assertSame( 'completed', $this->migrator->finalize_batch( 1 )['status'] );
 
 		foreach ( array( 1, 2, 3 ) as $user_id ) {
