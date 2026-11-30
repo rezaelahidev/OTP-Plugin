@@ -44,9 +44,9 @@ final class AuthenticationService {
 	/**
 	 * Creates the authentication service.
 	 *
-	 * @param PhoneIdentityService $identities Canonical identity service.
+	 * @param PhoneIdentityService   $identities Canonical identity service.
 	 * @param OtpChallengeRepository $challenges Challenge persistence.
-	 * @param OtpDeliveryGateway $delivery Delivery adapter.
+	 * @param OtpDeliveryGateway     $delivery Delivery adapter.
 	 */
 	public function __construct( PhoneIdentityService $identities, OtpChallengeRepository $challenges, OtpDeliveryGateway $delivery ) {
 		$this->identities = $identities;
@@ -371,7 +371,6 @@ final class AuthenticationService {
 		}
 
 		return in_array( 'subscriber', $allowed, true ) ? 'subscriber' : ( isset( $allowed[0] ) ? $allowed[0] : '' );
-
 	}
 
 	/**
