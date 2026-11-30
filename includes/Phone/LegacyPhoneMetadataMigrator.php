@@ -306,8 +306,13 @@ final class LegacyPhoneMetadataMigrator {
 			$result = $this->identity_repository->claim_unverified( $user_id, $phone );
 
 			if ( is_wp_error( $result ) ) {
-				$this->set_candidate_status( $user_id, 'identity_conflict' );
-				++$counts['identity_conflict'];
+				if ( 'phone_identity_conflict' === $result->get_error_code() ) {
+					$this->set_candidate_status( $user_id, 'identity_conflict' );
+					++$counts['identity_conflict'];
+				} else {
+					$this->set_candidate_status( $user_id, 'failed' );
+					++$counts['failed'];
+				}
 				continue;
 			}
 
@@ -367,7 +372,7 @@ final class LegacyPhoneMetadataMigrator {
 	public function get_conflicts( int $after_user_id = 0, int $limit = 100 ): array {
 		$limit = $this->normalize_batch_size( $limit );
 		$query = $this->database->prepare(
-			"SELECT user_id, phone_e164, status, source_key FROM " . $this->get_table_name() . " WHERE status IN ('invalid', 'multiple_values', 'duplicate', 'identity_conflict', 'stale') AND user_id > %d ORDER BY user_id ASC LIMIT %d",
+			"SELECT user_id, phone_e164, status, source_key FROM " . $this->get_table_name() . " WHERE status IN ('invalid', 'multiple_values', 'duplicate', 'identity_conflict', 'stale', 'failed') AND user_id > %d ORDER BY user_id ASC LIMIT %d",
 			$after_user_id,
 			$limit
 		);
