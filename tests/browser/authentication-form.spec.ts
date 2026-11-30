@@ -6,11 +6,13 @@ const authenticationScript = path.resolve(
 	'assets/js/authentication-form.js'
 );
 
-function createMarkup( options: {
-	purpose?: 'login' | 'registration';
-	customFields?: boolean;
-	tabs?: boolean;
-} = {} ): string {
+function createMarkup(
+	options: {
+		purpose?: 'login' | 'registration';
+		customFields?: boolean;
+		tabs?: boolean;
+	} = {}
+): string {
 	const purpose = options.purpose || 'login';
 	const customFields = options.customFields
 		? '<div data-custom-field="display_name"><label for="otp-display-name">Display name</label><input id="otp-display-name" name="custom_fields[display_name]" required></div>'
@@ -57,7 +59,9 @@ async function loadAuthenticationPage(
 	await page.addScriptTag( { path: authenticationScript } );
 }
 
-test( 'requests an OTP and reveals the verification step', async ( { page } ) => {
+test( 'requests an OTP and reveals the verification step', async ( {
+	page,
+} ) => {
 	let requestPayload: Record< string, unknown > | undefined;
 
 	await page.route( '**/auth/otp/request', async ( route ) => {
@@ -87,7 +91,9 @@ test( 'requests an OTP and reveals the verification step', async ( { page } ) =>
 	} );
 } );
 
-test( 'sends registration fields and maps server errors to the matching field', async ( { page } ) => {
+test( 'sends registration fields and maps server errors to the matching field', async ( {
+	page,
+} ) => {
 	let verificationPayload: Record< string, unknown > | undefined;
 
 	await page.route( '**/auth/otp/request', ( route ) =>
@@ -134,7 +140,9 @@ test( 'sends registration fields and maps server errors to the matching field', 
 	expect( verificationPayload ).not.toHaveProperty( 'purpose' );
 } );
 
-test( 'switches the unified form between login and registration modes', async ( { page } ) => {
+test( 'switches the unified form between login and registration modes', async ( {
+	page,
+} ) => {
 	await loadAuthenticationPage( page, createMarkup( { tabs: true } ) );
 
 	const methodField = page.locator( '.mp-otp-auth__field' );
