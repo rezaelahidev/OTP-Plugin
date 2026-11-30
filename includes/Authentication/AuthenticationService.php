@@ -18,29 +18,40 @@ use WP_Error;
  */
 final class AuthenticationService {
 
-	private const GENERIC_FAILURE = 'The phone number or verification details are invalid. Please try again.';
 	private const MAX_PASSWORD_LENGTH = 4096;
 
-	/** @var PhoneIdentityService */
+	/**
+	 * Canonical phone identity service.
+	 *
+	 * @var PhoneIdentityService
+	 */
 	private $identities;
 
-	/** @var OtpChallengeRepository */
+	/**
+	 * Persistent OTP challenge repository.
+	 *
+	 * @var OtpChallengeRepository
+	 */
 	private $challenges;
 
-	/** @var OtpDeliveryGateway */
+	/**
+	 * Configured OTP delivery adapter.
+	 *
+	 * @var OtpDeliveryGateway
+	 */
 	private $delivery;
 
 	/**
 	 * Creates the authentication service.
 	 *
-	 * @param PhoneIdentityService    $identities Canonical identity service.
+	 * @param PhoneIdentityService $identities Canonical identity service.
 	 * @param OtpChallengeRepository $challenges Challenge persistence.
-	 * @param OtpDeliveryGateway     $delivery Delivery adapter.
+	 * @param OtpDeliveryGateway $delivery Delivery adapter.
 	 */
 	public function __construct( PhoneIdentityService $identities, OtpChallengeRepository $challenges, OtpDeliveryGateway $delivery ) {
 		$this->identities = $identities;
 		$this->challenges = $challenges;
-		$this->delivery  = $delivery;
+		$this->delivery   = $delivery;
 	}
 
 	/**
@@ -82,24 +93,24 @@ final class AuthenticationService {
 			return $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, (int) $settings['otp']['expiry_seconds'], $cooldown );
 		}
 
-		$length = (int) $settings['otp']['length'];
-		$code   = str_pad( (string) random_int( 0, ( 10 ** $length ) - 1 ), $length, '0', STR_PAD_LEFT );
-		$id     = bin2hex( random_bytes( 32 ) );
-		$now    = time();
+		$length  = (int) $settings['otp']['length'];
+		$code    = str_pad( (string) random_int( 0, ( 10 ** $length ) - 1 ), $length, '0', STR_PAD_LEFT );
+		$id      = bin2hex( random_bytes( 32 ) );
+		$now     = time();
 		$expires = (int) $settings['otp']['expiry_seconds'];
 
 		$created = $this->challenges->create(
 			array(
-				'id'          => $id,
-				'phone_hash'  => $phone_hash,
-				'code_hash'   => $this->code_hash( $id, $code ),
-				'purpose'     => $purpose,
-				'ip_hash'     => $ip_hash,
-				'attempts'    => 0,
-				'expires_at'  => gmdate( 'Y-m-d H:i:s', $now + $expires ),
-				'resend_after'=> gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
-				'consumed_at' => null,
-				'created_at'  => gmdate( 'Y-m-d H:i:s', $now ),
+				'id'           => $id,
+				'phone_hash'   => $phone_hash,
+				'code_hash'    => $this->code_hash( $id, $code ),
+				'purpose'      => $purpose,
+				'ip_hash'      => $ip_hash,
+				'attempts'     => 0,
+				'expires_at'   => gmdate( 'Y-m-d H:i:s', $now + $expires ),
+				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
+				'consumed_at'  => null,
+				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
 			)
 		);
 
@@ -118,9 +129,9 @@ final class AuthenticationService {
 		}
 
 		return array(
-			'accepted'      => true,
-			'challenge_id'  => $id,
-			'expires_in'    => $expires,
+			'accepted'     => true,
+			'challenge_id' => $id,
+			'expires_in'   => $expires,
 			'resend_after' => $cooldown,
 		);
 	}
@@ -142,7 +153,7 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$settings = $this->authentication_settings();
+		$settings  = $this->authentication_settings();
 		$challenge = $this->challenges->find_active( $challenge_id, $this->keyed_hash( $phone_e164 ) );
 		if ( null === $challenge || (int) $challenge->attempts >= (int) $settings['login_register']['max_failed_attempts'] ) {
 			return $this->generic_failure();
@@ -298,9 +309,9 @@ final class AuthenticationService {
 	 * @return array|WP_Error
 	 */
 	private function create_silent_challenge( string $phone_hash, string $ip_hash, string $purpose, int $expires, int $cooldown ) {
-		$id  = bin2hex( random_bytes( 32 ) );
-		$now = time();
-		$code = (string) random_int( 0, 999999 );
+		$id   = bin2hex( random_bytes( 32 ) );
+		$now  = time();
+		$code = str_pad( (string) random_int( 0, 999999 ), 6, '0', STR_PAD_LEFT );
 
 		$created = $this->challenges->create(
 			array(
@@ -391,7 +402,7 @@ final class AuthenticationService {
 		$settings = Settings::get_settings();
 		$stored   = get_option( 'melipayamak_otp_settings', array() );
 		$login    = isset( $stored['login_register'] ) && is_array( $stored['login_register'] ) ? $stored['login_register'] : array();
-		$settings['login_register']['verification_mode'] = isset( $login['verification_mode'] ) && in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
+		$settings['login_register']['verification_mode']    = isset( $login['verification_mode'] ) && in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
 		$settings['login_register']['registration_enabled'] = isset( $login['registration_enabled'] ) ? (bool) $login['registration_enabled'] : true;
 
 		return $settings;
@@ -411,10 +422,26 @@ final class AuthenticationService {
 		return strtr(
 			$code,
 			array(
-				'۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
-				'۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
-				'٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
-				'٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+				'۰' => '0',
+				'۱' => '1',
+				'۲' => '2',
+				'۳' => '3',
+				'۴' => '4',
+				'۵' => '5',
+				'۶' => '6',
+				'۷' => '7',
+				'۸' => '8',
+				'۹' => '9',
+				'٠' => '0',
+				'١' => '1',
+				'٢' => '2',
+				'٣' => '3',
+				'٤' => '4',
+				'٥' => '5',
+				'٦' => '6',
+				'٧' => '7',
+				'٨' => '8',
+				'٩' => '9',
 			)
 		);
 	}
@@ -446,6 +473,6 @@ final class AuthenticationService {
 	 * @return WP_Error
 	 */
 	private function generic_failure(): WP_Error {
-		return new WP_Error( 'authentication_failed', __( self::GENERIC_FAILURE, 'melipayamak-otp' ), array( 'status' => 400 ) );
+		return new WP_Error( 'authentication_failed', __( 'The phone number or verification details are invalid. Please try again.', 'melipayamak-otp' ), array( 'status' => 400 ) );
 	}
 }
