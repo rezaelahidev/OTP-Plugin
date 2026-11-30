@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: MeliPayamak OTP
- * Description: A WordPress plugin providing Login/Register forms with OTP and password verification.
+ * Description: A WordPress plugin for OTP and password-based login and registration.
  * Version: 0.1.0
  * Author: Melipayamak
  * Requires at least: 7.1.5
@@ -34,7 +34,7 @@ if ( ! is_readable( $autoload_file ) ) {
 			}
 			?>
 			<div class="notice notice-error">
-				<p><?php esc_html_e( 'The MeliPayamak OTP Composer autoloader is missing. Run composer install in the plugin directory.', 'melipayamak-otp' ); ?></p>
+				<p><?php esc_html_e( 'Composer dependencies are missing. Run composer install in the plugin directory.', 'melipayamak-otp' ); ?></p>
 			</div>
 			<?php
 		}
