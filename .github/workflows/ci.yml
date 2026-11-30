@@ -40,7 +40,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Apply repository JavaScript and CSS lint autofixes
         run: |
-          npx wp-scripts lint-js --fix src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts tests/e2e
+          npx wp-scripts lint-js --fix src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts playwright.auth.config.ts tests/e2e tests/browser
           npx wp-scripts lint-style --fix assets/css/admin.css assets/css/authentication-form.css
       - name: Fix the legacy admin settings PHP baseline
         run: vendor/bin/phpcbf --standard=phpcs.xml includes/Admin/Settings.php || true
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts tests/e2e assets/css/admin.css assets/css/authentication-form.css includes/Admin/Settings.php
+          git add -A src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts playwright.auth.config.ts tests/e2e tests/browser assets/css/admin.css assets/css/authentication-form.css includes/Admin/Settings.php package.json
           if ! git diff --cached --quiet; then
             git commit -m "style: normalize M11 frontend and admin code"
             git push origin "HEAD:${GITHUB_HEAD_REF}"
@@ -84,6 +84,10 @@ jobs:
         run: npm run build
       - name: Run JavaScript tests
         run: npm test
+      - name: Install Chromium for authentication browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run frontend authentication browser tests
+        run: npm run test:auth-browser
 
   php:
     name: PHP quality (PHP ${{ matrix.php-version }})

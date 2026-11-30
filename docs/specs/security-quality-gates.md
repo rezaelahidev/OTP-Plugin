@@ -34,7 +34,7 @@ Raw phone numbers, user IDs, challenge IDs, OTPs, passwords, API credentials, to
 
 The shared renderer uses explicit labels, unique IDs per instance, semantic sections, a live status region, keyboard-operable buttons/selects, and visible field-level feedback. Direction is derived from WordPress RTL state. Template CSS is scoped under .mp-otp-auth, uses logical properties, and includes a mobile breakpoint. PHPUnit tests cover RTL/LTR markup, accessibility attributes, responsive CSS markers, and multiple instances.
 
-A full browser/screen-reader certification matrix has not yet been run. The existing Playwright suite currently covers the administration tab navigation, not the complete live OTP journey.
+An isolated Chromium Playwright suite exercises the frontend OTP request, registration custom-field submission/error mapping, and unified login/registration tab behavior using mocked REST responses. It does not send live SMS or replace a production WordPress/browser compatibility matrix or screen-reader certification.
 
 ## Migration, rollback, and recovery
 
