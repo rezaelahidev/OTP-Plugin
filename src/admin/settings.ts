@@ -314,8 +314,10 @@ export function isOtpSettings(value: unknown): value is OtpSettings {
     isRecord(settings.login_register) &&
     isString(settings.login_register.template_id) &&
     typeof settings.login_register.verification_mode === 'string' &&
-    ['otp', 'password', 'both'].includes(settings.login_register.verification_mode) &&
-    isBoolean(settings.login_register.registration_enabled) &&
+		[ 'otp', 'password', 'both' ].includes(
+			settings.login_register.verification_mode
+		) &&
+		isBoolean( settings.login_register.registration_enabled ) &&
     isString(settings.login_register.line_number) &&
     isBoolean(settings.login_register.login_path_enabled) &&
     isString(settings.login_register.login_path) &&
