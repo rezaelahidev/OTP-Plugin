@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Owns persisted OTP administration settings and their REST boundary.
  *
