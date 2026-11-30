@@ -415,7 +415,7 @@ final class LegacyPhoneMetadataMigrator {
 		$conflicts = array();
 
 		foreach ( $rows as $row ) {
-			$phone      = (string) $row->phone_e164;
+			$phone       = (string) $row->phone_e164;
 			$conflicts[] = array(
 				'user_id'      => (int) $row->user_id,
 				'status'       => (string) $row->status,
