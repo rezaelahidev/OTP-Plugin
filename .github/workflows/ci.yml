@@ -40,7 +40,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Apply repository JavaScript and CSS lint autofixes
         run: |
-          npx wp-scripts lint-js --fix src/admin assets/js/authentication-form.js blocks/authentication/index.js
+          npx wp-scripts lint-js --fix src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts tests/e2e
           npx wp-scripts lint-style --fix assets/css/admin.css assets/css/authentication-form.css
       - name: Fix the legacy admin settings PHP baseline
         run: vendor/bin/phpcbf --standard=phpcs.xml includes/Admin/Settings.php || true
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src/admin assets/js/authentication-form.js blocks/authentication/index.js assets/css/admin.css assets/css/authentication-form.css includes/Admin/Settings.php
+          git add -A src/admin assets/js/authentication-form.js blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts tests/e2e assets/css/admin.css assets/css/authentication-form.css includes/Admin/Settings.php
           if ! git diff --cached --quiet; then
             git commit -m "style: normalize M11 frontend and admin code"
             git push origin "HEAD:${GITHUB_HEAD_REF}"

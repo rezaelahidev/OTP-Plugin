@@ -14,8 +14,8 @@
 }
 
 .mp-otp-auth *,
- .mp-otp-auth *::before,
- .mp-otp-auth *::after {
+.mp-otp-auth *::before,
+.mp-otp-auth *::after {
 	box-sizing: border-box;
 }
 
@@ -71,7 +71,7 @@
 }
 
 .mp-otp-auth__field input:not([type="checkbox"]),
- .mp-otp-auth__field select {
+.mp-otp-auth__field select {
 	width: 100%;
 	min-height: 2.75rem;
 	border: 1px solid var(--mp-otp-border);
@@ -88,7 +88,7 @@
 }
 
 .mp-otp-auth__field input:focus-visible,
- .mp-otp-auth__field select:focus-visible,
+.mp-otp-auth__field select:focus-visible,
 .mp-otp-auth button:focus-visible {
 	outline: 2px solid var(--mp-otp-accent);
 	outline-offset: 2px;
@@ -112,14 +112,14 @@
 }
 
 .mp-otp-auth__message,
- .mp-otp-auth__field-error {
+.mp-otp-auth__field-error {
 	min-height: 1.25rem;
 	margin: 0;
 	color: var(--mp-otp-muted);
 }
 
 .mp-otp-auth__message.is-error,
- .mp-otp-auth__field-error {
+.mp-otp-auth__field-error {
 	color: #b42318;
 }
 
