@@ -97,7 +97,11 @@ final class LegacyPhoneMetadataMigrator {
 			return new WP_Error( 'phone_migration_in_progress', 'A phone migration is already in progress.' );
 		}
 
-		$this->database->query( 'DELETE FROM ' . $this->get_table_name() );
+		$deleted = $this->database->query( 'DELETE FROM ' . $this->get_table_name() );
+
+		if ( false === $deleted ) {
+			return new WP_Error( 'phone_migration_reset_failed', 'The previous migration staging data could not be reset.' );
+		}
 
 		$state = array(
 			'status'      => 'scanning',
@@ -321,6 +325,7 @@ final class LegacyPhoneMetadataMigrator {
 
 		if ( 0 === $remaining && count( $candidates ) < $batch_size ) {
 			$state['status'] = 'completed';
+			$this->database->query( 'UPDATE ' . $this->get_table_name() . ' SET phone_e164 = NULL' );
 		}
 
 		update_option( self::STATE_OPTION, $state, false );
@@ -396,6 +401,18 @@ final class LegacyPhoneMetadataMigrator {
 
 		if ( ! isset( $state['status'] ) || ! in_array( $state['status'], array( 'ready', 'finalizing' ), true ) ) {
 			return new WP_Error( 'phone_migration_not_ready', 'Candidates can only be retried after the scan is complete.' );
+		}
+
+		if ( $user_id < 1 ) {
+			return new WP_Error( 'invalid_phone_migration_user', 'Choose a valid user to retry.' );
+		}
+
+		$exists = $this->database->get_var(
+			$this->database->prepare( 'SELECT user_id FROM ' . $this->get_table_name() . ' WHERE user_id = %d', $user_id )
+		);
+
+		if ( null === $exists ) {
+			return new WP_Error( 'phone_migration_candidate_not_found', 'The selected user is not part of this migration.' );
 		}
 
 		$record = $this->inspect_user( $user_id, $state['source_keys'] );
