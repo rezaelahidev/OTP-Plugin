@@ -12,6 +12,7 @@ namespace Melipayamak\Otp;
 use Melipayamak\Otp\Admin\AdminPage;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
+use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
