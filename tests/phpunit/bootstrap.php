@@ -324,8 +324,114 @@ if ( ! function_exists( 'wp_set_script_translations' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_salt' ) ) {
+	function wp_salt( string $scheme = 'auth' ): string {
+		return 'otp-test-secret-' . $scheme;
+	}
+}
+
+if ( ! function_exists( 'wp_unslash' ) ) {
+	function wp_unslash( $value ) {
+		return is_string( $value ) ? stripslashes( $value ) : $value;
+	}
+}
+
+if ( ! function_exists( 'do_action' ) ) {
+	function do_action( string $hook, ...$arguments ): void {
+		$GLOBALS['otp_test_fired_actions'][] = array( $hook, $arguments );
+	}
+}
+
+if ( ! function_exists( 'get_transient' ) ) {
+	function get_transient( string $key ) {
+		return isset( $GLOBALS['otp_test_transients'][ $key ] ) ? $GLOBALS['otp_test_transients'][ $key ] : false;
+	}
+}
+
+if ( ! function_exists( 'set_transient' ) ) {
+	function set_transient( string $key, $value, int $expiration = 0 ): bool {
+		$GLOBALS['otp_test_transients'][ $key ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'delete_transient' ) ) {
+	function delete_transient( string $key ): bool {
+		unset( $GLOBALS['otp_test_transients'][ $key ] );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_generate_password' ) ) {
+	function wp_generate_password( int $length = 12, bool $special_chars = true, bool $extra_special_chars = false ): string {
+		return substr( bin2hex( random_bytes( (int) ceil( $length / 2 ) ) ), 0, $length );
+	}
+}
+
+if ( ! function_exists( 'wp_insert_user' ) ) {
+	function wp_insert_user( array $userdata ) {
+		foreach ( $GLOBALS['otp_test_users'] as $user ) {
+			if ( $user->user_login === $userdata['user_login'] ) {
+				return new WP_Error( 'existing_user_login', 'User login already exists.' );
+			}
+		}
+
+		$user_id           = ++$GLOBALS['otp_test_next_user_id'];
+		$user              = (object) $userdata;
+		$user->ID          = $user_id;
+		$user->user_pass   = password_hash( $userdata['user_pass'], PASSWORD_DEFAULT );
+		$GLOBALS['otp_test_users'][ $user_id ] = $user;
+
+		return $user_id;
+	}
+}
+
+if ( ! function_exists( 'get_user_by' ) ) {
+	function get_user_by( string $field, $value ) {
+		foreach ( $GLOBALS['otp_test_users'] as $user ) {
+			if ( ( 'id' === $field && (int) $user->ID === (int) $value ) || ( 'login' === $field && $user->user_login === $value ) ) {
+				return $user;
+			}
+		}
+
+		return false;
+	}
+}
+
+if ( ! function_exists( 'wp_delete_user' ) ) {
+	function wp_delete_user( int $user_id ): bool {
+		unset( $GLOBALS['otp_test_users'][ $user_id ] );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_check_password' ) ) {
+	function wp_check_password( string $password, string $hash, int $user_id = 0 ): bool {
+		return password_verify( $password, $hash );
+	}
+}
+
+if ( ! function_exists( 'wp_set_current_user' ) ) {
+	function wp_set_current_user( int $user_id ) {
+		$GLOBALS['otp_test_current_user'] = $user_id;
+		return get_user_by( 'id', $user_id );
+	}
+}
+
+if ( ! function_exists( 'wp_set_auth_cookie' ) ) {
+	function wp_set_auth_cookie( int $user_id, bool $remember = false, $secure = '', string $token = '' ): void {
+		$GLOBALS['otp_test_auth_cookie'] = array( $user_id, $remember, $secure );
+	}
+}
+
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
+	$GLOBALS['otp_test_fired_actions'] = array();
+	$GLOBALS['otp_test_transients'] = array();
+	$GLOBALS['otp_test_users'] = array();
+	$GLOBALS['otp_test_next_user_id'] = 100;
+	$GLOBALS['otp_test_current_user'] = 0;
+	$GLOBALS['otp_test_auth_cookie'] = null;
 	$GLOBALS['otp_test_dbdelta']     = array();
 	$GLOBALS['otp_test_capabilities'] = array( 'manage_options' => true );
 	$GLOBALS['otp_test_locale']       = 'en_US';
