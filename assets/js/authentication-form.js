@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   document.querySelectorAll(".mp-otp-auth[data-rest-base]").forEach((root) => {
+    if (root.dataset.authInitialized === "true") return;
+    root.dataset.authInitialized = "true";
     const forms = root.querySelectorAll("[data-otp-auth-form]");
     const tabs = root.querySelectorAll("[data-auth-purpose]");
     const strings = window.melipayamakOtpAuth || {};
@@ -41,7 +43,7 @@
         const error = document.createElement("p");
         error.className = "mp-otp-auth__field-error";
         error.dataset.fieldError = "true";
-        error.id = "mp-otp-error-" + key;
+        error.id = root.id + "-error-" + key;
         error.setAttribute("role", "alert");
         error.textContent = translate("field_error", "Please check this field.");
         input.setAttribute("aria-describedby", error.id);

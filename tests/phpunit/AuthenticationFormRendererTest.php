@@ -132,4 +132,36 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringNotContainsString( '<script>alert(1)</script>', $html );
 	}
 
+
+	public function test_presentation_override_is_allowlisted_and_does_not_change_authentication_policy(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['template_id'] = 'basic';
+		$settings['login_register']['registration_enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
+		$allowed  = $renderer->render( array( 'template' => 'tapsi' ) );
+		$invalid  = $renderer->render( array( 'template' => '../../external' ) );
+
+		$this->assertStringContainsString( 'data-template-id="tapsi"', $allowed );
+		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $allowed );
+		$this->assertStringContainsString( 'data-template-id="basic"', $invalid );
+		$this->assertStringNotContainsString( 'external', $invalid );
+	}
+
+	public function test_multiple_rendered_instances_receive_unique_root_and_control_ids(): void {
+		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
+		$first    = $renderer->render();
+		$second   = $renderer->render();
+
+		preg_match( '/<div id="([^"]+)" class="mp-otp-auth/', $first, $first_root );
+		preg_match( '/<div id="([^"]+)" class="mp-otp-auth/', $second, $second_root );
+
+		$this->assertNotEmpty( $first_root[1] );
+		$this->assertNotEmpty( $second_root[1] );
+		$this->assertNotSame( $first_root[1], $second_root[1] );
+		$this->assertStringContainsString( 'mp-otp-phone-login-' . $first_root[1], $first );
+		$this->assertStringContainsString( 'mp-otp-phone-login-' . $second_root[1], $second );
+	}
+
 }

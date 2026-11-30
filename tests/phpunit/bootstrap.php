@@ -498,6 +498,27 @@ if ( ! function_exists( 'wp_enqueue_media' ) ) {
 	}
 }
 
+
+if ( ! function_exists( 'wp_unique_id' ) ) {
+	function wp_unique_id( string $prefix = '' ): string {
+		$GLOBALS['otp_test_unique_id']++;
+		return $prefix . $GLOBALS['otp_test_unique_id'];
+	}
+}
+
+if ( ! function_exists( 'register_block_type' ) ) {
+	function register_block_type( string $block_type, array $args = array() ): bool {
+		$GLOBALS['otp_test_registered_blocks'][] = array( $block_type, $args );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'add_shortcode' ) ) {
+	function add_shortcode( string $tag, $callback ): void {
+		$GLOBALS['otp_test_shortcodes'][ $tag ] = $callback;
+	}
+}
+
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_fired_actions'] = array();
@@ -524,6 +545,9 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_pages'] = array();
 	$GLOBALS['otp_test_image_attachments'] = array();
 	$GLOBALS['otp_test_media_enqueued'] = false;
+	$GLOBALS['otp_test_unique_id'] = 0;
+	$GLOBALS['otp_test_registered_blocks'] = array();
+	$GLOBALS['otp_test_shortcodes'] = array();
 	$GLOBALS['otp_test_scripts']      = array();
 	$GLOBALS['otp_test_styles']       = array();
 	$GLOBALS['otp_test_style_data']   = array();

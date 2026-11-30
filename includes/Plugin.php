@@ -23,6 +23,7 @@ use Melipayamak\Otp\Phone\PhoneIdentitySchema;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
 use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
+use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
 
 /**
  * Boots plugin components and registers their WordPress hooks.
@@ -116,6 +117,13 @@ final class Plugin {
 	private $authentication_form_renderer;
 
 	/**
+	 * Gutenberg block and shortcode registration.
+	 *
+	 * @var AuthenticationEmbedController
+	 */
+	private $authentication_embed_controller;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -146,6 +154,7 @@ final class Plugin {
 		);
 		$this->authentication_controller      = new AuthenticationController( $authentication_service );
 		$this->authentication_form_renderer   = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
+		$this->authentication_embed_controller = new AuthenticationEmbedController( $this->authentication_form_renderer, $plugin_directory );
 	}
 
 	/**
@@ -176,6 +185,7 @@ final class Plugin {
 		$this->phone_identity_repository->register();
 		$this->authentication_schema->register();
 		$this->authentication_controller->register();
+		$this->authentication_embed_controller->register();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );

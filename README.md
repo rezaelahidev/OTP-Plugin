@@ -1,8 +1,15 @@
 # MeliPayamak OTP Plugin
 
-The plugin provides a nine-tab WordPress administration interface for OTP settings, canonical phone identity persistence, legacy phone metadata migration services, and a template-independent authentication backend. The backend supports OTP challenges and password authentication through public WordPress REST routes, but its production delivery adapter is intentionally unavailable until a provider integration is separately authorized. Settings and the two documented MeliPayamak credential profiles can be stored, but credentials are never returned to the browser and are not verified. Login/register forms and four presentation templates (Basic, Digikala-inspired, Snapp-inspired, and Tapsi-inspired) now share one authentication renderer. The administration interface exposes OTP/password mode, registration policy, template selection, WordPress Media Library logo selection, copyright text, and registration-only custom fields. Gutenberg block/shortcode integration and final release gates remain subsequent M11 work; WooCommerce behavior is not active.
+The plugin provides a nine-tab WordPress administration interface for OTP settings, canonical phone identity persistence, legacy phone metadata migration services, and a template-independent authentication backend. The backend supports OTP challenges and password authentication through public WordPress REST routes, but its production delivery adapter is intentionally unavailable until a provider integration is separately authorized. Settings and the two documented MeliPayamak credential profiles can be stored, but credentials are never returned to the browser and are not verified. Login/register forms and four presentation templates (Basic, Digikala-inspired, Snapp-inspired, and Tapsi-inspired) now share one authentication renderer. The administration interface exposes OTP/password mode, registration policy, template selection, WordPress Media Library logo selection, copyright text, and registration-only custom fields. The Gutenberg block and shortcode are available for embedding the shared form. Final release/security gates remain subsequent M11 work; WooCommerce behavior is not active.
 
 See the [admin settings specification](docs/specs/admin-settings-panel.md), [credential profiles addendum](docs/specs/provider-credentials-addendum.md), [phone identity contract](docs/specs/phone-identity-contract.md), [legacy migration operations](docs/specs/legacy-phone-migration-operations.md), and [authentication backend contract](docs/specs/authentication-backend.md), [authentication templates](docs/specs/authentication-templates.md), and [Login/Register settings and branding](docs/specs/login-register-settings.md) for the approved scope and security contract.
+
+## Embedding the authentication form
+
+- Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its inspector can override the site-wide template without changing authentication policy.
+- Or use the shortcode: `[melipayamak_otp_auth]`.
+- Optional shortcode presentation override: `[melipayamak_otp_auth template="snapp"]`. Supported values are `basic`, `digikala`, `snapp`, and `tapsi`; invalid values fall back to the saved site default.
+- Multiple instances on one page receive unique control IDs and independent JavaScript state.
 
 ## Requirements and setup
 
