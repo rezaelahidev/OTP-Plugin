@@ -1,0 +1,67 @@
+# M11.4 — Authentication backend contract
+
+## Scope
+
+This milestone adds a presentation-independent authentication service and public REST boundary. The service uses the canonical phone identity service and does not depend on a particular template.
+
+## Server-side policy
+
+The Login/Register settings contract contains:
+
+- `login_register.verification_mode`: `otp`, `password`, or `both`. The default is `otp`.
+- `login_register.registration_enabled`: whether new accounts may be created. The default is `true`.
+- `login_register.default_role`: an installed, non-privileged WordPress role.
+
+The server checks the selected mode on every authentication action. A browser-side toggle is never an authorization decision. Registration phone ownership is verified by an OTP challenge even when password is the selected login method; OTP login remains disabled in password-only mode.
+
+## REST routes
+
+All routes use POST and return WordPress REST responses:
+
+- `/wp-json/melipayamak-otp/v1/auth/otp/request`
+  - JSON: `{ "phone": "...", "purpose": "login" | "registration" }`
+  - Returns an accepted response with an opaque challenge identifier, expiry duration, and resend delay.
+- `/wp-json/melipayamak-otp/v1/auth/otp/verify`
+  - JSON: `{ "phone": "...", "challenge_id": "...", "code": "...", "password": "optional registration password" }`
+  - Verifies and consumes the challenge, then authenticates an existing verified identity or creates a new account when registration is enabled.
+  - A supplied registration password must contain at least 12 characters and is stored only through WordPress user APIs.
+- `/wp-json/melipayamak-otp/v1/auth/password/login`
+  - JSON: `{ "phone": "...", "password": "..." }`
+  - Available only in `password` and `both` modes. It authenticates only through a verified phone identity and `wp_check_password()`.
+
+The routes intentionally have public permission callbacks because visitors must be able to authenticate. The application service enforces validation, mode policy, challenge expiry, one-time consumption, resend cooldown, phone/IP request limits, challenge attempt limits, and password lockout. Do not expose these routes through an alternate endpoint that bypasses the service.
+
+## OTP lifecycle and storage
+
+- Codes are generated with PHP's cryptographically secure `random_int()`.
+- Challenge IDs use `random_bytes()`; code digests are keyed HMACs bound to the challenge ID.
+- Phone and remote-address identifiers are stored as keyed digests, not plaintext.
+- Challenge records are site-scoped in `{$wpdb->prefix}melipayamak_otp_challenges`.
+- Codes expire, can be attempted only up to the configured failure limit, and are consumed atomically on success. A newer challenge invalidates prior active challenges for the same phone.
+- A failed delivery deletes the corresponding challenge.
+- Challenge records older than one day are pruned during request checks.
+- Password lockout keys use a keyed phone digest and WordPress transients. They do not contain raw phone numbers.
+
+## Account and session rules
+
+- Only verified phone identities can authenticate by phone, whether using OTP or password.
+- A new account is created only after phone ownership has been verified by the OTP challenge.
+- New identity claims are initially unverified, then marked verified only after the challenge is consumed successfully.
+- Unique identity indexes prevent two accounts from claiming the same phone. Failed claims delete the just-created user; existing accounts are never merged or reassigned.
+- Passwords are passed to `wp_insert_user()` and checked with `wp_check_password()`; the plugin does not implement its own password storage.
+- The configured default role is rechecked at runtime. Administrator and roles with sensitive user/site administration capabilities fall back to Subscriber.
+- Successful authentication uses `wp_set_current_user()`, `wp_set_auth_cookie()`, and the `wp_login` action.
+
+## Delivery boundary and rollout
+
+`OtpDeliveryGateway` is the only delivery boundary. The production composition root currently wires `UnavailableOtpDeliveryGateway`, which performs no network request and returns a service-unavailable error. Automated tests inject a fake gateway. No MeliPayamak API, SMS, or voice operation is made by this milestone.
+
+Consequently, OTP-based flows are not operational in a production site until a separately authorized delivery adapter is implemented and configured. The admin controls, frontend forms, and template rendering are separate later milestones. Do not enable user-facing login forms until the delivery adapter and the remaining frontend/security milestones are complete.
+
+## Security notes
+
+- Account failures use a uniform message and do not disclose whether a phone identity exists.
+- For disabled registration and existing registration identities, the request endpoint creates a non-deliverable dummy challenge so response shape and request throttling remain consistent.
+- The REST controller trusts only the server-provided `REMOTE_ADDR`; it does not trust forwarded IP headers.
+- Public REST routes must remain rate-limited at the service layer. Reverse-proxy deployments should configure the web server's trusted client-address handling rather than trusting arbitrary request headers.
+- The form renderer must escape all output and submit only to these service routes.
