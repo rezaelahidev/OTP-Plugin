@@ -422,24 +422,19 @@
 #otp-plugin-admin-app .otp-app__switch-track::before {
 	position: absolute;
 	inset-block-start: 3px;
-	inset-inline-start: 3px;
+	inset-inline-start: 0;
 	width: 18px;
 	height: 18px;
 	border-radius: 50%;
 	background: var(--otp-neutral-0);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 	content: "";
-	transition: transform 150ms ease-in-out;
+	transition: inset-inline-start 0.2s ease;
 }
 
 #otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track {
 	border-color: var(--otp-brand-600);
 	background: var(--otp-brand-600);
-}
-
-#otp-plugin-admin-app .otp-app__switch-track::before {
-    inset-inline-start: 0;
-    transition: inset-inline-start 0.2s ease;
 }
 
 #otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track::before {
