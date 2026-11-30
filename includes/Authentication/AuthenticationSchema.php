@@ -14,7 +14,7 @@ namespace Melipayamak\Otp\Authentication;
  */
 final class AuthenticationSchema {
 
-	public const VERSION = '1.0.0';
+	public const VERSION     = '1.0.0';
 	public const OPTION_NAME = 'melipayamak_otp_authentication_schema_version';
 	public const TABLE_SUFFIX = 'melipayamak_otp_challenges';
 
@@ -134,7 +134,12 @@ final class AuthenticationSchema {
 			return false;
 		}
 
-		$required = array( 'PRIMARY' => 'id', 'phone_created' => 'phone_hash', 'ip_created' => 'ip_hash', 'expiry' => 'expires_at' );
+		$required = array(
+			'PRIMARY'       => 'id',
+			'phone_created' => 'phone_hash',
+			'ip_created'    => 'ip_hash',
+			'expiry'        => 'expires_at',
+		);
 		$found    = array_fill_keys( array_keys( $required ), false );
 
 		foreach ( $indexes as $index ) {
