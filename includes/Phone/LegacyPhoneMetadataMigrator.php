@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace Melipayamak\\Otp\\Phone;
+namespace Melipayamak\Otp\Phone;
 
 use WP_Error;
 
@@ -57,7 +57,7 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		if ( ! is_object( $database ) ) {
-			throw new \\InvalidArgumentException( 'A WordPress database connection is required.' );
+			throw new \InvalidArgumentException( 'A WordPress database connection is required.' );
 		}
 
 		$this->identity_service    = $identity_service;
@@ -207,9 +207,9 @@ final class LegacyPhoneMetadataMigrator {
 				array(
 					'user_id'    => (int) $user_id,
 					'phone_e164' => isset( $record['phone_e164'] ) ? $record['phone_e164'] : null,
-				'status'     => $record['status'],
-				'source_key' => isset( $record['source_key'] ) ? $record['source_key'] : null,
-				'updated_at' => gmdate( 'Y-m-d H:i:s' ),
+					'status'     => $record['status'],
+					'source_key' => isset( $record['source_key'] ) ? $record['source_key'] : null,
+					'updated_at' => gmdate( 'Y-m-d H:i:s' ),
 				),
 				array( '%d', '%s', '%s', '%s', '%s' )
 			);
