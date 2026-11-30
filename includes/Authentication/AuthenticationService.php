@@ -70,17 +70,7 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$identity = $this->identities->find_verified_identity( $phone_e164 );
-		if ( 'registration' === $purpose && ! is_wp_error( $identity ) && null !== $identity ) {
-			// Keep the response shape identical; do not send a registration code to an existing identity.
-			return array(
-				'accepted'      => true,
-				'challenge_id'  => bin2hex( random_bytes( 32 ) ),
-				'expires_in'    => (int) $settings['otp']['expiry_seconds'],
-				'resend_after' => (int) $settings['otp']['resend_delay_seconds'],
-			);
-		}
-
+		$identity   = $this->identities->find_verified_identity( $phone_e164 );
 		$phone_hash = $this->keyed_hash( $phone_e164 );
 		$ip_hash    = $this->keyed_hash( $ip_address );
 		$cooldown   = (int) $settings['otp']['resend_delay_seconds'];
@@ -89,15 +79,8 @@ final class AuthenticationService {
 			return new WP_Error( 'otp_rate_limited', __( 'Please wait before requesting another code.', 'melipayamak-otp' ), array( 'status' => 429 ) );
 		}
 
-		// With registration disabled, unknown numbers receive the same accepted
-		// response but no challenge or delivery. This avoids account enumeration.
-		if ( 'login' === $purpose && ! $enabled && ( is_wp_error( $identity ) || null === $identity ) ) {
-			return array(
-				'accepted'      => true,
-				'challenge_id'  => bin2hex( random_bytes( 32 ) ),
-				'expires_in'    => (int) $settings['otp']['expiry_seconds'],
-				'resend_after' => $cooldown,
-			);
+		if ( ( 'registration' === $purpose && ! is_wp_error( $identity ) && null !== $identity ) || ( 'login' === $purpose && ! $enabled && ( is_wp_error( $identity ) || null === $identity ) ) ) {
+			return $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, (int) $settings['otp']['expiry_seconds'], $cooldown );
 		}
 
 		$length = (int) $settings['otp']['length'];
@@ -218,7 +201,7 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$lockout_key = 'mpotp_' . substr( $this->keyed_hash( $phone_e164 . '|' . $ip_address ), 0, 40 );
+		$lockout_key = 'mpotp_' . substr( $this->keyed_hash( $phone_e164 ), 0, 40 );
 		$attempts    = (int) get_transient( $lockout_key );
 		$maximum     = (int) $settings['login_register']['max_failed_attempts'];
 
@@ -287,6 +270,48 @@ final class AuthenticationService {
 		}
 
 		return $this->authenticate_user( (int) $user_id );
+	}
+
+	/**
+	 * Stores a non-deliverable challenge to preserve uniform responses and throttling.
+	 *
+	 * @param string $phone_hash Keyed phone digest.
+	 * @param string $ip_hash Keyed remote-address digest.
+	 * @param string $purpose Challenge purpose.
+	 * @param int    $expires Challenge lifetime.
+	 * @param int    $cooldown Resend delay.
+	 * @return array|WP_Error
+	 */
+	private function create_silent_challenge( string $phone_hash, string $ip_hash, string $purpose, int $expires, int $cooldown ) {
+		$id  = bin2hex( random_bytes( 32 ) );
+		$now = time();
+		$code = (string) random_int( 0, 999999 );
+
+		$created = $this->challenges->create(
+			array(
+				'id'           => $id,
+				'phone_hash'   => $phone_hash,
+				'code_hash'    => $this->code_hash( $id, $code ),
+				'purpose'      => $purpose,
+				'ip_hash'      => $ip_hash,
+				'attempts'     => 0,
+				'expires_at'   => gmdate( 'Y-m-d H:i:s', $now + $expires ),
+				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
+				'consumed_at'  => null,
+				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+			)
+		);
+
+		if ( ! $created ) {
+			return new WP_Error( 'otp_challenge_unavailable', __( 'A verification challenge could not be created.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+		}
+
+		return array(
+			'accepted'      => true,
+			'challenge_id'  => $id,
+			'expires_in'    => $expires,
+			'resend_after' => $cooldown,
+		);
 	}
 
 	/**
