@@ -232,6 +232,20 @@ if ( ! function_exists( 'dbDelta' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_user_meta' ) ) {
+	function get_user_meta( int $user_id, string $key = '', bool $single = false ) {
+		$values = isset( $GLOBALS['otp_test_user_meta'][ $user_id ][ $key ] )
+			? $GLOBALS['otp_test_user_meta'][ $user_id ][ $key ]
+			: array();
+
+		if ( $single ) {
+			return empty( $values ) ? '' : reset( $values );
+		}
+
+		return $values;
+	}
+}
+
 if ( ! function_exists( 'is_wp_error' ) ) {
 	function is_wp_error( $thing ): bool {
 		return $thing instanceof WP_Error;
@@ -318,6 +332,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_activation_hooks'] = array();
 	$GLOBALS['otp_test_menu_pages']   = array();
 	$GLOBALS['otp_test_options']      = array();
+	$GLOBALS['otp_test_user_meta'] = array();
 	$GLOBALS['otp_test_nonce']        = 'valid-rest-nonce';
 	$GLOBALS['otp_test_post_types']   = array();
 	$GLOBALS['otp_test_rest_routes']  = array();

@@ -12,6 +12,7 @@ namespace Melipayamak\Otp;
 use Melipayamak\Otp\Admin\AdminPage;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
+use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
@@ -81,6 +82,13 @@ final class Plugin {
 	private $phone_identity_service;
 
 	/**
+	 * Legacy phone metadata migration service.
+	 *
+	 * @var LegacyPhoneMetadataMigrator
+	 */
+	private $legacy_phone_metadata_migrator;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -93,10 +101,14 @@ final class Plugin {
 		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings   = new Settings();
 
-		$this->phone_identity_schema     = new PhoneIdentitySchema();
-		$this->phone_identity_repository = new PhoneIdentityRepository();
-		$this->phone_identity_service    = new PhoneIdentityService(
+		$this->phone_identity_schema          = new PhoneIdentitySchema();
+		$this->phone_identity_repository      = new PhoneIdentityRepository();
+		$this->phone_identity_service         = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
+			$this->phone_identity_repository
+		);
+		$this->legacy_phone_metadata_migrator = new LegacyPhoneMetadataMigrator(
+			$this->phone_identity_service,
 			$this->phone_identity_repository
 		);
 	}
@@ -138,6 +150,15 @@ final class Plugin {
 	 */
 	public function get_phone_identity_service(): PhoneIdentityService {
 		return $this->phone_identity_service;
+	}
+
+	/**
+	 * Returns the legacy phone metadata migration service.
+	 *
+	 * @return LegacyPhoneMetadataMigrator
+	 */
+	public function get_legacy_phone_metadata_migrator(): LegacyPhoneMetadataMigrator {
+		return $this->legacy_phone_metadata_migrator;
 	}
 
 	/**
