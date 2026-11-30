@@ -88,14 +88,14 @@ final class AuthenticationFormRenderer {
 			'melipayamak-otp-authentication',
 			'melipayamakOtpAuth',
 			array(
-				'continue'              => __( 'Continue', 'melipayamak-otp' ),
-				'create_account'        => __( 'Create account', 'melipayamak-otp' ),
-				'verify_code'           => __( 'Verify code', 'melipayamak-otp' ),
-				'otp_prompt'            => __( 'If you receive a verification code, enter it here. If not, try the other account option.', 'melipayamak-otp' ),
-				'login_success'         => __( 'You are now signed in.', 'melipayamak-otp' ),
-				'registration_success'  => __( 'Your account is ready. You are now signed in.', 'melipayamak-otp' ),
-				'request_error'         => __( 'The request could not be completed. Please try again.', 'melipayamak-otp' ),
-				'field_error'           => __( 'Please check this field.', 'melipayamak-otp' ),
+				'continue'             => __( 'Continue', 'melipayamak-otp' ),
+				'create_account'       => __( 'Create account', 'melipayamak-otp' ),
+				'verify_code'          => __( 'Verify code', 'melipayamak-otp' ),
+				'otp_prompt'           => __( 'If you receive a verification code, enter it here. If not, try the other account option.', 'melipayamak-otp' ),
+				'login_success'        => __( 'You are now signed in.', 'melipayamak-otp' ),
+				'registration_success' => __( 'Your account is ready. You are now signed in.', 'melipayamak-otp' ),
+				'request_error'        => __( 'The request could not be completed. Please try again.', 'melipayamak-otp' ),
+				'field_error'          => __( 'Please check this field.', 'melipayamak-otp' ),
 			)
 		);
 	}
