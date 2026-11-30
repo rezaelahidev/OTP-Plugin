@@ -291,7 +291,7 @@ final class AuthenticationService {
 
 		$verified = $this->identities->mark_verified( (int) $user_id, $phone_e164 );
 		if ( is_wp_error( $verified ) ) {
-			wp_delete_user( (int) $user_id );
+			$this->delete_new_user( (int) $user_id );
 			return $this->generic_failure();
 		}
 
@@ -406,8 +406,14 @@ final class AuthenticationService {
 		}
 
 		if ( ! is_bool( $login['registration_enabled'] ) ) {
-			$settings['login_register']['registration_enabled'] = true;
+			$settings['login_register']['registration_enabled'] = false;
 		}
+
+		$settings['otp']['length']               = max( 4, min( 8, (int) $settings['otp']['length'] ) );
+		$settings['otp']['expiry_seconds']       = max( 30, min( 3600, (int) $settings['otp']['expiry_seconds'] ) );
+		$settings['otp']['resend_delay_seconds'] = max( 1, min( 600, (int) $settings['otp']['resend_delay_seconds'] ) );
+		$settings['login_register']['max_failed_attempts'] = max( 1, min( 20, (int) $settings['login_register']['max_failed_attempts'] ) );
+		$settings['login_register']['lockout_minutes']     = max( 1, min( 1440, (int) $settings['login_register']['lockout_minutes'] ) );
 
 		return $settings;
 	}
