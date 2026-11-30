@@ -409,9 +409,9 @@ final class AuthenticationService {
 			$settings['login_register']['registration_enabled'] = false;
 		}
 
-		$settings['otp']['length']               = max( 4, min( 8, (int) $settings['otp']['length'] ) );
-		$settings['otp']['expiry_seconds']       = max( 30, min( 3600, (int) $settings['otp']['expiry_seconds'] ) );
-		$settings['otp']['resend_delay_seconds'] = max( 1, min( 600, (int) $settings['otp']['resend_delay_seconds'] ) );
+		$settings['otp']['length']                         = max( 4, min( 8, (int) $settings['otp']['length'] ) );
+		$settings['otp']['expiry_seconds']                 = max( 30, min( 3600, (int) $settings['otp']['expiry_seconds'] ) );
+		$settings['otp']['resend_delay_seconds']           = max( 1, min( 600, (int) $settings['otp']['resend_delay_seconds'] ) );
 		$settings['login_register']['max_failed_attempts'] = max( 1, min( 20, (int) $settings['login_register']['max_failed_attempts'] ) );
 		$settings['login_register']['lockout_minutes']     = max( 1, min( 1440, (int) $settings['login_register']['lockout_minutes'] ) );
 
