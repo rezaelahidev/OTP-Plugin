@@ -17,7 +17,8 @@ use WP_Error;
 final class FakePhoneIdentityDatabase {
 	public $prefix = 'wp_';
 	public $insert_id = 0;
-	public $last_error = '';\n\tpublic $missing_phone_index = false;
+	public $last_error = '';
+	public $missing_phone_index = false;
 
 	/**
 	 * Stored fake identity rows.
