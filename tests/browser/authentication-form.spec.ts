@@ -68,7 +68,7 @@ function createMarkup(
 	const customFields = Boolean( options.customFields );
 	const mode = options.mode || 'otp';
 	const tabs = customFields
-		? '<div role="tablist"><button type="button" data-auth-tab data-auth-purpose="login" aria-selected="true">Login</button><button type="button" data-auth-tab data-auth-purpose="registration" aria-selected="false">Create an account</button></div>'
+		? '<div role="tablist"><button type="button" role="tab" data-auth-tab data-auth-purpose="login" aria-selected="true">Login</button><button type="button" role="tab" data-auth-tab data-auth-purpose="registration" aria-selected="false">Create an account</button></div>'
 		: '';
 	return (
 		'<div id="otp-auth" class="mp-otp-auth" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
@@ -197,6 +197,15 @@ test( 'sends registration fields and maps server errors to the matching field', 
 	expect( verificationPayload ).not.toHaveProperty( 'purpose' );
 } );
 
+test( 'does not render account tabs when no custom registration fields are configured', async ( {
+	page,
+} ) => {
+	await loadAuthenticationPage( page, createMarkup() );
+	await expect( page.locator( '[data-auth-tab]' ) ).toHaveCount( 0 );
+	await expect( page.locator( '[data-auth-panel]' ) ).toHaveCount( 1 );
+	await expect( page.locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
+} );
+
 test( 'combined OTP/password mode progressively reveals password without a method selector', async ( {
 	page,
 } ) => {
@@ -218,6 +227,7 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
 	await page.getByLabel( 'Password' ).fill( 'a-long-password-value' );
 	await page.getByRole( 'button', { name: 'Continue' } ).click();
+	await expect.poll( () => passwordPayload ).toBeDefined();
 
 	expect( passwordPayload ).toEqual( {
 		phone: '09123456789',
