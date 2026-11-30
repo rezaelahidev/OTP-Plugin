@@ -159,6 +159,10 @@
 	box-shadow: 0 0 0 3px var(--otp-brand-100);
 }
 
+.otp-tab-panel .components-tab-panel__tabs { display: flex; flex-wrap: wrap; margin-bottom: var(--otp-space-7); }
+.otp-tab-panel .components-tab-panel__tabs button { border: 0; border-bottom: 2px solid var(--otp-neutral-200); padding: 12px 25px; background: transparent; color: var(--otp-neutral-400); cursor: pointer; }
+.otp-tab-panel .components-tab-panel__tabs button.active-tab { border-bottom-color: var(--otp-brand-500); color: var(--otp-brand-500); }
+
 #otp-plugin-admin-app .otp-app__sidebar-footer {
 	flex: 0 0 auto;
 	margin-block-start: var(--otp-space-4);

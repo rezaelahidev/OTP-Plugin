@@ -1,11 +1,12 @@
 <?php
+
 /**
  * Plugin composition root.
  *
  * @package MelipayamakOTP
  */
 
-declare( strict_types=1 );
+declare(strict_types=1);
 
 namespace Melipayamak\Otp;
 
@@ -16,8 +17,16 @@ use Melipayamak\Otp\Admin\Settings;
 /**
  * Boots plugin components and registers their WordPress hooks.
  */
-final class Plugin {
+final class Plugin
+{
 	public const VERSION = '0.1.0';
+
+	/**
+	 * The Plugin's instance is stored in a static field.
+	 *
+	 * @var null|Plugin
+	 */
+	private static $instance = null;
 
 	/**
 	 * Absolute path to the plugin entry file.
@@ -52,34 +61,53 @@ final class Plugin {
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
 	 */
-	public function __construct( string $plugin_file ) {
+	protected function __construct(string $plugin_file)
+	{
 		$this->plugin_file = $plugin_file;
-		$plugin_directory  = plugin_dir_path( $plugin_file );
+		$plugin_directory  = plugin_dir_path($plugin_file);
 
-		$this->admin_page = new AdminPage( $plugin_directory );
-		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
+		$this->admin_page = new AdminPage($plugin_directory);
+		$this->assets     = new Assets($plugin_directory, plugin_dir_url($plugin_file));
 		$this->settings   = new Settings();
+	}
+
+	/**
+	 * Retrieve the static instance of Plugin object.
+	 *
+	 * @return Plugin
+	 */
+	public static function get_instance(string $plugin_file): Plugin
+	{
+		if (null !== self::$instance) {
+			return self::$instance;
+		}
+
+		self::$instance = new Plugin($plugin_file);
+
+		return self::$instance;
 	}
 
 	/**
 	 * Registers the plugin hooks.
 	 */
-	public function register(): void {
-		add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
+	public function register(): void
+	{
+		add_action('plugins_loaded', array($this, 'load_text_domain'));
 		$this->admin_page->register();
 		$this->assets->register();
 		$this->settings->register();
-		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
+		register_activation_hook($this->plugin_file, array($this->settings, 'activate'));
 	}
 
 	/**
 	 * Loads the plugin translation files.
 	 */
-	public function load_text_domain(): void {
+	public function load_text_domain(): void
+	{
 		load_plugin_textdomain(
 			'melipayamak-otp',
 			false,
-			dirname( plugin_basename( $this->plugin_file ) ) . '/languages'
+			dirname(plugin_basename($this->plugin_file)) . '/languages'
 		);
 	}
 }
