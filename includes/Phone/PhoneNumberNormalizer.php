@@ -48,7 +48,7 @@ final class PhoneNumberNormalizer {
 	);
 
 	/**
-	 * libphonenumber metadata-backed parser.
+	 * Google libphonenumber metadata-backed parser.
 	 *
 	 * @var PhoneNumberUtil
 	 */
@@ -66,6 +66,7 @@ final class PhoneNumberNormalizer {
 	 *
 	 * @param PhoneNumberUtil|null $phone_number_util Optional parser for tests.
 	 * @param string               $default_region    ISO 3166-1 alpha-2 default region.
+ * @throws \\InvalidArgumentException When the default region is not a two-letter code.
 	 */
 	public function __construct(
 		?PhoneNumberUtil $phone_number_util = null,
