@@ -53,6 +53,6 @@ jobs:
       - name: Run PHP tests
         run: composer phpunit
       - name: Check M11.2 PHP coding standards
-        run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Plugin.php otp-plugin.php
+        run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Plugin.php otp-plugin.php
       - name: Check repository-wide PHP coding standards
         run: composer phpcs

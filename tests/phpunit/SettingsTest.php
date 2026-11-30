@@ -114,6 +114,24 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'editor', Settings::defaults()['login_register']['default_role'] );
 	}
 
+	public function test_verification_mode_and_registration_policy_are_validated_and_persisted(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['login_register']['verification_mode'] = 'both';
+		$submitted['login_register']['registration_enabled'] = false;
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'both', $result['login_register']['verification_mode'] );
+		$this->assertFalse( $result['login_register']['registration_enabled'] );
+
+		$submitted['login_register']['verification_mode'] = 'magic-link';
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'login_register.verification_mode', $error->get_error_data()['field'] );
+	}
+
 	public function test_valid_complete_settings_are_saved_and_returned_normalized(): void {
 		$settings = new Settings();
 		$settings->activate();

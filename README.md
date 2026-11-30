@@ -1,8 +1,8 @@
 # MeliPayamak OTP Plugin
 
-The plugin provides a nine-tab WordPress administration interface for OTP settings. It also includes the shared phone-number normalization service and site-scoped phone-identity persistence layer used by upcoming authentication work. Settings and the two documented MeliPayamak credential profiles can be stored, but credentials are never returned to the browser and are not verified. The plugin does not yet generate or verify OTPs, call provider APIs, send SMS/voice messages, modify login behavior, or implement WooCommerce behavior.
+The plugin provides a nine-tab WordPress administration interface for OTP settings, canonical phone identity persistence, legacy phone metadata migration services, and a template-independent authentication backend. The backend supports OTP challenges and password authentication through public WordPress REST routes, but its production delivery adapter is intentionally unavailable until a provider integration is separately authorized. Settings and the two documented MeliPayamak credential profiles can be stored, but credentials are never returned to the browser and are not verified. Login/register forms, templates, Gutenberg block, shortcode, and WooCommerce behavior are not yet implemented.
 
-See the [admin settings specification](docs/specs/admin-settings-panel.md) and [credential profiles addendum](docs/specs/provider-credentials-addendum.md) for the approved scope and security contract.
+See the [admin settings specification](docs/specs/admin-settings-panel.md), [credential profiles addendum](docs/specs/provider-credentials-addendum.md), [phone identity contract](docs/specs/phone-identity-contract.md), [legacy migration operations](docs/specs/legacy-phone-migration-operations.md), and [authentication backend contract](docs/specs/authentication-backend.md) for the approved scope and security contract.
 
 ## Requirements and setup
 
@@ -71,4 +71,4 @@ The browser suite checks the admin shell only. It does not send SMS or call exte
 
 ## Scope limitations
 
-Dashboard metrics remain unavailable until a separately approved provider integration exists. Credential values are saved in the site's non-autoloaded WordPress option without encryption at rest; credential writes require HTTPS except for the verified local-development allowance. Saved values are never sent back to the browser. Do not treat stored credentials as verified or make a provider request without separate scope and approval.
+Dashboard metrics remain unavailable until a separately approved provider integration exists. The authentication backend currently uses an unavailable delivery adapter and cannot send OTPs; do not enable a user-facing login form until a delivery adapter and the remaining frontend milestones are complete. Credential values are saved in the site's non-autoloaded WordPress option without encryption at rest; credential writes require HTTPS except for the verified local-development allowance. Saved values are never sent back to the browser. Do not treat stored credentials as verified or make a provider request without separate scope and approval.

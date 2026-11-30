@@ -12,6 +12,11 @@ namespace Melipayamak\Otp;
 use Melipayamak\Otp\Admin\AdminPage;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
+use Melipayamak\Otp\Authentication\AuthenticationController;
+use Melipayamak\Otp\Authentication\AuthenticationSchema;
+use Melipayamak\Otp\Authentication\AuthenticationService;
+use Melipayamak\Otp\Authentication\OtpChallengeRepository;
+use Melipayamak\Otp\Authentication\UnavailableOtpDeliveryGateway;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
@@ -89,6 +94,20 @@ final class Plugin {
 	private $legacy_phone_metadata_migrator;
 
 	/**
+	 * Site-scoped authentication challenge schema lifecycle.
+	 *
+	 * @var AuthenticationSchema
+	 */
+	private $authentication_schema;
+
+	/**
+	 * Public authentication REST controller.
+	 *
+	 * @var AuthenticationController
+	 */
+	private $authentication_controller;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -111,6 +130,13 @@ final class Plugin {
 			$this->phone_identity_service,
 			$this->phone_identity_repository
 		);
+		$this->authentication_schema          = new AuthenticationSchema();
+		$authentication_service               = new AuthenticationService(
+			$this->phone_identity_service,
+			new OtpChallengeRepository(),
+			new UnavailableOtpDeliveryGateway()
+		);
+		$this->authentication_controller      = new AuthenticationController( $authentication_service );
 	}
 
 	/**
@@ -139,8 +165,11 @@ final class Plugin {
 		$this->settings->register();
 		$this->phone_identity_schema->register();
 		$this->phone_identity_repository->register();
+		$this->authentication_schema->register();
+		$this->authentication_controller->register();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
+		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
 	}
 
 	/**

@@ -282,6 +282,8 @@ final class Settings
 			),
 			'login_register' => array(
 				'template_id'            => '',
+				'verification_mode'      => 'otp',
+				'registration_enabled'   => true,
 				'line_number'            => '',
 				'login_path_enabled'     => false,
 				'login_path'             => '',
@@ -367,6 +369,8 @@ final class Settings
 			$settings['login_register'],
 			array(
 				'template_id',
+				'verification_mode',
+				'registration_enabled',
 				'line_number',
 				'login_path_enabled',
 				'login_path',
@@ -475,6 +479,7 @@ final class Settings
 			'general.send_voice_logic',
 			'general.smart_sms_logic',
 			'login_register.login_path_enabled',
+			'login_register.registration_enabled',
 			'login_register.fallback_bale_enabled',
 			'login_register.fallback_voice_enabled',
 			'styles.logo_enabled',
@@ -492,6 +497,10 @@ final class Settings
 			if (! is_bool($value)) {
 				return $this->invalid_setting($path, __('This value must be true or false.', 'melipayamak-otp'));
 			}
+		}
+
+		if ( ! in_array( $login_register['verification_mode'], array( 'otp', 'password', 'both' ), true ) ) {
+			return $this->invalid_setting( 'login_register.verification_mode', __( 'Choose OTP, password, or both verification methods.', 'melipayamak-otp' ) );
 		}
 
 		$login_register['template_id'] = $this->bounded_text($login_register['template_id'], 'login_register.template_id', 100);
@@ -597,6 +606,8 @@ final class Settings
 			),
 			'login_register' => array(
 				'template_id'            => $login_register['template_id'],
+				'verification_mode'      => $login_register['verification_mode'],
+				'registration_enabled'   => $login_register['registration_enabled'],
 				'line_number'            => $login_register['line_number'],
 				'login_path_enabled'     => $login_register['login_path_enabled'],
 				'login_path'             => $login_register['login_path'],
@@ -884,7 +895,11 @@ final class Settings
 		$public = self::defaults();
 		foreach ($public as $key => $default_value) {
 			if ('credentials' !== $key && array_key_exists($key, $settings)) {
-				$public[$key] = $settings[$key];
+				if ( 'login_register' === $key && is_array( $settings[$key] ) ) {
+					$public[$key] = array_merge( $default_value, $settings[$key] );
+				} else {
+					$public[$key] = $settings[$key];
+				}
 			}
 		}
 
