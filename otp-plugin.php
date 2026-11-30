@@ -1,14 +1,13 @@
 <?php
-
 /**
  * Plugin Name: MeliPayamak OTP
- * Description: A WordPress plugin for provide Login/Register form based on integrated OTP/Password verification.
+ * Description: A WordPress plugin for providing Login/Register forms based on integrated OTP/Password verification.
  * Version: 0.1.0
  * Author: Melipayamak
  * Requires at least: 7.1.5
  * Requires PHP: 8.3
- * license: GPLv2 or later
- * license URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: melipayamak-otp
  * Domain Path: /languages
  *
@@ -17,27 +16,27 @@
 
 use Melipayamak\Otp\Plugin;
 
-defined('ABSPATH') || exit;
+defined( 'ABSPATH' ) || exit;
 
 // Define the plugin constants.
-define('MELI_OTP_VERSION', '0.1.0');
-define('MELI_OTP_FILE', __FILE__);
-define('MELI_OTP_NAME', 'Melipayamak OTP');
+define( 'MELI_OTP_VERSION', '0.1.0' );
+define( 'MELI_OTP_FILE', __FILE__ );
+define( 'MELI_OTP_NAME', 'Melipayamak OTP' );
 
 $autoload_file = __DIR__ . '/vendor/autoload.php';
 
-if (! is_readable($autoload_file)) {
+if ( ! is_readable( $autoload_file ) ) {
 	add_action(
 		'admin_notices',
 		static function () {
-			if (! current_user_can('manage_options')) {
+			if ( ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
-?>
-		<div class="notice notice-error">
-			<p><?php esc_html_e('The MeliPayamak OTP Composer autoloader is missing. Run composer dump-autoload --optimize in the plugin directory.', 'melipayamak-otp'); ?></p>
-		</div>
-<?php
+			?>
+			<div class="notice notice-error">
+				<p><?php esc_html_e( 'The MeliPayamak OTP Composer autoloader is missing. Run composer install in the plugin directory.', 'melipayamak-otp' ); ?></p>
+			</div>
+			<?php
 		}
 	);
 	return;
@@ -46,5 +45,5 @@ if (! is_readable($autoload_file)) {
 // Load the autoloader files.
 require_once $autoload_file;
 
-// Registration the main plugin module.
-Plugin::get_instance(__FILE__)->register();
+// Register the main plugin module.
+Plugin::get_instance( __FILE__ )->register();
