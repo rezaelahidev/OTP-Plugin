@@ -22,6 +22,7 @@ use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
+use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
 
 /**
  * Boots plugin components and registers their WordPress hooks.
@@ -108,6 +109,13 @@ final class Plugin {
 	private $authentication_controller;
 
 	/**
+	 * Shared frontend authentication form renderer.
+	 *
+	 * @var AuthenticationFormRenderer
+	 */
+	private $authentication_form_renderer;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -137,6 +145,7 @@ final class Plugin {
 			new UnavailableOtpDeliveryGateway()
 		);
 		$this->authentication_controller      = new AuthenticationController( $authentication_service );
+		$this->authentication_form_renderer   = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
 	}
 
 	/**
@@ -170,6 +179,15 @@ final class Plugin {
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
+	}
+
+	/**
+	 * Returns the shared frontend authentication form renderer.
+	 *
+	 * @return AuthenticationFormRenderer
+	 */
+	public function get_authentication_form_renderer(): AuthenticationFormRenderer {
+		return $this->authentication_form_renderer;
 	}
 
 	/**

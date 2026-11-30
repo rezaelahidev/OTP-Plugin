@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Authentication\AuthenticationService;
+use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\OtpDeliveryGateway;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
@@ -212,4 +213,126 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertSame( array( 'authenticated' => true ), $result );
 		$this->assertSame( 20, $GLOBALS['otp_test_current_user'] );
 	}
+
+	public function test_registration_custom_fields_are_validated_and_saved_as_user_meta(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+			array( 'label' => 'Additional phone', 'key' => 'contact_phone', 'type' => 'phone', 'required' => false, 'options' => array() ),
+			array( 'label' => 'Email address', 'key' => 'contact_email', 'type' => 'email', 'required' => true, 'options' => array() ),
+			array( 'label' => 'Plan', 'key' => 'plan', 'type' => 'select', 'required' => true, 'options' => array( 'Basic', 'Pro' ) ),
+			array( 'label' => 'Terms', 'key' => 'accept_terms', 'type' => 'checkbox', 'required' => true, 'options' => array() ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$challenge = $this->service->request_otp( '09123456786', '192.0.2.20', 'registration' );
+		$result = $this->service->verify_otp(
+			'09123456786',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'192.0.2.20',
+			'',
+			array(
+				'display_name' => '<b>Example User</b>',
+				'contact_phone' => '09123456780',
+				'contact_email' => 'user@example.test',
+				'plan' => 'Pro',
+				'accept_terms' => true,
+			)
+		);
+
+		$this->assertSame( array( 'authenticated' => true ), $result );
+		$this->assertSame( array( 'Example User' ), $GLOBALS['otp_test_user_meta'][101]['melipayamak_otp_field_display_name'] );
+		$this->assertSame( array( '+989123456780' ), $GLOBALS['otp_test_user_meta'][101]['melipayamak_otp_field_contact_phone'] );
+		$this->assertSame( array( 'user@example.test' ), $GLOBALS['otp_test_user_meta'][101]['melipayamak_otp_field_contact_email'] );
+		$this->assertSame( array( 'Pro' ), $GLOBALS['otp_test_user_meta'][101]['melipayamak_otp_field_plan'] );
+		$this->assertSame( array( true ), $GLOBALS['otp_test_user_meta'][101]['melipayamak_otp_field_accept_terms'] );
+	}
+
+	public function test_invalid_registration_custom_field_is_rejected_before_challenge_consumption(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Plan', 'key' => 'plan', 'type' => 'select', 'required' => true, 'options' => array( 'Basic', 'Pro' ) ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$challenge = $this->service->request_otp( '09123456785', '192.0.2.21', 'registration' );
+		$result = $this->service->verify_otp(
+			'09123456785',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'192.0.2.21',
+			'',
+			array( 'plan' => 'Administrator' )
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'registration_field_invalid', $result->get_error_code() );
+		$this->assertSame( 'custom_fields.plan', $result->get_error_data()['field'] );
+		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
+		$this->assertArrayNotHasKey( 101, $GLOBALS['otp_test_users'] );
+	}
+
+
+	public function test_login_otp_cannot_bypass_required_registration_custom_fields(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$challenge = $this->service->request_otp( '09123456784', '192.0.2.22', 'login' );
+		$this->assertSame( '', $this->delivery->code );
+
+		$id        = str_repeat( 'a', 64 );
+		$code      = '123456';
+		$phone     = '+989123456784';
+		$now       = time();
+		$challenge_repository = new OtpChallengeRepository( $this->database );
+		$challenge_repository->create(
+			array(
+				'id'           => $id,
+				'phone_hash'   => hash_hmac( 'sha256', $phone, wp_salt( 'auth' ) ),
+				'code_hash'    => hash_hmac( 'sha256', $id . ':' . $code, wp_salt( 'secure_auth' ) ),
+				'purpose'      => 'login',
+				'ip_hash'      => hash_hmac( 'sha256', '192.0.2.22', wp_salt( 'auth' ) ),
+				'attempts'     => 0,
+				'expires_at'   => gmdate( 'Y-m-d H:i:s', $now + 300 ),
+				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + 60 ),
+				'consumed_at'  => null,
+				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+			)
+		);
+
+		$result = $this->service->verify_otp( '09123456784', $id, $code, '192.0.2.22' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'authentication_failed', $result->get_error_code() );
+		$this->assertArrayNotHasKey( 101, $GLOBALS['otp_test_users'] );
+	}
+
+
+	public function test_required_text_field_is_rechecked_after_sanitization(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$challenge = $this->service->request_otp( '09123456783', '192.0.2.23', 'registration' );
+		$result = $this->service->verify_otp(
+			'09123456783',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'192.0.2.23',
+			'',
+			array( 'display_name' => '<script></script>' )
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'registration_field_invalid', $result->get_error_code() );
+		$this->assertSame( 'custom_fields.display_name', $result->get_error_data()['field'] );
+		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
+	}
+
 }
