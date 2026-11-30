@@ -14,11 +14,11 @@
     "typecheck": "tsc --noEmit",
     "check:local": "npm run lint:js && npm run lint:css && npm run typecheck && npm run test:unit && composer phpcs && composer phpunit",
     "test:auth-browser": "playwright test --config=playwright.auth.config.ts",
-    "i18n:pot": "wp i18n make-pot . languages/melipayamak-otp.pot --slug=melipayamak-otp --domain=melipayamak-otp --include=otp-plugin.php,includes,src,assets/js,blocks --exclude=vendor,node_modules,build,tests",
+    "i18n:pot": "npm run build && wp i18n make-pot . languages/melipayamak-otp.pot --slug=melipayamak-otp --domain=melipayamak-otp --include=otp-plugin.php,includes,build,assets/js,blocks --exclude=vendor,node_modules,tests",
     "i18n:update-po": "wp i18n update-po languages/melipayamak-otp.pot languages/melipayamak-otp-fa_IR.po",
     "i18n:make-mo": "wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_IR.mo",
     "i18n:make-json": "wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp --no-purge",
-    "i18n:audit": "wp i18n audit . --slug=melipayamak-otp --domain=melipayamak-otp --include=otp-plugin.php,includes,src,assets/js,blocks --exclude=vendor,node_modules,build,tests",
+    "i18n:audit": "npm run build && wp i18n audit . --slug=melipayamak-otp --domain=melipayamak-otp --include=otp-plugin.php,includes,build,assets/js,blocks --exclude=vendor,node_modules,tests",
     "i18n:check": "npm run i18n:audit && msgfmt --check --check-format -o /dev/null languages/melipayamak-otp-fa_IR.po"
   },
   "devDependencies": {
