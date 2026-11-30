@@ -14,8 +14,8 @@ use WP_Error;
 /**
  * Public application service for phone identity operations.
  */
-final class PhoneIdentityService
-{
+final class PhoneIdentityService {
+
 	/**
 	 * Shared normalizer.
 	 *
@@ -36,9 +36,8 @@ final class PhoneIdentityService
 	 * @param PhoneNumberNormalizer   $normalizer  Shared normalizer.
 	 * @param PhoneIdentityRepository $repository Identity repository.
 	 */
-	public function __construct(PhoneNumberNormalizer $normalizer, PhoneIdentityRepository $repository)
-	{
-		$this->normalizer  = $normalizer;
+	public function __construct( PhoneNumberNormalizer $normalizer, PhoneIdentityRepository $repository ) {
+		$this->normalizer = $normalizer;
 		$this->repository = $repository;
 	}
 
@@ -48,9 +47,8 @@ final class PhoneIdentityService
 	 * @param mixed $input User-supplied phone value.
 	 * @return string|WP_Error
 	 */
-	public function normalize($input)
-	{
-		return $this->normalizer->normalize($input);
+	public function normalize( $input ) {
+		return $this->normalizer->normalize( $input );
 	}
 
 	/**
@@ -60,15 +58,14 @@ final class PhoneIdentityService
 	 * @param mixed $input   User-supplied phone value.
 	 * @return int|WP_Error
 	 */
-	public function claim_unverified(int $user_id, $input)
-	{
-		$phone_e164 = $this->normalize($input);
+	public function claim_unverified( int $user_id, $input ) {
+		$phone_e164 = $this->normalize( $input );
 
-		if (is_wp_error($phone_e164)) {
+		if ( is_wp_error( $phone_e164 ) ) {
 			return $phone_e164;
 		}
 
-		return $this->repository->claim_unverified($user_id, $phone_e164);
+		return $this->repository->claim_unverified( $user_id, $phone_e164 );
 	}
 
 	/**
@@ -78,15 +75,14 @@ final class PhoneIdentityService
 	 * @param mixed $input   User-supplied phone value.
 	 * @return true|WP_Error
 	 */
-	public function update_phone(int $user_id, $input)
-	{
-		$phone_e164 = $this->normalize($input);
+	public function update_phone( int $user_id, $input ) {
+		$phone_e164 = $this->normalize( $input );
 
-		if (is_wp_error($phone_e164)) {
+		if ( is_wp_error( $phone_e164 ) ) {
 			return $phone_e164;
 		}
 
-		return $this->repository->update_phone($user_id, $phone_e164);
+		return $this->repository->update_phone( $user_id, $phone_e164 );
 	}
 
 	/**
@@ -97,15 +93,14 @@ final class PhoneIdentityService
 	 * @param mixed $input User-supplied phone value.
 	 * @return object|null|WP_Error
 	 */
-	public function find_verified_identity($input)
-	{
-		$phone_e164 = $this->normalize($input);
+	public function find_verified_identity( $input ) {
+		$phone_e164 = $this->normalize( $input );
 
-		if (is_wp_error($phone_e164)) {
+		if ( is_wp_error( $phone_e164 ) ) {
 			return $phone_e164;
 		}
 
-		return $this->repository->find_verified_by_phone($phone_e164);
+		return $this->repository->find_verified_by_phone( $phone_e164 );
 	}
 
 	/**
@@ -115,15 +110,14 @@ final class PhoneIdentityService
 	 * @param mixed $input   User-supplied phone value.
 	 * @return true|WP_Error
 	 */
-	public function mark_verified(int $user_id, $input)
-	{
-		$phone_e164 = $this->normalize($input);
+	public function mark_verified( int $user_id, $input ) {
+		$phone_e164 = $this->normalize( $input );
 
-		if (is_wp_error($phone_e164)) {
+		if ( is_wp_error( $phone_e164 ) ) {
 			return $phone_e164;
 		}
 
-		return $this->repository->mark_verified($user_id, $phone_e164);
+		return $this->repository->mark_verified( $user_id, $phone_e164 );
 	}
 
 	/**
@@ -132,8 +126,7 @@ final class PhoneIdentityService
 	 * @param int $user_id WordPress user ID.
 	 * @return true|WP_Error
 	 */
-	public function release(int $user_id)
-	{
-		return $this->repository->release($user_id);
+	public function release( int $user_id ) {
+		return $this->repository->release( $user_id );
 	}
 }

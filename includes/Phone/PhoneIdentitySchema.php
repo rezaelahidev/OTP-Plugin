@@ -12,8 +12,8 @@ namespace Melipayamak\Otp\Phone;
 /**
  * Owns the versioned schema lifecycle for phone identities.
  */
-final class PhoneIdentitySchema
-{
+final class PhoneIdentitySchema {
+
 	public const VERSION      = '1.0.0';
 	public const OPTION_NAME  = 'melipayamak_otp_phone_identity_schema_version';
 	public const TABLE_SUFFIX = 'melipayamak_otp_phone_identities';
@@ -24,9 +24,8 @@ final class PhoneIdentitySchema
 	 * Each site runs this check in its own request context. This also covers
 	 * sites that become active after a network-wide plugin activation.
 	 */
-	public function register(): void
-	{
-		add_action('plugins_loaded', array($this, 'maybe_upgrade'));
+	public function register(): void {
+		add_action( 'plugins_loaded', array( $this, 'maybe_upgrade' ) );
 	}
 
 	/**
@@ -34,25 +33,24 @@ final class PhoneIdentitySchema
 	 *
 	 * @return bool Whether the schema is ready.
 	 */
-	public function maybe_upgrade(): bool
-	{
+	public function maybe_upgrade(): bool {
 		global $wpdb;
 
-		$installed_version = get_option(self::OPTION_NAME, '');
+		$installed_version = get_option( self::OPTION_NAME, '' );
 
-		if (version_compare((string) $installed_version, self::VERSION, '>=')) {
+		if ( version_compare( (string) $installed_version, self::VERSION, '>=' ) ) {
 			return true;
 		}
 
-		if (! function_exists('dbDelta')) {
-			if (! defined('ABSPATH')) {
+		if ( ! function_exists( 'dbDelta' ) ) {
+			if ( ! defined( 'ABSPATH' ) ) {
 				return false;
 			}
 
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		}
 
-		if (! function_exists('dbDelta')) {
+		if ( ! function_exists( 'dbDelta' ) ) {
 			return false;
 		}
 
@@ -70,20 +68,20 @@ final class PhoneIdentitySchema
 			UNIQUE KEY phone_e164 (phone_e164)
 		) {$charset_collate};";
 
-		dbDelta($sql);
+		dbDelta( $sql );
 
 		$table_exists = $wpdb->get_var(
 			$wpdb->prepare(
 				'SHOW TABLES LIKE %s',
-				$wpdb->esc_like($table_name)
+				$wpdb->esc_like( $table_name )
 			)
 		);
 
-		if ($table_name !== $table_exists) {
+		if ( $table_name !== $table_exists ) {
 			return false;
 		}
 
-		update_option(self::OPTION_NAME, self::VERSION, false);
+		update_option( self::OPTION_NAME, self::VERSION, false );
 
 		return true;
 	}
@@ -93,8 +91,7 @@ final class PhoneIdentitySchema
 	 *
 	 * @return string
 	 */
-	public function get_table_name(): string
-	{
+	public function get_table_name(): string {
 		global $wpdb;
 
 		return $wpdb->prefix . self::TABLE_SUFFIX;

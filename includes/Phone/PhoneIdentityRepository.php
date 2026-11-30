@@ -14,8 +14,8 @@ use WP_Error;
 /**
  * Repository for the current site's phone identity records.
  */
-final class PhoneIdentityRepository
-{
+final class PhoneIdentityRepository {
+
 	/**
 	 * Database connection.
 	 *
@@ -28,15 +28,14 @@ final class PhoneIdentityRepository
 	 *
 	 * @param object|null $database Optional wpdb-compatible connection for tests.
 	 */
-	public function __construct($database = null)
-	{
-		if (null === $database) {
+	public function __construct( $database = null ) {
+		if ( null === $database ) {
 			global $wpdb;
 			$database = $wpdb;
 		}
 
-		if (! is_object($database)) {
-			throw new \InvalidArgumentException('A WordPress database connection is required.');
+		if ( ! is_object( $database ) ) {
+			throw new \InvalidArgumentException( 'A WordPress database connection is required.' );
 		}
 
 		$this->database = $database;
@@ -45,10 +44,9 @@ final class PhoneIdentityRepository
 	/**
 	 * Registers identity cleanup hooks.
 	 */
-	public function register(): void
-	{
-		add_action('delete_user', array($this, 'delete_for_user'));
-		add_action('wpmu_delete_user', array($this, 'delete_for_user'));
+	public function register(): void {
+		add_action( 'delete_user', array( $this, 'delete_for_user' ) );
+		add_action( 'wpmu_delete_user', array( $this, 'delete_for_user' ) );
 	}
 
 	/**
@@ -56,8 +54,7 @@ final class PhoneIdentityRepository
 	 *
 	 * @return string
 	 */
-	public function get_table_name(): string
-	{
+	public function get_table_name(): string {
 		return $this->database->prefix . PhoneIdentitySchema::TABLE_SUFFIX;
 	}
 
@@ -67,9 +64,8 @@ final class PhoneIdentityRepository
 	 * @param int $user_id WordPress user ID.
 	 * @return object|null
 	 */
-	public function find_by_user(int $user_id)
-	{
-		if ($user_id < 1) {
+	public function find_by_user( int $user_id ) {
+		if ( $user_id < 1 ) {
 			return null;
 		}
 
@@ -78,7 +74,7 @@ final class PhoneIdentityRepository
 			$user_id
 		);
 
-		return $this->database->get_row($query);
+		return $this->database->get_row( $query );
 	}
 
 	/**
@@ -87,9 +83,8 @@ final class PhoneIdentityRepository
 	 * @param string $phone_e164 Canonical E.164 phone number.
 	 * @return object|null
 	 */
-	public function find_by_phone(string $phone_e164)
-	{
-		if (! $this->is_canonical_phone($phone_e164)) {
+	public function find_by_phone( string $phone_e164 ) {
+		if ( ! $this->is_canonical_phone( $phone_e164 ) ) {
 			return null;
 		}
 
@@ -98,7 +93,7 @@ final class PhoneIdentityRepository
 			$phone_e164
 		);
 
-		return $this->database->get_row($query);
+		return $this->database->get_row( $query );
 	}
 
 	/**
@@ -109,9 +104,8 @@ final class PhoneIdentityRepository
 	 * @param string $phone_e164 Canonical E.164 phone number.
 	 * @return object|null
 	 */
-	public function find_verified_by_phone(string $phone_e164)
-	{
-		if (! $this->is_canonical_phone($phone_e164)) {
+	public function find_verified_by_phone( string $phone_e164 ) {
+		if ( ! $this->is_canonical_phone( $phone_e164 ) ) {
 			return null;
 		}
 
@@ -121,7 +115,7 @@ final class PhoneIdentityRepository
 			$phone_e164
 		);
 
-		return $this->database->get_row($query);
+		return $this->database->get_row( $query );
 	}
 
 	/**
@@ -134,16 +128,15 @@ final class PhoneIdentityRepository
 	 * @param string $phone_e164 Canonical E.164 phone number.
 	 * @return int|WP_Error Identity ID or an error.
 	 */
-	public function claim_unverified(int $user_id, string $phone_e164)
-	{
-		if ($user_id < 1 || ! $this->is_canonical_phone($phone_e164)) {
-			return new WP_Error('invalid_phone_identity', 'The phone identity could not be claimed.');
+	public function claim_unverified( int $user_id, string $phone_e164 ) {
+		if ( $user_id < 1 || ! $this->is_canonical_phone( $phone_e164 ) ) {
+			return new WP_Error( 'invalid_phone_identity', 'The phone identity could not be claimed.' );
 		}
 
-		$existing_user = $this->find_by_user($user_id);
+		$existing_user = $this->find_by_user( $user_id );
 
-		if (null !== $existing_user) {
-			if ($phone_e164 === $existing_user->phone_e164) {
+		if ( null !== $existing_user ) {
+			if ( $phone_e164 === $existing_user->phone_e164 ) {
 				return (int) $existing_user->id;
 			}
 
@@ -153,37 +146,37 @@ final class PhoneIdentityRepository
 			);
 		}
 
-		if (null !== $this->find_by_phone($phone_e164)) {
-			return new WP_Error('phone_identity_conflict', 'This phone number is already assigned.');
+		if ( null !== $this->find_by_phone( $phone_e164 ) ) {
+			return new WP_Error( 'phone_identity_conflict', 'This phone number is already assigned.' );
 		}
 
-		$now      = gmdate('Y-m-d H:i:s');
+		$now      = gmdate( 'Y-m-d H:i:s' );
 		$inserted = $this->database->insert(
 			$this->get_table_name(),
 			array(
-				'user_id'    => $user_id,
-				'phone_e164' => $phone_e164,
+				'user_id'     => $user_id,
+				'phone_e164'  => $phone_e164,
 				'verified_at' => null,
-				'created_at' => $now,
-				'updated_at' => $now,
+				'created_at'  => $now,
+				'updated_at'  => $now,
 			),
-			array('%d', '%s', '%s', '%s', '%s')
+			array( '%d', '%s', '%s', '%s', '%s' )
 		);
 
-		if (false !== $inserted) {
+		if ( false !== $inserted ) {
 			return (int) $this->database->insert_id;
 		}
 
 		// Re-read after a failed insert to classify concurrent unique-key claims.
-		$existing_user  = $this->find_by_user($user_id);
-		$existing_phone = $this->find_by_phone($phone_e164);
+		$existing_user  = $this->find_by_user( $user_id );
+		$existing_phone = $this->find_by_phone( $phone_e164 );
 
-		if (null !== $existing_user && $phone_e164 === $existing_user->phone_e164) {
+		if ( null !== $existing_user && $phone_e164 === $existing_user->phone_e164 ) {
 			return (int) $existing_user->id;
 		}
 
-		if (null !== $existing_user || null !== $existing_phone) {
-			return new WP_Error('phone_identity_conflict', 'This phone identity is already assigned.');
+		if ( null !== $existing_user || null !== $existing_phone ) {
+			return new WP_Error( 'phone_identity_conflict', 'This phone identity is already assigned.' );
 		}
 
 		return new WP_Error(
@@ -202,21 +195,20 @@ final class PhoneIdentityRepository
 	 * @param string $phone_e164 Canonical E.164 phone number.
 	 * @return true|WP_Error
 	 */
-	public function update_phone(int $user_id, string $phone_e164)
-	{
-		if ($user_id < 1 || ! $this->is_canonical_phone($phone_e164)) {
-			return new WP_Error('invalid_phone_identity', 'The phone identity could not be updated.');
+	public function update_phone( int $user_id, string $phone_e164 ) {
+		if ( $user_id < 1 || ! $this->is_canonical_phone( $phone_e164 ) ) {
+			return new WP_Error( 'invalid_phone_identity', 'The phone identity could not be updated.' );
 		}
 
-		$existing = $this->find_by_user($user_id);
+		$existing = $this->find_by_user( $user_id );
 
-		if (null === $existing) {
-			$result = $this->claim_unverified($user_id, $phone_e164);
+		if ( null === $existing ) {
+			$result = $this->claim_unverified( $user_id, $phone_e164 );
 
-			return is_wp_error($result) ? $result : true;
+			return is_wp_error( $result ) ? $result : true;
 		}
 
-		if ($phone_e164 === $existing->phone_e164) {
+		if ( $phone_e164 === $existing->phone_e164 ) {
 			return true;
 		}
 
@@ -225,16 +217,16 @@ final class PhoneIdentityRepository
 			array(
 				'phone_e164'  => $phone_e164,
 				'verified_at' => null,
-				'updated_at'  => gmdate('Y-m-d H:i:s'),
+				'updated_at'  => gmdate( 'Y-m-d H:i:s' ),
 			),
-			array('user_id' => $user_id),
-			array('%s', '%s', '%s'),
-			array('%d')
+			array( 'user_id' => $user_id ),
+			array( '%s', '%s', '%s' ),
+			array( '%d' )
 		);
 
-		if (false === $updated) {
-			if (null !== $this->find_by_phone($phone_e164)) {
-				return new WP_Error('phone_identity_conflict', 'This phone number is already assigned.');
+		if ( false === $updated ) {
+			if ( null !== $this->find_by_phone( $phone_e164 ) ) {
+				return new WP_Error( 'phone_identity_conflict', 'This phone number is already assigned.' );
 			}
 
 			return new WP_Error(
@@ -243,17 +235,17 @@ final class PhoneIdentityRepository
 			);
 		}
 
-		if (0 === $updated) {
-			$current = $this->find_by_user($user_id);
+		if ( 0 === $updated ) {
+			$current = $this->find_by_user( $user_id );
 
-			if (null !== $current && $phone_e164 === $current->phone_e164) {
+			if ( null !== $current && $phone_e164 === $current->phone_e164 ) {
 				return true;
 			}
 
-			if (null === $current) {
-				$result = $this->claim_unverified($user_id, $phone_e164);
+			if ( null === $current ) {
+				$result = $this->claim_unverified( $user_id, $phone_e164 );
 
-				return is_wp_error($result) ? $result : true;
+				return is_wp_error( $result ) ? $result : true;
 			}
 
 			return new WP_Error(
@@ -274,37 +266,36 @@ final class PhoneIdentityRepository
 	 * @param string $phone_e164 Canonical E.164 phone number.
 	 * @return true|WP_Error
 	 */
-	public function mark_verified(int $user_id, string $phone_e164)
-	{
-		$existing = $this->find_by_user($user_id);
+	public function mark_verified( int $user_id, string $phone_e164 ) {
+		$existing = $this->find_by_user( $user_id );
 
-		if (null === $existing || $phone_e164 !== $existing->phone_e164) {
-			return new WP_Error('phone_identity_not_found', 'The pending phone identity was not found.');
+		if ( null === $existing || $phone_e164 !== $existing->phone_e164 ) {
+			return new WP_Error( 'phone_identity_not_found', 'The pending phone identity was not found.' );
 		}
 
 		$updated = $this->database->update(
 			$this->get_table_name(),
 			array(
-				'verified_at' => gmdate('Y-m-d H:i:s'),
-				'updated_at'  => gmdate('Y-m-d H:i:s'),
+				'verified_at' => gmdate( 'Y-m-d H:i:s' ),
+				'updated_at'  => gmdate( 'Y-m-d H:i:s' ),
 			),
 			array(
 				'user_id'    => $user_id,
 				'phone_e164' => $phone_e164,
 			),
-			array('%s', '%s'),
-			array('%d', '%s')
+			array( '%s', '%s' ),
+			array( '%d', '%s' )
 		);
 
-		if (false === $updated) {
+		if ( false === $updated ) {
 			return new WP_Error(
 				'phone_identity_persistence_failed',
 				'The phone identity could not be verified.'
 			);
 		}
 
-		if (0 === $updated) {
-			$current = $this->find_by_user($user_id);
+		if ( 0 === $updated ) {
+			$current = $this->find_by_user( $user_id );
 
 			if (
 				null !== $current
@@ -314,7 +305,7 @@ final class PhoneIdentityRepository
 				return true;
 			}
 
-			return new WP_Error('phone_identity_not_found', 'The pending phone identity was not found.');
+			return new WP_Error( 'phone_identity_not_found', 'The pending phone identity was not found.' );
 		}
 
 		return true;
@@ -326,19 +317,18 @@ final class PhoneIdentityRepository
 	 * @param int $user_id WordPress user ID.
 	 * @return true|WP_Error
 	 */
-	public function release(int $user_id)
-	{
-		if ($user_id < 1) {
-			return new WP_Error('invalid_user_id', 'The phone identity could not be released.');
+	public function release( int $user_id ) {
+		if ( $user_id < 1 ) {
+			return new WP_Error( 'invalid_user_id', 'The phone identity could not be released.' );
 		}
 
 		$deleted = $this->database->delete(
 			$this->get_table_name(),
-			array('user_id' => $user_id),
-			array('%d')
+			array( 'user_id' => $user_id ),
+			array( '%d' )
 		);
 
-		if (false === $deleted) {
+		if ( false === $deleted ) {
 			return new WP_Error(
 				'phone_identity_persistence_failed',
 				'The phone identity could not be released.'
@@ -353,9 +343,8 @@ final class PhoneIdentityRepository
 	 *
 	 * @param int $user_id WordPress user ID.
 	 */
-	public function delete_for_user(int $user_id): void
-	{
-		$this->release($user_id);
+	public function delete_for_user( int $user_id ): void {
+		$this->release( $user_id );
 	}
 
 	/**
@@ -364,8 +353,7 @@ final class PhoneIdentityRepository
 	 * @param string $phone_e164 Phone number.
 	 * @return bool
 	 */
-	private function is_canonical_phone(string $phone_e164): bool
-	{
-		return 1 === preg_match('/^\+[1-9][0-9]{1,14}$/D', $phone_e164);
+	private function is_canonical_phone( string $phone_e164 ): bool {
+		return 1 === preg_match( '/^\+[1-9][0-9]{1,14}$/D', $phone_e164 );
 	}
 }
