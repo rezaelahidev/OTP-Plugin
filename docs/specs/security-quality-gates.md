@@ -2,7 +2,7 @@
 
 ## Supported runtime
 
-The plugin header declares WordPress 7.1.5 or later and PHP 8.3 or later. Composer enforces PHP 8.3. The CI PHPUnit job runs on the repository's declared PHP runtime. The current matrix does not claim support for older PHP versions.
+The plugin header declares WordPress 7.1.5 or later and PHP 8.3 or later. Composer enforces PHP 8.3. The CI PHP quality matrix runs PHPUnit, syntax checks, and scoped coding standards on PHP 8.3 and 8.4. The project does not claim support for older PHP versions.
 
 WooCommerce-specific behavior is not implemented or activated. The core identity and authentication services do not depend on WooCommerce classes or hooks. The WooCommerce settings tab is explicitly informational/storage-only; checkout and billing-phone integration remain out of scope until a separately scoped integration is tested against supported WooCommerce releases.
 
