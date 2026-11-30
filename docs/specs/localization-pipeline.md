@@ -96,7 +96,7 @@ wp i18n audit . --slug=melipayamak-otp --domain=melipayamak-otp \
 
 **Safety:** Step 2 is intentionally manual and review-gated. Do not wire `update-po` into a destructive automatic build. The pipeline must preserve existing Persian translations and make catalog changes reviewable.
 
-The precise `make-json` output names depend on source paths and references. Do not hard-code or rename the existing hashed JSON filename; verify generated output against the script handles actually registered by WordPress.
+The admin source is authored in TS/TSX, while WP-CLI's extractor scans JavaScript; therefore the workflow builds the admin bundle first and extracts from `build/` rather than assuming `.tsx` files are scanned. The precise `make-json` output names depend on source paths and references. Do not hard-code or rename the existing hashed JSON filename; verify generated output against the script handles actually registered by WordPress.
 
 ## 6. Validation requirements
 
@@ -126,7 +126,7 @@ A generated artifact check must compare output deterministically and must not re
 - [x] Source surfaces and exclusions documented.
 - [x] Canonical locale and text domain documented.
 - [x] Safe extraction and compilation workflow documented.
-- [ ] Implement package/composer scripts and CI localization checks.
+- [x] Add npm scripts for POT extraction, PO update, MO compilation, JSON generation, and source audit (WP-CLI and gettext are required locally).\n- [ ] Integrate and run localization checks in CI.
 - [ ] Run extraction against the full repository and inspect the generated POT diff.
 - [ ] Verify generated MO and JSON catalogs against the current committed artifacts.
 - [ ] Confirm no existing Persian translation was lost or overwritten.
