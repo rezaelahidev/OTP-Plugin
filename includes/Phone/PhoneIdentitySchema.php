@@ -70,7 +70,7 @@ final class PhoneIdentitySchema {
 
 		dbDelta( $sql );
 
-		// Schema setup must confirm that dbDelta created the table before storing its version.
+		// Verify the table and constraints before persisting the schema version.
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$table_exists = $wpdb->get_var(
 			$wpdb->prepare(
@@ -78,8 +78,15 @@ final class PhoneIdentitySchema {
 				$wpdb->esc_like( $table_name )
 			)
 		);
+		$columns      = $wpdb->get_results( 'SHOW COLUMNS FROM ' . $table_name );
+		$indexes      = $wpdb->get_results( 'SHOW INDEX FROM ' . $table_name );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-		if ( $table_name !== $table_exists ) {
+		if (
+			$table_name !== $table_exists
+			|| ! $this->has_required_columns( $columns )
+			|| ! $this->has_required_unique_indexes( $indexes )
+		) {
 			return false;
 		}
 
@@ -97,5 +104,64 @@ final class PhoneIdentitySchema {
 		global $wpdb;
 
 		return $wpdb->prefix . self::TABLE_SUFFIX;
+	}
+
+	/**
+	 * Checks that all required identity columns exist.
+	 *
+	 * @param mixed $columns Results from SHOW COLUMNS.
+	 * @return bool
+	 */
+	private function has_required_columns( $columns ): bool {
+		if ( ! is_array( $columns ) ) {
+			return false;
+		}
+
+		$required_columns = array(
+			'id'         => false,
+			'user_id'    => false,
+			'phone_e164' => false,
+			'verified_at' => false,
+			'created_at' => false,
+			'updated_at' => false,
+		);
+
+		foreach ( $columns as $column ) {
+			if ( isset( $column->Field ) && array_key_exists( $column->Field, $required_columns ) ) {
+				$required_columns[ $column->Field ] = true;
+			}
+		}
+
+		return ! in_array( false, $required_columns, true );
+	}
+
+	/**
+	 * Checks that the primary key and both ownership indexes are unique.
+	 *
+	 * @param mixed $indexes Results from SHOW INDEX.
+	 * @return bool
+	 */
+	private function has_required_unique_indexes( $indexes ): bool {
+		if ( ! is_array( $indexes ) ) {
+			return false;
+		}
+
+		$required_indexes = array(
+			'PRIMARY'     => false,
+			'user_id'     => false,
+			'phone_e164'  => false,
+		);
+
+		foreach ( $indexes as $index ) {
+			if (
+				isset( $index->Key_name, $index->Non_unique )
+				&& array_key_exists( $index->Key_name, $required_indexes )
+				&& 0 === (int) $index->Non_unique
+			) {
+				$required_indexes[ $index->Key_name ] = true;
+			}
+		}
+
+		return ! in_array( false, $required_indexes, true );
 	}
 }
