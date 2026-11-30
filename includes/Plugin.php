@@ -101,9 +101,9 @@ final class Plugin {
 		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings   = new Settings();
 
-		$this->phone_identity_schema     = new PhoneIdentitySchema();
-		$this->phone_identity_repository = new PhoneIdentityRepository();
-		$this->phone_identity_service    = new PhoneIdentityService(
+		$this->phone_identity_schema          = new PhoneIdentitySchema();
+		$this->phone_identity_repository      = new PhoneIdentityRepository();
+		$this->phone_identity_service         = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
 			$this->phone_identity_repository
 		);
