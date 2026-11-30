@@ -19,6 +19,7 @@ use WP_Error;
 final class FakeLegacyMigrationDatabase {
 	public $prefix = 'wp_';
 	public $users = 'wp_users';
+	public $usermeta = 'wp_usermeta';
 	public $writes = 0;
 	public $user_ids = array( 1, 2, 3 );
 
@@ -42,6 +43,10 @@ final class FakeLegacyMigrationDatabase {
 
 	public function get_col( string $query ): array {
 		return $this->user_ids;
+	}
+
+	public function get_blog_prefix(): string {
+		return 'wp_';
 	}
 }
 
