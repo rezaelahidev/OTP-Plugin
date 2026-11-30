@@ -133,7 +133,7 @@
               codeInput.focus();
             }
             if (submit) submit.textContent = translate("verify_code", "Verify code");
-            showMessage(translate("otp_prompt", "If you receive a verification code, enter it here. If not, try the other account option."));
+            showMessage(translate("otp_prompt", "If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available."));
             return;
           }
           const payload = {
