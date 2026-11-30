@@ -592,8 +592,10 @@ final class LegacyPhoneMetadataMigrator {
 	 * @return array
 	 */
 	private function get_user_ids( int $after_user_id, int $limit ): array {
+		$capabilities_key = $this->database->get_blog_prefix() . 'capabilities';
 		$query = $this->database->prepare(
-			' SELECT ID FROM ' . $this->database->users . ' WHERE ID > %d ORDER BY ID ASC LIMIT %d',
+			'SELECT DISTINCT users.ID FROM ' . $this->database->users . ' AS users INNER JOIN ' . $this->database->usermeta . ' AS usermeta ON usermeta.user_id = users.ID AND usermeta.meta_key = %s WHERE users.ID > %d ORDER BY users.ID ASC LIMIT %d',
+			$capabilities_key,
 			$after_user_id,
 			$limit
 		);
