@@ -17,7 +17,7 @@ final class PluginTest extends TestCase {
 		melipayamak_otp_test_reset_state();
 	}
 
-	public function test_register_adds_plugin_and_admin_hooks(): void {
+	public function test_register_adds_plugin_admin_and_phone_identity_hooks(): void {
 		$plugin = new Plugin( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 
 		$plugin->register();
@@ -30,8 +30,21 @@ final class PluginTest extends TestCase {
 		);
 
 		$this->assertSame(
-			array( 'plugins_loaded', 'admin_menu', 'admin_enqueue_scripts', 'rest_api_init' ),
+			array(
+				'plugins_loaded',
+				'admin_menu',
+				'admin_enqueue_scripts',
+				'rest_api_init',
+				'plugins_loaded',
+				'delete_user',
+				'wpmu_delete_user',
+			),
 			$registered_hooks
+		);
+
+		$this->assertInstanceOf(
+			\Melipayamak\Otp\Phone\PhoneIdentityService::class,
+			$plugin->get_phone_identity_service()
 		);
 	}
 }
