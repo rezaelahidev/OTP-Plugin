@@ -233,6 +233,22 @@ final class PhoneIdentityRepository
 			return new WP_Error('phone_identity_persistence_failed', 'The phone identity could not be updated.');
 		}
 
+		if (0 === $updated) {
+			$current = $this->find_by_user($user_id);
+
+			if (null !== $current && $phone_e164 === $current->phone_e164) {
+				return true;
+			}
+
+			if (null === $current) {
+				$result = $this->claim_unverified($user_id, $phone_e164);
+
+				return is_wp_error($result) ? $result : true;
+			}
+
+			return new WP_Error('phone_identity_persistence_failed', 'The phone identity changed during the update.');
+		}
+
 		return true;
 	}
 
@@ -269,6 +285,16 @@ final class PhoneIdentityRepository
 
 		if (false === $updated) {
 			return new WP_Error('phone_identity_persistence_failed', 'The phone identity could not be verified.');
+		}
+
+		if (0 === $updated) {
+			$current = $this->find_by_user($user_id);
+
+			if (null !== $current && $phone_e164 === $current->phone_e164 && null !== $current->verified_at) {
+				return true;
+			}
+
+			return new WP_Error('phone_identity_not_found', 'The pending phone identity was not found.');
 		}
 
 		return true;
