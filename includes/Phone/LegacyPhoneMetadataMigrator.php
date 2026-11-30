@@ -30,21 +30,31 @@ final class LegacyPhoneMetadataMigrator {
 	private const STATE_OPTION = 'melipayamak_otp_phone_migration_state';
 	private const TABLE_SUFFIX = 'melipayamak_otp_phone_migration';
 
-	/** @var PhoneIdentityService */
+	/** Shared phone identity service.
+	 *
+	 * @var PhoneIdentityService
+	 */
 	private $identity_service;
 
-	/** @var PhoneIdentityRepository */
+	/** Authoritative identity repository.
+	 *
+	 * @var PhoneIdentityRepository
+	 */
 	private $identity_repository;
 
-	/** @var object */
+	/** WordPress database connection.
+	 *
+	 * @var object
+	 */
 	private $database;
 
 	/**
 	 * Creates the migrator.
 	 *
-	 * @param PhoneIdentityService   $identity_service    Shared identity service.
-	 * @param PhoneIdentityRepository $identity_repository Identity repository.
+	 * @param PhoneIdentityService    $identity_service    Shared identity service.
+	 * @param PhoneIdentityRepository  $identity_repository Identity repository.
 	 * @param object|null            $database            Optional wpdb-compatible connection.
+	 * @throws \\InvalidArgumentException When no database connection is available.
 	 */
 	public function __construct(
 		PhoneIdentityService $identity_service,
@@ -106,7 +116,7 @@ final class LegacyPhoneMetadataMigrator {
 		$state = array(
 			'status'      => 'scanning',
 			'cursor'      => 0,
-			'final_cursor'=> 0,
+			'final_cursor' => 0,
 			'source_keys' => $validated_keys,
 			'started_at'  => gmdate( 'Y-m-d H:i:s' ),
 		);
@@ -372,7 +382,13 @@ final class LegacyPhoneMetadataMigrator {
 	public function get_conflicts( int $after_user_id = 0, int $limit = 100 ): array {
 		$limit = $this->normalize_batch_size( $limit );
 		$query = $this->database->prepare(
-			"SELECT user_id, phone_e164, status, source_key FROM " . $this->get_table_name() . " WHERE status IN ('invalid', 'multiple_values', 'duplicate', 'identity_conflict', 'stale', 'failed') AND user_id > %d ORDER BY user_id ASC LIMIT %d",
+			'SELECT user_id, phone_e164, status, source_key FROM ' . $this->get_table_name() . ' WHERE status IN (%s, %s, %s, %s, %s, %s) AND user_id > %d ORDER BY user_id ASC LIMIT %d',
+			'invalid',
+			'multiple_values',
+			'duplicate',
+			'identity_conflict',
+			'stale',
+			'failed',
 			$after_user_id,
 			$limit
 		);
@@ -481,15 +497,24 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		if ( ! $has_value ) {
-			return array( 'user_id' => $user_id, 'status' => 'no_legacy_value' );
+			return array(
+				'user_id' => $user_id,
+				'status'  => 'no_legacy_value',
+			);
 		}
 
 		if ( $has_invalid || empty( $normalized ) ) {
-			return array( 'user_id' => $user_id, 'status' => 'invalid' );
+			return array(
+				'user_id' => $user_id,
+				'status'  => 'invalid',
+			);
 		}
 
 		if ( count( $normalized ) > 1 ) {
-			return array( 'user_id' => $user_id, 'status' => 'multiple_values' );
+			return array(
+				'user_id' => $user_id,
+				'status'  => 'multiple_values',
+			);
 		}
 
 		$phone = (string) array_key_first( $normalized );
