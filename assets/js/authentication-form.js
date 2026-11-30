@@ -1,388 +1,400 @@
 ( () => {
 	'use strict';
 
-	document
-		.querySelectorAll( '.mp-otp-auth[data-rest-base]' )
-		.forEach( ( root ) => {
-			if ( root.dataset.authInitialized === 'true' ) {
+	const strings = window.melipayamakOtpAuth || {};
+	const t = ( key, fallback ) => strings[ key ] || fallback;
+
+	class AuthenticationFormModel {
+		constructor( form ) {
+			this.form = form;
+			this.mode = form.dataset.mode || 'otp';
+		}
+
+		get purpose() {
+			return this.form.dataset.purpose || 'login';
+		}
+
+		get phone() {
+			return this.form.querySelector( '[name="phone"]' ).value.trim();
+		}
+
+		get password() {
+			const input = this.form.querySelector( '[name="password"]' );
+			return input ? input.value : '';
+		}
+
+		get method() {
+			if ( this.purpose === 'registration' ) {
+				return 'otp';
+			}
+			if ( this.mode === 'password' ) {
+				return 'password';
+			}
+			if ( this.mode === 'both' && this.password !== '' ) {
+				return 'password';
+			}
+			return 'otp';
+		}
+
+		get customFields() {
+			const values = {};
+			this.form.querySelectorAll( '[data-custom-field]' ).forEach( ( wrapper ) => {
+				const input = wrapper.querySelector( 'input, select, textarea' );
+				if ( ! input ) {
+					return;
+				}
+				values[ wrapper.dataset.customField ] = input.type === 'checkbox'
+					? input.checked
+					: input.value;
+			} );
+			return values;
+		}
+
+		get challengeId() {
+			return this.form.querySelector( '[name="challenge_id"]' ).value;
+		}
+
+		set challengeId( value ) {
+			this.form.querySelector( '[name="challenge_id"]' ).value = value;
+		}
+
+		get code() {
+			const input = this.form.querySelector( '[name="code"]' );
+			return input ? input.value.trim() : '';
+		}
+	}
+
+	class AuthenticationFormView {
+		constructor( root, form ) {
+			this.root = root;
+			this.form = form;
+			this.model = new AuthenticationFormModel( form );
+			this.message = form.querySelector( '[data-auth-message]' );
+			this.submit = form.querySelector( '.mp-otp-auth__submit' );
+			this.passwordField = form.querySelector( '[data-password-step]' );
+			this.passwordInput = form.querySelector( '[name="password"]' );
+			this.phoneInput = form.querySelector( '[name="phone"]' );
+			this.codeStep = form.querySelector( '[data-otp-step]' );
+			this.codeInput = form.querySelector( '[name="code"]' );
+			this.resend = form.querySelector( '[data-auth-resend]' );
+			this.resendTimer = null;
+		}
+
+		setBusy( busy ) {
+			this.form.setAttribute( 'aria-busy', busy ? 'true' : 'false' );
+			if ( this.submit ) {
+				this.submit.disabled = busy;
+				this.submit.setAttribute( 'aria-disabled', busy ? 'true' : 'false' );
+			}
+		}
+
+		showMessage( message, error = false, focus = true ) {
+			if ( ! this.message ) {
 				return;
 			}
-			root.dataset.authInitialized = 'true';
-
-			const forms = root.querySelectorAll( '[data-otp-auth-form]' );
-			const tabs = root.querySelectorAll( '[data-auth-purpose]' );
-			const strings = window.melipayamakOtpAuth || {};
-			const translate = ( key, fallback ) => strings[ key ] || fallback;
-
-			const attachForm = ( form ) => {
-				const message = form.querySelector( '[data-auth-message]' );
-				const submit = form.querySelector( '.mp-otp-auth__submit' );
-				const codeStep = form.querySelector( '[data-otp-step]' );
-				const challengeInput = form.querySelector(
-					'input[name="challenge_id"]'
-				);
-				const codeInput = form.querySelector( 'input[name="code"]' );
-				const phoneInput = form.querySelector( 'input[name="phone"]' );
-				const passwordInput = form.querySelector(
-					'input[name="password"]'
-				);
-				const methodControl =
-					form.querySelector( '[data-auth-method]' );
-
-				const clearFieldErrors = () => {
-					form.querySelectorAll( '[data-field-error]' ).forEach(
-						( item ) => item.remove()
-					);
-					form.querySelectorAll( '[aria-invalid="true"]' ).forEach(
-						( item ) => {
-							item.removeAttribute( 'aria-invalid' );
-							item.removeAttribute( 'aria-describedby' );
-						}
-					);
-				};
-
-				const showMessage = ( text, isError = false, focus = true ) => {
-					if ( ! message ) {
-						return;
-					}
-					message.textContent = text;
-					message.classList.toggle( 'is-error', isError );
-					message.classList.toggle(
-						'is-success',
-						! isError && Boolean( text )
-					);
-					if ( text && focus ) {
-						message.focus();
-					}
-				};
-
-				const showFieldError = ( field ) => {
-					if (
-						typeof field !== 'string' ||
-						! field.startsWith( 'custom_fields.' )
-					) {
-						return;
-					}
-					const key = field.slice( 'custom_fields.'.length );
-					const wrapper = Array.from(
-						form.querySelectorAll( '[data-custom-field]' )
-					).find( ( item ) => item.dataset.customField === key );
-					if ( ! wrapper ) {
-						return;
-					}
-					const input = wrapper.querySelector(
-						'input, select, textarea'
-					);
-					if ( ! input ) {
-						return;
-					}
-					input.setAttribute( 'aria-invalid', 'true' );
-					const error = document.createElement( 'p' );
-					error.className = 'mp-otp-auth__field-error';
-					error.dataset.fieldError = 'true';
-					error.id = root.id + '-error-' + key;
-					error.setAttribute( 'role', 'alert' );
-					error.textContent = translate(
-						'field_error',
-						'Please check this field.'
-					);
-					input.setAttribute( 'aria-describedby', error.id );
-					wrapper.appendChild( error );
-					input.focus();
-				};
-
-				const request = async ( path, payload ) => {
-					const response = await fetch(
-						root.dataset.restBase + '/auth/' + path,
-						{
-							method: 'POST',
-							credentials: 'same-origin',
-							headers: { 'Content-Type': 'application/json' },
-							body: JSON.stringify( payload ),
-						}
-					);
-					const result = await response.json();
-					if ( ! response.ok ) {
-						const error = new Error(
-							result.message ||
-								translate(
-									'request_error',
-									'The request could not be completed. Please try again.'
-								)
-						);
-						error.field =
-							result.data && result.data.field
-								? result.data.field
-								: '';
-						throw error;
-					}
-					return result;
-				};
-
-				const registrationValues = () => {
-					const values = {};
-					form.querySelectorAll( '[data-custom-field]' ).forEach(
-						( wrapper ) => {
-							const key = wrapper.dataset.customField;
-							const input = wrapper.querySelector(
-								'input, select, textarea'
-							);
-							if ( input ) {
-								values[ key ] =
-									input.type === 'checkbox'
-										? input.checked
-										: input.value;
-							}
-						}
-					);
-					return values;
-				};
-
-				const updatePasswordRequirement = () => {
-					if ( ! passwordInput ) {
-						return;
-					}
-					const method = methodControl
-						? methodControl.value
-						: form.dataset.mode;
-					passwordInput.required =
-						form.dataset.purpose === 'registration'
-							? form.dataset.mode === 'password'
-							: method === 'password';
-				};
-
-				const resetChallenge = () => {
-					challengeInput.value = '';
-					if ( codeInput ) {
-						codeInput.value = '';
-						codeInput.required = false;
-					}
-					if ( codeStep ) {
-						codeStep.hidden = true;
-					}
-					if ( submit ) {
-						submit.textContent =
-							form.dataset.purpose === 'registration'
-								? translate(
-										'create_account',
-										'Create account'
-								  )
-								: translate( 'continue', 'Continue' );
-					}
-				};
-
-				if ( methodControl ) {
-					methodControl.addEventListener( 'change', () => {
-						resetChallenge();
-						updatePasswordRequirement();
-					} );
-				}
-				if ( phoneInput ) {
-					phoneInput.addEventListener( 'input', () => {
-						if ( challengeInput.value ) {
-							resetChallenge();
-						}
-					} );
-				}
-				form.querySelectorAll(
-					'[data-custom-field] input, [data-custom-field] select'
-				).forEach( ( input ) => {
-					input.addEventListener( 'input', () => {
-						input.removeAttribute( 'aria-invalid' );
-						const wrapper = input.closest( '[data-custom-field]' );
-						if ( wrapper ) {
-							wrapper
-								.querySelectorAll( '[data-field-error]' )
-								.forEach( ( item ) => item.remove() );
-						}
-					} );
-				} );
-				updatePasswordRequirement();
-
-				form.addEventListener( 'submit', async ( event ) => {
-					event.preventDefault();
-					clearFieldErrors();
-					if ( ! form.checkValidity() ) {
-						form.reportValidity();
-						return;
-					}
-					if ( submit ) {
-						submit.disabled = true;
-					}
-					showMessage( '' );
-					const purpose = form.dataset.purpose;
-					const phone = phoneInput.value.trim();
-					const password = passwordInput ? passwordInput.value : '';
-					let method = form.dataset.mode;
-					if ( purpose === 'registration' ) {
-						method = 'otp';
-					} else if ( methodControl ) {
-						method = methodControl.value;
-					}
-
-					try {
-						if ( purpose === 'login' && method === 'password' ) {
-							await request( 'password/login', {
-								phone,
-								password,
-							} );
-							showMessage(
-								translate(
-									'login_success',
-									'You are now signed in.'
-								)
-							);
-							window.location.reload();
-							return;
-						}
-
-						if ( ! challengeInput.value ) {
-							const result = await request( 'otp/request', {
-								phone,
-								purpose,
-							} );
-							challengeInput.value = result.challenge_id;
-							if ( codeStep ) {
-								codeStep.hidden = false;
-							}
-							if ( codeInput ) {
-								codeInput.required = true;
-								codeInput.focus();
-							}
-							if ( submit ) {
-								submit.textContent = translate(
-									'verify_code',
-									'Verify code'
-								);
-							}
-							showMessage(
-								translate(
-									'otp_prompt',
-									'If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.'
-								)
-							);
-							return;
-						}
-
-						const payload = {
-							phone,
-							challenge_id: challengeInput.value,
-							code: codeInput ? codeInput.value.trim() : '',
-							password:
-								purpose === 'registration' ? password : '',
-						};
-						if ( purpose === 'registration' ) {
-							payload.custom_fields = registrationValues();
-						}
-						await request( 'otp/verify', payload );
-						showMessage(
-							translate(
-								'registration_success',
-								'Your account is ready. You are now signed in.'
-							)
-						);
-						window.location.reload();
-					} catch ( error ) {
-						const field = error && error.field ? error.field : '';
-						showFieldError( field );
-						showMessage(
-							error instanceof Error
-								? error.message
-								: translate(
-										'request_error',
-										'The request could not be completed.'
-								  ),
-							true,
-							! field.startsWith( 'custom_fields.' )
-						);
-					} finally {
-						if ( submit ) {
-							submit.disabled = false;
-						}
-					}
-				} );
-			};
-
-			forms.forEach( attachForm );
-
-			if ( forms.length && tabs.length ) {
-				const form = forms[ 0 ];
-				const password = form.querySelector( 'input[name="password"]' );
-				const methodControl =
-					form.querySelector( '[data-auth-method]' );
-
-				tabs.forEach( ( tab ) =>
-					tab.addEventListener( 'click', () => {
-						form.dataset.purpose = tab.dataset.authPurpose;
-						if ( methodControl ) {
-							const methodField = methodControl.closest(
-								'.mp-otp-auth__field'
-							);
-							if ( methodField ) {
-								methodField.hidden =
-									form.dataset.purpose === 'registration';
-							}
-						}
-						if ( password ) {
-							const method = methodControl
-								? methodControl.value
-								: form.dataset.mode;
-							password.required =
-								form.dataset.purpose === 'registration'
-									? form.dataset.mode === 'password'
-									: method === 'password';
-						}
-						const challenge = form.querySelector(
-							'input[name="challenge_id"]'
-						);
-						challenge.value = '';
-						const code = form.querySelector( 'input[name="code"]' );
-						if ( code ) {
-							code.value = '';
-							code.required = false;
-						}
-						const codeStep =
-							form.querySelector( '[data-otp-step]' );
-						if ( codeStep ) {
-							codeStep.hidden = true;
-						}
-						const message = form.querySelector(
-							'[data-auth-message]'
-						);
-						if ( message ) {
-							message.textContent = '';
-						}
-						form.querySelectorAll( '[data-field-error]' ).forEach(
-							( item ) => item.remove()
-						);
-						form.querySelectorAll(
-							'[aria-invalid="true"]'
-						).forEach( ( item ) => {
-							item.removeAttribute( 'aria-invalid' );
-						} );
-						const submit = form.querySelector(
-							'.mp-otp-auth__submit'
-						);
-						if ( submit ) {
-							submit.textContent =
-								form.dataset.purpose === 'registration'
-									? translate(
-											'create_account',
-											'Create account'
-									  )
-									: translate( 'continue', 'Continue' );
-						}
-						tabs.forEach( ( item ) => {
-							const active = item === tab;
-							item.classList.toggle( 'is-active', active );
-							item.setAttribute(
-								'aria-pressed',
-								active ? 'true' : 'false'
-							);
-						} );
-						form.querySelector( 'input[name="phone"]' ).focus();
-					} )
-				);
+			this.message.textContent = message;
+			this.message.classList.toggle( 'is-error', error );
+			this.message.classList.toggle( 'is-success', ! error && Boolean( message ) );
+			if ( message && focus ) {
+				this.message.focus();
 			}
+		}
+
+		showPasswordIfAppropriate() {
+			if ( ! this.passwordField ) {
+				return;
+			}
+			const shouldShow = this.model.purpose === 'registration'
+				? this.model.mode !== 'otp'
+				: this.model.mode === 'password'
+					|| ( this.model.mode === 'both' && this.phoneInput.value.trim().length >= 7 );
+			this.passwordField.hidden = ! shouldShow;
+			if ( this.passwordInput ) {
+				this.passwordInput.required = this.model.purpose === 'registration'
+					? this.model.mode === 'password'
+					: this.model.mode === 'password';
+				if ( ! shouldShow ) {
+					this.passwordInput.value = '';
+				}
+			}
+		}
+
+		showOtpStep( visible ) {
+			if ( this.codeStep ) {
+				this.codeStep.hidden = ! visible;
+			}
+			if ( this.codeInput ) {
+				this.codeInput.required = visible;
+				if ( ! visible ) {
+					this.codeInput.value = '';
+				}
+			}
+			if ( this.submit ) {
+				this.submit.textContent = visible
+					? t( 'verify_code', 'Verify code' )
+					: this.model.purpose === 'registration'
+						? t( 'create_account', 'Create account' )
+						: t( 'continue', 'Continue' );
+			}
+			if ( this.resend ) {
+				this.resend.hidden = ! visible;
+			}
+		}
+
+		startResendCountdown( seconds ) {
+			if ( ! this.resend ) {
+				return;
+			}
+			window.clearInterval( this.resendTimer );
+			let remaining = Math.max( 0, Number( seconds ) || 0 );
+			const label = t( 'resend_code', 'Resend code' );
+			const update = () => {
+				this.resend.disabled = remaining > 0;
+				this.resend.textContent = remaining > 0
+					? t( 'resend_in', 'Resend in' ) + ' ' + remaining + 's'
+					: label;
+				if ( remaining <= 0 ) {
+					window.clearInterval( this.resendTimer );
+					this.resendTimer = null;
+				}
+				remaining -= 1;
+			};
+			update();
+			this.resendTimer = window.setInterval( update, 1000 );
+		}
+
+		clearErrors() {
+			this.form.querySelectorAll( '[data-field-error]' ).forEach( ( item ) => item.remove() );
+			this.form.querySelectorAll( '[aria-invalid="true"]' ).forEach( ( item ) => {
+				item.removeAttribute( 'aria-invalid' );
+				item.removeAttribute( 'aria-describedby' );
+			} );
+		}
+
+		showFieldError( field ) {
+			if ( typeof field !== 'string' || ! field.startsWith( 'custom_fields.' ) ) {
+				return;
+			}
+			const key = field.slice( 'custom_fields.'.length );
+			const wrapper = Array.from( this.form.querySelectorAll( '[data-custom-field]' ) )
+				.find( ( item ) => item.dataset.customField === key );
+			const input = wrapper && wrapper.querySelector( 'input, select, textarea' );
+			if ( ! input ) {
+				return;
+			}
+			const error = document.createElement( 'p' );
+			error.className = 'mp-otp-auth__field-error';
+			error.dataset.fieldError = 'true';
+			error.id = this.root.id + '-error-' + key;
+			error.setAttribute( 'role', 'alert' );
+			error.textContent = t( 'field_error', 'Please check this field.' );
+			input.setAttribute( 'aria-invalid', 'true' );
+			input.setAttribute( 'aria-describedby', error.id );
+			wrapper.appendChild( error );
+			input.focus();
+		}
+
+		resetForPhoneChange() {
+			this.model.challengeId = '';
+			this.showOtpStep( false );
+			this.showMessage( '', false, false );
+			this.clearErrors();
+		}
+	}
+
+	class AuthenticationFormController {
+		constructor( root, form ) {
+			this.root = root;
+			this.form = form;
+			this.model = new AuthenticationFormModel( form );
+			this.view = new AuthenticationFormView( root, form );
+			this.lastPhone = this.model.phone;
+			this.bind();
+		}
+
+		async request( endpoint, payload ) {
+			const response = await fetch( this.root.dataset.restBase + '/auth/' + endpoint, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify( payload ),
+			} );
+			let result = {};
+			try {
+				result = await response.json();
+			} catch ( error ) {
+				throw new Error( t( 'request_error', 'The request could not be completed. Please try again.' ) );
+			}
+			if ( ! response.ok ) {
+				const failure = new Error( result.message || t( 'request_error', 'The request could not be completed. Please try again.' ) );
+				failure.field = result.data && result.data.field ? result.data.field : '';
+				throw failure;
+			}
+			return result;
+		}
+
+		async requestOtp() {
+			const result = await this.request( 'otp/request', {
+				phone: this.model.phone,
+				purpose: this.model.purpose,
+			} );
+			this.model.challengeId = result.challenge_id;
+			this.view.showOtpStep( true );
+			this.view.startResendCountdown( result.resend_after );
+			if ( this.view.codeInput ) {
+				this.view.codeInput.focus();
+			}
+			this.view.showMessage( t( 'otp_prompt', 'Enter the verification code sent to your phone.' ), false, false );
+		}
+
+		async verifyOtp() {
+			const payload = {
+				phone: this.model.phone,
+				challenge_id: this.model.challengeId,
+				code: this.model.code,
+				password: this.model.purpose === 'registration' ? this.model.password : '',
+			};
+			if ( this.model.purpose === 'registration' ) {
+				payload.custom_fields = this.model.customFields;
+			}
+			await this.request( 'otp/verify', payload );
+			this.view.showMessage(
+				this.model.purpose === 'registration'
+					? t( 'registration_success', 'Your account is ready. You are now signed in.' )
+					: t( 'login_success', 'You are now signed in.' )
+			);
+			window.location.reload();
+		}
+
+		async submit() {
+			if ( this.model.purpose === 'login' && this.model.method === 'password' ) {
+				await this.request( 'password/login', {
+					phone: this.model.phone,
+					password: this.model.password,
+				} );
+				this.view.showMessage( t( 'login_success', 'You are now signed in.' ) );
+				window.location.reload();
+				return;
+			}
+			if ( ! this.model.challengeId ) {
+				await this.requestOtp();
+				return;
+			}
+			await this.verifyOtp();
+		}
+
+		bind() {
+			this.form.addEventListener( 'submit', async ( event ) => {
+				event.preventDefault();
+				this.view.clearErrors();
+				if ( ! this.form.checkValidity() ) {
+					this.form.reportValidity();
+					return;
+				}
+				this.view.setBusy( true );
+				this.view.showMessage( '', false, false );
+				try {
+					await this.submit();
+				} catch ( error ) {
+					const field = error && error.field ? error.field : '';
+					this.view.showFieldError( field );
+					this.view.showMessage(
+						error instanceof Error ? error.message : t( 'request_error', 'The request could not be completed.' ),
+						true,
+						! field.startsWith( 'custom_fields.' )
+					);
+				} finally {
+					this.view.setBusy( false );
+				}
+			} );
+
+			this.view.phoneInput.addEventListener( 'input', () => {
+				const phone = this.model.phone;
+				if ( this.lastPhone && phone !== this.lastPhone ) {
+					this.view.resetForPhoneChange();
+					if ( this.view.passwordInput ) {
+						this.view.passwordInput.value = '';
+					}
+				}
+				this.lastPhone = phone;
+				this.view.showPasswordIfAppropriate();
+			} );
+
+			this.form.querySelectorAll( '[data-custom-field] input, [data-custom-field] select' )
+				.forEach( ( input ) => input.addEventListener( 'input', () => {
+					input.removeAttribute( 'aria-invalid' );
+					const wrapper = input.closest( '[data-custom-field]' );
+					if ( wrapper ) {
+						wrapper.querySelectorAll( '[data-field-error]' ).forEach( ( item ) => item.remove() );
+					}
+				} ) );
+
+			if ( this.view.resend ) {
+				this.view.resend.addEventListener( 'click', async () => {
+					if ( this.view.resend.disabled ) {
+						return;
+					}
+					this.model.challengeId = '';
+					this.view.showOtpStep( false );
+					this.view.setBusy( true );
+					try {
+						await this.requestOtp();
+					} catch ( error ) {
+						this.view.showMessage( error.message, true );
+					} finally {
+						this.view.setBusy( false );
+					}
+				} );
+			}
+
+			const registrationTrigger = this.form.querySelector( '[data-auth-register-trigger]' );
+			if ( registrationTrigger ) {
+				registrationTrigger.addEventListener( 'click', () => {
+					this.form.dataset.purpose = 'registration';
+					this.model = new AuthenticationFormModel( this.form );
+					this.view.model = this.model;
+					this.view.showOtpStep( false );
+					this.view.showPasswordIfAppropriate();
+					this.view.showMessage( '', false, false );
+					registrationTrigger.hidden = true;
+					this.view.phoneInput.focus();
+				} );
+			}
+
+			this.view.showPasswordIfAppropriate();
+		}
+	}
+
+	const initialize = ( root ) => {
+		if ( root.dataset.authInitialized === 'true' ) {
+			return;
+		}
+		root.dataset.authInitialized = 'true';
+
+		root.querySelectorAll( '[data-otp-auth-form]' ).forEach( ( form ) => {
+			new AuthenticationFormController( root, form );
 		} );
+
+		const tabs = root.querySelectorAll( '[data-auth-purpose][data-auth-tab]' );
+		const panels = root.querySelectorAll( '[data-auth-panel]' );
+		tabs.forEach( ( tab ) => tab.addEventListener( 'click', () => {
+			const purpose = tab.dataset.authPurpose;
+			tabs.forEach( ( item ) => {
+				const active = item === tab;
+				item.classList.toggle( 'is-active', active );
+				item.setAttribute( 'aria-selected', active ? 'true' : 'false' );
+				item.setAttribute( 'tabindex', active ? '0' : '-1' );
+			} );
+			panels.forEach( ( panel ) => {
+				panel.hidden = panel.dataset.authPanel !== purpose;
+			} );
+			const activePanel = root.querySelector( '[data-auth-panel="' + purpose + '"]' );
+			const phone = activePanel && activePanel.querySelector( '[name="phone"]' );
+			if ( phone ) {
+				phone.focus();
+			}
+		} ) );
+	};
+
+	document.querySelectorAll( '.mp-otp-auth[data-rest-base]' ).forEach( initialize );
 } )();
