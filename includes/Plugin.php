@@ -93,10 +93,18 @@ final class Plugin {
 	 */
 	private $legacy_phone_metadata_migrator;
 
-	/** @var AuthenticationSchema */
+	/**
+	 * Site-scoped authentication challenge schema lifecycle.
+	 *
+	 * @var AuthenticationSchema
+	 */
 	private $authentication_schema;
 
-	/** @var AuthenticationController */
+	/**
+	 * Public authentication REST controller.
+	 *
+	 * @var AuthenticationController
+	 */
 	private $authentication_controller;
 
 	/**
@@ -122,8 +130,8 @@ final class Plugin {
 			$this->phone_identity_service,
 			$this->phone_identity_repository
 		);
-		$this->authentication_schema = new AuthenticationSchema();
-		$authentication_service     = new AuthenticationService(
+		$this->authentication_schema     = new AuthenticationSchema();
+		$authentication_service          = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
 			new UnavailableOtpDeliveryGateway()
