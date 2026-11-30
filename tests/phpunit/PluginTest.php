@@ -10,15 +10,17 @@ declare( strict_types=1 );
 namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Plugin;
+use Melipayamak\Otp\Phone\PhoneIdentityService;
 use PHPUnit\Framework\TestCase;
 
 final class PluginTest extends TestCase {
 	protected function setUp(): void {
 		melipayamak_otp_test_reset_state();
+		$GLOBALS['wpdb'] = (object) array( 'prefix' => 'wp_' );
 	}
 
 	public function test_register_adds_plugin_admin_and_phone_identity_hooks(): void {
-		$plugin = new Plugin( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 
 		$plugin->register();
 
@@ -42,9 +44,6 @@ final class PluginTest extends TestCase {
 			$registered_hooks
 		);
 
-		$this->assertInstanceOf(
-			\Melipayamak\Otp\Phone\PhoneIdentityService::class,
-			$plugin->get_phone_identity_service()
-		);
+		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
 	}
 }
