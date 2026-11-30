@@ -644,9 +644,11 @@ final class Settings
 				'smart_backup_lines'   => $otp['smart_backup_lines'],
 			),
 			'styles'         => array(
-				'logo_enabled'      => $styles['logo_enabled'],
-				'copyright_enabled' => $styles['copyright_enabled'],
-				'variation'         => $styles['variation'],
+				'logo_enabled'        => $styles['logo_enabled'],
+				'logo_attachment_id' => $styles['logo_attachment_id'],
+				'copyright_enabled'  => $styles['copyright_enabled'],
+				'copyright_text'     => $styles['copyright_text'],
+				'variation'          => $styles['variation'],
 			),
 			'woocommerce'    => array(
 				'checkout_enabled'            => $woocommerce['checkout_enabled'],
