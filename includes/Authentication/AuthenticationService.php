@@ -107,7 +107,11 @@ final class AuthenticationService {
 			return new WP_Error( 'otp_challenge_unavailable', __( 'A verification challenge could not be created.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
 
-		$sent = $this->delivery->deliver( $phone_e164, $code );
+		try {
+			$sent = $this->delivery->deliver( $phone_e164, $code );
+		} catch ( \\Throwable $exception ) {
+			$sent = new WP_Error( 'otp_delivery_failed', 'The OTP transport failed.' );
+		}
 		if ( is_wp_error( $sent ) || true !== $sent ) {
 			$this->challenges->delete( $id );
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
@@ -201,10 +205,12 @@ final class AuthenticationService {
 		}
 
 		$lockout_key = 'mpotp_' . substr( $this->keyed_hash( $phone_e164 ), 0, 40 );
-		$attempts    = (int) get_transient( $lockout_key );
-		$maximum     = (int) $settings['login_register']['max_failed_attempts'];
+		$attempts       = (int) get_transient( $lockout_key );
+		$ip_lockout_key = 'mpotp_ip_' . substr( $this->keyed_hash( $ip_address ), 0, 40 );
+		$ip_attempts    = (int) get_transient( $ip_lockout_key );
+		$maximum        = (int) $settings['login_register']['max_failed_attempts'];
 
-		if ( $attempts >= $maximum ) {
+		if ( $attempts >= $maximum || $ip_attempts >= 20 ) {
 			return $this->generic_failure();
 		}
 
@@ -212,7 +218,9 @@ final class AuthenticationService {
 		$user     = ( ! is_wp_error( $identity ) && null !== $identity ) ? get_user_by( 'id', (int) $identity->user_id ) : false;
 
 		if ( ! $user || ! wp_check_password( $password, $user->user_pass, $user->ID ) ) {
-			set_transient( $lockout_key, $attempts + 1, (int) $settings['login_register']['lockout_minutes'] * 60 );
+			$lockout_seconds = (int) $settings['login_register']['lockout_minutes'] * 60;
+			set_transient( $lockout_key, $attempts + 1, $lockout_seconds );
+			set_transient( $ip_lockout_key, $ip_attempts + 1, $lockout_seconds );
 			return $this->generic_failure();
 		}
 
@@ -348,7 +356,7 @@ final class AuthenticationService {
 		}
 
 		wp_set_current_user( $user_id );
-		wp_set_auth_cookie( $user_id, true, is_ssl() );
+		wp_set_auth_cookie( $user_id, false, is_ssl() );
 		do_action( 'wp_login', $user->user_login, $user );
 
 		return array( 'authenticated' => true );
