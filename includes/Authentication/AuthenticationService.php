@@ -152,6 +152,10 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
+		if ( 'registration' === $challenge->purpose && 'password' === $settings['login_register']['verification_mode'] && '' === $password ) {
+			return new WP_Error( 'registration_password_required', __( 'Choose a password to complete registration.', 'melipayamak-otp' ), array( 'status' => 400 ) );
+		}
+
 		if ( '' !== $password && ( strlen( $password ) < 12 || strlen( $password ) > self::MAX_PASSWORD_LENGTH ) ) {
 			return new WP_Error( 'registration_password_invalid', __( 'Use a password containing at least 12 characters.', 'melipayamak-otp' ), array( 'status' => 400 ) );
 		}
@@ -270,7 +274,7 @@ final class AuthenticationService {
 
 		$claimed = $this->identities->claim_unverified( (int) $user_id, $phone_e164 );
 		if ( is_wp_error( $claimed ) ) {
-			wp_delete_user( (int) $user_id );
+			$this->delete_new_user( (int) $user_id );
 			return $this->generic_failure();
 		}
 
@@ -323,6 +327,22 @@ final class AuthenticationService {
 			'expires_in'    => $expires,
 			'resend_after' => $cooldown,
 		);
+	}
+
+	/**
+	 * Loads the WordPress user deletion API when running on the public frontend.
+	 *
+	 * @param int $user_id Newly created user to roll back.
+	 * @return void
+	 */
+	private function delete_new_user( int $user_id ): void {
+		if ( ! function_exists( 'wp_delete_user' ) && defined( 'ABSPATH' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/user.php';
+		}
+
+		if ( function_exists( 'wp_delete_user' ) ) {
+			wp_delete_user( $user_id );
+		}
 	}
 
 	/**
