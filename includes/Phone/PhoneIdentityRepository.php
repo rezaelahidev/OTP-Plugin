@@ -116,7 +116,8 @@ final class PhoneIdentityRepository
 		}
 
 		$query = $this->database->prepare(
-			'SELECT * FROM ' . $this->get_table_name() . ' WHERE phone_e164 = %s ' .\n\t\t\t'AND verified_at IS NOT NULL LIMIT 1',
+			'SELECT * FROM ' . $this->get_table_name() . ' WHERE phone_e164 = %s ' .
+			'AND verified_at IS NOT NULL LIMIT 1',
 			$phone_e164
 		);
 
@@ -146,7 +147,10 @@ final class PhoneIdentityRepository
 				return (int) $existing_user->id;
 			}
 
-			return new WP_Error(\n\t\t\t\t'phone_identity_conflict',\n\t\t\t\t'This user already has a different phone identity.'\n\t\t\t);
+			return new WP_Error(
+				'phone_identity_conflict',
+				'This user already has a different phone identity.'
+			);
 		}
 
 		if (null !== $this->find_by_phone($phone_e164)) {
@@ -182,7 +186,10 @@ final class PhoneIdentityRepository
 			return new WP_Error('phone_identity_conflict', 'This phone identity is already assigned.');
 		}
 
-		return new WP_Error(\n\t\t\t'phone_identity_persistence_failed',\n\t\t\t'The phone identity could not be saved.'\n\t\t);
+		return new WP_Error(
+			'phone_identity_persistence_failed',
+			'The phone identity could not be saved.'
+		);
 	}
 
 	/**
@@ -230,7 +237,10 @@ final class PhoneIdentityRepository
 				return new WP_Error('phone_identity_conflict', 'This phone number is already assigned.');
 			}
 
-			return new WP_Error(\n\t\t\t\t'phone_identity_persistence_failed',\n\t\t\t\t'The phone identity could not be updated.'\n\t\t\t);
+			return new WP_Error(
+				'phone_identity_persistence_failed',
+				'The phone identity could not be updated.'
+			);
 		}
 
 		if (0 === $updated) {
@@ -246,7 +256,10 @@ final class PhoneIdentityRepository
 				return is_wp_error($result) ? $result : true;
 			}
 
-			return new WP_Error(\n\t\t\t\t'phone_identity_persistence_failed',\n\t\t\t\t'The phone identity changed during the update.'\n\t\t\t);
+			return new WP_Error(
+				'phone_identity_persistence_failed',
+				'The phone identity changed during the update.'
+			);
 		}
 
 		return true;
@@ -284,13 +297,20 @@ final class PhoneIdentityRepository
 		);
 
 		if (false === $updated) {
-			return new WP_Error('phone_identity_persistence_failed', 'The phone identity could not be verified.');
+			return new WP_Error(
+				'phone_identity_persistence_failed',
+				'The phone identity could not be verified.'
+			);
 		}
 
 		if (0 === $updated) {
 			$current = $this->find_by_user($user_id);
 
-			if (\n\t\t\t\tnull !== $current\n\t\t\t\t&& $phone_e164 === $current->phone_e164\n\t\t\t\t&& null !== $current->verified_at\n\t\t\t) {
+			if (
+				null !== $current
+				&& $phone_e164 === $current->phone_e164
+				&& null !== $current->verified_at
+			) {
 				return true;
 			}
 
@@ -319,7 +339,10 @@ final class PhoneIdentityRepository
 		);
 
 		if (false === $deleted) {
-			return new WP_Error(\n\t\t\t\t'phone_identity_persistence_failed',\n\t\t\t\t'The phone identity could not be released.'\n\t\t\t);
+			return new WP_Error(
+				'phone_identity_persistence_failed',
+				'The phone identity could not be released.'
+			);
 		}
 
 		return true;
