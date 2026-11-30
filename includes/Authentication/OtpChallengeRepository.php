@@ -101,15 +101,6 @@ final class OtpChallengeRepository {
 			return false;
 		}
 
-		$this->database->query(
-			$this->database->prepare(
-				'UPDATE ' . $this->get_table_name() . ' SET consumed_at = %s WHERE phone_hash = %s AND id <> %s AND consumed_at IS NULL',
-				gmdate( 'Y-m-d H:i:s' ),
-				$challenge['phone_hash'],
-				$challenge['id']
-			)
-		);
-
 		return true;
 	}
 
