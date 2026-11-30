@@ -320,6 +320,14 @@
 				this.view.showPasswordIfAppropriate();
 			} );
 
+			if ( this.view.passwordInput ) {
+				this.view.passwordInput.addEventListener( 'input', () => {
+					if ( this.model.challengeId ) {
+						this.view.resetForPhoneChange();
+					}
+				} );
+			}
+
 			this.form.querySelectorAll( '[data-custom-field] input, [data-custom-field] select' )
 				.forEach( ( input ) => input.addEventListener( 'input', () => {
 					input.removeAttribute( 'aria-invalid' );
@@ -358,6 +366,7 @@
 					this.view.showPasswordIfAppropriate();
 					this.view.showMessage( '', false, false );
 					if ( this.view.passwordInput ) {
+						this.view.passwordInput.value = '';
 						this.view.passwordInput.autocomplete = registration ? 'new-password' : 'current-password';
 						if ( registration ) {
 							this.view.passwordInput.setAttribute( 'minlength', '12' );
