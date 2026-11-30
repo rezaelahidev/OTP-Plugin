@@ -9,6 +9,8 @@ export type SenderMode =
 
 export type CredentialProfile = 'legacy_webservice' | 'console_rest';
 
+export type AuthModel = 'unconfigured' | CredentialProfile;
+
 export type CustomFieldType =
 	| 'text'
 	| 'email'
@@ -46,6 +48,7 @@ export interface OtpSettings {
 		smart_sms_logic: boolean;
 	};
 	credentials: {
+		auth_model: AuthModel;
 		legacy_webservice: {
 			username_configured: boolean;
 			password_configured: boolean;
@@ -127,6 +130,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		smart_sms_logic: false,
 	},
 	credentials: {
+		auth_model: 'unconfigured',
 		legacy_webservice: {
 			username_configured: false,
 			password_configured: false,
