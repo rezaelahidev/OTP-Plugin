@@ -54,6 +54,7 @@ final class AuthenticationSchema {
 			id char(64) NOT NULL,
 			phone_hash char(64) NOT NULL,
 			code_hash char(64) NOT NULL,
+			purpose varchar(16) NOT NULL,
 			ip_hash char(64) NOT NULL,
 			attempts tinyint unsigned NOT NULL DEFAULT 0,
 			expires_at datetime NOT NULL,
@@ -108,7 +109,7 @@ final class AuthenticationSchema {
 		}
 
 		$required = array_fill_keys(
-			array( 'id', 'phone_hash', 'code_hash', 'ip_hash', 'attempts', 'expires_at', 'resend_after', 'consumed_at', 'created_at' ),
+			array( 'id', 'phone_hash', 'code_hash', 'purpose', 'ip_hash', 'attempts', 'expires_at', 'resend_after', 'consumed_at', 'created_at' ),
 			false
 		);
 
