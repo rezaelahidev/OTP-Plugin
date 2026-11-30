@@ -326,6 +326,8 @@ final class LegacyPhoneMetadataMigratorTest extends TestCase {
 		$this->assertNull( $this->repository->find_by_user( 1 ) );
 		$this->assertNull( $this->repository->find_by_user( 2 ) );
 		$this->assertNull( $this->repository->find_verified_by_phone( '+989123456788' ) );
+		$review_summary = $this->migrator->get_summary();
+		$this->assertSame( 2, $review_summary['counts']['duplicate'] );
 
 		$GLOBALS['otp_test_user_meta'][1]['billing_phone'] = array( '09123456787' );
 		$this->assertSame( 'eligible', $this->migrator->retry_candidate( 1 )['status'] );
@@ -344,7 +346,6 @@ final class LegacyPhoneMetadataMigratorTest extends TestCase {
 
 		$summary = $this->migrator->get_summary();
 		$this->assertSame( 3, $summary['counts']['migrated'] );
-		$this->assertSame( 2, $summary['counts']['duplicate'] );
 		$this->assertNull( $this->database->staged_rows[1]->phone_e164 );
 	}
 
