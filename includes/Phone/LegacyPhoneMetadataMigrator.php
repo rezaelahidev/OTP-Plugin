@@ -343,8 +343,16 @@ final class LegacyPhoneMetadataMigrator {
 		);
 
 		if ( 0 === $remaining && count( $candidates ) < $batch_size ) {
-			$state['status'] = 'completed';
-			$this->database->query( 'UPDATE ' . $this->get_table_name() . ' SET phone_e164 = NULL' );
+			$unresolved = (int) $this->database->get_var(
+				"SELECT COUNT(*) FROM " . $this->get_table_name() . " WHERE status IN ('invalid', 'multiple_values', 'duplicate', 'identity_conflict', 'stale', 'failed')"
+			);
+
+			if ( 0 < $unresolved ) {
+				$state['status'] = 'needs_review';
+			} else {
+				$state['status'] = 'completed';
+				$this->database->query( 'UPDATE ' . $this->get_table_name() . ' SET phone_e164 = NULL' );
+			}
 		}
 
 		update_option( self::STATE_OPTION, $state, false );
@@ -424,7 +432,7 @@ final class LegacyPhoneMetadataMigrator {
 	public function retry_candidate( int $user_id ) {
 		$state = get_option( self::STATE_OPTION, array() );
 
-		if ( ! isset( $state['status'] ) || ! in_array( $state['status'], array( 'ready', 'finalizing' ), true ) ) {
+		if ( ! isset( $state['status'] ) || ! in_array( $state['status'], array( 'ready', 'finalizing', 'needs_review' ), true ) ) {
 			return new WP_Error( 'phone_migration_not_ready', 'Candidates can only be retried after the scan is complete.' );
 		}
 
