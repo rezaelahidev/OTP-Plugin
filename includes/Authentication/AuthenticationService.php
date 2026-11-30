@@ -144,9 +144,10 @@ final class AuthenticationService {
 	 * @param mixed  $code User-supplied OTP.
 	 * @param string $ip_address Remote address.
 	 * @param string $password Optional registration password.
+	 * @param mixed  $custom_fields Submitted registration fields.
 	 * @return array|WP_Error
 	 */
-	public function verify_otp( $phone, $challenge_id, $code, string $ip_address, string $password = '' ) {
+	public function verify_otp( $phone, $challenge_id, $code, string $ip_address, string $password = '', $custom_fields = array() ) {
 		$phone_e164 = $this->identities->normalize( $phone );
 		$code       = $this->normalize_code( $code );
 		if ( is_wp_error( $phone_e164 ) || ! is_string( $challenge_id ) || ! preg_match( '/^[a-f0-9]{64}$/', $challenge_id ) || ! is_string( $code ) || strlen( $code ) > 8 ) {
@@ -160,6 +161,15 @@ final class AuthenticationService {
 		}
 
 		if ( 'login' === $challenge->purpose && ! in_array( $settings['login_register']['verification_mode'], array( 'otp', 'both' ), true ) ) {
+			return $this->generic_failure();
+		}
+
+		if ( 'registration' === $challenge->purpose ) {
+			$custom_fields = $this->validate_registration_fields( $custom_fields );
+			if ( is_wp_error( $custom_fields ) ) {
+				return $custom_fields;
+			}
+		} elseif ( ! empty( $custom_fields ) ) {
 			return $this->generic_failure();
 		}
 
@@ -186,14 +196,14 @@ final class AuthenticationService {
 			if ( empty( $settings['login_register']['registration_enabled'] ) || ( ! is_wp_error( $identity ) && null !== $identity ) ) {
 				return $this->generic_failure();
 			}
-			return $this->register_verified_phone( $phone_e164, $password );
+			return $this->register_verified_phone( $phone_e164, $password, $custom_fields );
 		}
 
 		if ( ! is_wp_error( $identity ) && null !== $identity ) {
 			return $this->authenticate_user( (int) $identity->user_id );
 		}
 
-		if ( empty( $settings['login_register']['registration_enabled'] ) ) {
+		if ( empty( $settings['login_register']['registration_enabled'] ) || ! empty( $settings['advanced']['custom_fields'] ) ) {
 			return $this->generic_failure();
 		}
 
@@ -251,7 +261,7 @@ final class AuthenticationService {
 	 * @param string $password Optional password selected during registration.
 	 * @return array|WP_Error
 	 */
-	private function register_verified_phone( string $phone_e164, string $password ) {
+	private function register_verified_phone( string $phone_e164, string $password, array $custom_fields = array() ) {
 		if ( strlen( $password ) > self::MAX_PASSWORD_LENGTH || ( '' !== $password && strlen( $password ) < 12 ) ) {
 			return new WP_Error( 'registration_password_invalid', __( 'Use a password containing at least 12 characters.', 'melipayamak-otp' ), array( 'status' => 400 ) );
 		}
@@ -295,7 +305,103 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
+		foreach ( $custom_fields as $key => $value ) {
+			if ( ! update_user_meta( (int) $user_id, 'melipayamak_otp_field_' . $key, $value ) ) {
+				$this->identities->release( (int) $user_id );
+				$this->delete_new_user( (int) $user_id );
+				return $this->generic_failure();
+			}
+		}
+
 		return $this->authenticate_user( (int) $user_id );
+	}
+
+	/**
+	 * Validates registration values against the currently saved custom-field schema.
+	 *
+	 * @param mixed $submitted Submitted registration values.
+	 * @return array|WP_Error Sanitized values or a field-specific error.
+	 */
+	private function validate_registration_fields( $submitted ) {
+		if ( ! is_array( $submitted ) ) {
+			return new WP_Error( 'registration_fields_invalid', __( 'Registration details are invalid.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => 'custom_fields' ) );
+		}
+
+		$settings = Settings::get_settings();
+		$fields   = $settings['advanced']['custom_fields'];
+		$allowed  = array_column( $fields, 'key' );
+
+		foreach ( array_keys( $submitted ) as $key ) {
+			if ( ! is_string( $key ) || ! in_array( $key, $allowed, true ) ) {
+				return new WP_Error( 'registration_field_unknown', __( 'A registration field is not recognized.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => 'custom_fields' ) );
+			}
+		}
+
+		$values = array();
+		foreach ( $fields as $field ) {
+			$key      = $field['key'];
+			$type     = $field['type'];
+			$required = ! empty( $field['required'] );
+			$value    = array_key_exists( $key, $submitted ) ? $submitted[ $key ] : ( 'checkbox' === $type ? false : '' );
+
+			if ( 'checkbox' === $type ) {
+				if ( ! in_array( $value, array( true, false, '1', '0', 1, 0 ), true ) ) {
+					return $this->registration_field_error( $key );
+				}
+				$value = in_array( $value, array( true, '1', 1 ), true );
+				if ( $required && ! $value ) {
+					return $this->registration_field_error( $key );
+				}
+				$values[ $key ] = $value;
+				continue;
+			}
+
+			if ( ! is_string( $value ) ) {
+				return $this->registration_field_error( $key );
+			}
+			$value = trim( $value );
+			if ( '' === $value ) {
+				if ( $required ) {
+					return $this->registration_field_error( $key );
+				}
+				$values[ $key ] = '';
+				continue;
+			}
+
+			if ( 'email' === $type ) {
+				$value = sanitize_email( $value );
+				if ( strlen( $value ) > 254 || ! is_email( $value ) ) {
+					return $this->registration_field_error( $key );
+				}
+			} elseif ( 'phone' === $type ) {
+				$value = $this->identities->normalize( $value );
+				if ( is_wp_error( $value ) ) {
+					return $this->registration_field_error( $key );
+				}
+			} else {
+				$value = sanitize_text_field( $value );
+				if ( strlen( $value ) > 500 ) {
+					return $this->registration_field_error( $key );
+				}
+			}
+
+			if ( 'select' === $type && ! in_array( $value, $field['options'], true ) ) {
+				return $this->registration_field_error( $key );
+			}
+			$values[ $key ] = $value;
+		}
+
+		return $values;
+	}
+
+	/**
+	 * Creates a field-specific but value-safe validation error.
+	 *
+	 * @param string $key Configured field key.
+	 * @return WP_Error
+	 */
+	private function registration_field_error( string $key ): WP_Error {
+		return new WP_Error( 'registration_field_invalid', __( 'Please check this registration field.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => 'custom_fields.' . $key ) );
 	}
 
 	/**

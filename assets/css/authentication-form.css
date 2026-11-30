@@ -1,0 +1,42 @@
+.mp-otp-auth {
+  --mp-otp-border: #d7dce2;
+  --mp-otp-text: #202833;
+  --mp-otp-muted: #596575;
+  --mp-otp-accent: #1769aa;
+  color: var(--mp-otp-text);
+  max-width: 34rem;
+  margin-inline: auto;
+  font: inherit;
+}
+.mp-otp-auth *, .mp-otp-auth *::before, .mp-otp-auth *::after { box-sizing: border-box; }
+.mp-otp-auth__forms { display: grid; gap: 2rem; }
+.mp-otp-auth__panel { min-width: 0; }
+.mp-otp-auth__panel h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.mp-otp-auth__tabs { display: flex; gap: .5rem; margin-block-end: 1.25rem; }
+.mp-otp-auth__tab {
+  appearance: none; border: 1px solid var(--mp-otp-border); border-radius: .5rem;
+  background: transparent; color: inherit; cursor: pointer; font: inherit; padding: .65rem 1rem;
+}
+.mp-otp-auth__tab.is-active { border-color: var(--mp-otp-accent); color: var(--mp-otp-accent); }
+.mp-otp-auth__form { display: grid; gap: 1rem; }
+.mp-otp-auth__field { display: grid; gap: .4rem; min-width: 0; }
+.mp-otp-auth__field label { font-weight: 600; }
+.mp-otp-auth__field input:not([type="checkbox"]), .mp-otp-auth__field select {
+  width: 100%; min-height: 2.75rem; border: 1px solid var(--mp-otp-border);
+  border-radius: .4rem; background: #fff; color: inherit; font: inherit; padding: .55rem .75rem;
+}
+.mp-otp-auth__field input[type="checkbox"] { width: 1.1rem; height: 1.1rem; }
+.mp-otp-auth__field input:focus-visible, .mp-otp-auth__field select:focus-visible,
+.mp-otp-auth button:focus-visible { outline: 2px solid var(--mp-otp-accent); outline-offset: 2px; }
+.mp-otp-auth__submit {
+  min-height: 2.8rem; border: 0; border-radius: .45rem; background: var(--mp-otp-accent);
+  color: #fff; cursor: pointer; font: inherit; font-weight: 600; padding: .65rem 1rem;
+}
+.mp-otp-auth__submit:disabled { cursor: wait; opacity: .65; }
+.mp-otp-auth__message, .mp-otp-auth__field-error { min-height: 1.25rem; margin: 0; color: var(--mp-otp-muted); }
+.mp-otp-auth__message.is-error, .mp-otp-auth__field-error { color: #b42318; }
+.mp-otp-auth__message.is-success { color: #067647; }
+.mp-otp-auth [hidden] { display: none !important; }
+@media (min-width: 48rem) {
+  .mp-otp-auth--separate .mp-otp-auth__forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+}

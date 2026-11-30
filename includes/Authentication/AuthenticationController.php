@@ -119,7 +119,8 @@ final class AuthenticationController {
 			isset( $params['challenge_id'] ) ? $params['challenge_id'] : '',
 			isset( $params['code'] ) ? $params['code'] : '',
 			$this->remote_address(),
-			isset( $params['password'] ) && is_string( $params['password'] ) ? $params['password'] : ''
+			isset( $params['password'] ) && is_string( $params['password'] ) ? $params['password'] : '',
+			isset( $params['custom_fields'] ) ? $params['custom_fields'] : array()
 		);
 	}
 
