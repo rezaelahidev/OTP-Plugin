@@ -26,5 +26,8 @@
   },
   "prettier": {
     "endOfLine": "auto"
+  },
+  "dependencies": {
+    "@wordpress/components": "^45.0.0"
   }
 }
