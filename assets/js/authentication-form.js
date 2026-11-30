@@ -350,13 +350,24 @@
 			const registrationTrigger = this.root.querySelector( '[data-auth-register-trigger]' );
 			if ( registrationTrigger ) {
 				registrationTrigger.addEventListener( 'click', () => {
-					this.form.dataset.purpose = 'registration';
+					const registration = this.model.purpose !== 'registration';
+					this.form.dataset.purpose = registration ? 'registration' : 'login';
 					this.model = new AuthenticationFormModel( this.form );
 					this.view.model = this.model;
 					this.view.showOtpStep( false );
 					this.view.showPasswordIfAppropriate();
 					this.view.showMessage( '', false, false );
-					registrationTrigger.hidden = true;
+					if ( this.view.passwordInput ) {
+						this.view.passwordInput.autocomplete = registration ? 'new-password' : 'current-password';
+						if ( registration ) {
+							this.view.passwordInput.setAttribute( 'minlength', '12' );
+						} else {
+							this.view.passwordInput.removeAttribute( 'minlength' );
+						}
+					}
+					registrationTrigger.textContent = registration
+						? t( 'back_to_login', 'Back to login' )
+						: t( 'create_account_cta', 'New here? Create an account' );
 					this.view.phoneInput.focus();
 				} );
 			}
