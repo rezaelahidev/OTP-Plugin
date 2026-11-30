@@ -429,7 +429,7 @@ final class AuthenticationServiceTest extends TestCase {
 		$blocked = $this->service->request_otp( '09123456020', '192.0.2.40', 'login' );
 
 		$this->assertInstanceOf( WP_Error::class, $blocked );
-		$this->assertSame( 'authentication_failed', $blocked->get_error_code() );
+		$this->assertSame( 'otp_rate_limited', $blocked->get_error_code() );
 	}
 
 }
