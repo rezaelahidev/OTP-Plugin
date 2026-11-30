@@ -27,7 +27,7 @@ final class PhoneIdentityRepository {
 	 * Creates the repository.
 	 *
 	 * @param object|null $database Optional wpdb-compatible connection for tests.
- * @throws \InvalidArgumentException When no database connection is available.
+	 * @throws \InvalidArgumentException When no database connection is available.
 	 */
 	public function __construct( $database = null ) {
 		if ( null === $database ) {
