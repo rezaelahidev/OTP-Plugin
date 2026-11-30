@@ -179,7 +179,7 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		createMarkup( { customFields: true, mode: 'both' } )
 	);
 	await page.getByRole( 'tab', { name: 'Create an account' } ).click();
-	await page.getByLabel( 'Phone' ).fill( '09123456789' );
+	await page.locator( '[data-auth-panel="registration"]' ).getByLabel( 'Phone' ).fill( '09123456789' );
 	await page.getByLabel( 'Display name' ).fill( 'Example User' );
 	await page.getByRole( 'button', { name: 'Create account' } ).click();
 	await page.getByLabel( 'Verification code' ).fill( '123456' );
