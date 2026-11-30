@@ -179,12 +179,12 @@ final class FakePhoneIdentityDatabase {
 
 		if ( false !== strpos( $query, 'SHOW INDEX' ) ) {
 			$indexes = array(
-				(object) array( 'Key_name' => 'PRIMARY', 'Non_unique' => 0 ),
-				(object) array( 'Key_name' => 'user_id', 'Non_unique' => 0 ),
+				(object) array( 'Key_name' => 'PRIMARY', 'Column_name' => 'id', 'Non_unique' => 0 ),
+				(object) array( 'Key_name' => 'user_id', 'Column_name' => 'user_id', 'Non_unique' => 0 ),
 			);
 
 			if ( ! $this->missing_phone_index ) {
-				$indexes[] = (object) array( 'Key_name' => 'phone_e164', 'Non_unique' => 0 );
+				$indexes[] = (object) array( 'Key_name' => 'phone_e164', 'Column_name' => 'phone_e164', 'Non_unique' => 0 );
 			}
 
 			return $indexes;
