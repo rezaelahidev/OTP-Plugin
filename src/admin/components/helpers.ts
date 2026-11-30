@@ -107,3 +107,10 @@ export function getLocalizedPageOptions(value: unknown): AdminOption[] {
       Number.isSafeInteger(Number(option.value)),
   );
 }
+
+export function getFieldError(
+  errors: Record<string, string>,
+  field: string,
+): string | undefined {
+  return errors[field];
+}
