@@ -38,8 +38,8 @@ jobs:
           tools: composer:v2
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
-      - name: Format admin and M11 frontend assets
-        run: npx prettier --write 'src/admin/**/*.{ts,tsx,js,jsx}' assets/js/authentication-form.js blocks/authentication/index.js
+      - name: Apply the repository JavaScript lint autofixes
+        run: npx wp-scripts lint-js --fix src/admin assets/js/authentication-form.js blocks/authentication/index.js
       - name: Fix the legacy admin settings PHP baseline
         run: vendor/bin/phpcbf --standard=phpcs.xml includes/Admin/Settings.php || true
       - name: Commit formatting fixes to the pull request branch
