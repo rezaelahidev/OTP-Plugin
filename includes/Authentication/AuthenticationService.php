@@ -149,7 +149,7 @@ final class AuthenticationService {
 	public function verify_otp( $phone, $challenge_id, $code, string $ip_address, string $password = '' ) {
 		$phone_e164 = $this->identities->normalize( $phone );
 		$code       = $this->normalize_code( $code );
-		if ( is_wp_error( $phone_e164 ) || ! is_string( $challenge_id ) || ! preg_match( '/^[a-f0-9]{64}$/', $challenge_id ) || ! is_string( $code ) || ! preg_match( '/^[0-9]{4,8}$/', $code ) ) {
+		if ( is_wp_error( $phone_e164 ) || ! is_string( $challenge_id ) || ! preg_match( '/^[a-f0-9]{64}$/', $challenge_id ) || ! is_string( $code ) || strlen( $code ) > 8 ) {
 			return $this->generic_failure();
 		}
 
