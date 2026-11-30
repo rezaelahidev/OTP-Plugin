@@ -37,10 +37,10 @@ The routes intentionally have public permission callbacks because visitors must 
 - Challenge IDs use `random_bytes()`; code digests are keyed HMACs bound to the challenge ID.
 - Phone and remote-address identifiers are stored as keyed digests, not plaintext.
 - Challenge records are site-scoped in `{$wpdb->prefix}melipayamak_otp_challenges`.
-- Codes expire, can be attempted only up to the configured failure limit, and are consumed atomically on success. A newer challenge invalidates prior active challenges for the same phone.
+- Codes expire, can be attempted only up to the configured failure limit, and are consumed atomically on success. The resend cooldown and rolling limits constrain new challenges; each issued challenge remains independently one-time until expiry.
 - A failed delivery deletes the corresponding challenge.
 - Challenge records older than one day are pruned during request checks.
-- Password lockout keys use a keyed phone digest and WordPress transients. They do not contain raw phone numbers.
+- Password lockout keys use keyed phone and remote-address digests with WordPress transients. They do not contain raw phone numbers.
 
 ## Account and session rules
 
