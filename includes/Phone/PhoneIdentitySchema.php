@@ -78,8 +78,12 @@ final class PhoneIdentitySchema {
 				$wpdb->esc_like( $table_name )
 			)
 		);
-		$columns      = $wpdb->get_results( 'SHOW COLUMNS FROM ' . $table_name );
-		$indexes      = $wpdb->get_results( 'SHOW INDEX FROM ' . $table_name );
+		$columns      = $wpdb->get_results(
+			$wpdb->prepare( 'SHOW COLUMNS FROM %i', $table_name )
+		);
+		$indexes      = $wpdb->get_results(
+			$wpdb->prepare( 'SHOW INDEX FROM %i', $table_name )
+		);
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		if (
@@ -118,17 +122,19 @@ final class PhoneIdentitySchema {
 		}
 
 		$required_columns = array(
-			'id'         => false,
-			'user_id'    => false,
-			'phone_e164' => false,
+			'id'          => false,
+			'user_id'     => false,
+			'phone_e164'  => false,
 			'verified_at' => false,
-			'created_at' => false,
-			'updated_at' => false,
+			'created_at'  => false,
+			'updated_at'  => false,
 		);
 
 		foreach ( $columns as $column ) {
-			if ( isset( $column->Field ) && array_key_exists( $column->Field, $required_columns ) ) {
-				$required_columns[ $column->Field ] = true;
+			$column_data = is_object( $column ) ? get_object_vars( $column ) : (array) $column;
+
+			if ( isset( $column_data['Field'] ) && array_key_exists( $column_data['Field'], $required_columns ) ) {
+				$required_columns[ $column_data['Field'] ] = true;
 			}
 		}
 
@@ -147,18 +153,20 @@ final class PhoneIdentitySchema {
 		}
 
 		$required_indexes = array(
-			'PRIMARY'     => false,
-			'user_id'     => false,
-			'phone_e164'  => false,
+			'PRIMARY'    => false,
+			'user_id'    => false,
+			'phone_e164' => false,
 		);
 
 		foreach ( $indexes as $index ) {
+			$index_data = is_object( $index ) ? get_object_vars( $index ) : (array) $index;
+
 			if (
-				isset( $index->Key_name, $index->Non_unique )
-				&& array_key_exists( $index->Key_name, $required_indexes )
-				&& 0 === (int) $index->Non_unique
+				isset( $index_data['Key_name'], $index_data['Non_unique'] )
+				&& array_key_exists( $index_data['Key_name'], $required_indexes )
+				&& 0 === (int) $index_data['Non_unique']
 			) {
-				$required_indexes[ $index->Key_name ] = true;
+				$required_indexes[ $index_data['Key_name'] ] = true;
 			}
 		}
 
