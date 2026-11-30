@@ -128,6 +128,7 @@ final class Plugin {
 		$this->phone_identity_schema->register();
 		$this->phone_identity_repository->register();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
+		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 	}
 
 	/**
