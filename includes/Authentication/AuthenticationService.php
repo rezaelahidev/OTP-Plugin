@@ -219,7 +219,7 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$lockout_key = 'mpotp_' . substr( $this->keyed_hash( $phone_e164 ), 0, 40 );
+		$lockout_key    = 'mpotp_' . substr( $this->keyed_hash( $phone_e164 ), 0, 40 );
 		$attempts       = (int) get_transient( $lockout_key );
 		$ip_lockout_key = 'mpotp_ip_' . substr( $this->keyed_hash( $ip_address ), 0, 40 );
 		$ip_attempts    = (int) get_transient( $ip_lockout_key );
@@ -333,9 +333,9 @@ final class AuthenticationService {
 		}
 
 		return array(
-			'accepted'      => true,
-			'challenge_id'  => $id,
-			'expires_in'    => $expires,
+			'accepted'     => true,
+			'challenge_id' => $id,
+			'expires_in'   => $expires,
 			'resend_after' => $cooldown,
 		);
 	}
@@ -400,10 +400,15 @@ final class AuthenticationService {
 	 */
 	private function authentication_settings(): array {
 		$settings = Settings::get_settings();
-		$stored   = get_option( 'melipayamak_otp_settings', array() );
-		$login    = isset( $stored['login_register'] ) && is_array( $stored['login_register'] ) ? $stored['login_register'] : array();
-		$settings['login_register']['verification_mode']    = isset( $login['verification_mode'] ) && in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
-		$settings['login_register']['registration_enabled'] = isset( $login['registration_enabled'] ) ? (bool) $login['registration_enabled'] : true;
+		$login    = $settings['login_register'];
+
+		if ( ! in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ) {
+			$settings['login_register']['verification_mode'] = 'otp';
+		}
+
+		if ( ! is_bool( $login['registration_enabled'] ) ) {
+			$settings['login_register']['registration_enabled'] = true;
+		}
 
 		return $settings;
 	}
