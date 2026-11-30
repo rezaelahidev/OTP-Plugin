@@ -19,7 +19,7 @@ final class PluginTest extends TestCase {
 		$GLOBALS['wpdb'] = (object) array( 'prefix' => 'wp_' );
 	}
 
-	public function test_register_adds_plugin_admin_and_phone_identity_hooks(): void {
+	public function test_register_adds_plugin_admin_phone_identity_and_embed_hooks(): void {
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 
 		$plugin->register();
@@ -42,6 +42,8 @@ final class PluginTest extends TestCase {
 				'wpmu_delete_user',
 				'plugins_loaded',
 				'rest_api_init',
+				'init',
+				'init',
 			),
 			$registered_hooks
 		);
