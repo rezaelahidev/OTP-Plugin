@@ -65,7 +65,7 @@ final class OtpChallengeRepository {
 		$ip = $this->database->prepare(
 			'SELECT COUNT(*) FROM ' . $table . ' WHERE ip_hash = %s AND created_at >= %s',
 			$ip_hash,
-			gmdate( 'Y-m-d H:i:s', time() - HOUR_IN_SECONDS )
+			gmdate( 'Y-m-d H:i:s', time() - 3600 )
 		);
 		$recent = $this->database->prepare(
 			'SELECT COUNT(*) FROM ' . $table . ' WHERE phone_hash = %s AND created_at >= %s',
@@ -91,21 +91,26 @@ final class OtpChallengeRepository {
 	 * @return bool
 	 */
 	public function create( array $challenge ): bool {
-		$this->database->query(
-			$this->database->prepare(
-				'UPDATE ' . $this->get_table_name() . ' SET consumed_at = %s WHERE phone_hash = %s AND consumed_at IS NULL',
-				gmdate( 'Y-m-d H:i:s' ),
-				$challenge['phone_hash']
-			)
-		);
-
 		$result = $this->database->insert(
 			$this->get_table_name(),
 			$challenge,
 			array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
 		);
 
-		return false !== $result;
+		if ( false === $result ) {
+			return false;
+		}
+
+		$this->database->query(
+			$this->database->prepare(
+				'UPDATE ' . $this->get_table_name() . ' SET consumed_at = %s WHERE phone_hash = %s AND id <> %s AND consumed_at IS NULL',
+				gmdate( 'Y-m-d H:i:s' ),
+				$challenge['phone_hash'],
+				$challenge['id']
+			)
+		);
+
+		return true;
 	}
 
 	/**
