@@ -18,7 +18,6 @@ use WP_Error;
  */
 final class AuthenticationService {
 
-	private const REST_NAMESPACE = 'melipayamak-otp/v1';
 	private const GENERIC_FAILURE = 'The phone number or verification details are invalid. Please try again.';
 	private const MAX_PASSWORD_LENGTH = 4096;
 
@@ -245,6 +244,10 @@ final class AuthenticationService {
 		}
 
 		$role = $this->safe_registration_role();
+		if ( '' === $role ) {
+			return new WP_Error( 'registration_role_unavailable', __( 'A safe registration role is not available.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+		}
+
 		$user_id = wp_insert_user(
 			array(
 				'user_login' => $login,
@@ -322,20 +325,14 @@ final class AuthenticationService {
 	private function safe_registration_role(): string {
 		$settings = $this->authentication_settings();
 		$role     = (string) $settings['login_register']['default_role'];
-		$roles    = function_exists( 'wp_roles' ) ? wp_roles()->roles : array();
+		$allowed  = array_column( Settings::get_allowed_role_options(), 'value' );
 
-		if ( 'administrator' === $role || ! isset( $roles[ $role ]['capabilities'] ) ) {
-			return 'subscriber';
+		if ( in_array( $role, $allowed, true ) ) {
+			return $role;
 		}
 
-		$restricted = array( 'manage_options', 'manage_network_options', 'create_users', 'promote_users', 'edit_users', 'delete_users', 'install_plugins', 'activate_plugins', 'unfiltered_html' );
-		foreach ( $restricted as $capability ) {
-			if ( ! empty( $roles[ $role ]['capabilities'][ $capability ] ) ) {
-				return 'subscriber';
-			}
-		}
+		return in_array( 'subscriber', $allowed, true ) ? 'subscriber' : ( isset( $allowed[0] ) ? $allowed[0] : '' );
 
-		return $role;
 	}
 
 	/**
