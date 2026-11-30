@@ -130,19 +130,19 @@ final class Plugin {
 	 */
 	protected function __construct( string $plugin_file ) {
 		$this->plugin_file = $plugin_file;
-		$plugin_directory   = plugin_dir_path( $plugin_file );
+		$plugin_directory  = plugin_dir_path( $plugin_file );
 
-		$this->admin_page  = new AdminPage( $plugin_directory );
-		$this->assets      = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
-		$this->settings    = new Settings();
+		$this->admin_page = new AdminPage( $plugin_directory );
+		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
+		$this->settings   = new Settings();
 
 		$this->phone_identity_schema           = new PhoneIdentitySchema();
 		$this->phone_identity_repository       = new PhoneIdentityRepository();
-		$this->phone_identity_service         = new PhoneIdentityService(
+		$this->phone_identity_service          = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
 			$this->phone_identity_repository
 		);
-		$this->legacy_phone_metadata_migrator = new LegacyPhoneMetadataMigrator(
+		$this->legacy_phone_metadata_migrator  = new LegacyPhoneMetadataMigrator(
 			$this->phone_identity_service,
 			$this->phone_identity_repository
 		);
@@ -152,8 +152,8 @@ final class Plugin {
 			new OtpChallengeRepository(),
 			new UnavailableOtpDeliveryGateway()
 		);
-		$this->authentication_controller      = new AuthenticationController( $authentication_service );
-		$this->authentication_form_renderer   = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
+		$this->authentication_controller       = new AuthenticationController( $authentication_service );
+		$this->authentication_form_renderer    = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
 		$this->authentication_embed_controller = new AuthenticationEmbedController( $this->authentication_form_renderer, $plugin_directory );
 	}
 
