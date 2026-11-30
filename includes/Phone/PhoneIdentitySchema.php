@@ -70,7 +70,7 @@ final class PhoneIdentitySchema {
 
 		dbDelta( $sql );
 
-		$table_exists = $wpdb->get_var(
+		// Schema setup must confirm that dbDelta created the table before storing its version.\n\t\t// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching\n\t\t$table_exists = $wpdb->get_var(
 			$wpdb->prepare(
 				'SHOW TABLES LIKE %s',
 				$wpdb->esc_like( $table_name )
