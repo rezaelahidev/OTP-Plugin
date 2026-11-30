@@ -5,3 +5,5 @@ test-results/
 .phpunit.result.cache
 vendor
 build
+
+scratch/
