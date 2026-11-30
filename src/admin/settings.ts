@@ -425,29 +425,33 @@ export function validateSettings(
     );
   }
 
-  if (!["basic", "digikala", "snapp", "tapsi"].includes(settings.login_register.template_id)) {
-    errors["login_register.template_id"] = __(
-      "Choose one of the available authentication templates.",
-      "melipayamak-otp",
-    );
-  }
+	if (
+		! [ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
+			settings.login_register.template_id,
+		)
+	) {
+		errors[ 'login_register.template_id' ] = __(
+			'Choose one of the available authentication templates.',
+			'melipayamak-otp',
+		);
+	}
 
-  if (
-    !Number.isInteger(settings.styles.logo_attachment_id) ||
-    settings.styles.logo_attachment_id < 0
-  ) {
-    errors["styles.logo_attachment_id"] = __(
-      "Choose a valid image from the media library.",
-      "melipayamak-otp",
-    );
-  }
+	if (
+		! Number.isInteger( settings.styles.logo_attachment_id ) ||
+		settings.styles.logo_attachment_id < 0
+	) {
+		errors[ 'styles.logo_attachment_id' ] = __(
+			'Choose a valid image from the media library.',
+			'melipayamak-otp',
+		);
+	}
 
-  if (settings.styles.copyright_text.length > 250) {
-    errors["styles.copyright_text"] = __(
-      "Keep copyright text within 250 characters.",
-      "melipayamak-otp",
-    );
-  }
+	if ( settings.styles.copyright_text.length > 250 ) {
+		errors[ 'styles.copyright_text' ] = __(
+			'Keep copyright text within 250 characters.',
+			'melipayamak-otp',
+		);
+	}
 
   const seenKeys = new Set<string>();
   settings.advanced.custom_fields.forEach((field, index) => {
