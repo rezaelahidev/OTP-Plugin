@@ -65,6 +65,7 @@ final class LegacyPhoneMetadataMigrator {
 	 * @param PhoneIdentityService    $identity_service    Shared identity service.
 	 * @param PhoneIdentityRepository $identity_repository Identity repository.
 	 * @param object|null             $database            Optional wpdb-compatible connection.
+	 * @param PrivacySafeLogger|null  $logger              Optional privacy-safe logger.
 	 * @throws \InvalidArgumentException When no database connection is available.
 	 */
 	public function __construct(

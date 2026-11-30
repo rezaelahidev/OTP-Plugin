@@ -59,24 +59,32 @@ final class AuthenticationFormRenderer {
 		$separate    = $enabled && ! empty( $fields );
 
 		$this->enqueue_assets();
-		$direction     = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
-		$base_url      = rest_url( 'melipayamak-otp/v1' );
-		$layout_class  = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
-		$classes       = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id;
-		$styles        = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
-		$show_logo     = ! array_key_exists( 'logo_enabled', $styles ) || ! empty( $styles['logo_enabled'] );
-		$show_copyright = ! array_key_exists( 'copyright_enabled', $styles ) || ! empty( $styles['copyright_enabled'] );
-		$logo_id        = isset( $styles['logo_attachment_id'] ) && is_int( $styles['logo_attachment_id'] ) ? $styles['logo_attachment_id'] : 0;
-		$logo_html      = $logo_id > 0 && function_exists( 'wp_get_attachment_image' )
-			? wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'mp-otp-auth__logo', 'alt' => __( 'MeliPayamak', 'melipayamak-otp' ) ) )
+		$direction               = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
+		$base_url                = rest_url( 'melipayamak-otp/v1' );
+		$layout_class            = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
+		$classes                 = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id;
+		$styles                  = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+		$show_logo               = ! array_key_exists( 'logo_enabled', $styles ) || ! empty( $styles['logo_enabled'] );
+		$show_copyright          = ! array_key_exists( 'copyright_enabled', $styles ) || ! empty( $styles['copyright_enabled'] );
+		$logo_id                 = isset( $styles['logo_attachment_id'] ) && is_int( $styles['logo_attachment_id'] ) ? $styles['logo_attachment_id'] : 0;
+		$logo_html               = $logo_id > 0 && function_exists( 'wp_get_attachment_image' )
+			? wp_get_attachment_image(
+				$logo_id,
+				'medium',
+				false,
+				array(
+					'class' => 'mp-otp-auth__logo',
+					'alt'   => __( 'MeliPayamak', 'melipayamak-otp' ),
+				)
+			)
 			: '';
-		$logo_html      = is_string( $logo_html ) ? $logo_html : '';
-		$copyright_text = isset( $styles['copyright_text'] ) && is_string( $styles['copyright_text'] )
+		$logo_html               = is_string( $logo_html ) ? $logo_html : '';
+		$copyright_text          = isset( $styles['copyright_text'] ) && is_string( $styles['copyright_text'] )
 			? $styles['copyright_text']
 			: __( 'Powered by MeliPayamak', 'melipayamak-otp' );
-		$instance_id    = function_exists( 'wp_unique_id' )
+		$instance_id             = function_exists( 'wp_unique_id' )
 			? wp_unique_id( 'mp-otp-auth-' )
-			: 'mp-otp-auth-' . ++self::$instance_counter;
+			: 'mp-otp-auth-' . ( ++self::$instance_counter );
 		$login_heading_id        = 'mp-otp-login-heading-' . $instance_id;
 		$registration_heading_id = 'mp-otp-registration-heading-' . $instance_id;
 

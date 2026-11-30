@@ -32,7 +32,7 @@ final class AuthenticationEmbedController {
 	 * Creates the embedding controller.
 	 *
 	 * @param AuthenticationFormRenderer $renderer Shared form renderer.
-	 * @param string                      $plugin_directory Absolute plugin directory.
+	 * @param string                     $plugin_directory Absolute plugin directory.
 	 */
 	public function __construct( AuthenticationFormRenderer $renderer, string $plugin_directory ) {
 		$this->renderer         = $renderer;
@@ -85,6 +85,7 @@ final class AuthenticationEmbedController {
 	 * @return string
 	 */
 	public function render_block( $attributes = array(), $content = '', $block = null ): string {
+		unset( $content, $block );
 		return $this->render( $attributes );
 	}
 
@@ -97,6 +98,7 @@ final class AuthenticationEmbedController {
 	 * @return string
 	 */
 	public function render_shortcode( $attributes = array(), $content = '', $tag = '' ): string {
+		unset( $content, $tag );
 		return $this->render( $attributes );
 	}
 
