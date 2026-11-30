@@ -36,6 +36,10 @@ final class FakeLegacyMigrationDatabase {
 		return $query;
 	}
 
+	public function get_row( string $query ) {
+		return null;
+	}
+
 	public function get_col( string $query ): array {
 		return $this->user_ids;
 	}
