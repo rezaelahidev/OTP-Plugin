@@ -38,22 +38,22 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	public function render(): string {
-		$settings = Settings::get_settings();
-		$login    = $settings['login_register'];
-		$fields   = is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
+		$settings    = Settings::get_settings();
+		$login       = $settings['login_register'];
+		$fields      = is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
 		$mode        = in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
 		$template_id = isset( $login['template_id'] ) && is_string( $login['template_id'] ) ? $login['template_id'] : 'basic';
 		$template_id = in_array( $template_id, array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ? $template_id : 'basic';
-		$enabled  = ! empty( $login['registration_enabled'] );
-		$separate = $enabled && ! empty( $fields );
+		$enabled     = ! empty( $login['registration_enabled'] );
+		$separate    = $enabled && ! empty( $fields );
 
 		$this->enqueue_assets();
-		$direction = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
-		$base_url  = rest_url( 'melipayamak-otp/v1' );
-		$layout_class = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
-		$classes      = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id;
-		$styles       = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
-		$show_logo    = ! array_key_exists( 'logo_enabled', $styles ) || ! empty( $styles['logo_enabled'] );
+		$direction     = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
+		$base_url      = rest_url( 'melipayamak-otp/v1' );
+		$layout_class  = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
+		$classes       = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id;
+		$styles        = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+		$show_logo     = ! array_key_exists( 'logo_enabled', $styles ) || ! empty( $styles['logo_enabled'] );
 		$show_copyright = ! array_key_exists( 'copyright_enabled', $styles ) || ! empty( $styles['copyright_enabled'] );
 
 		ob_start();
