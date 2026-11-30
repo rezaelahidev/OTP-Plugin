@@ -655,3 +655,11 @@
 		animation-iteration-count: 1 !important;
 	}
 }
+
+
+.otp-app__media-picker-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

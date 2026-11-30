@@ -116,4 +116,20 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'data-template-id="snapp"', $html );
 	}
 
+
+	public function test_selected_media_library_logo_and_copyright_are_rendered_as_safe_content(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['logo_attachment_id'] = 73;
+		$settings['styles']['copyright_text'] = '<script>alert(1)</script>';
+		$GLOBALS['otp_test_image_attachments'][73] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'src="https://example.test/media/73.png"', $html );
+		$this->assertStringNotContainsString( 'mp-otp-auth__brand-mark', $html );
+		$this->assertStringContainsString( '&lt;script&gt;alert(1)&lt;/script&gt;', $html );
+		$this->assertStringNotContainsString( '<script>alert(1)</script>', $html );
+	}
+
 }

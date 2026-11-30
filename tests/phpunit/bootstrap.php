@@ -473,6 +473,31 @@ if ( ! function_exists( 'wp_set_auth_cookie' ) ) {
 	}
 }
 
+
+if ( ! function_exists( 'wp_attachment_is_image' ) ) {
+	function wp_attachment_is_image( int $attachment_id ): bool {
+		return ! empty( $GLOBALS['otp_test_image_attachments'][ $attachment_id ] );
+	}
+}
+
+
+if ( ! function_exists( 'wp_get_attachment_image' ) ) {
+	function wp_get_attachment_image( int $attachment_id, $size = 'thumbnail', bool $icon = false, array $attr = array() ): string {
+		if ( ! wp_attachment_is_image( $attachment_id ) ) {
+			return '';
+		}
+		$class = isset( $attr['class'] ) ? esc_attr( $attr['class'] ) : '';
+		$alt   = isset( $attr['alt'] ) ? esc_attr( $attr['alt'] ) : '';
+		return '<img src="' . esc_url( 'https://example.test/media/' . $attachment_id . '.png' ) . '" class="' . $class . '" alt="' . $alt . '" />';
+	}
+}
+
+if ( ! function_exists( 'wp_enqueue_media' ) ) {
+	function wp_enqueue_media(): void {
+		$GLOBALS['otp_test_media_enqueued'] = true;
+	}
+}
+
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_fired_actions'] = array();
@@ -497,6 +522,8 @@ function melipayamak_otp_test_reset_state(): void {
 		'editor'        => array( 'name' => 'Editor', 'capabilities' => array() ),
 	);
 	$GLOBALS['otp_test_pages'] = array();
+	$GLOBALS['otp_test_image_attachments'] = array();
+	$GLOBALS['otp_test_media_enqueued'] = false;
 	$GLOBALS['otp_test_scripts']      = array();
 	$GLOBALS['otp_test_styles']       = array();
 	$GLOBALS['otp_test_style_data']   = array();

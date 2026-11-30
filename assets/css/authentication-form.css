@@ -154,3 +154,12 @@
   .mp-otp-auth__tabs { flex-wrap: wrap; }
   .mp-otp-auth__tab { flex: 1 1 auto; }
 }
+
+.mp-otp-auth__logo {
+  display: block;
+  height: auto;
+  max-height: 4rem;
+  max-width: min(100%, 12rem);
+  object-fit: contain;
+}
+.mp-otp-auth__brand .mp-otp-auth__logo { min-height: 2.4rem; }

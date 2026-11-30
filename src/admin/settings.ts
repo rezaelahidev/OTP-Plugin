@@ -55,7 +55,7 @@ export interface OtpSettings {
     };
   };
   login_register: {
-    template_id: string;
+    template_id: "basic" | "digikala" | "snapp" | "tapsi";
 		verification_mode: 'otp' | 'password' | 'both';
 		registration_enabled: boolean;
     line_number: string;
@@ -77,7 +77,9 @@ export interface OtpSettings {
   };
   styles: {
     logo_enabled: boolean;
+    logo_attachment_id: number;
     copyright_enabled: boolean;
+    copyright_text: string;
     variation: "standard" | "compact" | "minimal";
   };
   woocommerce: {
@@ -134,7 +136,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
     },
   },
   login_register: {
-    template_id: "",
+    template_id: "basic",
 		verification_mode: 'otp',
 		registration_enabled: true,
     line_number: "",
@@ -156,7 +158,9 @@ export const DEFAULT_SETTINGS: OtpSettings = {
   },
   styles: {
     logo_enabled: true,
+    logo_attachment_id: 0,
     copyright_enabled: true,
+    copyright_text: "Powered by MeliPayamak",
     variation: "standard",
   },
   woocommerce: {
@@ -308,6 +312,7 @@ export function isOtpSettings(value: unknown): value is OtpSettings {
     isBoolean(settings.credentials.console_rest.auth_token_configured) &&
     isRecord(settings.login_register) &&
     isString(settings.login_register.template_id) &&
+    ["basic", "digikala", "snapp", "tapsi"].includes(settings.login_register.template_id) &&
 		typeof settings.login_register.verification_mode === 'string' &&
 		[ 'otp', 'password', 'both' ].includes(
 			settings.login_register.verification_mode
@@ -335,7 +340,11 @@ export function isOtpSettings(value: unknown): value is OtpSettings {
     settings.otp.smart_backup_lines.every(isString) &&
     isRecord(settings.styles) &&
     isBoolean(settings.styles.logo_enabled) &&
+    isNumber(settings.styles.logo_attachment_id) &&
+    Number.isInteger(settings.styles.logo_attachment_id) &&
+    settings.styles.logo_attachment_id >= 0 &&
     isBoolean(settings.styles.copyright_enabled) &&
+    isString(settings.styles.copyright_text) &&
     typeof settings.styles.variation === "string" &&
     ["standard", "compact", "minimal"].includes(settings.styles.variation) &&
     isRecord(settings.woocommerce) &&
@@ -412,6 +421,30 @@ export function validateSettings(
   if (settings.advanced.custom_fields.length > 20) {
     errors["advanced.custom_fields"] = __(
       "Remove custom fields until there are no more than 20.",
+      "melipayamak-otp",
+    );
+  }
+
+  if (!["basic", "digikala", "snapp", "tapsi"].includes(settings.login_register.template_id)) {
+    errors["login_register.template_id"] = __(
+      "Choose one of the available authentication templates.",
+      "melipayamak-otp",
+    );
+  }
+
+  if (
+    !Number.isInteger(settings.styles.logo_attachment_id) ||
+    settings.styles.logo_attachment_id < 0
+  ) {
+    errors["styles.logo_attachment_id"] = __(
+      "Choose a valid image from the media library.",
+      "melipayamak-otp",
+    );
+  }
+
+  if (settings.styles.copyright_text.length > 250) {
+    errors["styles.copyright_text"] = __(
+      "Keep copyright text within 250 characters.",
       "melipayamak-otp",
     );
   }

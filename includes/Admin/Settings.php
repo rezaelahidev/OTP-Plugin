@@ -281,7 +281,7 @@ final class Settings
 				'smart_sms_logic'  => false,
 			),
 			'login_register' => array(
-				'template_id'            => '',
+				'template_id'            => 'basic',
 				'verification_mode'      => 'otp',
 				'registration_enabled'   => true,
 				'line_number'            => '',
@@ -302,9 +302,11 @@ final class Settings
 				'smart_backup_lines'   => array('', '', ''),
 			),
 			'styles'         => array(
-				'logo_enabled'      => true,
-				'copyright_enabled' => true,
-				'variation'         => 'standard',
+				'logo_enabled'        => true,
+				'logo_attachment_id' => 0,
+				'copyright_enabled'  => true,
+				'copyright_text'     => 'Powered by MeliPayamak',
+				'variation'          => 'standard',
 			),
 			'woocommerce'    => array(
 				'checkout_enabled'            => false,
@@ -399,7 +401,7 @@ final class Settings
 
 		$styles = $this->validate_group(
 			$settings['styles'],
-			array('logo_enabled', 'copyright_enabled', 'variation'),
+			array('logo_enabled', 'logo_attachment_id', 'copyright_enabled', 'copyright_text', 'variation'),
 			'styles'
 		);
 
@@ -507,6 +509,12 @@ final class Settings
 		if (is_wp_error($login_register['template_id'])) {
 			return $login_register['template_id'];
 		}
+		if ( '' === $login_register['template_id'] ) {
+			$login_register['template_id'] = 'basic';
+		}
+		if ( ! in_array( $login_register['template_id'], array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ) {
+			return $this->invalid_setting( 'login_register.template_id', __( 'Choose one of the available authentication templates.', 'melipayamak-otp' ) );
+		}
 
 		$login_register['line_number'] = $this->bounded_text($login_register['line_number'], 'login_register.line_number', 32);
 		if (is_wp_error($login_register['line_number'])) {
@@ -575,6 +583,16 @@ final class Settings
 			}
 		}
 
+		if ( ! is_int( $styles['logo_attachment_id'] ) || $styles['logo_attachment_id'] < 0 ) {
+			return $this->invalid_setting( 'styles.logo_attachment_id', __( 'Choose a valid image from the media library.', 'melipayamak-otp' ) );
+		}
+		if ( $styles['logo_attachment_id'] > 0 && ! wp_attachment_is_image( $styles['logo_attachment_id'] ) ) {
+			return $this->invalid_setting( 'styles.logo_attachment_id', __( 'The selected logo must be an image attachment from this site.', 'melipayamak-otp' ) );
+		}
+		$styles['copyright_text'] = $this->bounded_text( $styles['copyright_text'], 'styles.copyright_text', 250 );
+		if ( is_wp_error( $styles['copyright_text'] ) ) {
+			return $styles['copyright_text'];
+		}
 		if (! in_array($styles['variation'], array('standard', 'compact', 'minimal'), true)) {
 			return $this->invalid_setting('styles.variation', __('Choose an allowed form style.', 'melipayamak-otp'));
 		}
@@ -895,8 +913,11 @@ final class Settings
 		$public = self::defaults();
 		foreach ($public as $key => $default_value) {
 			if ('credentials' !== $key && array_key_exists($key, $settings)) {
-				if ( 'login_register' === $key && is_array( $settings[$key] ) ) {
+				if ( in_array( $key, array( 'login_register', 'styles' ), true ) && is_array( $settings[$key] ) ) {
 					$public[$key] = array_merge( $default_value, $settings[$key] );
+					if ( 'login_register' === $key && empty( $public[$key]['template_id'] ) ) {
+						$public[$key]['template_id'] = 'basic';
+					}
 				} else {
 					$public[$key] = $settings[$key];
 				}

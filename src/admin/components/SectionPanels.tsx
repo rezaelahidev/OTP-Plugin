@@ -19,6 +19,7 @@ import type {
   SenderMode,
 } from "../settings";
 import {
+  MediaPickerControl,
   NumberControl,
   SelectControl,
   SettingsCard,
@@ -395,14 +396,45 @@ export function SectionPanels({
     ),
     "login-register": (
       <>
+        <SettingsCard title={__("Authentication behavior", "melipayamak-otp")}>
+          <SelectControl
+            id="verification-mode"
+            label={__("Verification method", "melipayamak-otp")}
+            description={__("The server enforces this mode for every authentication request.", "melipayamak-otp")}
+            value={settings.login_register.verification_mode}
+            options={[
+              { value: "otp", label: __("OTP only", "melipayamak-otp") },
+              { value: "password", label: __("Password only", "melipayamak-otp") },
+              { value: "both", label: __("Allow OTP or password", "melipayamak-otp") },
+            ]}
+            onChange={(verificationMode) =>
+              updateLogin({ verification_mode: verificationMode as OtpSettings["login_register"]["verification_mode"] })
+            }
+          />
+          <ToggleControl
+            checked={settings.login_register.registration_enabled}
+            id="registration-enabled"
+            label={__("Enable new account registration", "melipayamak-otp")}
+            description={__("Disabling registration leaves existing-account login available and prevents new account creation.", "melipayamak-otp")}
+            onChange={(registrationEnabled) =>
+              updateLogin({ registration_enabled: registrationEnabled })
+            }
+          />
+        </SettingsCard>
         <SettingsCard title={__("Template and line", "melipayamak-otp")}>
           <div className="otp-app__field-grid">
-            <TextControl
+            <SelectControl
               id="template-id"
-              label={__("Template ID", "melipayamak-otp")}
+              label={__("Authentication template", "melipayamak-otp")}
               value={settings.login_register.template_id}
+              options={[
+                { value: "basic", label: __("Basic", "melipayamak-otp") },
+                { value: "digikala", label: __("Digikala-inspired", "melipayamak-otp") },
+                { value: "snapp", label: __("Snapp-inspired", "melipayamak-otp") },
+                { value: "tapsi", label: __("Tapsi-inspired", "melipayamak-otp") },
+              ]}
               onChange={(templateId) =>
-                updateLogin({ template_id: templateId })
+                updateLogin({ template_id: templateId as OtpSettings["login_register"]["template_id"] })
               }
             />
             <TextControl
@@ -613,7 +645,7 @@ export function SectionPanels({
         <ToggleControl
           checked={settings.styles.logo_enabled}
           description={__(
-            "Stored choice only; existing login forms are unchanged.",
+            "Applied to the shared frontend authentication forms.",
             "melipayamak-otp",
           )}
           id="logo-enabled"
@@ -622,10 +654,19 @@ export function SectionPanels({
             updateStyles({ logo_enabled: logoEnabled })
           }
         />
+        <MediaPickerControl
+          attachmentId={settings.styles.logo_attachment_id}
+          description={__("Choose an image from this site's WordPress Media Library. The saved value is an attachment ID, not an arbitrary URL.", "melipayamak-otp")}
+          id="logo-attachment"
+          label={__("Logo image", "melipayamak-otp")}
+          onChange={(logoAttachmentId) =>
+            updateStyles({ logo_attachment_id: logoAttachmentId })
+          }
+        />
         <ToggleControl
           checked={settings.styles.copyright_enabled}
           description={__(
-            "Stored choice only; existing login forms are unchanged.",
+            "Applied to the shared frontend authentication forms.",
             "melipayamak-otp",
           )}
           id="copyright-enabled"
@@ -633,6 +674,13 @@ export function SectionPanels({
           onChange={(copyrightEnabled) =>
             updateStyles({ copyright_enabled: copyrightEnabled })
           }
+        />
+        <TextControl
+          id="copyright-text"
+          label={__("Copyright text", "melipayamak-otp")}
+          value={settings.styles.copyright_text}
+          description={__("Plain text only. HTML is not accepted.", "melipayamak-otp")}
+          onChange={(copyrightText) => updateStyles({ copyright_text: copyrightText })}
         />
         <SelectControl
           id="style-variation"
@@ -754,7 +802,7 @@ export function SectionPanels({
         <SettingsCard title={__("Custom fields", "melipayamak-otp")}>
           <p className="otp-app__field-description">
             {__(
-              "Custom fields are stored only. They are not added to login or registration forms.",
+              "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.",
               "melipayamak-otp",
             )}
           </p>
