@@ -1,14 +1,15 @@
 # MeliPayamak OTP Plugin
 
-The plugin provides a nine-tab WordPress administration interface for OTP settings. Settings and the two documented MeliPayamak credential profiles can be stored, but credentials are never returned to the browser and are not verified. The plugin does not generate or verify OTPs, call provider APIs, send SMS/voice messages, modify login behavior, or implement WooCommerce behavior.
+The plugin provides a nine-tab WordPress administration interface for OTP settings. It also includes the shared phone-number normalization service and site-scoped phone-identity persistence layer used by upcoming authentication work. Settings and the two documented MeliPayamak credential profiles can be stored, but credentials are never returned to the browser and are not verified. The plugin does not yet generate or verify OTPs, call provider APIs, send SMS/voice messages, modify login behavior, or implement WooCommerce behavior.
 
 See the [admin settings specification](docs/specs/admin-settings-panel.md) and [credential profiles addendum](docs/specs/provider-credentials-addendum.md) for the approved scope and security contract.
 
 ## Requirements and setup
 
+- PHP 8.3 or later.
 - WordPress with the `@wordpress/element` and `@wordpress/i18n` packages available in the admin runtime.
 - Node.js LTS and npm to build the admin assets.
-- Composer 2 for local PHP quality tools. Development dependencies are installed under the standard `vendor/` directory.
+- Composer 2 to install the runtime phone-number metadata library and local PHP quality tools. Dependencies are installed under the standard `vendor/` directory.
 - PHP CLI for syntax and bootstrap checks.
 
 From the plugin directory, install dependencies and build the admin assets:
