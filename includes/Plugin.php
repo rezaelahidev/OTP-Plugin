@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Plugin composition root.
  *
@@ -13,12 +12,16 @@ namespace Melipayamak\Otp;
 use Melipayamak\Otp\Admin\AdminPage;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
+use Melipayamak\Otp\Phone\PhoneIdentityRepository;
+use Melipayamak\Otp\Phone\PhoneIdentitySchema;
+use Melipayamak\Otp\Phone\PhoneIdentityService;
+use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
 
 /**
  * Boots plugin components and registers their WordPress hooks.
  */
-final class Plugin
-{
+final class Plugin {
+
 	public const VERSION = '0.1.0';
 
 	/**
@@ -57,32 +60,59 @@ final class Plugin
 	private $settings;
 
 	/**
+	 * Phone identity schema lifecycle.
+	 *
+	 * @var PhoneIdentitySchema
+	 */
+	private $phone_identity_schema;
+
+	/**
+	 * Phone identity repository.
+	 *
+	 * @var PhoneIdentityRepository
+	 */
+	private $phone_identity_repository;
+
+	/**
+	 * Shared phone identity application service.
+	 *
+	 * @var PhoneIdentityService
+	 */
+	private $phone_identity_service;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
 	 */
-	protected function __construct(string $plugin_file)
-	{
+	protected function __construct( string $plugin_file ) {
 		$this->plugin_file = $plugin_file;
-		$plugin_directory  = plugin_dir_path($plugin_file);
+		$plugin_directory  = plugin_dir_path( $plugin_file );
 
-		$this->admin_page = new AdminPage($plugin_directory);
-		$this->assets     = new Assets($plugin_directory, plugin_dir_url($plugin_file));
+		$this->admin_page = new AdminPage( $plugin_directory );
+		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings   = new Settings();
+
+		$this->phone_identity_schema     = new PhoneIdentitySchema();
+		$this->phone_identity_repository = new PhoneIdentityRepository();
+		$this->phone_identity_service    = new PhoneIdentityService(
+			new PhoneNumberNormalizer(),
+			$this->phone_identity_repository
+		);
 	}
 
 	/**
 	 * Retrieve the static instance of Plugin object.
 	 *
+	 * @param string $plugin_file Absolute path to the plugin entry file.
 	 * @return Plugin
 	 */
-	public static function get_instance(string $plugin_file): Plugin
-	{
-		if (null !== self::$instance) {
+	public static function get_instance( string $plugin_file ): Plugin {
+		if ( null !== self::$instance ) {
 			return self::$instance;
 		}
 
-		self::$instance = new Plugin($plugin_file);
+		self::$instance = new Plugin( $plugin_file );
 
 		return self::$instance;
 	}
@@ -90,24 +120,34 @@ final class Plugin
 	/**
 	 * Registers the plugin hooks.
 	 */
-	public function register(): void
-	{
-		add_action('plugins_loaded', array($this, 'load_text_domain'));
+	public function register(): void {
+		add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
 		$this->admin_page->register();
 		$this->assets->register();
 		$this->settings->register();
-		register_activation_hook($this->plugin_file, array($this->settings, 'activate'));
+		$this->phone_identity_schema->register();
+		$this->phone_identity_repository->register();
+		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
+		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
+	}
+
+	/**
+	 * Returns the shared phone identity application service.
+	 *
+	 * @return PhoneIdentityService
+	 */
+	public function get_phone_identity_service(): PhoneIdentityService {
+		return $this->phone_identity_service;
 	}
 
 	/**
 	 * Loads the plugin translation files.
 	 */
-	public function load_text_domain(): void
-	{
+	public function load_text_domain(): void {
 		load_plugin_textdomain(
 			'melipayamak-otp',
 			false,
-			dirname(plugin_basename($this->plugin_file)) . '/languages'
+			dirname( plugin_basename( $this->plugin_file ) ) . '/languages'
 		);
 	}
 }

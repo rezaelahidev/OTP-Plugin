@@ -186,7 +186,8 @@ if ( ! function_exists( 'wp_localize_script' ) ) {
 if ( ! function_exists( 'sanitize_text_field' ) ) {
 	function sanitize_text_field( string $value ): string {
 		$value = strip_tags( $value );
-		$value = preg_replace( '/[\r\n\t ]+/', ' ', $value );
+		$value = preg_replace( '/[\r
+	 ]+/', ' ', $value );
 
 		return trim( $value );
 	}
@@ -221,6 +222,13 @@ if ( ! function_exists( 'get_post_type' ) ) {
 		return isset( $GLOBALS['otp_test_post_types'][ $post_id ] )
 			? $GLOBALS['otp_test_post_types'][ $post_id ]
 			: null;
+	}
+}
+
+if ( ! function_exists( 'dbDelta' ) ) {
+	function dbDelta( string $sql ): array {
+		$GLOBALS['otp_test_dbdelta'][] = $sql;
+		return array();
 	}
 }
 
@@ -304,6 +312,7 @@ if ( ! function_exists( 'wp_set_script_translations' ) ) {
 
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
+	$GLOBALS['otp_test_dbdelta']     = array();
 	$GLOBALS['otp_test_capabilities'] = array( 'manage_options' => true );
 	$GLOBALS['otp_test_locale']       = 'en_US';
 	$GLOBALS['otp_test_activation_hooks'] = array();

@@ -10,15 +10,17 @@ declare( strict_types=1 );
 namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Plugin;
+use Melipayamak\Otp\Phone\PhoneIdentityService;
 use PHPUnit\Framework\TestCase;
 
 final class PluginTest extends TestCase {
 	protected function setUp(): void {
 		melipayamak_otp_test_reset_state();
+		$GLOBALS['wpdb'] = (object) array( 'prefix' => 'wp_' );
 	}
 
-	public function test_register_adds_plugin_and_admin_hooks(): void {
-		$plugin = new Plugin( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+	public function test_register_adds_plugin_admin_and_phone_identity_hooks(): void {
+		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 
 		$plugin->register();
 
@@ -30,8 +32,21 @@ final class PluginTest extends TestCase {
 		);
 
 		$this->assertSame(
-			array( 'plugins_loaded', 'admin_menu', 'admin_enqueue_scripts', 'rest_api_init' ),
+			array(
+				'plugins_loaded',
+				'admin_menu',
+				'admin_enqueue_scripts',
+				'rest_api_init',
+				'plugins_loaded',
+				'delete_user',
+				'wpmu_delete_user',
+			),
 			$registered_hooks
 		);
+
+		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
+		$this->assertCount( 2, $GLOBALS['otp_test_activation_hooks'] );
+		$this->assertSame( 'activate', $GLOBALS['otp_test_activation_hooks'][0][1][1] );
+		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][1][1][1] );
 	}
 }
