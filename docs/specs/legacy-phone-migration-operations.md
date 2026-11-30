@@ -31,7 +31,7 @@ A migration run may select a subset of these keys. Unknown keys, empty selection
 3. Repeatedly call `scan_batch(batch_size)`. Each request reads at most 500 user IDs in ascending ID order and reads only the selected metadata keys. It stages candidates but creates no phone identities.
 4. Once the scan reports `ready`, call `finalize_batch(batch_size)` until the run reports `completed`. This phase detects duplicate canonical numbers across the complete staged population before claiming any candidate.
 5. Use `get_summary()` and `get_conflicts(after_user_id, limit)` to inspect categorized outcomes. Conflict responses expose only masked numbers while candidate phone values remain staged.
-6. After an administrator corrects the relevant allowlisted metadata, call `retry_candidate(user_id)` to re-read the current metadata. The candidate must still pass normalization and ownership checks before it can return to the finalization queue.
+6. If finalization returns `needs_review`, correct the relevant allowlisted metadata and call `retry_candidate(user_id)` to re-read the current metadata. The candidate must still pass normalization and ownership checks before it can return to the finalization queue. Run finalization again after retries. A run becomes `completed` only when no unresolved conflicts remain; completed runs clear staged phone values. If an already-completed run needs a fresh review, start a new full scan so global duplicate detection is rebuilt.
 
 Batch sizes are clamped to 1–500. User IDs are paginated by an exclusive ascending ID cursor, avoiding unbounded user or user-meta loading and offset-based pagination.
 
@@ -45,6 +45,7 @@ Batch sizes are clamped to 1–500. User IDs are paginated by an exclusive ascen
 - Repeated canonical number across legacy users: `duplicate`.
 - Metadata changed after staging: `stale`.
 - Successful import: `migrated`.
+- Remaining administrator action: migration state `needs_review` until conflicts are corrected, retried, or separately resolved.
 
 Only a globally unambiguous candidate with unchanged current metadata and no existing identity conflict is claimed. Imported records are always unverified. The migration never calls `mark_verified`, changes user ownership, merges accounts, or reassigns an existing identity. Database uniqueness remains the final concurrency guard.
 
