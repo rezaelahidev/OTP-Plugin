@@ -16,10 +16,16 @@ use Melipayamak\Otp\Admin\Settings;
  */
 final class AuthenticationFormRenderer {
 
-	/** @var string */
+	/**
+	 * Plugin asset URL.
+	 *
+	 * @var string
+	 */
 	private $plugin_url;
 
 	/**
+	 * Initializes the form renderer.
+	 *
 	 * @param string $plugin_url Plugin base URL.
 	 */
 	public function __construct( string $plugin_url ) {
@@ -153,7 +159,9 @@ final class AuthenticationFormRenderer {
 		<div class="mp-otp-auth__field" data-custom-field="<?php echo esc_attr( $key ); ?>" data-field-type="<?php echo esc_attr( $type ); ?>">
 			<label for="<?php echo esc_attr( $id ); ?>">
 				<?php echo esc_html( $field['label'] ); ?>
-				<?php if ( $required ) : ?><span aria-hidden="true">*</span><?php endif; ?>
+				<?php if ( $required ) : ?>
+					<span aria-hidden="true">*</span>
+				<?php endif; ?>
 			</label>
 			<?php if ( 'select' === $type ) : ?>
 				<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" <?php echo $required ? 'required' : ''; ?>>
