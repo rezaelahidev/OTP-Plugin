@@ -30,20 +30,20 @@ final class LegacyPhoneMetadataMigrator {
 	private const STATE_OPTION = 'melipayamak_otp_phone_migration_state';
 	private const TABLE_SUFFIX = 'melipayamak_otp_phone_migration';
 
-	/** Shared phone identity service.
-	 *
+	/**
+	 * Shared phone identity service.
 	 * @var PhoneIdentityService
 	 */
 	private $identity_service;
 
-	/** Authoritative identity repository.
-	 *
+	/**
+	 * Authoritative identity repository.
 	 * @var PhoneIdentityRepository
 	 */
 	private $identity_repository;
 
-	/** WordPress database connection.
-	 *
+	/**
+	 * WordPress database connection.
 	 * @var object
 	 */
 	private $database;
@@ -52,7 +52,7 @@ final class LegacyPhoneMetadataMigrator {
 	 * Creates the migrator.
 	 *
 	 * @param PhoneIdentityService    $identity_service    Shared identity service.
-	 * @param PhoneIdentityRepository  $identity_repository Identity repository.
+	 * @param PhoneIdentityRepository   $identity_repository Identity repository.
 	 * @param object|null            $database            Optional wpdb-compatible connection.
 	 * @throws \\InvalidArgumentException When no database connection is available.
 	 */
@@ -114,11 +114,11 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		$state = array(
-			'status'      => 'scanning',
-			'cursor'      => 0,
+			'status'       => 'scanning',
+			'cursor'       => 0,
 			'final_cursor' => 0,
-			'source_keys' => $validated_keys,
-			'started_at'  => gmdate( 'Y-m-d H:i:s' ),
+			'source_keys'  => $validated_keys,
+			'started_at'   => gmdate( 'Y-m-d H:i:s' ),
 		);
 
 		update_option( self::STATE_OPTION, $state, false );
@@ -153,14 +153,15 @@ final class LegacyPhoneMetadataMigrator {
 
 		// Detect duplicate canonical values within this preview page. The full
 		// migration detects duplicates across all pages after staging is complete.
-		$phone_counts = array();
+		$eligible_phones = array();
 
 		foreach ( $records as $record ) {
 			if ( 'eligible' === $record['status'] ) {
-				$phone = $record['phone_e164'];
-				$phone_counts[ $phone ] = isset( $phone_counts[ $phone ] ) ? $phone_counts[ $phone ] + 1 : 1;
+				$eligible_phones[] = $record['phone_e164'];
 			}
 		}
+
+		$phone_counts = array_count_values( $eligible_phones );
 
 		foreach ( $records as &$record ) {
 			if ( 'eligible' === $record['status'] && $phone_counts[ $record['phone_e164'] ] > 1 ) {
@@ -263,8 +264,8 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		$state['status'] = 'finalizing';
-		$batch_size      = $this->normalize_batch_size( $batch_size );
-		$query           = $this->database->prepare(
+		$batch_size = $this->normalize_batch_size( $batch_size );
+		$query      = $this->database->prepare(
 			'SELECT user_id, phone_e164 FROM ' . $this->get_table_name() . ' WHERE status = %s AND user_id > %d ORDER BY user_id ASC LIMIT %d',
 			'eligible',
 			(int) $state['final_cursor'],
@@ -280,8 +281,8 @@ final class LegacyPhoneMetadataMigrator {
 		);
 
 		foreach ( $candidates as $candidate ) {
-			$user_id = (int) $candidate->user_id;
-			$phone   = (string) $candidate->phone_e164;
+			$user_id               = (int) $candidate->user_id;
+			$phone                 = (string) $candidate->phone_e164;
 			$state['final_cursor'] = $user_id;
 
 			$duplicate_count = (int) $this->database->get_var(
@@ -392,7 +393,7 @@ final class LegacyPhoneMetadataMigrator {
 			$after_user_id,
 			$limit
 		);
-		$rows = $this->database->get_results( $query );
+		$rows      = $this->database->get_results( $query );
 		$conflicts = array();
 
 		foreach ( $rows as $row ) {
@@ -470,9 +471,9 @@ final class LegacyPhoneMetadataMigrator {
 	 * @return array
 	 */
 	private function inspect_user( int $user_id, array $source_keys ): array {
-		$normalized = array();
-		$source_key = '';
-		$has_value  = false;
+		$normalized  = array();
+		$source_key  = '';
+		$has_value   = false;
 		$has_invalid = false;
 
 		foreach ( $source_keys as $key ) {
@@ -623,7 +624,7 @@ final class LegacyPhoneMetadataMigrator {
 	 */
 	private function get_user_ids( int $after_user_id, int $limit ): array {
 		$capabilities_key = $this->database->get_blog_prefix() . 'capabilities';
-		$query = $this->database->prepare(
+		$query            = $this->database->prepare(
 			'SELECT DISTINCT users.ID FROM ' . $this->database->users . ' AS users INNER JOIN ' . $this->database->usermeta . ' AS usermeta ON usermeta.user_id = users.ID AND usermeta.meta_key = %s WHERE users.ID > %d ORDER BY users.ID ASC LIMIT %d',
 			$capabilities_key,
 			$after_user_id,
