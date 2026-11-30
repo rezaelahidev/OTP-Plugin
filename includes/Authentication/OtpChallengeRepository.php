@@ -25,7 +25,7 @@ final class OtpChallengeRepository {
 	 * Creates the challenge repository.
 	 *
 	 * @param object|null $database Optional wpdb-compatible connection.
-	 * @throws \\InvalidArgumentException When no database connection is available.
+	 * @throws \InvalidArgumentException When no database connection is available.
 	 */
 	public function __construct( $database = null ) {
 		if ( null === $database ) {
@@ -58,12 +58,12 @@ final class OtpChallengeRepository {
 	public function may_request( string $phone_hash, string $ip_hash, int $cooldown_seconds ): bool {
 		$table = $this->get_table_name();
 		$this->database->query( $this->database->prepare( 'DELETE FROM ' . $table . ' WHERE created_at < %s', gmdate( 'Y-m-d H:i:s', time() - 86400 ) ) );
-		$phone = $this->database->prepare(
+		$phone  = $this->database->prepare(
 			'SELECT COUNT(*) FROM ' . $table . ' WHERE phone_hash = %s AND created_at >= %s',
 			$phone_hash,
 			gmdate( 'Y-m-d H:i:s', time() - 3600 )
 		);
-		$ip = $this->database->prepare(
+		$ip     = $this->database->prepare(
 			'SELECT COUNT(*) FROM ' . $table . ' WHERE ip_hash = %s AND created_at >= %s',
 			$ip_hash,
 			gmdate( 'Y-m-d H:i:s', time() - 3600 )
