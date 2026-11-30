@@ -353,6 +353,78 @@ final class LegacyPhoneMetadataMigrator {
 	}
 
 	/**
+	 * Lists unresolved candidates with masked phone values only.
+	 *
+	 * @param int $after_user_id Exclusive user ID cursor.
+	 * @param int $limit         Maximum number of conflicts.
+	 * @return array
+	 */
+	public function get_conflicts( int $after_user_id = 0, int $limit = 100 ): array {
+		$limit = $this->normalize_batch_size( $limit );
+		$query = $this->database->prepare(
+			"SELECT user_id, phone_e164, status, source_key FROM " . $this->get_table_name() . " WHERE status IN ('invalid', 'multiple_values', 'duplicate', 'identity_conflict', 'stale') AND user_id > %d ORDER BY user_id ASC LIMIT %d",
+			$after_user_id,
+			$limit
+		);
+		$rows = $this->database->get_results( $query );
+		$conflicts = array();
+
+		foreach ( $rows as $row ) {
+			$phone = (string) $row->phone_e164;
+			$conflicts[] = array(
+				'user_id'      => (int) $row->user_id,
+				'status'       => (string) $row->status,
+				'source_key'   => (string) $row->source_key,
+				'phone_masked' => '' === $phone ? '' : substr( $phone, 0, 3 ) . str_repeat( '*', max( 0, strlen( $phone ) - 7 ) ) . substr( $phone, -4 ),
+			);
+		}
+
+		return $conflicts;
+	}
+
+	/**
+	 * Re-inspects a candidate after an administrator has corrected its legacy metadata.
+	 *
+	 * This never assigns an identity. The normal finalization phase still checks
+	 * global duplicates, current metadata, and authoritative identity ownership.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @return array|WP_Error
+	 */
+	public function retry_candidate( int $user_id ) {
+		$state = get_option( self::STATE_OPTION, array() );
+
+		if ( ! isset( $state['status'] ) || ! in_array( $state['status'], array( 'ready', 'finalizing' ), true ) ) {
+			return new WP_Error( 'phone_migration_not_ready', 'Candidates can only be retried after the scan is complete.' );
+		}
+
+		$record = $this->inspect_user( $user_id, $state['source_keys'] );
+		$staged = $this->database->replace(
+			$this->get_table_name(),
+			array(
+				'user_id'    => $user_id,
+				'phone_e164' => isset( $record['phone_e164'] ) ? $record['phone_e164'] : null,
+				'status'     => $record['status'],
+				'source_key' => isset( $record['source_key'] ) ? $record['source_key'] : null,
+				'updated_at' => gmdate( 'Y-m-d H:i:s' ),
+			),
+			array( '%d', '%s', '%s', '%s', '%s' )
+		);
+
+		if ( false === $staged ) {
+			return new WP_Error( 'phone_migration_stage_failed', 'The candidate could not be refreshed.' );
+		}
+
+		$state['final_cursor'] = min( (int) $state['final_cursor'], max( 0, $user_id - 1 ) );
+		$state['status']       = 'ready';
+		update_option( self::STATE_OPTION, $state, false );
+
+		unset( $record['phone_e164'] );
+
+		return $record;
+	}
+
+	/**
 	 * Inspects only the configured allowlisted metadata keys for one user.
 	 *
 	 * @param int   $user_id    WordPress user ID.
@@ -399,6 +471,27 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		$phone = (string) array_key_first( $normalized );
+
+		$existing_user  = $this->identity_repository->find_by_user( $user_id );
+		$existing_phone = $this->identity_repository->find_by_phone( $phone );
+
+		if ( null !== $existing_user ) {
+			return array(
+				'user_id'    => $user_id,
+				'phone_e164' => $phone,
+				'source_key' => $source_key,
+				'status'     => $phone === $existing_user->phone_e164 ? 'already_present' : 'identity_conflict',
+			);
+		}
+
+		if ( null !== $existing_phone ) {
+			return array(
+				'user_id'    => $user_id,
+				'phone_e164' => $phone,
+				'source_key' => $source_key,
+				'status'     => 'identity_conflict',
+			);
+		}
 
 		return array(
 			'user_id'    => $user_id,
