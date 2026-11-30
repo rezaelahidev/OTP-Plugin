@@ -47,16 +47,12 @@ final class AuthenticationFormRenderer {
 	 */
 	public function render( array $attributes = array() ): string {
 		$settings    = Settings::get_settings();
-		$login       = $settings['login_register'];
-		$fields      = is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
-		$mode        = in_array( $login['verification_mode'], array( 'otp', 'password', 'both' ), true ) ? $login['verification_mode'] : 'otp';
-		$template_id = isset( $login['template_id'] ) && is_string( $login['template_id'] ) ? $login['template_id'] : 'basic';
-		if ( isset( $attributes['template'] ) && is_string( $attributes['template'] ) && in_array( $attributes['template'], array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ) {
-			$template_id = $attributes['template'];
-		}
-		$template_id = in_array( $template_id, array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ? $template_id : 'basic';
-		$enabled     = ! empty( $login['registration_enabled'] );
-		$separate    = $enabled && ! empty( $fields );
+		$model       = new AuthenticationFormModel( $settings );
+		$fields      = $model->custom_fields();
+		$mode        = $model->verification_mode();
+		$template_id = $model->template_id( $attributes );
+		$enabled     = $model->registration_enabled();
+		$separate    = $model->uses_separate_forms();
 
 		$this->enqueue_assets();
 		$direction               = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
@@ -161,7 +157,6 @@ final class AuthenticationFormRenderer {
 	 */
 	private function render_form( string $purpose, array $fields, string $mode, bool $registration_enabled, string $instance_id ): string {
 		$is_registration = 'registration' === $purpose;
-		$method          = 'password' === $mode ? 'password' : 'otp';
 		$password_needed = 'password' === $mode;
 		$show_password   = in_array( $mode, array( 'password', 'both' ), true );
 
@@ -172,9 +167,6 @@ final class AuthenticationFormRenderer {
 				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Phone number', 'melipayamak-otp' ); ?></label>
 				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />
 			</div>
-			<?php if ( ! $is_registration ) : ?>
-				<input type="hidden" data-auth-method value="<?php echo esc_attr( $method ); ?>" />
-			<?php endif; ?>
 			<?php if ( $is_registration ) : ?>
 				<?php foreach ( $fields as $field ) : ?>
 					<?php echo $this->render_custom_field( $field, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
