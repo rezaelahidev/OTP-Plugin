@@ -31,6 +31,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringNotContainsString( 'data-custom-field=', $html );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_scripts'], 0 ) );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_styles'], 0 ) );
+		$this->assertContains( 'melipayamakOtpAuth', array_column( $GLOBALS['otp_test_localized_scripts'], 1 ) );
 	}
 
 	public function test_custom_fields_switch_to_separate_forms_and_are_rendered_only_in_registration(): void {

@@ -84,6 +84,20 @@ final class AuthenticationFormRenderer {
 	private function enqueue_assets(): void {
 		wp_enqueue_style( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/css/authentication-form.css', array(), '0.1.0' );
 		wp_enqueue_script( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/js/authentication-form.js', array(), '0.1.0', true );
+		wp_localize_script(
+			'melipayamak-otp-authentication',
+			'melipayamakOtpAuth',
+			array(
+				'continue'              => __( 'Continue', 'melipayamak-otp' ),
+				'create_account'        => __( 'Create account', 'melipayamak-otp' ),
+				'verify_code'           => __( 'Verify code', 'melipayamak-otp' ),
+				'otp_prompt'            => __( 'If you receive a verification code, enter it here. If not, try the other account option.', 'melipayamak-otp' ),
+				'login_success'         => __( 'You are now signed in.', 'melipayamak-otp' ),
+				'registration_success'  => __( 'Your account is ready. You are now signed in.', 'melipayamak-otp' ),
+				'request_error'         => __( 'The request could not be completed. Please try again.', 'melipayamak-otp' ),
+				'field_error'           => __( 'Please check this field.', 'melipayamak-otp' ),
+			)
+		);
 	}
 
 	/**
@@ -103,7 +117,7 @@ final class AuthenticationFormRenderer {
 
 		ob_start();
 		?>
-		<form class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
+		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
 			<div class="mp-otp-auth__field">
 				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose ); ?>"><?php esc_html_e( 'Phone number', 'melipayamak-otp' ); ?></label>
 				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />

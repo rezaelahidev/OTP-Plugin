@@ -3,6 +3,8 @@
   document.querySelectorAll(".mp-otp-auth[data-rest-base]").forEach((root) => {
     const forms = root.querySelectorAll("[data-otp-auth-form]");
     const tabs = root.querySelectorAll("[data-auth-purpose]");
+    const strings = window.melipayamakOtpAuth || {};
+    const translate = (key, fallback) => strings[key] || fallback;
 
     const attachForm = (form) => {
       const message = form.querySelector("[data-auth-message]");
@@ -41,7 +43,7 @@
         error.dataset.fieldError = "true";
         error.id = "mp-otp-error-" + key;
         error.setAttribute("role", "alert");
-        error.textContent = "Please check this field.";
+        error.textContent = translate("field_error", "Please check this field.");
         input.setAttribute("aria-describedby", error.id);
         wrapper.appendChild(error);
         input.focus();
@@ -55,7 +57,7 @@
         });
         const result = await response.json();
         if (!response.ok) {
-          const error = new Error(result.message || "The request could not be completed. Please try again.");
+          const error = new Error(result.message || translate("request_error", "The request could not be completed. Please try again."));
           error.field = result.data && result.data.field ? result.data.field : "";
           throw error;
         }
@@ -84,7 +86,7 @@
           codeInput.required = false;
         }
         if (codeStep) codeStep.hidden = true;
-        if (submit) submit.textContent = form.dataset.purpose === "registration" ? "Create account" : "Continue";
+        if (submit) submit.textContent = form.dataset.purpose === "registration" ? translate("create_account", "Create account") : translate("continue", "Continue");
       };
       if (methodControl) methodControl.addEventListener("change", () => {
         resetChallenge();
@@ -118,7 +120,7 @@
         try {
           if (purpose === "login" && method === "password") {
             await request("password/login", { phone, password });
-            showMessage("You are now signed in.");
+            showMessage(translate("login_success", "You are now signed in."));
             window.location.reload();
             return;
           }
@@ -130,24 +132,24 @@
               codeInput.required = true;
               codeInput.focus();
             }
-            if (submit) submit.textContent = "Verify code";
-            showMessage("Enter the verification code sent to your phone.");
+            if (submit) submit.textContent = translate("verify_code", "Verify code");
+            showMessage(translate("otp_prompt", "If you receive a verification code, enter it here. If not, try the other account option."));
             return;
           }
           const payload = {
             phone,
             challenge_id: challengeInput.value,
             code: codeInput ? codeInput.value.trim() : "",
-            password,
+            password: purpose === "registration" ? password : "",
           };
           if (purpose === "registration") payload.custom_fields = registrationValues();
           await request("otp/verify", payload);
-          showMessage("Your account is ready. You are now signed in.");
+          showMessage(translate("registration_success", "Your account is ready. You are now signed in."));
           window.location.reload();
         } catch (error) {
           const field = error && error.field ? error.field : "";
           showFieldError(field);
-          showMessage(error instanceof Error ? error.message : "The request could not be completed.", true, !field.startsWith("custom_fields."));
+          showMessage(error instanceof Error ? error.message : translate("request_error", "The request could not be completed."), true, !field.startsWith("custom_fields."));
         } finally {
           if (submit) submit.disabled = false;
         }
@@ -185,7 +187,7 @@
         form.querySelectorAll('[data-field-error]').forEach((item) => item.remove());
         form.querySelectorAll('[aria-invalid="true"]').forEach((item) => item.removeAttribute('aria-invalid'));
         const submit = form.querySelector(".mp-otp-auth__submit");
-        if (submit) submit.textContent = form.dataset.purpose === "registration" ? "Create account" : "Continue";
+        if (submit) submit.textContent = form.dataset.purpose === "registration" ? translate("create_account", "Create account") : translate("continue", "Continue");
         tabs.forEach((item) => {
           const active = item === tab;
           item.classList.toggle("is-active", active);
