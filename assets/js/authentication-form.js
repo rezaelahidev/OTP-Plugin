@@ -132,11 +132,13 @@
         }
       }
       if (this.submit) {
-        this.submit.textContent = visible
-          ? t("verify_code", "Verify code")
-          : this.model.purpose === "registration"
-          ? t("create_account", "Create account")
-          : t("continue", "Continue");
+        let submitText = t("continue", "Continue");
+        if (visible) {
+          submitText = t("verify_code", "Verify code");
+        } else if (this.model.purpose === "registration") {
+          submitText = t("create_account", "Create account");
+        }
+        this.submit.textContent = submitText;
       }
       if (this.resend) {
         this.resend.hidden = !visible;
