@@ -130,7 +130,7 @@ final class Plugin {
 	 */
 	protected function __construct( string $plugin_file ) {
 		$this->plugin_file = $plugin_file;
-		$plugin_directory = plugin_dir_path( $plugin_file );
+		$plugin_directory  = plugin_dir_path( $plugin_file );
 
 		$this->admin_page = new AdminPage( $plugin_directory );
 		$this->assets     = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
