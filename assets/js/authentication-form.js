@@ -489,7 +489,7 @@
 		);
 		const panels = root.querySelectorAll( '[data-auth-panel]' );
 		tabs.forEach( ( tab ) =>
-			tab.addEventListener( 'click', () => {
+			tab.addEventListener( 'click', ( event ) => {
 				const purpose = tab.dataset.authPurpose;
 				tabs.forEach( ( item ) => {
 					const active = item === tab;
@@ -509,7 +509,7 @@
 				const phone =
 					activePanel &&
 					activePanel.querySelector( '[name="phone"]' );
-				if ( phone ) {
+				if ( phone && event.detail > 0 ) {
 					phone.focus();
 				}
 			} )
