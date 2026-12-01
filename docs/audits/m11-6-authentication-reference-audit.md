@@ -18,7 +18,6 @@
 - Snapp official web-app login: https://app.snapp.taxi/login/?redirect_to=%2F
 - Snapp official public channel (web-app sign-in instructions): https://t.me/s/SnappOfficial?before=851
 - Tapsi official passenger web app: https://app.tapsi.cab/
-- Tapsi official website's passenger web-app link: https://www.tapsi.ir/
 - Tapsi's former join/login route currently redirects to driver onboarding: https://join.tapsi.ir/login
 
 The browser-visible Tapsi driver-registration page must not be used to infer passenger authentication behavior. Likewise, the Snapp phone/email statement is not evidence for the visual layout or the exact OTP interaction.
