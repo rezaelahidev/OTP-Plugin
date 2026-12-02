@@ -378,7 +378,7 @@
 						'melipayamak-otp'
 					)
 				);
-				this.view.showMessage( loginSuccess ););
+				this.view.showMessage( loginSuccess );
 				window.location.reload();
 				return;
 			}
@@ -412,7 +412,7 @@
 						error instanceof Error ? error.message : fallbackMessage,
 						true,
 						! field.startsWith( 'custom_fields.' )
-					););
+					);
 				} finally {
 					this.view.setBusy( false );
 				}
