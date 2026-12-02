@@ -109,13 +109,33 @@ final class AuthenticationEmbedController {
 	 * @return string
 	 */
 	private function render( $attributes ): string {
-		$template = is_array( $attributes ) && isset( $attributes['template'] ) && is_string( $attributes['template'] )
-			? $attributes['template']
-			: '';
+		if ( ! is_array( $attributes ) ) {
+			$attributes = array();
+		}
 
-		$overrides = in_array( $template, array( 'basic', 'digikala', 'snapp', 'tapsi' ), true )
-			? array( 'template' => $template )
-			: array();
+		$allowed = array(
+			'template',
+			'logo_visibility',
+			'logo_id',
+			'copyright_visibility',
+			'copyright_text',
+			'background_color',
+			'text_color',
+			'accent_color',
+			'border_color',
+			'border_radius',
+			'content_width',
+			'spacing',
+			'font_size',
+			'alignment',
+		);
+		$overrides = array_intersect_key( $attributes, array_fill_keys( $allowed, true ) );
+
+		foreach ( $overrides as $key => $value ) {
+			if ( ! is_scalar( $value ) ) {
+				unset( $overrides[ $key ] );
+			}
+		}
 
 		return $this->renderer->render( $overrides );
 	}
