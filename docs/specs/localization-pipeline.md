@@ -65,7 +65,7 @@ The POT, MO and JavaScript JSON files are generated artifacts. The PO file is th
 
 ## 5. Proposed WP-CLI workflow
 
-WP-CLI provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, and `wp i18n make-json`. The installed WP-CLI 2.12.0 does **not** provide an `i18n audit` subcommand. CI therefore extracts a temporary POT, uses GNU `msgcmp` to ensure the Persian PO covers every extracted source message, and uses `msgfmt --check --check-format` to validate PO syntax and placeholders.
+WP-CLI provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, and `wp i18n make-json`. The installed WP-CLI 2.12.0 does **not** provide an `i18n audit` subcommand. CI therefore extracts a temporary POT, uses GNU `msgmerge` and `msgattrib` to compare the extracted source set with the Persian PO and fail when any extracted message is untranslated, and uses `msgfmt --check --check-format` to validate PO syntax and placeholders.
 
 Run from the plugin root with WP-CLI (including its bundled i18n commands), gettext, and npm dependencies installed:
 
@@ -91,7 +91,9 @@ wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_
 wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp --no-purge
 
 # 6. Ensure every extracted source string has a corresponding translation.
-msgcmp languages/melipayamak-otp-fa_IR.po /tmp/melipayamak-otp-audit.pot
+msgmerge --no-fuzzy-matching --quiet -o /tmp/melipayamak-otp-merged.po languages/melipayamak-otp-fa_IR.po /tmp/melipayamak-otp-audit.pot
+msgattrib --untranslated --no-obsolete -o /tmp/melipayamak-otp-untranslated.po /tmp/melipayamak-otp-merged.po
+! grep -Eq '^msgid "[^"]' /tmp/melipayamak-otp-untranslated.po
 
 # 7. Validate the PO catalog's syntax and printf-style placeholders.
 msgfmt --check --check-format -o /dev/null languages/melipayamak-otp-fa_IR.po
@@ -106,7 +108,7 @@ The admin source is authored in TS/TSX, while WP-CLI's extractor scans JavaScrip
 The M12.1 implementation should add repeatable commands and CI checks for:
 
 - POT extraction from all supported runtime source surfaces with the canonical text domain.
-- Exact source-to-PO coverage comparison with `msgcmp`, so missing translations fail CI.
+- Source-to-PO coverage comparison using `msgmerge` plus `msgattrib`, so missing or untranslated extracted messages fail CI.
 - PO syntax, format, and placeholder validation with `msgfmt`.
 - PO syntax and format validation, including placeholders and plural metadata.
 - MO compilation reproducibility from the canonical PO.
