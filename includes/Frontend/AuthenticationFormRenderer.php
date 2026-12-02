@@ -137,18 +137,18 @@ final class AuthenticationFormRenderer {
 			'melipayamak-otp-authentication',
 			'melipayamakOtpAuth',
 			array(
-				'continue'             => __( 'ادامه', 'melipayamak-otp' ),
-				'create_account'       => __( 'Create account', 'melipayamak-otp' ),
-				'verify_code'          => __( 'Verify code', 'melipayamak-otp' ),
-				'otp_prompt'           => __( 'If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.', 'melipayamak-otp' ),
-				'login_success'        => __( 'You are now signed in.', 'melipayamak-otp' ),
-				'registration_success' => __( 'Your account is ready. You are now signed in.', 'melipayamak-otp' ),
-				'request_error'        => __( 'The request could not be completed. Please try again.', 'melipayamak-otp' ),
-				'field_error'          => __( 'Please check this field.', 'melipayamak-otp' ),
-				'resend_code'          => __( 'ارسال مجدد رمز', 'melipayamak-otp' ),
-				'resend_in'            => __( 'Resend in', 'melipayamak-otp' ),
-				'back_to_login'        => __( 'Back to login', 'melipayamak-otp' ),
-				'create_account_cta'   => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
+				'continue'             => 'ادامه',
+				'create_account'       => 'ایجاد حساب کاربری',
+				'verify_code'          => 'تأیید رمز یک‌بارمصرف',
+				'otp_prompt'           => 'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.',
+				'login_success'        => 'با موفقیت وارد حساب کاربری خود شدید.',
+				'registration_success' => 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.',
+				'request_error'        => 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+				'field_error'          => 'لطفاً این فیلد را بررسی کنید.',
+				'resend_code'          => 'ارسال مجدد رمز',
+				'resend_in'            => 'ارسال مجدد تا',
+				'back_to_login'        => 'بازگشت به ورود',
+				'create_account_cta'   => 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید',
 			)
 		);
 	}
@@ -195,7 +195,7 @@ final class AuthenticationFormRenderer {
 			</div>
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
-			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'Create account', 'melipayamak-otp' ) : esc_html__( 'ادامه', 'melipayamak-otp' ); ?></button>
+			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'ایجاد حساب کاربری', 'melipayamak-otp' ) : esc_html__( 'ادامه', 'melipayamak-otp' ); ?></button>
 			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'ارسال مجدد رمز', 'melipayamak-otp' ); ?></button>
 		</form>
 		<?php
