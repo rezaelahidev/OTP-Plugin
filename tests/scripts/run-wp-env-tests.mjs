@@ -72,14 +72,13 @@ try {
 	console.log( '\n[wp-env] Resetting the isolated development database.' );
 	await wpEnv( [ 'reset', 'development' ] );
 
-	console.log( '\n[wp-env] Resolving the WordPress integration test dependency and installing PHP dependencies in the CLI container.' );
-	await pluginCommand( 'composer', [
-		'update',
-		'yoast/wp-test-utils',
-		'--with-dependencies',
-		'--no-interaction',
-		'--prefer-dist',
-		'--no-progress',
+	console.log( '\n[wp-env] Verifying Composer dependencies are available in the mapped plugin directory.' );
+	await wpEnv( [
+		'run',
+		'wordpress',
+		'sh',
+		'-lc',
+		'test -r /var/www/html/wp-content/plugins/melipayamak-otp/vendor/autoload.php && test -f /var/www/html/wp-content/plugins/melipayamak-otp/build/index.js',
 	] );
 
 	console.log( '\n[wp-env] Activating the plugin.' );
