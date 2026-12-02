@@ -199,8 +199,9 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( '--mp-otp-radius:40px', $html );
 		$this->assertStringContainsString( '--mp-otp-width:1000px', $html );
 		$this->assertStringContainsString( 'mp-otp-auth--align-center', $html );
-		$this->assertStringContainsString( '&lt;script&gt;alert(1)&lt;/script&gt;', $html );
-		$this->assertStringNotContainsString( '<script>alert(1)</script>', $html );
+		$this->assertStringContainsString( 'alert(1)', $html );
+		$this->assertStringNotContainsString( '<script>', $html );
+		$this->assertStringNotContainsString( '</script>', $html );
 	}
 
 	public function test_unknown_template_falls_back_to_basic_without_changing_authentication_markup(): void {
