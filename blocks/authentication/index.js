@@ -259,7 +259,7 @@
 					},
 					__( 'Use template default radius', 'melipayamak-otp' )
 				),
-			 tel( RangeControl, {
+				el( RangeControl, {
 					label: __( 'Form width', 'melipayamak-otp' ),
 					help: __(
 						'Set to zero to use the template width.',
