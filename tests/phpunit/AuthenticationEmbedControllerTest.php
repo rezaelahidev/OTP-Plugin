@@ -42,6 +42,12 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertArrayHasKey( 'registration_visibility', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'logo_visibility', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'copyright_text', $block_metadata['attributes'] );
+		$editor_script = file_get_contents( $plugin_directory . 'blocks/authentication/index.js' );
+		$this->assertIsString( $editor_script );
+		$this->assertStringContainsString( 'function AuthenticationBlockEdit', $editor_script );
+		$this->assertStringContainsString( "group: 'settings'", $editor_script );
+		$this->assertStringContainsString( "group: 'styles'", $editor_script );
+		$this->assertStringContainsString( 'ServerSideRender', $editor_script );
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
 		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
