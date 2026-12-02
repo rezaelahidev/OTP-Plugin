@@ -356,14 +356,14 @@
 				},
 				el( RangeControl, {
 					label: __( 'Field spacing', 'melipayamak-otp' ),
-					value: attributes.spacing,
+					value: attributes.spacing || 16,
 					min: 8,
 					max: 48,
 					onChange: ( value ) => set( 'spacing', value ),
 				} ),
 				el( RangeControl, {
 					label: __( 'Base font size', 'melipayamak-otp' ),
-					value: attributes.font_size,
+					value: attributes.font_size || 16,
 					min: 12,
 					max: 24,
 					onChange: ( value ) => set( 'font_size', value ),
