@@ -175,6 +175,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$settings = Settings::defaults();
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+			array( 'label' => 'Email', 'key' => 'email', 'type' => 'email', 'required' => false, 'options' => array() ),
+			array( 'label' => 'Contact phone', 'key' => 'contact_phone', 'type' => 'phone', 'required' => false, 'options' => array() ),
 		);
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
