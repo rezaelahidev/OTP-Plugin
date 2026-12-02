@@ -14,7 +14,7 @@
 
 The plugin administration panel remains authoritative for authentication and security policy. Embed attributes cannot enable registration when the site has disabled it, change verification policy, alter the default role, modify custom registration fields, adjust OTP lifetime/resend/rate limits, change REST endpoints, or access provider credentials.
 
-The embed customization is presentation-only: it may override template selection, branding visibility and text, a per-instance logo, colors, radius, width, spacing, font size, and alignment.
+The embed customization may override template selection, branding visibility and text, a per-instance logo, colors, radius, width, spacing, font size, and alignment. It may also hide registration for one instance, but it cannot enable registration when the site has disabled it.
 
 ## Gutenberg React editor
 
@@ -23,6 +23,7 @@ The block editor is implemented as a WordPress React component using `wp.element
 ### Settings tab
 
 - Template: inherit, Basic, Digikala-inspired, Snapp-inspired, or Tapsi-inspired.
+- Registration form: inherit, show (only when globally enabled), or hide for this instance.
 - Logo visibility: inherit, show, or hide.
 - Optional instance-specific logo selected from the Media Library.
 - Copyright visibility: inherit, show, or hide.
@@ -46,6 +47,7 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 ```text
 [melipayamak_otp_auth
   template="snapp"
+  registration_visibility="hide"
   logo_visibility="show"
   logo_id="123"
   copyright_visibility="show"
@@ -65,7 +67,7 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 | Attribute | Accepted values | Purpose |
 |---|---|---|
 | `template` | `basic`, `digikala`, `snapp`, `tapsi` | Override the site-wide template |
-| `logo_visibility` | `show`, `hide` | Override site logo visibility; omit to inherit |
+| `registration_visibility` | `show`, `hide` | Hide registration for this instance; `show` respects the site-wide enable/disable policy |\n| `logo_visibility` | `show`, `hide` | Override site logo visibility; omit to inherit |
 | `logo_id` | Positive attachment ID | Use an instance-specific image logo |
 | `copyright_visibility` | `show`, `hide` | Override site copyright visibility; omit to inherit |
 | `copyright_text` | Plain text, max 250 chars | Override site copyright text |
