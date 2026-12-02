@@ -176,7 +176,10 @@
 			}
 			window.clearInterval( this.resendTimer );
 			let remaining = Math.max( 0, Number( seconds ) || 0 );
-			const label = t( 'resend_code', wp.i18n.__( 'ارسال مجدد رمز', 'melipayamak-otp' ) );
+			const label = t(
+				'resend_code',
+				wp.i18n.__( 'ارسال مجدد رمز', 'melipayamak-otp' )
+			);
 			const update = () => {
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
@@ -233,7 +236,10 @@
 			error.dataset.fieldError = 'true';
 			error.id = this.root.id + '-error-' + key;
 			error.setAttribute( 'role', 'alert' );
-			error.textContent = t( 'field_error', wp.i18n.__( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' ) );
+			error.textContent = t(
+				'field_error',
+				wp.i18n.__( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' )
+			);
 			input.setAttribute( 'aria-invalid', 'true' );
 			input.setAttribute( 'aria-describedby', error.id );
 			wrapper.appendChild( error );
@@ -275,7 +281,10 @@
 				throw new Error(
 					t(
 						'request_error',
-						wp.i18n.__( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' )
+						wp.i18n.__(
+						'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+						'melipayamak-otp'
+					)
 					)
 				);
 			}
@@ -283,7 +292,10 @@
 				const failure = new Error(
 					t(
 						'request_error',
-						wp.i18n.__( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' )
+						wp.i18n.__(
+						'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+						'melipayamak-otp'
+					)
 					)
 				);
 				failure.field =
@@ -307,7 +319,10 @@
 			this.view.showMessage(
 				t(
 					'otp_prompt',
-					wp.i18n.__( 'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.', 'melipayamak-otp' )
+					wp.i18n.__(
+					'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.',
+					'melipayamak-otp'
+				)
 				),
 				false,
 				false
@@ -332,11 +347,17 @@
 				this.model.purpose === 'registration'
 					? t(
 							'registration_success',
-							wp.i18n.__( 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.', 'melipayamak-otp' )
+							wp.i18n.__(
+							'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.',
+							'melipayamak-otp'
+						  )
 					  )
 					: t(
 						'login_success',
-						wp.i18n.__( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' )
+						wp.i18n.__(
+						'با موفقیت وارد حساب کاربری خود شدید.',
+						'melipayamak-otp'
+					)
 					)
 			);
 			window.location.reload();
@@ -354,7 +375,10 @@
 				this.view.showMessage(
 					t(
 						'login_success',
-						wp.i18n.__( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' )
+						wp.i18n.__(
+						'با موفقیت وارد حساب کاربری خود شدید.',
+						'melipayamak-otp'
+					)
 					)
 				);
 				window.location.reload();
@@ -387,7 +411,10 @@
 							? error.message
 							: t(
 									'request_error',
-									wp.i18n.__( 'انجام درخواست ممکن نشد.', 'melipayamak-otp' )
+									wp.i18n.__(
+									'انجام درخواست ممکن نشد.',
+									'melipayamak-otp'
+								)
 							  ),
 						true,
 						! field.startsWith( 'custom_fields.' )
@@ -488,7 +515,10 @@
 						  )
 						: t(
 								'create_account_cta',
-								wp.i18n.__( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' )
+								wp.i18n.__(
+								'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید',
+								'melipayamak-otp'
+							  )
 						  );
 					this.view.phoneInput.focus();
 				} );
