@@ -170,6 +170,13 @@
 			}
 		}
 
+		formatCountdownNumber( value ) {
+			const locale = document.documentElement.lang || navigator.language;
+			return new Intl.NumberFormat( locale, {
+				useGrouping: false,
+			} ).format( value );
+		}
+
 		startResendCountdown( seconds ) {
 			if ( ! this.resend ) {
 				return;
@@ -189,7 +196,7 @@
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? `${ resendIn } ${ remaining } ${ secondsLabel }`
+						? `${ resendIn } ${ this.formatCountdownNumber( remaining ) } ${ secondsLabel }`
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
