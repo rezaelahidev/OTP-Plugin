@@ -145,7 +145,10 @@
 											  )
 									),
 								onSelect: ( image ) =>
-									set( 'logo_id', image ? image.id : 0 ),
+									props.setAttributes( {
+										logo_id: image ? image.id : 0,
+										logo_visibility: image ? 'show' : '',
+									} ),
 							} )
 						)
 					: null,
@@ -154,7 +157,11 @@
 							Button,
 							{
 								variant: 'tertiary',
-								onClick: () => set( 'logo_id', 0 ),
+								onClick: () =>
+							props.setAttributes( {
+								logo_id: 0,
+								logo_visibility: '',
+							} ),
 							},
 							__( 'Use site logo', 'melipayamak-otp' )
 						)
