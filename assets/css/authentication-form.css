@@ -1,4 +1,5 @@
 .mp-otp-auth {
+	box-sizing: border-box;
 	--mp-otp-border: #d7dce2;
 	--mp-otp-text: #202833;
 	--mp-otp-muted: #596575;
