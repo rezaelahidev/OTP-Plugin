@@ -154,9 +154,9 @@ final class AuthenticationFormRenderer {
 			}
 		}
 
-		$logo_id = isset( $styles['logo_attachment_id'] ) ? absint( $styles['logo_attachment_id'] ) : 0;
+		$logo_id = isset( $styles['logo_attachment_id'] ) ? max( 0, (int) $styles['logo_attachment_id'] ) : 0;
 		if ( isset( $attributes['logo_id'] ) && is_numeric( $attributes['logo_id'] ) && (int) $attributes['logo_id'] > 0 ) {
-			$logo_id = absint( $attributes['logo_id'] );
+			$logo_id = max( 0, (int) $attributes['logo_id'] );
 		}
 
 		$copyright_text = isset( $styles['copyright_text'] ) && is_string( $styles['copyright_text'] )
