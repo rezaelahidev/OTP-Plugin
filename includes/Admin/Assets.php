@@ -103,12 +103,12 @@ final class Assets {
 		$style_dependencies = array();
 
 		if ( 0 === strpos( strtolower( get_user_locale() ), 'fa' ) ) {
-			$font_style_file = $this->plugin_directory . 'assets/fonts.css';
+			$font_style_file = $this->plugin_directory . 'assets/css/fonts.css';
 
 			if ( file_exists( $font_style_file ) ) {
 				wp_enqueue_style(
 					'melipayamak-otp-fonts',
-					$this->plugin_url . 'assets/fonts.css',
+					$this->plugin_url . 'assets/css/fonts.css',
 					array(),
 					Plugin::VERSION
 				);
