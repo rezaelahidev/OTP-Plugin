@@ -58,11 +58,14 @@ final class AuthenticationFormRenderer {
 		$direction               = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
 		$base_url                = rest_url( 'melipayamak-otp/v1' );
 		$layout_class            = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
-		$classes                 = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id;
+		$classes                 = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id . ' ' . $alignment_class;
 		$styles                  = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
-		$show_logo               = ! array_key_exists( 'logo_enabled', $styles ) || ! empty( $styles['logo_enabled'] );
-		$show_copyright          = ! array_key_exists( 'copyright_enabled', $styles ) || ! empty( $styles['copyright_enabled'] );
-		$logo_id                 = isset( $styles['logo_attachment_id'] ) && is_int( $styles['logo_attachment_id'] ) ? $styles['logo_attachment_id'] : 0;
+		$presentation            = $this->resolve_presentation( $attributes, $styles );
+		$show_logo               = $presentation['logo_enabled'];
+		$show_copyright          = $presentation['copyright_enabled'];
+		$logo_id                 = $presentation['logo_attachment_id'];
+		$inline_style            = $this->build_inline_style( $presentation );
+		$alignment_class         = 'mp-otp-auth--align-' . $presentation['alignment'];
 		$logo_html               = $logo_id > 0 && function_exists( 'wp_get_attachment_image' )
 			? wp_get_attachment_image(
 				$logo_id,
@@ -75,9 +78,7 @@ final class AuthenticationFormRenderer {
 			)
 			: '';
 		$logo_html               = is_string( $logo_html ) ? $logo_html : '';
-		$copyright_text          = isset( $styles['copyright_text'] ) && is_string( $styles['copyright_text'] )
-			? $styles['copyright_text']
-			: __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
+		$copyright_text          = $presentation['copyright_text'];
 		if ( 'Powered by MeliPayamak' === $copyright_text || 'قدرت‌گرفته از ملی پیامک' === $copyright_text ) {
 			$copyright_text = __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
 		}
@@ -89,7 +90,7 @@ final class AuthenticationFormRenderer {
 
 		ob_start();
 		?>
-		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
+		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
 			<?php if ( $show_logo ) : ?>
 				<div class="mp-otp-auth__brand" aria-label="<?php esc_attr_e( 'ملی پیامک', 'melipayamak-otp' ); ?>">
 					<?php if ( '' !== $logo_html ) : ?>
@@ -124,6 +125,116 @@ final class AuthenticationFormRenderer {
 		</div>
 		<?php
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Resolves per-embed presentation settings over the site-wide defaults.
+	 * Authentication policy is deliberately not configurable at embed level.
+	 *
+	 * @param array $attributes Block or shortcode attributes.
+	 * @param array $styles Saved site-wide style settings.
+	 * @return array
+	 */
+	private function resolve_presentation( array $attributes, array $styles ): array {
+		$logo_enabled = ! array_key_exists( 'logo_enabled', $styles ) || ! empty( $styles['logo_enabled'] );
+		if ( isset( $attributes['logo_visibility'] ) ) {
+			if ( 'show' === $attributes['logo_visibility'] ) {
+				$logo_enabled = true;
+			} elseif ( 'hide' === $attributes['logo_visibility'] ) {
+				$logo_enabled = false;
+			}
+		}
+
+		$copyright_enabled = ! array_key_exists( 'copyright_enabled', $styles ) || ! empty( $styles['copyright_enabled'] );
+		if ( isset( $attributes['copyright_visibility'] ) ) {
+			if ( 'show' === $attributes['copyright_visibility'] ) {
+				$copyright_enabled = true;
+			} elseif ( 'hide' === $attributes['copyright_visibility'] ) {
+				$copyright_enabled = false;
+			}
+		}
+
+		$logo_id = isset( $styles['logo_attachment_id'] ) ? absint( $styles['logo_attachment_id'] ) : 0;
+		if ( isset( $attributes['logo_id'] ) && is_numeric( $attributes['logo_id'] ) && (int) $attributes['logo_id'] > 0 ) {
+			$logo_id = absint( $attributes['logo_id'] );
+		}
+
+		$copyright_text = isset( $styles['copyright_text'] ) && is_string( $styles['copyright_text'] )
+			? $styles['copyright_text']
+			: __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
+		if ( isset( $attributes['copyright_text'] ) && is_string( $attributes['copyright_text'] ) && '' !== trim( $attributes['copyright_text'] ) ) {
+			$copyright_text = sanitize_text_field( $attributes['copyright_text'] );
+		}
+
+		$defaults = array(
+			'background_color' => '',
+			'text_color'       => '',
+			'accent_color'     => '',
+			'border_color'     => '',
+			'border_radius'    => 12,
+			'content_width'    => 544,
+			'spacing'          => 16,
+			'font_size'        => 16,
+			'alignment'        => 'center',
+		);
+		$values = array();
+		foreach ( array( 'background_color', 'text_color', 'accent_color', 'border_color' ) as $key ) {
+			$values[ $key ] = isset( $attributes[ $key ] ) && is_string( $attributes[ $key ] )
+				? $this->sanitize_color( $attributes[ $key ] )
+				: '';
+		}
+		foreach ( array( 'border_radius' => array( 0, 40 ), 'content_width' => array( 280, 1000 ), 'spacing' => array( 8, 48 ), 'font_size' => array( 12, 24 ) ) as $key => $range ) {
+			$value = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] ) ? (int) $attributes[ $key ] : $defaults[ $key ];
+			$values[ $key ] = min( $range[1], max( $range[0], $value ) );
+		}
+		$alignment = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] ) ? $attributes['alignment'] : '';
+		$values['alignment'] = in_array( $alignment, array( 'left', 'center', 'right' ), true ) ? $alignment : $defaults['alignment'];
+
+		return array_merge(
+			$values,
+			array(
+				'logo_enabled'        => $logo_enabled,
+				'logo_attachment_id'  => $logo_id,
+				'copyright_enabled'   => $copyright_enabled,
+				'copyright_text'      => $copyright_text,
+			)
+		);
+	}
+
+	/**
+	 * Accepts only a valid CSS hex color.
+	 *
+	 * @param string $color Candidate color.
+	 * @return string
+	 */
+	private function sanitize_color( string $color ): string {
+		return preg_match( '/^#(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $color ) ? strtolower( $color ) : '';
+	}
+
+	/**
+	 * Builds a safely escaped set of scoped CSS custom properties.
+	 *
+	 * @param array $presentation Resolved presentation values.
+	 * @return string
+	 */
+	private function build_inline_style( array $presentation ): string {
+		$properties = array(
+			'--mp-otp-bg'         => $presentation['background_color'],
+			'--mp-otp-text'       => $presentation['text_color'],
+			'--mp-otp-accent'     => $presentation['accent_color'],
+			'--mp-otp-border'     => $presentation['border_color'],
+			'--mp-otp-radius'     => $presentation['border_radius'] . 'px',
+			'--mp-otp-width'      => $presentation['content_width'] . 'px',
+			'--mp-otp-spacing'    => $presentation['spacing'] . 'px',
+			'--mp-otp-font-size'  => $presentation['font_size'] . 'px',
+		);
+		$declarations = array();
+		foreach ( $properties as $property => $value ) {
+			if ( '' !== (string) $value ) {
+				$declarations[] = $property . ':' . $value;
+			}
+		}
+		return implode( ';', $declarations );
 	}
 
 	/**
