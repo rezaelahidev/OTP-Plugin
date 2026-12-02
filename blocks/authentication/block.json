@@ -9,7 +9,80 @@
     "template": {
       "type": "string",
       "default": "",
-      "enum": ["", "basic", "digikala", "snapp", "tapsi"]
+      "enum": [
+        "",
+        "basic",
+        "digikala",
+        "snapp",
+        "tapsi"
+      ]
+    },
+    "logo_visibility": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "show",
+        "hide"
+      ]
+    },
+    "logo_id": {
+      "type": "number",
+      "default": 0
+    },
+    "copyright_visibility": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "show",
+        "hide"
+      ]
+    },
+    "copyright_text": {
+      "type": "string",
+      "default": ""
+    },
+    "background_color": {
+      "type": "string",
+      "default": ""
+    },
+    "text_color": {
+      "type": "string",
+      "default": ""
+    },
+    "accent_color": {
+      "type": "string",
+      "default": ""
+    },
+    "border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "border_radius": {
+      "type": "number",
+      "default": 12
+    },
+    "content_width": {
+      "type": "number",
+      "default": 0
+    },
+    "spacing": {
+      "type": "number",
+      "default": 16
+    },
+    "font_size": {
+      "type": "number",
+      "default": 16
+    },
+    "alignment": {
+      "type": "string",
+      "default": "center",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ]
     }
   },
   "supports": {
