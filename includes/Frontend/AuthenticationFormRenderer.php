@@ -207,14 +207,16 @@ final class AuthenticationFormRenderer {
 		foreach ( $ranges as $key => $range ) {
 			$value = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
 				? (int) $attributes[ $key ]
-				: $defaults[ $key ];
+				: ( in_array( $key, array( 'spacing', 'font_size' ), true ) ? 0 : $defaults[ $key ] );
 
 			$inherits = ( 'content_width' === $key && 0 === $value )
 				|| ( 'border_radius' === $key && -1 === $value )
 				|| ( in_array( $key, array( 'spacing', 'font_size' ), true ) && 0 === $value );
 
-			if ( $inherits && isset( $styles[ $key ] ) && is_numeric( $styles[ $key ] ) ) {
-				$value = (int) $styles[ $key ];
+			if ( $inherits ) {
+				$value = isset( $styles[ $key ] ) && is_numeric( $styles[ $key ] )
+					? (int) $styles[ $key ]
+					: $defaults[ $key ];
 			}
 
 			if ( ( 'content_width' === $key && 0 === $value ) || ( 'border_radius' === $key && -1 === $value ) ) {
