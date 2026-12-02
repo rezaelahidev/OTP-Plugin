@@ -173,6 +173,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 	public function test_accessible_markup_and_rtl_ltr_direction_are_preserved(): void {
 		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'both';
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
 			array( 'label' => 'Email', 'key' => 'email', 'type' => 'email', 'required' => false, 'options' => array() ),
