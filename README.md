@@ -35,6 +35,8 @@ Activate **MeliPayamak OTP** from the WordPress Plugins screen after building. T
 English is the source language. Persian (`fa_IR`) translations are provided through WordPress gettext and script translations. The shell uses the current WordPress user's locale to choose its language and direction.
 Tab labels, descriptions, checklist headings, and checklist entries use literal WordPress translation calls with the literal `melipayamak-otp` text domain in the tab definitions so gettext extraction can discover them; components render those translated values directly.
 
+The Persian catalog covers the complete administration interface, Gutenberg block controls, public login and registration forms, all authentication presentation templates, JavaScript form-state messages, and user-visible validation/REST feedback. Machine-readable error codes, option keys, provider identifiers, internal logs, and administrator-entered content are not translated. After changing source strings or translations, follow [the localization pipeline](docs/specs/localization-pipeline.md) and run `npm run i18n:check` before submitting changes.
+
 ### Design assets and font licensing
 
 The app uses selected Melipayamak UI Kit color, spacing, radius, and shadow tokens adapted into styles scoped to `#otp-plugin-admin-app`; it does not import the kit's global `html` or `body` rules. The four IRANSans WOFF2 font files are copied into `assets/fonts/` and loaded only for Persian users. The kit requires license confirmation before public distribution, so these files are for local/internal use only until that license is confirmed. Do not include them in a public release before confirmation.

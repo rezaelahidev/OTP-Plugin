@@ -21,7 +21,7 @@ The repository already contains a Persian catalog and WordPress translation-load
 | Authentication block | `blocks/authentication/index.js` uses `wp.i18n.__` with the literal domain. | Ensure the registered block script's text domain and generated catalog mapping remain aligned. |
 | Build / CI | Existing package scripts have no POT/PO/MO/JSON extraction or validation commands. Existing CI does not run localization checks. | Main M12.1 implementation gap. |
 
-The existing Persian PO catalog currently contains 229 non-header message entries and no empty `msgstr` entries in the inspected catalog. This is a catalog-level observation, not proof that every user-facing source string has been extracted or translated.
+The Persian PO catalog is the canonical human-edited source. Its entry count must be re-measured after every extraction/update; catalog size alone is not proof of complete coverage. Completeness is established by comparing extracted runtime strings against non-empty Persian translations across admin, frontend, block, and user-visible backend surfaces.
 
 ## 2. Source-surface inventory
 
@@ -111,12 +111,14 @@ The M12.1 implementation should add repeatable commands and CI checks for:
 
 A generated artifact check must compare output deterministically and must not rewrite committed catalogs during CI.
 
-## 7. Known follow-up findings for M12.2–M12.5
+## 7. M12 execution scope and follow-up verification
 
-- M12.2: review every admin tab, settings field, helper, credential status, validation error and notice in Persian; test RTL layout separately from translation completeness.
-- M12.3: review all four frontend templates, tabs, custom-field prompts, form hints, success/failure text, resend countdown and browser fallback strings. Check the `melipayamakOtpAuth` keys against the actual JS `t()` usage.
-- M12.4: review all public REST responses and user-visible backend errors. Do not translate internal logs or machine-readable error codes.
-- M12.5: test Persian locale loading, RTL/LTR direction, numerals where applicable, interpolation, screen-reader announcements and responsive layouts.
+The implementation scope is consolidated so the first translation PR provides one complete Persian catalog across the administration and public authentication experience.
+
+- M12.2 / issue #17 (implementation in PR #29): translate all user-facing administration strings, Gutenberg block labels, frontend login/registration forms and template UI, frontend JavaScript fallback messages, and user-visible validation/REST feedback. Update the PO, compiled MO, script translation JSON, and localization documentation together.
+- M12.3 / issue #18: verify the translated frontend across Basic, Digikala-inspired, Snapp-inspired, and Tapsi-inspired templates, including shortcode and Gutenberg block output, keyboard/focus behavior, accessible labels, responsive layouts, and mixed-direction values. Do not duplicate translation work already covered by #17.
+- M12.4 / issue #19: verify backend validation and REST feedback coverage, generic anti-enumeration responses, escaping, and response-contract stability. Internal logs, diagnostic identifiers, provider payloads, and machine-readable error codes remain untranslated.
+- M12.5 / issue #20: run the full catalog extraction and generated-artifact checks, locale-loading tests, RTL/LTR regressions, placeholder checks, and translation-completeness review.
 
 ## 8. Acceptance status
 

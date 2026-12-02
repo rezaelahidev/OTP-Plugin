@@ -792,3 +792,210 @@ msgstr "انتخاب تصویر"
 
 msgid "Remove image"
 msgstr "حذف تصویر"
+
+msgid "Powered by MeliPayamak"
+msgstr "ارائه‌شده توسط ملی پیامک"
+
+msgid "Choose an account action"
+msgstr "انتخاب عملیات حساب کاربری"
+
+msgid "Login"
+msgstr "ورود"
+
+msgid "Create an account"
+msgstr "ایجاد حساب کاربری"
+
+msgid "New here? Create an account"
+msgstr "تازه وارد هستید؟ یک حساب کاربری ایجاد کنید"
+
+msgid "Continue"
+msgstr "ادامه"
+
+msgid "Create account"
+msgstr "ایجاد حساب کاربری"
+
+msgid "Verify code"
+msgstr "تأیید کد"
+
+msgid "If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available."
+msgstr "اگر کد تأیید را دریافت کردید، آن را اینجا وارد کنید. در غیر این صورت، شماره تلفن خود را بررسی کنید یا در صورت وجود از روش دیگر ورود به حساب استفاده کنید."
+
+msgid "You are now signed in."
+msgstr "با موفقیت وارد حساب کاربری شدید."
+
+msgid "Your account is ready. You are now signed in."
+msgstr "حساب کاربری شما آماده است و اکنون وارد شده‌اید."
+
+msgid "The request could not be completed. Please try again."
+msgstr "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
+
+msgid "Please check this field."
+msgstr "لطفاً این فیلد را بررسی کنید."
+
+msgid "Resend code"
+msgstr "ارسال مجدد کد"
+
+msgid "Resend in"
+msgstr "ارسال مجدد پس از"
+
+msgid "Back to login"
+msgstr "بازگشت به ورود"
+
+msgid "Phone number"
+msgstr "شماره تلفن"
+
+msgid "Password"
+msgstr "گذرواژه"
+
+msgid "Enter a password to sign in with your password, or leave it empty to receive a one-time code."
+msgstr "برای ورود با گذرواژه، آن را وارد کنید؛ یا این قسمت را خالی بگذارید تا یک رمز یک‌بارمصرف دریافت کنید."
+
+msgid "Verification code"
+msgstr "کد تأیید"
+
+msgid "Choose an option"
+msgstr "یک گزینه انتخاب کنید"
+
+msgid "Please wait before requesting another code."
+msgstr "برای درخواست کد جدید کمی صبر کنید."
+
+msgid "A verification challenge could not be created."
+msgstr "ایجاد درخواست تأیید امکان‌پذیر نبود."
+
+msgid "Verification delivery is temporarily unavailable."
+msgstr "ارسال کد تأیید موقتاً در دسترس نیست."
+
+msgid "Choose a password to complete registration."
+msgstr "برای تکمیل ثبت‌نام یک گذرواژه انتخاب کنید."
+
+msgid "Use a password containing at least 12 characters."
+msgstr "از گذرواژه‌ای با حداقل ۱۲ نویسه استفاده کنید."
+
+msgid "A safe registration role is not available."
+msgstr "هیچ نقش امنی برای ثبت‌نام در دسترس نیست."
+
+msgid "Registration details are invalid."
+msgstr "اطلاعات ثبت‌نام معتبر نیست."
+
+msgid "A registration field is not recognized."
+msgstr "یکی از فیلدهای ثبت‌نام شناخته‌شده نیست."
+
+msgid "Please check this registration field."
+msgstr "لطفاً این فیلد ثبت‌نام را بررسی کنید."
+
+msgid "The phone number or verification details are invalid. Please try again."
+msgstr "شماره تلفن یا اطلاعات تأیید معتبر نیست. لطفاً دوباره تلاش کنید."
+
+msgid "OTP delivery is not configured."
+msgstr "ارسال رمز یک‌بارمصرف پیکربندی نشده است."
+
+msgid "You are not allowed to manage OTP settings."
+msgstr "شما اجازه مدیریت تنظیمات رمز یک‌بارمصرف را ندارید."
+
+msgid "The REST nonce is missing or invalid. Refresh the page and try again."
+msgstr "توکن امنیتی REST وجود ندارد یا معتبر نیست. صفحه را تازه‌سازی کنید و دوباره تلاش کنید."
+
+msgid "Submit the complete settings object as a JSON object."
+msgstr "کل شیء تنظیمات را در قالب یک شیء JSON ارسال کنید."
+
+msgid "Settings could not be saved. Please try again."
+msgstr "ذخیره تنظیمات انجام نشد. لطفاً دوباره تلاش کنید."
+
+msgid "Schema version must be 1."
+msgstr "نسخه طرح‌واره باید ۱ باشد."
+
+msgid "Choose OTP, password, or both verification methods."
+msgstr "روش تأیید را روی رمز یک‌بارمصرف، گذرواژه یا هر دو تنظیم کنید."
+
+msgid "Choose an installed role other than administrator."
+msgstr "یک نقش نصب‌شده به‌جز مدیر انتخاب کنید."
+
+msgid "Choose an allowed sender mode."
+msgstr "یک حالت مجاز برای فرستنده انتخاب کنید."
+
+msgid "Provide exactly three backup line values."
+msgstr "دقیقاً سه مقدار برای خطوط پشتیبان وارد کنید."
+
+msgid "The selected logo must be an image attachment from this site."
+msgstr "نشان انتخاب‌شده باید یک پیوست تصویری از همین سایت باشد."
+
+msgid "Choose an allowed form style."
+msgstr "یک سبک مجاز برای فرم انتخاب کنید."
+
+msgid "This settings group must be an object."
+msgstr "گروه تنظیمات باید یک شیء باشد."
+
+msgid "Unknown setting key."
+msgstr "کلید تنظیمات ناشناخته است."
+
+msgid "This setting is required."
+msgstr "این تنظیم الزامی است."
+
+msgid "Provide no more than 20 custom fields."
+msgstr "حداکثر ۲۰ فیلد سفارشی وارد کنید."
+
+msgid "Each custom field must be an object."
+msgstr "هر فیلد سفارشی باید یک شیء باشد."
+
+msgid "A custom field label is required."
+msgstr "واردکردن برچسب فیلد سفارشی الزامی است."
+
+msgid "Provide a valid machine key."
+msgstr "یک کلید ماشینی معتبر وارد کنید."
+
+msgid "This machine key is invalid or reserved."
+msgstr "این کلید ماشینی نامعتبر یا رزروشده است."
+
+msgid "Machine keys must be unique."
+msgstr "کلیدهای ماشینی باید یکتا باشند."
+
+msgid "Choose an allowed custom field type."
+msgstr "یک نوع مجاز برای فیلد سفارشی انتخاب کنید."
+
+msgid "Provide no more than 50 select choices."
+msgstr "حداکثر ۵۰ گزینه برای فهرست انتخابی وارد کنید."
+
+msgid "Choices are only allowed for select fields."
+msgstr "گزینه‌ها فقط برای فیلدهای انتخابی مجاز هستند."
+
+msgid "Select fields require at least one choice."
+msgstr "فیلدهای انتخابی باید حداقل یک گزینه داشته باشند."
+
+msgid "Choice text cannot be empty."
+msgstr "متن گزینه نمی‌تواند خالی باشد."
+
+msgid "Select choices must be unique."
+msgstr "گزینه‌های فهرست انتخابی باید یکتا باشند."
+
+msgid "Provide text within the allowed length."
+msgstr "متنی با طول مجاز وارد کنید."
+
+msgid "Provide a valid URL no longer than 2048 characters."
+msgstr "یک نشانی معتبر با حداکثر ۲۰۴۸ نویسه وارد کنید."
+
+msgid "Provide a valid HTTP or HTTPS URL."
+msgstr "یک نشانی معتبر با پروتکل HTTP یا HTTPS وارد کنید."
+
+msgid "Enter a whole number from %1$d to %2$d."
+msgstr "یک عدد صحیح بین %1$d تا %2$d وارد کنید."
+
+msgid "Choose a local page destination."
+msgstr "یک صفحه محلی را به‌عنوان مقصد انتخاب کنید."
+
+msgid "Choose an existing local WordPress page."
+msgstr "یک برگه موجود وردپرس در همین سایت انتخاب کنید."
+
+msgid "Composer dependencies are missing. Run composer install in the plugin directory."
+msgstr "وابستگی‌های Composer نصب نشده‌اند. دستور composer install را در پوشه افزونه اجرا کنید."
+
+msgid "Use site default"
+msgstr "استفاده از پیش‌فرض سایت"
+
+msgid "The authentication preview is unavailable in this editor context."
+msgstr "پیش‌نمایش احراز هویت در این محیط ویرایشگر در دسترس نیست."
+
+msgid "Authentication presentation"
+msgstr "نحوه نمایش احراز هویت"
+
+msgid "Template"
+msgstr "قالب"
