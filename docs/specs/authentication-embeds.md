@@ -73,7 +73,7 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 | `text_color` | Hex color | Form text |
 | `accent_color` | Hex color | Buttons and active controls |
 | `border_color` | Hex color | Form and input borders |
-| `border_radius` | 0–40 | Radius in pixels |
+| `border_radius` | `-1` or 0–40 | `-1` inherits the selected template radius; otherwise pixels |
 | `content_width` | 0 or 280–1000 | 0 inherits the template width; otherwise pixels |
 | `spacing` | 8–48 | Field gap in pixels |
 | `font_size` | 12–24 | Base font size in pixels |
