@@ -148,11 +148,20 @@
 				}
 			}
 			if ( this.submit ) {
-				let submitText = t( 'continue', wp.i18n.__( 'ادامه', 'melipayamak-otp' ) );
+				let submitText = t(
+					'continue',
+					wp.i18n.__( 'ادامه', 'melipayamak-otp' )
+				);
 				if ( visible ) {
-					submitText = t( 'verify_code', wp.i18n.__( 'تأیید رمز یک‌بارمصرف', 'melipayamak-otp' ) );
+					submitText = t(
+						'verify_code',
+						wp.i18n.__( 'تأیید رمز یک‌بارمصرف', 'melipayamak-otp' )
+					);
 				} else if ( this.model.purpose === 'registration' ) {
-					submitText = t( 'create_account', wp.i18n.__( 'ایجاد حساب کاربری', 'melipayamak-otp' ) );
+					submitText = t(
+						'create_account',
+						wp.i18n.__( 'ایجاد حساب کاربری', 'melipayamak-otp' )
+					);
 				}
 				this.submit.textContent = submitText;
 			}
@@ -172,7 +181,14 @@
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? t( 'resend_in', wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' ) ) + ' ' + remaining + ' ' + wp.i18n.__( 'ثانیه', 'melipayamak-otp' )
+						? t(
+								'resend_in',
+								wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
+							  ) +
+							' ' +
+							remaining +
+							' ' +
+							wp.i18n.__( 'ثانیه', 'melipayamak-otp' )
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
@@ -318,7 +334,10 @@
 							'registration_success',
 							wp.i18n.__( 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.', 'melipayamak-otp' )
 					  )
-					: t( 'login_success', wp.i18n.__( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' ) )
+					: t(
+						'login_success',
+						wp.i18n.__( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' )
+					)
 			);
 			window.location.reload();
 		}
@@ -333,7 +352,10 @@
 					password: this.model.password,
 				} );
 				this.view.showMessage(
-					t( 'login_success', wp.i18n.__( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' ) )
+					t(
+						'login_success',
+						wp.i18n.__( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' )
+					)
 				);
 				window.location.reload();
 				return;
@@ -460,7 +482,10 @@
 						}
 					}
 					registrationTrigger.textContent = registration
-						? t( 'back_to_login', wp.i18n.__( 'بازگشت به ورود', 'melipayamak-otp' ) )
+						? t(
+							'back_to_login',
+							wp.i18n.__( 'بازگشت به ورود', 'melipayamak-otp' )
+						  )
 						: t(
 								'create_account_cta',
 								wp.i18n.__( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' )
