@@ -6,10 +6,12 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [cre
 
 ## Embedding the authentication form
 
-- Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its inspector can override the site-wide template without changing authentication policy.
-- Or use the shortcode: `[melipayamak_otp_auth]`.
-- Optional shortcode presentation override: `[melipayamak_otp_auth template="snapp"]`. Supported values are `basic`, `digikala`, `snapp`, and `tapsi`; invalid values fall back to the saved site default.
-- Multiple instances on one page receive unique control IDs and independent JavaScript state.
+- Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its React-based inspector exposes native **Settings** and **Styles** tabs for template, branding, logo, copyright, colors, radius, width, spacing, font size, and alignment.
+- Or use the advanced shortcode: `[melipayamak_otp_auth]`. Presentation attributes include `template`, `logo_visibility`, `logo_id`, `copyright_visibility`, `copyright_text`, `background_color`, `text_color`, `accent_color`, `border_color`, `border_radius`, `content_width`, `spacing`, `font_size`, and `alignment`.
+- Example: `[melipayamak_otp_auth template="snapp" accent_color="#16a34a" border_radius="18" content_width="640" alignment="center"]`.
+- Explicit block/shortcode presentation attributes override the corresponding site-wide presentation defaults. Omitted values inherit the plugin admin settings. Authentication and security policy (registration enablement, verification mode, roles, custom fields, rate limits, OTP configuration, and credentials) remains controlled by the plugin admin settings and backend.
+- See the [customizable authentication embed specification](docs/specs/authentication-embeds.md) for all accepted attributes, ranges, and examples.
+- Multiple instances on one page receive unique control IDs, isolated CSS variables, and independent JavaScript state.
 
 ## Requirements and setup
 
