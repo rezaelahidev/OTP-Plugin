@@ -170,7 +170,7 @@ final class AuthenticationFormRenderer {
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
 			<div class="mp-otp-auth__field">
 				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Phone number', 'melipayamak-otp' ); ?></label>
-				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />
+				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" required maxlength="32" />
 			</div>
 			<?php if ( $is_registration ) : ?>
 				<?php foreach ( $fields as $field ) : ?>
@@ -180,7 +180,7 @@ final class AuthenticationFormRenderer {
 			<?php if ( $show_password ) : ?>
 				<div class="mp-otp-auth__field" data-password-step <?php echo ! $is_registration && 'both' === $mode ? 'hidden' : ''; ?>>
 					<label for="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Password', 'melipayamak-otp' ); ?></label>
-					<input id="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>" name="password" type="password" autocomplete="<?php echo $is_registration ? 'new-password' : 'current-password'; ?>" <?php echo $is_registration ? 'minlength="12"' : ''; ?> maxlength="4096" <?php echo $password_needed ? 'required' : ''; ?> />
+					<input id="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>" name="password" type="password" dir="ltr" autocomplete="<?php echo $is_registration ? 'new-password' : 'current-password'; ?>" <?php echo $is_registration ? 'minlength="12"' : ''; ?> maxlength="4096" <?php echo $password_needed ? 'required' : ''; ?> />
 					<?php if ( ! $is_registration && 'both' === $mode ) : ?>
 						<p class="mp-otp-auth__hint"><?php esc_html_e( 'Enter a password to sign in with your password, or leave it empty to receive a one-time code.', 'melipayamak-otp' ); ?></p>
 					<?php endif; ?>
@@ -188,7 +188,7 @@ final class AuthenticationFormRenderer {
 			<?php endif; ?>
 			<div class="mp-otp-auth__field" data-otp-step hidden>
 				<label for="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Verification code', 'melipayamak-otp' ); ?></label>
-				<input id="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
+				<input id="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>" name="code" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
 			</div>
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
@@ -207,10 +207,11 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	private function render_custom_field( array $field, string $instance_id ): string {
-		$key      = (string) $field['key'];
-		$type     = (string) $field['type'];
-		$required = ! empty( $field['required'] );
-		$id       = 'mp-otp-field-' . $key . '-' . $instance_id;
+		$key       = (string) $field['key'];
+		$type      = (string) $field['type'];
+		$required  = ! empty( $field['required'] );
+		$id        = 'mp-otp-field-' . $key . '-' . $instance_id;
+		$direction = in_array( $type, array( 'email', 'phone' ), true ) ? 'ltr' : 'auto';
 
 		ob_start();
 		?>
@@ -222,7 +223,7 @@ final class AuthenticationFormRenderer {
 				<?php endif; ?>
 			</label>
 			<?php if ( 'select' === $type ) : ?>
-				<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" <?php echo $required ? 'required' : ''; ?>>
+				<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" dir="auto" <?php echo $required ? 'required' : ''; ?>>
 					<option value=""><?php esc_html_e( 'Choose an option', 'melipayamak-otp' ); ?></option>
 					<?php foreach ( $field['options'] as $option ) : ?>
 						<option value="<?php echo esc_attr( $option ); ?>"><?php echo esc_html( $option ); ?></option>
@@ -231,7 +232,7 @@ final class AuthenticationFormRenderer {
 			<?php elseif ( 'checkbox' === $type ) : ?>
 				<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" type="checkbox" value="1" <?php echo $required ? 'required' : ''; ?> />
 			<?php else : ?>
-				<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" type="<?php echo 'email' === $type ? 'email' : ( 'phone' === $type ? 'tel' : 'text' ); ?>" <?php echo 'phone' === $type ? 'inputmode="tel"' : ''; ?> maxlength="<?php echo 'email' === $type ? '254' : '500'; ?>" <?php echo $required ? 'required' : ''; ?> />
+				<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" type="<?php echo 'email' === $type ? 'email' : ( 'phone' === $type ? 'tel' : 'text' ); ?>" dir="<?php echo esc_attr( $direction ); ?>" <?php echo 'phone' === $type ? 'inputmode="tel"' : ''; ?> maxlength="<?php echo 'email' === $type ? '254' : '500'; ?>" <?php echo $required ? 'required' : ''; ?> />
 			<?php endif; ?>
 		</div>
 		<?php

@@ -67,6 +67,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$settings['login_register']['registration_enabled'] = false;
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+			array( 'label' => 'Email', 'key' => 'email', 'type' => 'email', 'required' => false, 'options' => array() ),
+			array( 'label' => 'Contact phone', 'key' => 'contact_phone', 'type' => 'phone', 'required' => false, 'options' => array() ),
 		);
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
@@ -171,8 +173,11 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 	public function test_accessible_markup_and_rtl_ltr_direction_are_preserved(): void {
 		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'both';
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+			array( 'label' => 'Email', 'key' => 'email', 'type' => 'email', 'required' => false, 'options' => array() ),
+			array( 'label' => 'Contact phone', 'key' => 'contact_phone', 'type' => 'phone', 'required' => false, 'options' => array() ),
 		);
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
@@ -184,6 +189,12 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 		$this->assertStringContainsString( 'dir="ltr"', $ltr );
 		$this->assertStringContainsString( 'dir="rtl"', $rtl );
+		$this->assertStringContainsString( 'name="phone" type="tel" dir="ltr"', $rtl );
+		$this->assertStringContainsString( 'name="code" type="text" dir="ltr"', $rtl );
+		$this->assertStringContainsString( 'name="email" type="email" dir="ltr"', $rtl );
+		$this->assertStringContainsString( 'name="contact_phone" type="tel" dir="ltr"', $rtl );
+		$this->assertStringContainsString( 'name="display_name" type="text" dir="auto"', $rtl );
+		$this->assertStringContainsString( 'name="password" type="password" dir="ltr"', $rtl );
 		$this->assertStringContainsString( 'role="status" aria-live="polite"', $ltr );
 		$this->assertStringContainsString( 'autocomplete="one-time-code"', $ltr );
 		$this->assertStringContainsString( 'type="submit"', $ltr );
