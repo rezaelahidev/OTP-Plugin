@@ -65,3 +65,19 @@ Consequently, OTP-based flows are not operational in a production site until a s
 - The REST controller trusts only the server-provided `REMOTE_ADDR`; it does not trust forwarded IP headers.
 - Public REST routes must remain rate-limited at the service layer. Reverse-proxy deployments should configure the web server's trusted client-address handling rather than trusting arbitrary request headers.
 - The form renderer must escape all output and submit only to these service routes.
+
+
+## Localized REST feedback contract (M12.4)
+
+WordPress REST responses may localize only their human-readable `message` value. The following values are API contracts and must remain stable across locales:
+
+- `WP_Error` error codes, including `authentication_failed`, `otp_rate_limited`, and the registration validation codes.
+- HTTP status values in error data.
+- Field identifiers such as `custom_fields.display_name`.
+- Success response keys, challenge identifiers, expiry/cooldown values, and all machine-readable payload values.
+
+Generic authentication failures must use the same error code, status, and generic message for invalid phone input, unavailable challenges, invalid OTPs, and other equivalent authentication failures. Never include a phone number, OTP, password, challenge identifier, or account-existence detail in a user-facing error.
+
+Field-specific registration feedback may identify the configured field key, but must not echo the submitted value. Internal exception text, transport details, diagnostic reason codes, and logs remain private and are not localized as customer-facing feedback.
+
+The M12.4 regression suite checks the generic error contract, HTTP status preservation, field-key behavior, and absence of submitted secrets from messages. The M12.2 localization extraction/PO validation pipeline remains the source-of-truth check that every user-visible backend message has a Persian catalog entry.

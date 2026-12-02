@@ -696,6 +696,324 @@
       ],
       "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses.": [
         "برای ذخیره یا پاک‌کردن اطلاعات ورود از HTTPS استفاده کنید. برای توسعه محلی، نوع محیط وردپرس را روی local تنظیم کنید یا میزبان سایت را طوری پیکربندی کنید که فقط به localhost یا نشانی‌های loopback ترجمه شود."
+      ],
+      "Username / Password / API key": [
+        "نام کاربری / گذرواژه / کلید API"
+      ],
+      "Authentication behavior": [
+        "رفتار احراز هویت"
+      ],
+      "Verification method": [
+        "روش تأیید هویت"
+      ],
+      "The server enforces this mode for every authentication request.": [
+        "سرور این حالت را برای همه درخواست‌های احراز هویت اعمال می‌کند."
+      ],
+      "OTP only": [
+        "فقط رمز یک‌بارمصرف"
+      ],
+      "Password only": [
+        "فقط گذرواژه"
+      ],
+      "Allow OTP or password": [
+        "امکان استفاده از رمز یک‌بارمصرف یا گذرواژه"
+      ],
+      "Enable new account registration": [
+        "فعال‌کردن ثبت‌نام حساب کاربری جدید"
+      ],
+      "Disabling registration leaves existing-account login available and prevents new account creation.": [
+        "با غیرفعال‌کردن ثبت‌نام، ورود کاربران فعلی همچنان امکان‌پذیر است و ایجاد حساب جدید انجام نمی‌شود."
+      ],
+      "Authentication template": [
+        "قالب احراز هویت"
+      ],
+      "Basic": [
+        "پایه"
+      ],
+      "Digikala-inspired": [
+        "با الهام از دیجی‌کالا"
+      ],
+      "Snapp-inspired": [
+        "با الهام از اسنپ"
+      ],
+      "Tapsi-inspired": [
+        "با الهام از تپسی"
+      ],
+      "Applied to the shared frontend authentication forms.": [
+        "این قالب در فرم‌های مشترک احراز هویت بخش کاربری اعمال می‌شود."
+      ],
+      "Choose an image from this site's WordPress Media Library. The saved value is an attachment ID, not an arbitrary URL.": [
+        "تصویری را از کتابخانه رسانه وردپرس این سایت انتخاب کنید. مقدار ذخیره‌شده شناسه پیوست است، نه یک نشانی دلخواه."
+      ],
+      "Logo image": [
+        "تصویر نشان"
+      ],
+      "Copyright text": [
+        "متن حق نشر"
+      ],
+      "Plain text only. HTML is not accepted.": [
+        "فقط متن ساده مجاز است. کد HTML پذیرفته نمی‌شود."
+      ],
+      "Operational logging": [
+        "ثبت رویدادهای عملیاتی"
+      ],
+      "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.": [
+        "ثبت رویدادهای عملیاتی محلی را فقط با فیلدهای مجاز فعال می‌کند. شماره تلفن، رمزهای یک‌بارمصرف، گذرواژه‌ها، اطلاعات ورود، توکن‌ها و نشانی‌ها هرگز ثبت نمی‌شوند و گزارش‌دهی از راه دور فعال نخواهد شد."
+      ],
+      "Enable privacy-safe operational logs": [
+        "فعال‌کردن گزارش‌های عملیاتی با رعایت حریم خصوصی"
+      ],
+      "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.": [
+        "فیلدهای سفارشی فقط در فرم‌های ثبت‌نام نمایش داده می‌شوند و توسط سرویس احراز هویت اعتبارسنجی می‌شوند. این فیلدها در فرم ورود نمایش داده نمی‌شوند."
+      ],
+      "Choose one of the available authentication templates.": [
+        "یکی از قالب‌های احراز هویت موجود را انتخاب کنید."
+      ],
+      "Choose a valid image from the media library.": [
+        "یک تصویر معتبر از کتابخانه رسانه انتخاب کنید."
+      ],
+      "Keep copyright text within 250 characters.": [
+        "متن حق نشر باید حداکثر ۲۵۰ نویسه باشد."
+      ],
+      "Select a logo": [
+        "انتخاب نشان"
+      ],
+      "Use this image": [
+        "استفاده از این تصویر"
+      ],
+      "Selected image attachment": [
+        "تصویر پیوست‌شده انتخاب‌شده"
+      ],
+      "No logo selected. The default MeliPayamak wordmark will be used.": [
+        "هیچ نشانی انتخاب نشده است. از نشان نوشتاری پیش‌فرض ملی پیامک استفاده خواهد شد."
+      ],
+      "Change image": [
+        "تغییر تصویر"
+      ],
+      "Choose image": [
+        "انتخاب تصویر"
+      ],
+      "Remove image": [
+        "حذف تصویر"
+      ],
+      "Powered by MeliPayamak": [
+        "ارائه‌شده توسط ملی پیامک"
+      ],
+      "Choose an account action": [
+        "انتخاب عملیات حساب کاربری"
+      ],
+      "Login": [
+        "ورود"
+      ],
+      "Create an account": [
+        "ایجاد حساب کاربری"
+      ],
+      "New here? Create an account": [
+        "تازه وارد هستید؟ یک حساب کاربری ایجاد کنید"
+      ],
+      "Continue": [
+        "ادامه"
+      ],
+      "Create account": [
+        "ایجاد حساب کاربری"
+      ],
+      "Verify code": [
+        "تأیید کد"
+      ],
+      "You are now signed in.": [
+        "با موفقیت وارد حساب کاربری شدید."
+      ],
+      "Your account is ready. You are now signed in.": [
+        "حساب کاربری شما آماده است و اکنون وارد شده‌اید."
+      ],
+      "The request could not be completed. Please try again.": [
+        "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
+      ],
+      "Please check this field.": [
+        "لطفاً این فیلد را بررسی کنید."
+      ],
+      "Resend code": [
+        "ارسال مجدد کد"
+      ],
+      "Resend in": [
+        "ارسال مجدد پس از"
+      ],
+      "Back to login": [
+        "بازگشت به ورود"
+      ],
+      "Phone number": [
+        "شماره تلفن"
+      ],
+      "Password": [
+        "گذرواژه"
+      ],
+      "Enter a password to sign in with your password, or leave it empty to receive a one-time code.": [
+        "برای ورود با گذرواژه، آن را وارد کنید؛ یا این قسمت را خالی بگذارید تا یک رمز یک‌بارمصرف دریافت کنید."
+      ],
+      "Verification code": [
+        "کد تأیید"
+      ],
+      "Choose an option": [
+        "یک گزینه انتخاب کنید"
+      ],
+      "Please wait before requesting another code.": [
+        "برای درخواست کد جدید کمی صبر کنید."
+      ],
+      "A verification challenge could not be created.": [
+        "ایجاد درخواست تأیید امکان‌پذیر نبود."
+      ],
+      "Verification delivery is temporarily unavailable.": [
+        "ارسال کد تأیید موقتاً در دسترس نیست."
+      ],
+      "Choose a password to complete registration.": [
+        "برای تکمیل ثبت‌نام یک گذرواژه انتخاب کنید."
+      ],
+      "Use a password containing at least 12 characters.": [
+        "از گذرواژه‌ای با حداقل ۱۲ نویسه استفاده کنید."
+      ],
+      "A safe registration role is not available.": [
+        "هیچ نقش امنی برای ثبت‌نام در دسترس نیست."
+      ],
+      "Registration details are invalid.": [
+        "اطلاعات ثبت‌نام معتبر نیست."
+      ],
+      "A registration field is not recognized.": [
+        "یکی از فیلدهای ثبت‌نام شناخته‌شده نیست."
+      ],
+      "Please check this registration field.": [
+        "لطفاً این فیلد ثبت‌نام را بررسی کنید."
+      ],
+      "The phone number or verification details are invalid. Please try again.": [
+        "شماره تلفن یا اطلاعات تأیید معتبر نیست. لطفاً دوباره تلاش کنید."
+      ],
+      "OTP delivery is not configured.": [
+        "ارسال رمز یک‌بارمصرف پیکربندی نشده است."
+      ],
+      "You are not allowed to manage OTP settings.": [
+        "شما اجازه مدیریت تنظیمات رمز یک‌بارمصرف را ندارید."
+      ],
+      "The REST nonce is missing or invalid. Refresh the page and try again.": [
+        "توکن امنیتی REST وجود ندارد یا معتبر نیست. صفحه را تازه‌سازی کنید و دوباره تلاش کنید."
+      ],
+      "Submit the complete settings object as a JSON object.": [
+        "کل شیء تنظیمات را در قالب یک شیء JSON ارسال کنید."
+      ],
+      "Settings could not be saved. Please try again.": [
+        "ذخیره تنظیمات انجام نشد. لطفاً دوباره تلاش کنید."
+      ],
+      "Schema version must be 1.": [
+        "نسخه طرح‌واره باید ۱ باشد."
+      ],
+      "Choose OTP, password, or both verification methods.": [
+        "روش تأیید را روی رمز یک‌بارمصرف، گذرواژه یا هر دو تنظیم کنید."
+      ],
+      "Choose an installed role other than administrator.": [
+        "یک نقش نصب‌شده به‌جز مدیر انتخاب کنید."
+      ],
+      "Choose an allowed sender mode.": [
+        "یک حالت مجاز برای فرستنده انتخاب کنید."
+      ],
+      "Provide exactly three backup line values.": [
+        "دقیقاً سه مقدار برای خطوط پشتیبان وارد کنید."
+      ],
+      "The selected logo must be an image attachment from this site.": [
+        "نشان انتخاب‌شده باید یک پیوست تصویری از همین سایت باشد."
+      ],
+      "Choose an allowed form style.": [
+        "یک سبک مجاز برای فرم انتخاب کنید."
+      ],
+      "This settings group must be an object.": [
+        "گروه تنظیمات باید یک شیء باشد."
+      ],
+      "Unknown setting key.": [
+        "کلید تنظیمات ناشناخته است."
+      ],
+      "This setting is required.": [
+        "این تنظیم الزامی است."
+      ],
+      "Provide no more than 20 custom fields.": [
+        "حداکثر ۲۰ فیلد سفارشی وارد کنید."
+      ],
+      "Each custom field must be an object.": [
+        "هر فیلد سفارشی باید یک شیء باشد."
+      ],
+      "A custom field label is required.": [
+        "واردکردن برچسب فیلد سفارشی الزامی است."
+      ],
+      "Provide a valid machine key.": [
+        "یک کلید ماشینی معتبر وارد کنید."
+      ],
+      "This machine key is invalid or reserved.": [
+        "این کلید ماشینی نامعتبر یا رزروشده است."
+      ],
+      "Machine keys must be unique.": [
+        "کلیدهای ماشینی باید یکتا باشند."
+      ],
+      "Choose an allowed custom field type.": [
+        "یک نوع مجاز برای فیلد سفارشی انتخاب کنید."
+      ],
+      "Provide no more than 50 select choices.": [
+        "حداکثر ۵۰ گزینه برای فهرست انتخابی وارد کنید."
+      ],
+      "Choices are only allowed for select fields.": [
+        "گزینه‌ها فقط برای فیلدهای انتخابی مجاز هستند."
+      ],
+      "Select fields require at least one choice.": [
+        "فیلدهای انتخابی باید حداقل یک گزینه داشته باشند."
+      ],
+      "Choice text cannot be empty.": [
+        "متن گزینه نمی‌تواند خالی باشد."
+      ],
+      "Select choices must be unique.": [
+        "گزینه‌های فهرست انتخابی باید یکتا باشند."
+      ],
+      "Provide text within the allowed length.": [
+        "متنی با طول مجاز وارد کنید."
+      ],
+      "Provide a valid URL no longer than 2048 characters.": [
+        "یک نشانی معتبر با حداکثر ۲۰۴۸ نویسه وارد کنید."
+      ],
+      "Provide a valid HTTP or HTTPS URL.": [
+        "یک نشانی معتبر با پروتکل HTTP یا HTTPS وارد کنید."
+      ],
+      "Enter a whole number from %1$d to %2$d.": [
+        "یک عدد صحیح بین %1$d تا %2$d وارد کنید."
+      ],
+      "Choose a local page destination.": [
+        "یک صفحه محلی را به‌عنوان مقصد انتخاب کنید."
+      ],
+      "Choose an existing local WordPress page.": [
+        "یک برگه موجود وردپرس در همین سایت انتخاب کنید."
+      ],
+      "Composer dependencies are missing. Run composer install in the plugin directory.": [
+        "وابستگی‌های Composer نصب نشده‌اند. دستور composer install را در پوشه افزونه اجرا کنید."
+      ],
+      "Use site default": [
+        "استفاده از پیش‌فرض سایت"
+      ],
+      "The authentication preview is unavailable in this editor context.": [
+        "پیش‌نمایش احراز هویت در این محیط ویرایشگر در دسترس نیست."
+      ],
+      "Authentication presentation": [
+        "نحوه نمایش احراز هویت"
+      ],
+      "Template": [
+        "قالب"
+      ],
+      "Enter the verification code sent to your phone. If you do not receive it, check your phone number or use the other account option if available.": [
+        "کد تأییدی را که به تلفن شما ارسال شده است وارد کنید. اگر آن را دریافت نکردید، شماره تلفن خود را بررسی کنید یا در صورت وجود از روش دیگر ورود به حساب استفاده کنید."
+      ],
+      "A WordPress plugin for OTP and password-based login and registration.": [
+        "یک افزونه وردپرس برای ورود و ثبت‌نام با رمز یک‌بارمصرف و گذرواژه."
+      ],
+      "Melipayamak": [
+        "ملی پیامک"
+      ],
+      "block title\u0004MeliPayamak Login/Register": [
+        "ورود و ثبت‌نام ملی پیامک"
+      ],
+      "block description\u0004Render the shared MeliPayamak phone login and registration form.": [
+        "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
       ]
     }
   }

@@ -21,7 +21,7 @@ The repository already contains a Persian catalog and WordPress translation-load
 | Authentication block | `blocks/authentication/index.js` uses `wp.i18n.__` with the literal domain. | Ensure the registered block script's text domain and generated catalog mapping remain aligned. |
 | Build / CI | Existing package scripts have no POT/PO/MO/JSON extraction or validation commands. Existing CI does not run localization checks. | Main M12.1 implementation gap. |
 
-The existing Persian PO catalog currently contains 229 non-header message entries and no empty `msgstr` entries in the inspected catalog. This is a catalog-level observation, not proof that every user-facing source string has been extracted or translated.
+The Persian PO catalog is the canonical human-edited source. Its entry count must be re-measured after every extraction/update; catalog size alone is not proof of complete coverage. Completeness is established by comparing extracted runtime strings against non-empty Persian translations across admin, frontend, block, and user-visible backend surfaces.
 
 ## 2. Source-surface inventory
 
@@ -58,13 +58,14 @@ The existing Persian PO catalog currently contains 229 non-header message entrie
 - Source template: `languages/melipayamak-otp.pot`.
 - WordPress PHP runtime catalog: `languages/melipayamak-otp-fa_IR.mo`.
 - JavaScript runtime catalogs: WordPress Jed JSON files in `languages/`, with filenames generated from the actual JavaScript source references.
+  - The admin bundle (`build/index.js`) and the Gutenberg block editor script (`blocks/authentication/index.js`) are separate script sources and require their own correctly hashed JSON catalogs.
 - English source strings live in code; do not create a second manually maintained English catalog.
 
 The POT, MO and JavaScript JSON files are generated artifacts. The PO file is the authoritative human-edited translation source. Generated files must be reproducible from the source code and PO file using the pinned/available WP-CLI i18n commands.
 
 ## 5. Proposed WP-CLI workflow
 
-WP-CLI provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, and `wp i18n make-json`. The installed WP-CLI 2.12.0 does **not** provide an `i18n audit` subcommand, so source coverage is checked by extracting a POT file and reviewing it; PO syntax and format are checked with GNU `msgfmt`.
+WP-CLI provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, and `wp i18n make-json`. The installed WP-CLI 2.12.0 does **not** provide an `i18n audit` subcommand. CI therefore extracts a temporary POT, uses GNU `msgmerge`, `msgattrib`, and `msgcmp` to compare the extracted source set with the Persian PO and fail when any extracted message is missing, untranslated, or fuzzy, and uses `msgfmt --check --check-format` to validate PO syntax and placeholders.
 
 Run from the plugin root with WP-CLI (including its bundled i18n commands), gettext, and npm dependencies installed:
 
@@ -86,11 +87,20 @@ wp i18n update-po languages/melipayamak-otp.pot languages/melipayamak-otp-fa_IR.
 # 4. Compile the PHP gettext catalog.
 wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_IR.mo
 
-# 5. Generate WordPress Jed JSON catalogs without purging messages from PO.
-wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp --no-purge
+# 5. Generate WordPress Jed JSON catalogs without modifying the source PO catalog.
+wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp
 
-# 6. Validate the PO catalog's syntax and printf-style placeholders.
+# 6. Ensure every extracted source string has a corresponding translation.
+msgmerge --no-fuzzy-matching --quiet -o /tmp/melipayamak-otp-merged.po languages/melipayamak-otp-fa_IR.po /tmp/melipayamak-otp-audit.pot
+msgattrib --no-obsolete -o /tmp/melipayamak-otp-current.po /tmp/melipayamak-otp-merged.po
+msgcmp /tmp/melipayamak-otp-current.po /tmp/melipayamak-otp-audit.pot
+
+# 7. Validate the PO catalog's syntax and printf-style placeholders.
 msgfmt --check --check-format -o /dev/null languages/melipayamak-otp-fa_IR.po
+
+# 8. Verify the committed MO catalog can be decoded and matches the PO entries.
+msgunfmt languages/melipayamak-otp-fa_IR.mo -o /tmp/melipayamak-otp-from-mo.po
+msgcmp /tmp/melipayamak-otp-from-mo.po languages/melipayamak-otp-fa_IR.po
 ```
 
 **Safety:** Step 2 is intentionally manual and review-gated. Do not wire `update-po` into a destructive automatic build. The pipeline must preserve existing Persian translations and make catalog changes reviewable.
@@ -102,7 +112,8 @@ The admin source is authored in TS/TSX, while WP-CLI's extractor scans JavaScrip
 The M12.1 implementation should add repeatable commands and CI checks for:
 
 - POT extraction from all supported runtime source surfaces with the canonical text domain.
-- POT extraction drift detection (generate to a temporary path and fail when committed POT is stale, rather than silently overwriting it).
+- Source-to-PO coverage comparison using `msgmerge`, `msgattrib`, and `msgcmp`, so missing, untranslated, or fuzzy extracted messages fail CI.
+- PO syntax, format, and placeholder validation with `msgfmt`.
 - PO syntax and format validation, including placeholders and plural metadata.
 - MO compilation reproducibility from the canonical PO.
 - JavaScript JSON catalog generation and script-handle/source mapping.
@@ -111,12 +122,14 @@ The M12.1 implementation should add repeatable commands and CI checks for:
 
 A generated artifact check must compare output deterministically and must not rewrite committed catalogs during CI.
 
-## 7. Known follow-up findings for M12.2–M12.5
+## 7. M12 execution scope and follow-up verification
 
-- M12.2: review every admin tab, settings field, helper, credential status, validation error and notice in Persian; test RTL layout separately from translation completeness.
-- M12.3: review all four frontend templates, tabs, custom-field prompts, form hints, success/failure text, resend countdown and browser fallback strings. Check the `melipayamakOtpAuth` keys against the actual JS `t()` usage.
-- M12.4: review all public REST responses and user-visible backend errors. Do not translate internal logs or machine-readable error codes.
-- M12.5: test Persian locale loading, RTL/LTR direction, numerals where applicable, interpolation, screen-reader announcements and responsive layouts.
+The implementation scope is consolidated so the first translation PR provides one complete Persian catalog across the administration and public authentication experience.
+
+- M12.2 / issue #17 (implementation in PR #29): translate all user-facing administration strings, Gutenberg block labels, frontend login/registration forms and template UI, frontend JavaScript fallback messages, and user-visible validation/REST feedback. Update the PO, compiled MO, script translation JSON, and localization documentation together.
+- M12.3 / issue #18: verify the translated frontend across Basic, Digikala-inspired, Snapp-inspired, and Tapsi-inspired templates, including shortcode and Gutenberg block output, keyboard/focus behavior, accessible labels, responsive layouts, and mixed-direction values. Do not duplicate translation work already covered by #17.
+- M12.4 / issue #19: verify backend validation and REST feedback coverage, generic anti-enumeration responses, escaping, and response-contract stability. Internal logs, diagnostic identifiers, provider payloads, and machine-readable error codes remain untranslated.
+- M12.5 / issue #20: run the full catalog extraction and generated-artifact checks, locale-loading tests, RTL/LTR regressions, placeholder checks, and translation-completeness review.
 
 ## 8. Acceptance status
 
@@ -137,3 +150,36 @@ A generated artifact check must compare output deterministically and must not re
 - `wp i18n make-pot`: https://developer.wordpress.org/cli/commands/i18n/make-pot/
 - `wp i18n make-json`: https://developer.wordpress.org/cli/commands/i18n/make-json/
 - WordPress plugin localization handbook: https://developer.wordpress.org/plugins/internationalization/localization/
+
+
+## 8. M12.5 regression gate
+
+The localization check now validates more than PO/MO syntax:
+
+- The admin bundle and Gutenberg block editor each have a separate Persian Jed JSON catalog.
+- Each catalog declares the expected source script, text domain, and Persian locale.
+- Each catalog filename uses the WordPress script-path MD5 convention for its source path.
+- Every non-header Jed message has a non-empty translation that exactly matches the canonical PO entry, including contextual Gutenberg metadata.
+- Every static key passed to the frontend authentication JavaScript translation helper exists in the PHP localization map, and each mapped English message has a non-empty Persian PO translation.
+
+Run the complete gate with:
+
+```sh
+npm run i18n:check
+```
+
+The command builds the admin bundle, extracts the source POT, verifies source-to-PO coverage and gettext formatting, verifies the compiled MO matches the PO, and runs `tests/scripts/check-localization-assets.mjs` to validate generated script catalogs and frontend localization-key parity. It fails when a generated catalog is stale, malformed, missing a translation, detached from its canonical PO entry, or named for the wrong registered script path.
+
+The frontend resend countdown formats its display-only number with the active document locale; submitted phone numbers and all authentication payload values remain unchanged. The automated suite uses synthetic phone numbers, emails, passwords, and mocked REST responses. It must not send SMS, call provider APIs, or include real credentials or personal data.
+
+## 9. Persian RTL and content review checklist
+
+- [ ] Verify the active WordPress locale selects the expected translated admin and frontend experience.
+- [ ] Verify the form root follows WordPress RTL/LTR direction.
+- [ ] Verify phone numbers, OTP values, passwords, and email addresses remain readable in mixed-direction text.
+- [ ] Verify free-form Persian and Latin registration values use automatic direction.
+- [ ] Verify labels, hints, validation messages, and screen-reader status announcements remain in the selected locale.
+- [ ] Verify all four templates at narrow and wide viewport sizes.
+- [ ] Verify keyboard navigation and visible focus in both directions.
+- [ ] Use locale-aware Persian numerals for user-facing numeric presentation such as the resend countdown, while keeping phone numbers, OTP values, passwords, email addresses, REST payloads, and identifiers unchanged.
+- [ ] Preserve canonical phone normalization, REST contracts, and administrator-entered content.

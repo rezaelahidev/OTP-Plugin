@@ -1,0 +1,45 @@
+{
+  "translation-revision-date": "2026-12-02 00:00+0000",
+  "generator": "gettext-parser",
+  "source": "blocks/authentication/index.js",
+  "domain": "melipayamak-otp",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "melipayamak-otp",
+        "lang": "fa_IR",
+        "plural-forms": "nplurals=1; plural=0;"
+      },
+      "Use site default": [
+        "استفاده از پیش‌فرض سایت"
+      ],
+      "Basic": [
+        "پایه"
+      ],
+      "Digikala-inspired": [
+        "با الهام از دیجی‌کالا"
+      ],
+      "Snapp-inspired": [
+        "با الهام از اسنپ"
+      ],
+      "Tapsi-inspired": [
+        "با الهام از تپسی"
+      ],
+      "The authentication preview is unavailable in this editor context.": [
+        "پیش‌نمایش احراز هویت در این محیط ویرایشگر در دسترس نیست."
+      ],
+      "Authentication presentation": [
+        "نحوه نمایش احراز هویت"
+      ],
+      "Template": [
+        "قالب"
+      ],
+      "block title\u0004MeliPayamak Login/Register": [
+        "ورود و ثبت‌نام ملی پیامک"
+      ],
+      "block description\u0004Render the shared MeliPayamak phone login and registration form.": [
+        "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
+      ]
+    }
+  }
+}
