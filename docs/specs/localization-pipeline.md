@@ -58,7 +58,7 @@ The Persian PO catalog is the canonical human-edited source. Its entry count mus
 - Source template: `languages/melipayamak-otp.pot`.
 - WordPress PHP runtime catalog: `languages/melipayamak-otp-fa_IR.mo`.
 - JavaScript runtime catalogs: WordPress Jed JSON files in `languages/`, with filenames generated from the actual JavaScript source references.
-  - The admin bundle (`build/index.js`) and the Gutenberg block editor script (`blocks/authentication/index.js`) are separate script sources and require their own correctly hashed JSON catalogs.
+  - The admin bundle (`build/index.js`) and the Gutenberg block editor script (`blocks/authentication/index.js`) are separate script sources and require their own correctly hashed JSON catalogs. Any edit to a registered script changes its MD5-based catalog filename; regenerate the matching JSON file, keep its messages under `locale_data.messages`, and update the localization asset guard in the same change.
 - English source strings live in code; do not create a second manually maintained English catalog.
 
 The POT, MO and JavaScript JSON files are generated artifacts. The PO file is the authoritative human-edited translation source. Generated files must be reproducible from the source code and PO file using the pinned/available WP-CLI i18n commands.
