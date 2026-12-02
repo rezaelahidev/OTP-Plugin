@@ -24,3 +24,17 @@ The existing Styles settings control whether the default text brand and copyrigh
 ## Asset and security boundaries
 
 No external images, remote fonts, copied logos, or third-party site assets are loaded. Template identifiers are allowlisted before becoming CSS classes. User-configured labels and field choices continue to be escaped by the shared renderer.
+
+
+## Persian and mixed-direction input behavior (M12.3)
+
+The form root follows the active WordPress locale direction. Values whose reading order is inherently left-to-right are explicitly isolated from the surrounding RTL presentation:
+
+- Phone numbers, OTP codes, and passwords use `dir="ltr"`.
+- Registration email and phone fields use `dir="ltr"`.
+- Free-form registration text and select values use `dir="auto"` so Persian and Latin content can determine its own direction.
+- Labels, hints, validation feedback, and status announcements continue to inherit the form's locale direction.
+
+This is presentation-only. It does not normalize, rewrite, localize, or otherwise change phone values, passwords, email addresses, OTP values, REST payloads, or server-side validation.
+
+M12.3 regression coverage includes all four shared-renderer template variants, shortcode/block renderer parity, LTR/RTL root direction, keyboard tab navigation, accessible status/error announcements, responsive CSS, and a browser test that injects Persian script-translation values and exercises the RTL authentication flow. Automated tests use synthetic values and mocked REST responses; they do not send SMS or contact a provider.
