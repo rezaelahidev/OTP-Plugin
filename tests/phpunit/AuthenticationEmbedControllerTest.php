@@ -36,8 +36,8 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertFileExists( $plugin_directory . 'blocks/authentication/block.json' );
 		$block_metadata = json_decode( (string) file_get_contents( $plugin_directory . 'blocks/authentication/block.json' ), true );
 		$this->assertIsArray( $block_metadata );
-		$this->assertContains( 'file:../../assets/fonts.css', $block_metadata['style'] );
-		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['style'] );
+		$this->assertContains( 'file:../../assets/fonts.css', $block_metadata['editorStyle'] );
+		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['editorStyle'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
 		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
