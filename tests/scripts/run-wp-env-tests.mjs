@@ -100,6 +100,15 @@ try {
 		'if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "The OTP plugin is active but its authentication shortcode was not registered.\\n" ); exit( 1 ); } echo "Authentication shortcode is registered.\\n";',
 	] );
 
+	console.log( '\n[wp-env] Verifying plugin activation and shortcode registration in the actual web-server container.' );
+	await wpEnv( [
+		'run',
+		'wordpress',
+		'php',
+		'-r',
+		'require "/var/www/html/wp-load.php"; $plugin = "melipayamak-otp/otp-plugin.php"; $active = (array) get_option( "active_plugins", array() ); if ( ! in_array( $plugin, $active, true ) ) { fwrite( STDERR, "The web-server WordPress database does not list the OTP plugin as active. Active plugins: " . implode( ", ", $active ) . "\\n" ); exit( 1 ); } if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "The web-server WordPress runtime did not register melipayamak_otp_auth.\\n" ); exit( 1 ); } echo "Web-server runtime has the OTP plugin active and the authentication shortcode registered.\\n";',
+	] );
+
 	console.log( '\n[wp-env] Running isolated unit and real WordPress integration tests.' );
 	await pluginCommand( 'composer', [ 'phpunit' ] );
 
