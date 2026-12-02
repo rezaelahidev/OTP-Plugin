@@ -67,7 +67,8 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 | Attribute | Accepted values | Purpose |
 |---|---|---|
 | `template` | `basic`, `digikala`, `snapp`, `tapsi` | Override the site-wide template |
-| `registration_visibility` | `show`, `hide` | Hide registration for this instance; `show` respects the site-wide enable/disable policy |\n| `logo_visibility` | `show`, `hide` | Override site logo visibility; omit to inherit |
+| `registration_visibility` | `show`, `hide` | Hide registration for this instance; `show` respects the site-wide enable/disable policy |
+| `logo_visibility` | `show`, `hide` | Override site logo visibility; omit to inherit |
 | `logo_id` | Positive attachment ID | Use an instance-specific image logo |
 | `copyright_visibility` | `show`, `hide` | Override site copyright visibility; omit to inherit |
 | `copyright_text` | Plain text, max 250 chars | Override site copyright text |
