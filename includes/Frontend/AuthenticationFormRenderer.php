@@ -157,7 +157,9 @@ final class AuthenticationFormRenderer {
 			}
 		}
 
-		$logo_id = isset( $styles['logo_attachment_id'] ) ? max( 0, (int) $styles['logo_attachment_id'] ) : 0;
+		$logo_id = isset( $styles['logo_attachment_id'] )
+			? max( 0, (int) $styles['logo_attachment_id'] )
+			: 0;
 		if ( isset( $attributes['logo_id'] ) && is_numeric( $attributes['logo_id'] ) && (int) $attributes['logo_id'] > 0 ) {
 			$logo_id = max( 0, (int) $attributes['logo_id'] );
 		}
@@ -180,18 +182,35 @@ final class AuthenticationFormRenderer {
 			'font_size'        => 16,
 			'alignment'        => 'center',
 		);
-		$values = array();
+		$values   = array();
+
 		foreach ( array( 'background_color', 'text_color', 'accent_color', 'border_color' ) as $key ) {
 			$values[ $key ] = isset( $attributes[ $key ] ) && is_string( $attributes[ $key ] )
 				? $this->sanitize_color( $attributes[ $key ] )
 				: '';
 		}
-		foreach ( array( 'border_radius' => array( 0, 40 ), 'content_width' => array( 280, 1000 ), 'spacing' => array( 8, 48 ), 'font_size' => array( 12, 24 ) ) as $key => $range ) {
-			$value = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] ) ? (int) $attributes[ $key ] : $defaults[ $key ];
-			$values[ $key ] = ( 'content_width' === $key && 0 === $value ) || ( 'border_radius' === $key && -1 === $value ) ? $value : min( $range[1], max( $range[0], $value ) );
+
+		$ranges = array(
+			'border_radius' => array( 0, 40 ),
+			'content_width' => array( 280, 1000 ),
+			'spacing'       => array( 8, 48 ),
+			'font_size'     => array( 12, 24 ),
+		);
+		foreach ( $ranges as $key => $range ) {
+			$value          = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
+				? (int) $attributes[ $key ]
+				: $defaults[ $key ];
+			$values[ $key ] = ( 'content_width' === $key && 0 === $value ) || ( 'border_radius' === $key && -1 === $value )
+				? $value
+				: min( $range[1], max( $range[0], $value ) );
 		}
-		$alignment = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] ) ? $attributes['alignment'] : '';
-		$values['alignment'] = in_array( $alignment, array( 'left', 'center', 'right' ), true ) ? $alignment : $defaults['alignment'];
+
+		$alignment           = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] )
+			? $attributes['alignment']
+			: '';
+		$values['alignment'] = in_array( $alignment, array( 'left', 'center', 'right' ), true )
+			? $alignment
+			: $defaults['alignment'];
 
 		return array_merge(
 			$values,
@@ -211,7 +230,11 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	private function sanitize_color( string $color ): string {
-		return preg_match( '/^#(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $color ) ? strtolower( $color ) : '';
+		if ( ! preg_match( '/^#(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $color ) ) {
+			return '';
+		}
+
+		return strtolower( $color );
 	}
 
 	/**
@@ -222,21 +245,23 @@ final class AuthenticationFormRenderer {
 	 */
 	private function build_inline_style( array $presentation ): string {
 		$properties = array(
-			'--mp-otp-bg'         => $presentation['background_color'],
-			'--mp-otp-text'       => $presentation['text_color'],
-			'--mp-otp-accent'     => $presentation['accent_color'],
-			'--mp-otp-border'     => $presentation['border_color'],
-			'--mp-otp-radius'     => $presentation['border_radius'] >= 0 ? $presentation['border_radius'] . 'px' : '',
-			'--mp-otp-width'      => $presentation['content_width'] > 0 ? $presentation['content_width'] . 'px' : '',
-			'--mp-otp-spacing'    => $presentation['spacing'] . 'px',
-			'--mp-otp-font-size'  => $presentation['font_size'] . 'px',
+			'--mp-otp-bg'        => $presentation['background_color'],
+			'--mp-otp-text'      => $presentation['text_color'],
+			'--mp-otp-accent'    => $presentation['accent_color'],
+			'--mp-otp-border'    => $presentation['border_color'],
+			'--mp-otp-radius'    => $presentation['border_radius'] >= 0 ? $presentation['border_radius'] . 'px' : '',
+			'--mp-otp-width'     => $presentation['content_width'] > 0 ? $presentation['content_width'] . 'px' : '',
+			'--mp-otp-spacing'   => $presentation['spacing'] . 'px',
+			'--mp-otp-font-size' => $presentation['font_size'] . 'px',
 		);
 		$declarations = array();
+
 		foreach ( $properties as $property => $value ) {
 			if ( '' !== (string) $value ) {
 				$declarations[] = $property . ':' . $value;
 			}
 		}
+
 		return implode( ';', $declarations );
 	}
 
