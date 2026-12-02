@@ -35,7 +35,8 @@ function run( command, args, options = {} ) {
 			}
 
 			reject(
-					`${command} ${args.join( ' ' )} exited with code ${code ?? 'unknown'}.`,
+				new Error(
+					`${command} ${args.join( ' ' )} exited with code ${code ?? 'unknown'}.`
 				)
 			);
 		} );
