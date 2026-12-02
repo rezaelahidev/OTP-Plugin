@@ -1,34 +1,96 @@
-# M11.8 — Gutenberg block and shortcode integration
+# M11.8 — Customizable Gutenberg block and advanced shortcode
 
 ## Public embedding interfaces
 
-- Dynamic Gutenberg block: `melipayamak-otp/authentication`, displayed as **MeliPayamak Login/Register**.
+- Dynamic Gutenberg block: `melipayamak-otp/authentication`.
 - Shortcode: `[melipayamak_otp_auth]`.
-- Optional presentation override: `template="basic|digikala|snapp|tapsi"`.
+- Both entry points delegate to the same `AuthenticationFormRenderer`. Form markup, REST calls, field validation, authentication policy, and message delivery are never duplicated.
 
-Both entry points delegate to the same `AuthenticationFormRenderer`. They do not duplicate form markup, REST calls, field validation, authentication policy, or message delivery behavior.
+## Configuration precedence
 
-## Presentation-only attributes
+1. An explicitly supplied block attribute or shortcode attribute overrides the corresponding site-wide presentation setting.
+2. An omitted or inherited embed value uses the value configured in the OTP plugin administration panel.
+3. Plugin defaults are used only when neither an embed override nor a saved site-wide value exists.
 
-The only supported block and shortcode attribute is `template`. It is allowlisted to the four registered templates. An empty value uses the saved site-wide template; an invalid value is ignored and falls back to the saved setting.
+The plugin administration panel remains authoritative for authentication and security policy. Embed attributes cannot enable registration when the site has disabled it, change verification policy, alter the default role, modify custom registration fields, adjust OTP lifetime/resend/rate limits, change REST endpoints, or access provider credentials.
 
-The embed interfaces cannot override registration enablement, verification mode, default role, custom fields, rate limits, REST endpoints, or credential settings. Server-side settings and authentication services remain authoritative.
+The embed customization is presentation-only: it may override template selection, branding visibility and text, a per-instance logo, colors, radius, width, spacing, font size, and alignment.
 
-## Gutenberg editor behavior
+## Gutenberg React editor
 
-The block is registered from `blocks/authentication/block.json` as a dynamic block. Its editor script exposes a template selector and a server-side rendered preview. If the editor preview dependency is unavailable, the block displays a concise fallback message and remains saveable as a dynamic block.
+The block editor is implemented as a WordPress React component using `wp.element` and Gutenberg components. Inspector controls are split across the native **Settings** and **Styles** tabs.
+
+### Settings tab
+
+- Template: inherit, Basic, Digikala-inspired, Snapp-inspired, or Tapsi-inspired.
+- Logo visibility: inherit, show, or hide.
+- Optional instance-specific logo selected from the Media Library.
+- Copyright visibility: inherit, show, or hide.
+- Optional instance-specific copyright text (maximum 250 characters).
+
+### Styles tab
+
+- Background, text, accent/button, and border colors.
+- Border radius (0–40 px).
+- Form width (site/template width or 280–1000 px).
+- Field spacing (8–48 px).
+- Base font size (12–24 px).
+- Left, center, or right alignment.
+
+The editor uses server-side rendering for a preview of the same output used on the frontend. The block remains dynamic and does not save generated HTML.
+
+## Advanced shortcode attributes
+
+All attributes are optional. If omitted, the saved site-wide value or template default is used.
+
+```text
+[melipayamak_otp_auth
+  template="snapp"
+  logo_visibility="show"
+  logo_id="123"
+  copyright_visibility="show"
+  copyright_text="Powered by Example"
+  background_color="#f8fafc"
+  text_color="#202833"
+  accent_color="#1769aa"
+  border_color="#d7dce2"
+  border_radius="16"
+  content_width="640"
+  spacing="20"
+  font_size="16"
+  alignment="center"
+]
+```
+
+| Attribute | Accepted values | Purpose |
+|---|---|---|
+| `template` | `basic`, `digikala`, `snapp`, `tapsi` | Override the site-wide template |
+| `logo_visibility` | `show`, `hide` | Override site logo visibility; omit to inherit |
+| `logo_id` | Positive attachment ID | Use an instance-specific image logo |
+| `copyright_visibility` | `show`, `hide` | Override site copyright visibility; omit to inherit |
+| `copyright_text` | Plain text, max 250 chars | Override site copyright text |
+| `background_color` | Hex color, e.g. `#f8fafc` | Form background |
+| `text_color` | Hex color | Form text |
+| `accent_color` | Hex color | Buttons and active controls |
+| `border_color` | Hex color | Form and input borders |
+| `border_radius` | 0–40 | Radius in pixels |
+| `content_width` | 0 or 280–1000 | 0 inherits the template width; otherwise pixels |
+| `spacing` | 8–48 | Field gap in pixels |
+| `font_size` | 12–24 | Base font size in pixels |
+| `alignment` | `left`, `center`, `right` | Form alignment |
+
+Unknown attributes are ignored. Colors must be valid three- or six-digit hexadecimal values; numeric values are clamped to their documented ranges. Text is sanitized and escaped at output.
 
 ## Frontend assets and multiple instances
 
-Frontend CSS and JavaScript are enqueued by the shared renderer only when the block or shortcode is rendered. The editor script is loaded only by the block editor through block metadata.
-
-Every render receives a unique root ID, and all labels, headings, method selectors, phone/password/code inputs, and custom-field controls are scoped to that instance. The frontend script marks initialized roots to avoid duplicate event listeners if it is evaluated more than once. Each root maintains independent form state.
+Frontend CSS and JavaScript are enqueued only when a form is rendered. CSS custom properties are scoped to each form root, so styling one block or shortcode instance does not affect another. Every render receives a unique root ID, and each root maintains independent form state.
 
 ## Security and compatibility
 
-- Block and shortcode attributes are presentation-only and server-allowlisted.
-- All authentication requests still use the M11.4 REST/service contract.
-- Custom fields remain registration-only and server-validated.
-- No credentials or OTP values are embedded in block attributes or saved post content.
-- No provider API requests or SMS messages are sent by this integration.
-- If the block API is unavailable, block registration exits safely; the shortcode remains separately registered when shortcode support is available.
+- Block and shortcode attributes are allowlisted and normalized server-side.
+- The same renderer handles both embedding interfaces.
+- Custom fields remain controlled by the admin settings and server validation.
+- Authentication policy remains controlled by the admin settings and authentication services.
+- No credentials or OTP values are embedded in saved block attributes or shortcode content.
+- No provider API requests or SMS messages are sent by the embed integration.
+- If the block API is unavailable, block registration exits safely; shortcode registration remains independent.
