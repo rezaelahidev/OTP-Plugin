@@ -13,7 +13,8 @@
 
 	const el = wp.element.createElement;
 	const Fragment = wp.element.Fragment;
-	const { InspectorControls } = wp.blockEditor;
+	const { InspectorControls, MediaUpload, MediaUploadCheck } =
+		wp.blockEditor;
 	const {
 		PanelBody,
 		SelectControl,
@@ -22,22 +23,26 @@
 		ColorPalette,
 		Button,
 	} = wp.components;
-	const { MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const ServerSideRender = wp.serverSideRender;
 	const { __ } = wp.i18n;
 
 	const templateOptions = [
 		{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
 		{ label: __( 'Basic', 'melipayamak-otp' ), value: 'basic' },
-		{ label: __( 'Digikala-inspired', 'melipayamak-otp' ), value: 'digikala' },
+		{
+			label: __( 'Digikala-inspired', 'melipayamak-otp' ),
+			value: 'digikala',
+		},
 		{ label: __( 'Snapp-inspired', 'melipayamak-otp' ), value: 'snapp' },
 		{ label: __( 'Tapsi-inspired', 'melipayamak-otp' ), value: 'tapsi' },
 	];
+
 	const visibilityOptions = [
 		{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
 		{ label: __( 'Show', 'melipayamak-otp' ), value: 'show' },
 		{ label: __( 'Hide', 'melipayamak-otp' ), value: 'hide' },
 	];
+
 	const palette = [
 		{ name: __( 'Blue', 'melipayamak-otp' ), color: '#1769aa' },
 		{ name: __( 'Red', 'melipayamak-otp' ), color: '#e5322a' },
@@ -58,7 +63,9 @@
 	 */
 	function AuthenticationBlockEdit( props ) {
 		const attributes = props.attributes;
-		const set = ( key, value ) => props.setAttributes( { [ key ]: value } );
+		const set = ( key, value ) =>
+			props.setAttributes( { [ key ]: value } );
+
 		const preview = ServerSideRender
 			? el( ServerSideRender, {
 					block: 'melipayamak-otp/authentication',
@@ -84,14 +91,20 @@
 				},
 				el( SelectControl, {
 					label: __( 'Template', 'melipayamak-otp' ),
-					help: __( 'Choose a template or inherit the site-wide template.', 'melipayamak-otp' ),
+					help: __(
+						'Choose a template or inherit the site-wide template.',
+						'melipayamak-otp'
+					),
 					value: attributes.template || '',
 					options: templateOptions,
 					onChange: ( value ) => set( 'template', value ),
 				} ),
 				el( SelectControl, {
 					label: __( 'Logo visibility', 'melipayamak-otp' ),
-					help: __( 'Override the logo visibility configured in plugin settings.', 'melipayamak-otp' ),
+					help: __(
+						'Override the logo visibility configured in plugin settings.',
+						'melipayamak-otp'
+					),
 					value: attributes.logo_visibility || '',
 					options: visibilityOptions,
 					onChange: ( value ) => set( 'logo_visibility', value ),
@@ -100,37 +113,52 @@
 					? el(
 							MediaUploadCheck,
 							{},
-						el( MediaUpload, {
+							el( MediaUpload, {
 								allowedTypes: [ 'image' ],
 								value: attributes.logo_id || 0,
-							render: ( media ) =>
-								el(
-									Button,
-									{
-										variant: 'secondary',
-										onClick: media.open,
-									},
-									attributes.logo_id
-										? __( 'Replace instance logo', 'melipayamak-otp' )
-										: __( 'Choose instance logo', 'melipayamak-otp' )
-								),
-								onSelect: ( image ) => set( 'logo_id', image ? image.id : 0 ),
+								render: ( media ) =>
+									el(
+										Button,
+										{
+											variant: 'secondary',
+											onClick: media.open,
+										},
+										attributes.logo_id
+											? __(
+												'Replace instance logo',
+												'melipayamak-otp'
+											  )
+											: __(
+												'Choose instance logo',
+												'melipayamak-otp'
+											  )
+									),
+								onSelect: ( image ) =>
+									set( 'logo_id', image ? image.id : 0 ),
 							} )
 						)
 					: null,
 				el( SelectControl, {
 					label: __( 'Copyright visibility', 'melipayamak-otp' ),
-					help: __( 'Override the copyright visibility configured in plugin settings.', 'melipayamak-otp' ),
+					help: __(
+						'Override the copyright visibility configured in plugin settings.',
+						'melipayamak-otp'
+					),
 					value: attributes.copyright_visibility || '',
 					options: visibilityOptions,
-					onChange: ( value ) => set( 'copyright_visibility', value ),
+					onChange: ( value ) =>
+						set( 'copyright_visibility', value ),
 				} ),
 				el( TextControl, {
 					label: __( 'Instance copyright text', 'melipayamak-otp' ),
-					help: __( 'Leave empty to use the site-wide copyright text.', 'melipayamak-otp' ),
+					help: __(
+						'Leave empty to use the site-wide copyright text.',
+						'melipayamak-otp'
+					),
 					value: attributes.copyright_text || '',
 					maxLength: 250,
-					onChange: ( value ) => set( 'copyright_text', value ),
+					onChange: ( value ) =>
+						set( 'copyright_text', value ),
 				} )
 			)
 		);
@@ -139,7 +167,11 @@
 			el(
 				Fragment,
 				{ key },
-				el( 'p', { className: 'components-base-control__label' }, label ),
+				el(
+					'p',
+					{ className: 'components-base-control__label' },
+					label
+				),
 				el( ColorPalette, {
 					colors: palette,
 					value: attributes[ key ] || undefined,
@@ -147,7 +179,11 @@
 					onChange: ( value ) => set( key, value || '' ),
 				} ),
 				help
-					? el( 'p', { className: 'components-base-control__help' }, help )
+					? el(
+							'p',
+							{ className: 'components-base-control__help' },
+							help
+						)
 					: null
 			);
 
@@ -163,22 +199,43 @@
 				colorControl(
 					'background_color',
 					__( 'Background color', 'melipayamak-otp' ),
-					__( 'Leave empty to keep the theme or template background.', 'melipayamak-otp' )
+					__(
+						'Leave empty to keep the theme or template background.',
+						'melipayamak-otp'
+					)
 				),
-				colorControl( 'text_color', __( 'Text color', 'melipayamak-otp' ) ),
-				colorControl( 'accent_color', __( 'Accent and button color', 'melipayamak-otp' ) ),
-				colorControl( 'border_color', __( 'Field and border color', 'melipayamak-otp' ) ),
+				colorControl(
+					'text_color',
+					__( 'Text color', 'melipayamak-otp' )
+				),
+				colorControl(
+					'accent_color',
+					__( 'Accent and button color', 'melipayamak-otp' )
+				),
+				colorControl(
+					'border_color',
+					__( 'Field and border color', 'melipayamak-otp' )
+				),
 				el( RangeControl, {
 					label: __( 'Border radius', 'melipayamak-otp' ),
-					help: __( 'When unchanged, the selected template keeps its own radius.', 'melipayamak-otp' ),
-					value: attributes.border_radius < 0 ? 12 : attributes.border_radius,
+					help: __(
+						'When unchanged, the selected template keeps its own radius.',
+						'melipayamak-otp'
+					),
+					value:
+						attributes.border_radius < 0
+							? 12
+							: attributes.border_radius,
 					min: 0,
 					max: 40,
 					onChange: ( value ) => set( 'border_radius', value ),
 				} ),
 				el( RangeControl, {
 					label: __( 'Form width', 'melipayamak-otp' ),
-					help: __( 'Set to zero to use the template width.', 'melipayamak-otp' ),
+					help: __(
+						'Set to zero to use the template width.',
+						'melipayamak-otp'
+					),
 					value: attributes.content_width,
 					min: 0,
 					max: 1000,
