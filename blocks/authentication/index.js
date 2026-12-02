@@ -149,6 +149,16 @@
 							} )
 						)
 					: null,
+				attributes.logo_id
+					? el(
+							Button,
+							{
+								variant: 'tertiary',
+								onClick: () => set( 'logo_id', 0 ),
+							},
+							__( 'Use site logo', 'melipayamak-otp' )
+						)
+					: null,
 				el( SelectControl, {
 					label: __( 'Copyright visibility', 'melipayamak-otp' ),
 					help: __(
@@ -241,7 +251,15 @@
 					max: 40,
 					onChange: ( value ) => set( 'border_radius', value ),
 				} ),
-				el( RangeControl, {
+				el(
+					Button,
+					{
+						variant: 'tertiary',
+						onClick: () => set( 'border_radius', -1 ),
+					},
+					__( 'Use template default radius', 'melipayamak-otp' )
+				),
+			 tel( RangeControl, {
 					label: __( 'Form width', 'melipayamak-otp' ),
 					help: __(
 						'Set to zero to use the template width.',
