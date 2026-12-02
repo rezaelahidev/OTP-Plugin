@@ -86,6 +86,10 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 
 Unknown attributes are ignored. Colors must be valid three- or six-digit hexadecimal values; numeric values are clamped to their documented ranges. Text is sanitized and escaped at output.
 
+## Documentation maintenance
+
+Any implementation change to configuration precedence, inheritance sentinels, accepted ranges, editor reset behavior, or responsive rendering must update this specification and the README in the same pull request. Regenerate the POT, Persian PO/MO, and source-hashed Jed JSON catalog whenever the block's translatable source strings change.
+
 ## Frontend assets and multiple instances
 
 Frontend CSS and JavaScript are enqueued only when a form is rendered. CSS custom properties are scoped to each form root, so styling one block or shortcode instance does not affect another. Form width is applied as an explicit width with `max-width: 100%`, preventing configured desktop widths from overflowing narrow containers. Every render receives a unique root ID, and each root maintains independent form state.
