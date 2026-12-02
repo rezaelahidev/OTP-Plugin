@@ -23,7 +23,7 @@ function renderForm(
 			  purpose +
 			  '">Password</label><input id="otp-password-' +
 			  purpose +
-			  '" name="password" type="password" ' +
+			  '" name="password" type="password" dir="ltr" ' +
 			  ( mode === 'password' ? 'required' : '' ) +
 			  '></div>'
 			: '';
@@ -40,7 +40,7 @@ function renderForm(
 		'">' +
 		'<label for="otp-phone-' +
 		purpose +
-		'">Phone</label><input id="otp-phone-' +
+		'">Phone</label><input dir="ltr" id="otp-phone-' +
 		purpose +
 		'" name="phone" required>' +
 		'<input type="hidden" name="challenge_id" value="">' +
@@ -48,7 +48,7 @@ function renderForm(
 		registrationFields +
 		'<div data-otp-step hidden><label for="otp-code-' +
 		purpose +
-		'">Verification code</label><input id="otp-code-' +
+		'">Verification code</label><input dir="ltr" id="otp-code-' +
 		purpose +
 		'" name="code"></div>' +
 		'<div data-auth-message role="status" aria-live="polite" tabindex="-1"></div>' +
@@ -392,4 +392,44 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 		phone: '09123456789',
 		password: 'a-long-password-value',
 	} );
+} );
+
+
+test( 'uses Persian localized frontend messages while keeping mixed-direction values readable in RTL', async ( {
+	page,
+} ) => {
+	await page.addInitScript( () => {
+		( window as Window & { melipayamakOtpAuth?: Record< string, string > } ).melipayamakOtpAuth = {
+			otp_prompt: 'کد تأیید ارسال‌شده به شماره تلفن خود را وارد کنید.',
+			resend_in: 'ارسال مجدد در',
+			seconds: 'ثانیه',
+		};
+	} );
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'persian-challenge',
+				resend_after: 30,
+			} ),
+		} )
+	);
+
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { customFields: true, mode: 'both', dir: 'rtl' } )
+	);
+	const phone = page.getByLabel( 'Phone' );
+	await phone.fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'Continue' } ).click();
+
+	await expect( page.locator( '#otp-auth' ) ).toHaveAttribute( 'dir', 'rtl' );
+	await expect( phone ).toHaveAttribute( 'dir', 'ltr' );
+	await expect( page.getByLabel( 'Password' ) ).toHaveAttribute( 'dir', 'ltr' );
+	await expect( page.getByLabel( 'Verification code' ) ).toHaveAttribute( 'dir', 'ltr' );
+	await expect( page.locator( '[data-auth-message]' ) ).toContainText(
+		'کد تأیید ارسال‌شده'
+	);
 } );
