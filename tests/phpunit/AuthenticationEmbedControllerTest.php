@@ -39,6 +39,7 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertContains( 'file:../../assets/fonts.css', $block_metadata['editorStyle'] );
 		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['editorStyle'] );
 		$this->assertArrayHasKey( 'background_color', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'registration_visibility', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'logo_visibility', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'copyright_text', $block_metadata['attributes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
