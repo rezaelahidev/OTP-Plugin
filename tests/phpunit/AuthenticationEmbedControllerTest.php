@@ -60,8 +60,8 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 			dirname( __DIR__, 2 )
 		);
 		$controller->register_shortcode();
-		$shortcode = $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'];
-		$html      = call_user_func(
+		$shortcode  = $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'];
+		$html       = call_user_func(
 			$shortcode,
 			array(
 				'template'             => 'tapsi',
