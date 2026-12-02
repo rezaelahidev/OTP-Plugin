@@ -70,11 +70,12 @@ Run from the plugin root with WP-CLI (including its bundled i18n commands), gett
 
 ```sh
 # 1. Extract the source template from plugin-owned runtime source.
+npm run build
 wp i18n make-pot . languages/melipayamak-otp.pot \
   --slug=melipayamak-otp \
   --domain=melipayamak-otp \
-  --include=otp-plugin.php,includes,src,assets/js,blocks \
-  --exclude=vendor,node_modules,build,tests
+  --include=otp-plugin.php,includes,build,assets/js,blocks \
+  --exclude=vendor,node_modules,tests
 
 # 2. Review the POT diff before updating any translator-owned catalog.
 # Only after review, merge newly discovered source messages into the PO:
@@ -88,10 +89,8 @@ wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_
 # 5. Generate WordPress Jed JSON catalogs without purging messages from PO.
 wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp --no-purge
 
-# 6. Run WordPress's source-string audit.
-wp i18n audit . --slug=melipayamak-otp --domain=melipayamak-otp \
-  --include=otp-plugin.php,includes,src,assets/js,blocks \
-  --exclude=vendor,node_modules,build,tests
+# 6. Validate the PO catalog's syntax and printf-style placeholders.
+msgfmt --check --check-format -o /dev/null languages/melipayamak-otp-fa_IR.po
 ```
 
 **Safety:** Step 2 is intentionally manual and review-gated. Do not wire `update-po` into a destructive automatic build. The pipeline must preserve existing Persian translations and make catalog changes reviewable.
