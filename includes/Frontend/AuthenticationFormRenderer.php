@@ -80,15 +80,15 @@ final class AuthenticationFormRenderer {
 				)
 			)
 			: '';
-		$logo_html = is_string( $logo_html ) ? $logo_html : '';
+		$logo_html      = is_string( $logo_html ) ? $logo_html : '';
 		$copyright_text = $presentation['copyright_text'];
 		if ( 'Powered by MeliPayamak' === $copyright_text || 'قدرت‌گرفته از ملی پیامک' === $copyright_text ) {
 			$copyright_text = __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
 		}
-		$instance_id            = function_exists( 'wp_unique_id' )
+		$instance_id             = function_exists( 'wp_unique_id' )
 			? wp_unique_id( 'mp-otp-auth-' )
 			: 'mp-otp-auth-' . ( ++self::$instance_counter );
-		$login_heading_id       = 'mp-otp-login-heading-' . $instance_id;
+		$login_heading_id        = 'mp-otp-login-heading-' . $instance_id;
 		$registration_heading_id = 'mp-otp-registration-heading-' . $instance_id;
 
 		ob_start();
