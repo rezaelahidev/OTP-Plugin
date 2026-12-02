@@ -97,6 +97,10 @@ msgcmp /tmp/melipayamak-otp-current.po /tmp/melipayamak-otp-audit.pot
 
 # 7. Validate the PO catalog's syntax and printf-style placeholders.
 msgfmt --check --check-format -o /dev/null languages/melipayamak-otp-fa_IR.po
+
+# 8. Verify the committed MO catalog can be decoded and matches the PO entries.
+msgunfmt languages/melipayamak-otp-fa_IR.mo -o /tmp/melipayamak-otp-from-mo.po
+msgcmp /tmp/melipayamak-otp-from-mo.po languages/melipayamak-otp-fa_IR.po
 ```
 
 **Safety:** Step 2 is intentionally manual and review-gated. Do not wire `update-po` into a destructive automatic build. The pipeline must preserve existing Persian translations and make catalog changes reviewable.
