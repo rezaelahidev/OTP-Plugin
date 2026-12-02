@@ -83,6 +83,15 @@
         "center",
         "right"
       ]
+    },
+    "registration_visibility": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "show",
+        "hide"
+      ]
     }
   },
   "supports": {
