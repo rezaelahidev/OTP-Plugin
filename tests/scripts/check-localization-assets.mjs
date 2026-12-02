@@ -123,7 +123,6 @@ try {
 			'languages/melipayamak-otp-fa_IR.po',
 			generatedDirectory,
 			'--domain=melipayamak-otp',
-			'--no-purge',
 		],
 		{ cwd: root, encoding: 'utf8' }
 	);
