@@ -421,14 +421,15 @@ test( 'uses Persian localized frontend messages while keeping mixed-direction va
 		page,
 		createMarkup( { customFields: true, mode: 'both', dir: 'rtl' } )
 	);
-	const phone = page.getByLabel( 'Phone' );
+	const loginPanel = page.locator( '[data-auth-panel="login"]' );
+	const phone = loginPanel.getByLabel( 'Phone' );
 	await phone.fill( '09123456789' );
 	await page.getByRole( 'button', { name: 'Continue' } ).click();
 
 	await expect( page.locator( '#otp-auth' ) ).toHaveAttribute( 'dir', 'rtl' );
 	await expect( phone ).toHaveAttribute( 'dir', 'ltr' );
-	await expect( page.getByLabel( 'Password' ) ).toHaveAttribute( 'dir', 'ltr' );
-	await expect( page.getByLabel( 'Verification code' ) ).toHaveAttribute( 'dir', 'ltr' );
+	await expect( loginPanel.getByLabel( 'Password' ) ).toHaveAttribute( 'dir', 'ltr' );
+	await expect( loginPanel.getByLabel( 'Verification code' ) ).toHaveAttribute( 'dir', 'ltr' );
 	await expect( page.locator( '[data-auth-message]' ) ).toContainText(
 		'کد تأیید ارسال‌شده'
 	);
