@@ -696,6 +696,105 @@
       ],
       "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses.": [
         "برای ذخیره یا پاک‌کردن اطلاعات ورود از HTTPS استفاده کنید. برای توسعه محلی، نوع محیط وردپرس را روی local تنظیم کنید یا میزبان سایت را طوری پیکربندی کنید که فقط به localhost یا نشانی‌های loopback ترجمه شود."
+      ],
+      "Username / Password / API key": [
+        "نام کاربری / گذرواژه / کلید API"
+      ],
+      "Authentication behavior": [
+        "رفتار احراز هویت"
+      ],
+      "Verification method": [
+        "روش تأیید هویت"
+      ],
+      "The server enforces this mode for every authentication request.": [
+        "سرور این حالت را برای همه درخواست‌های احراز هویت اعمال می‌کند."
+      ],
+      "OTP only": [
+        "فقط رمز یک‌بارمصرف"
+      ],
+      "Password only": [
+        "فقط گذرواژه"
+      ],
+      "Allow OTP or password": [
+        "امکان استفاده از رمز یک‌بارمصرف یا گذرواژه"
+      ],
+      "Enable new account registration": [
+        "فعال‌کردن ثبت‌نام حساب کاربری جدید"
+      ],
+      "Disabling registration leaves existing-account login available and prevents new account creation.": [
+        "با غیرفعال‌کردن ثبت‌نام، ورود کاربران فعلی همچنان امکان‌پذیر است و ایجاد حساب جدید انجام نمی‌شود."
+      ],
+      "Authentication template": [
+        "قالب احراز هویت"
+      ],
+      "Basic": [
+        "پایه"
+      ],
+      "Digikala-inspired": [
+        "با الهام از دیجی‌کالا"
+      ],
+      "Snapp-inspired": [
+        "با الهام از اسنپ"
+      ],
+      "Tapsi-inspired": [
+        "با الهام از تپسی"
+      ],
+      "Applied to the shared frontend authentication forms.": [
+        "این قالب در فرم‌های مشترک احراز هویت بخش کاربری اعمال می‌شود."
+      ],
+      "Choose an image from this site's WordPress Media Library. The saved value is an attachment ID, not an arbitrary URL.": [
+        "تصویری را از کتابخانه رسانه وردپرس این سایت انتخاب کنید. مقدار ذخیره‌شده شناسه پیوست است، نه یک نشانی دلخواه."
+      ],
+      "Logo image": [
+        "تصویر نشان"
+      ],
+      "Copyright text": [
+        "متن حق نشر"
+      ],
+      "Plain text only. HTML is not accepted.": [
+        "فقط متن ساده مجاز است. کد HTML پذیرفته نمی‌شود."
+      ],
+      "Operational logging": [
+        "ثبت رویدادهای عملیاتی"
+      ],
+      "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.": [
+        "ثبت رویدادهای عملیاتی محلی را فقط با فیلدهای مجاز فعال می‌کند. شماره تلفن، رمزهای یک‌بارمصرف، گذرواژه‌ها، اطلاعات ورود، توکن‌ها و نشانی‌ها هرگز ثبت نمی‌شوند و گزارش‌دهی از راه دور فعال نخواهد شد."
+      ],
+      "Enable privacy-safe operational logs": [
+        "فعال‌کردن گزارش‌های عملیاتی با رعایت حریم خصوصی"
+      ],
+      "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.": [
+        "فیلدهای سفارشی فقط در فرم‌های ثبت‌نام نمایش داده می‌شوند و توسط سرویس احراز هویت اعتبارسنجی می‌شوند. این فیلدها در فرم ورود نمایش داده نمی‌شوند."
+      ],
+      "Choose one of the available authentication templates.": [
+        "یکی از قالب‌های احراز هویت موجود را انتخاب کنید."
+      ],
+      "Choose a valid image from the media library.": [
+        "یک تصویر معتبر از کتابخانه رسانه انتخاب کنید."
+      ],
+      "Keep copyright text within 250 characters.": [
+        "متن حق نشر باید حداکثر ۲۵۰ نویسه باشد."
+      ],
+      "Select a logo": [
+        "انتخاب نشان"
+      ],
+      "Use this image": [
+        "استفاده از این تصویر"
+      ],
+      "Selected image attachment": [
+        "تصویر پیوست‌شده انتخاب‌شده"
+      ],
+      "No logo selected. The default MeliPayamak wordmark will be used.": [
+        "هیچ نشانی انتخاب نشده است. از نشان نوشتاری پیش‌فرض ملی پیامک استفاده خواهد شد."
+      ],
+      "Change image": [
+        "تغییر تصویر"
+      ],
+      "Choose image": [
+        "انتخاب تصویر"
+      ],
+      "Remove image": [
+        "حذف تصویر"
       ]
     }
   }

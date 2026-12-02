@@ -693,3 +693,102 @@ msgstr "نمی‌توان یک نمایه را در همان درخواست هم
 
 msgid "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses."
 msgstr "برای ذخیره یا پاک‌کردن اطلاعات ورود از HTTPS استفاده کنید. برای توسعه محلی، نوع محیط وردپرس را روی local تنظیم کنید یا میزبان سایت را طوری پیکربندی کنید که فقط به localhost یا نشانی‌های loopback ترجمه شود."
+
+msgid "Username / Password / API key"
+msgstr "نام کاربری / گذرواژه / کلید API"
+
+msgid "Authentication behavior"
+msgstr "رفتار احراز هویت"
+
+msgid "Verification method"
+msgstr "روش تأیید هویت"
+
+msgid "The server enforces this mode for every authentication request."
+msgstr "سرور این حالت را برای همه درخواست‌های احراز هویت اعمال می‌کند."
+
+msgid "OTP only"
+msgstr "فقط رمز یک‌بارمصرف"
+
+msgid "Password only"
+msgstr "فقط گذرواژه"
+
+msgid "Allow OTP or password"
+msgstr "امکان استفاده از رمز یک‌بارمصرف یا گذرواژه"
+
+msgid "Enable new account registration"
+msgstr "فعال‌کردن ثبت‌نام حساب کاربری جدید"
+
+msgid "Disabling registration leaves existing-account login available and prevents new account creation."
+msgstr "با غیرفعال‌کردن ثبت‌نام، ورود کاربران فعلی همچنان امکان‌پذیر است و ایجاد حساب جدید انجام نمی‌شود."
+
+msgid "Authentication template"
+msgstr "قالب احراز هویت"
+
+msgid "Basic"
+msgstr "پایه"
+
+msgid "Digikala-inspired"
+msgstr "با الهام از دیجی‌کالا"
+
+msgid "Snapp-inspired"
+msgstr "با الهام از اسنپ"
+
+msgid "Tapsi-inspired"
+msgstr "با الهام از تپسی"
+
+msgid "Applied to the shared frontend authentication forms."
+msgstr "این قالب در فرم‌های مشترک احراز هویت بخش کاربری اعمال می‌شود."
+
+msgid "Choose an image from this site's WordPress Media Library. The saved value is an attachment ID, not an arbitrary URL."
+msgstr "تصویری را از کتابخانه رسانه وردپرس این سایت انتخاب کنید. مقدار ذخیره‌شده شناسه پیوست است، نه یک نشانی دلخواه."
+
+msgid "Logo image"
+msgstr "تصویر نشان"
+
+msgid "Copyright text"
+msgstr "متن حق نشر"
+
+msgid "Plain text only. HTML is not accepted."
+msgstr "فقط متن ساده مجاز است. کد HTML پذیرفته نمی‌شود."
+
+msgid "Operational logging"
+msgstr "ثبت رویدادهای عملیاتی"
+
+msgid "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled."
+msgstr "ثبت رویدادهای عملیاتی محلی را فقط با فیلدهای مجاز فعال می‌کند. شماره تلفن، رمزهای یک‌بارمصرف، گذرواژه‌ها، اطلاعات ورود، توکن‌ها و نشانی‌ها هرگز ثبت نمی‌شوند و گزارش‌دهی از راه دور فعال نخواهد شد."
+
+msgid "Enable privacy-safe operational logs"
+msgstr "فعال‌کردن گزارش‌های عملیاتی با رعایت حریم خصوصی"
+
+msgid "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms."
+msgstr "فیلدهای سفارشی فقط در فرم‌های ثبت‌نام نمایش داده می‌شوند و توسط سرویس احراز هویت اعتبارسنجی می‌شوند. این فیلدها در فرم ورود نمایش داده نمی‌شوند."
+
+msgid "Choose one of the available authentication templates."
+msgstr "یکی از قالب‌های احراز هویت موجود را انتخاب کنید."
+
+msgid "Choose a valid image from the media library."
+msgstr "یک تصویر معتبر از کتابخانه رسانه انتخاب کنید."
+
+msgid "Keep copyright text within 250 characters."
+msgstr "متن حق نشر باید حداکثر ۲۵۰ نویسه باشد."
+
+msgid "Select a logo"
+msgstr "انتخاب نشان"
+
+msgid "Use this image"
+msgstr "استفاده از این تصویر"
+
+msgid "Selected image attachment"
+msgstr "تصویر پیوست‌شده انتخاب‌شده"
+
+msgid "No logo selected. The default MeliPayamak wordmark will be used."
+msgstr "هیچ نشانی انتخاب نشده است. از نشان نوشتاری پیش‌فرض ملی پیامک استفاده خواهد شد."
+
+msgid "Change image"
+msgstr "تغییر تصویر"
+
+msgid "Choose image"
+msgstr "انتخاب تصویر"
+
+msgid "Remove image"
+msgstr "حذف تصویر"
