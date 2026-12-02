@@ -526,9 +526,13 @@
 				} else if ( event.key === 'End' ) {
 					nextIndex = tabs.length - 1;
 				} else if ( event.key === 'ArrowRight' ) {
-					nextIndex = ( index + ( isRtl ? -1 : 1 ) + tabs.length ) % tabs.length;
+					nextIndex =
+					( index + ( isRtl ? -1 : 1 ) + tabs.length ) %
+					tabs.length;
 				} else if ( event.key === 'ArrowLeft' ) {
-					nextIndex = ( index + ( isRtl ? 1 : -1 ) + tabs.length ) % tabs.length;
+					nextIndex =
+					( index + ( isRtl ? 1 : -1 ) + tabs.length ) %
+					tabs.length;
 				} else {
 					return;
 				}
