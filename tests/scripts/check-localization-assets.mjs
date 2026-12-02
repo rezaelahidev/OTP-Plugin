@@ -91,7 +91,7 @@ for ( const { source, file } of scriptCatalogs ) {
 	const expectedHash = createHash( 'md5' ).update( source ).digest( 'hex' );
 	const expectedFile = 'languages/melipayamak-otp-fa_IR-' + expectedHash + '.json';
 	if ( file !== expectedFile ) {
-		fail( 'unexpected script catalog filename for ' + source );
+		fail( 'unexpected script catalog filename for ' + source + ': expected ' + expectedFile + ', found ' + file );
 	}
 	const data = JSON.parse( read( file ) );
 	if (

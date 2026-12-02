@@ -588,6 +588,14 @@ msgstr ""
 msgid "Base font size"
 msgstr ""
 
+#: blocks/authentication/index.js:372
+msgid "Use site default spacing"
+msgstr ""
+
+#: blocks/authentication/index.js:387
+msgid "Use site default font size"
+msgstr ""
+
 #: build/index.js:1
 msgid "Dashboard"
 msgstr ""

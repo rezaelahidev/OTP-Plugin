@@ -327,8 +327,12 @@
 				} ),
 				el( SelectControl, {
 					label: __( 'Form alignment', 'melipayamak-otp' ),
-					value: attributes.alignment || 'center',
+					value: attributes.alignment || '',
 					options: [
+						{
+							label: __( 'Use site default', 'melipayamak-otp' ),
+							value: '',
+						},
 						{
 							label: __( 'Left', 'melipayamak-otp' ),
 							value: 'left',
@@ -356,17 +360,33 @@
 				},
 				el( RangeControl, {
 					label: __( 'Field spacing', 'melipayamak-otp' ),
-					value: attributes.spacing,
+					value: attributes.spacing || 16,
 					min: 8,
 					max: 48,
 					onChange: ( value ) => set( 'spacing', value ),
 				} ),
+				el( Button, {
+					variant: 'tertiary',
+					onClick: () => set( 'spacing', 0 ),
+					children: __(
+						'Use site default spacing',
+						'melipayamak-otp'
+					),
+				} ),
 				el( RangeControl, {
 					label: __( 'Base font size', 'melipayamak-otp' ),
-					value: attributes.font_size,
+					value: attributes.font_size || 16,
 					min: 12,
 					max: 24,
 					onChange: ( value ) => set( 'font_size', value ),
+				} ),
+				el( Button, {
+					variant: 'tertiary',
+					onClick: () => set( 'font_size', 0 ),
+					children: __(
+						'Use site default font size',
+						'melipayamak-otp'
+					),
 				} )
 			)
 		);

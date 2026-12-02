@@ -147,6 +147,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$settings['styles']['logo_enabled'] = false;
 		$settings['styles']['copyright_enabled'] = false;
 		$settings['styles']['copyright_text'] = 'Site-wide copyright';
+		$settings['styles']['accent_color'] = '#ff0000';
+		$settings['styles']['content_width'] = 800;
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$GLOBALS['otp_test_image_attachments'][91] = true;
 
@@ -177,11 +179,43 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( '--mp-otp-bg:#f8fafc', $html );
 		$this->assertStringContainsString( '--mp-otp-text:#202833', $html );
 		$this->assertStringContainsString( '--mp-otp-accent:#1769aa', $html );
+		$this->assertStringNotContainsString( '--mp-otp-accent:#ff0000', $html );
 		$this->assertStringContainsString( '--mp-otp-border:#d7dce2', $html );
 		$this->assertStringContainsString( '--mp-otp-radius:18px', $html );
 		$this->assertStringContainsString( '--mp-otp-width:620px', $html );
 		$this->assertStringContainsString( '--mp-otp-spacing:24px', $html );
 		$this->assertStringContainsString( '--mp-otp-font-size:18px', $html );
+	}
+
+	public function test_inherited_embed_values_use_site_wide_presentation_settings(): void {
+		$settings = Settings::defaults();
+		$settings['styles'] = array_merge(
+			$settings['styles'],
+			array(
+				'background_color' => '#f8fafc',
+				'text_color'       => '#202833',
+				'accent_color'     => '#1769aa',
+				'border_color'     => '#d7dce2',
+				'border_radius'    => 22,
+				'content_width'    => 720,
+				'spacing'          => 28,
+				'font_size'        => 19,
+				'alignment'        => 'left',
+			)
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( '--mp-otp-bg:#f8fafc', $html );
+		$this->assertStringContainsString( '--mp-otp-text:#202833', $html );
+		$this->assertStringContainsString( '--mp-otp-accent:#1769aa', $html );
+		$this->assertStringContainsString( '--mp-otp-border:#d7dce2', $html );
+		$this->assertStringContainsString( '--mp-otp-radius:22px', $html );
+		$this->assertStringContainsString( '--mp-otp-width:720px', $html );
+		$this->assertStringContainsString( '--mp-otp-spacing:28px', $html );
+		$this->assertStringContainsString( '--mp-otp-font-size:19px', $html );
+		$this->assertStringContainsString( 'mp-otp-auth--align-left', $html );
 	}
 
 	public function test_invalid_embed_style_values_are_safely_normalized(): void {

@@ -69,16 +69,17 @@
     },
     "spacing": {
       "type": "number",
-      "default": 16
+      "default": 0
     },
     "font_size": {
       "type": "number",
-      "default": 16
+      "default": 0
     },
     "alignment": {
       "type": "string",
-      "default": "center",
+      "default": "",
       "enum": [
+        "",
         "left",
         "center",
         "right"

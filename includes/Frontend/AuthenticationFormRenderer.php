@@ -184,10 +184,17 @@ final class AuthenticationFormRenderer {
 		);
 		$values   = array();
 
+		// Empty embed values inherit the saved site-wide presentation value.
 		foreach ( array( 'background_color', 'text_color', 'accent_color', 'border_color' ) as $key ) {
-			$values[ $key ] = isset( $attributes[ $key ] ) && is_string( $attributes[ $key ] )
-				? $this->sanitize_color( $attributes[ $key ] )
+			$color = isset( $attributes[ $key ] ) && is_string( $attributes[ $key ] )
+				? $attributes[ $key ]
 				: '';
+
+			if ( '' === $color && isset( $styles[ $key ] ) && is_string( $styles[ $key ] ) ) {
+				$color = $styles[ $key ];
+			}
+
+			$values[ $key ] = $this->sanitize_color( $color );
 		}
 
 		$ranges = array(
@@ -196,18 +203,39 @@ final class AuthenticationFormRenderer {
 			'spacing'       => array( 8, 48 ),
 			'font_size'     => array( 12, 24 ),
 		);
+
 		foreach ( $ranges as $key => $range ) {
-			$value          = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
+			$value = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
 				? (int) $attributes[ $key ]
-				: $defaults[ $key ];
-			$values[ $key ] = ( 'content_width' === $key && 0 === $value ) || ( 'border_radius' === $key && -1 === $value )
-				? $value
-				: min( $range[1], max( $range[0], $value ) );
+				: ( in_array( $key, array( 'spacing', 'font_size' ), true ) ? 0 : $defaults[ $key ] );
+
+			$inherits = ( 'content_width' === $key && 0 === $value )
+				|| ( 'border_radius' === $key && -1 === $value )
+				|| ( in_array( $key, array( 'spacing', 'font_size' ), true ) && 0 === $value );
+
+			if ( $inherits ) {
+				$value = isset( $styles[ $key ] ) && is_numeric( $styles[ $key ] )
+					? (int) $styles[ $key ]
+					: $defaults[ $key ];
+			}
+
+			if ( ( 'content_width' === $key && 0 === $value ) || ( 'border_radius' === $key && -1 === $value ) ) {
+				$values[ $key ] = $value;
+			} else {
+				$values[ $key ] = min( $range[1], max( $range[0], $value ) );
+			}
 		}
 
-		$alignment           = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] )
+		$alignment = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] )
 			? $attributes['alignment']
 			: '';
+
+		if ( ! in_array( $alignment, array( 'left', 'center', 'right' ), true ) ) {
+			$alignment = isset( $styles['alignment'] ) && is_string( $styles['alignment'] )
+				? $styles['alignment']
+				: '';
+		}
+
 		$values['alignment'] = in_array( $alignment, array( 'left', 'center', 'right' ), true )
 			? $alignment
 			: $defaults['alignment'];

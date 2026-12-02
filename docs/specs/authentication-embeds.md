@@ -12,6 +12,8 @@
 2. An omitted or inherited embed value uses the value configured in the OTP plugin administration panel.
 3. Plugin defaults are used only when neither an embed override nor a saved site-wide value exists.
 
+For the Gutenberg block, empty color/alignment attributes and numeric `0` sentinels for `spacing` and `font_size` mean “inherit”. The editor still displays the documented default value in the controls while the underlying attribute remains unset/inherited. Resetting either control stores the inheritance sentinel. Explicit values use the same supported ranges as the shortcode. Content width is rendered as a responsive width capped at the available container width.
+
 The plugin administration panel remains authoritative for authentication and security policy. Embed attributes cannot enable registration when the site has disabled it, change verification policy, alter the default role, modify custom registration fields, adjust OTP lifetime/resend/rate limits, change REST endpoints, or access provider credentials.
 
 The embed customization may override template selection, branding visibility and text, a per-instance logo, colors, radius, width, spacing, font size, and alignment. It may also hide registration for one instance, but it cannot enable registration when the site has disabled it.
@@ -34,8 +36,8 @@ The block editor is implemented as a WordPress React component using `wp.element
 - Background, text, accent/button, and border colors.
 - Border radius (0–40 px).
 - Form width (site/template width or 280–1000 px).
-- Field spacing (8–48 px).
-- Base font size (12–24 px).
+- Field spacing (8–48 px); reset to inherit the site-wide value or the documented default.
+- Base font size (12–24 px); reset to inherit the site-wide value or the documented default.
 - Left, center, or right alignment.
 
 The editor uses server-side rendering for a preview of the same output used on the frontend. The block remains dynamic and does not save generated HTML.
@@ -84,9 +86,13 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 
 Unknown attributes are ignored. Colors must be valid three- or six-digit hexadecimal values; numeric values are clamped to their documented ranges. Text is sanitized and escaped at output.
 
+## Documentation maintenance
+
+Any implementation change to configuration precedence, inheritance sentinels, accepted ranges, editor reset behavior, or responsive rendering must update this specification and the README in the same pull request. Regenerate the POT, Persian PO/MO, and Jed JSON catalog whenever the block's translatable source strings change; the catalog filename is derived from the registered script path, so source-string edits update its contents rather than its filename.
+
 ## Frontend assets and multiple instances
 
-Frontend CSS and JavaScript are enqueued only when a form is rendered. CSS custom properties are scoped to each form root, so styling one block or shortcode instance does not affect another. Every render receives a unique root ID, and each root maintains independent form state.
+Frontend CSS and JavaScript are enqueued only when a form is rendered. CSS custom properties are scoped to each form root, so styling one block or shortcode instance does not affect another. Form width is applied as an explicit width with `max-width: 100%`, preventing configured desktop widths from overflowing narrow containers. Every render receives a unique root ID, and each root maintains independent form state.
 
 ## Security and compatibility
 
