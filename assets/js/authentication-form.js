@@ -286,7 +286,7 @@
 			this.view.showMessage(
 				t(
 					'otp_prompt',
-					'If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.'
+					'Enter the verification code sent to your phone. If you do not receive it, check your phone number or use the other account option if available.'
 				),
 				false,
 				false

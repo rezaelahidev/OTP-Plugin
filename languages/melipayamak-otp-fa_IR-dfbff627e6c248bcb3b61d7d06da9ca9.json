@@ -820,9 +820,6 @@
       "Verify code": [
         "تأیید کد"
       ],
-      "If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.": [
-        "اگر کد تأیید را دریافت کردید، آن را اینجا وارد کنید. در غیر این صورت، شماره تلفن خود را بررسی کنید یا در صورت وجود از روش دیگر ورود به حساب استفاده کنید."
-      ],
       "You are now signed in.": [
         "با موفقیت وارد حساب کاربری شدید."
       ],
@@ -1008,6 +1005,9 @@
       ],
       "Render the shared MeliPayamak phone login and registration form.": [
         "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
+      ],
+      "Enter the verification code sent to your phone. If you do not receive it, check your phone number or use the other account option if available.": [
+        "کد تأییدی را که به تلفن شما ارسال شده است وارد کنید. اگر آن را دریافت نکردید، شماره تلفن خود را بررسی کنید یا در صورت وجود از روش دیگر ورود به حساب استفاده کنید."
       ]
     }
   }
