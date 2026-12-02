@@ -182,7 +182,7 @@ final class AuthenticationFormRenderer {
 			'font_size'        => 16,
 			'alignment'        => 'center',
 		);
-		$values   = array();
+		$values  = array();
 
 		foreach ( array( 'background_color', 'text_color', 'accent_color', 'border_color' ) as $key ) {
 			$values[ $key ] = isset( $attributes[ $key ] ) && is_string( $attributes[ $key ] )
@@ -197,7 +197,7 @@ final class AuthenticationFormRenderer {
 			'font_size'     => array( 12, 24 ),
 		);
 		foreach ( $ranges as $key => $range ) {
-			$value          = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
+			$value         = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
 				? (int) $attributes[ $key ]
 				: $defaults[ $key ];
 			$values[ $key ] = ( 'content_width' === $key && 0 === $value ) || ( 'border_radius' === $key && -1 === $value )
@@ -205,7 +205,7 @@ final class AuthenticationFormRenderer {
 				: min( $range[1], max( $range[0], $value ) );
 		}
 
-		$alignment           = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] )
+		$alignment          = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] )
 			? $attributes['alignment']
 			: '';
 		$values['alignment'] = in_array( $alignment, array( 'left', 'center', 'right' ), true )
@@ -244,7 +244,7 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	private function build_inline_style( array $presentation ): string {
-		$properties = array(
+		$properties   = array(
 			'--mp-otp-bg'        => $presentation['background_color'],
 			'--mp-otp-text'      => $presentation['text_color'],
 			'--mp-otp-accent'    => $presentation['accent_color'],
