@@ -9,7 +9,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   javascript:
@@ -97,55 +97,3 @@ jobs:
           sudo mv wp-cli.phar /usr/local/bin/wp
       - name: Extract localization sources and validate Persian catalog
         run: npm run i18n:check
-
-  repair-m11-quality:
-    name: Repair M11 quality issues
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 30
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out PR branch
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Set up PHP and Composer
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          coverage: none
-          tools: composer:v2
-      - name: Install dependencies
-        run: |
-          npm ci
-          composer install --no-interaction --prefer-dist --no-progress
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y gettext
-          curl -sSLo wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
-          chmod +x wp-cli.phar
-          sudo mv wp-cli.phar /usr/local/bin/wp
-      - name: Apply automatic formatting
-        run: |
-          npx wp-scripts lint-js --fix assets/js/authentication-form.js blocks/authentication/index.js
-          vendor/bin/phpcbf --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php || test "$?" -eq 1
-      - name: Regenerate localization catalogs
-        run: |
-          npm run i18n:pot
-          wp i18n update-po languages/melipayamak-otp.pot languages/melipayamak-otp-fa_IR.po
-          msgattrib --no-obsolete -o /tmp/melipayamak-otp-current.po languages/melipayamak-otp-fa_IR.po
-          cp /tmp/melipayamak-otp-current.po languages/melipayamak-otp-fa_IR.po
-          wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_IR.mo
-          wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp
-      - name: Commit automated repairs
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet; then
-            git add assets/js/authentication-form.js blocks/authentication/index.js includes/Frontend/AuthenticationEmbedController.php includes/Frontend/AuthenticationFormRenderer.php languages
-            git commit -m "[ci-repair] format M11 assets and refresh Persian catalogs"
-            git push origin HEAD:${{ github.event.pull_request.head.ref }}
-          fi
