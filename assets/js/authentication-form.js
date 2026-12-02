@@ -194,11 +194,10 @@
 			const secondsLabel = wp.i18n.__( 'ثانیه', 'melipayamak-otp' );
 			const update = () => {
 				this.resend.disabled = remaining > 0;
+				const formattedRemaining = this.formatCountdownNumber( remaining );
 				this.resend.textContent =
 					remaining > 0
-						? `${ resendIn } ${ this.formatCountdownNumber(
-							remaining
-						) } ${ secondsLabel }`
+						? `${ resendIn } ${ formattedRemaining } ${ secondsLabel }`
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
