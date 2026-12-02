@@ -1,8 +1,8 @@
 # Local Testing and Tooling Specification
 
-**Status:** Implementation complete; local validation passed
+**Status:** Original local tooling implementation complete; M13.2 wp-env integration added
 **Target:** OTP-Plugin
-**Baseline:** WordPress 7.1.5 and PHP 8.0.30
+**Baseline:** WordPress 7.1.5, PHP 8.3/8.4, Node.js 22.13+, and Docker Compose v2
 
 ## Objective
 
@@ -102,3 +102,62 @@ The user approved this specification and the implementation plan on 2026-11-25. 
 - `composer validate --no-check-publish`: passed with the existing warning that no license is specified.
 - Independent review findings were addressed: DNS results are restricted to loopback/private ranges and browser requests to the configured origin, Playwright traces are disabled, E2E tab checks use stable IDs instead of localized labels, and Composer development dependencies no longer modify the runtime autoloader.
 - npm reported 48 dependency advisories (1 low, 23 moderate, 24 high) during installation. They were not audited or remediated because unrelated dependency remediation is out of scope.
+
+
+## M13.2 Addendum — Isolated wp-env Integration
+
+**Status:** Implemented on `feat/m13-wpenv-integration`; CI validation pending.
+
+This addendum supersedes the earlier local-WordPress-only browser instructions and the original statement that CI was out of scope. The M13.2 issue requires one repeatable runtime for local development and CI.
+
+### Supported test runtime
+
+| Component | Pinned/configured value |
+|---|---|
+| wp-env | `@wordpress/env@12.2.0` (invoked through the repository npm script) |
+| WordPress | `WordPress/WordPress#7.1.5` |
+| PHP | 8.3 by default; CI matrix also runs 8.4 |
+| Database | MariaDB 11.8 |
+| Node.js | 22.13 or later |
+| Runtime isolation | Dedicated Docker containers and wp-env database; no host WordPress database is mounted |
+
+The environment is configured in `.wp-env.json`. The plugin is mounted at the stable container path `wp-content/plugins/melipayamak-otp`. A developer-specific `.wp-env.override.json` is ignored by Git.
+
+### PHPUnit bootstrap contract
+
+- `phpunit-unit.xml` remains the fast isolated unit suite. Its dedicated `tests/unit/bootstrap.php` loads test doubles for unit-only tests.
+- `phpunit.xml` is the WordPress integration suite. `tests/phpunit/bootstrap.php` requires `WP_TESTS_DIR`, loads Yoast WP Test Utils and the WordPress test library, and loads the plugin through the real WordPress bootstrap.
+- The integration bootstrap does not declare or load fake WordPress functions/classes. Integration assertions verify that `add_action()` and `WP_Error` resolve to files inside the actual WordPress core installation.
+- Run PHPUnit from the wp-env CLI container so its `WP_TESTS_DIR`, PHP runtime, and WordPress test library are available in the same filesystem namespace.
+
+### Playwright contract
+
+- `playwright.config.ts` runs `tests/e2e` against the wp-env WordPress site.
+- The suite covers the real admin shell and a published page rendered by WordPress containing two actual `[melipayamak_otp_auth]` shortcode instances.
+- The shortcode fixture verifies renderer output, template overrides, width variables, and the loaded frontend stylesheet. It is created for the run and removed during teardown.
+- Browser navigation is restricted to the configured local origin; host resolution must remain loopback/private. Playwright traces remain disabled.
+- The separate `tests/browser` suite remains a browser-level stylesheet regression check and is not represented as a WordPress integration test.
+
+### Commands and lifecycle
+
+```sh
+npm ci
+npm run test:wp-env
+```
+
+The lifecycle runner builds assets, starts wp-env, resets its dedicated database, activates the plugin, installs Composer dependencies in the CLI container, runs both PHPUnit suites, PHP syntax checks, PHPCS, prepares the deterministic page fixture, and executes the real-site Playwright suite. It removes the fixture and stops wp-env in a `finally` block.
+
+Manual commands for debugging:
+
+```sh
+npm run env:start
+npm run wp-env -- run cli wp plugin activate melipayamak-otp
+npm run wp-env -- run cli --env-cwd=wp-content/plugins/melipayamak-otp composer phpunit
+npm run env:stop
+```
+
+### CI
+
+The PHP quality job now uses a PHP 8.3/8.4 matrix through `WP_ENV_PHP_VERSION`. Each matrix job starts its own wp-env containers and runs PHPUnit, PHP syntax checks, PHPCS, and real WordPress Playwright E2E. The previous hand-managed MySQL service and wordpress-develop clone are no longer required.
+
+No test sends an SMS or contacts a live OTP provider. The plugin's production delivery adapter remains unavailable.
