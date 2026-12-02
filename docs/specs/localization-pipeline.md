@@ -64,9 +64,9 @@ The POT, MO and JavaScript JSON files are generated artifacts. The PO file is th
 
 ## 5. Proposed WP-CLI workflow
 
-WordPress officially provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, `wp i18n make-json`, and `wp i18n audit`. These commands are part of WP-CLI's i18n command set.
+WP-CLI provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, and `wp i18n make-json`. The installed WP-CLI 2.12.0 does **not** provide an `i18n audit` subcommand, so source coverage is checked by extracting a POT file and reviewing it; PO syntax and format are checked with GNU `msgfmt`.
 
-Run from the plugin root with WP-CLI and the i18n command available:
+Run from the plugin root with WP-CLI (including its bundled i18n commands), gettext, and npm dependencies installed:
 
 ```sh
 # 1. Extract the source template from plugin-owned runtime source.
@@ -102,13 +102,13 @@ The admin source is authored in TS/TSX, while WP-CLI's extractor scans JavaScrip
 
 The M12.1 implementation should add repeatable commands and CI checks for:
 
-- WP-CLI source-string audit with the canonical text domain.
+- POT extraction from all supported runtime source surfaces with the canonical text domain.
 - POT extraction drift detection (generate to a temporary path and fail when committed POT is stale, rather than silently overwriting it).
 - PO syntax and format validation, including placeholders and plural metadata.
 - MO compilation reproducibility from the canonical PO.
 - JavaScript JSON catalog generation and script-handle/source mapping.
 - No accidental loss of existing non-empty Persian translations when POT entries change.
-- A source audit that flags raw user-visible strings and dynamically constructed text domains for manual review.
+- Manual review of extracted POT entries to identify raw user-visible strings and dynamically constructed text domains; extraction alone cannot reliably classify every UI string.
 
 A generated artifact check must compare output deterministically and must not rewrite committed catalogs during CI.
 
