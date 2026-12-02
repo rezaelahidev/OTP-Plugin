@@ -430,7 +430,7 @@ test( 'uses Persian localized frontend messages while keeping mixed-direction va
 	await expect( phone ).toHaveAttribute( 'dir', 'ltr' );
 	await expect( loginPanel.getByLabel( 'Password' ) ).toHaveAttribute( 'dir', 'ltr' );
 	await expect( loginPanel.getByLabel( 'Verification code' ) ).toHaveAttribute( 'dir', 'ltr' );
-	await expect( page.locator( '[data-auth-message]' ) ).toContainText(
+	await expect( loginPanel.locator( '[data-auth-message]' ) ).toContainText(
 		'کد تأیید ارسال‌شده'
 	);
 } );
