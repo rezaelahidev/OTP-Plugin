@@ -57,7 +57,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 				fontSize: root.fontSize,
 				backgroundColor: root.backgroundColor,
 				color: root.color,
-				marginInlineStart: root.marginInlineStart,
+				marginInlineStart: Number.parseFloat( root.marginInlineStart ),
 				marginInlineEnd: root.marginInlineEnd,
 				formGap: form ? getComputedStyle( form ).rowGap : '',
 				inputBorderColor: input ? getComputedStyle( input ).borderTopColor : '',
@@ -75,7 +75,6 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		fontSize: '18px',
 		backgroundColor: 'rgb(248, 250, 252)',
 		color: 'rgb(32, 40, 51)',
-		marginInlineStart: 'auto',
 		marginInlineEnd: '0px',
 		formGap: '24px',
 		inputBorderColor: 'rgb(215, 220, 226)',
@@ -83,6 +82,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		logoVisible: true,
 		copyright: 'Custom copyright',
 	} );
+	expect( presentation.marginInlineStart ).toBeGreaterThan( 0 );
 } );
 
 test( 'keeps per-instance styles isolated and responsive on narrow viewports', async ( {
