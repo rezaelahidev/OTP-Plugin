@@ -103,7 +103,7 @@ final class AuthenticationEmbedController {
 	}
 
 	/**
-	 * Applies an allowlisted template override and delegates all form behavior.
+	 * Applies allowlisted per-instance overrides and delegates all form behavior.
 	 *
 	 * @param mixed $attributes Block or shortcode attributes.
 	 * @return string
