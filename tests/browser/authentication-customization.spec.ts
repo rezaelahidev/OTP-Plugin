@@ -111,14 +111,14 @@ test( 'keeps per-instance styles isolated and responsive on narrow viewports', a
 			const button = element.querySelector( 'button' );
 			return {
 				width: element.getBoundingClientRect().width,
-				maxWidth: root.maxWidth,
+				configuredWidth: root.getPropertyValue( '--mp-otp-width' ).trim(),
 				accent: button ? getComputedStyle( button ).backgroundColor : '',
 			};
 		} )
 	);
 
-	expect( forms[ 0 ].maxWidth ).toBe( '620px' );
-	expect( forms[ 1 ].maxWidth ).toBe( '320px' );
+	expect( forms[ 0 ].configuredWidth ).toBe( '620px' );
+	expect( forms[ 1 ].configuredWidth ).toBe( '320px' );
 	expect( forms[ 0 ].accent ).toBe( 'rgb(23, 105, 170)' );
 	expect( forms[ 1 ].accent ).toBe( 'rgb(22, 163, 74)' );
 	expect( forms[ 0 ].width ).toBeLessThanOrEqual( 359 );
