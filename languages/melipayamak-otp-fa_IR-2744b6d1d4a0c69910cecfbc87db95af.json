@@ -34,10 +34,10 @@
       "Template": [
         "قالب"
       ],
-      "MeliPayamak Login/Register": [
+      "block title\u0004MeliPayamak Login/Register": [
         "ورود و ثبت‌نام ملی پیامک"
       ],
-      "Render the shared MeliPayamak phone login and registration form.": [
+      "block description\u0004Render the shared MeliPayamak phone login and registration form.": [
         "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
       ]
     }

@@ -1000,14 +1000,20 @@
       "Template": [
         "قالب"
       ],
-      "MeliPayamak Login/Register": [
-        "ورود و ثبت‌نام ملی پیامک"
-      ],
-      "Render the shared MeliPayamak phone login and registration form.": [
-        "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
-      ],
       "Enter the verification code sent to your phone. If you do not receive it, check your phone number or use the other account option if available.": [
         "کد تأییدی را که به تلفن شما ارسال شده است وارد کنید. اگر آن را دریافت نکردید، شماره تلفن خود را بررسی کنید یا در صورت وجود از روش دیگر ورود به حساب استفاده کنید."
+      ],
+      "A WordPress plugin for OTP and password-based login and registration.": [
+        "یک افزونه وردپرس برای ورود و ثبت‌نام با رمز یک‌بارمصرف و گذرواژه."
+      ],
+      "Melipayamak": [
+        "ملی پیامک"
+      ],
+      "block title\u0004MeliPayamak Login/Register": [
+        "ورود و ثبت‌نام ملی پیامک"
+      ],
+      "block description\u0004Render the shared MeliPayamak phone login and registration form.": [
+        "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
       ]
     }
   }

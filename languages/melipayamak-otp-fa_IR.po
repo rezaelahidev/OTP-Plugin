@@ -1000,8 +1000,16 @@ msgstr "نحوه نمایش احراز هویت"
 msgid "Template"
 msgstr "قالب"
 
+msgid "A WordPress plugin for OTP and password-based login and registration."
+msgstr "یک افزونه وردپرس برای ورود و ثبت‌نام با رمز یک‌بارمصرف و گذرواژه."
+
+msgid "Melipayamak"
+msgstr "ملی پیامک"
+
+msgctxt "block title"
 msgid "MeliPayamak Login/Register"
 msgstr "ورود و ثبت‌نام ملی پیامک"
 
+msgctxt "block description"
 msgid "Render the shared MeliPayamak phone login and registration form."
 msgstr "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
