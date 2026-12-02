@@ -15,7 +15,7 @@
   "supports": {
     "html": false
   },
-  "style": [
+  "editorStyle": [
     "file:../../assets/fonts.css",
     "file:../../assets/css/authentication-form.css"
   ],
