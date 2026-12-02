@@ -115,6 +115,7 @@ final class AuthenticationEmbedController {
 
 		$allowed = array(
 			'template',
+			'registration_visibility',
 			'logo_visibility',
 			'logo_id',
 			'copyright_visibility',
