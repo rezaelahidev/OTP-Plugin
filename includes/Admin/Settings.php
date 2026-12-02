@@ -255,10 +255,15 @@ final class Settings {
 	 */
 	public static function get_settings(): array {
 		$settings = get_option( self::OPTION_NAME, self::persisted_defaults() );
+		$public   = self::public_settings( is_array( $settings ) ? $settings : self::defaults() );
 
-		return self::public_settings( is_array( $settings ) ? $settings : self::defaults() );
+		// Replace the previous built-in English default without overriding custom copy.
+		if ( isset( $public['styles']['copyright_text'] ) && 'Powered by MeliPayamak' === $public['styles']['copyright_text'] ) {
+			$public['styles']['copyright_text'] = 'قدرت‌گرفته از ملی پیامک';
+		}
+
+		return $public;
 	}
-
 	/**
 	 * Returns the schema version 1 defaults.
 	 *
