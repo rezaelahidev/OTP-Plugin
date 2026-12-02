@@ -79,7 +79,7 @@ try {
 		'wp',
 		'plugin',
 		'activate',
-		'melipayamak-otp',
+		'melipayamak-otp/otp-plugin.php',
 	] );
 
 	console.log( '\n[wp-env] Installing locked PHP dependencies in the CLI container.' );
