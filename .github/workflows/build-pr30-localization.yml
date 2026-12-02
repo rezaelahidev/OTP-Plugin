@@ -1,0 +1,52 @@
+name: Build PR 30 localization assets
+
+on:
+  push:
+    branches:
+      - fix/m11-authentication-block-assets-persian-branding
+
+permissions:
+  contents: write
+
+jobs:
+  build-localization:
+    if: "!contains(github.event.head_commit.message, '[i18n-build]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Install build dependencies
+        run: |
+          npm ci
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gettext
+          curl -sSLo wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          chmod +x wp-cli.phar
+          sudo mv wp-cli.phar /usr/local/bin/wp
+      - name: Build and compile Persian translations
+        run: |
+          npm run build
+          npm run i18n:pot
+          msgfmt --check --check-format -o languages/melipayamak-otp-fa_IR.mo languages/melipayamak-otp-fa_IR.po
+          wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp
+      - name: Commit generated localization assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add languages build
+            git commit -m "[i18n-build] compile Persian translation assets"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
