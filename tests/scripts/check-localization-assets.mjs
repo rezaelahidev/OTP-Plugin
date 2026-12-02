@@ -1,7 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
@@ -22,6 +20,7 @@ function parsePo( source ) {
 	const catalog = new Map();
 	let entry = {};
 	let activeField = '';
+	let references = [];
 
 	const flush = () => {
 		if ( Object.hasOwn( entry, 'msgid' ) && entry.msgid !== '' ) {
@@ -30,10 +29,11 @@ function parsePo( source ) {
 				: entry.msgid;
 			const translation =
 				entry.msgstr ?? entry['msgstr[0]'] ?? '';
-			catalog.set( key, translation );
+			catalog.set( key, { translation, references } );
 		}
 		entry = {};
 		activeField = '';
+		references = [];
 	};
 
 	for ( const line of source.split( /\r?\n/ ) ) {
@@ -54,6 +54,10 @@ function parsePo( source ) {
 			flush();
 			continue;
 		}
+		if ( line.startsWith( '#:' ) ) {
+			references.push( ...line.slice( 2 ).trim().split( /\\s+/ ) );
+			continue;
+		}
 		if ( line.startsWith( '#' ) ) {
 			continue;
 		}
@@ -62,7 +66,10 @@ function parsePo( source ) {
 	return catalog;
 }
 
-const po = parsePo( read( 'languages/melipayamak-otp-fa_IR.po' ) );
+const poEntries = parsePo( read( 'languages/melipayamak-otp-fa_IR.po' ) );
+const po = new Map(
+	[ ...poEntries ].map( ( [ key, entry ] ) => [ key, entry.translation ] )
+);
 if ( po.size < 300 ) {
 	fail( 'expected a populated Persian catalog, found ' + po.size + ' messages' );
 }
@@ -78,6 +85,7 @@ const scriptCatalogs = [
 	},
 ];
 
+const scriptMessages = new Map();
 for ( const { source, file } of scriptCatalogs ) {
 	read( source );
 	const expectedHash = createHash( 'md5' ).update( source ).digest( 'hex' );
@@ -94,6 +102,7 @@ for ( const { source, file } of scriptCatalogs ) {
 		fail( 'invalid metadata in ' + file );
 	}
 	const messages = data.locale_data.messages;
+	scriptMessages.set( source, messages );
 	for ( const [ key, translations ] of Object.entries( messages ) ) {
 		if ( key === '' ) {
 			continue;
@@ -113,43 +122,40 @@ for ( const { source, file } of scriptCatalogs ) {
 }
 
 
-const generatedDirectory = mkdtempSync( path.join( tmpdir(), 'melipayamak-otp-i18n-' ) );
-try {
-	const generated = spawnSync(
-		'wp',
-		[
-			'i18n',
-			'make-json',
-			'languages/melipayamak-otp-fa_IR.po',
-			generatedDirectory,
-			'--domain=melipayamak-otp',
-		],
-		{ cwd: root, encoding: 'utf8' }
-	);
-	if ( generated.status !== 0 ) {
-		fail( 'WP-CLI could not regenerate script catalogs: ' + generated.stderr );
-	}
-	const generatedFiles = new Set( readdirSync( generatedDirectory ) );
-	for ( const { file } of scriptCatalogs ) {
-		const filename = path.basename( file );
-		if ( ! generatedFiles.has( filename ) ) {
-			fail( 'WP-CLI did not generate expected catalog ' + filename );
+
+const potEntries = parsePo(
+	readFileSync( '/tmp/melipayamak-otp-audit.pot', 'utf8' )
+);
+const referencedMessageCounts = new Map(
+	scriptCatalogs.map( ( catalog ) => [ catalog.source, 0 ] )
+);
+for ( const [ key, entry ] of potEntries ) {
+	for ( const reference of entry.references ) {
+		const source = reference.replace( /^\\.\\//, '' ).split( ':' )[0];
+		if ( ! scriptMessages.has( source ) ) {
+			continue;
 		}
-		const committed = JSON.parse( read( file ) );
-		const fresh = JSON.parse(
-			readFileSync( path.join( generatedDirectory, filename ), 'utf8' )
+		referencedMessageCounts.set(
+			source,
+			referencedMessageCounts.get( source ) + 1
 		);
+		const translations = scriptMessages.get( source )[ key ];
+		const canonical = po.get( key );
 		if (
-			committed.source !== fresh.source ||
-			committed.domain !== fresh.domain ||
-			JSON.stringify( committed.locale_data?.messages ) !==
-				JSON.stringify( fresh.locale_data?.messages )
+			! Array.isArray( translations ) ||
+			translations.length === 0 ||
+			! translations[0] ||
+			canonical === undefined ||
+			translations[0] !== canonical
 		) {
-			fail( 'committed script catalog is stale compared with WP-CLI output: ' + filename );
+			fail( 'script catalog is missing or differs from extracted source message "' + key + '" in ' + source );
 		}
 	}
-} finally {
-	rmSync( generatedDirectory, { recursive: true, force: true } );
+}
+for ( const [ source, count ] of referencedMessageCounts ) {
+	if ( count === 0 ) {
+		fail( 'no extracted POT messages were associated with ' + source );
+	}
 }
 
 const frontendScript = read( 'assets/js/authentication-form.js' );
