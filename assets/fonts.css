@@ -33,3 +33,7 @@
 #otp-plugin-admin-app[lang^="fa"] {
 	--otp-font-sans: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
 }
+
+.mp-otp-auth {
+	font-family: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
+}
