@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const root = process.cwd();
@@ -107,6 +109,47 @@ for ( const { source, file } of scriptCatalogs ) {
 			fail( 'script translation differs from canonical PO entry "' + key + '" in ' + file );
 		}
 	}
+}
+
+
+const generatedDirectory = mkdtempSync( path.join( tmpdir(), 'melipayamak-otp-i18n-' ) );
+try {
+	const generated = spawnSync(
+		'wp',
+		[
+			'i18n',
+			'make-json',
+			'languages/melipayamak-otp-fa_IR.po',
+			generatedDirectory,
+			'--domain=melipayamak-otp',
+			'--no-purge',
+		],
+		{ cwd: root, encoding: 'utf8' }
+	);
+	if ( generated.status !== 0 ) {
+		fail( 'WP-CLI could not regenerate script catalogs: ' + generated.stderr );
+	}
+	const generatedFiles = new Set( readdirSync( generatedDirectory ) );
+	for ( const { file } of scriptCatalogs ) {
+		const filename = path.basename( file );
+		if ( ! generatedFiles.has( filename ) ) {
+			fail( 'WP-CLI did not generate expected catalog ' + filename );
+		}
+		const committed = JSON.parse( read( file ) );
+		const fresh = JSON.parse(
+			readFileSync( path.join( generatedDirectory, filename ), 'utf8' )
+		);
+		if (
+			committed.source !== fresh.source ||
+			committed.domain !== fresh.domain ||
+			JSON.stringify( committed.locale_data?.messages ) !==
+				JSON.stringify( fresh.locale_data?.messages )
+		) {
+			fail( 'committed script catalog is stale compared with WP-CLI output: ' + filename );
+		}
+	}
+} finally {
+	rmSync( generatedDirectory, { recursive: true, force: true } );
 }
 
 const frontendScript = read( 'assets/js/authentication-form.js' );
