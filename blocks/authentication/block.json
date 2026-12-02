@@ -1,9 +1,9 @@
 {
   "apiVersion": 3,
   "name": "melipayamak-otp/authentication",
-  "title": "MeliPayamak Login/Register",
+  "title": "ورود و ثبت‌نام ملی پیامک",
   "category": "widgets",
-  "description": "Render the shared MeliPayamak phone login and registration form.",
+  "description": "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک.",
   "textdomain": "melipayamak-otp",
   "attributes": {
     "template": {
