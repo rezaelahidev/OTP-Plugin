@@ -58,18 +58,18 @@ final class AuthenticationFormRenderer {
 		$separate = $enabled && ! empty( $fields );
 
 		$this->enqueue_assets();
-		$direction = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
-		$base_url = rest_url( 'melipayamak-otp/v1' );
-		$layout_class = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
-		$styles = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
-		$presentation = $this->resolve_presentation( $attributes, $styles );
-		$show_logo = $presentation['logo_enabled'];
-		$show_copyright = $presentation['copyright_enabled'];
-		$logo_id = $presentation['logo_attachment_id'];
-		$inline_style = $this->build_inline_style( $presentation );
+		$direction       = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
+		$base_url        = rest_url( 'melipayamak-otp/v1' );
+		$layout_class    = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
+		$styles          = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+		$presentation    = $this->resolve_presentation( $attributes, $styles );
+		$show_logo       = $presentation['logo_enabled'];
+		$show_copyright  = $presentation['copyright_enabled'];
+		$logo_id         = $presentation['logo_attachment_id'];
+		$inline_style    = $this->build_inline_style( $presentation );
 		$alignment_class = 'mp-otp-auth--align-' . $presentation['alignment'];
-		$classes = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id . ' ' . $alignment_class;
-		$logo_html = $logo_id > 0 && function_exists( 'wp_get_attachment_image' )
+		$classes         = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id . ' ' . $alignment_class;
+		$logo_html      = $logo_id > 0 && function_exists( 'wp_get_attachment_image' )
 			? wp_get_attachment_image(
 				$logo_id,
 				'medium',
@@ -85,10 +85,10 @@ final class AuthenticationFormRenderer {
 		if ( 'Powered by MeliPayamak' === $copyright_text || 'قدرت‌گرفته از ملی پیامک' === $copyright_text ) {
 			$copyright_text = __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
 		}
-		$instance_id = function_exists( 'wp_unique_id' )
+		$instance_id            = function_exists( 'wp_unique_id' )
 			? wp_unique_id( 'mp-otp-auth-' )
 			: 'mp-otp-auth-' . ( ++self::$instance_counter );
-		$login_heading_id = 'mp-otp-login-heading-' . $instance_id;
+		$login_heading_id       = 'mp-otp-login-heading-' . $instance_id;
 		$registration_heading_id = 'mp-otp-registration-heading-' . $instance_id;
 
 		ob_start();
@@ -182,7 +182,7 @@ final class AuthenticationFormRenderer {
 			'font_size'        => 16,
 			'alignment'        => 'center',
 		);
-		$values  = array();
+		$values   = array();
 
 		foreach ( array( 'background_color', 'text_color', 'accent_color', 'border_color' ) as $key ) {
 			$values[ $key ] = isset( $attributes[ $key ] ) && is_string( $attributes[ $key ] )
@@ -197,7 +197,7 @@ final class AuthenticationFormRenderer {
 			'font_size'     => array( 12, 24 ),
 		);
 		foreach ( $ranges as $key => $range ) {
-			$value         = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
+			$value          = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] )
 				? (int) $attributes[ $key ]
 				: $defaults[ $key ];
 			$values[ $key ] = ( 'content_width' === $key && 0 === $value ) || ( 'border_radius' === $key && -1 === $value )
@@ -205,7 +205,7 @@ final class AuthenticationFormRenderer {
 				: min( $range[1], max( $range[0], $value ) );
 		}
 
-		$alignment          = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] )
+		$alignment           = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] )
 			? $attributes['alignment']
 			: '';
 		$values['alignment'] = in_array( $alignment, array( 'left', 'center', 'right' ), true )
