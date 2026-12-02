@@ -52,7 +52,10 @@ final class AuthenticationFormRenderer {
 		$mode        = $model->verification_mode();
 		$template_id = $model->template_id( $attributes );
 		$enabled     = $model->registration_enabled();
-		$separate    = $model->uses_separate_forms();
+		if ( 'hide' === ( isset( $attributes['registration_visibility'] ) ? $attributes['registration_visibility'] : '' ) ) {
+			$enabled = false;
+		}
+		$separate    = $enabled && ! empty( $fields );
 
 		$this->enqueue_assets();
 		$direction               = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
