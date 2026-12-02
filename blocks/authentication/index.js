@@ -368,7 +368,10 @@
 				el( Button, {
 					variant: 'tertiary',
 					onClick: () => set( 'spacing', 0 ),
-					children: __( 'Use site default spacing', 'melipayamak-otp' ),
+					children: __(
+						'Use site default spacing',
+						'melipayamak-otp'
+					),
 				} ),
 				el( RangeControl, {
 					label: __( 'Base font size', 'melipayamak-otp' ),
@@ -380,7 +383,10 @@
 				el( Button, {
 					variant: 'tertiary',
 					onClick: () => set( 'font_size', 0 ),
-					children: __( 'Use site default font size', 'melipayamak-otp' ),
+					children: __(
+						'Use site default font size',
+						'melipayamak-otp'
+					)
 				} )
 			)
 		);
