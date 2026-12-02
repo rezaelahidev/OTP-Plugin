@@ -104,6 +104,12 @@
 				'is-success',
 				! error && Boolean( message )
 			);
+			this.message.setAttribute( 'role', error ? 'alert' : 'status' );
+			this.message.setAttribute(
+				'aria-live',
+				error ? 'assertive' : 'polite'
+			);
+			this.message.setAttribute( 'aria-atomic', 'true' );
 			if ( message && focus ) {
 				this.message.focus();
 			}
@@ -483,7 +489,7 @@
 		);
 		const panels = root.querySelectorAll( '[data-auth-panel]' );
 		tabs.forEach( ( tab ) =>
-			tab.addEventListener( 'click', () => {
+			tab.addEventListener( 'click', ( event ) => {
 				const purpose = tab.dataset.authPurpose;
 				tabs.forEach( ( item ) => {
 					const active = item === tab;
@@ -503,11 +509,39 @@
 				const phone =
 					activePanel &&
 					activePanel.querySelector( '[name="phone"]' );
-				if ( phone ) {
+				if ( phone && event.detail > 0 ) {
 					phone.focus();
 				}
 			} )
 		);
+
+		// Follow the expected keyboard interaction model for horizontal tabs.
+		tabs.forEach( ( tab, index ) => {
+			tab.addEventListener( 'keydown', ( event ) => {
+				const isRtl = root.getAttribute( 'dir' ) === 'rtl';
+				let nextIndex = index;
+
+				if ( event.key === 'Home' ) {
+					nextIndex = 0;
+				} else if ( event.key === 'End' ) {
+					nextIndex = tabs.length - 1;
+				} else if ( event.key === 'ArrowRight' ) {
+					nextIndex =
+						( index + ( isRtl ? -1 : 1 ) + tabs.length ) %
+						tabs.length;
+				} else if ( event.key === 'ArrowLeft' ) {
+					nextIndex =
+						( index + ( isRtl ? 1 : -1 ) + tabs.length ) %
+						tabs.length;
+				} else {
+					return;
+				}
+
+				event.preventDefault();
+				tabs[ nextIndex ].focus();
+				tabs[ nextIndex ].click();
+			} );
+		} );
 	};
 
 	document

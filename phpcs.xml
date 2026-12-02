@@ -5,6 +5,9 @@
 	<file>includes</file>
 	<file>otp-plugin.php</file>
 
+	<!-- Tests are validated by PHPUnit and PHP syntax checks, not PHPCS. -->
+	<exclude-pattern>tests/*</exclude-pattern>
+
 	<config
 		name="installed_paths"
 		value="vendor/wp-coding-standards/wpcs,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra"

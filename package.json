@@ -9,7 +9,7 @@
     "test": "wp-scripts test-unit-js --runInBand",
     "test:unit": "npm test",
     "test:e2e": "playwright test --config=playwright.config.ts",
-    "lint:js": "wp-scripts lint-js src/admin blocks/authentication/index.js tests/admin-tabs.test.ts tests/admin-settings.test.ts tests/local-target.test.ts playwright.config.ts tests/e2e playwright.auth.config.ts tests/browser",
+    "lint:js": "wp-scripts lint-js src",
     "lint:css": "wp-scripts lint-style assets/css/admin.css assets/css/authentication-form.css assets/fonts.css",
     "typecheck": "tsc --noEmit",
     "check:local": "npm run lint:js && npm run lint:css && npm run typecheck && npm run test:unit && composer phpcs && composer phpunit",

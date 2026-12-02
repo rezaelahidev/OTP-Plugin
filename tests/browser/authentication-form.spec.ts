@@ -63,15 +63,17 @@ function createMarkup(
 	options: {
 		customFields?: boolean;
 		mode?: 'otp' | 'password' | 'both';
+		dir?: 'ltr' | 'rtl';
 	} = {}
 ): string {
 	const customFields = Boolean( options.customFields );
 	const mode = options.mode || 'otp';
+	const dir = options.dir || 'ltr';
 	const tabs = customFields
 		? '<div role="tablist"><button type="button" role="tab" data-auth-tab data-auth-purpose="login" aria-selected="true">Login</button><button type="button" role="tab" data-auth-tab data-auth-purpose="registration" aria-selected="false">Create an account</button></div>'
 		: '';
 	return (
-		'<div id="otp-auth" class="mp-otp-auth" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
+		'<div id="otp-auth" class="mp-otp-auth" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
 		tabs +
 		renderForm( 'login', mode, customFields ) +
 		( customFields
@@ -210,6 +212,148 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		custom_fields: { display_name: 'Example User' },
 	} );
 	expect( verificationPayload ).not.toHaveProperty( 'purpose' );
+} );
+
+
+test( 'announces authentication errors assertively without exposing account state', async ( {
+	page,
+} ) => {
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'expired-challenge',
+				resend_after: 0,
+			} ),
+		} )
+	);
+	await page.route( '**/auth/otp/verify', ( route ) =>
+		route.fulfill( {
+			status: 410,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				message: 'This verification code has expired. Request a new code.',
+			} ),
+		} )
+	);
+
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'Phone' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'Continue' } ).click();
+	await page.getByLabel( 'Verification code' ).fill( '123456' );
+	await page.getByRole( 'button', { name: 'Verify code' } ).click();
+
+	const message = page.locator( '[data-auth-message]' );
+	await expect( message ).toHaveAttribute( 'role', 'alert' );
+	await expect( message ).toHaveAttribute( 'aria-live', 'assertive' );
+	await expect( message ).toContainText( 'verification code has expired' );
+	await expect( message ).not.toContainText( 'account exists' );
+} );
+
+test( 'resend control becomes available after the countdown and requests a fresh challenge', async ( {
+	page,
+} ) => {
+	let requestCount = 0;
+	await page.route( '**/auth/otp/request', ( route ) => {
+		requestCount += 1;
+		return route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'challenge-' + requestCount,
+				resend_after: 0,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'Phone' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'Continue' } ).click();
+	const resend = page.getByRole( 'button', { name: 'Resend code' } );
+	await expect( resend ).toBeVisible();
+	await expect( resend ).toBeEnabled();
+	await resend.click();
+	await expect.poll( () => requestCount ).toBe( 2 );
+	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+} );
+
+test( 'keeps the form busy while an authentication request is pending', async ( {
+	page,
+} ) => {
+	let releaseRequest: ( () => void ) | undefined;
+	let markRequestStarted: ( () => void ) | undefined;
+	const requestStarted = new Promise<void>( ( resolve ) => {
+		markRequestStarted = resolve;
+	} );
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		markRequestStarted?.();
+		await new Promise<void>( ( resolve ) => {
+			releaseRequest = resolve;
+		} );
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'busy-challenge',
+				resend_after: 0,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'Phone' ).fill( '09123456789' );
+	const submission = page.getByRole( 'button', { name: 'Continue' } ).click();
+	await requestStarted;
+	const form = page.locator( '[data-otp-auth-form]' );
+	await expect( form ).toHaveAttribute( 'aria-busy', 'true' );
+	await expect( page.getByRole( 'button', { name: 'Continue' } ) ).toBeDisabled();
+	releaseRequest?.();
+	await submission;
+	await expect( form ).toHaveAttribute( 'aria-busy', 'false' );
+} );
+
+test( 'supports arrow-key navigation between authentication tabs in LTR', async ( {
+	page,
+} ) => {
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { customFields: true, dir: 'ltr' } )
+	);
+	const loginTab = page.getByRole( 'tab', { name: 'Login' } );
+	const registrationTab = page.getByRole( 'tab', {
+		name: 'Create an account',
+	} );
+
+	await loginTab.focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( registrationTab ).toBeFocused();
+	await expect( registrationTab ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( page.locator( '[data-auth-panel="registration"]' ) ).toBeVisible();
+	await page.keyboard.press( 'Home' );
+	await expect( loginTab ).toBeFocused();
+	await expect( loginTab ).toHaveAttribute( 'aria-selected', 'true' );
+} );
+
+test( 'reverses horizontal tab arrow navigation in RTL', async ( {
+	page,
+} ) => {
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { customFields: true, dir: 'rtl' } )
+	);
+	const loginTab = page.getByRole( 'tab', { name: 'Login' } );
+	const registrationTab = page.getByRole( 'tab', {
+		name: 'Create an account',
+	} );
+
+	await loginTab.focus();
+	await page.keyboard.press( 'ArrowLeft' );
+	await expect( registrationTab ).toBeFocused();
+	await expect( registrationTab ).toHaveAttribute( 'aria-selected', 'true' );
 } );
 
 test( 'does not render account tabs when no custom registration fields are configured', async ( {
