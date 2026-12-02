@@ -271,7 +271,7 @@ final class AuthenticationFormRenderer {
 	private function enqueue_assets(): void {
 		wp_enqueue_style( 'melipayamak-otp-fonts', $this->plugin_url . 'assets/css/fonts.css', array(), filemtime( dirname( \MELI_OTP_FILE ) . '/assets/css/fonts.css' ) );
 		wp_enqueue_style( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/css/authentication-form.css', array( 'melipayamak-otp-fonts' ), filemtime( dirname( \MELI_OTP_FILE ) . '/assets/css/authentication-form.css' ) );
-		wp_enqueue_script( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/js/authentication-form.js', array( 'wp-i18n' ), filemtime( dirname( \MELI_OTP_FILE ) . '/assets/css/authentication-form.js' ), true );
+		wp_enqueue_script( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/js/authentication-form.js', array( 'wp-i18n' ), filemtime( dirname( \MELI_OTP_FILE ) . '/assets/js/authentication-form.js' ), true );
 		wp_localize_script(
 			'melipayamak-otp-authentication',
 			'melipayamakOtpAuth',
