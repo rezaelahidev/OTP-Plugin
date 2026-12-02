@@ -94,8 +94,18 @@ async function loadAuthenticationPage(
 			body: markup,
 		} )
 	);
+	page.on( 'pageerror', ( error ) => {
+		console.error( '[authentication browser pageerror]', error.stack || error.message );
+	} );
 	await page.goto( 'http://127.0.0.1/' );
 	await page.addScriptTag( { path: authenticationScript } );
+	const diagnostics = await page.locator( '#otp-auth' ).evaluate( ( root ) => ( {
+		labels: Array.from( root.querySelectorAll( 'label' ) ).map( ( label ) => label.textContent?.trim() ),
+		inputs: root.querySelectorAll( 'input' ).length,
+		tabs: root.querySelectorAll( '[data-auth-tab]' ).length,
+		forms: root.querySelectorAll( '[data-otp-auth-form]' ).length,
+	} ) );
+	console.log( '[authentication browser DOM]', JSON.stringify( diagnostics ) );
 }
 
 test( 'requests an OTP and reveals the verification step', async ( {
