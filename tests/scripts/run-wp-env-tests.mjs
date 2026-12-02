@@ -43,14 +43,8 @@ function run( command, args, options = {} ) {
 	} );
 }
 
-const wpEnv = ( args, options ) => {
-	const commandArgs =
-		args[ 0 ] === 'run'
-			? [ 'run', '--env=development', ...args.slice( 1 ) ]
-			: args;
-
-	return run( npmCommand, [ 'run', 'wp-env', '--', ...commandArgs ], options );
-};
+const wpEnv = ( args, options ) =>
+	run( npmCommand, [ 'run', 'wp-env', '--', ...args ], options );
 
 const pluginCommand = ( command, args = [], options ) =>
 	wpEnv(
@@ -98,7 +92,7 @@ try {
 		'melipayamak-otp/otp-plugin.php',
 	] );
 
-	console.log( '\\n[wp-env] Verifying plugin bootstrap in the development environment.' );
+	console.log( '\n[wp-env] Verifying plugin bootstrap in the development environment.' );
 	await wpEnv( [
 		'run',
 		'cli',
