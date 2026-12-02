@@ -10,7 +10,13 @@ test( 'formats the resend countdown with the active Persian locale without chang
 	page,
 } ) => {
 	await page.addInitScript( () => {
-		document.documentElement.lang = 'fa-IR';
+		document.addEventListener(
+			'DOMContentLoaded',
+			() => {
+				document.documentElement.lang = 'fa-IR';
+			},
+			{ once: true }
+		);
 		( window as Window & { melipayamakOtpAuth?: Record< string, string > } ).melipayamakOtpAuth = {
 			resend_in: 'ارسال مجدد در',
 			seconds: 'ثانیه',
