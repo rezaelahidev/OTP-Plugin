@@ -17,7 +17,14 @@ test( 'formats the resend countdown with the active Persian locale without chang
 			},
 			{ once: true }
 		);
-		( window as Window & { melipayamakOtpAuth?: Record< string, string > } ).melipayamakOtpAuth = {
+		const browserWindow = window as Window & {
+			wp?: { i18n?: { __( message: string ): string } };
+			melipayamakOtpAuth?: Record< string, string >;
+		};
+		browserWindow.wp = {
+			i18n: { __( message: string ) { return message; } },
+		};
+		browserWindow.melipayamakOtpAuth = {
 			resend_in: 'ارسال مجدد در',
 			seconds: 'ثانیه',
 		};
