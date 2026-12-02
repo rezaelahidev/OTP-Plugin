@@ -78,7 +78,7 @@ final class AuthenticationFormRenderer {
 		$copyright_text          = isset( $styles['copyright_text'] ) && is_string( $styles['copyright_text'] )
 			? $styles['copyright_text']
 			: __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
-		if ( 'Powered by MeliPayamak' === $copyright_text ) {
+		if ( 'Powered by MeliPayamak' === $copyright_text || 'قدرت‌گرفته از ملی پیامک' === $copyright_text ) {
 			$copyright_text = __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
 		}
 		$instance_id             = function_exists( 'wp_unique_id' )
@@ -132,25 +132,28 @@ final class AuthenticationFormRenderer {
 	private function enqueue_assets(): void {
 		wp_enqueue_style( 'melipayamak-otp-fonts', $this->plugin_url . 'assets/fonts.css', array(), '0.1.0' );
 		wp_enqueue_style( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/css/authentication-form.css', array( 'melipayamak-otp-fonts' ), '0.1.0' );
-		wp_enqueue_script( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/js/authentication-form.js', array(), '0.1.0', true );
+		wp_enqueue_script( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/js/authentication-form.js', array( 'wp-i18n' ), '0.1.0', true );
 		wp_localize_script(
 			'melipayamak-otp-authentication',
 			'melipayamakOtpAuth',
 			array(
-				'continue'             => 'ادامه',
-				'create_account'       => 'ایجاد حساب کاربری',
-				'verify_code'          => 'تأیید رمز یک‌بارمصرف',
-				'otp_prompt'           => 'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.',
-				'login_success'        => 'با موفقیت وارد حساب کاربری خود شدید.',
-				'registration_success' => 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.',
-				'request_error'        => 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
-				'field_error'          => 'لطفاً این فیلد را بررسی کنید.',
-				'resend_code'          => 'ارسال مجدد رمز',
-				'resend_in'            => 'ارسال مجدد تا',
-				'back_to_login'        => 'بازگشت به ورود',
-				'create_account_cta'   => 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید',
+				'continue'             => __( 'ادامه', 'melipayamak-otp' ),
+				'create_account'       => __( 'ایجاد حساب کاربری', 'melipayamak-otp' ),
+				'verify_code'          => __( 'تأیید رمز یک‌بارمصرف', 'melipayamak-otp' ),
+				'otp_prompt'           => __( 'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.', 'melipayamak-otp' ),
+				'login_success'        => __( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' ),
+				'registration_success' => __( 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.', 'melipayamak-otp' ),
+				'request_error'        => __( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'field_error'          => __( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' ),
+				'resend_code'          => __( 'ارسال مجدد رمز', 'melipayamak-otp' ),
+				'resend_in'            => __( 'ارسال مجدد تا', 'melipayamak-otp' ),
+				'back_to_login'        => __( 'بازگشت به ورود', 'melipayamak-otp' ),
+				'create_account_cta'   => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
 			)
 		);
+		if ( function_exists( 'wp_set_script_translations' ) ) {
+			wp_set_script_translations( 'melipayamak-otp-authentication', 'melipayamak-otp' );
+		}
 	}
 
 	/**
