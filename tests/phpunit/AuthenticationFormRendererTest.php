@@ -90,8 +90,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 			$this->assertStringContainsString( 'data-template-id="' . $template_id . '"', $html );
 			$this->assertStringContainsString( 'data-rest-base="https://example.test/wp-json/melipayamak-otp/v1"', $html );
 			$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
-			$this->assertStringContainsString( 'MeliPayamak', $html );
-			$this->assertStringContainsString( 'Powered by MeliPayamak', $html );
+			$this->assertStringContainsString( 'ملی پیامک', $html );
+			$this->assertStringContainsString( 'قدرت‌گرفته از ملی پیامک', $html );
 		}
 	}
 
@@ -116,7 +116,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
 
 		$this->assertStringNotContainsString( 'mp-otp-auth__brand', $html );
-		$this->assertStringNotContainsString( 'Powered by MeliPayamak', $html );
+		$this->assertStringNotContainsString( 'قدرت‌گرفته از ملی پیامک', $html );
 		$this->assertStringContainsString( 'data-template-id="snapp"', $html );
 	}
 
@@ -212,6 +212,10 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( '@media (max-width: 32rem)', $css );
 		$this->assertStringContainsString( 'margin-block', $css );
 		$this->assertStringContainsString( 'padding-block', $css );
+		$fonts = file_get_contents( dirname( __DIR__, 2 ) . '/assets/fonts.css' );
+		$this->assertIsString( $fonts );
+		$this->assertStringContainsString( '.mp-otp-auth', $fonts );
+		$this->assertStringContainsString( 'IRANSansWeb.woff2', $fonts );
 	}
 
 }
