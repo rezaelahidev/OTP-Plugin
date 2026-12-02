@@ -158,10 +158,10 @@
 							{
 								variant: 'tertiary',
 								onClick: () =>
-							props.setAttributes( {
-								logo_id: 0,
-								logo_visibility: '',
-							} ),
+									props.setAttributes( {
+										logo_id: 0,
+										logo_visibility: '',
+									} ),
 							},
 							__( 'Use site logo', 'melipayamak-otp' )
 						)
