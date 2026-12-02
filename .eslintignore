@@ -1,0 +1,2 @@
+# Keep automated tests out of JavaScript linting.
+tests/**
