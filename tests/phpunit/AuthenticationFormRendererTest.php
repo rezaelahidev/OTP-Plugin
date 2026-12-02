@@ -49,6 +49,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$register = substr( $html, strpos( $html, 'mp-otp-registration-heading' ) );
 
 		$this->assertStringContainsString( 'mp-otp-auth--separate', $html );
+		$this->assertStringContainsString( 'lang="fa"', $html );
 		$this->assertStringContainsString( 'role="tablist"', $html );
 		$this->assertSame( 2, substr_count( $html, 'data-auth-tab' ) );
 		$this->assertStringContainsString( 'data-auth-panel="login"', $html );
@@ -88,6 +89,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 			$this->assertStringContainsString( 'mp-otp-auth--template-' . $template_id, $html );
 			$this->assertStringContainsString( 'data-template-id="' . $template_id . '"', $html );
+			$this->assertStringContainsString( 'شماره تلفن همراه', $html );
+			$this->assertStringContainsString( 'ادامه', $html );
 			$this->assertStringContainsString( 'data-rest-base="https://example.test/wp-json/melipayamak-otp/v1"', $html );
 			$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
 			$this->assertStringContainsString( 'ملی پیامک', $html );
@@ -202,7 +205,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringNotContainsString( 'Login method', $html );
 		$this->assertStringNotContainsString( 'data-auth-method', $html );
 		$this->assertStringContainsString( 'data-password-step hidden', $html );
-		$this->assertStringContainsString( 'leave it empty to receive a one-time code', $html );
+		$this->assertStringContainsString( 'این بخش را خالی بگذارید', $html );
 		$this->assertStringContainsString( 'data-mode="both"', $html );
 	}
 
