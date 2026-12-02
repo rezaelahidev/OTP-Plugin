@@ -268,7 +268,9 @@ final class AuthenticationServiceTest extends TestCase {
 
 		$this->assertInstanceOf( WP_Error::class, $result );
 		$this->assertSame( 'registration_field_invalid', $result->get_error_code() );
+		$this->assertSame( 400, $result->get_error_data()['status'] );
 		$this->assertSame( 'custom_fields.plan', $result->get_error_data()['field'] );
+		$this->assertStringNotContainsString( 'Administrator', $result->get_error_message() );
 		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
 		$this->assertArrayNotHasKey( 101, $GLOBALS['otp_test_users'] );
 	}
@@ -448,6 +450,7 @@ final class AuthenticationServiceTest extends TestCase {
 
 		$this->assertInstanceOf( WP_Error::class, $blocked );
 		$this->assertSame( 'otp_rate_limited', $blocked->get_error_code() );
+		$this->assertSame( 429, $blocked->get_error_data()['status'] );
 	}
 
 }
