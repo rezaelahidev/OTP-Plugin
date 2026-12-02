@@ -296,7 +296,7 @@ final class Settings {
 				'logo_enabled'       => true,
 				'logo_attachment_id' => 0,
 				'copyright_enabled'  => true,
-				'copyright_text'     => 'Powered by MeliPayamak',
+				'copyright_text'     => 'قدرت‌گرفته از ملی پیامک',
 				'variation'          => 'standard',
 			),
 			'woocommerce'    => array(
