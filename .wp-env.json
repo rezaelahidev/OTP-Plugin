@@ -12,5 +12,8 @@
   },
   "mappings": {
     "wp-content/plugins/melipayamak-otp": "."
-  }
+  },
+  "plugins": [
+    "."
+  ]
 }
