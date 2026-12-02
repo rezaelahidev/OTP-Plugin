@@ -262,15 +262,23 @@
 				el( RangeControl, {
 					label: __( 'Form width', 'melipayamak-otp' ),
 					help: __(
-						'Set to zero to use the template width.',
+						'Use the button below to inherit the template width.',
 						'melipayamak-otp'
 					),
-					value: attributes.content_width,
-					min: 0,
+					value: attributes.content_width === 0 ? 544 : attributes.content_width,
+					min: 280,
 					max: 1000,
 					step: 10,
 					onChange: ( value ) => set( 'content_width', value ),
 				} ),
+				el(
+					Button,
+					{
+						variant: 'tertiary',
+						onClick: () => set( 'content_width', 0 ),
+					},
+					__( 'Use template width', 'melipayamak-otp' )
+				),
 				el( RangeControl, {
 					label: __( 'Field spacing', 'melipayamak-otp' ),
 					value: attributes.spacing,
