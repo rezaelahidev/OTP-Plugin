@@ -196,9 +196,9 @@
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? `${ resendIn } ${
-										this.formatCountdownNumber( remaining )
-									} ${ secondsLabel }`
+						? `${ resendIn } ${ this.formatCountdownNumber(
+							remaining
+						) } ${ secondsLabel }`
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
