@@ -13,10 +13,14 @@ define( 'TESTS_PLUGIN_DIR', dirname( __DIR__, 2 ) );
 define( 'TESTS_PLUGIN_FILE', TESTS_PLUGIN_DIR . '/otp-plugin.php' );
 define( 'TESTS_PLUGIN_DATA_DIR', TESTS_PLUGIN_DIR . '/tests/data/' );
 
-$wp_develop_dir = getenv( 'WP_DEVELOP_DIR' );
+$wp_tests_dir = getenv( 'WP_TESTS_DIR' );
 
-if ( ! defined( 'WP_CORE_DIR' ) && false !== $wp_develop_dir && '' !== $wp_develop_dir ) {
-	define( 'WP_CORE_DIR', rtrim( $wp_develop_dir, '/\\' ) . '/src' );
+if ( false === $wp_tests_dir || '' === $wp_tests_dir ) {
+	fwrite(
+		STDERR,
+		'WP_TESTS_DIR is not set. Run the WordPress integration suite inside the wp-env CLI container.' . PHP_EOL
+	);
+	exit( 1 );
 }
 
 if ( ! is_readable( TESTS_PLUGIN_FILE ) ) {
