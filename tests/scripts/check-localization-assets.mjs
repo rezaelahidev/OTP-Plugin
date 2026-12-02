@@ -79,6 +79,7 @@ const scriptCatalogs = [
 ];
 
 for ( const { source, file } of scriptCatalogs ) {
+	read( source );
 	const expectedHash = createHash( 'md5' ).update( source ).digest( 'hex' );
 	const expectedFile = 'languages/melipayamak-otp-fa_IR-' + expectedHash + '.json';
 	if ( file !== expectedFile ) {
