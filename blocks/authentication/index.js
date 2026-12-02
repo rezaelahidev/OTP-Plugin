@@ -170,7 +170,8 @@
 				colorControl( 'border_color', __( 'Field and border color', 'melipayamak-otp' ) ),
 				el( RangeControl, {
 					label: __( 'Border radius', 'melipayamak-otp' ),
-					value: attributes.border_radius,
+					help: __( 'When unchanged, the selected template keeps its own radius.', 'melipayamak-otp' ),
+					value: attributes.border_radius < 0 ? 12 : attributes.border_radius,
 					min: 0,
 					max: 40,
 					onChange: ( value ) => set( 'border_radius', value ),
