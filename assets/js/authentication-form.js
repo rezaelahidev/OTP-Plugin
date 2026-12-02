@@ -172,7 +172,7 @@
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? t( 'resend_in', 'ارسال مجدد تا' ) + ' ' + remaining + 's'
+						? t( 'resend_in', 'ارسال مجدد تا' ) + ' ' + remaining + ' ثانیه'
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
@@ -265,11 +265,10 @@
 			}
 			if ( ! response.ok ) {
 				const failure = new Error(
-					( result.message && /[\u0600-\u06FF]/.test( result.message ) && result.message ) ||
-						t(
-							'request_error',
-							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.'
-						)
+					t(
+						'request_error',
+						'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.'
+					)
 				);
 				failure.field =
 					result.data && result.data.field ? result.data.field : '';
