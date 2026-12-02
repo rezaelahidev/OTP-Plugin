@@ -51,6 +51,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 			const button = element.querySelector( 'button' );
 
 			return {
+				width: root.width,
 				maxWidth: root.maxWidth,
 				borderRadius: root.borderRadius,
 				fontSize: root.fontSize,
@@ -68,7 +69,8 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 	);
 
 	expect( presentation ).toEqual( {
-		maxWidth: '620px',
+		width: '620px',
+		maxWidth: '100%',
 		borderRadius: '18px',
 		fontSize: '18px',
 		backgroundColor: 'rgb(248, 250, 252)',
