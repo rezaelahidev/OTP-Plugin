@@ -65,7 +65,7 @@ The POT, MO and JavaScript JSON files are generated artifacts. The PO file is th
 
 ## 5. Proposed WP-CLI workflow
 
-WP-CLI provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, and `wp i18n make-json`. The installed WP-CLI 2.12.0 does **not** provide an `i18n audit` subcommand, so source coverage is checked by extracting a POT file and reviewing it; PO syntax and format are checked with GNU `msgfmt`.
+WP-CLI provides `wp i18n make-pot`, `wp i18n update-po`, `wp i18n make-mo`, and `wp i18n make-json`. The installed WP-CLI 2.12.0 does **not** provide an `i18n audit` subcommand. CI therefore extracts a temporary POT, uses GNU `msgcmp` to ensure the Persian PO covers every extracted source message, and uses `msgfmt --check --check-format` to validate PO syntax and placeholders.
 
 Run from the plugin root with WP-CLI (including its bundled i18n commands), gettext, and npm dependencies installed:
 
@@ -90,7 +90,10 @@ wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_
 # 5. Generate WordPress Jed JSON catalogs without purging messages from PO.
 wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp --no-purge
 
-# 6. Validate the PO catalog's syntax and printf-style placeholders.
+# 6. Ensure every extracted source string has a corresponding translation.
+msgcmp languages/melipayamak-otp-fa_IR.po /tmp/melipayamak-otp-audit.pot
+
+# 7. Validate the PO catalog's syntax and printf-style placeholders.
 msgfmt --check --check-format -o /dev/null languages/melipayamak-otp-fa_IR.po
 ```
 
@@ -103,7 +106,8 @@ The admin source is authored in TS/TSX, while WP-CLI's extractor scans JavaScrip
 The M12.1 implementation should add repeatable commands and CI checks for:
 
 - POT extraction from all supported runtime source surfaces with the canonical text domain.
-- POT extraction drift detection (generate to a temporary path and fail when committed POT is stale, rather than silently overwriting it).
+- Exact source-to-PO coverage comparison with `msgcmp`, so missing translations fail CI.
+- PO syntax, format, and placeholder validation with `msgfmt`.
 - PO syntax and format validation, including placeholders and plural metadata.
 - MO compilation reproducibility from the canonical PO.
 - JavaScript JSON catalog generation and script-handle/source mapping.
