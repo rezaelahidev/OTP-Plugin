@@ -197,6 +197,7 @@
 
 /* Basic: neutral, compact card with a restrained blue accent. */
 .mp-otp-auth--template-basic {
+	--mp-otp-radius: 0.85rem;
 	--mp-otp-accent: #1769aa;
 	background: var(--mp-otp-bg, #fff);
 	border: 1px solid var(--mp-otp-border);
@@ -211,6 +212,7 @@
 
 /* Digikala-inspired: crisp commerce layout and warm red action color. */
 .mp-otp-auth--template-digikala {
+	--mp-otp-radius: 0.35rem;
 	--mp-otp-accent: #e5322a;
 	background: var(--mp-otp-bg, #fff);
 	border: 1px solid var(--mp-otp-border, #e8e8e8);
@@ -236,6 +238,7 @@
 
 /* Snapp-inspired: friendly centered layout with a fresh green palette. */
 .mp-otp-auth--template-snapp {
+	--mp-otp-radius: 1.25rem;
 	--mp-otp-accent: #16a34a;
 	background: var(--mp-otp-bg, #f3fbf5);
 	border: 1px solid var(--mp-otp-border, #d9f0df);
@@ -261,6 +264,7 @@
 
 /* Tapsi-inspired: high-contrast night palette with a warm amber accent. */
 .mp-otp-auth--template-tapsi {
+	--mp-otp-radius: 0.8rem;
 	--mp-otp-border: #394253;
 	--mp-otp-text: #f4f6fa;
 	--mp-otp-muted: #b6c0ce;
