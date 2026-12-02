@@ -258,12 +258,16 @@ final class Settings {
 		$public   = self::public_settings( is_array( $settings ) ? $settings : self::defaults() );
 
 		// Replace the previous built-in English default without overriding custom copy.
-		if ( isset( $public['styles']['copyright_text'] ) && 'Powered by MeliPayamak' === $public['styles']['copyright_text'] ) {
+		if (
+			isset( $public['styles']['copyright_text'] ) &&
+			'Powered by MeliPayamak' === $public['styles']['copyright_text']
+		) {
 			$public['styles']['copyright_text'] = 'قدرت‌گرفته از ملی پیامک';
 		}
 
 		return $public;
 	}
+
 	/**
 	 * Returns the schema version 1 defaults.
 	 *
