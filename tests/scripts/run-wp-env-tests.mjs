@@ -43,8 +43,14 @@ function run( command, args, options = {} ) {
 	} );
 }
 
-const wpEnv = ( args, options ) =>
-	run( npmCommand, [ 'run', 'wp-env', '--', ...args ], options );
+const wpEnv = ( args, options ) => {
+	const commandArgs =
+		args[ 0 ] === 'run'
+			? [ 'run', '--env=development', ...args.slice( 1 ) ]
+			: args;
+
+	return run( npmCommand, [ 'run', 'wp-env', '--', ...commandArgs ], options );
+};
 
 const pluginCommand = ( command, args = [], options ) =>
 	wpEnv(
@@ -90,6 +96,15 @@ try {
 		'plugin',
 		'activate',
 		'melipayamak-otp/otp-plugin.php',
+	] );
+
+	console.log( '\\n[wp-env] Verifying plugin bootstrap in the development environment.' );
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'eval',
+		'if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "The OTP plugin is active but its authentication shortcode was not registered.\\n" ); exit( 1 ); } echo "Authentication shortcode is registered.\\n";',
 	] );
 
 	console.log( '\n[wp-env] Running isolated unit and real WordPress integration tests.' );
