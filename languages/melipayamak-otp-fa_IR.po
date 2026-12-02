@@ -999,3 +999,9 @@ msgstr "نحوه نمایش احراز هویت"
 
 msgid "Template"
 msgstr "قالب"
+
+msgid "MeliPayamak Login/Register"
+msgstr "ورود و ثبت‌نام ملی پیامک"
+
+msgid "Render the shared MeliPayamak phone login and registration form."
+msgstr "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."

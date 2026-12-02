@@ -33,6 +33,12 @@
       ],
       "Template": [
         "قالب"
+      ],
+      "MeliPayamak Login/Register": [
+        "ورود و ثبت‌نام ملی پیامک"
+      ],
+      "Render the shared MeliPayamak phone login and registration form.": [
+        "فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک را نمایش می‌دهد."
       ]
     }
   }
