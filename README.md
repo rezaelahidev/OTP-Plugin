@@ -79,6 +79,7 @@ For manual debugging, use:
 ```sh
 npm run env:start
 npm run wp-env -- run cli wp plugin activate melipayamak-otp/otp-plugin.php
+npm run wp-env -- run cli --env-cwd=wp-content/plugins/melipayamak-otp composer install --no-interaction --prefer-dist
 npm run wp-env -- run cli --env-cwd=wp-content/plugins/melipayamak-otp composer phpunit
 npm run env:stop
 ```
