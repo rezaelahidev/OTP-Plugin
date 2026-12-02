@@ -98,7 +98,7 @@
     "html": false
   },
   "editorStyle": [
-    "file:../../assets/fonts.css",
+    "file:../../assets/css/fonts.css",
     "file:../../assets/css/authentication-form.css"
   ],
   "editorScript": "file:./index.js"
