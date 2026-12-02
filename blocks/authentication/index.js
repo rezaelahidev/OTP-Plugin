@@ -386,7 +386,7 @@
 					children: __(
 						'Use site default font size',
 						'melipayamak-otp'
-					)
+					),
 				} )
 			)
 		);
