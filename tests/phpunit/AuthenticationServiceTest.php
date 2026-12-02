@@ -268,7 +268,9 @@ final class AuthenticationServiceTest extends TestCase {
 
 		$this->assertInstanceOf( WP_Error::class, $result );
 		$this->assertSame( 'registration_field_invalid', $result->get_error_code() );
+		$this->assertSame( 400, $result->get_error_data()['status'] );
 		$this->assertSame( 'custom_fields.plan', $result->get_error_data()['field'] );
+		$this->assertStringNotContainsString( 'Administrator', $result->get_error_message() );
 		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
 		$this->assertArrayNotHasKey( 101, $GLOBALS['otp_test_users'] );
 	}
@@ -335,6 +337,24 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
 	}
 
+
+	public function test_generic_authentication_failures_preserve_machine_contract_without_disclosing_sensitive_values(): void {
+		$phone = '09123456789';
+		$code  = '654321';
+
+		$invalid_phone = $this->service->request_otp( 'not-a-phone-number', '192.0.2.41' );
+		$invalid_challenge = $this->service->verify_otp( $phone, 'invalid-challenge-id', $code, '192.0.2.41' );
+
+		$this->assertInstanceOf( WP_Error::class, $invalid_phone );
+		$this->assertInstanceOf( WP_Error::class, $invalid_challenge );
+		$this->assertSame( 'authentication_failed', $invalid_phone->get_error_code() );
+		$this->assertSame( 'authentication_failed', $invalid_challenge->get_error_code() );
+		$this->assertSame( 400, $invalid_phone->get_error_data()['status'] );
+		$this->assertSame( 400, $invalid_challenge->get_error_data()['status'] );
+		$this->assertSame( $invalid_phone->get_error_message(), $invalid_challenge->get_error_message() );
+		$this->assertStringNotContainsString( $phone, $invalid_phone->get_error_message() );
+		$this->assertStringNotContainsString( $code, $invalid_challenge->get_error_message() );
+	}
 
 	public function test_expired_challenges_and_replayed_codes_are_rejected(): void {
 		$this->add_verified_user( 31, '+989123456781', 'strong-password-123' );
@@ -430,6 +450,7 @@ final class AuthenticationServiceTest extends TestCase {
 
 		$this->assertInstanceOf( WP_Error::class, $blocked );
 		$this->assertSame( 'otp_rate_limited', $blocked->get_error_code() );
+		$this->assertSame( 429, $blocked->get_error_data()['status'] );
 	}
 
 }
