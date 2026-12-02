@@ -1,0 +1,57 @@
+name: Repair PR 30 quality issues
+
+on:
+  push:
+    branches:
+      - fix/m11-authentication-block-assets-persian-branding
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    if: "!contains(github.event.head_commit.message, '[ci-repair]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies and gettext
+        run: |
+          npm ci
+          composer install --no-interaction --prefer-dist --no-progress
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gettext
+          curl -sSLo wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          chmod +x wp-cli.phar
+          sudo mv wp-cli.phar /usr/local/bin/wp
+      - name: Fix JavaScript and PHP coding standards
+        run: |
+          npx wp-scripts lint-js --fix assets/js/authentication-form.js blocks/authentication/index.js
+          vendor/bin/phpcbf --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php || test "$?" -eq 1
+      - name: Refresh localization catalogs
+        run: |
+          npm run i18n:pot
+          wp i18n update-po languages/melipayamak-otp.pot languages/melipayamak-otp-fa_IR.po
+          msgattrib --no-obsolete -o /tmp/melipayamak-otp-current.po languages/melipayamak-otp-fa_IR.po
+          cp /tmp/melipayamak-otp-current.po languages/melipayamak-otp-fa_IR.po
+          wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_IR.mo
+          wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp
+      - name: Commit fixes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add assets/js/authentication-form.js blocks/authentication/index.js includes/Frontend/AuthenticationEmbedController.php includes/Frontend/AuthenticationFormRenderer.php languages
+            git commit -m "[ci-repair] fix PR 30 formatting and localization catalogs"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
