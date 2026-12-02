@@ -384,7 +384,7 @@ final class SettingsTest extends TestCase {
 		$public = Settings::get_settings();
 
 		$this->assertSame( 0, $public['styles']['logo_attachment_id'] );
-		$this->assertSame( 'Powered by MeliPayamak', $public['styles']['copyright_text'] );
+		$this->assertSame( 'قدرت‌گرفته از ملی پیامک', $public['styles']['copyright_text'] );
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
 	}
 
