@@ -148,11 +148,11 @@
 				}
 			}
 			if ( this.submit ) {
-				let submitText = t( 'continue', 'Continue' );
+				let submitText = t( 'continue', 'ادامه' );
 				if ( visible ) {
-					submitText = t( 'verify_code', 'Verify code' );
+					submitText = t( 'verify_code', 'تأیید رمز' );
 				} else if ( this.model.purpose === 'registration' ) {
-					submitText = t( 'create_account', 'Create account' );
+					submitText = t( 'create_account', 'ایجاد حساب کاربری' );
 				}
 				this.submit.textContent = submitText;
 			}
@@ -167,12 +167,12 @@
 			}
 			window.clearInterval( this.resendTimer );
 			let remaining = Math.max( 0, Number( seconds ) || 0 );
-			const label = t( 'resend_code', 'Resend code' );
+			const label = t( 'resend_code', 'ارسال مجدد رمز' );
 			const update = () => {
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? t( 'resend_in', 'Resend in' ) + ' ' + remaining + 's'
+						? t( 'resend_in', 'ارسال مجدد تا' ) + ' ' + remaining + 's'
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
@@ -217,7 +217,7 @@
 			error.dataset.fieldError = 'true';
 			error.id = this.root.id + '-error-' + key;
 			error.setAttribute( 'role', 'alert' );
-			error.textContent = t( 'field_error', 'Please check this field.' );
+			error.textContent = t( 'field_error', 'لطفاً این فیلد را بررسی کنید.' );
 			input.setAttribute( 'aria-invalid', 'true' );
 			input.setAttribute( 'aria-describedby', error.id );
 			wrapper.appendChild( error );
@@ -259,16 +259,16 @@
 				throw new Error(
 					t(
 						'request_error',
-						'The request could not be completed. Please try again.'
+						'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.'
 					)
 				);
 			}
 			if ( ! response.ok ) {
 				const failure = new Error(
-					result.message ||
+					( result.message && /[\u0600-\u06FF]/.test( result.message ) && result.message ) ||
 						t(
 							'request_error',
-							'The request could not be completed. Please try again.'
+							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.'
 						)
 				);
 				failure.field =
@@ -292,7 +292,7 @@
 			this.view.showMessage(
 				t(
 					'otp_prompt',
-					'Enter the verification code sent to your phone.'
+					'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.'
 				),
 				false,
 				false
@@ -317,9 +317,9 @@
 				this.model.purpose === 'registration'
 					? t(
 							'registration_success',
-							'Your account is ready. You are now signed in.'
+							'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.'
 					  )
-					: t( 'login_success', 'You are now signed in.' )
+					: t( 'login_success', 'با موفقیت وارد حساب کاربری خود شدید.' )
 			);
 			window.location.reload();
 		}
@@ -334,7 +334,7 @@
 					password: this.model.password,
 				} );
 				this.view.showMessage(
-					t( 'login_success', 'You are now signed in.' )
+					t( 'login_success', 'با موفقیت وارد حساب کاربری خود شدید.' )
 				);
 				window.location.reload();
 				return;
@@ -366,7 +366,7 @@
 							? error.message
 							: t(
 									'request_error',
-									'The request could not be completed.'
+									'انجام درخواست ممکن نشد.'
 							  ),
 						true,
 						! field.startsWith( 'custom_fields.' )
@@ -461,10 +461,10 @@
 						}
 					}
 					registrationTrigger.textContent = registration
-						? t( 'back_to_login', 'Back to login' )
+						? t( 'back_to_login', 'بازگشت به ورود' )
 						: t(
 								'create_account_cta',
-								'New here? Create an account'
+								'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید'
 						  );
 					this.view.phoneInput.focus();
 				} );
