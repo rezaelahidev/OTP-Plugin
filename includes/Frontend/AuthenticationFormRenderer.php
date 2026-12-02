@@ -70,7 +70,7 @@ final class AuthenticationFormRenderer {
 				false,
 				array(
 					'class' => 'mp-otp-auth__logo',
-					'alt'   => __( 'MeliPayamak', 'melipayamak-otp' ),
+					'alt'   => __( 'ملی پیامک', 'melipayamak-otp' ),
 				)
 			)
 			: '';
