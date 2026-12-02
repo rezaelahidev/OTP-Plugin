@@ -1,0 +1,124 @@
+import { expect, test } from '@playwright/test';
+import path from 'node:path';
+
+const authenticationStylesheet = path.resolve(
+	process.cwd(),
+	'assets/css/authentication-form.css'
+);
+
+const customizedForm = `
+	<div
+		id="customized-auth"
+		class="mp-otp-auth mp-otp-auth--unified mp-otp-auth--template-basic mp-otp-auth--align-right"
+		dir="rtl"
+		style="
+			--mp-otp-bg: #f8fafc;
+			--mp-otp-text: #202833;
+			--mp-otp-accent: #1769aa;
+			--mp-otp-border: #d7dce2;
+			--mp-otp-radius: 18px;
+			--mp-otp-width: 620px;
+			--mp-otp-spacing: 24px;
+			--mp-otp-font-size: 18px;
+		"
+	>
+		<div class="mp-otp-auth__brand">
+			<img class="mp-otp-auth__logo" src="https://example.test/logo.png" alt="MeliPayamak">
+		</div>
+		<form class="mp-otp-auth__form">
+			<div class="mp-otp-auth__field">
+				<label for="customized-phone">Phone</label>
+				<input id="customized-phone" type="tel">
+			</div>
+			<button class="mp-otp-auth__submit" type="submit">Continue</button>
+		</form>
+		<footer class="mp-otp-auth__copyright">Custom copyright</footer>
+	</div>
+`;
+
+test( 'applies every resolved presentation CSS value to the frontend form', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 1280, height: 900 } );
+	await page.setContent( customizedForm );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+
+	const presentation = await page.locator( '#customized-auth' ).evaluate(
+		( element ) => {
+			const root = getComputedStyle( element );
+			const form = element.querySelector( '.mp-otp-auth__form' );
+			const input = element.querySelector( 'input' );
+			const button = element.querySelector( 'button' );
+
+			return {
+				maxWidth: root.maxWidth,
+				borderRadius: root.borderRadius,
+				fontSize: root.fontSize,
+				backgroundColor: root.backgroundColor,
+				color: root.color,
+				marginInlineStart: root.marginInlineStart,
+				marginInlineEnd: root.marginInlineEnd,
+				formGap: form ? getComputedStyle( form ).rowGap : '',
+				inputBorderColor: input ? getComputedStyle( input ).borderTopColor : '',
+				buttonColor: button ? getComputedStyle( button ).backgroundColor : '',
+				logoVisible: Boolean( element.querySelector( '.mp-otp-auth__logo' ) ),
+				copyright: element.querySelector( '.mp-otp-auth__copyright' )?.textContent,
+			};
+		}
+	);
+
+	expect( presentation ).toEqual( {
+		maxWidth: '620px',
+		borderRadius: '18px',
+		fontSize: '18px',
+		backgroundColor: 'rgb(248, 250, 252)',
+		color: 'rgb(32, 40, 51)',
+		marginInlineStart: 'auto',
+		marginInlineEnd: '0px',
+		formGap: '24px',
+		inputBorderColor: 'rgb(215, 220, 226)',
+		buttonColor: 'rgb(23, 105, 170)',
+		logoVisible: true,
+		copyright: 'Custom copyright',
+	} );
+} );
+
+test( 'keeps per-instance styles isolated and responsive on narrow viewports', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 375, height: 812 } );
+	await page.setContent( `
+		<div
+			class="mp-otp-auth mp-otp-auth--template-basic"
+			style="--mp-otp-width: 620px; --mp-otp-accent: #1769aa;"
+		>
+			<form class="mp-otp-auth__form"><button class="mp-otp-auth__submit">First</button></form>
+		</div>
+		<div
+			class="mp-otp-auth mp-otp-auth--template-snapp"
+			style="--mp-otp-width: 320px; --mp-otp-accent: #16a34a;"
+		>
+			<form class="mp-otp-auth__form"><button class="mp-otp-auth__submit">Second</button></form>
+		</div>
+	` );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+
+	const forms = await page.locator( '.mp-otp-auth' ).evaluateAll( ( elements ) =>
+		elements.map( ( element ) => {
+			const root = getComputedStyle( element );
+			const button = element.querySelector( 'button' );
+			return {
+				width: element.getBoundingClientRect().width,
+				maxWidth: root.maxWidth,
+				accent: button ? getComputedStyle( button ).backgroundColor : '',
+			};
+		} )
+	);
+
+	expect( forms[ 0 ].maxWidth ).toBe( '620px' );
+	expect( forms[ 1 ].maxWidth ).toBe( '320px' );
+	expect( forms[ 0 ].accent ).toBe( 'rgb(23, 105, 170)' );
+	expect( forms[ 1 ].accent ).toBe( 'rgb(22, 163, 74)' );
+	expect( forms[ 0 ].width ).toBeLessThanOrEqual( 359 );
+	expect( forms[ 1 ].width ).toBeLessThanOrEqual( 359 );
+} );
