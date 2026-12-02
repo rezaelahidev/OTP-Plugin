@@ -393,3 +393,41 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 		password: 'a-long-password-value',
 	} );
 } );
+
+
+test( 'formats the resend countdown with the active Persian locale without changing phone payloads', async ( {
+	page,
+} ) => {
+	await page.addInitScript( () => {
+		document.documentElement.lang = 'fa-IR';
+		( window as Window & { melipayamakOtpAuth?: Record< string, string > } ).melipayamakOtpAuth = {
+			resend_in: 'ارسال مجدد در',
+			seconds: 'ثانیه',
+		};
+	} );
+	let requestPayload: Record< string, unknown > | undefined;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requestPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'localized-countdown',
+				resend_after: 30,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup( { dir: 'rtl' } ) );
+	await page.getByLabel( 'Phone' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'Continue' } ).click();
+
+	const resend = page.locator( '[data-auth-resend]' );
+	await expect( resend ).toBeVisible();
+	await expect( resend ).toContainText( 'ارسال مجدد در ۳۰ ثانیه' );
+	expect( requestPayload ).toEqual( {
+		phone: '09123456789',
+		purpose: 'login',
+	} );
+} );
