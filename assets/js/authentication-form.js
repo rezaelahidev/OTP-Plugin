@@ -286,7 +286,7 @@
 			this.view.showMessage(
 				t(
 					'otp_prompt',
-					'Enter the verification code sent to your phone.'
+					'If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.'
 				),
 				false,
 				false
@@ -360,7 +360,7 @@
 							? error.message
 							: t(
 									'request_error',
-									'The request could not be completed.'
+									'The request could not be completed. Please try again.'
 							  ),
 						true,
 						! field.startsWith( 'custom_fields.' )
