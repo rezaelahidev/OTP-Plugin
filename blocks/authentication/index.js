@@ -100,6 +100,17 @@
 					onChange: ( value ) => set( 'template', value ),
 				} ),
 				el( SelectControl, {
+					label: __( 'Registration form', 'melipayamak-otp' ),
+					help: __(
+						'You can hide registration for this instance. The site-wide setting can still disable it globally.',
+						'melipayamak-otp'
+					),
+					value: attributes.registration_visibility || '',
+					options: visibilityOptions,
+					onChange: ( value ) =>
+						set( 'registration_visibility', value ),
+				} ),
+				el( SelectControl, {
 					label: __( 'Logo visibility', 'melipayamak-otp' ),
 					help: __(
 						'Override the logo visibility configured in plugin settings.',
