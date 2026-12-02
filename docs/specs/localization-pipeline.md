@@ -87,8 +87,8 @@ wp i18n update-po languages/melipayamak-otp.pot languages/melipayamak-otp-fa_IR.
 # 4. Compile the PHP gettext catalog.
 wp i18n make-mo languages/melipayamak-otp-fa_IR.po languages/melipayamak-otp-fa_IR.mo
 
-# 5. Generate WordPress Jed JSON catalogs without purging messages from PO.
-wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp --no-purge
+# 5. Generate WordPress Jed JSON catalogs without modifying the source PO catalog.
+wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp
 
 # 6. Ensure every extracted source string has a corresponding translation.
 msgmerge --no-fuzzy-matching --quiet -o /tmp/melipayamak-otp-merged.po languages/melipayamak-otp-fa_IR.po /tmp/melipayamak-otp-audit.pot
