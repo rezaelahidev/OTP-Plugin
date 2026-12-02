@@ -198,9 +198,9 @@
 /* Basic: neutral, compact card with a restrained blue accent. */
 .mp-otp-auth--template-basic {
 	--mp-otp-accent: #1769aa;
-	background: #fff;
+	background: var(--mp-otp-bg, #fff);
 	border: 1px solid var(--mp-otp-border);
-	border-radius: 0.85rem;
+	border-radius: var(--mp-otp-radius, 0.85rem);
 	box-shadow: 0 8px 28px rgb(16 24 40 / 7%);
 	padding: clamp(1.1rem, 3vw, 2rem);
 }
@@ -212,9 +212,9 @@
 /* Digikala-inspired: crisp commerce layout and warm red action color. */
 .mp-otp-auth--template-digikala {
 	--mp-otp-accent: #e5322a;
-	background: #fff;
-	border: 1px solid #e8e8e8;
-	border-radius: 0.35rem;
+	background: var(--mp-otp-bg, #fff);
+	border: 1px solid var(--mp-otp-border, #e8e8e8);
+	border-radius: var(--mp-otp-radius, 0.35rem);
 	box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
 	padding: clamp(1rem, 3vw, 1.8rem);
 }
@@ -237,9 +237,9 @@
 /* Snapp-inspired: friendly centered layout with a fresh green palette. */
 .mp-otp-auth--template-snapp {
 	--mp-otp-accent: #16a34a;
-	background: #f3fbf5;
-	border: 1px solid #d9f0df;
-	border-radius: 1.25rem;
+	background: var(--mp-otp-bg, #f3fbf5);
+	border: 1px solid var(--mp-otp-border, #d9f0df);
+	border-radius: var(--mp-otp-radius, 1.25rem);
 	padding: clamp(1.25rem, 4vw, 2.25rem);
 }
 
