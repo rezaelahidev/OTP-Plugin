@@ -98,6 +98,28 @@ final class AuthenticationFormRendererTest extends TestCase {
 		}
 	}
 
+	public function test_authentication_template_uses_persian_for_all_builtin_visible_copy(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'نام نمایشی', 'key' => 'display_name', 'type' => 'text', 'required' => false, 'options' => array() ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'lang="fa"', $html );
+		$this->assertStringContainsString( 'انتخاب نوع حساب کاربری', $html );
+		$this->assertStringContainsString( 'ورود', $html );
+		$this->assertStringContainsString( 'ایجاد حساب کاربری', $html );
+		$this->assertStringContainsString( 'شماره تلفن همراه', $html );
+		$this->assertStringContainsString( 'رمز یک‌بارمصرف', $html );
+		$this->assertStringContainsString( 'ادامه', $html );
+		$this->assertStringContainsString( 'ارسال مجدد رمز', $html );
+		$this->assertStringNotContainsString( 'Phone number', $html );
+		$this->assertStringNotContainsString( 'Verification code', $html );
+		$this->assertStringNotContainsString( 'Create account', $html );
+	}
+
 	public function test_unknown_template_falls_back_to_basic_without_changing_authentication_markup(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['template_id'] = '../unexpected-template';
