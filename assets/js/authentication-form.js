@@ -180,18 +180,16 @@
 				'resend_code',
 				wp.i18n.__( 'ارسال مجدد رمز', 'melipayamak-otp' )
 			);
+			const resendIn = t(
+				'resend_in',
+				wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
+			);
+			const secondsLabel = wp.i18n.__( 'ثانیه', 'melipayamak-otp' );
 			const update = () => {
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? [
-								t(
-									'resend_in',
-									wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
-								),
-								remaining,
-								wp.i18n.__( 'ثانیه', 'melipayamak-otp' ),
-						  ].join( ' ' )
+						? `${ resendIn } ${ remaining } ${ secondsLabel }`
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
@@ -236,13 +234,11 @@
 			error.dataset.fieldError = 'true';
 			error.id = this.root.id + '-error-' + key;
 			error.setAttribute( 'role', 'alert' );
-			error.textContent = t(
-				'field_error',
-				wp.i18n.__(
-					'لطفاً این فیلد را بررسی کنید.',
-					'melipayamak-otp'
-				)
+			const fieldError = wp.i18n.__(
+				'لطفاً این فیلد را بررسی کنید.',
+				'melipayamak-otp'
 			);
+			error.textContent = t( 'field_error', fieldError );
 			input.setAttribute( 'aria-invalid', 'true' );
 			input.setAttribute( 'aria-describedby', error.id );
 			wrapper.appendChild( error );
@@ -375,15 +371,14 @@
 					phone: this.model.phone,
 					password: this.model.password,
 				} );
-				this.view.showMessage(
-					t(
-						'login_success',
-						wp.i18n.__(
-							'با موفقیت وارد حساب کاربری خود شدید.',
-							'melipayamak-otp'
-						)
+				const loginSuccess = t(
+					'login_success',
+					wp.i18n.__(
+						'با موفقیت وارد حساب کاربری خود شدید.',
+						'melipayamak-otp'
 					)
 				);
+				this.view.showMessage( loginSuccess ););
 				window.location.reload();
 				return;
 			}
@@ -409,16 +404,15 @@
 				} catch ( error ) {
 					const field = error && error.field ? error.field : '';
 					this.view.showFieldError( field );
+					const fallbackMessage = t(
+						'request_error',
+						wp.i18n.__( 'انجام درخواست ممکن نشد.', 'melipayamak-otp' )
+					);
 					this.view.showMessage(
-						error instanceof Error
-							? error.message
-							: t(
-									'request_error',
-									wp.i18n.__( 'انجام درخواست ممکن نشد.', 'melipayamak-otp' )
-							  ),
+						error instanceof Error ? error.message : fallbackMessage,
 						true,
 						! field.startsWith( 'custom_fields.' )
-					);
+					););
 				} finally {
 					this.view.setBusy( false );
 				}
