@@ -172,7 +172,7 @@
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? t( 'resend_in', wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' ) ) + ' ' + remaining + ' ثانیه'
+						? t( 'resend_in', wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' ) ) + ' ' + remaining + ' ' + wp.i18n.__( 'ثانیه', 'melipayamak-otp' )
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
