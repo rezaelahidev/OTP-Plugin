@@ -36,7 +36,7 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertFileExists( $plugin_directory . 'blocks/authentication/block.json' );
 		$block_metadata = json_decode( (string) file_get_contents( $plugin_directory . 'blocks/authentication/block.json' ), true );
 		$this->assertIsArray( $block_metadata );
-		$this->assertContains( 'file:../../assets/fonts.css', $block_metadata['editorStyle'] );
+		$this->assertContains( 'file:../../assets/css/fonts.css', $block_metadata['editorStyle'] );
 		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['editorStyle'] );
 		$this->assertArrayHasKey( 'background_color', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'registration_visibility', $block_metadata['attributes'] );
