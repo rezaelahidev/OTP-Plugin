@@ -88,7 +88,7 @@ Unknown attributes are ignored. Colors must be valid three- or six-digit hexadec
 
 ## Documentation maintenance
 
-Any implementation change to configuration precedence, inheritance sentinels, accepted ranges, editor reset behavior, or responsive rendering must update this specification and the README in the same pull request. Regenerate the POT, Persian PO/MO, and source-hashed Jed JSON catalog whenever the block's translatable source strings change.
+Any implementation change to configuration precedence, inheritance sentinels, accepted ranges, editor reset behavior, or responsive rendering must update this specification and the README in the same pull request. Regenerate the POT, Persian PO/MO, and Jed JSON catalog whenever the block's translatable source strings change; the catalog filename is derived from the registered script path, so source-string edits update its contents rather than its filename.
 
 ## Frontend assets and multiple instances
 
