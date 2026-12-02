@@ -184,8 +184,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$first    = $renderer->render();
 		$second   = $renderer->render();
 
-		preg_match( '/<div id="([^"]+)" class="mp-otp-auth/', $first, $first_root );
-		preg_match( '/<div id="([^"]+)" class="mp-otp-auth/', $second, $second_root );
+		preg_match( '/<div lang="fa" id="([^"]+)" class="mp-otp-auth/', $first, $first_root );
+		preg_match( '/<div lang="fa" id="([^"]+)" class="mp-otp-auth/', $second, $second_root );
 
 		$this->assertNotEmpty( $first_root[1] );
 		$this->assertNotEmpty( $second_root[1] );
