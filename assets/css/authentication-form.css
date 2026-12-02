@@ -9,7 +9,6 @@
 	color: var(--mp-otp-text);
 	background: var(--mp-otp-bg, transparent);
 	border-radius: var(--mp-otp-radius);
-	max-width: var(--mp-otp-width, 34rem);
 	margin-inline: auto;
 	font-family: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
 	font-size: var(--mp-otp-font-size);
