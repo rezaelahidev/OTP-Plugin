@@ -71,6 +71,7 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $block_html );
 		$this->assertStringNotContainsString( '<script>', $invalid_html );
 		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_scripts'][0][0] );
-		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_styles'][0][0] );
+		$this->assertSame( 'melipayamak-otp-fonts', $GLOBALS['otp_test_styles'][0][0] );
+		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_styles'][1][0] );
 	}
 }
