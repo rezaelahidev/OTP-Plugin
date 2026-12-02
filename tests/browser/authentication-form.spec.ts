@@ -21,7 +21,7 @@ function renderForm(
 			  ( purpose === 'login' && mode === 'both' ? 'hidden' : '' ) +
 			  '><label for="otp-password-' +
 			  purpose +
-			  '">Password</label><input id="otp-password-' +
+			  '">گذرواژه</label><input id="otp-password-' +
 			  purpose +
 			  '" name="password" type="password" ' +
 			  ( mode === 'password' ? 'required' : '' ) +
@@ -40,7 +40,7 @@ function renderForm(
 		'">' +
 		'<label for="otp-phone-' +
 		purpose +
-		'">Phone</label><input id="otp-phone-' +
+		'">شماره تلفن همراه</label><input id="otp-phone-' +
 		purpose +
 		'" name="phone" required>' +
 		'<input type="hidden" name="challenge_id" value="">' +
@@ -48,13 +48,13 @@ function renderForm(
 		registrationFields +
 		'<div data-otp-step hidden><label for="otp-code-' +
 		purpose +
-		'">Verification code</label><input id="otp-code-' +
+		'">رمز یک‌بارمصرف</label><input id="otp-code-' +
 		purpose +
 		'" name="code"></div>' +
 		'<div data-auth-message role="status" aria-live="polite" tabindex="-1"></div>' +
 		'<button type="submit" class="mp-otp-auth__submit">' +
-		( purpose === 'registration' ? 'Create account' : 'Continue' ) +
-		'</button><button type="button" data-auth-resend hidden disabled>Resend code</button>' +
+		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ادامه' ) +
+		'</button><button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
 		'</form></section>'
 	);
 }
@@ -70,7 +70,7 @@ function createMarkup(
 	const mode = options.mode || 'otp';
 	const dir = options.dir || 'ltr';
 	const tabs = customFields
-		? '<div role="tablist"><button type="button" role="tab" data-auth-tab data-auth-purpose="login" aria-selected="true">Login</button><button type="button" role="tab" data-auth-tab data-auth-purpose="registration" aria-selected="false">Create an account</button></div>'
+		? '<div role="tablist"><button type="button" role="tab" data-auth-tab data-auth-purpose="login" aria-selected="true">ورود</button><button type="button" role="tab" data-auth-tab data-auth-purpose="registration" aria-selected="false">ایجاد حساب کاربری</button></div>'
 		: '';
 	return (
 		'<div id="otp-auth" class="mp-otp-auth" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
@@ -116,13 +116,13 @@ test( 'requests an OTP and reveals the verification step', async ( {
 	} );
 
 	await loadAuthenticationPage( page, createMarkup() );
-	await page.getByLabel( 'Phone' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'Continue' } ).click();
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'ادامه' } ).click();
 
 	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
-	await expect( page.getByLabel( 'Verification code' ) ).toBeVisible();
+	await expect( page.getByLabel( 'رمز یک‌بارمصرف' ) ).toBeVisible();
 	await expect( page.locator( '[data-auth-message]' ) ).toContainText(
-		'Enter the verification code'
+		'رمز یک‌بارمصرف ارسال‌شده'
 	);
 	expect( requestPayload ).toEqual( {
 		phone: '09123456789',
@@ -145,12 +145,12 @@ test( 'switches between separate login and registration forms when custom fields
 	await expect( loginPanel ).toBeVisible();
 	await expect( registrationPanel ).toBeHidden();
 
-	await page.getByRole( 'tab', { name: 'Create an account' } ).click();
+	await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
 	await expect( loginPanel ).toBeHidden();
 	await expect( registrationPanel ).toBeVisible();
 	await expect( page.getByLabel( 'Display name' ) ).toBeVisible();
 
-	await page.getByRole( 'tab', { name: 'Login' } ).click();
+	await page.getByRole( 'tab', { name: 'ورود' } ).click();
 	await expect( loginPanel ).toBeVisible();
 	await expect( registrationPanel ).toBeHidden();
 	await expect( loginPanel.locator( '[data-custom-field]' ) ).toHaveCount(
@@ -189,18 +189,18 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		page,
 		createMarkup( { customFields: true, mode: 'both' } )
 	);
-	await page.getByRole( 'tab', { name: 'Create an account' } ).click();
+	await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
 	await page
 		.locator( '[data-auth-panel="registration"]' )
-		.getByLabel( 'Phone' )
+		.getByLabel( 'شماره تلفن همراه' )
 		.fill( '09123456789' );
 	await page.getByLabel( 'Display name' ).fill( 'Example User' );
-	await page.getByRole( 'button', { name: 'Create account' } ).click();
+	await page.getByRole( 'button', { name: 'ایجاد حساب کاربری' } ).click();
 	await page
 		.locator( '[data-auth-panel="registration"]' )
-		.getByLabel( 'Verification code' )
+		.getByLabel( 'رمز یک‌بارمصرف' )
 		.fill( '123456' );
-	await page.getByRole( 'button', { name: 'Verify code' } ).click();
+	await page.getByRole( 'button', { name: 'تأیید رمز یک‌بارمصرف' } ).click();
 
 	await expect( page.getByLabel( 'Display name' ) ).toHaveAttribute(
 		'aria-invalid',
@@ -234,21 +234,21 @@ test( 'announces authentication errors assertively without exposing account stat
 			status: 410,
 			contentType: 'application/json',
 			body: JSON.stringify( {
-				message: 'This verification code has expired. Request a new code.',
+				message: 'This انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.. Request a new code.',
 			} ),
 		} )
 	);
 
 	await loadAuthenticationPage( page, createMarkup() );
-	await page.getByLabel( 'Phone' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'Continue' } ).click();
-	await page.getByLabel( 'Verification code' ).fill( '123456' );
-	await page.getByRole( 'button', { name: 'Verify code' } ).click();
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'ادامه' } ).click();
+	await page.getByLabel( 'رمز یک‌بارمصرف' ).fill( '123456' );
+	await page.getByRole( 'button', { name: 'تأیید رمز یک‌بارمصرف' } ).click();
 
 	const message = page.locator( '[data-auth-message]' );
 	await expect( message ).toHaveAttribute( 'role', 'alert' );
 	await expect( message ).toHaveAttribute( 'aria-live', 'assertive' );
-	await expect( message ).toContainText( 'verification code has expired' );
+	await expect( message ).toContainText( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.' );
 	await expect( message ).not.toContainText( 'account exists' );
 } );
 
@@ -270,9 +270,9 @@ test( 'resend control becomes available after the countdown and requests a fresh
 	} );
 
 	await loadAuthenticationPage( page, createMarkup() );
-	await page.getByLabel( 'Phone' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'Continue' } ).click();
-	const resend = page.getByRole( 'button', { name: 'Resend code' } );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'ادامه' } ).click();
+	const resend = page.getByRole( 'button', { name: 'ارسال مجدد رمز' } );
 	await expect( resend ).toBeVisible();
 	await expect( resend ).toBeEnabled();
 	await resend.click();
@@ -305,12 +305,12 @@ test( 'keeps the form busy while an authentication request is pending', async ( 
 	} );
 
 	await loadAuthenticationPage( page, createMarkup() );
-	await page.getByLabel( 'Phone' ).fill( '09123456789' );
-	const submission = page.getByRole( 'button', { name: 'Continue' } ).click();
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	const submission = page.getByRole( 'button', { name: 'ادامه' } ).click();
 	await requestStarted;
 	const form = page.locator( '[data-otp-auth-form]' );
 	await expect( form ).toHaveAttribute( 'aria-busy', 'true' );
-	await expect( page.getByRole( 'button', { name: 'Continue' } ) ).toBeDisabled();
+	await expect( page.getByRole( 'button', { name: 'ادامه' } ) ).toBeDisabled();
 	releaseRequest?.();
 	await submission;
 	await expect( form ).toHaveAttribute( 'aria-busy', 'false' );
@@ -323,9 +323,9 @@ test( 'supports arrow-key navigation between authentication tabs in LTR', async 
 		page,
 		createMarkup( { customFields: true, dir: 'ltr' } )
 	);
-	const loginTab = page.getByRole( 'tab', { name: 'Login' } );
+	const loginTab = page.getByRole( 'tab', { name: 'ورود' } );
 	const registrationTab = page.getByRole( 'tab', {
-		name: 'Create an account',
+		name: 'ایجاد حساب کاربری',
 	} );
 
 	await loginTab.focus();
@@ -345,9 +345,9 @@ test( 'reverses horizontal tab arrow navigation in RTL', async ( {
 		page,
 		createMarkup( { customFields: true, dir: 'rtl' } )
 	);
-	const loginTab = page.getByRole( 'tab', { name: 'Login' } );
+	const loginTab = page.getByRole( 'tab', { name: 'ورود' } );
 	const registrationTab = page.getByRole( 'tab', {
-		name: 'Create an account',
+		name: 'ایجاد حساب کاربری',
 	} );
 
 	await loginTab.focus();
@@ -382,10 +382,10 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 	await expect( page.locator( '[data-auth-method]' ) ).toHaveCount( 0 );
 	await expect( page.locator( '[data-password-step]' ) ).toBeHidden();
 
-	await page.getByLabel( 'Phone' ).fill( '09123456789' );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
 	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
-	await page.getByLabel( 'Password' ).fill( 'a-long-password-value' );
-	await page.getByRole( 'button', { name: 'Continue' } ).click();
+	await page.getByLabel( 'گذرواژه' ).fill( 'a-long-password-value' );
+	await page.getByRole( 'button', { name: 'ادامه' } ).click();
 	await expect.poll( () => passwordPayload ).toBeDefined();
 
 	expect( passwordPayload ).toEqual( {
