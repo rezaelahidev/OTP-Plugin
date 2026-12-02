@@ -30,6 +30,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
 		$this->assertStringNotContainsString( 'data-custom-field=', $html );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_scripts'], 0 ) );
+		$this->assertContains( 'wp-i18n', $GLOBALS['otp_test_scripts'][0][2] );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_styles'], 0 ) );
 		$this->assertContains( 'melipayamakOtpAuth', array_column( $GLOBALS['otp_test_localized_scripts'], 1 ) );
 	}
