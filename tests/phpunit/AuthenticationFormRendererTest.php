@@ -131,6 +131,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
 
 		$this->assertStringContainsString( 'src="https://example.test/media/73.png"', $html );
+		$this->assertStringContainsString( 'alt="ملی پیامک"', $html );
 		$this->assertStringNotContainsString( 'mp-otp-auth__brand-mark', $html );
 		$this->assertStringContainsString( '&lt;script&gt;alert(1)&lt;/script&gt;', $html );
 		$this->assertStringNotContainsString( '<script>alert(1)</script>', $html );
