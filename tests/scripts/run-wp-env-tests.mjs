@@ -82,9 +82,11 @@ try {
 		'melipayamak-otp/otp-plugin.php',
 	] );
 
-	console.log( '\n[wp-env] Installing locked PHP dependencies in the CLI container.' );
+	console.log( '\n[wp-env] Resolving the WordPress integration test dependency and installing PHP dependencies in the CLI container.' );
 	await pluginCommand( 'composer', [
-		'install',
+		'update',
+		'yoast/wp-test-utils',
+		'--with-dependencies',
 		'--no-interaction',
 		'--prefer-dist',
 		'--no-progress',
