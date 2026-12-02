@@ -38,9 +38,51 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertIsArray( $block_metadata );
 		$this->assertContains( 'file:../../assets/fonts.css', $block_metadata['editorStyle'] );
 		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['editorStyle'] );
+		$this->assertArrayHasKey( 'background_color', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'logo_visibility', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'copyright_text', $block_metadata['attributes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
 		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
+	}
+
+
+	public function test_advanced_shortcode_attributes_override_site_presentation_settings(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['logo_enabled'] = false;
+		$settings['styles']['copyright_enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$GLOBALS['otp_test_image_attachments'][73] = true;
+
+		$controller = new AuthenticationEmbedController(
+			new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ),
+			dirname( __DIR__, 2 )
+		);
+		$controller->register_shortcode();
+		$shortcode = $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'];
+		$html      = call_user_func(
+			$shortcode,
+			array(
+				'template'             => 'tapsi',
+				'logo_visibility'      => 'show',
+				'logo_id'              => '73',
+				'copyright_visibility' => 'show',
+				'copyright_text'       => 'Shortcode branding',
+				'accent_color'         => '#ff9900',
+				'content_width'        => '700',
+				'alignment'            => 'left',
+				'unknown_attribute'    => '<script>',
+			)
+		);
+
+		$this->assertStringContainsString( 'mp-otp-auth--template-tapsi', $html );
+		$this->assertStringContainsString( 'mp-otp-auth--align-left', $html );
+		$this->assertStringContainsString( 'src="https://example.test/media/73.png"', $html );
+		$this->assertStringContainsString( 'Shortcode branding', $html );
+		$this->assertStringContainsString( '--mp-otp-accent:#ff9900', $html );
+		$this->assertStringContainsString( '--mp-otp-width:700px', $html );
+		$this->assertStringNotContainsString( 'unknown_attribute', $html );
+		$this->assertStringNotContainsString( '<script>', $html );
 	}
 
 	public function test_block_and_shortcode_share_renderer_with_presentation_only_overrides(): void {
