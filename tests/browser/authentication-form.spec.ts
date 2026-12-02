@@ -94,6 +94,14 @@ async function loadAuthenticationPage(
 			body: markup,
 		} )
 	);
+	await page.addInitScript( () => {
+		const browserWindow = window as Window & {
+			wp?: { i18n?: { __( message: string ): string } };
+		};
+		browserWindow.wp = {
+			i18n: { __( message: string ) { return message; } },
+		};
+	} );
 	page.on( 'pageerror', ( error ) => {
 		console.error( '[authentication browser pageerror]', error.stack || error.message );
 	} );
