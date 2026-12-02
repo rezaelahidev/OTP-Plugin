@@ -207,10 +207,10 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	private function render_custom_field( array $field, string $instance_id ): string {
-		$key      = (string) $field['key'];
-		$type     = (string) $field['type'];
-		$required = ! empty( $field['required'] );
-		$id       = 'mp-otp-field-' . $key . '-' . $instance_id;
+		$key       = (string) $field['key'];
+		$type      = (string) $field['type'];
+		$required  = ! empty( $field['required'] );
+		$id        = 'mp-otp-field-' . $key . '-' . $instance_id;
 		$direction = in_array( $type, array( 'email', 'phone' ), true ) ? 'ltr' : 'auto';
 
 		ob_start();
