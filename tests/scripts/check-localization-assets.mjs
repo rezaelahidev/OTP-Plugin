@@ -55,7 +55,7 @@ function parsePo( source ) {
 			continue;
 		}
 		if ( line.startsWith( '#:' ) ) {
-			references.push( ...line.slice( 2 ).trim().split( /\\s+/ ) );
+			references.push( ...line.slice( 2 ).trim().split( /\s+/ ) );
 			continue;
 		}
 		if ( line.startsWith( '#' ) ) {
@@ -131,7 +131,7 @@ const referencedMessageCounts = new Map(
 );
 for ( const [ key, entry ] of potEntries ) {
 	for ( const reference of entry.references ) {
-		const source = reference.replace( /^\\.\\//, '' ).split( ':' )[0];
+		const source = ( reference.startsWith( './' ) ? reference.slice( 2 ) : reference ).split( ':' )[0];
 		if ( ! scriptMessages.has( source ) ) {
 			continue;
 		}
