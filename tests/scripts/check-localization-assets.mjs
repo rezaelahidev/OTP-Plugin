@@ -81,7 +81,7 @@ const scriptCatalogs = [
 	},
 	{
 		source: 'blocks/authentication/index.js',
-		file: 'languages/melipayamak-otp-fa_IR-2744b6d1d4a0c69910cecfbc87db95af.json',
+		file: 'languages/melipayamak-otp-fa_IR-efc79c391175b849a6d280a63737dc57.json',
 	},
 ];
 
