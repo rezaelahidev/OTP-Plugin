@@ -76,7 +76,7 @@ msgstr "ذخیره تنظیمات انجام نشد. لطفاً دوباره ت�
 #: includes/Frontend/AuthenticationFormRenderer.php:86
 #: includes/Frontend/AuthenticationFormRenderer.php:169 build/index.js:1
 msgid "قدرت‌گرفته از ملی پیامک"
-msgstr ""
+msgstr "قدرت‌گرفته از ملی پیامک"
 
 #: includes/Admin/Settings.php:356
 msgid "Schema version must be 1."
@@ -284,102 +284,102 @@ msgstr "ارسال رمز یک‌بارمصرف پیکربندی نشده است
 #: includes/Frontend/AuthenticationFormRenderer.php:98
 #: includes/Frontend/AuthenticationFormRenderer.php:102
 msgid "ملی پیامک"
-msgstr ""
+msgstr "ملی پیامک"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:107
 msgid "انتخاب نوع حساب کاربری"
-msgstr ""
+msgstr "انتخاب نوع حساب کاربری"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:108
 msgid "ورود"
-msgstr ""
+msgstr "ورود"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:109
 #: includes/Frontend/AuthenticationFormRenderer.php:280
 #: includes/Frontend/AuthenticationFormRenderer.php:340
 #: assets/js/authentication-form.js:163
 msgid "ایجاد حساب کاربری"
-msgstr ""
+msgstr "ایجاد حساب کاربری"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:122
 #: includes/Frontend/AuthenticationFormRenderer.php:290
 #: assets/js/authentication-form.js:520
 msgid "تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید"
-msgstr ""
+msgstr "تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:279
 #: includes/Frontend/AuthenticationFormRenderer.php:340
 #: assets/js/authentication-form.js:153
 msgid "ادامه"
-msgstr ""
+msgstr "ادامه"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:281
 #: assets/js/authentication-form.js:158
 msgid "تأیید رمز یک‌بارمصرف"
-msgstr ""
+msgstr "تأیید رمز یک‌بارمصرف"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:282
 #: assets/js/authentication-form.js:321
 msgid "رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید."
-msgstr ""
+msgstr "رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:283
 #: assets/js/authentication-form.js:356 assets/js/authentication-form.js:376
 msgid "با موفقیت وارد حساب کاربری خود شدید."
-msgstr ""
+msgstr "با موفقیت وارد حساب کاربری خود شدید."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:284
 #: assets/js/authentication-form.js:349
 msgid "حساب کاربری شما با موفقیت ایجاد شد و وارد شدید."
-msgstr ""
+msgstr "حساب کاربری شما با موفقیت ایجاد شد و وارد شدید."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:285
 #: assets/js/authentication-form.js:283 assets/js/authentication-form.js:294
 msgid "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
-msgstr ""
+msgstr "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:286
 #: assets/js/authentication-form.js:237
 msgid "لطفاً این فیلد را بررسی کنید."
-msgstr ""
+msgstr "لطفاً این فیلد را بررسی کنید."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:287
 #: includes/Frontend/AuthenticationFormRenderer.php:341
 #: assets/js/authentication-form.js:181
 msgid "ارسال مجدد رمز"
-msgstr ""
+msgstr "ارسال مجدد رمز"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:288
 #: assets/js/authentication-form.js:185
 msgid "ارسال مجدد تا"
-msgstr ""
+msgstr "ارسال مجدد تا"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:289
 #: assets/js/authentication-form.js:513
 msgid "بازگشت به ورود"
-msgstr ""
+msgstr "بازگشت به ورود"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:317
 msgid "شماره تلفن همراه"
-msgstr ""
+msgstr "شماره تلفن همراه"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:327
 msgid "گذرواژه"
-msgstr ""
+msgstr "گذرواژه"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:330
 msgid ""
 "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی "
 "بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
-msgstr ""
+msgstr "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:335
 msgid "رمز یک‌بارمصرف"
-msgstr ""
+msgstr "رمز یک‌بارمصرف"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:371
 msgid "یک گزینه را انتخاب کنید"
-msgstr ""
+msgstr "یک گزینه را انتخاب کنید"
 
 #: otp-plugin.php:39
 msgid ""
@@ -391,11 +391,11 @@ msgstr ""
 
 #: assets/js/authentication-form.js:187
 msgid "ثانیه"
-msgstr ""
+msgstr "ثانیه"
 
 #: assets/js/authentication-form.js:409
 msgid "انجام درخواست ممکن نشد."
-msgstr ""
+msgstr "انجام درخواست ممکن نشد."
 
 #: blocks/authentication/index.js:29 blocks/authentication/index.js:39
 msgid "Use site default"
@@ -419,35 +419,35 @@ msgstr "با الهام از تپسی"
 
 #: blocks/authentication/index.js:40
 msgid "Show"
-msgstr ""
+msgstr "نمایش"
 
 #: blocks/authentication/index.js:41
 msgid "Hide"
-msgstr ""
+msgstr "مخفی"
 
 #: blocks/authentication/index.js:44
 msgid "Blue"
-msgstr ""
+msgstr "آبی"
 
 #: blocks/authentication/index.js:45
 msgid "Red"
-msgstr ""
+msgstr "قرمز"
 
 #: blocks/authentication/index.js:46
 msgid "Green"
-msgstr ""
+msgstr "سبز"
 
 #: blocks/authentication/index.js:47
 msgid "Dark"
-msgstr ""
+msgstr "تیره"
 
 #: blocks/authentication/index.js:48
 msgid "White"
-msgstr ""
+msgstr "سفید"
 
 #: blocks/authentication/index.js:49
 msgid "Light gray"
-msgstr ""
+msgstr "خاکستری روشن"
 
 #: blocks/authentication/index.js:108
 msgid "The authentication preview is unavailable in this editor context."
@@ -455,7 +455,7 @@ msgstr "پیش‌نمایش احراز هویت در این محیط ویرای�
 
 #: blocks/authentication/index.js:120
 msgid "Form and registration"
-msgstr ""
+msgstr "فرم و ثبت‌نام"
 
 #: blocks/authentication/index.js:125
 msgid "Template"
@@ -463,133 +463,133 @@ msgstr "قالب"
 
 #: blocks/authentication/index.js:126
 msgid "Choose a template or inherit the site-wide template."
-msgstr ""
+msgstr "یک قالب انتخاب کنید یا از قالب سراسری سایت استفاده کنید."
 
 #: blocks/authentication/index.js:135
 msgid "Registration form"
-msgstr ""
+msgstr "فرم ثبت‌نام"
 
 #: blocks/authentication/index.js:136
 msgid ""
 "You can hide registration here. The site-wide setting can still disable it "
 "globally."
-msgstr ""
+msgstr "در این بخش می‌توانید ثبت‌نام را مخفی کنید. تنظیمات سراسری سایت همچنان می‌تواند ثبت‌نام را به‌طور کامل غیرفعال کند."
 
 #: blocks/authentication/index.js:149
 msgid "Logo and branding"
-msgstr ""
+msgstr "نشان و هویت بصری"
 
 #: blocks/authentication/index.js:156
 msgid "Logo visibility"
-msgstr ""
+msgstr "نمایش نشان"
 
 #: blocks/authentication/index.js:157
 msgid "Override the logo visibility configured in plugin settings."
-msgstr ""
+msgstr "وضعیت نمایش نشان در تنظیمات افزونه را برای این بلوک بازنویسی کنید."
 
 #: blocks/authentication/index.js:185
 msgid "Replace instance logo"
-msgstr ""
+msgstr "جایگزینی نشان این نمونه"
 
 #: blocks/authentication/index.js:189
 msgid "Choose instance logo"
-msgstr ""
+msgstr "انتخاب نشان این نمونه"
 
 #: blocks/authentication/index.js:208
 msgid "Use site logo"
-msgstr ""
+msgstr "استفاده از نشان سایت"
 
 #: blocks/authentication/index.js:215
 msgid "Copyright and attribution"
-msgstr ""
+msgstr "حق نشر و انتساب"
 
 #: blocks/authentication/index.js:222
 msgid "Copyright visibility"
-msgstr ""
+msgstr "نمایش حق نشر"
 
 #: blocks/authentication/index.js:228
 msgid "Instance copyright text"
-msgstr ""
+msgstr "متن حق نشر این نمونه"
 
 #: blocks/authentication/index.js:229
 msgid "Leave empty to use the site-wide copyright text."
-msgstr ""
+msgstr "برای استفاده از متن حق نشر سراسری سایت، این قسمت را خالی بگذارید."
 
 #: blocks/authentication/index.js:246
 msgid "Colors"
-msgstr ""
+msgstr "رنگ‌ها"
 
 #: blocks/authentication/index.js:256
 msgid "Background color"
-msgstr ""
+msgstr "رنگ پس‌زمینه"
 
 #: blocks/authentication/index.js:257
 msgid "Clear to inherit the theme or template background."
-msgstr ""
+msgstr "برای ارث‌بری رنگ پس‌زمینه از پوسته یا قالب، این مقدار را پاک کنید."
 
 #: blocks/authentication/index.js:266
 msgid "Text color"
-msgstr ""
+msgstr "رنگ متن"
 
 #: blocks/authentication/index.js:272
 msgid "Accent and button color"
-msgstr ""
+msgstr "رنگ تأکیدی و دکمه"
 
 #: blocks/authentication/index.js:278
 msgid "Field and border color"
-msgstr ""
+msgstr "رنگ فیلد و کادر"
 
 #: blocks/authentication/index.js:284
 msgid "Layout and shape"
-msgstr ""
+msgstr "چیدمان و شکل"
 
 #: blocks/authentication/index.js:291
 msgid "Border radius"
-msgstr ""
+msgstr "گردی گوشه‌ها"
 
 #: blocks/authentication/index.js:292
 msgid "The template radius is used when this value is reset."
-msgstr ""
+msgstr "با بازنشانی این مقدار، شعاع گوشه‌های پیش‌فرض قالب استفاده می‌شود."
 
 #: blocks/authentication/index.js:307
 msgid "Use template default radius"
-msgstr ""
+msgstr "استفاده از شعاع پیش‌فرض قالب"
 
 #: blocks/authentication/index.js:313
 msgid "Form width"
-msgstr ""
+msgstr "عرض فرم"
 
 #: blocks/authentication/index.js:326
 msgid "Use template width"
-msgstr ""
+msgstr "استفاده از عرض قالب"
 
 #: blocks/authentication/index.js:329
 msgid "Form alignment"
-msgstr ""
+msgstr "تراز فرم"
 
 #: blocks/authentication/index.js:333
 msgid "Left"
-msgstr ""
+msgstr "چپ"
 
 #: blocks/authentication/index.js:337
 msgid "Center"
-msgstr ""
+msgstr "وسط"
 
 #: blocks/authentication/index.js:341
 msgid "Right"
-msgstr ""
+msgstr "راست"
 
 #: blocks/authentication/index.js:351
 msgid "Typography and spacing"
-msgstr ""
+msgstr "تایپوگرافی و فاصله‌گذاری"
 
 #: blocks/authentication/index.js:358
 msgid "Field spacing"
-msgstr ""
+msgstr "فاصله بین فیلدها"
 
 #: blocks/authentication/index.js:365
 msgid "Base font size"
-msgstr ""
+msgstr "اندازه پایه قلم"
 
 #: build/index.js:1
 msgid "Dashboard"
@@ -1583,9 +1583,9 @@ msgstr ""
 #: blocks/authentication/block.json
 msgctxt "block title"
 msgid "ورود و ثبت‌نام ملی پیامک"
-msgstr ""
+msgstr "ورود و ثبت‌نام ملی پیامک"
 
 #: blocks/authentication/block.json
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
-msgstr ""
+msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
