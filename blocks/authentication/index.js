@@ -1,7 +1,13 @@
 ( ( wp ) => {
 	'use strict';
 
-	if ( ! wp || ! wp.blocks || ! wp.element || ! wp.components || ! wp.blockEditor ) {
+	if (
+		! wp ||
+		! wp.blocks ||
+		! wp.element ||
+		! wp.components ||
+		! wp.blockEditor
+	) {
 		return;
 	}
 
@@ -22,7 +28,10 @@
 	const templateOptions = [
 		{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
 		{ label: __( 'Basic', 'melipayamak-otp' ), value: 'basic' },
-		{ label: __( 'Digikala-inspired', 'melipayamak-otp' ), value: 'digikala' },
+		{
+			label: __( 'Digikala-inspired', 'melipayamak-otp' ),
+			value: 'digikala',
+		},
 		{ label: __( 'Snapp-inspired', 'melipayamak-otp' ), value: 'snapp' },
 		{ label: __( 'Tapsi-inspired', 'melipayamak-otp' ), value: 'tapsi' },
 	];
@@ -76,7 +85,11 @@
 				onChange: ( value ) => set( key, value || '' ),
 			} ),
 			help
-				? el( 'p', { className: 'components-base-control__help' }, help )
+				? el(
+						'p',
+						{ className: 'components-base-control__help' },
+						help
+				  )
 				: null
 		);
 	}
@@ -110,29 +123,41 @@
 				},
 				el( SelectControl, {
 					label: __( 'Template', 'melipayamak-otp' ),
-					help: __( 'Choose a template or inherit the site-wide template.', 'melipayamak-otp' ),
+					help: __(
+						'Choose a template or inherit the site-wide template.',
+						'melipayamak-otp'
+					),
 					value: attributes.template || '',
 					options: templateOptions,
 					onChange: ( value ) => set( 'template', value ),
 				} ),
 				el( SelectControl, {
 					label: __( 'Registration form', 'melipayamak-otp' ),
-					help: __( 'You can hide registration here. The site-wide setting can still disable it globally.', 'melipayamak-otp' ),
+					help: __(
+						'You can hide registration here. The site-wide setting can still disable it globally.',
+						'melipayamak-otp'
+					),
 					value: attributes.registration_visibility || '',
 					options: visibilityOptions,
-					onChange: ( value ) => set( 'registration_visibility', value ),
+					onChange: ( value ) =>
+						set( 'registration_visibility', value ),
 				} )
 			),
 			el(
 				PanelBody,
 				{
 					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon( 'M4 5h16v14H4z M8 14l3-3 2 2 2-3 3 4 M8 9h.01' ),
+					icon: panelIcon(
+						'M4 5h16v14H4z M8 14l3-3 2 2 2-3 3 4 M8 9h.01'
+					),
 					initialOpen: false,
 				},
 				el( SelectControl, {
 					label: __( 'Logo visibility', 'melipayamak-otp' ),
-					help: __( 'Override the logo visibility configured in plugin settings.', 'melipayamak-otp' ),
+					help: __(
+						'Override the logo visibility configured in plugin settings.',
+						'melipayamak-otp'
+					),
 					value: attributes.logo_visibility || '',
 					options: visibilityOptions,
 					onChange: ( value ) => set( 'logo_visibility', value ),
@@ -152,10 +177,19 @@
 								render: ( media ) =>
 									el(
 										Button,
-										{ variant: 'secondary', onClick: media.open },
+										{
+											variant: 'secondary',
+											onClick: media.open,
+										},
 										attributes.logo_id
-											? __( 'Replace instance logo', 'melipayamak-otp' )
-											: __( 'Choose instance logo', 'melipayamak-otp' )
+											? __(
+													'Replace instance logo',
+													'melipayamak-otp'
+											  )
+											: __(
+													'Choose instance logo',
+													'melipayamak-otp'
+											  )
 									),
 							} )
 					  )
@@ -166,7 +200,10 @@
 							{
 								variant: 'tertiary',
 								onClick: () =>
-									props.setAttributes( { logo_id: 0, logo_visibility: '' } ),
+									props.setAttributes( {
+										logo_id: 0,
+										logo_visibility: '',
+									} ),
 							},
 							__( 'Use site logo', 'melipayamak-otp' )
 					  )
@@ -176,7 +213,9 @@
 				PanelBody,
 				{
 					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon( 'M12 3v18 M17 7a5 5 0 1 0 0 10 M20 5a9 9 0 1 0 0 14' ),
+					icon: panelIcon(
+						'M12 3v18 M17 7a5 5 0 1 0 0 10 M20 5a9 9 0 1 0 0 14'
+					),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -187,7 +226,10 @@
 				} ),
 				el( TextControl, {
 					label: __( 'Instance copyright text', 'melipayamak-otp' ),
-					help: __( 'Leave empty to use the site-wide copyright text.', 'melipayamak-otp' ),
+					help: __(
+						'Leave empty to use the site-wide copyright text.',
+						'melipayamak-otp'
+					),
 					value: attributes.copyright_text || '',
 					maxLength: 250,
 					onChange: ( value ) => set( 'copyright_text', value ),
@@ -202,25 +244,59 @@
 				PanelBody,
 				{
 					title: __( 'Colors', 'melipayamak-otp' ),
-					icon: panelIcon( 'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h3a4 4 0 0 0 4-4c0-3-3-6-7-6z M7.5 10h.01 M10 7h.01 M15 7h.01' ),
+					icon: panelIcon(
+						'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h3a4 4 0 0 0 4-4c0-3-3-6-7-6z M7.5 10h.01 M10 7h.01 M15 7h.01'
+					),
 					initialOpen: true,
 				},
-				colorControl( attributes, set, 'background_color', __( 'Background color', 'melipayamak-otp' ), __( 'Clear to inherit the theme or template background.', 'melipayamak-otp' ) ),
-				colorControl( attributes, set, 'text_color', __( 'Text color', 'melipayamak-otp' ) ),
-				colorControl( attributes, set, 'accent_color', __( 'Accent and button color', 'melipayamak-otp' ) ),
-				colorControl( attributes, set, 'border_color', __( 'Field and border color', 'melipayamak-otp' ) )
+				colorControl(
+					attributes,
+					set,
+					'background_color',
+					__( 'Background color', 'melipayamak-otp' ),
+					__(
+						'Clear to inherit the theme or template background.',
+						'melipayamak-otp'
+					)
+				),
+				colorControl(
+					attributes,
+					set,
+					'text_color',
+					__( 'Text color', 'melipayamak-otp' )
+				),
+				colorControl(
+					attributes,
+					set,
+					'accent_color',
+					__( 'Accent and button color', 'melipayamak-otp' )
+				),
+				colorControl(
+					attributes,
+					set,
+					'border_color',
+					__( 'Field and border color', 'melipayamak-otp' )
+				)
 			),
 			el(
 				PanelBody,
 				{
 					title: __( 'Layout and shape', 'melipayamak-otp' ),
-					icon: panelIcon( 'M4 4h16v16H4z M8 8h8v8H8z M2 12h2 M20 12h2' ),
+					icon: panelIcon(
+						'M4 4h16v16H4z M8 8h8v8H8z M2 12h2 M20 12h2'
+					),
 					initialOpen: false,
 				},
 				el( RangeControl, {
 					label: __( 'Border radius', 'melipayamak-otp' ),
-					help: __( 'The template radius is used when this value is reset.', 'melipayamak-otp' ),
-					value: attributes.border_radius < 0 ? 12 : attributes.border_radius,
+					help: __(
+						'The template radius is used when this value is reset.',
+						'melipayamak-otp'
+					),
+					value:
+						attributes.border_radius < 0
+							? 12
+							: attributes.border_radius,
 					min: 0,
 					max: 40,
 					onChange: ( value ) => set( 'border_radius', value ),
@@ -228,11 +304,17 @@
 				el( Button, {
 					variant: 'tertiary',
 					onClick: () => set( 'border_radius', -1 ),
-					children: __( 'Use template default radius', 'melipayamak-otp' ),
+					children: __(
+						'Use template default radius',
+						'melipayamak-otp'
+					),
 				} ),
 				el( RangeControl, {
 					label: __( 'Form width', 'melipayamak-otp' ),
-					value: attributes.content_width === 0 ? 544 : attributes.content_width,
+					value:
+						attributes.content_width === 0
+							? 544
+							: attributes.content_width,
 					min: 280,
 					max: 1000,
 					step: 10,
@@ -247,9 +329,18 @@
 					label: __( 'Form alignment', 'melipayamak-otp' ),
 					value: attributes.alignment || 'center',
 					options: [
-						{ label: __( 'Left', 'melipayamak-otp' ), value: 'left' },
-						{ label: __( 'Center', 'melipayamak-otp' ), value: 'center' },
-						{ label: __( 'Right', 'melipayamak-otp' ), value: 'right' },
+						{
+							label: __( 'Left', 'melipayamak-otp' ),
+							value: 'left',
+						},
+						{
+							label: __( 'Center', 'melipayamak-otp' ),
+							value: 'center',
+						},
+						{
+							label: __( 'Right', 'melipayamak-otp' ),
+							value: 'right',
+						},
 					],
 					onChange: ( value ) => set( 'alignment', value ),
 				} )
@@ -258,7 +349,9 @@
 				PanelBody,
 				{
 					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon( 'M4 6h16 M4 12h10 M4 18h16 M8 3v6 M14 9v6' ),
+					icon: panelIcon(
+						'M4 6h16 M4 12h10 M4 18h16 M8 3v6 M14 9v6'
+					),
 					initialOpen: false,
 				},
 				el( RangeControl, {

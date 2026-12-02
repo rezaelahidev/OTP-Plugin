@@ -281,9 +281,9 @@
 					t(
 						'request_error',
 						wp.i18n.__(
-						'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
-						'melipayamak-otp'
-					)
+							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+							'melipayamak-otp'
+						)
 					)
 				);
 			}
@@ -292,9 +292,9 @@
 					t(
 						'request_error',
 						wp.i18n.__(
-						'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
-						'melipayamak-otp'
-					)
+							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+							'melipayamak-otp'
+						)
 					)
 				);
 				failure.field =
@@ -319,9 +319,9 @@
 				t(
 					'otp_prompt',
 					wp.i18n.__(
-					'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.',
-					'melipayamak-otp'
-				)
+						'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.',
+						'melipayamak-otp'
+					)
 				),
 				false,
 				false
@@ -350,14 +350,14 @@
 								'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.',
 								'melipayamak-otp'
 							)
-						  )
+					  )
 					: t(
 							'login_success',
 							wp.i18n.__(
 								'با موفقیت وارد حساب کاربری خود شدید.',
 								'melipayamak-otp'
 							)
-						  );
+					  );
 			this.view.showMessage( successMessage );
 			window.location.reload();
 		}
@@ -406,10 +406,15 @@
 					this.view.showFieldError( field );
 					const fallbackMessage = t(
 						'request_error',
-						wp.i18n.__( 'انجام درخواست ممکن نشد.', 'melipayamak-otp' )
+						wp.i18n.__(
+							'انجام درخواست ممکن نشد.',
+							'melipayamak-otp'
+						)
 					);
 					this.view.showMessage(
-						error instanceof Error ? error.message : fallbackMessage,
+						error instanceof Error
+							? error.message
+							: fallbackMessage,
 						true,
 						! field.startsWith( 'custom_fields.' )
 					);
@@ -504,15 +509,18 @@
 					}
 					registrationTrigger.textContent = registration
 						? t(
-							'back_to_login',
-							wp.i18n.__( 'بازگشت به ورود', 'melipayamak-otp' )
+								'back_to_login',
+								wp.i18n.__(
+									'بازگشت به ورود',
+									'melipayamak-otp'
+								)
 						  )
 						: t(
 								'create_account_cta',
 								wp.i18n.__(
-								'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید',
-								'melipayamak-otp'
-							  )
+									'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید',
+									'melipayamak-otp'
+								)
 						  );
 					this.view.phoneInput.focus();
 				} );

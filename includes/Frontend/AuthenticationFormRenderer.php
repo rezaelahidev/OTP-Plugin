@@ -69,7 +69,7 @@ final class AuthenticationFormRenderer {
 		$inline_style    = $this->build_inline_style( $presentation );
 		$alignment_class = 'mp-otp-auth--align-' . $presentation['alignment'];
 		$classes         = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id . ' ' . $alignment_class;
-		$logo_html      = $logo_id > 0 && function_exists( 'wp_get_attachment_image' )
+		$logo_html       = $logo_id > 0 && function_exists( 'wp_get_attachment_image' )
 			? wp_get_attachment_image(
 				$logo_id,
 				'medium',
@@ -80,8 +80,8 @@ final class AuthenticationFormRenderer {
 				)
 			)
 			: '';
-		$logo_html      = is_string( $logo_html ) ? $logo_html : '';
-		$copyright_text = $presentation['copyright_text'];
+		$logo_html       = is_string( $logo_html ) ? $logo_html : '';
+		$copyright_text  = $presentation['copyright_text'];
 		if ( 'Powered by MeliPayamak' === $copyright_text || 'قدرت‌گرفته از ملی پیامک' === $copyright_text ) {
 			$copyright_text = __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' );
 		}
@@ -215,10 +215,10 @@ final class AuthenticationFormRenderer {
 		return array_merge(
 			$values,
 			array(
-				'logo_enabled'        => $logo_enabled,
-				'logo_attachment_id'  => $logo_id,
-				'copyright_enabled'   => $copyright_enabled,
-				'copyright_text'      => $copyright_text,
+				'logo_enabled'       => $logo_enabled,
+				'logo_attachment_id' => $logo_id,
+				'copyright_enabled'  => $copyright_enabled,
+				'copyright_text'     => $copyright_text,
 			)
 		);
 	}

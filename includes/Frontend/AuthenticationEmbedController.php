@@ -113,7 +113,7 @@ final class AuthenticationEmbedController {
 			$attributes = array();
 		}
 
-		$allowed = array(
+		$allowed   = array(
 			'template',
 			'registration_visibility',
 			'logo_visibility',
