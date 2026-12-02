@@ -34,9 +34,62 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertCount( 1, $GLOBALS['otp_test_registered_blocks'] );
 		$this->assertSame( $plugin_directory . 'blocks/authentication', $GLOBALS['otp_test_registered_blocks'][0][0] );
 		$this->assertFileExists( $plugin_directory . 'blocks/authentication/block.json' );
+		$block_metadata = json_decode( (string) file_get_contents( $plugin_directory . 'blocks/authentication/block.json' ), true );
+		$this->assertIsArray( $block_metadata );
+		$this->assertContains( 'file:../../assets/css/fonts.css', $block_metadata['editorStyle'] );
+		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['editorStyle'] );
+		$this->assertArrayHasKey( 'background_color', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'registration_visibility', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'logo_visibility', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'copyright_text', $block_metadata['attributes'] );
+		$editor_script = file_get_contents( $plugin_directory . 'blocks/authentication/index.js' );
+		$this->assertIsString( $editor_script );
+		$this->assertStringContainsString( 'function AuthenticationBlockEdit', $editor_script );
+		$this->assertStringContainsString( "group: 'settings'", $editor_script );
+		$this->assertStringContainsString( "group: 'styles'", $editor_script );
+		$this->assertStringContainsString( 'ServerSideRender', $editor_script );
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
 		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
+	}
+
+
+	public function test_advanced_shortcode_attributes_override_site_presentation_settings(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['logo_enabled'] = false;
+		$settings['styles']['copyright_enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$GLOBALS['otp_test_image_attachments'][73] = true;
+
+		$controller = new AuthenticationEmbedController(
+			new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ),
+			dirname( __DIR__, 2 )
+		);
+		$controller->register_shortcode();
+		$shortcode  = $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'];
+		$html       = call_user_func(
+			$shortcode,
+			array(
+				'template'             => 'tapsi',
+				'logo_visibility'      => 'show',
+				'logo_id'              => '73',
+				'copyright_visibility' => 'show',
+				'copyright_text'       => 'Shortcode branding',
+				'accent_color'         => '#ff9900',
+				'content_width'        => '700',
+				'alignment'            => 'left',
+				'unknown_attribute'    => '<script>',
+			)
+		);
+
+		$this->assertStringContainsString( 'mp-otp-auth--template-tapsi', $html );
+		$this->assertStringContainsString( 'mp-otp-auth--align-left', $html );
+		$this->assertStringContainsString( 'src="https://example.test/media/73.png"', $html );
+		$this->assertStringContainsString( 'Shortcode branding', $html );
+		$this->assertStringContainsString( '--mp-otp-accent:#ff9900', $html );
+		$this->assertStringContainsString( '--mp-otp-width:700px', $html );
+		$this->assertStringNotContainsString( 'unknown_attribute', $html );
+		$this->assertStringNotContainsString( '<script>', $html );
 	}
 
 	public function test_block_and_shortcode_share_renderer_with_presentation_only_overrides(): void {
@@ -67,6 +120,7 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $block_html );
 		$this->assertStringNotContainsString( '<script>', $invalid_html );
 		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_scripts'][0][0] );
-		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_styles'][0][0] );
+		$this->assertSame( 'melipayamak-otp-fonts', $GLOBALS['otp_test_styles'][0][0] );
+		$this->assertSame( 'melipayamak-otp-authentication', $GLOBALS['otp_test_styles'][1][0] );
 	}
 }

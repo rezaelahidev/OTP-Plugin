@@ -164,7 +164,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		logo_enabled: true,
 		logo_attachment_id: 0,
 		copyright_enabled: true,
-		copyright_text: 'Powered by MeliPayamak',
+		copyright_text: __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' ),
 		variation: 'standard',
 	},
 	woocommerce: {

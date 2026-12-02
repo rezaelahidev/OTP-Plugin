@@ -3,14 +3,34 @@
 	--mp-otp-text: #202833;
 	--mp-otp-muted: #596575;
 	--mp-otp-accent: #1769aa;
+	--mp-otp-radius: 0.75rem;
+	--mp-otp-spacing: 1rem;
+	--mp-otp-font-size: 1rem;
 	color: var(--mp-otp-text);
-	max-width: 34rem;
+	background: var(--mp-otp-bg, transparent);
+	border-radius: var(--mp-otp-radius);
+	max-width: var(--mp-otp-width, 34rem);
 	margin-inline: auto;
-	font: inherit;
+	font-family: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
+	font-size: var(--mp-otp-font-size);
 }
 
 .mp-otp-auth--separate {
-	max-width: 64rem;
+	max-width: var(--mp-otp-width, 64rem);
+}
+
+.mp-otp-auth--align-left {
+	margin-inline-start: 0;
+	margin-inline-end: auto;
+}
+
+.mp-otp-auth--align-center {
+	margin-inline: auto;
+}
+
+.mp-otp-auth--align-right {
+	margin-inline-start: auto;
+	margin-inline-end: 0;
 }
 
 .mp-otp-auth *,
@@ -42,7 +62,7 @@
 .mp-otp-auth__tab {
 	appearance: none;
 	border: 1px solid var(--mp-otp-border);
-	border-radius: 0.5rem;
+	border-radius: var(--mp-otp-radius);
 	background: transparent;
 	color: inherit;
 	cursor: pointer;
@@ -57,7 +77,7 @@
 
 .mp-otp-auth__form {
 	display: grid;
-	gap: 1rem;
+	gap: var(--mp-otp-spacing);
 }
 
 .mp-otp-auth__field {
@@ -75,7 +95,7 @@
 	width: 100%;
 	min-height: 2.75rem;
 	border: 1px solid var(--mp-otp-border);
-	border-radius: 0.4rem;
+	border-radius: var(--mp-otp-radius);
 	background: #fff;
 	color: inherit;
 	font: inherit;
@@ -97,7 +117,7 @@
 .mp-otp-auth__submit {
 	min-height: 2.8rem;
 	border: 0;
-	border-radius: 0.45rem;
+	border-radius: var(--mp-otp-radius);
 	background: var(--mp-otp-accent);
 	color: #fff;
 	cursor: pointer;
@@ -177,10 +197,11 @@
 
 /* Basic: neutral, compact card with a restrained blue accent. */
 .mp-otp-auth--template-basic {
+	--mp-otp-radius: 0.85rem;
 	--mp-otp-accent: #1769aa;
-	background: #fff;
+	background: var(--mp-otp-bg, #fff);
 	border: 1px solid var(--mp-otp-border);
-	border-radius: 0.85rem;
+	border-radius: var(--mp-otp-radius, 0.85rem);
 	box-shadow: 0 8px 28px rgb(16 24 40 / 7%);
 	padding: clamp(1.1rem, 3vw, 2rem);
 }
@@ -191,10 +212,11 @@
 
 /* Digikala-inspired: crisp commerce layout and warm red action color. */
 .mp-otp-auth--template-digikala {
+	--mp-otp-radius: 0.35rem;
 	--mp-otp-accent: #e5322a;
-	background: #fff;
-	border: 1px solid #e8e8e8;
-	border-radius: 0.35rem;
+	background: var(--mp-otp-bg, #fff);
+	border: 1px solid var(--mp-otp-border, #e8e8e8);
+	border-radius: var(--mp-otp-radius, 0.35rem);
 	box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
 	padding: clamp(1rem, 3vw, 1.8rem);
 }
@@ -207,7 +229,7 @@
 
 .mp-otp-auth--template-digikala .mp-otp-auth__tab,
 .mp-otp-auth--template-digikala .mp-otp-auth__submit {
-	border-radius: 0.3rem;
+	border-radius: var(--mp-otp-radius);
 }
 
 .mp-otp-auth--template-digikala .mp-otp-auth__submit {
@@ -216,10 +238,11 @@
 
 /* Snapp-inspired: friendly centered layout with a fresh green palette. */
 .mp-otp-auth--template-snapp {
+	--mp-otp-radius: 1.25rem;
 	--mp-otp-accent: #16a34a;
-	background: #f3fbf5;
-	border: 1px solid #d9f0df;
-	border-radius: 1.25rem;
+	background: var(--mp-otp-bg, #f3fbf5);
+	border: 1px solid var(--mp-otp-border, #d9f0df);
+	border-radius: var(--mp-otp-radius, 1.25rem);
 	padding: clamp(1.25rem, 4vw, 2.25rem);
 }
 
@@ -230,24 +253,25 @@
 .mp-otp-auth--template-snapp .mp-otp-auth__panel {
 	background: #fff;
 	border: 1px solid #e3f1e6;
-	border-radius: 1rem;
+	border-radius: var(--mp-otp-radius);
 	padding: 1.25rem;
 }
 
 .mp-otp-auth--template-snapp .mp-otp-auth__tab,
 .mp-otp-auth--template-snapp .mp-otp-auth__submit {
-	border-radius: 999px;
+	border-radius: var(--mp-otp-radius);
 }
 
 /* Tapsi-inspired: high-contrast night palette with a warm amber accent. */
 .mp-otp-auth--template-tapsi {
+	--mp-otp-radius: 0.8rem;
 	--mp-otp-border: #394253;
 	--mp-otp-text: #f4f6fa;
 	--mp-otp-muted: #b6c0ce;
 	--mp-otp-accent: #f5a623;
-	background: #202938;
-	border: 1px solid #394253;
-	border-radius: 0.8rem;
+	background: var(--mp-otp-bg, #202938);
+	border: 1px solid var(--mp-otp-border, #394253);
+	border-radius: var(--mp-otp-radius, 0.8rem);
 	color: var(--mp-otp-text);
 	padding: clamp(1.1rem, 3vw, 2rem);
 }
@@ -255,7 +279,7 @@
 .mp-otp-auth--template-tapsi .mp-otp-auth__panel {
 	background: #293445;
 	border: 1px solid #394253;
-	border-radius: 0.65rem;
+	border-radius: var(--mp-otp-radius);
 	padding: 1.1rem;
 }
 

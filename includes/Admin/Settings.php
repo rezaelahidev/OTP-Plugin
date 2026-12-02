@@ -255,8 +255,17 @@ final class Settings {
 	 */
 	public static function get_settings(): array {
 		$settings = get_option( self::OPTION_NAME, self::persisted_defaults() );
+		$public   = self::public_settings( is_array( $settings ) ? $settings : self::defaults() );
 
-		return self::public_settings( is_array( $settings ) ? $settings : self::defaults() );
+		// Replace the previous built-in English default without overriding custom copy.
+		if (
+			isset( $public['styles']['copyright_text'] ) &&
+			'Powered by MeliPayamak' === $public['styles']['copyright_text']
+		) {
+			$public['styles']['copyright_text'] = 'قدرت‌گرفته از ملی پیامک';
+		}
+
+		return $public;
 	}
 
 	/**
@@ -296,7 +305,7 @@ final class Settings {
 				'logo_enabled'       => true,
 				'logo_attachment_id' => 0,
 				'copyright_enabled'  => true,
-				'copyright_text'     => 'Powered by MeliPayamak',
+				'copyright_text'     => __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' ),
 				'variation'          => 'standard',
 			),
 			'woocommerce'    => array(

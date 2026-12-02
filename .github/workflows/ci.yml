@@ -49,6 +49,21 @@ jobs:
       fail-fast: false
       matrix:
         php-version: ['8.3', '8.4']
+    env:
+      WP_DEVELOP_DIR: /tmp/wordpress-develop
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -58,9 +73,20 @@ jobs:
           php-version: ${{ matrix.php-version }}
           coverage: none
           tools: composer:v2
+          extensions: mysqli, mbstring, intl
+      - name: Install WordPress core test suite
+        run: |
+          git clone --depth 1 https://github.com/WordPress/wordpress-develop.git "$WP_DEVELOP_DIR"
+          cp "$WP_DEVELOP_DIR/wp-tests-config-sample.php" "$WP_DEVELOP_DIR/wp-tests-config.php"
+          sed -i \
+            -e "s/youremptytestdbnamehere/wordpress_test/" \
+            -e "s/yourusernamehere/root/" \
+            -e "s/yourpasswordhere/root/" \
+            -e "s/DB_HOST', 'localhost'/DB_HOST', '127.0.0.1'/" \
+            "$WP_DEVELOP_DIR/wp-tests-config.php"
       - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist --no-progress
-      - name: Run PHP tests
+        run: composer update yoast/wp-test-utils --with-dependencies --no-interaction --prefer-dist --no-progress
+      - name: Run isolated and WordPress integration tests
         run: composer phpunit
       - name: Syntax check PHP source and tests
         run: find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l

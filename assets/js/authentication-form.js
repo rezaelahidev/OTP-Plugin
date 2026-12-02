@@ -81,9 +81,6 @@
 			this.codeInput = form.querySelector( '[name="code"]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
 			this.resendTimer = null;
-			this.numberFormatter = new Intl.NumberFormat(
-				document.documentElement.lang || undefined
-			);
 		}
 
 		setBusy( busy ) {
@@ -151,11 +148,20 @@
 				}
 			}
 			if ( this.submit ) {
-				let submitText = t( 'continue', 'Continue' );
+				let submitText = t(
+					'continue',
+					wp.i18n.__( 'ادامه', 'melipayamak-otp' )
+				);
 				if ( visible ) {
-					submitText = t( 'verify_code', 'Verify code' );
+					submitText = t(
+						'verify_code',
+						wp.i18n.__( 'تأیید رمز یک‌بارمصرف', 'melipayamak-otp' )
+					);
 				} else if ( this.model.purpose === 'registration' ) {
-					submitText = t( 'create_account', 'Create account' );
+					submitText = t(
+						'create_account',
+						wp.i18n.__( 'ایجاد حساب کاربری', 'melipayamak-otp' )
+					);
 				}
 				this.submit.textContent = submitText;
 			}
@@ -164,22 +170,35 @@
 			}
 		}
 
+		formatCountdownNumber( value ) {
+			const locale = document.documentElement.lang || 'en';
+			return new Intl.NumberFormat( locale, {
+				useGrouping: false,
+			} ).format( value );
+		}
+
 		startResendCountdown( seconds ) {
 			if ( ! this.resend ) {
 				return;
 			}
 			window.clearInterval( this.resendTimer );
 			let remaining = Math.max( 0, Number( seconds ) || 0 );
-			const label = t( 'resend_code', 'Resend code' );
+			const label = t(
+				'resend_code',
+				wp.i18n.__( 'ارسال مجدد رمز', 'melipayamak-otp' )
+			);
+			const resendIn = t(
+				'resend_in',
+				wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
+			);
+			const secondsLabel = wp.i18n.__( 'ثانیه', 'melipayamak-otp' );
 			const update = () => {
 				this.resend.disabled = remaining > 0;
+				const formattedRemaining =
+					this.formatCountdownNumber( remaining );
 				this.resend.textContent =
 					remaining > 0
-						? t( 'resend_in', 'Resend in' ) +
-						  ' ' +
-						  this.numberFormatter.format( remaining ) +
-						  ' ' +
-						  t( 'seconds', 'seconds' )
+						? `${ resendIn } ${ formattedRemaining } ${ secondsLabel }`
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
@@ -224,7 +243,11 @@
 			error.dataset.fieldError = 'true';
 			error.id = this.root.id + '-error-' + key;
 			error.setAttribute( 'role', 'alert' );
-			error.textContent = t( 'field_error', 'Please check this field.' );
+			const fieldError = wp.i18n.__(
+				'لطفاً این فیلد را بررسی کنید.',
+				'melipayamak-otp'
+			);
+			error.textContent = t( 'field_error', fieldError );
 			input.setAttribute( 'aria-invalid', 'true' );
 			input.setAttribute( 'aria-describedby', error.id );
 			wrapper.appendChild( error );
@@ -266,17 +289,22 @@
 				throw new Error(
 					t(
 						'request_error',
-						'The request could not be completed. Please try again.'
+						wp.i18n.__(
+							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+							'melipayamak-otp'
+						)
 					)
 				);
 			}
 			if ( ! response.ok ) {
 				const failure = new Error(
-					result.message ||
-						t(
-							'request_error',
-							'The request could not be completed. Please try again.'
+					t(
+						'request_error',
+						wp.i18n.__(
+							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+							'melipayamak-otp'
 						)
+					)
 				);
 				failure.field =
 					result.data && result.data.field ? result.data.field : '';
@@ -299,7 +327,10 @@
 			this.view.showMessage(
 				t(
 					'otp_prompt',
-					'Enter the verification code sent to your phone. If you do not receive it, check your phone number or use the other account option if available.'
+					wp.i18n.__(
+						'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.',
+						'melipayamak-otp'
+					)
 				),
 				false,
 				false
@@ -320,14 +351,23 @@
 				payload.custom_fields = this.model.customFields;
 			}
 			await this.request( 'otp/verify', payload );
-			this.view.showMessage(
+			const successMessage =
 				this.model.purpose === 'registration'
 					? t(
 							'registration_success',
-							'Your account is ready. You are now signed in.'
+							wp.i18n.__(
+								'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.',
+								'melipayamak-otp'
+							)
 					  )
-					: t( 'login_success', 'You are now signed in.' )
-			);
+					: t(
+							'login_success',
+							wp.i18n.__(
+								'با موفقیت وارد حساب کاربری خود شدید.',
+								'melipayamak-otp'
+							)
+					  );
+			this.view.showMessage( successMessage );
 			window.location.reload();
 		}
 
@@ -340,9 +380,14 @@
 					phone: this.model.phone,
 					password: this.model.password,
 				} );
-				this.view.showMessage(
-					t( 'login_success', 'You are now signed in.' )
+				const loginSuccess = t(
+					'login_success',
+					wp.i18n.__(
+						'با موفقیت وارد حساب کاربری خود شدید.',
+						'melipayamak-otp'
+					)
 				);
+				this.view.showMessage( loginSuccess );
 				window.location.reload();
 				return;
 			}
@@ -368,13 +413,17 @@
 				} catch ( error ) {
 					const field = error && error.field ? error.field : '';
 					this.view.showFieldError( field );
+					const fallbackMessage = t(
+						'request_error',
+						wp.i18n.__(
+							'انجام درخواست ممکن نشد.',
+							'melipayamak-otp'
+						)
+					);
 					this.view.showMessage(
 						error instanceof Error
 							? error.message
-							: t(
-									'request_error',
-									'The request could not be completed. Please try again.'
-							  ),
+							: fallbackMessage,
 						true,
 						! field.startsWith( 'custom_fields.' )
 					);
@@ -468,10 +517,19 @@
 						}
 					}
 					registrationTrigger.textContent = registration
-						? t( 'back_to_login', 'Back to login' )
+						? t(
+								'back_to_login',
+								wp.i18n.__(
+									'بازگشت به ورود',
+									'melipayamak-otp'
+								)
+						  )
 						: t(
 								'create_account_cta',
-								'New here? Create an account'
+								wp.i18n.__(
+									'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید',
+									'melipayamak-otp'
+								)
 						  );
 					this.view.phoneInput.focus();
 				} );

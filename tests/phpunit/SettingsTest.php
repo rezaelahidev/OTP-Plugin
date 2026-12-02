@@ -375,6 +375,16 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'styles.logo_attachment_id', $error->get_error_data()['field'] );
 	}
 
+	public function test_legacy_english_copyright_default_is_returned_in_persian(): void {
+		$stored = Settings::defaults();
+		$stored['styles']['copyright_text'] = 'Powered by MeliPayamak';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $stored;
+
+		$public = Settings::get_settings();
+
+		$this->assertSame( 'قدرت‌گرفته از ملی پیامک', $public['styles']['copyright_text'] );
+	}
+
 	public function test_legacy_saved_style_settings_receive_safe_new_defaults(): void {
 		$stored = Settings::defaults();
 		unset( $stored['styles']['logo_attachment_id'], $stored['styles']['copyright_text'] );
@@ -384,7 +394,7 @@ final class SettingsTest extends TestCase {
 		$public = Settings::get_settings();
 
 		$this->assertSame( 0, $public['styles']['logo_attachment_id'] );
-		$this->assertSame( 'Powered by MeliPayamak', $public['styles']['copyright_text'] );
+		$this->assertSame( 'قدرت‌گرفته از ملی پیامک', $public['styles']['copyright_text'] );
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
 	}
 

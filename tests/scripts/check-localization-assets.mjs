@@ -96,7 +96,7 @@ for ( const { source, file } of scriptCatalogs ) {
 	const data = JSON.parse( read( file ) );
 	if (
 		data.source !== source ||
-		data.domain !== 'melipayamak-otp' ||
+		data.domain !== 'messages' ||
 		data.locale_data?.messages?.['']?.lang !== 'fa_IR'
 	) {
 		fail( 'invalid metadata in ' + file );

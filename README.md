@@ -6,10 +6,12 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [cre
 
 ## Embedding the authentication form
 
-- Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its inspector can override the site-wide template without changing authentication policy.
-- Or use the shortcode: `[melipayamak_otp_auth]`.
-- Optional shortcode presentation override: `[melipayamak_otp_auth template="snapp"]`. Supported values are `basic`, `digikala`, `snapp`, and `tapsi`; invalid values fall back to the saved site default.
-- Multiple instances on one page receive unique control IDs and independent JavaScript state.
+- Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its React-based inspector exposes native **Settings** and **Styles** tabs for template, branding, logo, copyright, colors, radius, width, spacing, font size, and alignment.
+- Or use the advanced shortcode: `[melipayamak_otp_auth]`. Presentation attributes include `template`, `registration_visibility`, `logo_visibility`, `logo_id`, `copyright_visibility`, `copyright_text`, `background_color`, `text_color`, `accent_color`, `border_color`, `border_radius`, `content_width`, `spacing`, `font_size`, and `alignment`.
+- Example: `[melipayamak_otp_auth template="snapp" accent_color="#16a34a" border_radius="18" content_width="640" alignment="center"]`.
+- Explicit block/shortcode presentation attributes override the corresponding site-wide presentation defaults. A block or shortcode can hide registration for one instance, but cannot re-enable it when disabled globally. Omitted values inherit the plugin admin settings. Authentication and security policy (verification mode, roles, custom fields, rate limits, OTP configuration, and credentials) remains controlled by the plugin admin settings and backend.
+- See the [customizable authentication embed specification](docs/specs/authentication-embeds.md) for all accepted attributes, ranges, and examples.
+- Multiple instances on one page receive unique control IDs, isolated CSS variables, and independent JavaScript state.
 
 ## Requirements and setup
 
@@ -34,8 +36,6 @@ Activate **MeliPayamak OTP** from the WordPress Plugins screen after building. T
 
 English is the source language. Persian (`fa_IR`) translations are provided through WordPress gettext and script translations. The shell uses the current WordPress user's locale to choose its language and direction.
 Tab labels, descriptions, checklist headings, and checklist entries use literal WordPress translation calls with the literal `melipayamak-otp` text domain in the tab definitions so gettext extraction can discover them; components render those translated values directly.
-
-The Persian catalog covers the complete administration interface, Gutenberg block controls, public login and registration forms, all authentication presentation templates, JavaScript form-state messages, and user-visible validation/REST feedback. The admin bundle and Gutenberg block editor script use separate WordPress script-translation JSON catalogs. Machine-readable error codes, option keys, provider identifiers, internal logs, and administrator-entered content are not translated. After changing source strings or translations, follow [the localization pipeline](docs/specs/localization-pipeline.md) and run `npm run i18n:check` before submitting changes. This gate checks source-to-PO coverage, PO/MO consistency, both generated Jed script catalogs, and frontend JavaScript-to-PHP localization-key parity.
 
 ### Design assets and font licensing
 
