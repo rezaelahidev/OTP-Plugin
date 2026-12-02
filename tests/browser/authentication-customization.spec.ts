@@ -68,7 +68,9 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		}
 	);
 
-	expect( presentation ).toEqual( {
+	const { marginInlineStart, ...presentationValues } = presentation;
+
+	expect( presentationValues ).toEqual( {
 		width: '620px',
 		maxWidth: '100%',
 		borderRadius: '18px',
@@ -82,7 +84,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		logoVisible: true,
 		copyright: 'Custom copyright',
 	} );
-	expect( presentation.marginInlineStart ).toBeGreaterThan( 0 );
+	expect( marginInlineStart ).toBeGreaterThan( 0 );
 } );
 
 test( 'keeps per-instance styles isolated and responsive on narrow viewports', async ( {
