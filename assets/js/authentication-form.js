@@ -184,14 +184,14 @@
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? t(
-								'resend_in',
-								wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
-							  ) +
-							' ' +
-							remaining +
-							' ' +
-							wp.i18n.__( 'ثانیه', 'melipayamak-otp' )
+						? [
+								t(
+									'resend_in',
+									wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
+								),
+								remaining,
+								wp.i18n.__( 'ثانیه', 'melipayamak-otp' ),
+						  ].join( ' ' )
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );
@@ -238,7 +238,10 @@
 			error.setAttribute( 'role', 'alert' );
 			error.textContent = t(
 				'field_error',
-				wp.i18n.__( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' )
+				wp.i18n.__(
+					'لطفاً این فیلد را بررسی کنید.',
+					'melipayamak-otp'
+				)
 			);
 			input.setAttribute( 'aria-invalid', 'true' );
 			input.setAttribute( 'aria-describedby', error.id );
@@ -343,23 +346,23 @@
 				payload.custom_fields = this.model.customFields;
 			}
 			await this.request( 'otp/verify', payload );
-			this.view.showMessage(
+			const successMessage =
 				this.model.purpose === 'registration'
 					? t(
 							'registration_success',
 							wp.i18n.__(
-							'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.',
-							'melipayamak-otp'
+								'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.',
+								'melipayamak-otp'
+							)
 						  )
-					  )
 					: t(
-						'login_success',
-						wp.i18n.__(
-						'با موفقیت وارد حساب کاربری خود شدید.',
-						'melipayamak-otp'
-					)
-					)
-			);
+							'login_success',
+							wp.i18n.__(
+								'با موفقیت وارد حساب کاربری خود شدید.',
+								'melipayamak-otp'
+							)
+						  );
+			this.view.showMessage( successMessage );
 			window.location.reload();
 		}
 
@@ -376,9 +379,9 @@
 					t(
 						'login_success',
 						wp.i18n.__(
-						'با موفقیت وارد حساب کاربری خود شدید.',
-						'melipayamak-otp'
-					)
+							'با موفقیت وارد حساب کاربری خود شدید.',
+							'melipayamak-otp'
+						)
 					)
 				);
 				window.location.reload();
@@ -411,10 +414,7 @@
 							? error.message
 							: t(
 									'request_error',
-									wp.i18n.__(
-									'انجام درخواست ممکن نشد.',
-									'melipayamak-otp'
-								)
+									wp.i18n.__( 'انجام درخواست ممکن نشد.', 'melipayamak-otp' )
 							  ),
 						true,
 						! field.startsWith( 'custom_fields.' )
