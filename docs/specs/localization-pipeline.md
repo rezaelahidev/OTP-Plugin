@@ -170,7 +170,7 @@ npm run i18n:check
 
 The command builds the admin bundle, extracts the source POT, verifies source-to-PO coverage and gettext formatting, verifies the compiled MO matches the PO, and runs `tests/scripts/check-localization-assets.mjs` to validate generated script catalogs and frontend localization-key parity. It fails when a generated catalog is stale, malformed, missing a translation, detached from its canonical PO entry, or named for the wrong registered script path.
 
-The automated suite uses synthetic phone numbers, emails, passwords, and mocked REST responses. It must not send SMS, call provider APIs, or include real credentials or personal data.
+The frontend resend countdown formats its display-only number with the active document locale; submitted phone numbers and all authentication payload values remain unchanged. The automated suite uses synthetic phone numbers, emails, passwords, and mocked REST responses. It must not send SMS, call provider APIs, or include real credentials or personal data.
 
 ## 9. Persian RTL and content review checklist
 
@@ -181,4 +181,5 @@ The automated suite uses synthetic phone numbers, emails, passwords, and mocked 
 - [ ] Verify labels, hints, validation messages, and screen-reader status announcements remain in the selected locale.
 - [ ] Verify all four templates at narrow and wide viewport sizes.
 - [ ] Verify keyboard navigation and visible focus in both directions.
-- [ ] Preserve machine values, phone normalization, REST contracts, and administrator-entered content.
+- [ ] Use locale-aware Persian numerals for user-facing numeric presentation such as the resend countdown, while keeping phone numbers, OTP values, passwords, email addresses, REST payloads, and identifiers unchanged.
+- [ ] Preserve canonical phone normalization, REST contracts, and administrator-entered content.
