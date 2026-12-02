@@ -55,7 +55,7 @@ final class AuthenticationFormRenderer {
 		if ( 'hide' === ( isset( $attributes['registration_visibility'] ) ? $attributes['registration_visibility'] : '' ) ) {
 			$enabled = false;
 		}
-		$separate = $enabled && ! empty( $fields );
+		$separate = $enabled && $model->uses_separate_forms();
 
 		$this->enqueue_assets();
 		$direction       = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
