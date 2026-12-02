@@ -150,3 +150,35 @@ The implementation scope is consolidated so the first translation PR provides on
 - `wp i18n make-pot`: https://developer.wordpress.org/cli/commands/i18n/make-pot/
 - `wp i18n make-json`: https://developer.wordpress.org/cli/commands/i18n/make-json/
 - WordPress plugin localization handbook: https://developer.wordpress.org/plugins/internationalization/localization/
+
+
+## 8. M12.5 regression gate
+
+The localization check now validates more than PO/MO syntax:
+
+- The admin bundle and Gutenberg block editor each have a separate Persian Jed JSON catalog.
+- Each catalog declares the expected source script, text domain, and Persian locale.
+- Each catalog filename uses the WordPress script-path MD5 convention for its source path.
+- Every non-header Jed message has a non-empty translation that exactly matches the canonical PO entry, including contextual Gutenberg metadata.
+- Every static key passed to the frontend authentication JavaScript translation helper exists in the PHP localization map, and each mapped English message has a non-empty Persian PO translation.
+
+Run the complete gate with:
+
+```sh
+npm run i18n:check
+```
+
+The command builds the admin bundle, extracts the source POT, verifies source-to-PO coverage and gettext formatting, verifies the compiled MO matches the PO, and runs `tests/scripts/check-localization-assets.mjs` to validate generated script catalogs and frontend localization-key parity. It fails when a generated catalog is stale, malformed, missing a translation, detached from its canonical PO entry, or named for the wrong registered script path.
+
+The automated suite uses synthetic phone numbers, emails, passwords, and mocked REST responses. It must not send SMS, call provider APIs, or include real credentials or personal data.
+
+## 9. Persian RTL and content review checklist
+
+- [ ] Verify the active WordPress locale selects the expected translated admin and frontend experience.
+- [ ] Verify the form root follows WordPress RTL/LTR direction.
+- [ ] Verify phone numbers, OTP values, passwords, and email addresses remain readable in mixed-direction text.
+- [ ] Verify free-form Persian and Latin registration values use automatic direction.
+- [ ] Verify labels, hints, validation messages, and screen-reader status announcements remain in the selected locale.
+- [ ] Verify all four templates at narrow and wide viewport sizes.
+- [ ] Verify keyboard navigation and visible focus in both directions.
+- [ ] Preserve machine values, phone normalization, REST contracts, and administrator-entered content.
