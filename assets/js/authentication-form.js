@@ -81,6 +81,9 @@
 			this.codeInput = form.querySelector( '[name="code"]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
 			this.resendTimer = null;
+			this.numberFormatter = new Intl.NumberFormat(
+				document.documentElement.lang || undefined
+			);
 		}
 
 		setBusy( busy ) {
@@ -174,7 +177,7 @@
 					remaining > 0
 						? t( 'resend_in', 'Resend in' ) +
 						  ' ' +
-						  remaining +
+						  this.numberFormatter.format( remaining ) +
 						  ' ' +
 						  t( 'seconds', 'seconds' )
 						: label;
