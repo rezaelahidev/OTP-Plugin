@@ -121,6 +121,68 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringNotContainsString( 'Create account', $html );
 	}
 
+
+	public function test_embed_presentation_overrides_take_priority_over_site_style_defaults(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['logo_enabled'] = false;
+		$settings['styles']['copyright_enabled'] = false;
+		$settings['styles']['copyright_text'] = 'Site-wide copyright';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$GLOBALS['otp_test_image_attachments'][91] = true;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render(
+			array(
+				'template'             => 'snapp',
+				'logo_visibility'      => 'show',
+				'logo_id'              => 91,
+				'copyright_visibility' => 'show',
+				'copyright_text'       => 'Instance copyright',
+				'background_color'     => '#f8fafc',
+				'text_color'           => '#202833',
+				'accent_color'         => '#1769aa',
+				'border_color'         => '#d7dce2',
+				'border_radius'        => 18,
+				'content_width'        => 620,
+				'spacing'              => 24,
+				'font_size'            => 18,
+				'alignment'            => 'right',
+			)
+		);
+
+		$this->assertStringContainsString( 'mp-otp-auth--template-snapp', $html );
+		$this->assertStringContainsString( 'mp-otp-auth--align-right', $html );
+		$this->assertStringContainsString( 'src="https://example.test/media/91.png"', $html );
+		$this->assertStringContainsString( 'Instance copyright', $html );
+		$this->assertStringNotContainsString( 'Site-wide copyright', $html );
+		$this->assertStringContainsString( '--mp-otp-bg:#f8fafc', $html );
+		$this->assertStringContainsString( '--mp-otp-text:#202833', $html );
+		$this->assertStringContainsString( '--mp-otp-accent:#1769aa', $html );
+		$this->assertStringContainsString( '--mp-otp-border:#d7dce2', $html );
+		$this->assertStringContainsString( '--mp-otp-radius:18px', $html );
+		$this->assertStringContainsString( '--mp-otp-width:620px', $html );
+		$this->assertStringContainsString( '--mp-otp-spacing:24px', $html );
+		$this->assertStringContainsString( '--mp-otp-font-size:18px', $html );
+	}
+
+	public function test_invalid_embed_style_values_are_safely_normalized(): void {
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render(
+			array(
+				'background_color' => 'red;position:fixed',
+				'border_radius'    => 100,
+				'content_width'    => 2000,
+				'alignment'        => 'absolute',
+				'copyright_text'   => '<script>alert(1)</script>',
+			)
+		);
+
+		$this->assertStringNotContainsString( 'red;position:fixed', $html );
+		$this->assertStringContainsString( '--mp-otp-radius:40px', $html );
+		$this->assertStringContainsString( '--mp-otp-width:1000px', $html );
+		$this->assertStringContainsString( 'mp-otp-auth--align-center', $html );
+		$this->assertStringContainsString( '&lt;script&gt;alert(1)&lt;/script&gt;', $html );
+		$this->assertStringNotContainsString( '<script>alert(1)</script>', $html );
+	}
+
 	public function test_unknown_template_falls_back_to_basic_without_changing_authentication_markup(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['template_id'] = '../unexpected-template';
