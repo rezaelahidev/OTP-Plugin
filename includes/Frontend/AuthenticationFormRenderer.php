@@ -89,7 +89,7 @@ final class AuthenticationFormRenderer {
 
 		ob_start();
 		?>
-		<div id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
+		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
 			<?php if ( $show_logo ) : ?>
 				<div class="mp-otp-auth__brand" aria-label="<?php esc_attr_e( 'ملی پیامک', 'melipayamak-otp' ); ?>">
 					<?php if ( '' !== $logo_html ) : ?>
@@ -100,9 +100,9 @@ final class AuthenticationFormRenderer {
 				</div>
 			<?php endif; ?>
 			<?php if ( $separate ) : ?>
-				<div class="mp-otp-auth__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Choose an account action', 'melipayamak-otp' ); ?>">
-					<button type="button" class="mp-otp-auth__tab is-active" role="tab" id="<?php echo esc_attr( $login_heading_id ); ?>" data-auth-purpose="login" data-auth-tab aria-selected="true" aria-controls="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" tabindex="0"><?php esc_html_e( 'Login', 'melipayamak-otp' ); ?></button>
-					<button type="button" class="mp-otp-auth__tab" role="tab" id="<?php echo esc_attr( $registration_heading_id ); ?>" data-auth-purpose="registration" data-auth-tab aria-selected="false" aria-controls="<?php echo esc_attr( $instance_id . '-registration-panel' ); ?>" tabindex="-1"><?php esc_html_e( 'Create an account', 'melipayamak-otp' ); ?></button>
+				<div class="mp-otp-auth__tabs" role="tablist" aria-label="<?php esc_attr_e( 'انتخاب نوع حساب کاربری', 'melipayamak-otp' ); ?>">
+					<button type="button" class="mp-otp-auth__tab is-active" role="tab" id="<?php echo esc_attr( $login_heading_id ); ?>" data-auth-purpose="login" data-auth-tab aria-selected="true" aria-controls="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" tabindex="0"><?php esc_html_e( 'ورود', 'melipayamak-otp' ); ?></button>
+					<button type="button" class="mp-otp-auth__tab" role="tab" id="<?php echo esc_attr( $registration_heading_id ); ?>" data-auth-purpose="registration" data-auth-tab aria-selected="false" aria-controls="<?php echo esc_attr( $instance_id . '-registration-panel' ); ?>" tabindex="-1"><?php esc_html_e( 'ایجاد حساب کاربری', 'melipayamak-otp' ); ?></button>
 				</div>
 				<div class="mp-otp-auth__forms">
 					<section class="mp-otp-auth__panel" id="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" role="tabpanel" data-auth-panel="login" aria-labelledby="<?php echo esc_attr( $login_heading_id ); ?>">
@@ -115,7 +115,7 @@ final class AuthenticationFormRenderer {
 			<?php else : ?>
 				<?php echo $this->render_form( 'login', array(), $mode, $enabled, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php if ( $enabled && 'password' === $mode ) : ?>
-					<button type="button" class="mp-otp-auth__register-link" data-auth-register-trigger><?php esc_html_e( 'New here? Create an account', 'melipayamak-otp' ); ?></button>
+					<button type="button" class="mp-otp-auth__register-link" data-auth-register-trigger><?php esc_html_e( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ); ?></button>
 				<?php endif; ?>
 			<?php endif; ?>
 			<?php if ( $show_copyright ) : ?>
@@ -137,7 +137,7 @@ final class AuthenticationFormRenderer {
 			'melipayamak-otp-authentication',
 			'melipayamakOtpAuth',
 			array(
-				'continue'             => __( 'Continue', 'melipayamak-otp' ),
+				'continue'             => __( 'ادامه', 'melipayamak-otp' ),
 				'create_account'       => __( 'Create account', 'melipayamak-otp' ),
 				'verify_code'          => __( 'Verify code', 'melipayamak-otp' ),
 				'otp_prompt'           => __( 'If you receive a verification code, enter it here. If not, check your phone number or use the other account option if available.', 'melipayamak-otp' ),
@@ -145,10 +145,10 @@ final class AuthenticationFormRenderer {
 				'registration_success' => __( 'Your account is ready. You are now signed in.', 'melipayamak-otp' ),
 				'request_error'        => __( 'The request could not be completed. Please try again.', 'melipayamak-otp' ),
 				'field_error'          => __( 'Please check this field.', 'melipayamak-otp' ),
-				'resend_code'          => __( 'Resend code', 'melipayamak-otp' ),
+				'resend_code'          => __( 'ارسال مجدد رمز', 'melipayamak-otp' ),
 				'resend_in'            => __( 'Resend in', 'melipayamak-otp' ),
 				'back_to_login'        => __( 'Back to login', 'melipayamak-otp' ),
-				'create_account_cta'   => __( 'New here? Create an account', 'melipayamak-otp' ),
+				'create_account_cta'   => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
 			)
 		);
 	}
@@ -172,7 +172,7 @@ final class AuthenticationFormRenderer {
 		?>
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
 			<div class="mp-otp-auth__field">
-				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Phone number', 'melipayamak-otp' ); ?></label>
+				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'شماره تلفن همراه', 'melipayamak-otp' ); ?></label>
 				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />
 			</div>
 			<?php if ( $is_registration ) : ?>
@@ -182,21 +182,21 @@ final class AuthenticationFormRenderer {
 			<?php endif; ?>
 			<?php if ( $show_password ) : ?>
 				<div class="mp-otp-auth__field" data-password-step <?php echo ! $is_registration && 'both' === $mode ? 'hidden' : ''; ?>>
-					<label for="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Password', 'melipayamak-otp' ); ?></label>
+					<label for="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'گذرواژه', 'melipayamak-otp' ); ?></label>
 					<input id="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>" name="password" type="password" autocomplete="<?php echo $is_registration ? 'new-password' : 'current-password'; ?>" <?php echo $is_registration ? 'minlength="12"' : ''; ?> maxlength="4096" <?php echo $password_needed ? 'required' : ''; ?> />
 					<?php if ( ! $is_registration && 'both' === $mode ) : ?>
-						<p class="mp-otp-auth__hint"><?php esc_html_e( 'Enter a password to sign in with your password, or leave it empty to receive a one-time code.', 'melipayamak-otp' ); ?></p>
+						<p class="mp-otp-auth__hint"><?php esc_html_e( 'برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود.', 'melipayamak-otp' ); ?></p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 			<div class="mp-otp-auth__field" data-otp-step hidden>
-				<label for="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'Verification code', 'melipayamak-otp' ); ?></label>
+				<label for="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'رمز یک‌بارمصرف', 'melipayamak-otp' ); ?></label>
 				<input id="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
 			</div>
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
-			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'Create account', 'melipayamak-otp' ) : esc_html__( 'Continue', 'melipayamak-otp' ); ?></button>
-			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'Resend code', 'melipayamak-otp' ); ?></button>
+			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'Create account', 'melipayamak-otp' ) : esc_html__( 'ادامه', 'melipayamak-otp' ); ?></button>
+			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'ارسال مجدد رمز', 'melipayamak-otp' ); ?></button>
 		</form>
 		<?php
 		return (string) ob_get_clean();
@@ -226,7 +226,7 @@ final class AuthenticationFormRenderer {
 			</label>
 			<?php if ( 'select' === $type ) : ?>
 				<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" <?php echo $required ? 'required' : ''; ?>>
-					<option value=""><?php esc_html_e( 'Choose an option', 'melipayamak-otp' ); ?></option>
+					<option value=""><?php esc_html_e( 'یک گزینه را انتخاب کنید', 'melipayamak-otp' ); ?></option>
 					<?php foreach ( $field['options'] as $option ) : ?>
 						<option value="<?php echo esc_attr( $option ); ?>"><?php echo esc_html( $option ); ?></option>
 					<?php endforeach; ?>
