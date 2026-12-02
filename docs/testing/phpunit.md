@@ -24,7 +24,6 @@ The WordPress test suite drops and recreates tables using its configured test ta
 Install the plugin dependencies and the WordPress integration-test utility:
 
 ```bash
-composer install
 composer update yoast/wp-test-utils --with-dependencies
 ```
 
