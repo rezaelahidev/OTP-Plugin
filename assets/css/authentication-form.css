@@ -13,10 +13,13 @@
 	margin-inline: auto;
 	font-family: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
 	font-size: var(--mp-otp-font-size);
+	width: min(var(--mp-otp-width, 34rem), 100%);
+	max-width: 100%;
 }
 
 .mp-otp-auth--separate {
-	max-width: var(--mp-otp-width, 64rem);
+	width: min(var(--mp-otp-width, 64rem), 100%);
+	max-width: 100%;
 }
 
 .mp-otp-auth--align-left {
