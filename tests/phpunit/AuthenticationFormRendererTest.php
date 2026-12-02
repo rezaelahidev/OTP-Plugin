@@ -122,6 +122,26 @@ final class AuthenticationFormRendererTest extends TestCase {
 	}
 
 
+
+	public function test_embed_can_hide_registration_but_cannot_enable_globally_disabled_registration(): void {
+		$settings = Settings::defaults();
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => false, 'options' => array() ),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
+		$hidden   = $renderer->render( array( 'registration_visibility' => 'hide' ) );
+		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $hidden );
+		$this->assertStringNotContainsString( 'data-auth-tab', $hidden );
+
+		$settings['login_register']['registration_enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$forced = $renderer->render( array( 'registration_visibility' => 'show' ) );
+		$this->assertStringNotContainsString( 'data-auth-purpose="registration"', $forced );
+		$this->assertStringNotContainsString( 'data-auth-tab', $forced );
+	}
+
 	public function test_embed_presentation_overrides_take_priority_over_site_style_defaults(): void {
 		$settings = Settings::defaults();
 		$settings['styles']['logo_enabled'] = false;
