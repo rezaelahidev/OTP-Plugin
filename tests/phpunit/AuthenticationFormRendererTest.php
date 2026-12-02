@@ -322,7 +322,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( '@media (max-width: 32rem)', $css );
 		$this->assertStringContainsString( 'margin-block', $css );
 		$this->assertStringContainsString( 'padding-block', $css );
-		$fonts = file_get_contents( dirname( __DIR__, 2 ) . '/assets/fonts.css' );
+		$fonts = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/fonts.css' );
 		$this->assertIsString( $fonts );
 		$this->assertStringContainsString( '.mp-otp-auth', $fonts );
 		$this->assertStringContainsString( 'IRANSansWeb.woff2', $fonts );
