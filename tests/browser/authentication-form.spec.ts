@@ -179,7 +179,7 @@ test( 'sends registration fields and maps server errors to the matching field', 
 			status: 400,
 			contentType: 'application/json',
 			body: JSON.stringify( {
-				message: 'Please check this field.',
+				message: 'لطفاً این فیلد را بررسی کنید.',
 				data: { field: 'custom_fields.display_name' },
 			} ),
 		} );
