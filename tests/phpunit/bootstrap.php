@@ -31,7 +31,7 @@ $tests_dir = WPIntegration\get_path_to_wp_test_dir();
 if ( ! is_dir( $tests_dir . 'includes' ) ) {
 	fwrite(
 		STDERR,
-		'The WordPress PHPUnit test suite could not be found. Set WP_TESTS_DIR or WP_DEVELOP_DIR to a wordpress-develop checkout.' . PHP_EOL
+		'The WordPress PHPUnit test suite could not be found at WP_TESTS_DIR. Start wp-env and run PHPUnit inside its CLI container.' . PHP_EOL
 	);
 	exit( 1 );
 }
