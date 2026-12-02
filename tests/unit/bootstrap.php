@@ -9,6 +9,10 @@ declare( strict_types=1 );
 
 require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 
+// Plugin constants normally provided by the entry file in a WordPress request.
+define( 'MELI_OTP_VERSION', '0.1.0' );
+define( 'MELI_OTP_FILE', dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+
 if ( ! class_exists( 'WP_Error' ) ) {
 	class WP_Error {
 		private $code;
