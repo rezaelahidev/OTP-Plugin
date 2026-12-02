@@ -591,6 +591,14 @@ msgstr "فاصله بین فیلدها"
 msgid "Base font size"
 msgstr "اندازه پایه قلم"
 
+#: blocks/authentication/index.js:372
+msgid "Use site default spacing"
+msgstr "استفاده از فاصله‌گذاری پیش‌فرض سایت"
+
+#: blocks/authentication/index.js:387
+msgid "Use site default font size"
+msgstr "استفاده از اندازه قلم پیش‌فرض سایت"
+
 #: build/index.js:1
 msgid "Dashboard"
 msgstr "پیشخوان"
