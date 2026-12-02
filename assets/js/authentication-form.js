@@ -166,7 +166,7 @@
 				this.resend.disabled = remaining > 0;
 				this.resend.textContent =
 					remaining > 0
-						? t( 'resend_in', 'Resend in' ) + ' ' + remaining + 's'
+						? t( 'resend_in', 'Resend in' ) + ' ' + remaining + ' ' + t( 'seconds', 'seconds' )
 						: label;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.resendTimer );

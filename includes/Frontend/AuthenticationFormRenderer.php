@@ -143,6 +143,7 @@ final class AuthenticationFormRenderer {
 				'field_error'          => __( 'Please check this field.', 'melipayamak-otp' ),
 				'resend_code'          => __( 'Resend code', 'melipayamak-otp' ),
 				'resend_in'            => __( 'Resend in', 'melipayamak-otp' ),
+				'seconds'              => __( 'seconds', 'melipayamak-otp' ),
 				'back_to_login'        => __( 'Back to login', 'melipayamak-otp' ),
 				'create_account_cta'   => __( 'New here? Create an account', 'melipayamak-otp' ),
 			)
