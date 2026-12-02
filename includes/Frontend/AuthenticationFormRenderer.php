@@ -172,7 +172,7 @@ final class AuthenticationFormRenderer {
 			'accent_color'     => '',
 			'border_color'     => '',
 			'border_radius'    => 12,
-			'content_width'    => 544,
+			'content_width'    => 0,
 			'spacing'          => 16,
 			'font_size'        => 16,
 			'alignment'        => 'center',
@@ -185,7 +185,7 @@ final class AuthenticationFormRenderer {
 		}
 		foreach ( array( 'border_radius' => array( 0, 40 ), 'content_width' => array( 280, 1000 ), 'spacing' => array( 8, 48 ), 'font_size' => array( 12, 24 ) ) as $key => $range ) {
 			$value = isset( $attributes[ $key ] ) && is_numeric( $attributes[ $key ] ) ? (int) $attributes[ $key ] : $defaults[ $key ];
-			$values[ $key ] = min( $range[1], max( $range[0], $value ) );
+			$values[ $key ] = 'content_width' === $key && 0 === $value ? 0 : min( $range[1], max( $range[0], $value ) );
 		}
 		$alignment = isset( $attributes['alignment'] ) && is_string( $attributes['alignment'] ) ? $attributes['alignment'] : '';
 		$values['alignment'] = in_array( $alignment, array( 'left', 'center', 'right' ), true ) ? $alignment : $defaults['alignment'];
@@ -224,7 +224,7 @@ final class AuthenticationFormRenderer {
 			'--mp-otp-accent'     => $presentation['accent_color'],
 			'--mp-otp-border'     => $presentation['border_color'],
 			'--mp-otp-radius'     => $presentation['border_radius'] . 'px',
-			'--mp-otp-width'      => $presentation['content_width'] . 'px',
+			'--mp-otp-width'      => $presentation['content_width'] > 0 ? $presentation['content_width'] . 'px' : '',
 			'--mp-otp-spacing'    => $presentation['spacing'] . 'px',
 			'--mp-otp-font-size'  => $presentation['font_size'] . 'px',
 		);
