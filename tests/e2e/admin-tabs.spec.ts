@@ -50,10 +50,29 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		new URL( '/wp-admin/profile.php', baseUrl ).href
 	);
 	const profileBody = await page.locator( 'body' ).innerText();
+
 	expect(
 		profileResponse?.ok(),
 		`The browser session could not access the authenticated profile page: ${ profileResponse?.status() ?? 'no response' }. ${ profileBody.slice( 0, 500 ) }`
 	).toBeTruthy();
+	await expect( page ).toHaveURL( /\/wp-admin\/profile\.php(?:\?|$)/ );
+	await expect( page.locator( '#your-profile' ) ).toBeVisible();
+
+	const profileRole = page.locator( '#role' );
+	if ( await profileRole.count() ) {
+		await expect( profileRole ).toHaveValue( 'administrator' );
+	}
+
+	const pluginMenuLink = page.locator(
+		'#adminmenu a[href="admin.php?page=melipayamak-otp"]'
+	);
+	const pluginMenuCount = await pluginMenuLink.count();
+	if ( 1 !== pluginMenuCount ) {
+		const adminMenuText = await page.locator( '#adminmenu' ).innerText();
+		throw new Error(
+			`The authenticated HTTP admin request did not render the MeliPayamak OTP menu entry. Menu text: ${ adminMenuText.slice( 0, 1200 ) }`
+		);
+	}
 
 	const adminUrl = new URL(
 		'/wp-admin/admin.php?page=melipayamak-otp',
