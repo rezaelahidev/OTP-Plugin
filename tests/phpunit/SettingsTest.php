@@ -449,6 +449,15 @@ final class SettingsTest extends TestCase {
 
 		$this->assertSame( 0, $public['styles']['logo_attachment_id'] );
 		$this->assertSame( 'قدرت‌گرفته از ملی پیامک', $public['styles']['copyright_text'] );
+		$this->assertSame( '', $public['styles']['background_color'] );
+		$this->assertSame( '', $public['styles']['text_color'] );
+		$this->assertSame( '', $public['styles']['accent_color'] );
+		$this->assertSame( '', $public['styles']['border_color'] );
+		$this->assertSame( -1, $public['styles']['border_radius'] );
+		$this->assertSame( 0, $public['styles']['content_width'] );
+		$this->assertSame( 16, $public['styles']['spacing'] );
+		$this->assertSame( 16, $public['styles']['font_size'] );
+		$this->assertSame( 'center', $public['styles']['alignment'] );
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
 	}
 
