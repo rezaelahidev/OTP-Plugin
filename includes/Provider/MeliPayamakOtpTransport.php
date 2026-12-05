@@ -12,7 +12,7 @@ namespace Melipayamak\Otp\Provider;
 use WP_Error;
 
 /**
- * Method-specific transports are implemented in the M14.2 and M14.3 tasks.
+ * Provider-specific HTTP operations stay behind this injectable infrastructure contract.
  */
 interface MeliPayamakOtpTransport {
 
@@ -22,7 +22,7 @@ interface MeliPayamakOtpTransport {
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
 	 * @param string                           $destination Provider-compatible recipient.
 	 * @param string                           $code Generated OTP.
-	 * @return true|WP_Error Delivery result.
+	 * @return true|MeliPayamakTransportResult|WP_Error Delivery result.
 	 */
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code );
 
