@@ -161,15 +161,18 @@ final class AuthenticationService {
 
 		try {
 			$sent = $this->delivery->deliver( $phone_e164, $code );
-		} catch ( \Throwable $exception ) {
-			$sent = new WP_Error( 'otp_delivery_failed', 'The OTP transport failed.' );
+		} catch ( \\Throwable $exception ) {
+			$sent = OtpDeliveryResult::indeterminate( 'transport_exception' );
 		}
-		if ( is_wp_error( $sent ) || true !== $sent ) {
+		if ( ! $sent instanceof OtpDeliveryResult || ! $sent->is_accepted() ) {
+			$reason = $sent instanceof OtpDeliveryResult && $sent->is_indeterminate()
+				? 'delivery_indeterminate'
+				: 'delivery_rejected';
 			$this->logger->log(
 				'authentication.delivery_failed',
 				array(
 					'component' => 'otp',
-					'reason'    => 'transport_unavailable',
+					'reason'    => $reason,
 				)
 			);
 			$this->challenges->delete( $id );
