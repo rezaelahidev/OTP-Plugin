@@ -1565,3 +1565,67 @@ msgstr ""
 #: includes/Admin/Settings.php
 msgid "Choose an allowed legacy form style."
 msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Test OTP delivery"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Sending a test code contacts the SMS provider and may incur message charges. Use a number you control."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Enter an Iranian mobile number, for example 09121234567."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Configure the Legacy WebService credentials and a valid delivery method before sending a test code."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Send test code"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Sending…"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "The test service is unavailable. Refresh the page and try again."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "The test code could not be sent."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "The test code was accepted by the SMS provider."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "You are not allowed to test SMS delivery."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "The security token is invalid. Refresh the page and try again."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Please wait before sending another test code."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "Enter a valid Iranian mobile number."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "The test verification message could not be sent. Check the provider settings and try again."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "The test verification code was accepted by the SMS provider."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
+msgid "The SMS provider could not accept the verification message."
+msgstr ""
