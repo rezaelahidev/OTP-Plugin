@@ -1,6 +1,6 @@
 <?php
 /**
- * Contract for MeliPayamak OTP HTTP transport implementations.
+ * Contract for MeliPayamak OTP transport implementations.
  *
  * @package MelipayamakOTP
  */
