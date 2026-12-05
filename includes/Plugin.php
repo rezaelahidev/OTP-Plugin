@@ -20,7 +20,8 @@ use Melipayamak\Otp\Authentication\UnavailableOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
-use Melipayamak\Otp\Provider\UnavailableMeliPayamakOtpTransport;
+use Melipayamak\Otp\Provider\MeliPayamakRestOtpTransport;
+use Melipayamak\Otp\Provider\MeliPayamakProviderTestController;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
@@ -136,6 +137,13 @@ final class Plugin {
 	private $privacy_safe_logger;
 
 	/**
+	 * Administrator-only provider test endpoint.
+	 *
+	 * @var MeliPayamakProviderTestController|null
+	 */
+	private $provider_test_controller;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -166,8 +174,8 @@ final class Plugin {
 		/*
 		 * Provider configuration is read only from the private server-side option.
 		 * The public Settings DTO intentionally redacts all credential values.
-		 * Until M14.2/M14.3 install the method-specific transport, the injected
-		 * transport fails closed and never attempts a network request.
+		 * The provider transport uses fixed HTTPS REST endpoints and keeps TLS
+		 * verification enabled.
 		 */
 		$stored_settings         = get_option( 'melipayamak_otp_settings', array() );
 		$provider_configuration = MeliPayamakProviderConfiguration::from_settings(
@@ -177,9 +185,13 @@ final class Plugin {
 			? new UnavailableOtpDeliveryGateway()
 			: new MeliPayamakOtpDeliveryGateway(
 				$provider_configuration,
-				new UnavailableMeliPayamakOtpTransport(),
+				new MeliPayamakRestOtpTransport(),
 				new MeliPayamakRecipientFormatter()
 			);
+
+		$this->provider_test_controller = null === $provider_configuration
+			? null
+			: new MeliPayamakProviderTestController( $delivery_gateway );
 
 		$authentication_service = new AuthenticationService(
 			$this->phone_identity_service,
@@ -220,6 +232,9 @@ final class Plugin {
 		$this->phone_identity_repository->register();
 		$this->authentication_schema->register();
 		$this->authentication_controller->register();
+		if ( $this->provider_test_controller instanceof MeliPayamakProviderTestController ) {
+			$this->provider_test_controller->register();
+		}
 		$this->authentication_embed_controller->register();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );

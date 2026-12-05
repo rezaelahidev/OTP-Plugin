@@ -134,6 +134,7 @@ export interface OtpSettings {
 export interface AdminBootstrap {
 	settings: OtpSettings;
 	saveUrl: string;
+	testUrl: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
 	roleOptions?: Array< { value: string; label: string } >;

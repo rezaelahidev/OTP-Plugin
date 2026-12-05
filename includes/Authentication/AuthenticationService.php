@@ -128,7 +128,7 @@ final class AuthenticationService {
 		}
 
 		$length  = (int) $settings['otp']['length'];
-		$code    = str_pad( (string) random_int( 0, ( 10 ** $length ) - 1 ), $length, '0', STR_PAD_LEFT );
+		$code    = (string) random_int( 10 ** ( $length - 1 ), ( 10 ** $length ) - 1 );
 		$id      = bin2hex( random_bytes( 32 ) );
 		$now     = time();
 		$expires = (int) $settings['otp']['expiry_seconds'];

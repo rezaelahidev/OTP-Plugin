@@ -52,11 +52,20 @@ The routes intentionally have public permission callbacks because visitors must 
 - The configured default role is rechecked at runtime. Administrator and roles with sensitive user/site administration capabilities fall back to Subscriber.
 - Successful authentication uses `wp_set_current_user()`, `wp_set_auth_cookie()`, and the `wp_login` action.
 
-## Delivery boundary and rollout
+## Delivery boundary and provider integration
 
-`OtpDeliveryGateway` is the only delivery boundary. The production composition root currently wires `UnavailableOtpDeliveryGateway`, which performs no network request and returns a service-unavailable error. Automated tests inject a fake gateway. No MeliPayamak API, SMS, or voice operation is made by this milestone.
+`OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`.
 
-Consequently, OTP-based flows are not operational in a production site until a separately authorized delivery adapter is implemented and configured. The admin controls, frontend forms, and template rendering are separate later milestones. Do not enable user-facing login forms until the delivery adapter and the remaining frontend/security milestones are complete.
+The MeliPayamak adapter supports two operations through fixed HTTPS REST endpoints:
+
+- Direct OTP: `POST https://rest.payamak-panel.com/api/SendSMS/SendOtp`, with username, password/API key, sender line, recipient, and generated integer code.
+- Approved pattern: `POST https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber`, with username, password/API key, recipient, approved body ID, and ordered array variables. The adapter standardizes on this array-based method; the method selector is not exposed in settings.
+
+The authentication service remains responsible for challenge creation, code hashing, expiry, attempt limits, resend cooldown, account policy, and failed-delivery cleanup. Provider failures are normalized to a safe error and never expose provider response bodies or credentials. OTP values are numeric strings without leading zeroes because the direct provider operation accepts an integer code.
+
+The administrator test endpoint is separate from public authentication routes. It requires `manage_options` and a WordPress REST nonce, normalizes the recipient, applies a per-administrator cooldown, generates the test code server-side, and sends through the same provider gateway. It does not accept arbitrary message text and is never called automatically.
+
+Automated tests must inject a fake transport or intercept the WordPress HTTP API; they must never contact MeliPayamak or send a real SMS.
 
 ## Security notes
 

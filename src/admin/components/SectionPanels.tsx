@@ -92,7 +92,8 @@ export function SectionPanels( {
 	onResetAll,
 }: SectionPanelsProps ) {
 	const [ testRecipient, setTestRecipient ] = useState( '' );
-	const [ testMessage, setTestMessage ] = useState( '' );
+	const [ testSending, setTestSending ] = useState( false );
+	const [ testFeedback, setTestFeedback ] = useState( '' );
 	const currentRoleIsAvailable = roleOptions.some(
 		( option ) => option.value === settings.login_register.default_role
 	);
@@ -239,6 +240,37 @@ export function SectionPanels( {
 
 	function setSenderMode( value: string ) {
 		updateOtp( { sender_mode: value as SenderMode } );
+	}
+
+	async function sendTestCode() {
+		const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
+		if ( ! bootstrap?.testUrl || ! bootstrap.nonce ) {
+			setTestFeedback( __( 'The test service is unavailable. Refresh the page and try again.', 'melipayamak-otp' ) );
+			return;
+		}
+
+		setTestSending( true );
+		setTestFeedback( '' );
+		try {
+			const response = await fetch( bootstrap.testUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: {
+					'Content-Type': 'application/json',
+					'X-WP-Nonce': bootstrap.nonce,
+				},
+				body: JSON.stringify( { phone: testRecipient.trim() } ),
+			} );
+			const result = await response.json();
+			if ( ! response.ok ) {
+				throw new Error( result.message || __( 'The test code could not be sent.', 'melipayamak-otp' ) );
+			}
+			setTestFeedback( result.message || __( 'The test code was accepted by the SMS provider.', 'melipayamak-otp' ) );
+		} catch ( error ) {
+			setTestFeedback( error instanceof Error ? error.message : __( 'The test code could not be sent.', 'melipayamak-otp' ) );
+		} finally {
+			setTestSending( false );
+		}
 	}
 
 	const panels: Record< string, ReactNode > = {
@@ -1442,10 +1474,10 @@ export function SectionPanels( {
 			</SettingsCard>
 		),
 		test: (
-			<SettingsCard title={ __( 'Test message', 'melipayamak-otp' ) }>
+			<SettingsCard title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }>
 				<p className="otp-app__notice">
 					{ __(
-						'Sending is unavailable until provider credentials and integration are configured and separate approval for a live message is given.',
+						'Sending a test code contacts the SMS provider and may incur message charges. Use a number you control.',
 						'melipayamak-otp'
 					) }
 				</p>
@@ -1456,25 +1488,17 @@ export function SectionPanels( {
 					value={ testRecipient }
 					onChange={ setTestRecipient }
 				/>
-				<div className="otp-app__field">
-					<label
-						className="otp-app__field-label"
-						htmlFor="test-message"
-					>
-						{ __( 'Message', 'melipayamak-otp' ) }
-					</label>
-					<textarea
-						className="otp-app__input otp-app__textarea"
-						id="test-message"
-						onChange={ ( event ) =>
-							setTestMessage( event.currentTarget.value )
-						}
-						value={ testMessage }
-					/>
-				</div>
-				<button className="button" disabled type="button">
-					{ __( 'Send test message', 'melipayamak-otp' ) }
+				<button
+					className="button button-primary"
+					disabled={ testSending || ! testRecipient.trim() }
+					onClick={ () => void sendTestCode() }
+					type="button"
+				>
+					{ testSending ? __( 'Sending…', 'melipayamak-otp' ) : __( 'Send test code', 'melipayamak-otp' ) }
 				</button>
+				{ testFeedback && (
+					<p className="otp-app__notice" role="status">{ testFeedback }</p>
+				) }
 			</SettingsCard>
 		),
 		advanced: (
