@@ -104,13 +104,13 @@ try {
 		throw new Error( `Could not determine the E2E fixture page ID: ${ createdPage }` );
 	}
 
-	const encodedPageContent = Buffer.from( pageContent, 'utf8' ).toString( 'base64' );
+	const shellSafePageContent = pageContent.replaceAll( "'", "'\\''" );
 	await wpEnv( [
 		'run',
 		'cli',
-		'wp',
-		'eval',
-		`'wp_update_post( array( "ID" => ${ fixtureId }, "post_content" => base64_decode( "${ encodedPageContent }" ) ) );'`,
+		'sh',
+		'-lc',
+		`wp post update ${ fixtureId } --post_content='${ shellSafePageContent }'`,
 	] );
 
 	const baseUrl =
