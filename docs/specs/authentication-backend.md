@@ -59,7 +59,7 @@ The routes intentionally have public permission callbacks because visitors must 
 The MeliPayamak adapter supports two operations through fixed HTTPS REST endpoints:
 
 - Direct OTP: `POST https://rest.payamak-panel.com/api/SendSMS/SendOtp`, with username, password/API key, sender line, recipient, and generated integer code.
-- Approved pattern: `POST https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber`, with username, password/API key, recipient, approved body ID, and ordered array variables. The adapter standardizes on this array-based method; the method selector is not exposed in settings.
+- Approved pattern: `POST https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber`, with username, password/API key, recipient, approved body ID, and an ordered semicolon-delimited `text` string. The adapter standardizes on `SendByBaseNumber2` semantics; the method selector is not exposed in settings.
 
 The authentication service remains responsible for challenge creation, code hashing, expiry, attempt limits, resend cooldown, account policy, and failed-delivery cleanup. Provider failures are normalized to a safe error and never expose provider response bodies or credentials. OTP values are numeric strings without leading zeroes because the direct provider operation accepts an integer code.
 
