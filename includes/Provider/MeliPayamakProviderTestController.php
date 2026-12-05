@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Melipayamak\Otp\Provider;
 
 use Melipayamak\Otp\Authentication\OtpDeliveryGateway;
+use Melipayamak\Otp\Authentication\OtpDeliveryResult;
 use WP_Error;
 use WP_REST_Request;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
