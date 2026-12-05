@@ -109,7 +109,6 @@ final class MeliPayamakProviderTestController {
 		$result = $this->gateway->deliver( $phone_e164, $code );
 
 		if ( is_wp_error( $result ) || true !== $result ) {
-			delete_transient( $lock );
 			return new WP_Error( 'provider_test_delivery_failed', __( 'The test verification message could not be sent. Check the provider settings and try again.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
 
