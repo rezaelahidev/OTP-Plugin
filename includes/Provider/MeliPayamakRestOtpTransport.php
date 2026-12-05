@@ -160,10 +160,10 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @return bool
 	 */
 	private function is_known_provider_error( string $operation, string $code ): bool {
-		$common = array( '0', '2', '6', '7', '10', '11', '12', '16', '17', '18', '-100', '-108', '-109', '-110', '-111', '-112' );
+		$common = array( '0', '2', '7', '10', '11', '12', '18', '19', '-108', '-109', '-110', '-111', '-112' );
 		$method = 'SendOtp' === $operation
-			? array( '3', '4', '5', '9', '14', '15', '35' )
-			: array( '-10', '-7', '-6', '-5', '-4', '-3', '-2', '-1', '19' );
+			? array( '3', '4', '5', '6', '9', '14', '15', '16', '17', '-100' )
+			: array( '-10', '-6', '-5', '-4', '-3', '-2', '-1' );
 
 		return in_array( $code, array_merge( $common, $method ), true );
 	}
@@ -179,41 +179,40 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	private function delivery_error( string $kind, ?string $operation = null, ?string $provider_code = null ): WP_Error {
 		$common = array(
 			'-112' => 'webservice_disabled',
-			'-111' => 'requester_invalid',
-			'-100' => 'provider_parameter_invalid',
-			'0'   => 'credentials_invalid',
-			'2'   => 'insufficient_credit',
-			'6'   => 'provider_maintenance',
-			'7'   => 'message_rejected',
-			'10'  => 'account_inactive',
-			'11'  => 'provider_rejected',
-			'12'  => 'account_documents_incomplete',
-			'16'  => 'recipient_not_found',
-			'17'  => 'message_empty',
-			'18'  => 'recipient_invalid',
-			'-108' => 'provider_ip_blocked',
-			'-109' => 'provider_ip_not_allowed',
+			'-111' => 'requester_ip_not_allowed',
 			'-110' => 'api_key_required',
+			'-109' => 'provider_ip_allowlist_required',
+			'-108' => 'provider_ip_blocked',
+			'0'    => 'credentials_invalid',
+			'2'    => 'insufficient_credit',
+			'7'    => 'message_rejected',
+			'10'   => 'account_inactive',
+			'11'   => 'provider_rejected',
+			'12'   => 'account_documents_incomplete',
+			'18'   => 'recipient_invalid',
+			'19'   => 'daily_limit_reached',
 		);
 		$direct = array(
-			'3'  => 'daily_limit_reached',
-			'4'  => 'volume_limit_reached',
-			'5'  => 'sender_invalid',
-			'9'  => 'sender_not_allowed',
-			'14' => 'message_rejected',
-			'15' => 'sender_policy_rejected',
-			'35' => 'recipient_blacklisted',
+			'-100' => 'provider_parameter_invalid',
+			'3'    => 'daily_limit_reached',
+			'4'    => 'volume_limit_reached',
+			'5'    => 'sender_invalid',
+			'6'    => 'sender_not_allowed_or_provider_updating',
+			'9'    => 'sender_not_allowed',
+			'14'   => 'message_rejected',
+			'15'   => 'sender_policy_rejected',
+			'16'   => 'recipient_not_found',
+			'17'   => 'message_empty',
 		);
 		$pattern = array(
 			'-10' => 'pattern_variable_rejected',
-			'-7'  => 'pattern_sender_invalid',
 			'-6'  => 'provider_internal_error',
 			'-5'  => 'pattern_variables_mismatch',
 			'-4'  => 'pattern_body_not_approved',
-			'-3'  => 'pattern_sender_unavailable',
+			'-3'  => 'pattern_sender_not_configured',
 			'-2'  => 'recipient_count_invalid',
 			'-1'  => 'pattern_service_disabled',
-			'19'  => 'hourly_limit_reached',
+			'6'   => 'provider_maintenance',
 		);
 
 		$code_map = $common;
