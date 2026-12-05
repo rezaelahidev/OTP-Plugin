@@ -822,6 +822,9 @@ final class Settings {
 			if ( is_wp_error( $value ) || '' === trim( $value ) ) {
 				return is_wp_error( $value ) ? $value : $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' ) );
 			}
+			if ( 'base_number' !== $provider['pattern_variant'] && false !== strpos( $value, ';' ) ) {
+				return $this->invalid_setting( $field . '.value', __( 'This pattern method uses semicolons as variable separators; remove semicolons from fixed values.', 'melipayamak-otp' ) );
+			}
 			$normalized_variables[] = array( 'type' => 'text', 'value' => $value );
 		}
 
