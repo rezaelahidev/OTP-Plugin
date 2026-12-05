@@ -375,6 +375,18 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		) &&
 		isRecord( settings.credentials.console_rest ) &&
 		isBoolean( settings.credentials.console_rest.auth_token_configured ) &&
+		isRecord( settings.provider ) &&
+		typeof settings.provider.delivery_method === 'string' &&
+		[ 'unconfigured', 'direct_otp', 'pattern' ].includes( settings.provider.delivery_method ) &&
+		isNumber( settings.provider.pattern_body_id ) &&
+		Number.isInteger( settings.provider.pattern_body_id ) &&
+		settings.provider.pattern_body_id >= 0 &&
+		typeof settings.provider.pattern_variant === 'string' &&
+		[ 'base_number', 'base_number2', 'base_number3', 'base_number4' ].includes( settings.provider.pattern_variant ) &&
+		Array.isArray( settings.provider.pattern_variables ) &&
+		settings.provider.pattern_variables.length >= 1 &&
+		settings.provider.pattern_variables.length <= 10 &&
+		settings.provider.pattern_variables.every( ( variable ) => isRecord( variable ) && ( variable.type === 'otp' || variable.type === 'text' ) && isString( variable.value ) ) &&
 		isRecord( settings.login_register ) &&
 		isString( settings.login_register.template_id ) &&
 		[ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
@@ -460,6 +472,20 @@ export function validateSettings(
 			);
 		}
 	};
+
+	checkInteger( 'provider.pattern_body_id', settings.provider.pattern_body_id, 0, 2147483647 );
+	if ( settings.provider.delivery_method === 'pattern' && settings.provider.pattern_body_id < 1 ) {
+		errors[ 'provider.pattern_body_id' ] = __( 'Enter the approved pattern body ID.', 'melipayamak-otp' );
+	}
+	const otpPlaceholders = settings.provider.pattern_variables.filter( ( variable ) => variable.type === 'otp' ).length;
+	if ( otpPlaceholders !== 1 ) {
+		errors[ 'provider.pattern_variables' ] = __( 'An approved pattern must contain exactly one OTP placeholder.', 'melipayamak-otp' );
+	}
+	settings.provider.pattern_variables.forEach( ( variable, index ) => {
+		if ( variable.type === 'text' && ! variable.value.trim() ) {
+			errors[ `provider.pattern_variables.${ index }.value` ] = __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' );
+		}
+	} );
 
 	checkInteger( 'otp.length', settings.otp.length, 4, 8 );
 	checkInteger( 'otp.expiry_seconds', settings.otp.expiry_seconds, 30, 3600 );
