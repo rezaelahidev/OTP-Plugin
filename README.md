@@ -15,6 +15,12 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [cre
 
 Both operations use fixed HTTPS REST endpoints, JSON request bodies (`Content-Type: application/json; charset=utf-8`), and TLS verification enabled. A response is accepted only when the JSON object contains `RetStatus: 1` and a valid `Value`; a provider receipt means accepted by the provider, not delivered to the handset. The adapter does not fall back to the provider's HTTP SOAP endpoints. The direct operation accepts an integer OTP, so generated codes do not begin with zero. Provider acceptance (`recId`) is not a handset delivery receipt.
 
+## Provider delivery outcome contract
+
+The provider-independent delivery result distinguishes `accepted`, `rejected`, and `indeterminate`. A timeout, non-success HTTP response, or malformed provider response is treated as indeterminate because the provider may already have accepted the request. The challenge is invalidated and no automatic retry is attempted; public authentication responses remain generic. A provider receipt ID is retained only inside the current request and is not stored in a new table.
+
+Official REST contracts: [Direct OTP](https://docs.melipayamak.com/webservice-rest/rest-sending/rest-send-otp?lang=fa) · [Approved pattern](https://docs.melipayamak.com/webservice-rest/rest-shared-number/rest-base-service-number?lang=fa)
+
 ## Provider data storage
 
 MeliPayamak delivery settings and Legacy WebService credentials reuse the existing non-autoloaded `melipayamak_otp_settings` WordPress option. OTP challenges and canonical phone identities continue to use their existing dedicated tables. Provider send-record IDs are request-scoped metadata and are not persisted.
