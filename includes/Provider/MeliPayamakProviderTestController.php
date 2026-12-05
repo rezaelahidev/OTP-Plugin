@@ -30,7 +30,7 @@ final class MeliPayamakProviderTestController {
 	/**
 	 * Creates the controller.
 	 *
-	 * @param MeliPayamakOtpDeliveryGateway $gateway Configured delivery gateway.
+	 * @param OtpDeliveryGateway $gateway Configured delivery gateway.
 	 */
 	public function __construct( OtpDeliveryGateway $gateway ) {
 		$this->gateway = $gateway;
