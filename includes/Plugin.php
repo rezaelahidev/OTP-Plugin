@@ -21,6 +21,7 @@ use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
 use Melipayamak\Otp\Provider\MeliPayamakRestOtpTransport;
+use Melipayamak\Otp\Provider\MeliPayamakProviderTestController;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
@@ -136,6 +137,13 @@ final class Plugin {
 	private $privacy_safe_logger;
 
 	/**
+	 * Administrator-only provider test endpoint.
+	 *
+	 * @var MeliPayamakProviderTestController|null
+	 */
+	private $provider_test_controller;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -181,6 +189,10 @@ final class Plugin {
 				new MeliPayamakRecipientFormatter()
 			);
 
+		$this->provider_test_controller = null === $provider_configuration
+			? null
+			: new MeliPayamakProviderTestController( $delivery_gateway );
+
 		$authentication_service = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
@@ -220,6 +232,9 @@ final class Plugin {
 		$this->phone_identity_repository->register();
 		$this->authentication_schema->register();
 		$this->authentication_controller->register();
+		if ( $this->provider_test_controller instanceof MeliPayamakProviderTestController ) {
+			$this->provider_test_controller->register();
+		}
 		$this->authentication_embed_controller->register();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
