@@ -7,9 +7,18 @@ import {
 const baseUrl = getLocalBaseUrl();
 const blockPageId = process.env.WP_E2E_BLOCK_PAGE_ID;
 
-async function openLayoutAndShapePanel( page ) {
-	const panelToggle = page.getByRole( 'button', { name: 'Layout and shape' } );
+async function openStylesAndLayoutPanel( page ) {
+	const stylesTab = page.getByRole( 'tab', { name: 'Styles' } );
 
+	await expect( stylesTab ).toBeVisible();
+
+	if ( ( await stylesTab.getAttribute( 'aria-selected' ) ) !== 'true' ) {
+		await stylesTab.click();
+	}
+
+	await expect( stylesTab ).toHaveAttribute( 'aria-selected', 'true' );
+
+	const panelToggle = page.getByRole( 'button', { name: 'Layout and shape' } );
 	await expect( panelToggle ).toBeVisible();
 
 	if ( ( await panelToggle.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
@@ -17,6 +26,9 @@ async function openLayoutAndShapePanel( page ) {
 	}
 
 	await expect( panelToggle ).toHaveAttribute( 'aria-expanded', 'true' );
+	await expect(
+		page.getByRole( 'spinbutton', { name: 'Form width' } )
+	).toBeVisible();
 }
 
 test.beforeEach( async ( { page } ) => {
@@ -98,14 +110,13 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		page.getByText( 'Form and registration', { exact: true } )
 	).toBeVisible();
 
-	await page.getByRole( 'tab', { name: 'Styles' } ).click();
-	await openLayoutAndShapePanel( page );
+	await openStylesAndLayoutPanel( page );
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
 	await secondBlock.click( { position: { x: 32, y: 32 } } );
 	await expect( secondBlock ).toHaveClass( /is-selected/ );
 	await expect( firstBlock ).not.toHaveClass( /is-selected/ );
-	await openLayoutAndShapePanel( page );
+	await openStylesAndLayoutPanel( page );
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '720' );
 
 	// Focusing a block wrapper from the keyboard also transfers block selection.
