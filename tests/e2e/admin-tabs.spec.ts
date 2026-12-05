@@ -104,4 +104,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	).toHaveValue( 'basic' );
 	await expect( adminApp.locator( '#style-content-width' ) ).toHaveValue( '0' );
 	await expect( adminApp.locator( '#style-border-radius' ) ).toHaveValue( '-1' );
+
+	await adminApp.locator( '#otp-tab-test' ).click();
+	const testPanel = adminApp.locator( '#otp-panel-test' );
+	await expect( testPanel.getByLabel( 'Recipient phone number' ) ).toBeVisible();
+	await expect(
+		testPanel.getByRole( 'button', { name: 'Send test code' } )
+	).toBeVisible();
 } );
