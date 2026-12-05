@@ -94,6 +94,8 @@ export function SectionPanels( {
 	const [ testRecipient, setTestRecipient ] = useState( '' );
 	const [ testSending, setTestSending ] = useState( false );
 	const [ testFeedback, setTestFeedback ] = useState( '' );
+	const patternVariablesLength = settings.provider.pattern_variables.length;
+	const patternVariablesError = fieldErrors[ 'provider.pattern_variables' ];
 	const currentRoleIsAvailable = roleOptions.some(
 		( option ) => option.value === settings.login_register.default_role
 	);
@@ -307,7 +309,7 @@ export function SectionPanels( {
 				error instanceof Error
 					? error.message
 					: __(
-							'The test code could not be sent.',
+					  )
 							'melipayamak-otp'
 						)
 			);
@@ -821,11 +823,7 @@ export function SectionPanels( {
 							) }
 							<button
 								className="button"
-								disabled={
-									settings.provider
-										.pattern_variables
-										.length >= 10
-								}
+								disabled={ patternVariablesLength >= 10 }
 								type="button"
 								onClick={ addPatternVariable }
 							>
@@ -834,14 +832,12 @@ export function SectionPanels( {
 									'melipayamak-otp'
 								) }
 							</button>
-							{ fieldErrors[ 'provider.pattern_variables' ] && (
+							{ patternVariablesError && (
 								<p
 									className="otp-app__field-error"
 									role="alert"
 								>
-									{ fieldErrors[
-										'provider.pattern_variables'
-									] }
+									{ patternVariablesError }
 								</p>
 							) }
 							<p className="otp-app__field-description">
