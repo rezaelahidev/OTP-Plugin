@@ -421,10 +421,6 @@ final class Settings {
 			return $provider;
 		}
 
-		if ( 'direct_otp' === $provider['delivery_method'] && '' === trim( $otp['sender_line'] ) ) {
-			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for direct OTP delivery.', 'melipayamak-otp' ) );
-		}
-
 		$styles = $this->validate_group(
 			$settings['styles'],
 			array(
@@ -606,6 +602,10 @@ final class Settings {
 		$otp['sender_line'] = $this->bounded_text( $otp['sender_line'], 'otp.sender_line', 32 );
 		if ( is_wp_error( $otp['sender_line'] ) ) {
 			return $otp['sender_line'];
+		}
+
+		if ( 'direct_otp' === $provider['delivery_method'] && '' === trim( $otp['sender_line'] ) ) {
+			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for direct OTP delivery.', 'melipayamak-otp' ) );
 		}
 
 		if ( ! $this->is_list( $otp['smart_backup_lines'] ) || 3 !== count( $otp['smart_backup_lines'] ) ) {
