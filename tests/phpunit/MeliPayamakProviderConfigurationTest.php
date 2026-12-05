@@ -130,7 +130,9 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			new MeliPayamakRecipientFormatter()
 		);
 
-		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
+		$result = $gateway->deliver( '+989121234567', '654321' );
+		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
+		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame( '5084123456789012345', $result->receipt_id() );
 	}
 
@@ -176,7 +178,9 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			new MeliPayamakRecipientFormatter()
 		);
 
-		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
+		$result = $gateway->deliver( '+989121234567', '654321' );
+		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
+		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame( array( 'Store', '654321', 'Order' ), $transport->variables );
 		$this->assertSame( '09121234567', $transport->destination );
 	}
