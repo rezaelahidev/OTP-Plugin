@@ -103,7 +103,7 @@ final class MeliPayamakProviderTestController {
 		$length   = isset( $settings['otp']['length'] ) && is_int( $settings['otp']['length'] )
 			? max( 4, min( 8, $settings['otp']['length'] ) )
 			: 6;
-		$code     = str_pad( (string) random_int( 0, ( 10 ** $length ) - 1 ), $length, '0', STR_PAD_LEFT );
+		$code     = (string) random_int( 10 ** ( $length - 1 ), ( 10 ** $length ) - 1 );
 
 		set_transient( $lock, 1, self::COOLDOWN );
 		$result = $this->gateway->deliver( $phone_e164, $code );
