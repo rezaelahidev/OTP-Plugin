@@ -1,0 +1,8 @@
+/**
+ * Keep the server-rendered authentication preview presentational in the editor.
+ * The outer block wrapper owns selection, focus, and inspector interaction.
+ */
+.otp-auth-block__preview {
+	pointer-events: none;
+	user-select: none;
+}
