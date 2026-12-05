@@ -73,7 +73,7 @@ try {
 			'plugin_path="${plugin_file#/var/www/html/wp-content/plugins/}"',
 			'wp plugin activate "$plugin_path" --quiet',
 			'wp user update admin --role=administrator --user_pass=password',
-			'wp eval '\''if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { WP_CLI::error( "Authentication shortcode was not registered by the active plugin." ); }'\'',
+			`wp eval 'if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { WP_CLI::error( "Authentication shortcode was not registered by the active plugin." ); }'`,
 			'composer phpunit',
 			"find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l",
 			'vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php',
@@ -98,19 +98,20 @@ try {
 		],
 		{ capture: true }
 	);
-	fixtureId = createdPage.trim().split( /\s+/ ).at( -1 ) ?? '';
+	fixtureId = createdPage.trim().split( /\\s+/ ).at( -1 ) ?? '';
+
+	if ( ! /^\\d+$/.test( fixtureId ) ) {
+		throw new Error( `Could not determine the E2E fixture page ID: ${ createdPage }` );
+	}
+
 	const encodedPageContent = Buffer.from( pageContent, 'utf8' ).toString( 'base64' );
 	await wpEnv( [
 		'run',
 		'cli',
 		'wp',
 		'eval',
-		`wp_update_post( array( 'ID' => ${ fixtureId }, 'post_content' => base64_decode( '${ encodedPageContent }' ) ) );`,
+		`wp eval 'wp_update_post( array( "ID" => ${ fixtureId }, "post_content" => base64_decode( "${ encodedPageContent }" ) ) );'`,
 	] );
-
-	if ( ! /^\d+$/.test( fixtureId ) ) {
-		throw new Error( `Could not determine the E2E fixture page ID: ${ createdPage }` );
-	}
 
 	const baseUrl =
 		process.env.WP_BASE_URL ??
