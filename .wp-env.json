@@ -7,8 +7,5 @@
   "testsEnvironment": false,
   "plugins": [
     "."
-  ],
-  "mappings": {
-    "wp-content/plugins/melipayamak-otp": "."
-  }
+  ]
 }
