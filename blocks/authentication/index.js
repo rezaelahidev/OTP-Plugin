@@ -12,7 +12,6 @@
 	}
 
 	const el = wp.element.createElement;
-	const Fragment = wp.element.Fragment;
 	const { InspectorControls, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const {
 		PanelBody,
@@ -91,6 +90,9 @@
 
 	function AuthenticationBlockEdit( props ) {
 		const attributes = props.attributes;
+		const blockProps = wp.blockEditor.useBlockProps( {
+			className: 'otp-auth-block',
+		} );
 		const set = ( key, value ) => props.setAttributes( { [ key ]: value } );
 		const preview = ServerSideRender
 			? el( ServerSideRender, {
@@ -376,7 +378,21 @@
 			)
 		);
 
-		return el( Fragment, {}, settingsInspector, stylesInspector, preview );
+		return el(
+			'div',
+			blockProps,
+			settingsInspector,
+			stylesInspector,
+			el(
+				'div',
+				{
+					className: 'otp-auth-block__preview',
+					'aria-hidden': true,
+					inert: '',
+				},
+				preview
+			)
+		);
 	}
 
 	wp.blocks.registerBlockType( 'melipayamak-otp/authentication', {

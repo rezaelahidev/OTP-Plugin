@@ -58,7 +58,7 @@ The block editor is implemented as a WordPress React component using `wp.element
 - Base font size (12–24 px); reset to inherit the site-wide value or the documented default.
 - Left, center, or right alignment.
 
-The editor uses server-side rendering for a preview of the same output used on the frontend. The block remains dynamic and does not save generated HTML.
+The editor uses server-side rendering for a preview of the same output used on the frontend. The block remains dynamic and does not save generated HTML. The edit component wraps the preview with `useBlockProps()` so the native Gutenberg block wrapper owns pointer and keyboard selection. The preview is marked inert and `aria-hidden`, and its editor stylesheet disables pointer interaction; authentication controls are never interactive inside the editor preview. The wp-env Playwright suite verifies preview selection, inspector visibility, and independent attributes across multiple block instances.
 
 ## Inspector panel icon verification
 

@@ -6,6 +6,9 @@ const pageSlug = 'otp-auth-e2e';
 const pageContent =
 	'[melipayamak_otp_auth] ' +
 	'[melipayamak_otp_auth template="snapp" content_width="620" accent_color="#1769aa"]';
+const blockPageContent =
+	'<!-- wp:melipayamak-otp/authentication {"content_width":640} /-->\n' +
+	'<!-- wp:melipayamak-otp/authentication {"content_width":720} /-->';
 
 function run( command, args, options = {} ) {
 	const { capture = false, env = {} } = options;
@@ -47,6 +50,7 @@ const wpEnv = ( args, options ) =>
 
 let environmentMayBeRunning = false;
 let fixtureId = '';
+let blockFixtureId = '';
 
 try {
 	console.log( '\n[wp-env] Building plugin assets.' );
@@ -88,6 +92,38 @@ try {
 		`wp post update ${ fixtureId } --post_content='${ shellSafePageContent }'`,
 	] );
 
+	console.log( '\n[wp-env] Creating the temporary block-editor test page.' );
+	const createdBlockPage = await wpEnv(
+		[
+			'run',
+			'cli',
+			'wp',
+			'post',
+			'create',
+			'--post_type=page',
+			'--post_status=draft',
+			'--post_name=otp-auth-block-editor-e2e',
+			'--post_title=OTP Authentication Block Editor E2E',
+			'--post_content=otp-auth-block-editor-e2e-fixture',
+			'--porcelain',
+		],
+		{ capture: true }
+	);
+	blockFixtureId = createdBlockPage.trim().split( /\s+/ ).at( -1 ) ?? '';
+
+	if ( ! /^\d+$/.test( blockFixtureId ) ) {
+		throw new Error( `Could not determine the block editor fixture page ID: ${ createdBlockPage }` );
+	}
+
+	const shellSafeBlockPageContent = blockPageContent.replaceAll( "'", "'\\''" );
+	await wpEnv( [
+		'run',
+		'cli',
+		'sh',
+		'-lc',
+		`wp post update ${ blockFixtureId } --post_content='${ shellSafeBlockPageContent }'`,
+	] );
+
 	const baseUrl =
 		process.env.WP_BASE_URL ??
 		`http://localhost:${ process.env.WP_ENV_PORT ?? '8888' }`;
@@ -102,6 +138,7 @@ try {
 				WP_ADMIN_USERNAME: process.env.WP_ADMIN_USERNAME ?? 'admin',
 				WP_ADMIN_PASSWORD: process.env.WP_ADMIN_PASSWORD ?? 'password',
 				WP_E2E_PAGE_ID: fixtureId,
+				WP_E2E_BLOCK_PAGE_ID: blockFixtureId,
 			},
 		}
 	);
@@ -112,6 +149,16 @@ try {
 	process.exitCode = 1;
 } finally {
 	if ( environmentMayBeRunning ) {
+		if ( blockFixtureId ) {
+			try {
+				console.log( '\n[wp-env] Removing the temporary block editor test page.' );
+				await wpEnv( [ 'run', 'cli', 'wp', 'post', 'delete', blockFixtureId, '--force' ] );
+			} catch ( error ) {
+				console.error( 'Could not remove the block editor E2E page:', error );
+				process.exitCode = 1;
+			}
+		}
+
 		if ( fixtureId ) {
 			try {
 				console.log( '\n[wp-env] Removing the temporary frontend test page.' );
