@@ -64,11 +64,14 @@ final class MeliPayamakProviderConfiguration {
 		$password = isset( $legacy['password'] ) && is_string( $legacy['password'] ) ? $legacy['password'] : '';
 		$sender   = isset( $otp['sender_line'] ) && is_string( $otp['sender_line'] ) ? trim( $otp['sender_line'] ) : '';
 
-		if ( '' === $username || '' === $password || '' === $sender ) {
+		if ( '' === $username || '' === $password ) {
 			return null;
 		}
 
 		if ( 'direct_otp' === $mode ) {
+			if ( '' === $sender ) {
+				return null;
+			}
 			return new self( $mode, $username, $password, $sender, 0, '', array() );
 		}
 
@@ -100,7 +103,7 @@ final class MeliPayamakProviderConfiguration {
 			return null;
 		}
 
-		return new self( $mode, $username, $password, $sender, $body_id, $variant, $variables );
+		return new self( $mode, $username, $password, '', $body_id, $variant, $variables );
 	}
 
 	public function mode(): string { return $this->mode; }
