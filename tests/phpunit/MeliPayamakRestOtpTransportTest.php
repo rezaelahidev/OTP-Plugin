@@ -68,7 +68,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
 		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
 		$this->assertSame( '1234567890123456', $result->receipt_id() );
-		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/SendOtp', $this->request_url );
+		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/SendOTP', $this->request_url );
 		$this->assertTrue( $this->request_args['sslverify'] );
 		$this->assertSame( 'application/json; charset=utf-8', $this->request_args['headers']['Content-Type'] );
 		$this->assertSame( array(
