@@ -19,7 +19,8 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
-		private MeliPayamakOtpTransport $transport
+		private MeliPayamakOtpTransport $transport,
+		private MeliPayamakRecipientFormatter $recipient_formatter
 	) {}
 
 	/**
@@ -30,8 +31,13 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @return true|WP_Error
 	 */
 	public function deliver( string $phone_e164, string $code ) {
+		$destination = $this->recipient_formatter->format( $phone_e164 );
+		if ( is_wp_error( $destination ) ) {
+			return $destination;
+		}
+
 		if ( 'direct_otp' === $this->configuration->mode() ) {
-			return $this->transport->send_direct_otp( $this->configuration, $phone_e164, $code );
+			return $this->transport->send_direct_otp( $this->configuration, $destination, $code );
 		}
 
 		if ( 'pattern' !== $this->configuration->mode() ) {
@@ -43,6 +49,6 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 			$variables[] = 'otp' === $variable['type'] ? $code : $variable['value'];
 		}
 
-		return $this->transport->send_pattern( $this->configuration, $phone_e164, $variables );
+		return $this->transport->send_pattern( $this->configuration, $destination, $variables );
 	}
 }
