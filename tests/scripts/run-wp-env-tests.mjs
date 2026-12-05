@@ -266,7 +266,7 @@ try {
 		[ 'run', 'cli', 'wp', 'post', 'get', fixtureId, '--field=post_content' ],
 		{ capture: true }
 	);
-	const shortcodeOccurrences = ( fixtureContent.match( /\\[melipayamak_otp_auth/g ) ?? [] ).length;
+	const shortcodeOccurrences = fixtureContent.split( '[melipayamak_otp_auth]' ).length - 1;
 	if ( 2 !== shortcodeOccurrences ) {
 		throw new Error(
 			`The frontend fixture should contain two authentication shortcodes; found ${ shortcodeOccurrences }. Content:\\n` +
