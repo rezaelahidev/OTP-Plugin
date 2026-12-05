@@ -17,6 +17,9 @@ use Melipayamak\Otp\Authentication\AuthenticationSchema;
 use Melipayamak\Otp\Authentication\AuthenticationService;
 use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\UnavailableOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
+use Melipayamak\Otp\Provider\UnavailableMeliPayamakOtpTransport;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
@@ -33,102 +36,46 @@ final class Plugin {
 
 	public const VERSION = '0.1.0';
 
-	/**
-	 * The Plugin's instance is stored in a static field.
-	 *
-	 * @var null|Plugin
-	 */
+	/** @var null|Plugin */
 	private static $instance = null;
 
-	/**
-	 * Absolute path to the plugin entry file.
-	 *
-	 * @var string
-	 */
+	/** @var string */
 	private $plugin_file;
 
-	/**
-	 * Plugin administration page component.
-	 *
-	 * @var AdminPage
-	 */
+	/** @var AdminPage */
 	private $admin_page;
 
-	/**
-	 * Plugin administration assets component.
-	 *
-	 * @var Assets
-	 */
+	/** @var Assets */
 	private $assets;
 
-	/**
-	 * Plugin settings and REST boundary.
-	 *
-	 * @var Settings
-	 */
+	/** @var Settings */
 	private $settings;
 
-	/**
-	 * Phone identity schema lifecycle.
-	 *
-	 * @var PhoneIdentitySchema
-	 */
+	/** @var PhoneIdentitySchema */
 	private $phone_identity_schema;
 
-	/**
-	 * Phone identity repository.
-	 *
-	 * @var PhoneIdentityRepository
-	 */
+	/** @var PhoneIdentityRepository */
 	private $phone_identity_repository;
 
-	/**
-	 * Shared phone identity application service.
-	 *
-	 * @var PhoneIdentityService
-	 */
+	/** @var PhoneIdentityService */
 	private $phone_identity_service;
 
-	/**
-	 * Legacy phone metadata migration service.
-	 *
-	 * @var LegacyPhoneMetadataMigrator
-	 */
+	/** @var LegacyPhoneMetadataMigrator */
 	private $legacy_phone_metadata_migrator;
 
-	/**
-	 * Site-scoped authentication challenge schema lifecycle.
-	 *
-	 * @var AuthenticationSchema
-	 */
+	/** @var AuthenticationSchema */
 	private $authentication_schema;
 
-	/**
-	 * Public authentication REST controller.
-	 *
-	 * @var AuthenticationController
-	 */
+	/** @var AuthenticationController */
 	private $authentication_controller;
 
-	/**
-	 * Shared frontend authentication form renderer.
-	 *
-	 * @var AuthenticationFormRenderer
-	 */
+	/** @var AuthenticationFormRenderer */
 	private $authentication_form_renderer;
 
-	/**
-	 * Gutenberg block and shortcode registration.
-	 *
-	 * @var AuthenticationEmbedController
-	 */
+	/** @var AuthenticationEmbedController */
 	private $authentication_embed_controller;
 
-	/**
-	 * Privacy-conscious operational logger shared by backend services.
-	 *
-	 * @var PrivacySafeLogger
-	 */
+	/** @var PrivacySafeLogger */
 	private $privacy_safe_logger;
 
 	/**
@@ -145,23 +92,41 @@ final class Plugin {
 		$this->settings            = new Settings();
 		$this->privacy_safe_logger = new PrivacySafeLogger();
 
-		$this->phone_identity_schema           = new PhoneIdentitySchema();
-		$this->phone_identity_repository       = new PhoneIdentityRepository();
-		$this->phone_identity_service          = new PhoneIdentityService(
+		$this->phone_identity_schema          = new PhoneIdentitySchema();
+		$this->phone_identity_repository      = new PhoneIdentityRepository();
+		$this->phone_identity_service         = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
 			$this->phone_identity_repository
 		);
-		$this->legacy_phone_metadata_migrator  = new LegacyPhoneMetadataMigrator(
+		$this->legacy_phone_metadata_migrator = new LegacyPhoneMetadataMigrator(
 			$this->phone_identity_service,
 			$this->phone_identity_repository,
 			null,
 			$this->privacy_safe_logger
 		);
-		$this->authentication_schema           = new AuthenticationSchema();
-		$authentication_service                = new AuthenticationService(
+		$this->authentication_schema = new AuthenticationSchema();
+
+		/*
+		 * Provider configuration is read only from the private server-side option.
+		 * The public Settings DTO intentionally redacts all credential values.
+		 * Until M14.2/M14.3 install the method-specific transport, the injected
+		 * transport fails closed and never attempts a network request.
+		 */
+		$stored_settings         = get_option( 'melipayamak_otp_settings', array() );
+		$provider_configuration = MeliPayamakProviderConfiguration::from_settings(
+			is_array( $stored_settings ) ? $stored_settings : array()
+		);
+		$delivery_gateway = null === $provider_configuration
+			? new UnavailableOtpDeliveryGateway()
+			: new MeliPayamakOtpDeliveryGateway(
+				$provider_configuration,
+				new UnavailableMeliPayamakOtpTransport()
+			);
+
+		$authentication_service = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
-			new UnavailableOtpDeliveryGateway(),
+			$delivery_gateway,
 			$this->privacy_safe_logger
 		);
 		$this->authentication_controller       = new AuthenticationController( $authentication_service );
@@ -203,36 +168,18 @@ final class Plugin {
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
 	}
 
-	/**
-	 * Returns the shared frontend authentication form renderer.
-	 *
-	 * @return AuthenticationFormRenderer
-	 */
 	public function get_authentication_form_renderer(): AuthenticationFormRenderer {
 		return $this->authentication_form_renderer;
 	}
 
-	/**
-	 * Returns the shared phone identity application service.
-	 *
-	 * @return PhoneIdentityService
-	 */
 	public function get_phone_identity_service(): PhoneIdentityService {
 		return $this->phone_identity_service;
 	}
 
-	/**
-	 * Returns the legacy phone metadata migration service.
-	 *
-	 * @return LegacyPhoneMetadataMigrator
-	 */
 	public function get_legacy_phone_metadata_migrator(): LegacyPhoneMetadataMigrator {
 		return $this->legacy_phone_metadata_migrator;
 	}
 
-	/**
-	 * Loads the plugin translation files.
-	 */
 	public function load_text_domain(): void {
 		load_plugin_textdomain(
 			'melipayamak-otp',
