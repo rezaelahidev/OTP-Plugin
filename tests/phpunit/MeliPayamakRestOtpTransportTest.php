@@ -137,6 +137,18 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$this->assertSame( '5084123456789012345', $result->receipt_id() );
 	}
 
+	public function test_json_status_error_is_mapped_before_receipt_validation(): void {
+		$this->response_body = '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
+
+		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_insufficient_credit', $result->get_error_code() );
+		$this->assertStringNotContainsString( 'Insufficient credit', $result->get_error_message() );
+	}
+
 	public function test_network_failure_is_normalized_without_provider_details(): void {
 		$this->http_error = true;
 		$transport       = new MeliPayamakRestOtpTransport();
