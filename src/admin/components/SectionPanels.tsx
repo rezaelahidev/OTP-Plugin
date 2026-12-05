@@ -110,10 +110,9 @@ export function SectionPanels( {
 		).length === 1 &&
 		settings.provider.pattern_variables.every(
 			( variable ) =>
-				variable.type === 'otp' || (
-					Boolean( variable.value.trim() ) &&
-					! variable.value.includes( ';' )
-				)
+				variable.type === 'otp' ||
+				( Boolean( variable.value.trim() ) &&
+					! variable.value.includes( ';' ) )
 		);
 	const providerTestReady =
 		settings.credentials.auth_model === 'legacy_webservice' &&
@@ -769,15 +768,15 @@ export function SectionPanels( {
 												disabled={ index === 0 }
 												onClick={ () =>
 													movePatternVariable(
-								index,
-								-1
-							)
+									index,
+									-1
+								)
 												}
 											>
 												{ __(
-								'Move up',
-								'melipayamak-otp'
-							) }
+									'Move up',
+									'melipayamak-otp'
+								) }
 											</button>
 											<button
 												className="button"
@@ -785,19 +784,19 @@ export function SectionPanels( {
 												disabled={
 													index ===
 													settings.provider.pattern_variables
-									.length - 1
+										.length - 1
 											}
 												onClick={ () =>
 													movePatternVariable(
-								index,
-								1
-							)
+									index,
+									1
+								)
 												}
 											>
 												{ __(
-								'Move down',
-								'melipayamak-otp'
-							) }
+									'Move down',
+									'melipayamak-otp'
+								) }
 											</button>
 										</div>
 										{ variable.type === 'text' && (
@@ -806,14 +805,14 @@ export function SectionPanels( {
 												type="button"
 												onClick={ () =>
 													removePatternVariable(
-								index
-							)
+									index
+								)
 												}
 											>
 												{ __(
-								'Remove variable',
-								'melipayamak-otp'
-							) }
+									'Remove variable',
+									'melipayamak-otp'
+								) }
 											</button>
 										) }
 									</div>
@@ -823,15 +822,15 @@ export function SectionPanels( {
 								className="button"
 								disabled={
 									settings.provider.pattern_variables
-									.length >= 10
+					.length >= 10
 								}
 								type="button"
 								onClick={ addPatternVariable }
 							>
 								{ __(
-								'Add fixed text variable',
-								'melipayamak-otp'
-							) }
+					'Add fixed text variable',
+					'melipayamak-otp'
+				) }
 							</button>
 							{ fieldErrors[ 'provider.pattern_variables' ] && (
 								<p
@@ -839,8 +838,8 @@ export function SectionPanels( {
 									role="alert"
 								>
 									{ fieldErrors[
-									'provider.pattern_variables'
-								] }
+						'provider.pattern_variables'
+					] }
 								</p>
 							) }
 							<p className="otp-app__field-description">
@@ -1551,9 +1550,9 @@ export function SectionPanels( {
 					type="tel"
 					value={ testRecipient }
 					description={ __(
-						'Enter an Iranian mobile number, for example 09121234567.',
-						'melipayamak-otp'
-					) }
+					'Enter an Iranian mobile number, for example 09121234567.',
+					'melipayamak-otp'
+				) }
 					onChange={ setTestRecipient }
 				/>
 				{ ! providerTestReady && (
@@ -1567,10 +1566,10 @@ export function SectionPanels( {
 				<button
 					className="button button-primary"
 					disabled={
-						! providerTestReady ||
-						testSending ||
-						! testRecipient.trim()
-					}
+					! providerTestReady ||
+					testSending ||
+					! testRecipient.trim()
+				}
 					onClick={ () => void sendTestCode() }
 					type="button"
 				>
