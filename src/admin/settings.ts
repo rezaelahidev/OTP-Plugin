@@ -83,6 +83,16 @@ export interface OtpSettings {
 		logo_attachment_id: number;
 		copyright_enabled: boolean;
 		copyright_text: string;
+		background_color: string;
+		text_color: string;
+		accent_color: string;
+		border_color: string;
+		border_radius: number;
+		content_width: number;
+		spacing: number;
+		font_size: number;
+		alignment: 'left' | 'center' | 'right';
+		/** @deprecated Retained for existing saved settings; it has no frontend effect. */
 		variation: 'standard' | 'compact' | 'minimal';
 	};
 	woocommerce: {
@@ -165,6 +175,15 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		logo_attachment_id: 0,
 		copyright_enabled: true,
 		copyright_text: __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' ),
+		background_color: '',
+		text_color: '',
+		accent_color: '',
+		border_color: '',
+		border_radius: -1,
+		content_width: 0,
+		spacing: 16,
+		font_size: 16,
+		alignment: 'center',
 		variation: 'standard',
 	},
 	woocommerce: {
