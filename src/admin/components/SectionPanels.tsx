@@ -309,9 +309,9 @@ export function SectionPanels( {
 				error instanceof Error
 					? error.message
 					: __(
+						'The test code could not be sent.',
+						'melipayamak-otp'
 					  )
-							'melipayamak-otp'
-						)
 			);
 		} finally {
 			setTestSending( false );
@@ -783,12 +783,7 @@ export function SectionPanels( {
 											<button
 												className="button"
 												type="button"
-												disabled={
-													index ===
-													settings.provider
-														.pattern_variables
-														.length - 1
-											}
+												disabled={ index === patternVariablesLength - 1 }
 												onClick={ () =>
 													movePatternVariable(
 														index,
