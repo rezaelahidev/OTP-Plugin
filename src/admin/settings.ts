@@ -486,6 +486,8 @@ export function validateSettings(
 	settings.provider.pattern_variables.forEach( ( variable, index ) => {
 		if ( variable.type === 'text' && ! variable.value.trim() ) {
 			errors[ `provider.pattern_variables.${ index }.value` ] = __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' );
+		} else if ( variable.type === 'text' && settings.provider.pattern_variant !== 'base_number' && variable.value.includes( ';' ) ) {
+			errors[ `provider.pattern_variables.${ index }.value` ] = __( 'Remove semicolons from fixed values for this pattern method.', 'melipayamak-otp' );
 		}
 	} );
 
