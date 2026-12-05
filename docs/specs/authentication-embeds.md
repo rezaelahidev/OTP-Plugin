@@ -42,6 +42,21 @@ The block editor is implemented as a WordPress React component using `wp.element
 
 The editor uses server-side rendering for a preview of the same output used on the frontend. The block remains dynamic and does not save generated HTML.
 
+## Inspector panel icon verification
+
+The authentication block uses the native WordPress `Dashicon` component for all inspector panel icons. This keeps the icons local to WordPress, avoids remote asset requests, and follows the editor's built-in icon font and sizing conventions.
+
+Visual verification checklist (WordPress block editor):
+
+- [ ] Form and registration uses the `admin-settings` icon.
+- [ ] Logo and branding uses the `format-image` icon.
+- [ ] Copyright and attribution uses the `editor-code` icon.
+- [ ] Colors uses the `art` icon.
+- [ ] Layout and shape uses the `screenoptions` icon.
+- [ ] Typography and spacing uses the `editor-paragraph` icon.
+- [ ] All icons render at the native inspector size, inherit the editor text color, and are decorative to assistive technology.
+- [ ] No icon assets are fetched remotely and the inspector has no missing-icon or JavaScript console errors.
+
 ## Advanced shortcode attributes
 
 All attributes are optional. If omitted, the saved site-wide value or template default is used.
