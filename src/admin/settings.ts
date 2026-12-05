@@ -173,7 +173,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 	provider: {
 		delivery_method: 'unconfigured',
 		pattern_body_id: 0,
-		pattern_variant: 'base_number',
+		pattern_variant: 'base_number2',
 		pattern_variables: [ { type: 'otp', value: '' } ],
 	},
 	login_register: {
@@ -531,6 +531,11 @@ export function validateSettings(
 		if ( variable.type === 'text' && ! variable.value.trim() ) {
 			errors[ `provider.pattern_variables.${ index }.value` ] = __(
 				'Pattern text variables cannot be empty.',
+				'melipayamak-otp'
+			);
+		} else if ( variable.type === 'text' && variable.value.includes( ';' ) ) {
+			errors[ `provider.pattern_variables.${ index }.value` ] = __(
+				'Pattern text variables cannot contain semicolons.',
 				'melipayamak-otp'
 			);
 		}
