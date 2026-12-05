@@ -107,7 +107,7 @@ final class MeliPayamakProviderConfiguration {
 		$body_id = isset( $provider['pattern_body_id'] ) && is_int( $provider['pattern_body_id'] )
 			? $provider['pattern_body_id']
 			: 0;
-		$variant = 'base_number';
+		$variant = 'base_number2';
 		$variables = isset( $provider['pattern_variables'] ) && is_array( $provider['pattern_variables'] )
 			? $provider['pattern_variables']
 			: array();
@@ -143,7 +143,8 @@ final class MeliPayamakProviderConfiguration {
 			} elseif (
 				'text' !== $variable['type'] ||
 				'' === trim( $variable['value'] ) ||
-				strlen( $variable['value'] ) > 100
+				strlen( $variable['value'] ) > 100 ||
+				false !== strpos( $variable['value'], ';' )
 			) {
 				return null;
 			}
