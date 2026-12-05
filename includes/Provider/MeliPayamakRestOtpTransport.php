@@ -47,7 +47,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
 	 * @param string                           $destination National-format recipient.
 	 * @param array                            $ordered_variables Approved pattern arguments.
-	 * @return true|WP_Error Delivery result.
+	 * @return MeliPayamakTransportResult|WP_Error Delivery result.
 	 */
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
 		return $this->request(
@@ -68,6 +68,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 *
 	 * @param string $operation Fixed provider operation name.
 	 * @param array  $body Form fields.
+	 * @param bool   $require_long_receipt Whether this operation requires a 16-digit receipt.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	private function request( string $operation, array $body, bool $require_long_receipt ) {
@@ -106,11 +107,10 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			? trim( (string) $value )
 			: '';
 
-		// Provider documentation defines a successful receipt as a unique ID
-		// longer than 15 digits; short numeric values are documented error codes.
+		// Pattern documentation requires a receipt longer than 15 digits. The direct
+		// OTP operation instead uses its documented error-code list to identify errors.
 		if ( null !== $ret_status && 1 !== (int) $ret_status ) {
-			$has_provider_error_code = 1 === preg_match( '/^-?[0-9]+$/D', $receipt ) &&
-				strlen( ltrim( $receipt, '-' ) ) <= 15;
+			$has_provider_error_code = $this->is_known_provider_error( $operation, $receipt );
 			$status_code             = $has_provider_error_code
 				? $receipt
 				: ( is_numeric( $ret_status ) ? (string) (int) $ret_status : '' );
