@@ -110,6 +110,11 @@ try {
 		.slice( '/var/www/html/'.length )
 		.slice( 0, -'/otp-plugin.php'.length );
 	pluginSlug = pluginDirectory.slice( 'wp-content/plugins/'.length );
+
+	if ( ! /^[a-zA-Z0-9._-]+$/.test( pluginSlug ) ) {
+		throw new Error( `Unexpected wp-env plugin directory name: ${ pluginSlug }` );
+	}
+
 	const pluginFile = `${ pluginSlug }/otp-plugin.php`;
 
 	console.log( `[wp-env] Resolved plugin directory: ${ pluginDirectory }` );
