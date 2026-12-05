@@ -1,6 +1,6 @@
 <?php
 /**
- * Owns persisted OTP administration settings and their REST boundary.
+ * Owns persisted OTP settings, credential redaction, validation, and REST boundary.
  *
  * @package MelipayamakOTP
  */
