@@ -138,19 +138,53 @@ export function SectionPanels( {
 			...settings,
 			credentials: {
 				...settings.credentials,
-				auth_model: authModel as OtpSettings[ 'credentials' ][ 'auth_model' ],
+				auth_model:
+					authModel as OtpSettings[ 'credentials' ][ 'auth_model' ],
 			},
 		} );
 	}
 
 	function movePatternVariable( index: number, direction: -1 | 1 ) {
 		const targetIndex = index + direction;
-		if ( targetIndex < 0 || targetIndex >= settings.provider.pattern_variables.length ) {
+		const variables = [ ...settings.provider.pattern_variables ];
+
+		if ( targetIndex < 0 || targetIndex >= variables.length ) {
 			return;
 		}
-		const variables = [ ...settings.provider.pattern_variables ];
-		[ variables[ index ], variables[ targetIndex ] ] = [ variables[ targetIndex ], variables[ index ] ];
+
+		[ variables[ index ], variables[ targetIndex ] ] = [
+			variables[ targetIndex ],
+			variables[ index ],
+		];
 		updateProvider( { pattern_variables: variables } );
+	}
+
+	function updatePatternVariable( index: number, value: string ) {
+		updateProvider( {
+			pattern_variables: settings.provider.pattern_variables.map(
+				( variable, variableIndex ) =>
+					variableIndex === index
+						? { ...variable, value }
+						: variable
+			),
+		} );
+	}
+
+	function removePatternVariable( index: number ) {
+		updateProvider( {
+			pattern_variables: settings.provider.pattern_variables.filter(
+				( _, variableIndex ) => variableIndex !== index
+			),
+		} );
+	}
+
+	function addPatternVariable() {
+		updateProvider( {
+			pattern_variables: [
+				...settings.provider.pattern_variables,
+				{ type: 'text', value: '' },
+			],
+		} );
 	}
 
 	function updateProvider( changes: Partial< OtpSettings[ 'provider' ] > ) {
@@ -653,25 +687,16 @@ export function SectionPanels( {
 													`provider.pattern_variables.${ index }.value`
 												) }
 												onChange={ ( value ) =>
-													updateProvider( {
-														pattern_variables:
-															settings.provider.pattern_variables.map(
-																( item, itemIndex ) =>
-																	itemIndex === index
-																		? { ...item, value }
-																		: item
-																)
-														},
-													)
+													updatePatternVariable( index, value )
 												}
 											/>
 										) }
 										<div className="otp-app__field-actions">
 											<button
 												className="button"
-												 type="button"
+												type="button"
 												disabled={ index === 0 }
-												 onClick={ () =>
+												onClick={ () =>
 													movePatternVariable( index, -1 )
 												}
 											>
@@ -679,13 +704,13 @@ export function SectionPanels( {
 											</button>
 											<button
 												className="button"
-												 type="button"
+												type="button"
 												disabled={
 														index ===
 														settings.provider.pattern_variables.length -
 															1
 												}
-												 onClick={ () =>
+												onClick={ () =>
 													movePatternVariable( index, 1 )
 												}
 											>
@@ -695,17 +720,10 @@ export function SectionPanels( {
 										{ variable.type === 'text' && (
 											<button
 												className="button"
-												 type="button"
-												 onClick={ () =>
-													updateProvider( {
-														pattern_variables:
-															settings.provider.pattern_variables.filter(
-																( _, itemIndex ) =>
-																	itemIndex !== index
-															)
-													}
-												)
-											}
+												type="button"
+												onClick={ () =>
+													removePatternVariable( index )
+												}
 											>
 												{ __( 'Remove variable', 'melipayamak-otp' ) }
 											</button>
@@ -719,14 +737,7 @@ export function SectionPanels( {
 									settings.provider.pattern_variables.length >= 10
 								}
 								type="button"
-								onClick={ () =>
-									updateProvider( {
-										pattern_variables: [
-											...settings.provider.pattern_variables,
-											{ type: 'text', value: '' },
-										],
-									} )
-								}
+								onClick={ addPatternVariable }
 							>
 								{ __( 'Add fixed text variable', 'melipayamak-otp' ) }
 							</button>
