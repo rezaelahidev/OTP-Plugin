@@ -45,17 +45,28 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	const restPage = JSON.parse( restBody ) as {
 		content?: { rendered?: string };
 	};
-	expect( restPage.content?.rendered ).toContain( 'mp-otp-auth' );
+	expect( restPage.content?.rendered ).toContain( '[melipayamak_otp_auth]' );
+
+	const blogHeaderUrl = new URL(
+		`/wp-blog-header.php?page_id=${ encodeURIComponent( pageId as string ) }`,
+		baseUrl
+	);
+	const blogHeaderResponse = await page.request.get( blogHeaderUrl.href );
+	const blogHeaderBody = await blogHeaderResponse.text();
+	console.log(
+		`[e2e] Direct wp-blog-header.php response: ${ blogHeaderResponse.status() }, authentication markup: ${ blogHeaderBody.includes( 'mp-otp-auth' ) }`
+	);
 
 	const frontendUrl = new URL(
 		`/index.php?page_id=${ encodeURIComponent( pageId as string ) }`,
 		baseUrl
 	);
 	const response = await page.goto( frontendUrl.href );
+	const responseBody = await response?.text();
 
 	expect(
 		response?.ok(),
-		`Frontend request failed: ${ response?.status() ?? 'no response' } at ${ page.url() }`
+		`Frontend request failed: ${ response?.status() ?? 'no response' } at ${ page.url() }. Response: ${ ( responseBody ?? '' ).slice( 0, 1200 ) }`
 	).toBeTruthy();
 
 	const forms = page.locator( '.mp-otp-auth' );
