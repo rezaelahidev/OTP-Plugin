@@ -116,6 +116,28 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$this->assertStringNotContainsString( 'test-api-key', $result->get_error_message() );
 	}
 
+	public function test_direct_otp_accepts_any_numeric_receipt_not_in_documented_error_codes(): void {
+		$this->response_body = '123456';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
+
+		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
+
+		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
+		$this->assertSame( '123456', $result->receipt_id() );
+	}
+
+	public function test_pattern_operation_rejects_receipts_shorter_than_sixteen_digits(): void {
+		$this->response_body = '123456';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
+
+		$result = $transport->send_pattern( $configuration, '09121234567', array( '654321' ) );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_provider_rejected', $result->get_error_code() );
+	}
+
 	public function test_pattern_error_codes_use_the_pattern_specific_mapping(): void {
 		$this->response_body = '-5';
 		$transport            = new MeliPayamakRestOtpTransport();
