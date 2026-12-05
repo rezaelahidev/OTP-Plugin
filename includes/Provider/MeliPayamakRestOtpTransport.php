@@ -42,11 +42,11 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	}
 
 	/**
-	 * Send an approved pattern using the ordered array-based REST operation.
+	 * Send an approved pattern using the REST operation's ordered, semicolon-delimited text value.
 	 *
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
 	 * @param string                           $destination National-format recipient.
-	 * @param array                            $ordered_variables Approved pattern arguments.
+	 * @param array                            $ordered_variables Ordered pattern arguments.
 	 * @return MeliPayamakTransportResult|WP_Error Delivery result.
 	 */
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
@@ -55,7 +55,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			array(
 				'username' => $configuration->username(),
 				'password' => $configuration->password(),
-				'text'     => array_values( $ordered_variables ),
+				'text'     => implode( ';', array_values( $ordered_variables ) ),
 				'to'       => $destination,
 				'bodyId'   => $configuration->body_id(),
 			),
