@@ -36,7 +36,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'from'     => $configuration->sender(),
 				'to'       => $destination,
 				'code'     => $code,
-			)
+			),
+			false
 		);
 	}
 
@@ -57,7 +58,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'text'     => array_values( $ordered_variables ),
 				'to'       => $destination,
 				'bodyId'   => $configuration->body_id(),
-			)
+			),
+			true
 		);
 	}
 
@@ -68,7 +70,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @param array  $body Form fields.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
-	private function request( string $operation, array $body ) {
+	private function request( string $operation, array $body, bool $require_long_receipt ) {
 		$response = wp_remote_post(
 			self::BASE_URL . $operation,
 			array(
@@ -119,11 +121,33 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			return $this->delivery_error( 'response_invalid' );
 		}
 
-		if ( strlen( ltrim( $receipt, '-' ) ) <= 15 ) {
+		if (
+			( $require_long_receipt && strlen( $receipt ) <= 15 ) ||
+			( ! $require_long_receipt && $this->is_known_provider_error( $operation, $receipt ) )
+		) {
 			return $this->delivery_error( 'provider_rejected', $operation, $receipt );
 		}
 
 		return new MeliPayamakTransportResult( $receipt );
+	}
+
+	/**
+	 * Checks whether a short numeric value is a documented error for this operation.
+	 *
+	 * Direct OTP documents explicit numeric error values; pattern receipts are
+	 * separately required to be longer than 15 digits.
+	 *
+	 * @param string $operation Provider operation.
+	 * @param string $code Provider response value.
+	 * @return bool
+	 */
+	private function is_known_provider_error( string $operation, string $code ): bool {
+		$common = array( '0', '2', '6', '7', '10', '11', '12', '16', '17', '18', '-108', '-109', '-110', '-111' );
+		$method = 'SendOtp' === $operation
+			? array( '3', '4', '5', '9', '14', '15', '35' )
+			: array( '-10', '-7', '-6', '-5', '-4', '-3', '-2', '-1', '19' );
+
+		return in_array( $code, array_merge( $common, $method ), true );
 	}
 
 	/**
