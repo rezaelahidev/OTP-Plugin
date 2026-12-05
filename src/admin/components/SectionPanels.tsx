@@ -523,7 +523,7 @@ export function SectionPanels( {
 					/>
 					{ settings.provider.delivery_method === 'direct_otp' && (
 						<p className="otp-app__notice">
-							{ __( 'The direct OTP operation will use the configured Legacy WebService profile and sender line. Its HTTP transport is being implemented in M14.2.', 'melipayamak-otp' ) }
+							{ __( 'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there. The HTTP transport is being implemented in M14.2.', 'melipayamak-otp' ) }
 						</p>
 					) }
 					{ settings.provider.delivery_method === 'pattern' && (
