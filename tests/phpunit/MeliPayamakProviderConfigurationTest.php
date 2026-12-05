@@ -69,6 +69,10 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$settings['provider']['pattern_variables'][] = array( 'type' => 'otp', 'value' => '' );
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, MeliPayamakProviderConfiguration::from_settings( $settings ) );
 
+		$settings['provider']['pattern_variables'][1]['value'] = 'not-empty';
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+		$settings['provider']['pattern_variables'][1]['value'] = '';
+
 		$settings['provider']['pattern_variables'][] = array( 'type' => 'otp', 'value' => '' );
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
