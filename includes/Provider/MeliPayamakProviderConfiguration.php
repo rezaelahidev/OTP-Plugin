@@ -15,6 +15,8 @@ namespace Melipayamak\Otp\Provider;
 final class MeliPayamakProviderConfiguration {
 
 	/**
+	 * Creates the immutable provider configuration.
+	 *
 	 * @param string $mode Delivery mode.
 	 * @param string $username Legacy WebService username.
 	 * @param string $password Legacy WebService API key/password.
@@ -126,37 +128,65 @@ final class MeliPayamakProviderConfiguration {
 		return new self( $mode, $username, $password, '', $body_id, $variant, $variables );
 	}
 
-	/** @return string Configured delivery mode. */
+	/**
+	 * Returns the configured delivery mode.
+	 *
+	 * @return string Delivery mode.
+	 */
 	public function mode(): string {
 		return $this->mode;
 	}
 
-	/** @return string Legacy WebService username. */
+	/**
+	 * Returns the Legacy WebService username.
+	 *
+	 * @return string Username.
+	 */
 	public function username(): string {
 		return $this->username;
 	}
 
-	/** @return string Legacy WebService password or API key. */
+	/**
+	 * Returns the Legacy WebService password or API key.
+	 *
+	 * @return string Credential value.
+	 */
 	public function password(): string {
 		return $this->password;
 	}
 
-	/** @return string Sender line; empty for approved-pattern delivery. */
+	/**
+	 * Returns the sender line; empty for approved-pattern delivery.
+	 *
+	 * @return string Sender line.
+	 */
 	public function sender(): string {
 		return $this->sender;
 	}
 
-	/** @return int Approved pattern body ID. */
+	/**
+	 * Returns the approved pattern body ID.
+	 *
+	 * @return int Pattern body ID.
+	 */
 	public function body_id(): int {
 		return $this->body_id;
 	}
 
-	/** @return string Approved pattern method variant. */
+	/**
+	 * Returns the approved pattern method variant.
+	 *
+	 * @return string Method variant.
+	 */
 	public function variant(): string {
 		return $this->variant;
 	}
 
-	/** @return array Ordered pattern variables. */
+	/**
+	 * Returns ordered pattern variables.
+	 *
+	 * @return array Ordered pattern variables.
+	 */
 	public function variables(): array {
 		return $this->variables;
 	}
