@@ -128,14 +128,13 @@ try {
 		`test -r /var/www/html/${ pluginDirectory }/vendor/autoload.php && test -f /var/www/html/${ pluginDirectory }/build/index.js`,
 	] );
 
-	console.log( '\n[wp-env] Activating the plugin.' );
+	console.log( '\n[wp-env] Ensuring the plugin is active.' );
 	await wpEnv( [
 		'run',
 		'cli',
-		'wp',
-		'plugin',
-		'activate',
-		pluginFile,
+		'sh',
+		'-lc',
+		\`wp plugin is-active '\${ pluginFile }' || wp plugin activate '\${ pluginFile }'\`,
 	] );
 
 	console.log( '\n[wp-env] Verifying plugin bootstrap in the development environment.' );
