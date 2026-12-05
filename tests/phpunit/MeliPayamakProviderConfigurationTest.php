@@ -73,6 +73,21 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
+	public function test_gateway_routes_direct_otp_with_the_configured_sender_and_generated_code(): void {
+		$settings = $this->valid_direct_settings();
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway   = new MeliPayamakOtpDeliveryGateway( $configuration, $transport );
+
+		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
+		$this->assertSame( 'direct', $transport->method );
+		$this->assertSame( '+989121234567', $transport->destination );
+		$this->assertSame( '654321', $transport->code );
+		$this->assertSame( '50004001', $transport->configuration->sender() );
+	}
+
 	public function test_gateway_substitutes_generated_otp_without_reordering_pattern_variables(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['provider'] = array(
@@ -114,15 +129,23 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 final class MeliPayamakProviderTransportFixture implements MeliPayamakOtpTransport {
 	public $destination;
 	public $variables;
+	public $method;
+	public $code;
+	public $configuration;
 
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
-		$this->destination = $destination;
+		$this->method        = 'direct';
+		$this->destination   = $destination;
+		$this->code          = $code;
+		$this->configuration = $configuration;
 		return true;
 	}
 
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
-		$this->destination = $destination;
-		$this->variables   = $ordered_variables;
+		$this->method        = 'pattern';
+		$this->destination   = $destination;
+		$this->variables     = $ordered_variables;
+		$this->configuration = $configuration;
 		return true;
 	}
 }
