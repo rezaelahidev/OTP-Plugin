@@ -16,6 +16,7 @@ use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
 use Melipayamak\Otp\Provider\MeliPayamakTransportResult;
 use PHPUnit\Framework\TestCase;
+use WP_Error;
 
 final class MeliPayamakProviderConfigurationTest extends TestCase {
 
@@ -136,6 +137,23 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertSame( '5084123456789012345', $result->receipt_id() );
 	}
 
+	public function test_gateway_preserves_ambiguous_transport_failure_as_indeterminate(): void {
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->valid_direct_settings() );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$gateway = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			new MeliPayamakIndeterminateTransportFixture(),
+			new MeliPayamakRecipientFormatter()
+		);
+
+		$result = $gateway->deliver( '+989121234567', '654321' );
+
+		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
+		$this->assertTrue( $result->is_indeterminate() );
+		$this->assertSame( 'melipayamak_transport_failed', $result->reason_code() );
+	}
+
 	public function test_gateway_rejects_non_iranian_recipient_formats_without_calling_transport(): void {
 		$settings = $this->valid_direct_settings();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
@@ -231,5 +249,16 @@ final class MeliPayamakReceiptTransportFixture implements MeliPayamakOtpTranspor
 
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
 		return new MeliPayamakTransportResult( '5084123456789012345' );
+	}
+}
+
+
+final class MeliPayamakIndeterminateTransportFixture implements MeliPayamakOtpTransport {
+	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
+		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
+	}
+
+	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
+		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
 	}
 }
