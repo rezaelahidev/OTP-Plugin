@@ -7,6 +7,18 @@ import {
 const baseUrl = getLocalBaseUrl();
 const blockPageId = process.env.WP_E2E_BLOCK_PAGE_ID;
 
+async function openLayoutAndShapePanel( page ) {
+	const panelToggle = page.getByRole( 'button', { name: 'Layout and shape' } );
+
+	await expect( panelToggle ).toBeVisible();
+
+	if ( ( await panelToggle.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
+		await panelToggle.click();
+	}
+
+	await expect( panelToggle ).toHaveAttribute( 'aria-expanded', 'true' );
+}
+
 test.beforeEach( async ( { page } ) => {
 	await assertLocalTargetResolvesLocally( baseUrl );
 
@@ -87,12 +99,14 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	).toBeVisible();
 
 	await page.getByRole( 'tab', { name: 'Styles' } ).click();
+	await openLayoutAndShapePanel( page );
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
 	await secondBlock.click( { position: { x: 32, y: 32 } } );
 	await expect( secondBlock ).toHaveClass( /is-selected/ );
 	await expect( firstBlock ).not.toHaveClass( /is-selected/ );
-	await expect( page.getByLabel( 'Form width' ) ).toHaveValue( '720' );
+	await openLayoutAndShapePanel( page );
+	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '720' );
 
 	// Focusing a block wrapper from the keyboard also transfers block selection.
 	await firstBlock.focus();
