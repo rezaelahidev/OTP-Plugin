@@ -32,7 +32,7 @@ Official source of truth: https://docs.melipayamak.com/webservice-rest/rest-send
 
 ### Approved pattern
 
-Pattern delivery requires an approved `pattern_body_id` and ordered variables. The adapter standardizes on `SendByBaseNumber2` semantics (`base_number2`) through the provider's REST `BaseServiceNumber` operation. Unlike `SendOTP`, the documented pattern methods do not accept a sender-line parameter; the provider's shared service line is used. A sender line is therefore not required by this configuration mode.
+Pattern delivery requires an approved `pattern_body_id` and ordered variables. The runtime uses the REST `BaseServiceNumber` operation and serializes ordered variables into the `text` string using the M14 semicolon-delimited serialization contract. This is a plugin-level encoding decision, not a selectable provider method variant; any previously stored `pattern_variant` value is ignored. Unlike `SendOTP`, the documented pattern methods do not accept a sender-line parameter; the provider's shared service line is used. A sender line is therefore not required by this configuration mode.
 
 The REST `BaseServiceNumber` operation accepts `text` as a string, `to` as one recipient, and integer `bodyId` as a separate field. The official REST example sends JSON with `Content-Type: application/json; charset=utf-8`. M14 standardizes ordered variables as a semicolon-delimited `text` string; this is the single supported pattern serialization and is not an administrator-selectable method variant. Existing stored `pattern_variant` values are ignored by the runtime adapter for backward compatibility. Fixed text variables must not contain semicolons because semicolons delimit the ordered values.
 
