@@ -1783,3 +1783,51 @@ msgstr "تنظیمات ارسال ملی پیامک کامل نیست."
 
 msgid "MeliPayamak WebService currently supports Iranian mobile numbers only."
 msgstr "وب‌سرویس ملی پیامک در حال حاضر فقط از شماره‌های موبایل ایران پشتیبانی می‌کند."
+
+msgid "Test OTP delivery"
+msgstr "آزمایش ارسال رمز یک‌بارمصرف"
+
+msgid "Sending a test code contacts the SMS provider and may incur message charges. Use a number you control."
+msgstr "ارسال کد آزمایشی با سرویس‌دهنده پیامک ارتباط برقرار می‌کند و ممکن است هزینه پیامک داشته باشد. از شماره‌ای استفاده کنید که در اختیار شماست."
+
+msgid "Enter an Iranian mobile number, for example 09121234567."
+msgstr "شماره موبایل ایران را وارد کنید؛ برای نمونه 09121234567."
+
+msgid "Configure the Legacy WebService credentials and a valid delivery method before sending a test code."
+msgstr "پیش از ارسال کد آزمایشی، اطلاعات Legacy WebService و روش ارسال معتبر را تنظیم کنید."
+
+msgid "Send test code"
+msgstr "ارسال کد آزمایشی"
+
+msgid "Sending…"
+msgstr "در حال ارسال…"
+
+msgid "The test service is unavailable. Refresh the page and try again."
+msgstr "سرویس آزمایش در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+
+msgid "The test code could not be sent."
+msgstr "ارسال کد آزمایشی انجام نشد."
+
+msgid "The test code was accepted by the SMS provider."
+msgstr "کد آزمایشی توسط سرویس‌دهنده پیامک پذیرفته شد."
+
+msgid "You are not allowed to test SMS delivery."
+msgstr "شما مجاز به آزمایش ارسال پیامک نیستید."
+
+msgid "The security token is invalid. Refresh the page and try again."
+msgstr "توکن امنیتی معتبر نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+
+msgid "Please wait before sending another test code."
+msgstr "برای ارسال کد آزمایشی بعدی کمی صبر کنید."
+
+msgid "Enter a valid Iranian mobile number."
+msgstr "یک شماره موبایل معتبر ایران وارد کنید."
+
+msgid "The test verification message could not be sent. Check the provider settings and try again."
+msgstr "ارسال پیام آزمایشی ممکن نشد. تنظیمات سرویس‌دهنده را بررسی و دوباره تلاش کنید."
+
+msgid "The test verification code was accepted by the SMS provider."
+msgstr "کد تأیید آزمایشی توسط سرویس‌دهنده پیامک پذیرفته شد."
+
+msgid "The SMS provider could not accept the verification message."
+msgstr "سرویس‌دهنده پیامک نتوانست پیام تأیید را بپذیرد."
