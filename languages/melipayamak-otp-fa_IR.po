@@ -1840,3 +1840,7 @@ msgstr "ارسال الگوی تأییدشده از متد REST استاندار
 
 msgid "Pattern text variables cannot contain semicolons."
 msgstr "مقادیر متنی متغیرهای الگو نباید شامل نقطه‌ویرگول باشند."
+
+#: build/index.js:1
+msgid "The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there."
+msgstr "عملیات مستقیم رمز یک‌بارمصرف به نمایه وب‌سرویس قدیمی و یک خط ارسال نیاز دارد. در تنظیمات رمز یک‌بارمصرف، حالت خط ارسال را روی «خط مشخص» قرار دهید و شماره خط را وارد کنید."
