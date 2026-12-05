@@ -71,7 +71,9 @@ try {
 			'composer update yoast/wp-test-utils --with-dependencies --no-install --no-interaction --prefer-dist --no-progress',
 			'composer install --no-interaction --prefer-dist --no-progress',
 			'plugin_path="${plugin_file#/var/www/html/wp-content/plugins/}"',
-			'wp plugin is-active "$plugin_path"',
+			'wp plugin activate "$plugin_path" --quiet',
+			'wp user update admin --role=administrator --user_pass=password',
+			'wp eval '\''if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { WP_CLI::error( "Authentication shortcode was not registered by the active plugin." ); }'\'',
 			'composer phpunit',
 			"find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l",
 			'vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php',
@@ -91,12 +93,20 @@ try {
 			'--post_status=publish',
 			`--post_name=${ pageSlug }`,
 			'--post_title=OTP Authentication E2E',
-			`--post_content=${ pageContent }`,
+			'--post_content=otp-auth-e2e-fixture',
 			'--porcelain',
 		],
 		{ capture: true }
 	);
 	fixtureId = createdPage.trim().split( /\s+/ ).at( -1 ) ?? '';
+	const encodedPageContent = Buffer.from( pageContent, 'utf8' ).toString( 'base64' );
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'eval',
+		`wp_update_post( array( 'ID' => ${ fixtureId }, 'post_content' => base64_decode( '${ encodedPageContent }' ) ) );`,
+	] );
 
 	if ( ! /^\d+$/.test( fixtureId ) ) {
 		throw new Error( `Could not determine the E2E fixture page ID: ${ createdPage }` );
