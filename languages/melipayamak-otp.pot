@@ -1633,3 +1633,11 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 msgid "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control."
 msgstr ""
+
+#: src/admin/components/SectionPanels.tsx src/admin/settings.ts
+msgid "Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx src/admin/settings.ts
+msgid "Pattern text variables cannot contain semicolons."
+msgstr ""
