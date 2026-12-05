@@ -47,17 +47,15 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	).toBeTruthy();
 
 	await expect( page.locator( '.edit-post-layout' ) ).toBeVisible();
-	const editorFrame =
-		page.frames().find( ( frame ) => frame.name() === 'editor-canvas' ) ??
-		page.mainFrame();
-	console.log(
-		'[block editor E2E] frames:',
-		page.frames().map( ( frame ) => ( {
-			name: frame.name(),
-			url: frame.url(),
-		} ) )
+
+	// Gutenberg renders the block canvas in a child iframe. Its name and URL
+	// are not stable across WordPress versions, so identify it by frame ownership.
+	const editorFrame = page.frames().find(
+		( frame ) => frame.parentFrame() === page.mainFrame()
 	);
-	const blocks = editorFrame.locator(
+	expect( editorFrame, 'Gutenberg block editor canvas iframe was not found.' ).toBeDefined();
+
+	const blocks = editorFrame!.locator(
 		'[data-type="melipayamak-otp/authentication"]'
 	);
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
