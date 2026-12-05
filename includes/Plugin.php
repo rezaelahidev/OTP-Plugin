@@ -139,7 +139,7 @@ final class Plugin {
 	/**
 	 * Administrator-only provider test endpoint.
 	 *
-	 * @var MeliPayamakProviderTestController|null
+	 * @var MeliPayamakProviderTestController
 	 */
 	private $provider_test_controller;
 
