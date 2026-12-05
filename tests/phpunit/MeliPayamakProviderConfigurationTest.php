@@ -73,6 +73,21 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
+	public function test_pattern_configuration_rejects_delimiter_injection_for_string_variants(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method'   => 'pattern',
+			'pattern_body_id'   => 123,
+			'pattern_variant'   => 'base_number3',
+			'pattern_variables' => array(
+				array( 'type' => 'text', 'value' => 'Store;unexpected' ),
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+		);
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
 	public function test_gateway_routes_direct_otp_with_the_configured_sender_and_generated_code(): void {
 		$settings = $this->valid_direct_settings();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
