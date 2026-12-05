@@ -110,7 +110,10 @@ export function SectionPanels( {
 		).length === 1 &&
 		settings.provider.pattern_variables.every(
 			( variable ) =>
-				variable.type === 'otp' || ( Boolean( variable.value.trim() ) && ! variable.value.includes( ';' ) )
+				variable.type === 'otp' || (
+					Boolean( variable.value.trim() ) &&
+					! variable.value.includes( ';' )
+				)
 		);
 	const providerTestReady =
 		settings.credentials.auth_model === 'legacy_webservice' &&
@@ -183,9 +186,7 @@ export function SectionPanels( {
 		updateProvider( {
 			pattern_variables: settings.provider.pattern_variables.map(
 				( variable, variableIndex ) =>
-					variableIndex === index
-						? { ...variable, value }
-						: variable
+					variableIndex === index ? { ...variable, value } : variable
 			),
 		} );
 	}
@@ -264,7 +265,12 @@ export function SectionPanels( {
 	async function sendTestCode() {
 		const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
 		if ( ! bootstrap?.testUrl || ! bootstrap.nonce ) {
-			setTestFeedback( __( 'The test service is unavailable. Refresh the page and try again.', 'melipayamak-otp' ) );
+			setTestFeedback(
+				__(
+					'The test service is unavailable. Refresh the page and try again.',
+					'melipayamak-otp'
+				)
+			);
 			return;
 		}
 
@@ -282,11 +288,30 @@ export function SectionPanels( {
 			} );
 			const result = await response.json();
 			if ( ! response.ok ) {
-				throw new Error( result.message || __( 'The test code could not be sent.', 'melipayamak-otp' ) );
+				throw new Error(
+					result.message ||
+						__(
+							'The test code could not be sent.',
+							'melipayamak-otp'
+						)
+				);
 			}
-			setTestFeedback( result.message || __( 'The test code was accepted by the SMS provider.', 'melipayamak-otp' ) );
+			setTestFeedback(
+				result.message ||
+					__(
+						'The test code was accepted by the SMS provider.',
+						'melipayamak-otp'
+					)
+			);
 		} catch ( error ) {
-			setTestFeedback( error instanceof Error ? error.message : __( 'The test code could not be sent.', 'melipayamak-otp' ) );
+			setTestFeedback(
+				error instanceof Error
+					? error.message
+					: __(
+							'The test code could not be sent.',
+							'melipayamak-otp'
+						)
+			);
 		} finally {
 			setTestSending( false );
 		}
@@ -612,7 +637,8 @@ export function SectionPanels( {
 				<SettingsCard
 					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
 				>
-					{ settings.credentials.auth_model !== 'legacy_webservice' && (
+					{ settings.credentials.auth_model !==
+						'legacy_webservice' && (
 						<p className="otp-app__notice" role="status">
 							{ __(
 								'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.',
@@ -622,10 +648,7 @@ export function SectionPanels( {
 					) }
 					<SelectControl
 						id="provider-delivery-method"
-						label={ __(
-							'OTP delivery method',
-							'melipayamak-otp'
-						) }
+						label={ __( 'OTP delivery method', 'melipayamak-otp' ) }
 						value={ settings.provider.delivery_method }
 						options={ [
 							{
@@ -702,6 +725,7 @@ export function SectionPanels( {
 											<TextControl
 												id={ `provider-pattern-variable-${ index }` }
 												label={ sprintf(
+													/* translators: %1$d is the one-based position of the variable in the approved pattern. */
 													__(
 														'Variable %1$d — Generated OTP',
 														'melipayamak-otp'
@@ -718,6 +742,7 @@ export function SectionPanels( {
 											<TextControl
 												id={ `provider-pattern-variable-${ index }` }
 												label={ sprintf(
+													/* translators: %1$d is the one-based position of the variable in the approved pattern. */
 													__(
 														'Variable %1$d — Fixed text',
 														'melipayamak-otp'
@@ -743,23 +768,36 @@ export function SectionPanels( {
 												type="button"
 												disabled={ index === 0 }
 												onClick={ () =>
-													movePatternVariable( index, -1 )
+													movePatternVariable(
+								index,
+								-1
+							)
 												}
 											>
-												{ __( 'Move up', 'melipayamak-otp' ) }
+												{ __(
+								'Move up',
+								'melipayamak-otp'
+							) }
 											</button>
 											<button
 												className="button"
 												type="button"
 												disabled={
 													index ===
-													settings.provider.pattern_variables.length - 1
+													settings.provider.pattern_variables
+									.length - 1
 											}
 												onClick={ () =>
-													movePatternVariable( index, 1 )
+													movePatternVariable(
+								index,
+								1
+							)
 												}
 											>
-												{ __( 'Move down', 'melipayamak-otp' ) }
+												{ __(
+								'Move down',
+								'melipayamak-otp'
+							) }
 											</button>
 										</div>
 										{ variable.type === 'text' && (
@@ -767,10 +805,15 @@ export function SectionPanels( {
 												className="button"
 												type="button"
 												onClick={ () =>
-													removePatternVariable( index )
+													removePatternVariable(
+								index
+							)
 												}
 											>
-												{ __( 'Remove variable', 'melipayamak-otp' ) }
+												{ __(
+								'Remove variable',
+								'melipayamak-otp'
+							) }
 											</button>
 										) }
 									</div>
@@ -779,19 +822,25 @@ export function SectionPanels( {
 							<button
 								className="button"
 								disabled={
-									settings.provider.pattern_variables.length >= 10
+									settings.provider.pattern_variables
+									.length >= 10
 								}
 								type="button"
 								onClick={ addPatternVariable }
 							>
-								{ __( 'Add fixed text variable', 'melipayamak-otp' ) }
+								{ __(
+								'Add fixed text variable',
+								'melipayamak-otp'
+							) }
 							</button>
 							{ fieldErrors[ 'provider.pattern_variables' ] && (
 								<p
 									className="otp-app__field-error"
 									role="alert"
 								>
-									{ fieldErrors[ 'provider.pattern_variables' ] }
+									{ fieldErrors[
+									'provider.pattern_variables'
+								] }
 								</p>
 							) }
 							<p className="otp-app__field-description">
@@ -1487,7 +1536,9 @@ export function SectionPanels( {
 			</SettingsCard>
 		),
 		test: (
-			<SettingsCard title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }>
+			<SettingsCard
+				title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }
+			>
 				<p className="otp-app__notice">
 					{ __(
 						'Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control.',
@@ -1499,24 +1550,40 @@ export function SectionPanels( {
 					label={ __( 'Recipient phone number', 'melipayamak-otp' ) }
 					type="tel"
 					value={ testRecipient }
-					description={ __( 'Enter an Iranian mobile number, for example 09121234567.', 'melipayamak-otp' ) }
+					description={ __(
+						'Enter an Iranian mobile number, for example 09121234567.',
+						'melipayamak-otp'
+					) }
 					onChange={ setTestRecipient }
 				/>
 				{ ! providerTestReady && (
 					<p className="otp-app__notice" role="status">
-						{ __( 'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.', 'melipayamak-otp' ) }
+						{ __(
+							'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.',
+							'melipayamak-otp'
+						) }
 					</p>
 				) }
 				<button
 					className="button button-primary"
-					disabled={ ! providerTestReady || testSending || ! testRecipient.trim() }
+					disabled={
+						! providerTestReady ||
+						testSending ||
+						! testRecipient.trim()
+					}
 					onClick={ () => void sendTestCode() }
 					type="button"
 				>
-					{ testSending ? __( 'Sending…', 'melipayamak-otp' ) : __( 'Send test code', 'melipayamak-otp' ) }
+					{ testSending ? (
+						__( 'Sending…', 'melipayamak-otp' )
+					) : (
+						__( 'Send test code', 'melipayamak-otp' )
+					) }
 				</button>
 				{ testFeedback && (
-					<p className="otp-app__notice" role="status">{ testFeedback }</p>
+					<p className="otp-app__notice" role="status">
+						{ testFeedback }
+					</p>
 				) }
 			</SettingsCard>
 		),
