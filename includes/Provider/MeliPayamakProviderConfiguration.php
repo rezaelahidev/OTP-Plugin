@@ -143,7 +143,7 @@ final class MeliPayamakProviderConfiguration {
 			} elseif (
 				'text' !== $variable['type'] ||
 				'' === trim( $variable['value'] ) ||
-				strlen( $variable['value'] ) > 100 ||
+				strlen( $variable['value'] ) > 100
 			) {
 				return null;
 			}
