@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Melipayamak\Otp\Provider;
 
 use Melipayamak\Otp\Authentication\OtpDeliveryGateway;
+use Melipayamak\Otp\Authentication\OtpDeliveryResult;
 use WP_Error;
 
 /**
@@ -24,9 +25,6 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param MeliPayamakOtpTransport          $transport Provider transport implementation.
 	 * @param MeliPayamakRecipientFormatter    $recipient_formatter Formats canonical destinations.
 	 */
-	/** @var string|null Provider send record ID for internal request-scoped correlation. */
-	private $last_receipt_id = null;
-
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
 		private MeliPayamakOtpTransport $transport,
@@ -38,13 +36,12 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 *
 	 * @param string $phone_e164 Canonical destination.
 	 * @param string $code Generated OTP.
-	 * @return true|WP_Error
+	 * @return OtpDeliveryResult
 	 */
-	public function deliver( string $phone_e164, string $code ) {
-		$this->last_receipt_id = null;
+	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult {
 		$destination = $this->recipient_formatter->format( $phone_e164 );
 		if ( is_wp_error( $destination ) ) {
-			return $destination;
+			return OtpDeliveryResult::rejected( $destination->get_error_code() );
 		}
 
 		if ( 'direct_otp' === $this->configuration->mode() ) {
@@ -58,11 +55,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		}
 
 		if ( 'pattern' !== $this->configuration->mode() ) {
-			return new WP_Error(
-				'melipayamak_delivery_mode_invalid',
-				__( 'MeliPayamak delivery is not configured.', 'melipayamak-otp' ),
-				array( 'status' => 503 )
-			);
+			return OtpDeliveryResult::rejected( 'melipayamak_delivery_mode_invalid' );
 		}
 
 		$variables = array();
@@ -80,28 +73,33 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	}
 
 	/**
-	 * Converts provider acceptance into the application gateway's boolean contract.
+	 * Converts provider-specific transport responses into a provider-independent outcome.
+	 *
+	 * Network failures, non-success HTTP responses, and malformed success responses are
+	 * indeterminate because the provider may have accepted the request before the response
+	 * was lost or corrupted. Explicit provider rejections remain rejected outcomes.
 	 *
 	 * @param true|MeliPayamakTransportResult|WP_Error $result Transport result.
-	 * @return true|WP_Error
+	 * @return OtpDeliveryResult
 	 */
-	private function normalize_transport_result( $result ) {
-		$this->last_receipt_id = null;
-
+	private function normalize_transport_result( $result ): OtpDeliveryResult {
 		if ( $result instanceof MeliPayamakTransportResult ) {
-			$this->last_receipt_id = $result->receipt_id();
-			return true;
+			return OtpDeliveryResult::accepted( $result->receipt_id() );
 		}
 
-		return $result;
-	}
+		if ( true === $result ) {
+			return OtpDeliveryResult::accepted();
+		}
 
-	/**
-	 * Returns the provider receipt for internal correlation in this request only.
-	 *
-	 * @return string|null
-	 */
-	public function last_receipt_id(): ?string {
-		return $this->last_receipt_id;
+		if ( is_wp_error( $result ) ) {
+			$error_code = $result->get_error_code();
+			if ( in_array( $error_code, array( 'melipayamak_transport_failed', 'melipayamak_http_failed', 'melipayamak_response_invalid' ), true ) ) {
+				return OtpDeliveryResult::indeterminate( $error_code );
+			}
+
+			return OtpDeliveryResult::rejected( $error_code );
+		}
+
+		return OtpDeliveryResult::rejected( 'provider_result_invalid' );
 	}
 }
