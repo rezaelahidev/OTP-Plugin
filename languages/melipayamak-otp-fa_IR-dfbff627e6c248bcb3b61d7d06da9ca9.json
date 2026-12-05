@@ -858,6 +858,15 @@
       ],
       "The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there.": [
         "عملیات مستقیم رمز یک‌بارمصرف به نمایه وب‌سرویس قدیمی و یک خط ارسال نیاز دارد. در تنظیمات رمز یک‌بارمصرف، حالت خط ارسال را روی «خط مشخص» قرار دهید و شماره خط را وارد کنید."
+      ],
+      "Enter the approved pattern body ID.": [
+        "شناسه بدنه الگوی تأییدشده را وارد کنید."
+      ],
+      "An approved pattern must contain exactly one OTP placeholder.": [
+        "الگوی تأییدشده باید دقیقاً یک جای‌نگهدار رمز یک‌بارمصرف داشته باشد."
+      ],
+      "Pattern text variables cannot be empty.": [
+        "متغیرهای متنی الگو نمی‌توانند خالی باشند."
       ]
     }
   }
