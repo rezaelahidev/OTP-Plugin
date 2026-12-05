@@ -13,6 +13,7 @@ use Melipayamak\Otp\Authentication\AuthenticationService;
 use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\OtpDeliveryGateway;
+use Melipayamak\Otp\Authentication\OtpDeliveryResult;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
@@ -148,11 +149,13 @@ final class FakeOtpAuthenticationDatabase {
 final class FakeOtpAuthenticationDelivery implements OtpDeliveryGateway {
 	public $code = '';
 	public $fail = false;
+	public $indeterminate = false;
 
-	public function deliver( string $phone_e164, string $code ) {
-		if ( $this->fail ) return new WP_Error( 'delivery_failed', 'Delivery failed.' );
+	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult {
+		if ( $this->indeterminate ) return OtpDeliveryResult::indeterminate( 'test_timeout' );
+		if ( $this->fail ) return OtpDeliveryResult::rejected( 'delivery_failed' );
 		$this->code = $code;
-		return true;
+		return OtpDeliveryResult::accepted();
 	}
 }
 
@@ -180,6 +183,17 @@ final class AuthenticationServiceTest extends TestCase {
 			'user_login' => 'user_' . $user_id,
 			'user_pass' => password_hash( $password, PASSWORD_DEFAULT ),
 		);
+	}
+
+	public function test_indeterminate_delivery_invalidates_challenge_and_returns_generic_error(): void {
+		$this->delivery->indeterminate = true;
+
+		$result = $this->service->request_otp( '09123456789', '192.0.2.9' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'otp_delivery_unavailable', $result->get_error_code() );
+		$this->assertSame( array(), $this->database->challenges );
+		$this->assertStringNotContainsString( 'test_timeout', $result->get_error_message() );
 	}
 
 	public function test_otp_login_requires_a_verified_identity_and_sets_a_wordpress_session(): void {
