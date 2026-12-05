@@ -12,6 +12,7 @@ namespace Melipayamak\Otp\Tests;
 use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRestOtpTransport;
+use Melipayamak\Otp\Provider\MeliPayamakTransportResult;
 use PHPUnit\Framework\TestCase;
 use WP_Error;
 
@@ -64,7 +65,9 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
-		$this->assertTrue( $transport->send_direct_otp( $configuration, '09121234567', '654321' ) );
+		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
+		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
+		$this->assertSame( '1234567890123456', $result->receipt_id() );
 		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/SendOtp', $this->request_url );
 		$this->assertTrue( $this->request_args['sslverify'] );
 		$this->assertSame( 0, $this->request_args['redirection'] );
@@ -85,7 +88,9 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
 
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
-		$this->assertTrue( $transport->send_pattern( $configuration, '09121234567', array( 'Store;name', '654321' ) ) );
+		$result = $transport->send_pattern( $configuration, '09121234567', array( 'Store;name', '654321' ) );
+		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
+		$this->assertSame( '1234567890123456', $result->receipt_id() );
 		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber', $this->request_url );
 		$this->assertSame(
 			array(
@@ -127,7 +132,9 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
-		$this->assertTrue( $transport->send_direct_otp( $configuration, '09121234567', '654321' ) );
+		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
+		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result);
+		$this->assertSame( '5084123456789012345', $result->receipt_id() );
 	}
 
 	public function test_network_failure_is_normalized_without_provider_details(): void {
