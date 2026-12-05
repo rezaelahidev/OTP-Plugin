@@ -55,6 +55,44 @@ Do not copy the insecure TLS options shown in some provider documentation exampl
 
 No live provider request, test SMS, or production credential is used by automated tests.
 
+## Documented response-code mapping
+
+The REST pages list operation-specific values in `Value`; `RetStatus = 1` is the success condition. When `RetStatus` is not `1`, prefer a recognized operation-specific `Value` code for internal mapping. If neither field yields a documented code, return a generic provider rejection. Never reinterpret the example `RetStatus = 35` (`InvalidData`) as a documented blacklist code.
+
+| Code | Direct `SendOTP` meaning | Pattern `BaseServiceNumber` meaning |
+|---|---|---|
+| `-112` | WebService access disabled | WebService access disabled |
+| `-111` | Requesting IP is not allowed | Requesting IP is not allowed |
+| `-110` | API Key required | API Key required |
+| `-109` | API allowed-IP configuration required | API allowed-IP configuration required |
+| `-108` | Requesting IP blocked | Requesting IP blocked |
+| `0` | Invalid username/password | Invalid username/password |
+| `2` | Insufficient credit | Insufficient credit |
+| `7` | Filtered message content | Filtered message content |
+| `10` | Account inactive | Account inactive |
+| `11` | Send failed | Send failed |
+| `12` | Account documents incomplete | Account documents incomplete |
+| `18` | Invalid mobile number | Invalid mobile number |
+| `19` | Daily API limit reached | Daily API limit reached |
+| `-100` | Internal error or invalid parameter | Not listed by this REST reference |
+| `3` | Daily sending limit reached | Not listed by this REST reference |
+| `4` | Volume limit exceeded | Not listed by this REST reference |
+| `5` | Invalid sender | Not listed by this REST reference |
+| `6` | Sender not allowed or provider updating | Provider updating |
+| `9` | Public sender line cannot be used through WebService | Not listed by this REST reference |
+| `14` | Message contains a link | Not listed by this REST reference |
+| `15` | Required cancellation suffix is missing | Not listed by this REST reference |
+| `16` | Recipient not found | Not listed by this REST reference |
+| `17` | Empty message | Not listed by this REST reference |
+| `-10` | Not listed by this REST reference | Link in pattern variables is not allowed |
+| `-6` | Not listed by this REST reference | Provider internal error |
+| `-5` | Not listed by this REST reference | Text does not match approved pattern variables |
+| `-4` | Not listed by this REST reference | Invalid or unapproved pattern ID |
+| `-3` | Not listed by this REST reference | Sender line is not configured in provider |
+| `-2` | Not listed by this REST reference | One recipient per request |
+| `-1` | Not listed by this REST reference | Pattern WebService access disabled |
+
+Unknown codes must remain generic. Do not copy undocumented codes from unrelated SOAP variants or older SDK examples into the REST mapping.
 ## Authentication and administrator test integration
 
 The public login and registration forms call the existing `/auth/otp/request` endpoint. That endpoint delegates to `AuthenticationService`, which generates and persists the challenge before calling `OtpDeliveryGateway`. The provider adapter receives only the canonical phone identity and generated code; it does not create challenges, apply account policy, or verify users. A failed provider response causes the existing challenge cleanup path to run.
