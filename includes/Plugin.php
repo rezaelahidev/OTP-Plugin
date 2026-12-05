@@ -166,8 +166,8 @@ final class Plugin {
 		/*
 		 * Provider configuration is read only from the private server-side option.
 		 * The public Settings DTO intentionally redacts all credential values.
-		 * Until M14.2/M14.3 install the method-specific transport, the injected
-		 * transport fails closed and never attempts a network request.
+		 * The provider transport uses fixed HTTPS REST endpoints and keeps TLS
+		 * verification enabled.
 		 */
 		$stored_settings         = get_option( 'melipayamak_otp_settings', array() );
 		$provider_configuration = MeliPayamakProviderConfiguration::from_settings(
@@ -177,7 +177,7 @@ final class Plugin {
 			? new UnavailableOtpDeliveryGateway()
 			: new MeliPayamakOtpDeliveryGateway(
 				$provider_configuration,
-				new UnavailableMeliPayamakOtpTransport(),
+				new MeliPayamakRestOtpTransport(),
 				new MeliPayamakRecipientFormatter()
 			);
 
