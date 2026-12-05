@@ -67,11 +67,16 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * Execute and normalize one provider operation without exposing provider details.
 	 *
 	 * @param string $operation Fixed provider operation name.
-	 * @param array  $body Form fields.
+	 * @param array  $body JSON request parameters.
 	 * @param bool   $require_long_receipt Whether this operation requires a 16-digit receipt.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	private function request( string $operation, array $body, bool $require_long_receipt ) {
+		$json_body = wp_json_encode( $body );
+		if ( ! is_string( $json_body ) ) {
+			return $this->delivery_error( 'request_encoding_failed' );
+		}
+
 		$response = wp_remote_post(
 			self::BASE_URL . $operation,
 			array(
@@ -83,9 +88,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'limit_response_size' => 16384,
 				'headers'             => array(
 					'Accept'       => 'application/json',
-					'Content-Type' => 'application/x-www-form-urlencoded; charset=UTF-8',
+					'Content-Type' => 'application/json; charset=utf-8',
 				),
-				'body'                => $body,
+				'body'                => $json_body,
 			)
 		);
 
@@ -99,32 +104,45 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 
 		$raw_payload = trim( (string) wp_remote_retrieve_body( $response ) );
 		$payload     = json_decode( $raw_payload, true, 512, JSON_BIGINT_AS_STRING );
-		$value       = is_array( $payload )
-			? ( $payload['ReturnValue'] ?? $payload['returnValue'] ?? $payload['Value'] ?? $payload['value'] ?? null )
-			: ( is_string( $payload ) ? $payload : $raw_payload );
-		$ret_status  = is_array( $payload ) ? ( $payload['RetStatus'] ?? $payload['retStatus'] ?? null ) : null;
-		$receipt     = is_string( $value ) || is_int( $value )
-			? trim( (string) $value )
-			: '';
 
-		// Pattern documentation requires a receipt longer than 15 digits. The direct
-		// OTP operation instead uses its documented error-code list to identify errors.
-		if ( null !== $ret_status && 1 !== (int) $ret_status ) {
-			$has_provider_error_code = $this->is_known_provider_error( $operation, $receipt );
-			$status_code             = $has_provider_error_code
-				? $receipt
-				: ( is_numeric( $ret_status ) ? (string) (int) $ret_status : '' );
-			return $this->delivery_error( 'provider_rejected', $operation, $status_code );
-		}
-
-		if ( 1 !== preg_match( '/^-?[0-9]+$/D', $receipt ) ) {
+		// The official REST contract is a JSON object with both Value and RetStatus.
+		// Do not accept legacy scalar bodies or SDK-specific response envelopes.
+		if (
+			! is_array( $payload ) ||
+			! array_key_exists( 'Value', $payload ) ||
+			! array_key_exists( 'RetStatus', $payload )
+		) {
 			return $this->delivery_error( 'response_invalid' );
 		}
 
+		$ret_status = $payload['RetStatus'];
 		if (
-			( $require_long_receipt && strlen( $receipt ) <= 15 ) ||
-			( ! $require_long_receipt && $this->is_known_provider_error( $operation, $receipt ) )
+			! is_int( $ret_status ) &&
+			( ! is_string( $ret_status ) || 1 !== preg_match( '/^[0-9]+$/D', $ret_status ) )
 		) {
+			return $this->delivery_error( 'response_invalid' );
+		}
+
+		$value   = $payload['Value'];
+		$receipt = is_string( $value ) || is_int( $value )
+			? trim( (string) $value )
+			: '';
+
+		if ( 1 !== (int) $ret_status ) {
+			$has_provider_error_code = $this->is_known_provider_error( $operation, $receipt );
+			$status_code             = $has_provider_error_code
+				? $receipt
+				: (string) (int) $ret_status;
+
+			return $this->delivery_error( 'provider_rejected', $operation, $status_code );
+		}
+
+		if ( 1 !== preg_match( '/^[0-9]+$/D', $receipt ) ) {
+			return $this->delivery_error( 'response_invalid' );
+		}
+
+		// BaseServiceNumber documents a single record ID longer than 15 digits.
+		if ( $require_long_receipt && strlen( $receipt ) <= 15 ) {
 			return $this->delivery_error( 'provider_rejected', $operation, $receipt );
 		}
 
@@ -142,7 +160,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @return bool
 	 */
 	private function is_known_provider_error( string $operation, string $code ): bool {
-		$common = array( '0', '2', '6', '7', '10', '11', '12', '16', '17', '18', '-108', '-109', '-110', '-111' );
+		$common = array( '0', '2', '6', '7', '10', '11', '12', '16', '17', '18', '-100', '-108', '-109', '-110', '-111', '-112' );
 		$method = 'SendOtp' === $operation
 			? array( '3', '4', '5', '9', '14', '15', '35' )
 			: array( '-10', '-7', '-6', '-5', '-4', '-3', '-2', '-1', '19' );
@@ -160,7 +178,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	private function delivery_error( string $kind, ?string $operation = null, ?string $provider_code = null ): WP_Error {
 		$common = array(
+			'-112' => 'webservice_disabled',
 			'-111' => 'requester_invalid',
+			'-100' => 'provider_parameter_invalid',
 			'0'   => 'credentials_invalid',
 			'2'   => 'insufficient_credit',
 			'6'   => 'provider_maintenance',
