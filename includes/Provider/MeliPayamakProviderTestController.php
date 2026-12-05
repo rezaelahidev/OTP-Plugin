@@ -11,6 +11,7 @@ namespace Melipayamak\Otp\Provider;
 
 use WP_Error;
 use WP_REST_Request;
+use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
 
 /**
  * Sends an administrator-requested test code through the configured gateway.
@@ -92,7 +93,8 @@ final class MeliPayamakProviderTestController {
 			? trim( $params['phone'] )
 			: '';
 
-		if ( '' === $destination || strlen( $destination ) > 32 ) {
+		$phone_e164 = ( new PhoneNumberNormalizer() )->normalize( $destination );
+		if ( is_wp_error( $phone_e164 ) || strlen( $destination ) > 32 || 1 !== preg_match( '/^\\+989[0-9]{9}$/D', $phone_e164 ) ) {
 			return new WP_Error( 'provider_test_invalid_recipient', __( 'Enter a valid Iranian mobile number.', 'melipayamak-otp' ), array( 'status' => 400 ) );
 		}
 
@@ -104,7 +106,7 @@ final class MeliPayamakProviderTestController {
 		$code     = str_pad( (string) random_int( 0, ( 10 ** $length ) - 1 ), $length, '0', STR_PAD_LEFT );
 
 		set_transient( $lock, 1, self::COOLDOWN );
-		$result = $this->gateway->deliver( $destination, $code );
+		$result = $this->gateway->deliver( $phone_e164, $code );
 
 		if ( is_wp_error( $result ) || true !== $result ) {
 			delete_transient( $lock );
