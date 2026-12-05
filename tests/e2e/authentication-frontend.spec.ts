@@ -29,7 +29,10 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	test.skip( ! pageId, 'WP_E2E_PAGE_ID is provided by the wp-env fixture setup.' );
 
 	await page.setViewportSize( { width: 1280, height: 900 } );
-	const frontendUrl = new URL( `/index.php?page_id=${ encodeURIComponent( pageId as string ) }`, baseUrl );
+	const frontendUrl = new URL(
+		`/index.php?page_id=${ encodeURIComponent( pageId as string ) }`,
+		baseUrl
+	);
 	const response = await page.goto( frontendUrl.href );
 
 	expect(
@@ -38,7 +41,15 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	).toBeTruthy();
 
 	const forms = page.locator( '.mp-otp-auth' );
-	await expect( forms ).toHaveCount( 2 );
+	const formCount = await forms.count();
+
+	if ( formCount !== 2 ) {
+		const documentHtml = await page.content();
+		throw new Error(
+			`Expected two rendered authentication forms but found ${ formCount }. URL: ${ page.url() }. Response body: ${ documentHtml.slice( 0, 2400 ) }`
+		);
+	}
+
 	await expect( forms.nth( 0 ).locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
 	await expect( forms.nth( 0 ).locator( 'input[type="tel"]' ) ).toBeVisible();
 
