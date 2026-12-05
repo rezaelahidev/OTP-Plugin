@@ -862,8 +862,8 @@ export function SectionPanels( {
 						label={ __( 'Default logo image', 'melipayamak-otp' ) }
 						onChange={ ( logoAttachmentId ) =>
 							updateStyles( {
-							logo_attachment_id: logoAttachmentId,
-						} )
+								logo_attachment_id: logoAttachmentId,
+							} )
 						}
 					/>
 					<ToggleControl
@@ -879,8 +879,8 @@ export function SectionPanels( {
 						) }
 						onChange={ ( copyrightEnabled ) =>
 							updateStyles( {
-							copyright_enabled: copyrightEnabled,
-						} )
+								copyright_enabled: copyrightEnabled,
+							} )
 						}
 					/>
 					<TextControl
@@ -914,8 +914,8 @@ export function SectionPanels( {
 						value={ settings.styles.background_color }
 						onChange={ ( backgroundColor ) =>
 							updateStyles( {
-							background_color: backgroundColor,
-						} )
+								background_color: backgroundColor,
+							} )
 						}
 						error={ getFieldError(
 							fieldErrors,
