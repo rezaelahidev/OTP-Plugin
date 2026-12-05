@@ -17,7 +17,7 @@ Both operations use fixed HTTPS REST endpoints, JSON request bodies (`Content-Ty
 
 ## Provider delivery outcome contract
 
-The provider-independent delivery result distinguishes `accepted`, `rejected`, and `indeterminate`. A timeout, non-success HTTP response, or malformed provider response is treated as indeterminate because the provider may already have accepted the request. The challenge is invalidated and no automatic retry is attempted; public authentication responses remain generic. A provider receipt ID is retained only inside the current request and is not stored in a new table.
+The provider-independent delivery result distinguishes `accepted`, `rejected`, and `indeterminate`. A timeout, non-success HTTP response, or malformed provider response is treated as indeterminate because the provider may already have accepted the request. The challenge is invalidated and no automatic retry is attempted; public authentication responses remain generic. A provider receipt ID is stored in the existing challenge row as internal metadata; no separate provider table is added.
 
 Official REST contracts: [Direct OTP](https://docs.melipayamak.com/webservice-rest/rest-sending/rest-send-otp?lang=fa) · [Approved pattern](https://docs.melipayamak.com/webservice-rest/rest-shared-number/rest-base-service-number?lang=fa)
 
