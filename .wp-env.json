@@ -2,5 +2,9 @@
   "testsEnvironment": false,
   "plugins": [
     "."
-  ]
+  ],
+  "lifecycleScripts": {
+    "afterStart": "wp-env run cli sh -lc 'set -eu; plugin_file=\"$(find /var/www/html/wp-content/plugins -type f -name otp-plugin.php -print -quit)\"; test -n \"$plugin_file\"; plugin_path=\"${plugin_file#/var/www/html/wp-content/plugins/}\"; wp plugin activate \"$plugin_path\" --quiet; wp theme activate twentytwentyfive --quiet'",
+    "afterReset": "wp-env run cli sh -lc 'set -eu; plugin_file=\"$(find /var/www/html/wp-content/plugins -type f -name otp-plugin.php -print -quit)\"; test -n \"$plugin_file\"; plugin_path=\"${plugin_file#/var/www/html/wp-content/plugins/}\"; wp plugin activate \"$plugin_path\" --quiet; wp theme activate twentytwentyfive --quiet'"
+  }
 }
