@@ -132,6 +132,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	private function delivery_error( string $kind, ?string $operation = null, ?string $provider_code = null ): WP_Error {
 		$common = array(
+			'-111'=> 'requester_invalid',
 			'0'   => 'credentials_invalid',
 			'2'   => 'insufficient_credit',
 			'6'   => 'provider_maintenance',
