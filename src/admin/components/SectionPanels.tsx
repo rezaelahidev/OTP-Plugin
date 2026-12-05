@@ -806,14 +806,14 @@ export function SectionPanels( {
 												type="button"
 												onClick={ () =>
 													removePatternVariable(
-									index
-								)
+														index
+													)
 												}
 											>
 												{ __(
-									'Remove variable',
-									'melipayamak-otp'
-								) }
+													'Remove variable',
+													'melipayamak-otp'
+												) }
 											</button>
 										) }
 									</div>
@@ -822,8 +822,9 @@ export function SectionPanels( {
 							<button
 								className="button"
 								disabled={
-									settings.provider.pattern_variables
-									.length >= 10
+									settings.provider
+										.pattern_variables
+										.length >= 10
 								}
 								type="button"
 								onClick={ addPatternVariable }
@@ -834,8 +835,8 @@ export function SectionPanels( {
 								) }
 							</button>
 							{ fieldErrors[ 'provider.pattern_variables' ] && (
-								<p
-									className="otp-app__field-error"
+										'provider.pattern_variables'
+									] }
 									role="alert"
 								>
 									{ fieldErrors[
