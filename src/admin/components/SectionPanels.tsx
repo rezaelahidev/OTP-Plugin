@@ -641,7 +641,6 @@ export function SectionPanels( {
 									} )
 								}
 							/>
-														/>
 							<p className="otp-app__field-description">
 								{ __(
 									'Keep variables in exactly the same order as the approved pattern. Add one OTP placeholder and any fixed text variables required by the pattern.',
