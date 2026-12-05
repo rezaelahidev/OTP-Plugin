@@ -54,7 +54,7 @@ The routes intentionally have public permission callbacks because visitors must 
 
 ## Delivery boundary and provider integration
 
-`OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`. The configured provider returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status and an optional internal receipt ID. The unconfigured fallback may return `WP_Error`, which `AuthenticationService` normalizes to a rejection.
+`OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`. The configured provider returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status and an optional receipt ID, which is persisted only in the existing challenge row's internal `provider_receipt_id` column. The unconfigured fallback may return `WP_Error`, which `AuthenticationService` normalizes to a rejection.
 
 The MeliPayamak adapter supports two operations through fixed HTTPS REST endpoints:
 
