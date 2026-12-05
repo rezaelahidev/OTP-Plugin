@@ -107,17 +107,14 @@ final class MeliPayamakProviderConfiguration {
 		$body_id = isset( $provider['pattern_body_id'] ) && is_int( $provider['pattern_body_id'] )
 			? $provider['pattern_body_id']
 			: 0;
-		$variant = isset( $provider['pattern_variant'] ) && is_string( $provider['pattern_variant'] )
-			? $provider['pattern_variant']
-			: '';
+		$variant = 'base_number';
 		$variables = isset( $provider['pattern_variables'] ) && is_array( $provider['pattern_variables'] )
 			? $provider['pattern_variables']
 			: array();
 
 		if (
 			$body_id < 1 ||
-			$body_id > 2147483647 ||
-			! in_array( $variant, array( 'base_number', 'base_number2', 'base_number3', 'base_number4' ), true )
+			$body_id > 2147483647
 		) {
 			return null;
 		}
@@ -147,7 +144,6 @@ final class MeliPayamakProviderConfiguration {
 				'text' !== $variable['type'] ||
 				'' === trim( $variable['value'] ) ||
 				strlen( $variable['value'] ) > 100 ||
-				( 'base_number' !== $variant && false !== strpos( $variable['value'], ';' ) )
 			) {
 				return null;
 			}
