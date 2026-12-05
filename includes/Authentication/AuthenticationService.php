@@ -145,6 +145,7 @@ final class AuthenticationService {
 				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
 				'consumed_at'  => null,
 				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+				'provider_receipt_id' => null,
 			)
 		);
 
@@ -181,6 +182,17 @@ final class AuthenticationService {
 			);
 			$this->challenges->delete( $id );
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+		}
+
+		$receipt_id = $sent->receipt_id();
+		if ( null !== $receipt_id && ! $this->challenges->set_provider_receipt_id( $id, $receipt_id ) ) {
+			$this->logger->log(
+				'authentication.delivery_metadata_failed',
+				array(
+					'component' => 'otp',
+					'reason'    => 'receipt_persistence_failed',
+				)
+			);
 		}
 
 		return array(
