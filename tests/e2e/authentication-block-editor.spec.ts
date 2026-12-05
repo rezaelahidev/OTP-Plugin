@@ -48,6 +48,15 @@ test( 'authentication block preview selects its own inspector and remains non-in
 
 	await expect( page.locator( '.edit-post-layout' ) ).toBeVisible();
 
+	// A fresh wp-env install can show Gutenberg's first-run welcome guide.
+	// Dismiss it before interacting with the canvas so its modal overlay
+	// cannot intercept the block-selection pointer events.
+	const welcomeGuideOverlay = page.locator( '.components-modal__screen-overlay' );
+	if ( await welcomeGuideOverlay.isVisible().catch( () => false ) ) {
+		await page.keyboard.press( 'Escape' );
+		await expect( welcomeGuideOverlay ).toBeHidden();
+	}
+
 	// Gutenberg renders the block canvas in a child iframe. Its name and URL
 	// are not stable across WordPress versions, so identify it by frame ownership.
 	const editorFrame = page.frames().find(
