@@ -190,16 +190,16 @@ export function SectionPanels( {
 		} );
 	}
 
-	function removePatternVariable( index: number ) {
-		updateProvider( {
-			pattern_variables: settings.provider.pattern_variables.filter(
-				( _, variableIndex ) => variableIndex !== index
-			),
-		} );
-	}
-
-	function addPatternVariable() {
-		updateProvider( {
+													removePatternVariable(
+														index
+													)
+												}
+											>
+												{ __(
+													'Remove variable',
+													'melipayamak-otp'
+												) }
+											</button>
 			pattern_variables: [
 				...settings.provider.pattern_variables,
 				{ type: 'text', value: '' },
@@ -309,7 +309,7 @@ export function SectionPanels( {
 					: __(
 							'The test code could not be sent.',
 							'melipayamak-otp'
-						)
+					  )
 			);
 		} finally {
 			setTestSending( false );
@@ -611,13 +611,9 @@ export function SectionPanels( {
 								</SettingsCard>
 							);
 
-							return (
-								'console-rest-auth-token' === tab.name ? (
-									consoleRestAuthToken
-								) : (
-									<></>
-								)
-							);
+							return 'console-rest-auth-token' === tab.name ? (
+								consoleRestAuthToken
+							) : <></>;
 						} }
 					</TabPanel>
 					<p className="otp-app__field-description">
@@ -785,7 +781,8 @@ export function SectionPanels( {
 												type="button"
 												disabled={
 													index ===
-													settings.provider.pattern_variables
+													settings.provider
+														.pattern_variables
 														.length - 1
 												}
 												onClick={ () =>
@@ -834,7 +831,7 @@ export function SectionPanels( {
 									'melipayamak-otp'
 								) }
 							</button>
-							{ fieldErrors[
+									{ fieldErrors[ 'provider.pattern_variables' ] }
 								'provider.pattern_variables'
 							] && (
 								<p
@@ -1577,11 +1574,9 @@ export function SectionPanels( {
 					onClick={ () => void sendTestCode() }
 					type="button"
 				>
-					{ testSending ? (
-						__( 'Sending…', 'melipayamak-otp' )
-					) : (
-						__( 'Send test code', 'melipayamak-otp' )
-					) }
+					{ testSending
+						? __( 'Sending…', 'melipayamak-otp' )
+						: __( 'Send test code', 'melipayamak-otp' ) }
 				</button>
 				{ testFeedback && (
 					<p className="otp-app__notice" role="status">
