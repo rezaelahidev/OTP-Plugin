@@ -2,7 +2,7 @@ jest.mock( '@wordpress/i18n', () => ( {
 	__: ( message: string ) => message,
 } ) );
 
-import { cloneSettings, DEFAULT_SETTINGS } from '../src/admin/settings';
+import { cloneSettings, DEFAULT_SETTINGS, isOtpSettings, validateSettings } from '../src/admin/settings';
 import {
 	createSettingsState,
 	hasCredentialChanges,
@@ -33,6 +33,29 @@ describe( 'OTP admin settings draft state', () => {
 		} );
 		expect( isSettingsDirty( restored ) ).toBe( false );
 		expect( isSaveDisabled( restored ) ).toBe( true );
+	} );
+
+	it( 'deep-clones and validates provider delivery settings', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.provider.delivery_method = 'pattern';
+		settings.provider.pattern_body_id = 12345;
+		settings.provider.pattern_variables = [
+			{ type: 'text', value: 'Store' },
+			{ type: 'otp', value: '' },
+		];
+
+		const clone = cloneSettings( settings );
+		clone.provider.pattern_variables[ 0 ].value = 'Changed';
+		expect( settings.provider.pattern_variables[ 0 ].value ).toBe( 'Store' );
+		expect( isOtpSettings( settings ) ).toBe( true );
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.provider.pattern_variables = [
+			{ type: 'text', value: 'Missing OTP placeholder' },
+		];
+		expect( validateSettings( settings ) ).toHaveProperty(
+			'provider.pattern_variables'
+		);
 	} );
 
 	it( 'resets the current tab to defaults without changing persisted settings', () => {
