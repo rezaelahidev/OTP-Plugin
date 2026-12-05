@@ -1,5 +1,8 @@
 # OTP Admin Settings Panel — Requirements Specification
 
+> **Scope history:** Sections 1–8 record the original settings-only approval and its exclusions at that point in the project. The later MeliPayamak provider runtime extension supersedes the earlier statements that OTP delivery, provider API calls, and the Test tab send action are inactive. The current behavior and security contract are defined in [MeliPayamak provider runtime](./melipayamak-provider-runtime.md) and the runtime extension at the end of this document.
+
+
 ## Document control
 
 - Specification ID: `otp-admin-settings-panel`
