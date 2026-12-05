@@ -202,6 +202,8 @@ final class AuthenticationServiceTest extends TestCase {
 			'5084123456789012345',
 			$this->database->challenges[ $challenge['challenge_id'] ]->provider_receipt_id
 		);
+		$this->assertArrayNotHasKey( 'provider_receipt_id', $challenge );
+		$this->assertArrayNotHasKey( 'receipt_id', $challenge );
 	}
 
 	public function test_indeterminate_delivery_invalidates_challenge_and_returns_generic_error(): void {
