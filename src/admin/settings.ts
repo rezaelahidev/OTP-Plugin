@@ -366,6 +366,8 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isBoolean( settings.general.send_voice_logic ) &&
 		isBoolean( settings.general.smart_sms_logic ) &&
 		isRecord( settings.credentials ) &&
+		typeof settings.credentials.auth_model === 'string' &&
+		[ 'unconfigured', 'legacy_webservice', 'console_rest_auth_token' ].includes( settings.credentials.auth_model ) &&
 		isRecord( settings.credentials.legacy_webservice ) &&
 		isBoolean(
 			settings.credentials.legacy_webservice.username_configured
