@@ -59,6 +59,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Set up PHP and Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: composer:v2
+          coverage: none
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
       - name: Install JavaScript dependencies
         run: npm ci
       - name: Install Chromium for WordPress E2E tests
