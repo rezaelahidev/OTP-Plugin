@@ -296,7 +296,7 @@ final class Settings {
 			'provider'       => array(
 				'delivery_method'   => 'unconfigured',
 				'pattern_body_id'   => 0,
-				'pattern_variant'   => 'base_number',
+				'pattern_variant'   => 'base_number2',
 				'pattern_variables' => array(
 					array( 'type' => 'otp', 'value' => '' ),
 				),
@@ -788,7 +788,7 @@ final class Settings {
 		}
 
 		// Keep the legacy field in the settings schema for backward compatibility.
-		// Runtime delivery always uses the standardized array-based REST operation.
+		// Runtime delivery always uses the standardized semicolon-delimited REST operation.
 
 		$variables = $provider['pattern_variables'];
 		if ( ! is_array( $variables ) || ! $this->is_list( $variables ) || count( $variables ) < 1 || count( $variables ) > 10 ) {
@@ -820,6 +820,9 @@ final class Settings {
 			$value = $this->bounded_text( $variable['value'], $field . '.value', 100 );
 			if ( is_wp_error( $value ) || '' === trim( $value ) ) {
 				return is_wp_error( $value ) ? $value : $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' ) );
+			}
+			if ( false !== strpos( $value, ';' ) ) {
+				return $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot contain semicolons.', 'melipayamak-otp' ) );
 			}
 			$normalized_variables[] = array( 'type' => 'text', 'value' => $value );
 		}
