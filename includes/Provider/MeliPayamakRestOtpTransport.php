@@ -119,7 +119,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			return $this->delivery_error( 'provider_rejected', $operation, $receipt );
 		}
 
-		return true;
+		return new MeliPayamakTransportResult( $receipt );
 	}
 
 	/**
