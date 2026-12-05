@@ -12,7 +12,9 @@ namespace Melipayamak\Otp\Tests;
 use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakOtpTransport;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
+use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
 use PHPUnit\Framework\TestCase;
+use WP_Error;
 
 final class MeliPayamakProviderConfigurationTest extends TestCase {
 
@@ -98,13 +100,32 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
 
 		$transport = new MeliPayamakProviderTransportFixture();
-		$gateway   = new MeliPayamakOtpDeliveryGateway( $configuration, $transport );
+		$gateway   = new MeliPayamakOtpDeliveryGateway( $configuration, $transport, new MeliPayamakRecipientFormatter() );
 
 		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
 		$this->assertSame( 'direct', $transport->method );
-		$this->assertSame( '+989121234567', $transport->destination );
+		$this->assertSame( '09121234567', $transport->destination );
 		$this->assertSame( '654321', $transport->code );
 		$this->assertSame( '50004001', $transport->configuration->sender() );
+	}
+
+	public function test_gateway_rejects_non_iranian_recipient_formats_without_calling_transport(): void {
+		$settings = $this->valid_direct_settings();
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway   = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			$transport,
+			new MeliPayamakRecipientFormatter()
+		);
+
+		$result = $gateway->deliver( '+14155550123', '654321' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_recipient_unsupported', $result->get_error_code() );
+		$this->assertNull( $transport->method );
 	}
 
 	public function test_gateway_substitutes_generated_otp_without_reordering_pattern_variables(): void {
