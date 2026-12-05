@@ -533,15 +533,6 @@ export function validateSettings(
 				'Pattern text variables cannot be empty.',
 				'melipayamak-otp'
 			);
-		} else if (
-			variable.type === 'text' &&
-			settings.provider.pattern_variant !== 'base_number' &&
-			variable.value.includes( ';' )
-		) {
-			errors[ `provider.pattern_variables.${ index }.value` ] = __(
-				'Remove semicolons from fixed values for this pattern method.',
-				'melipayamak-otp'
-			);
 		}
 	} );
 
