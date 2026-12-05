@@ -36,6 +36,24 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
+	public function test_pattern_configuration_does_not_require_a_sender_line(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_line'] = '';
+		$settings['provider'] = array(
+			'delivery_method'   => 'pattern',
+			'pattern_body_id'   => 123,
+			'pattern_variant'   => 'base_number',
+			'pattern_variables' => array(
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+		);
+
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$this->assertSame( '', $configuration->sender() );
+	}
+
 	public function test_pattern_configuration_requires_exactly_one_otp_placeholder(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['provider'] = array(
