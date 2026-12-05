@@ -1641,3 +1641,7 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx src/admin/settings.ts
 msgid "Pattern text variables cannot contain semicolons."
 msgstr ""
+
+#: build/index.js:1
+msgid "The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there."
+msgstr ""
