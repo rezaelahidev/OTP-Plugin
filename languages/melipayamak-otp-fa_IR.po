@@ -1597,3 +1597,75 @@ msgstr "ورود و ثبت‌نام ملی پیامک"
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Template and branding"
+msgstr "قالب و نشان تجاری"
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Show logo by default"
+msgstr "نمایش پیش‌فرض لوگو"
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Used as the site-wide default. A block or shortcode can override visibility for its own instance."
+msgstr "این مقدار به‌عنوان پیش‌فرض سراسری سایت استفاده می‌شود. بلوک یا شورت‌کد می‌تواند نمایش را برای نمونه خود تغییر دهد."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Choose a local Media Library image. A per-instance logo ID overrides this site-wide image."
+msgstr "یک تصویر از کتابخانه رسانه همین سایت انتخاب کنید. شناسه لوگوی هر نمونه می‌تواند این تصویر سراسری را جایگزین کند."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Default logo image"
+msgstr "تصویر پیش‌فرض لوگو"
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Show copyright by default"
+msgstr "نمایش پیش‌فرض متن حق نشر"
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Default copyright text"
+msgstr "متن پیش‌فرض حق نشر"
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value."
+msgstr "فقط متن ساده، حداکثر ۲۵۰ نویسه. مقدار غیرخالی copyright_text در بلوک یا شورت‌کد، این مقدار را جایگزین می‌کند."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Default colors"
+msgstr "رنگ‌های پیش‌فرض"
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults."
+msgstr "یک رنگ هگزادسیمال سه یا شش رقمی وارد کنید. برای استفاده از رنگ قالب انتخاب‌شده، فیلد را خالی بگذارید. رنگ‌های صریح بلوک یا شورت‌کد بر این پیش‌فرض‌ها اولویت دارند."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Default layout and typography"
+msgstr "چیدمان و تایپوگرافی پیش‌فرض"
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels."
+msgstr "برای استفاده از شعاع گوشه‌های قالب انتخاب‌شده، مقدار ‎-1‎ را وارد کنید؛ در غیر این صورت عددی بین ۰ تا ۴۰ پیکسل وارد کنید."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width."
+msgstr "برای استفاده از عرض قالب، مقدار ۰ را وارد کنید؛ در غیر این صورت عرضی بین ۲۸۰ تا ۱۰۰۰ پیکسل تعیین کنید. عرض نهایی در هر حال از عرض ظرف والد بیشتر نخواهد شد."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Enter an empty value or a valid three- or six-digit hexadecimal color."
+msgstr "یک رنگ هگزادسیمال معتبر سه یا شش رقمی وارد کنید یا مقدار را خالی بگذارید."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "This value must be an integer."
+msgstr "این مقدار باید عدد صحیح باشد."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "This value is outside the supported presentation range."
+msgstr "این مقدار خارج از بازه مجاز تنظیمات ظاهری است."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Choose left, center, or right alignment."
+msgstr "تراز فرم را از میان چپ، وسط یا راست انتخاب کنید."
+
+#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
+msgid "Choose an allowed legacy form style."
+msgstr "یک سبک قدیمی فرم مجاز انتخاب کنید."
