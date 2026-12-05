@@ -35,7 +35,7 @@ scope: direct OTP and approved-pattern REST delivery
 ## Persistence decision
 
 - M14 does not need a new table. Provider settings reuse the existing WordPress settings option; challenge state and canonical phone identity continue using their existing dedicated tables.
-- A receipt ID is request-scoped internal metadata and is not a durable delivery-history record.
+- A receipt ID is stored in the existing challenge row's `provider_receipt_id` column as internal metadata, never user-facing. Its retention follows the challenge row lifecycle and it is not a durable delivery-history record.
 - Revisit a dedicated table only when a separately approved requirement needs asynchronous delivery, durable send history, delivery-report polling, audit retention, or reconciliation. Specify privacy, retention, access control, indexing, multisite, and uninstall behavior before adding it.
 
 ## Verification and localization
