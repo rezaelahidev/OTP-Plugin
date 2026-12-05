@@ -21,6 +21,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	private $request_args = array();
 	private $response_body = '1234567890123456';
 	private $response_code = 200;
+	private $http_error = false;
 
 	protected function setUp(): void {
 		add_filter( 'pre_http_request', array( $this, 'intercept_http_request' ), 10, 3 );
@@ -41,6 +42,10 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	public function intercept_http_request( $preempt, array $args, string $url ) {
 		$this->request_url  = $url;
 		$this->request_args = $args;
+
+		if ( $this->http_error ) {
+			return new WP_Error( 'http_request_failed', 'Simulated network failure.' );
+		}
 
 		return array(
 			'headers'  => array(),
@@ -115,6 +120,37 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 
 		$this->assertInstanceOf( WP_Error::class, $result );
 		$this->assertSame( 'melipayamak_pattern_variables_mismatch', $result->get_error_code() );
+	}
+
+	public function test_json_return_value_receipt_is_accepted(): void {
+		$this->response_body = '{"ReturnValue":"5084123456789012345"}';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
+
+		$this->assertTrue( $transport->send_direct_otp( $configuration, '09121234567', '654321' ) );
+	}
+
+	public function test_network_failure_is_normalized_without_provider_details(): void {
+		$this->http_error = true;
+		$transport       = new MeliPayamakRestOtpTransport();
+		$configuration   = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
+
+		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_transport_failed', $result->get_error_code() );
+		$this->assertStringNotContainsString( 'Simulated network failure', $result->get_error_message() );
+	}
+
+	public function test_malformed_provider_response_is_rejected(): void {
+		$this->response_body = 'not-a-receipt';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
+
+		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_response_invalid', $result->get_error_code() );
 	}
 
 	public function test_non_success_http_status_is_rejected(): void {
