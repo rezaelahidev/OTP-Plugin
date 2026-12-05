@@ -9,7 +9,7 @@ export type SenderMode =
 
 export type CredentialProfile = 'legacy_webservice' | 'console_rest';
 
-export type AuthModel = 'unconfigured' | CredentialProfile;
+export type AuthModel = 'unconfigured' | 'legacy_webservice' | 'console_rest_auth_token';
 
 export type OtpDeliveryMethod = 'unconfigured' | 'direct_otp' | 'pattern';
 export type PatternMethodVariant = 'base_number' | 'base_number2' | 'base_number3' | 'base_number4';
