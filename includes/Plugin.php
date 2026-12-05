@@ -189,9 +189,7 @@ final class Plugin {
 				new MeliPayamakRecipientFormatter()
 			);
 
-		$this->provider_test_controller = null === $provider_configuration
-			? null
-			: new MeliPayamakProviderTestController( $delivery_gateway );
+		$this->provider_test_controller = new MeliPayamakProviderTestController( $delivery_gateway );
 
 		$authentication_service = new AuthenticationService(
 			$this->phone_identity_service,
@@ -232,9 +230,7 @@ final class Plugin {
 		$this->phone_identity_repository->register();
 		$this->authentication_schema->register();
 		$this->authentication_controller->register();
-		if ( $this->provider_test_controller instanceof MeliPayamakProviderTestController ) {
-			$this->provider_test_controller->register();
-		}
+		$this->provider_test_controller->register();
 		$this->authentication_embed_controller->register();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
