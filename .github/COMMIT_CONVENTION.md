@@ -1,6 +1,6 @@
 # Commit message convention
 
-This repository uses [Conventional Commits](https://www.conventionalcommits.org/) for all new commits.
+This repository uses [Conventional Commits](https://www.conventionalcommits.org/) for all new commits. The `.gitmessage` file provides a local commit-message template.
 
 ## Format
 
@@ -35,6 +35,14 @@ ci: run provider integration tests
 ## Breaking changes
 
 Append `!` after the type or scope and include a `BREAKING CHANGE:` footer when a change is not backward-compatible.
+
+## Configure the template
+
+Run this once in your local repository:
+
+```sh
+git config commit.template .gitmessage
+```
 
 ## Commit hygiene
 
