@@ -46,6 +46,15 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await page.locator( '#wp-submit' ).click();
 	await expect( page ).toHaveURL( /\/wp-admin(?:\/|$)/ );
 
+	const profileResponse = await page.goto(
+		new URL( '/wp-admin/profile.php', baseUrl ).href
+	);
+	const profileBody = await page.locator( 'body' ).innerText();
+	expect(
+		profileResponse?.ok(),
+		`The browser session could not access the authenticated profile page: ${ profileResponse?.status() ?? 'no response' }. ${ profileBody.slice( 0, 500 ) }`
+	).toBeTruthy();
+
 	const adminUrl = new URL(
 		'/wp-admin/admin.php?page=melipayamak-otp',
 		baseUrl
