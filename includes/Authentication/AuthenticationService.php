@@ -164,6 +164,10 @@ final class AuthenticationService {
 		} catch ( \\Throwable $exception ) {
 			$sent = OtpDeliveryResult::indeterminate( 'transport_exception' );
 		}
+		if ( is_wp_error( $sent ) ) {
+			$sent = OtpDeliveryResult::rejected( $sent->get_error_code() );
+		}
+
 		if ( ! $sent instanceof OtpDeliveryResult || ! $sent->is_accepted() ) {
 			$reason = $sent instanceof OtpDeliveryResult && $sent->is_indeterminate()
 				? 'delivery_indeterminate'
