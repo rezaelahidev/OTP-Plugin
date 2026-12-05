@@ -42,7 +42,7 @@ jobs:
       - name: Run frontend authentication browser tests
         run: npm run test:auth-browser
 
-  php:
+  wordpress:
     name: WordPress integration and E2E (PHP ${{ matrix.php-version }})
     runs-on: ubuntu-latest
     strategy:
@@ -59,16 +59,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-version }}
-          tools: composer:v2
-          coverage: none
       - name: Install JavaScript dependencies
         run: npm ci
-      - name: Install Composer dependencies in the mapped plugin directory
-        run: composer update yoast/wp-test-utils --with-dependencies --no-interaction --prefer-dist --no-progress
       - name: Install Chromium for WordPress E2E tests
         run: npx playwright install --with-deps chromium
       - name: Run isolated WordPress PHPUnit, PHPCS, and Playwright E2E suites
