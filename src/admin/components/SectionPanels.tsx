@@ -106,7 +106,16 @@ export function SectionPanels( {
 		settings.credentials.legacy_webservice.username_configured &&
 		settings.credentials.legacy_webservice.password_configured &&
 		( ( settings.provider.delivery_method === 'direct_otp' && Boolean( settings.otp.sender_line.trim() ) ) ||
-			( settings.provider.delivery_method === 'pattern' && settings.provider.pattern_body_id > 0 ) );
+			( settings.provider.delivery_method === 'pattern' &&
+				settings.provider.pattern_body_id > 0 &&
+				settings.provider.pattern_variables.length >= 1 &&
+				settings.provider.pattern_variables.length <= 10 &&
+				settings.provider.pattern_variables.filter(
+					( variable ) => variable.type === 'otp' && variable.value === ''
+				).length === 1 &&
+				settings.provider.pattern_variables.every(
+					( variable ) => variable.type === 'otp' || Boolean( variable.value.trim() )
+				) ) );
 	const selectedRole = currentRoleIsAvailable
 		? settings.login_register.default_role
 		: '';
