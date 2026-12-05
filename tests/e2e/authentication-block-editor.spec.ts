@@ -1,0 +1,84 @@
+import { expect, test } from '@playwright/test';
+import {
+	assertLocalTargetResolvesLocally,
+	getLocalBaseUrl,
+} from './local-target';
+
+const baseUrl = getLocalBaseUrl();
+const blockPageId = process.env.WP_E2E_BLOCK_PAGE_ID;
+
+test.beforeEach( async ( { page } ) => {
+	await assertLocalTargetResolvesLocally( baseUrl );
+
+	await page.route( '**/*', async ( route ) => {
+		const requestUrl = new URL( route.request().url() );
+
+		if ( requestUrl.origin !== baseUrl.origin ) {
+			await route.abort( 'blockedbyclient' );
+			return;
+		}
+
+		await assertLocalTargetResolvesLocally( baseUrl );
+		await route.continue();
+	} );
+} );
+
+test( 'authentication block preview selects its own inspector and remains non-interactive', async ( {
+	page,
+} ) => {
+	test.skip(
+		! blockPageId,
+		'WP_E2E_BLOCK_PAGE_ID is provided by the wp-env fixture setup.'
+	);
+
+	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
+	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
+	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
+	await page.locator( '#wp-submit' ).click();
+
+	const editorUrl = new URL(
+		`/wp-admin/post.php?post=${ encodeURIComponent( blockPageId as string ) }&action=edit`,
+		baseUrl
+	);
+	const response = await page.goto( editorUrl.href );
+	expect(
+		response?.ok(),
+		`Block editor request failed: ${ response?.status() ?? 'no response' }`
+	).toBeTruthy();
+
+	// The modern block editor renders the canvas inside its own iframe.
+	const editorCanvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
+	const blocks = editorCanvas.locator(
+		'.block-editor-block-list__block[data-type="melipayamak-otp/authentication"]'
+	);
+	await expect( blocks ).toHaveCount( 2 );
+
+	const firstBlock = blocks.nth( 0 );
+	const secondBlock = blocks.nth( 1 );
+	const firstPreview = firstBlock.locator( '.otp-auth-block__preview' );
+	const secondPreview = secondBlock.locator( '.otp-auth-block__preview' );
+	await expect( firstPreview ).toHaveAttribute( 'inert', '' );
+	await expect( firstPreview ).toHaveAttribute( 'aria-hidden', 'true' );
+	await expect( secondPreview ).toHaveAttribute( 'inert', '' );
+	await expect( secondPreview ).toHaveAttribute( 'aria-hidden', 'true' );
+
+	// The click lands on the block wrapper because the server-rendered preview is inert.
+	await firstBlock.click( { position: { x: 32, y: 32 } } );
+	await expect( firstBlock ).toHaveClass( /is-selected/ );
+	await expect( secondBlock ).not.toHaveClass( /is-selected/ );
+	await expect(
+		page.getByText( 'Form and registration', { exact: true } )
+	).toBeVisible();
+
+	await page.getByRole( 'tab', { name: 'Styles' } ).click();
+	await expect( page.getByLabel( 'Form width' ) ).toHaveValue( '640' );
+
+	await secondBlock.click( { position: { x: 32, y: 32 } } );
+	await expect( secondBlock ).toHaveClass( /is-selected/ );
+	await expect( firstBlock ).not.toHaveClass( /is-selected/ );
+	await expect( page.getByLabel( 'Form width' ) ).toHaveValue( '720' );
+
+	// Focusing a block wrapper from the keyboard also transfers block selection.
+	await firstBlock.focus();
+	await expect( firstBlock ).toHaveClass( /is-selected/ );
+} );
