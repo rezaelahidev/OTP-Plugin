@@ -23,7 +23,7 @@ final class UnavailableOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param string $code Plaintext OTP.
 	 * @return WP_Error
 	 */
-	public function deliver( string $phone_e164, string $code  ) {
+	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult|WP_Error {
 		return new WP_Error(
 			'otp_delivery_unavailable',
 			__( 'OTP delivery is not configured.', 'melipayamak-otp' ),
