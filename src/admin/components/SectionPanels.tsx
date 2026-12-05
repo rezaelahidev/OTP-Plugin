@@ -1496,7 +1496,7 @@ export function SectionPanels( {
 			<SettingsCard title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }>
 				<p className="otp-app__notice">
 					{ __(
-						'Sending a test code contacts the SMS provider and may incur message charges. Use a number you control.',
+						'Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control.',
 						'melipayamak-otp'
 					) }
 				</p>
