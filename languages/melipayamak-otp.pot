@@ -1629,3 +1629,7 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx includes/Provider/MeliPayamakProviderTestController.php includes/Provider/MeliPayamakRestOtpTransport.php
 msgid "The SMS provider could not accept the verification message."
 msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control."
+msgstr ""
