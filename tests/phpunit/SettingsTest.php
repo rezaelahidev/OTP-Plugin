@@ -337,6 +337,55 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'credential_updates.console_rest.auth_token', $error->get_error_data()['field'] );
 	}
 
+	public function test_provider_delivery_configuration_is_validated_and_persisted(): void {
+		$settings = new Settings();
+		$settings->activate();
+
+		$submitted = Settings::defaults();
+		$submitted['provider']['delivery_method'] = 'direct_otp';
+		$submitted['otp']['sender_line'] = '50004001';
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'direct_otp', $result['provider']['delivery_method'] );
+		$this->assertSame( '50004001', $result['otp']['sender_line'] );
+
+		$submitted['provider']['delivery_method'] = 'pattern';
+		$submitted['provider']['pattern_body_id'] = 12345;
+		$submitted['provider']['pattern_variant'] = 'base_number2';
+		$submitted['provider']['pattern_variables'] = array(
+			array( 'type' => 'text', 'value' => 'Store' ),
+			array( 'type' => 'otp', 'value' => '' ),
+		);
+		$submitted['otp']['sender_line'] = '';
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'pattern', $result['provider']['delivery_method'] );
+		$this->assertSame( 12345, $result['provider']['pattern_body_id'] );
+		$this->assertSame( 'base_number2', $result['provider']['pattern_variant'] );
+		$this->assertSame( array( 'Store', '' ), array_column( $result['provider']['pattern_variables'], 'value' ) );
+	}
+
+	public function test_direct_provider_mode_requires_sender_line_and_pattern_requires_one_otp_placeholder(): void {
+		$settings = new Settings();
+		$settings->activate();
+
+		$submitted = Settings::defaults();
+		$submitted['provider']['delivery_method'] = 'direct_otp';
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'otp.sender_line', $error->get_error_data()['field'] );
+
+		$submitted = Settings::defaults();
+		$submitted['provider']['delivery_method'] = 'pattern';
+		$submitted['provider']['pattern_body_id'] = 12345;
+		$submitted['provider']['pattern_variables'] = array(
+			array( 'type' => 'text', 'value' => 'Only text' ),
+		);
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'provider.pattern_variables', $error->get_error_data()['field'] );
+	}
+
 	public function test_template_and_branding_settings_are_allowlisted_and_persisted(): void {
 		$settings = new Settings();
 		$settings->activate();
