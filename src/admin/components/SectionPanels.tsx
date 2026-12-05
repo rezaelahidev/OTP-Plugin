@@ -737,6 +737,7 @@ export function SectionPanels( {
 													'Generated authentication code',
 													'melipayamak-otp'
 												) }
+												onChange={ () => undefined }
 												disabled
 											/>
 										) : (
