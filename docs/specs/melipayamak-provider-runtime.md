@@ -14,6 +14,10 @@ Only the explicitly selected `legacy_webservice` profile is accepted by this Web
 
 The public settings DTO remains responsible for redacting all credential values. Provider configuration must never be serialized into frontend bootstrap data, REST responses, logs, or diagnostics.
 
+## Recipient format
+
+The authentication layer stores canonical E.164 phone identities. The official direct-OTP and pattern examples pass Iranian mobile recipients in national `09xxxxxxxxx` format (for example, `09123456789`). The provider adapter converts `+989xxxxxxxxx` to that national representation before dispatch. Other country formats are rejected rather than guessed; international recipient formatting needs explicit confirmation from MeliPayamak.
+
 ## Delivery modes
 
 ### Direct OTP
