@@ -47,7 +47,9 @@ Official references:
 
 ## Transport boundary and rollout
 
-`MeliPayamakOtpTransport` is injectable and defines separate direct and pattern operations. The initial production transport is deliberately fail-closed and makes no network requests. M14.2 and M14.3 replace it with method-specific HTTPS clients using fixed official endpoints and normal TLS verification.
+`MeliPayamakOtpTransport` is injectable and defines separate direct and pattern operations. The initial production transport is deliberately fail-closed and makes no network requests. M14.2 and M14.3 must use fixed official endpoints and preserve TLS peer and hostname verification.
+
+The direct OTP page documents an HTTPS REST endpoint. The pattern pages currently document the SOAP service address using an HTTP URL; HTTPS availability for that SOAP endpoint is not established by those pages. M14.3 must verify an official HTTPS SOAP endpoint or obtain an approved secure alternative before implementing network delivery. It must not silently downgrade credentials to plaintext HTTP.
 
 Do not copy the insecure TLS options shown in some provider documentation examples. Keep TLS peer and hostname verification enabled. Never blindly retry a send operation: a timeout can occur after the provider has accepted the message.
 
