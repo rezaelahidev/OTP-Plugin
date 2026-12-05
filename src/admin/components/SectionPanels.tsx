@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import { useState } from '@wordpress/element';
 import { TabPanel } from '@wordpress/components';
@@ -133,6 +133,26 @@ export function SectionPanels( {
 		} );
 	}
 
+	function updateAuthModel( authModel: string ) {
+		onChange( {
+			...settings,
+			credentials: {
+				...settings.credentials,
+				auth_model: authModel as OtpSettings[ 'credentials' ][ 'auth_model' ],
+			},
+		} );
+	}
+
+	function movePatternVariable( index: number, direction: -1 | 1 ) {
+		const targetIndex = index + direction;
+		if ( targetIndex < 0 || targetIndex >= settings.provider.pattern_variables.length ) {
+			return;
+		}
+		const variables = [ ...settings.provider.pattern_variables ];
+		[ variables[ index ], variables[ targetIndex ] ] = [ variables[ targetIndex ], variables[ index ] ];
+		updateProvider( { pattern_variables: variables } );
+	}
+
 	function updateProvider( changes: Partial< OtpSettings[ 'provider' ] > ) {
 		onChange( {
 			...settings,
@@ -242,18 +262,21 @@ export function SectionPanels( {
 						'melipayamak-otp'
 					) }
 				>
+					<SelectControl
+						id="provider-auth-model"
+						label={ __( 'Active authentication profile', 'melipayamak-otp' ) }
+						value={ settings.credentials.auth_model }
+						options={ [
+							{ value: 'unconfigured', label: __( 'Not configured', 'melipayamak-otp' ) },
+							{ value: 'legacy_webservice', label: __( 'Legacy WebService', 'melipayamak-otp' ) },
+							{ value: 'console_rest_auth_token', label: __( 'Console REST Auth Token', 'melipayamak-otp' ) },
+						] }
+						description={ __( 'MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile.', 'melipayamak-otp' ) }
+						onChange={ updateAuthModel }
+					/>
 					<TabPanel
 						className="otp-tab-panel"
 						activeClass="active-tab"
-						onSelect={ ( tabName ) =>
-							onChange( {
-								...settings,
-								credentials: {
-									...settings.credentials,
-									auth_model: tabName === 'legacy-webservice' ? 'legacy_webservice' : 'console_rest_auth_token',
-								},
-							} )
-						}
 						tabs={ [
 							{
 								name: 'legacy-webservice',
@@ -472,6 +495,11 @@ export function SectionPanels( {
 					) }
 				</SettingsCard>
 				<SettingsCard title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }>
+					{ settings.credentials.auth_model !== 'legacy_webservice' && (
+						<p className="otp-app__notice" role="status">
+							{ __( 'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.', 'melipayamak-otp' ) }
+						</p>
+					) }
 					<p className="otp-app__field-description">
 						{ __(
 							'Choose how the MeliPayamak WebService should deliver authentication codes. Delivery remains unavailable until the matching transport implementation is installed.',
@@ -529,19 +557,27 @@ export function SectionPanels( {
 									{ variable.type === 'otp' ? (
 										<TextControl
 										id={ `provider-pattern-variable-${ index }` }
-											label={ `Variable ${ index + 1 } — ${ __( 'Generated OTP', 'melipayamak-otp' ) }` }
+											label={ sprintf( __( 'Variable %1$d — Generated OTP', 'melipayamak-otp' ), index + 1 ) }
 											value={ __( 'Generated authentication code', 'melipayamak-otp' ) }
 											disabled
 										/>
 									) : (
 										<TextControl
 										id={ `provider-pattern-variable-${ index }` }
-											label={ `Variable ${ index + 1 } — ${ __( 'Fixed text', 'melipayamak-otp' ) }` }
+											label={ sprintf( __( 'Variable %1$d — Fixed text', 'melipayamak-otp' ), index + 1 ) }
 											value={ variable.value }
 											error={ getFieldError( fieldErrors, `provider.pattern_variables.${ index }.value` ) }
 											onChange={ ( value ) => updateProvider( { pattern_variables: settings.provider.pattern_variables.map( ( item, itemIndex ) => itemIndex === index ? { ...item, value } : item ) } ) }
 										/>
 									) }
+									<div className="otp-app__field-actions">
+										<button className="button" type="button" disabled={ index === 0 } onClick={ () => movePatternVariable( index, -1 ) }>
+											{ __( 'Move up', 'melipayamak-otp' ) }
+										</button>
+										<button className="button" type="button" disabled={ index === settings.provider.pattern_variables.length - 1 } onClick={ () => movePatternVariable( index, 1 ) }>
+											{ __( 'Move down', 'melipayamak-otp' ) }
+										</button>
+									</div>
 									{ variable.type === 'text' && (
 										<button className="button" type="button" onClick={ () => updateProvider( { pattern_variables: settings.provider.pattern_variables.filter( ( _, itemIndex ) => itemIndex !== index ) } ) }>
 											{ __( 'Remove variable', 'melipayamak-otp' ) }
