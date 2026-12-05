@@ -361,7 +361,7 @@ final class SettingsTest extends TestCase {
 
 		$this->assertSame( 'pattern', $result['provider']['delivery_method'] );
 		$this->assertSame( 12345, $result['provider']['pattern_body_id'] );
-		$this->assertSame( 'base_number2', $result['provider']['pattern_variant'] );
+		$this->assertSame( 'base_number', $result['provider']['pattern_variant'] );
 		$this->assertSame( array( 'Store', '' ), array_column( $result['provider']['pattern_variables'], 'value' ) );
 	}
 
@@ -386,23 +386,23 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'provider.pattern_variables', $error->get_error_data()['field'] );
 	}
 
-	public function test_pattern_methods_reject_semicolons_inside_fixed_values(): void {
+	public function test_standard_pattern_method_preserves_semicolons_inside_array_values(): void {
 		$settings = new Settings();
 		$settings->activate();
 
 		$submitted = Settings::defaults();
 		$submitted['provider']['delivery_method'] = 'pattern';
 		$submitted['provider']['pattern_body_id'] = 12345;
-		$submitted['provider']['pattern_variant'] = 'base_number2';
+		$submitted['provider']['pattern_variant'] = 'base_number4';
 		$submitted['provider']['pattern_variables'] = array(
-			array( 'type' => 'text', 'value' => 'Store;wrong-boundary' ),
+			array( 'type' => 'text', 'value' => 'Store;reference' ),
 			array( 'type' => 'otp', 'value' => '' ),
 		);
 
-		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
 
-		$this->assertInstanceOf( WP_Error::class, $error );
-		$this->assertSame( 'provider.pattern_variables.0.value', $error->get_error_data()['field'] );
+		$this->assertSame( 'base_number', $result['provider']['pattern_variant'] );
+		$this->assertSame( 'Store;reference', $result['provider']['pattern_variables'][0]['value'] );
 	}
 
 	public function test_template_and_branding_settings_are_allowlisted_and_persisted(): void {
