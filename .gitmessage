@@ -1,0 +1,10 @@
+<type>(<scope>): <imperative summary>
+
+# Why is this change needed?
+# What changed?
+# What validation was performed?
+#
+# Types: feat, fix, refactor, test, docs, style, perf, build, ci, chore, revert
+# Keep the subject concise, lowercase after the colon, imperative, and without a period.
+# Do not include credentials, OTP values, phone numbers, or customer data.
+# See .github/COMMIT_CONVENTION.md for the repository convention.
