@@ -533,7 +533,10 @@ export function validateSettings(
 				'Pattern text variables cannot be empty.',
 				'melipayamak-otp'
 			);
-		} else if ( variable.type === 'text' && variable.value.includes( ';' ) ) {
+		} else if (
+			variable.type === 'text' &&
+			variable.value.includes( ';' )
+		) {
 			errors[ `provider.pattern_variables.${ index }.value` ] = __(
 				'Pattern text variables cannot contain semicolons.',
 				'melipayamak-otp'
