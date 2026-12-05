@@ -235,6 +235,14 @@ try {
 		'-lc',
 		'id; ps -o user,group,comm -C apache2 || true',
 	] );
+	console.log( '\\n[wp-env] Inspecting Apache document root and WordPress entry files.' );
+	await wpEnv( [
+		'run',
+		'wordpress',
+		'sh',
+		'-lc',
+		`grep -R "DocumentRoot\\|DirectoryIndex" /etc/apache2/sites-enabled /etc/apache2/sites-available /etc/apache2/mods-enabled/dir.conf 2>/dev/null || true; for file in /var/www/html/index.php /var/www/html/index.html /var/www/html/wp-blog-header.php /var/www/html/wp-load.php /var/www/html/wp-config.php /var/www/html/wp-content/plugins/${ pluginSlug }/otp-plugin.php; do if [ -e "$file" ]; then ls -l "$file"; else echo "MISSING $file"; fi; done`,
+	] );
 	console.log( '\n[wp-env] Running isolated unit and real WordPress integration tests.' );
 	await pluginCommand( 'composer', [ 'phpunit' ] );
 
@@ -319,6 +327,9 @@ try {
 			fixtureContent.slice( -1600 )
 		);
 	}
+	console.log( '\\n[wp-env] Probing the real Apache frontend from inside the web-server container.' );
+	const httpProbePhp = `$body = file_get_contents( "http://127.0.0.1/?page_id=${ fixtureId }" ); foreach ( $http_response_header as $header ) { echo $header . "\\\\n"; } echo substr( (string) $body, 0, 1800 );`;
+	await wpEnv( [ 'run', 'wordpress', 'php', '-r', httpProbePhp ], { capture: true } );
 	const port = process.env.WP_ENV_PORT ?? '8888';
 	const baseUrl = process.env.WP_BASE_URL ?? `http://localhost:${ port }`;
 
