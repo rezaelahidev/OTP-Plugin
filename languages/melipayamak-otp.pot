@@ -1493,3 +1493,75 @@ msgstr ""
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Template and branding"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Show logo by default"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Used as the site-wide default. A block or shortcode can override visibility for its own instance."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Choose a local Media Library image. A per-instance logo ID overrides this site-wide image."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Default logo image"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Show copyright by default"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Default copyright text"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Default colors"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Default layout and typography"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width."
+msgstr ""
+
+#: includes/Admin/Settings.php
+msgid "Enter an empty value or a valid three- or six-digit hexadecimal color."
+msgstr ""
+
+#: includes/Admin/Settings.php
+msgid "This value must be an integer."
+msgstr ""
+
+#: includes/Admin/Settings.php
+msgid "This value is outside the supported presentation range."
+msgstr ""
+
+#: includes/Admin/Settings.php
+msgid "Choose left, center, or right alignment."
+msgstr ""
+
+#: includes/Admin/Settings.php
+msgid "Choose an allowed legacy form style."
+msgstr ""
