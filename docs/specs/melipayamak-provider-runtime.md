@@ -47,7 +47,7 @@ Official references:
 
 ## Transport boundary and rollout
 
-`MeliPayamakOtpTransport` is injectable and defines separate direct and pattern operations. Both operations must use fixed provider endpoints, HTTPS, TLS peer and hostname verification, bounded timeouts, and response normalization. Credentials and OTP values must never be logged. A delivery timeout must not trigger an automatic retry because the provider may already have accepted the message.
+`MeliPayamakOtpTransport` is injectable and defines separate direct and pattern operations. Both operations must use fixed provider endpoints, HTTPS, TLS peer and hostname verification, bounded timeouts, and response normalization. Credentials and OTP values must never be logged. A valid provider `ReturnValue`/receipt ID is retained only as request-scoped internal metadata by the gateway; it is not exposed in REST responses or logs and does not prove handset delivery. A delivery timeout must not trigger an automatic retry because the provider may already have accepted the message.
 
 The provider's official PHP REST client uses the HTTPS base `https://rest.payamak-panel.com/api/SendSMS/` for ordinary REST operations and implements `sendByBaseNumber` through `BaseServiceNumber`. The provider's PHP client source therefore supports using the HTTPS REST operation for pattern delivery rather than the HTTP-only SOAP endpoint shown in the pattern page's SOAP examples. The direct OTP page independently provides an HTTPS `SendOtp` REST example. The adapter uses only these fixed HTTPS REST endpoints and never falls back to SOAP or plaintext HTTP.
 
