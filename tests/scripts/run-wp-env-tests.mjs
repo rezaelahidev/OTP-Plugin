@@ -296,6 +296,19 @@ try {
 	process.exitCode = 1;
 } finally {
 	if ( environmentMayBeRunning ) {
+		try {
+			console.log( '\\n[wp-env] Collecting WordPress runtime diagnostics before shutdown.' );
+			await wpEnv( [
+				'run',
+				'wordpress',
+				'sh',
+				'-lc',
+				'for file in /var/www/html/wp-content/debug.log /var/log/apache2/error.log; do if [ -f "$file" ]; then echo "--- $file ---"; tail -n 100 "$file"; fi; done',
+			] );
+		} catch ( error ) {
+			console.error( 'Could not collect WordPress runtime diagnostics:', error );
+		}
+
 		if ( fixtureId ) {
 			try {
 				console.log( '\n[wp-env] Removing the temporary frontend fixture.' );
