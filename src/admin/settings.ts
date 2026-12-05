@@ -389,18 +389,6 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		settings.provider.pattern_variables.length >= 1 &&
 		settings.provider.pattern_variables.length <= 10 &&
 		settings.provider.pattern_variables.every( ( variable ) => isRecord( variable ) && ( variable.type === 'otp' || variable.type === 'text' ) && isString( variable.value ) ) &&
-		isRecord( settings.provider ) &&
-		typeof settings.provider.delivery_method === 'string' &&
-		[ 'unconfigured', 'direct_otp', 'pattern' ].includes( settings.provider.delivery_method ) &&
-		isNumber( settings.provider.pattern_body_id ) &&
-		Number.isInteger( settings.provider.pattern_body_id ) &&
-		settings.provider.pattern_body_id >= 0 &&
-		typeof settings.provider.pattern_variant === 'string' &&
-		[ 'base_number', 'base_number2', 'base_number3', 'base_number4' ].includes( settings.provider.pattern_variant ) &&
-		Array.isArray( settings.provider.pattern_variables ) &&
-		settings.provider.pattern_variables.length >= 1 &&
-		settings.provider.pattern_variables.length <= 10 &&
-		settings.provider.pattern_variables.every( ( variable ) => isRecord( variable ) && ( variable.type === 'otp' || variable.type === 'text' ) && isString( variable.value ) ) &&
 		isRecord( settings.login_register ) &&
 		isString( settings.login_register.template_id ) &&
 		[ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
