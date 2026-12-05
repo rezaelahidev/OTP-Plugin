@@ -93,7 +93,12 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 		if ( is_wp_error( $result ) ) {
 			$error_code = $result->get_error_code();
-			if ( in_array( $error_code, array( 'melipayamak_transport_failed', 'melipayamak_http_failed', 'melipayamak_response_invalid' ), true ) ) {
+			$indeterminate_errors = array(
+				'melipayamak_transport_failed',
+				'melipayamak_http_failed',
+				'melipayamak_response_invalid',
+			);
+			if ( in_array( $error_code, $indeterminate_errors, true ) ) {
 				return OtpDeliveryResult::indeterminate( $error_code );
 			}
 
