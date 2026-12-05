@@ -13,6 +13,7 @@ use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakOtpTransport;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
+use Melipayamak\Otp\Provider\MeliPayamakTransportResult;
 use PHPUnit\Framework\TestCase;
 use WP_Error;
 
@@ -120,6 +121,20 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertSame( '50004001', $transport->configuration->sender() );
 	}
 
+	public function test_gateway_keeps_provider_receipt_as_internal_metadata_only(): void {
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->valid_direct_settings() );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$gateway = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			new MeliPayamakReceiptTransportFixture(),
+			new MeliPayamakRecipientFormatter()
+		);
+
+		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
+		$this->assertSame( '5084123456789012345', $gateway->last_receipt_id() );
+	}
+
 	public function test_gateway_rejects_non_iranian_recipient_formats_without_calling_transport(): void {
 		$settings = $this->valid_direct_settings();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
@@ -202,5 +217,15 @@ final class MeliPayamakProviderTransportFixture implements MeliPayamakOtpTranspo
 		$this->variables     = $ordered_variables;
 		$this->configuration = $configuration;
 		return true;
+	}
+}
+
+final class MeliPayamakReceiptTransportFixture implements MeliPayamakOtpTransport {
+	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
+		return new MeliPayamakTransportResult( '5084123456789012345' );
+	}
+
+	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
+		return new MeliPayamakTransportResult( '5084123456789012345' );
 	}
 }
