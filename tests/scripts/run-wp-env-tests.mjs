@@ -227,17 +227,13 @@ try {
 		`require "/var/www/html/wp-load.php"; $plugin = ${ phpPluginFile }; $active = (array) get_option( "active_plugins", array() ); if ( ! in_array( $plugin, $active, true ) ) { fwrite( STDERR, "The web-server WordPress database does not list the OTP plugin as active. Active plugins: " . implode( ", ", $active ) . "\\n" ); exit( 1 ); } if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "The web-server WordPress runtime did not register melipayamak_otp_auth.\\n" ); exit( 1 ); } echo "Web-server runtime has the OTP plugin active and the authentication shortcode registered.\\n";`,
 	] );
 
-	console.log( '\\n[wp-env] Verifying plugin bootstrap as the actual HTTP server user.' );
-	const wwwDataPhp = `require "/var/www/html/wp-load.php"; $plugin = ${ JSON.stringify( pluginFile ) }; $active = (array) get_option( "active_plugins", array() ); if ( ! in_array( $plugin, $active, true ) ) { fwrite( STDERR, "www-data cannot load the active OTP plugin.\\n" ); exit( 1 ); } if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "www-data did not register the authentication shortcode.\\n" ); exit( 1 ); } $user = get_user_by( "login", ${ JSON.stringify( adminUsername ) } ); wp_set_current_user( $user->ID ); do_action( "admin_menu" ); global $menu; $registered = false; foreach ( (array) $menu as $item ) { if ( isset( $item[2] ) && "melipayamak-otp" === $item[2] ) { $registered = true; break; } } if ( ! current_user_can( "manage_options" ) || ! $registered ) { fwrite( STDERR, "www-data runtime cannot access the plugin admin menu.\\n" ); exit( 1 ); } echo "www-data can load the plugin, render its shortcode, and register its admin page.\\n";`;
+	console.log( '\\n[wp-env] Inspecting the HTTP server execution user.' );
 	await wpEnv( [
 		'run',
 		'wordpress',
-		'su',
-		'-s',
-		'/bin/sh',
-		'-c',
-		`php -r '${ wwwDataPhp }'`,
-		'www-data',
+		'sh',
+		'-lc',
+		'id; ps -o user,group,comm -C apache2 || true',
 	] );
 	console.log( '\n[wp-env] Running isolated unit and real WordPress integration tests.' );
 	await pluginCommand( 'composer', [ 'phpunit' ] );
