@@ -787,9 +787,8 @@ final class Settings {
 			return $this->invalid_setting( 'provider.pattern_body_id', __( 'Pattern body ID must be a positive integer.', 'melipayamak-otp' ) );
 		}
 
-		if ( ! is_string( $provider['pattern_variant'] ) || ! in_array( $provider['pattern_variant'], array( 'base_number', 'base_number2', 'base_number3', 'base_number4' ), true ) ) {
-			return $this->invalid_setting( 'provider.pattern_variant', __( 'Choose a supported approved-pattern method.', 'melipayamak-otp' ) );
-		}
+		// Keep the legacy field in the settings schema for backward compatibility.
+		// Runtime delivery always uses the standardized array-based REST operation.
 
 		$variables = $provider['pattern_variables'];
 		if ( ! is_array( $variables ) || ! $this->is_list( $variables ) || count( $variables ) < 1 || count( $variables ) > 10 ) {
@@ -822,9 +821,6 @@ final class Settings {
 			if ( is_wp_error( $value ) || '' === trim( $value ) ) {
 				return is_wp_error( $value ) ? $value : $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' ) );
 			}
-			if ( 'base_number' !== $provider['pattern_variant'] && false !== strpos( $value, ';' ) ) {
-				return $this->invalid_setting( $field . '.value', __( 'This pattern method uses semicolons as variable separators; remove semicolons from fixed values.', 'melipayamak-otp' ) );
-			}
 			$normalized_variables[] = array( 'type' => 'text', 'value' => $value );
 		}
 
@@ -838,7 +834,7 @@ final class Settings {
 		return array(
 			'delivery_method'   => $provider['delivery_method'],
 			'pattern_body_id'   => $provider['pattern_body_id'],
-			'pattern_variant'   => $provider['pattern_variant'],
+			'pattern_variant'   => 'base_number',
 			'pattern_variables' => $normalized_variables,
 		);
 	}
