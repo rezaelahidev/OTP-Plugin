@@ -93,21 +93,22 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			return $this->delivery_error();
 		}
 
-		$payload = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-		if ( ! is_array( $payload ) ) {
-			return $this->delivery_error();
-		}
+		$raw_payload = trim( (string) wp_remote_retrieve_body( $response ) );
+		$payload     = json_decode( $raw_payload, true );
+		$value       = is_array( $payload )
+			? ( $payload['ReturnValue'] ?? $payload['returnValue'] ?? $payload['Value'] ?? $payload['value'] ?? null )
+			: $raw_payload;
+		$ret_status  = is_array( $payload ) ? ( $payload['RetStatus'] ?? $payload['retStatus'] ?? null ) : null;
+		$receipt     = is_string( $value ) || is_int( $value ) || is_float( $value )
+			? trim( (string) $value )
+			: '';
 
-		$value       = $payload['Value'] ?? $payload['value'] ?? null;
-		$ret_status  = $payload['RetStatus'] ?? $payload['retStatus'] ?? null;
-		$has_receipt = is_string( $value ) || is_int( $value ) || is_float( $value );
-		$receipt     = $has_receipt ? trim( (string) $value ) : '';
-
-		if ( '' === $receipt || ! ctype_digit( $receipt ) || ( null !== $ret_status && 1 !== (int) $ret_status ) ) {
-			return $this->delivery_error();
-		}
-
-		if ( $pattern && strlen( $receipt ) <= 15 ) {
+		// Provider documentation defines a successful receipt as a unique ID
+		// longer than 15 digits; short numeric values are documented error codes.
+		if (
+			1 !== preg_match( '/^[0-9]{16,}$/D', $receipt ) ||
+			( null !== $ret_status && 1 !== (int) $ret_status )
+		) {
 			return $this->delivery_error();
 		}
 
