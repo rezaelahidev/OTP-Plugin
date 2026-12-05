@@ -11,8 +11,6 @@ namespace Melipayamak\Otp\Authentication;
 
 use WP_Error;
 
-
-
 /**
  * Adapter contract implemented by a separately authorized delivery provider.
  */
