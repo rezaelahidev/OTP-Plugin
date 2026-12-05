@@ -32,7 +32,7 @@ interface MeliPayamakOtpTransport {
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
 	 * @param string                           $destination Provider-compatible recipient.
 	 * @param array                            $ordered_variables Variables in approved pattern order.
-	 * @return true|WP_Error Delivery result.
+	 * @return true|MeliPayamakTransportResult|WP_Error Delivery result.
 	 */
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables );
 }
