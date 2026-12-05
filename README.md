@@ -23,7 +23,7 @@ Official REST contracts: [Direct OTP](https://docs.melipayamak.com/webservice-re
 
 ## Provider data storage
 
-MeliPayamak delivery settings and Legacy WebService credentials reuse the existing non-autoloaded `melipayamak_otp_settings` WordPress option. OTP challenges and canonical phone identities continue to use their existing dedicated tables. Provider send-record IDs are request-scoped metadata and are not persisted.
+MeliPayamak delivery settings and Legacy WebService credentials reuse the existing non-autoloaded `melipayamak_otp_settings` WordPress option. OTP challenges and canonical phone identities continue to use their existing dedicated tables. Provider receipt IDs are stored only in the existing challenge row as internal metadata and are never exposed to users.
 
 M14 does not add a database table: synchronous delivery does not require a durable provider queue, send-history store, or receipt ledger. A future requirement for delivery history, asynchronous dispatch, delivery-report polling, or audit retention must be separately specified with privacy, retention, access-control, indexing, multisite, and uninstall behavior before introducing a table.
 
