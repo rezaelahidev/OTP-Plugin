@@ -176,7 +176,7 @@ try {
 		.split( /\r?\n/ )
 		.map( ( line ) => line.trim() )
 		.find( ( line ) => /^[a-z0-9][a-z0-9-]*$/i.test( line ) );
-	console.log( \`[wp-env] Active WordPress theme: \${ activeThemeName ?? '(none)' }\` );
+	console.log( '[wp-env] Active WordPress theme: ' + ( activeThemeName ?? '(none)' ) );
 	if ( ! activeThemeName ) {
 		const availableThemes = await wpEnv(
 			[ 'run', 'cli', 'wp', 'theme', 'list', '--field=name' ],
