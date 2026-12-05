@@ -61,9 +61,9 @@ Use the task's checklist names as the source for coverage. A blank optional valu
 |---|---|
 | Dashboard | Non-editable connection state explains that saved credentials remain unverified and integration is inactive. Account lines, SMS counters, and credit/entitlement values show an unavailable/not connected state; no fabricated live metrics. |
 | General | Store SendVoiceLogic and SmartSMSLogic choices, sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
-| Login/Register | Template ID and line number; disabled-by-default custom login-path toggle and path field; default registration role selected from installed non-administrator roles; failed-attempt limit and temporary-lockout duration; stored-only fallback toggles for Bale Bot and Voice OTP. |
+| Login/Register | Line number; disabled-by-default custom login-path toggle and path field; default registration role selected from installed non-administrator roles; failed-attempt limit and temporary-lockout duration; stored-only fallback toggles for Bale Bot and Voice OTP. The site-wide authentication template is configured in Styles. |
 | OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode (specific line, service/shared line, smart with three backup-line inputs, or voice), and conditional sender/line inputs. All values are configuration only. |
-| Styles | Show/hide logo and Melipayamak copyright toggles; style selector with Standard, Compact, and Minimal. These are stored choices; runtime login forms are not changed in this milestone. |
+| Styles | Site-wide authentication template; logo visibility and Media Library attachment; copyright visibility and text; background, text, accent, and border colors; border radius, form width, field spacing, base font size, and alignment. These values are applied by the shared frontend renderer as defaults; explicit block/shortcode values take precedence. |
 | WooCommerce Compatibility | Stored toggles for checkout-system change, billing-phone metadata compatibility, and login-before-checkout. No WooCommerce hooks or behavior are activated. |
 | Logs | Stored opt-in setting for future error reporting. No new logging, retention, or remote reporting is enabled. |
 | Test | Recipient and message inputs with a disabled send control and an explanation that provider credentials/integration and separate live-message approval are required. No API call is made. |
@@ -80,7 +80,7 @@ Use the task's checklist names as the source for coverage. A blank optional valu
 - Registration role: `subscriber` when available; the administrator role is never offered as an automatic registration role.
 - Sender mode: unconfigured; line numbers, template ID, URLs, and custom-field list: empty.
 - Runtime-affecting toggles, WooCommerce toggles, fallback methods, webhook, and error reporting: off.
-- Logo and provider copyright display preferences: on; form style: Standard.
+- Logo and provider copyright display preferences: on; site-wide template: Basic; colors: inherit template colors; border radius: `-1` (template default); content width: `0` (template width); spacing: `16` px; font size: `16` px; alignment: center.
 
 ### Persisted option shape
 
@@ -124,7 +124,18 @@ The option is versioned and has one owner. Test-tab recipient/message fields are
   },
   "styles": {
     "logo_enabled": true,
+    "logo_attachment_id": 0,
     "copyright_enabled": true,
+    "copyright_text": "قدرت‌گرفته از ملی پیامک",
+    "background_color": "",
+    "text_color": "",
+    "accent_color": "",
+    "border_color": "",
+    "border_radius": -1,
+    "content_width": 0,
+    "spacing": 16,
+    "font_size": 16,
+    "alignment": "center",
     "variation": "standard"
   },
   "woocommerce": {
@@ -155,7 +166,7 @@ This is the internal persisted shape. The localized and REST response DTO replac
 - Localize redacted `settings`, `saveUrl`, the WordPress REST `nonce`, the credential transport allowance, and safe role/page options inside a nested `bootstrap` object on `window.melipayamakOtpAdmin`. Nesting preserves JSON booleans through WordPress script localization. The React app uses that initial snapshot and sends the complete normalized settings object plus explicit credential updates/clear flags as the JSON body to the local authenticated save endpoint.
 - Register `POST /wp-json/melipayamak-otp/v1/settings` with a `permission_callback` that checks `manage_options`; require WordPress cookie authentication and the `X-WP-Nonce` REST nonce header.
 - Return the normalized persisted settings object directly on success. Return field-specific REST errors on invalid input; do not partially update the stored option.
-- Validate the complete submitted settings object against allowlisted keys, types, enums, ranges, and collection limits before updating the option. Reject invalid input with field-specific errors; do not silently coerce invalid requests into success.
+- Validate the complete submitted settings object against allowlisted keys, types, enums, ranges, and collection limits before updating the option. Reject invalid input with field-specific errors; do not silently coerce invalid requests into success. Presentation colors accept empty or 3/6-digit hex values; border radius accepts `-1` or 0–40; width accepts `0` or 280–1000; spacing accepts 8–48; font size accepts 12–24; alignment is left/center/right. The legacy `styles.variation` key remains accepted for existing saved settings but is not exposed or used by the frontend.
 - Sanitize text and URLs for their intended use. Restrict page destinations to local WordPress pages. Validate custom field keys, reject duplicates/reserved keys, validate select choices, and bound repeatable collections.
 - A failed load/save is visible, does not clear dirty edits, and does not display a success-shaped fallback.
 - Compare normalized draft and persisted settings so the save button is disabled only when values are genuinely unchanged (or a save is in progress).
