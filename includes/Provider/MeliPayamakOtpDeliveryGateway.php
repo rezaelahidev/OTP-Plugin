@@ -17,6 +17,13 @@ use WP_Error;
  */
 final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
+	/**
+	 * Creates the provider delivery gateway.
+	 *
+	 * @param MeliPayamakProviderConfiguration $configuration Validated provider configuration.
+	 * @param MeliPayamakOtpTransport          $transport Provider transport implementation.
+	 * @param MeliPayamakRecipientFormatter    $recipient_formatter Formats canonical destinations.
+	 */
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
 		private MeliPayamakOtpTransport $transport,
@@ -37,11 +44,19 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		}
 
 		if ( 'direct_otp' === $this->configuration->mode() ) {
-			return $this->transport->send_direct_otp( $this->configuration, $destination, $code );
+			return $this->transport->send_direct_otp(
+				$this->configuration,
+				$destination,
+				$code
+			);
 		}
 
 		if ( 'pattern' !== $this->configuration->mode() ) {
-			return new WP_Error( 'melipayamak_delivery_mode_invalid', __( 'MeliPayamak delivery is not configured.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+			return new WP_Error(
+				'melipayamak_delivery_mode_invalid',
+				__( 'MeliPayamak delivery is not configured.', 'melipayamak-otp' ),
+				array( 'status' => 503 )
+			);
 		}
 
 		$variables = array();
@@ -49,6 +64,10 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 			$variables[] = 'otp' === $variable['type'] ? $code : $variable['value'];
 		}
 
-		return $this->transport->send_pattern( $this->configuration, $destination, $variables );
+		return $this->transport->send_pattern(
+			$this->configuration,
+			$destination,
+			$variables
+		);
 	}
 }
