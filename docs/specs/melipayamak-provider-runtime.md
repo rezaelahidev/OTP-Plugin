@@ -22,9 +22,9 @@ The authentication layer stores canonical E.164 phone identities. The official d
 
 ### Direct OTP
 
-The direct method is `SendOtp`. The official REST example uses the fixed endpoint:
+The direct method is `SendOTP`. The official REST example uses the fixed endpoint:
 
-`https://rest.payamak-panel.com/api/SendSMS/SendOtp`
+`https://rest.payamak-panel.com/api/SendSMS/SendOTP`
 
 It requires `username`, `password`, `to`, `from`, and `code`. The official REST example sends a JSON request body with `Content-Type: application/json; charset=utf-8`; `code` is represented as a string in the documented parameter schema. The message text is fixed by the provider, so this method does not accept a custom OTP message template. The configured OTP sender line is mandatory for this mode. Since the provider accepts the code as an integer, generated OTPs do not begin with zero.
 
@@ -32,7 +32,7 @@ Official source of truth: https://docs.melipayamak.com/webservice-rest/rest-send
 
 ### Approved pattern
 
-Pattern delivery requires an approved `pattern_body_id` and ordered variables. The adapter standardizes on `SendByBaseNumber2` semantics (`base_number2`) through the provider's REST `BaseServiceNumber` operation. Unlike `SendOtp`, the documented pattern methods do not accept a sender-line parameter; the provider's shared service line is used. A sender line is therefore not required by this configuration mode.
+Pattern delivery requires an approved `pattern_body_id` and ordered variables. The adapter standardizes on `SendByBaseNumber2` semantics (`base_number2`) through the provider's REST `BaseServiceNumber` operation. Unlike `SendOTP`, the documented pattern methods do not accept a sender-line parameter; the provider's shared service line is used. A sender line is therefore not required by this configuration mode.
 
 The REST `BaseServiceNumber` operation accepts `text` as a string, `to` as one recipient, and integer `bodyId` as a separate field. The official REST example sends JSON with `Content-Type: application/json; charset=utf-8`. M14 standardizes ordered variables as a semicolon-delimited `text` string; this is the single supported pattern serialization and is not an administrator-selectable method variant. Existing stored `pattern_variant` values are ignored by the runtime adapter for backward compatibility. Fixed text variables must not contain semicolons because semicolons delimit the ordered values.
 
@@ -44,7 +44,7 @@ Official source of truth: https://docs.melipayamak.com/webservice-rest/rest-shar
 
 `MeliPayamakOtpTransport` is injectable and defines separate direct and pattern operations. Both operations must use fixed provider endpoints, HTTPS, TLS peer and hostname verification, bounded timeouts, JSON request bodies (`application/json; charset=utf-8`), and response normalization. A successful response must be a JSON object containing `RetStatus: 1` and a non-empty numeric `Value`; missing fields, malformed JSON, or any other `RetStatus` must fail closed. For `BaseServiceNumber`, the documented record ID must contain more than 15 digits. Do not accept raw numeric response bodies, `ReturnValue`-only envelopes, or a receipt-shaped `Value` without `RetStatus`. Credentials and OTP values must never be logged. The documented provider `Value` receipt ID is retained only as request-scoped internal metadata by the gateway; it is not exposed in REST responses or logs and does not prove handset delivery. A delivery timeout must not trigger an automatic retry because the provider may already have accepted the message.
 
-The two official REST reference pages define the production endpoints and request fields for `SendOtp` and `BaseServiceNumber`. The adapter uses only these fixed HTTPS REST endpoints and never falls back to SOAP or plaintext HTTP.
+The two official REST reference pages define the production endpoints and request fields for `SendOTP` and `BaseServiceNumber`. The adapter uses only these fixed HTTPS REST endpoints and never falls back to SOAP or plaintext HTTP.
 
 Do not copy the insecure TLS options shown in some provider documentation examples. Keep TLS peer and hostname verification enabled. Never blindly retry a send operation: a timeout can occur after the provider has accepted the message.
 
