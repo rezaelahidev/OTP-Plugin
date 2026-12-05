@@ -1780,3 +1780,6 @@ msgstr "ارسال رمز یک‌بارمصرف با الگوی ملی پیام�
 
 msgid "MeliPayamak delivery is not configured."
 msgstr "تنظیمات ارسال ملی پیامک کامل نیست."
+
+msgid "MeliPayamak WebService currently supports Iranian mobile numbers only."
+msgstr "وب‌سرویس ملی پیامک در حال حاضر فقط از شماره‌های موبایل ایران پشتیبانی می‌کند."
