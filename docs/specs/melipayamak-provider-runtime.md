@@ -62,3 +62,31 @@ The public login and registration forms call the existing `/auth/otp/request` en
 The administrator test panel uses a separate capability- and nonce-protected test action. It accepts a recipient only, generates a short-lived synthetic OTP server-side, and sends through the same configured provider gateway. It must not accept arbitrary message text because the direct OTP operation controls its own message template. The test action must return a generic result and must not expose credentials or raw provider responses.
 
 The test action is an explicit administrator-triggered live SMS operation. It must be rate-limited and must not run during page load, settings save, or automated tests.
+
+## Persistence and database decision
+
+Provider configuration reuses the existing non-autoloaded `melipayamak_otp_settings` WordPress option and its credential-redaction rules. OTP challenges continue to use the existing authentication challenge table; canonical phone identities continue to use the existing phone-identity table. Provider receipt IDs are request-scoped metadata only and are not persisted.
+
+**M14 does not require a new database table.** Do not add a provider log, delivery, queue, or receipt table merely to support synchronous OTP transport. Reconsider a dedicated table only if a separately approved requirement introduces durable delivery history, asynchronous dispatch/retries, delivery-report polling, reconciliation, or retention/audit queries. Such a future schema must define data minimization, retention, access control, indexing, multisite scope, and uninstall behavior before implementation.
+
+## Implementation lessons and future-agent handoff
+
+1. Treat the two linked REST reference pages as the contract for endpoint names, parameter names/types, JSON request encoding, and the RetStatus/Value response envelope. Do not copy SOAP examples or form-encoding assumptions into the REST adapter.
+2. A numeric HTTP 200 response is not proof of acceptance. Require a valid JSON object, RetStatus exactly equal to 1, and a valid Value; reject malformed, scalar, incomplete, and unknown response shapes. Keep method-aware provider error mapping separate from the public error message.
+3. Keep the delivery adapter stateless. Authentication owns OTP generation, hashing, challenge persistence, expiry, attempt limits, throttling, and failed-send cleanup. The provider adapter transports the already-generated code only.
+4. Keep credential profiles distinct. This integration accepts only the Legacy WebService profile; the Console REST Auth Token must never be substituted for the Legacy WebService credential.
+5. Keep the endpoint fixed, use HTTPS and verified TLS, disable redirects, set a bounded timeout, and do not automatically retry an ambiguous timeout. The provider may already have accepted the message.
+6. Normalize the canonical Iranian E.164 identity at the provider boundary to the documented national mobile format. Reject unsupported country formats rather than guessing.
+7. Pattern values must preserve the approved order and exactly one generated-OTP slot. Keep fixed values delimiter-safe. Do not expose a pattern method-variant selector when the implementation intentionally standardizes on the REST BaseServiceNumber operation.
+8. Tests must intercept the WordPress HTTP API and assert the exact endpoint, JSON content type, decoded JSON parameters, response envelope, error mapping, TLS options, and absence of live network traffic. Never use real credentials or send SMS in CI.
+9. When behavior changes, update this runtime specification, the authentication/settings contract, README, Persian catalogs and extraction artifacts, plus focused tests. Re-run the full CI matrix and inspect the resulting run before marking the PR ready.
+
+### Future-agent completion checklist
+
+- [ ] Verify endpoint and request/response details against the two official REST pages before changing transport code.
+- [ ] Confirm MVC/Clean Architecture boundaries and reuse existing settings/challenge/identity persistence.
+- [ ] Add positive, negative, malformed-response, network-failure, and security-redaction tests for each implemented operation.
+- [ ] Verify the admin test action is capability- and nonce-protected, rate-limited, explicit, and never accepts arbitrary SMS text.
+- [ ] Update documentation and localization artifacts in the same change.
+- [ ] Validate PHP 8.3 and 8.4, JavaScript quality, localization quality, WordPress integration, and Playwright E2E checks.
+- [ ] Report exact commit, CI run, remaining risks, and whether any real SMS/network request occurred.
