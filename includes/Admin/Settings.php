@@ -422,6 +422,10 @@ final class Settings {
 			return $provider;
 		}
 
+		if ( 'direct_otp' === $provider['delivery_method'] && '' === trim( $otp['sender_line'] ) ) {
+			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for direct OTP delivery.', 'melipayamak-otp' ) );
+		}
+
 		$styles = $this->validate_group(
 			$settings['styles'],
 			array(
