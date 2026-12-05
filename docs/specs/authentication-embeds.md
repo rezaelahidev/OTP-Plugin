@@ -18,6 +18,24 @@ The plugin administration panel remains authoritative for authentication and sec
 
 The embed customization may override template selection, branding visibility and text, a per-instance logo, colors, radius, width, spacing, font size, and alignment. It may also hide registration for one instance, but it cannot enable registration when the site has disabled it.
 
+## Site-wide Styles defaults
+
+The plugin's admin **Styles** tab owns the presentation defaults consumed by the shared renderer. The site-wide authentication template is selected there (persisted in the existing `login_register.template_id` field for compatibility). Other site-wide presentation settings are stored under `styles`:
+
+| Admin setting | Renderer input | Embed override |
+|---|---|---|
+| Authentication template | `login_register.template_id` | `template` |
+| Show logo / default logo image | `styles.logo_enabled` / `styles.logo_attachment_id` | `logo_visibility` / `logo_id` |
+| Show copyright / default copyright text | `styles.copyright_enabled` / `styles.copyright_text` | `copyright_visibility` / `copyright_text` |
+| Background, text, accent, and border colors | Matching `styles.*_color` values | Matching color attributes |
+| Border radius and form width | `styles.border_radius` / `styles.content_width` | `border_radius` / `content_width` |
+| Field spacing and base font size | `styles.spacing` / `styles.font_size` | `spacing` / `font_size` |
+| Form alignment | `styles.alignment` | `alignment` |
+
+An empty site-wide color inherits the selected template's color. Border radius `-1` and content width `0` inherit template defaults. Supported site-wide ranges are radius 0–40 px, width 280–1000 px (or 0 for template width), spacing 8–48 px, and font size 12–24 px. Colors must be empty or valid three-/six-digit hexadecimal values. Alignment is left, center, or right. Per-instance values take precedence without mutating these site-wide defaults.
+
+The old `styles.variation` value is retained in the settings DTO and storage for backward compatibility only. It is not shown in the admin UI and has no effect on frontend output. The template selector is the only supported site-wide template control.
+
 ## Gutenberg React editor
 
 The block editor is implemented as a WordPress React component using `wp.element` and Gutenberg components. Inspector controls are split across the native **Settings** and **Styles** tabs.

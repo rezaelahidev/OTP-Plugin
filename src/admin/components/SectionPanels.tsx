@@ -540,60 +540,15 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Template and line', 'melipayamak-otp' ) }
-				>
-					<div className="otp-app__field-grid">
-						<SelectControl
-							id="template-id"
-							label={ __(
-								'Authentication template',
-								'melipayamak-otp'
-							) }
-							value={ settings.login_register.template_id }
-							options={ [
-								{
-									value: 'basic',
-									label: __( 'Basic', 'melipayamak-otp' ),
-								},
-								{
-									value: 'digikala',
-									label: __(
-										'Digikala-inspired',
-										'melipayamak-otp'
-									),
-								},
-								{
-									value: 'snapp',
-									label: __(
-										'Snapp-inspired',
-										'melipayamak-otp'
-									),
-								},
-								{
-									value: 'tapsi',
-									label: __(
-										'Tapsi-inspired',
-										'melipayamak-otp'
-									),
-								},
-							] }
-							onChange={ ( templateId ) =>
-								updateLogin( {
-									template_id:
-										templateId as OtpSettings[ 'login_register' ][ 'template_id' ],
-								} )
-							}
-						/>
-						<TextControl
-							id="login-line-number"
-							label={ __( 'Line number', 'melipayamak-otp' ) }
-							value={ settings.login_register.line_number }
-							onChange={ ( lineNumber ) =>
-								updateLogin( { line_number: lineNumber } )
-							}
-						/>
-					</div>
+				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }>
+					<TextControl
+						id="login-line-number"
+						label={ __( 'Line number', 'melipayamak-otp' ) }
+						value={ settings.login_register.line_number }
+						onChange={ ( lineNumber ) =>
+							updateLogin( { line_number: lineNumber } )
+						}
+					/>
 				</SettingsCard>
 				<SettingsCard title={ __( 'Login path', 'melipayamak-otp' ) }>
 					<ToggleControl
@@ -837,86 +792,275 @@ export function SectionPanels( {
 			</>
 		),
 		styles: (
-			<SettingsCard
-				title={ __( 'Login form appearance', 'melipayamak-otp' ) }
-			>
-				<ToggleControl
-					checked={ settings.styles.logo_enabled }
-					description={ __(
-						'Applied to the shared frontend authentication forms.',
+			<>
+				<SettingsCard
+					title={ __( 'Template and branding', 'melipayamak-otp' ) }
+				>
+					<SelectControl
+						id="authentication-template"
+						label={ __(
+							'Authentication template',
+							'melipayamak-otp'
+						) }
+						value={ settings.login_register.template_id }
+						options={ [
+							{
+								value: 'basic',
+								label: __( 'Basic', 'melipayamak-otp' ),
+							},
+							{
+								value: 'digikala',
+								label: __(
+									'Digikala-inspired',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'snapp',
+								label: __(
+									'Snapp-inspired',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'tapsi',
+								label: __(
+									'Tapsi-inspired',
+									'melipayamak-otp'
+								),
+							},
+						] }
+						onChange={ ( templateId ) =>
+							updateLogin( {
+								template_id:
+									templateId as OtpSettings[ 'login_register' ][ 'template_id' ],
+							} )
+						}
+					/>
+					<ToggleControl
+						checked={ settings.styles.logo_enabled }
+						description={ __(
+							'Used as the site-wide default. A block or shortcode can override visibility for its own instance.',
+							'melipayamak-otp'
+						) }
+						id="logo-enabled"
+						label={ __(
+							'Show logo by default',
+							'melipayamak-otp'
+						) }
+						onChange={ ( logoEnabled ) =>
+							updateStyles( { logo_enabled: logoEnabled } )
+						}
+					/>
+					<MediaPickerControl
+						attachmentId={ settings.styles.logo_attachment_id }
+						description={ __(
+							'Choose a local Media Library image. A per-instance logo ID overrides this site-wide image.',
+							'melipayamak-otp'
+						) }
+						id="logo-attachment"
+						label={ __( 'Default logo image', 'melipayamak-otp' ) }
+						onChange={ ( logoAttachmentId ) =>
+							updateStyles( {
+								logo_attachment_id: logoAttachmentId,
+							} )
+						}
+					/>
+					<ToggleControl
+						checked={ settings.styles.copyright_enabled }
+						description={ __(
+							'Used as the site-wide default. A block or shortcode can override visibility for its own instance.',
+							'melipayamak-otp'
+						) }
+						id="copyright-enabled"
+						label={ __(
+							'Show copyright by default',
+							'melipayamak-otp'
+						) }
+						onChange={ ( copyrightEnabled ) =>
+							updateStyles( {
+								copyright_enabled: copyrightEnabled,
+							} )
+						}
+					/>
+					<TextControl
+						id="copyright-text"
+						label={ __(
+							'Default copyright text',
+							'melipayamak-otp'
+						) }
+						value={ settings.styles.copyright_text }
+						description={ __(
+							'Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value.',
+							'melipayamak-otp'
+						) }
+						onChange={ ( copyrightText ) =>
+							updateStyles( { copyright_text: copyrightText } )
+						}
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __( 'Default colors', 'melipayamak-otp' ) }
+				>
+					<p className="otp-app__field-description">
+						{ __(
+							'Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults.',
+							'melipayamak-otp'
+						) }
+					</p>
+					<TextControl
+						id="style-background-color"
+						label={ __( 'Background color', 'melipayamak-otp' ) }
+						value={ settings.styles.background_color }
+						onChange={ ( backgroundColor ) =>
+							updateStyles( {
+								background_color: backgroundColor,
+							} )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.background_color'
+						) }
+					/>
+					<TextControl
+						id="style-text-color"
+						label={ __( 'Text color', 'melipayamak-otp' ) }
+						value={ settings.styles.text_color }
+						onChange={ ( textColor ) =>
+							updateStyles( { text_color: textColor } )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.text_color'
+						) }
+					/>
+					<TextControl
+						id="style-accent-color"
+						label={ __(
+							'Accent and button color',
+							'melipayamak-otp'
+						) }
+						value={ settings.styles.accent_color }
+						onChange={ ( accentColor ) =>
+							updateStyles( { accent_color: accentColor } )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.accent_color'
+						) }
+					/>
+					<TextControl
+						id="style-border-color"
+						label={ __(
+							'Field and border color',
+							'melipayamak-otp'
+						) }
+						value={ settings.styles.border_color }
+						onChange={ ( borderColor ) =>
+							updateStyles( { border_color: borderColor } )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.border_color'
+						) }
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __(
+						'Default layout and typography',
 						'melipayamak-otp'
 					) }
-					id="logo-enabled"
-					label={ __( 'Show logo', 'melipayamak-otp' ) }
-					onChange={ ( logoEnabled ) =>
-						updateStyles( { logo_enabled: logoEnabled } )
-					}
-				/>
-				<MediaPickerControl
-					attachmentId={ settings.styles.logo_attachment_id }
-					description={ __(
-						"Choose an image from this site's WordPress Media Library. The saved value is an attachment ID, not an arbitrary URL.",
-						'melipayamak-otp'
-					) }
-					id="logo-attachment"
-					label={ __( 'Logo image', 'melipayamak-otp' ) }
-					onChange={ ( logoAttachmentId ) =>
-						updateStyles( { logo_attachment_id: logoAttachmentId } )
-					}
-				/>
-				<ToggleControl
-					checked={ settings.styles.copyright_enabled }
-					description={ __(
-						'Applied to the shared frontend authentication forms.',
-						'melipayamak-otp'
-					) }
-					id="copyright-enabled"
-					label={ __(
-						'Show MeliPayamak copyright',
-						'melipayamak-otp'
-					) }
-					onChange={ ( copyrightEnabled ) =>
-						updateStyles( { copyright_enabled: copyrightEnabled } )
-					}
-				/>
-				<TextControl
-					id="copyright-text"
-					label={ __( 'Copyright text', 'melipayamak-otp' ) }
-					value={ settings.styles.copyright_text }
-					description={ __(
-						'Plain text only. HTML is not accepted.',
-						'melipayamak-otp'
-					) }
-					onChange={ ( copyrightText ) =>
-						updateStyles( { copyright_text: copyrightText } )
-					}
-				/>
-				<SelectControl
-					id="style-variation"
-					label={ __( 'Style variation', 'melipayamak-otp' ) }
-					options={ [
-						{
-							value: 'standard',
-							label: __( 'Standard', 'melipayamak-otp' ),
-						},
-						{
-							value: 'compact',
-							label: __( 'Compact', 'melipayamak-otp' ),
-						},
-						{
-							value: 'minimal',
-							label: __( 'Minimal', 'melipayamak-otp' ),
-						},
-					] }
-					value={ settings.styles.variation }
-					onChange={ ( variation ) =>
-						updateStyles( {
-							variation:
-								variation as OtpSettings[ 'styles' ][ 'variation' ],
-						} )
-					}
-				/>
-			</SettingsCard>
+				>
+					<NumberControl
+						id="style-border-radius"
+						label={ __( 'Border radius', 'melipayamak-otp' ) }
+						value={ settings.styles.border_radius }
+						min={ -1 }
+						max={ 40 }
+						unit="px"
+						description={ __(
+							'Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels.',
+							'melipayamak-otp'
+						) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.border_radius'
+						) }
+						onChange={ ( borderRadius ) =>
+							updateStyles( { border_radius: borderRadius } )
+						}
+					/>
+					<NumberControl
+						id="style-content-width"
+						label={ __( 'Form width', 'melipayamak-otp' ) }
+						value={ settings.styles.content_width }
+						min={ 0 }
+						max={ 1000 }
+						unit="px"
+						description={ __(
+							'Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width.',
+							'melipayamak-otp'
+						) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.content_width'
+						) }
+						onChange={ ( contentWidth ) =>
+							updateStyles( { content_width: contentWidth } )
+						}
+					/>
+					<NumberControl
+						id="style-spacing"
+						label={ __( 'Field spacing', 'melipayamak-otp' ) }
+						value={ settings.styles.spacing }
+						min={ 8 }
+						max={ 48 }
+						unit="px"
+						error={ getFieldError( fieldErrors, 'styles.spacing' ) }
+						onChange={ ( spacing ) => updateStyles( { spacing } ) }
+					/>
+					<NumberControl
+						id="style-font-size"
+						label={ __( 'Base font size', 'melipayamak-otp' ) }
+						value={ settings.styles.font_size }
+						min={ 12 }
+						max={ 24 }
+						unit="px"
+						error={ getFieldError(
+							fieldErrors,
+							'styles.font_size'
+						) }
+						onChange={ ( fontSize ) =>
+							updateStyles( { font_size: fontSize } )
+						}
+					/>
+					<SelectControl
+						id="style-alignment"
+						label={ __( 'Form alignment', 'melipayamak-otp' ) }
+						value={ settings.styles.alignment }
+						options={ [
+							{
+								value: 'left',
+								label: __( 'Left', 'melipayamak-otp' ),
+							},
+							{
+								value: 'center',
+								label: __( 'Center', 'melipayamak-otp' ),
+							},
+							{
+								value: 'right',
+								label: __( 'Right', 'melipayamak-otp' ),
+							},
+						] }
+						onChange={ ( alignment ) =>
+							updateStyles( {
+								alignment:
+									alignment as OtpSettings[ 'styles' ][ 'alignment' ],
+							} )
+						}
+					/>
+				</SettingsCard>
+			</>
 		),
 		woocommerce: (
 			<SettingsCard

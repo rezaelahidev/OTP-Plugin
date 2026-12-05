@@ -357,6 +357,60 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'Copyright Example', $result['styles']['copyright_text'] );
 	}
 
+	/**
+	 * Site-wide presentation values share the block and shortcode renderer contract.
+	 */
+	public function test_sitewide_presentation_styles_are_validated_and_persisted(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['styles']['background_color'] = '#f8fafc';
+		$submitted['styles']['text_color'] = '#202833';
+		$submitted['styles']['accent_color'] = '#16a34a';
+		$submitted['styles']['border_color'] = '#d7dce2';
+		$submitted['styles']['border_radius'] = 18;
+		$submitted['styles']['content_width'] = 640;
+		$submitted['styles']['spacing'] = 20;
+		$submitted['styles']['font_size'] = 17;
+		$submitted['styles']['alignment'] = 'right';
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		foreach ( array_keys( $submitted['styles'] ) as $field ) {
+			$this->assertSame( $submitted['styles'][ $field ], $result['styles'][ $field ], $field );
+		}
+		$this->assertSame(
+			$result['styles'],
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['styles']
+		);
+	}
+
+	public function test_invalid_sitewide_presentation_values_are_rejected_with_field_errors(): void {
+		$settings = new Settings();
+		$settings->activate();
+
+		$invalid_values = array(
+			'background_color' => 'url(javascript:alert(1))',
+			'text_color'       => '#12',
+			'accent_color'     => 'red',
+			'border_color'     => '#gggggg',
+			'border_radius'    => 41,
+			'content_width'    => 279,
+			'spacing'           => 7,
+			'font_size'         => 25,
+			'alignment'         => 'justify',
+		);
+
+		foreach ( $invalid_values as $field => $value ) {
+			$submitted = Settings::defaults();
+			$submitted['styles'][ $field ] = $value;
+			$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+			$this->assertInstanceOf( WP_Error::class, $error, $field );
+			$this->assertSame( 'styles.' . $field, $error->get_error_data()['field'], $field );
+		}
+	}
+
 	public function test_unknown_template_and_non_image_logo_are_rejected(): void {
 		$settings = new Settings();
 		$settings->activate();
@@ -395,6 +449,15 @@ final class SettingsTest extends TestCase {
 
 		$this->assertSame( 0, $public['styles']['logo_attachment_id'] );
 		$this->assertSame( 'قدرت‌گرفته از ملی پیامک', $public['styles']['copyright_text'] );
+		$this->assertSame( '', $public['styles']['background_color'] );
+		$this->assertSame( '', $public['styles']['text_color'] );
+		$this->assertSame( '', $public['styles']['accent_color'] );
+		$this->assertSame( '', $public['styles']['border_color'] );
+		$this->assertSame( -1, $public['styles']['border_radius'] );
+		$this->assertSame( 0, $public['styles']['content_width'] );
+		$this->assertSame( 16, $public['styles']['spacing'] );
+		$this->assertSame( 16, $public['styles']['font_size'] );
+		$this->assertSame( 'center', $public['styles']['alignment'] );
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
 	}
 

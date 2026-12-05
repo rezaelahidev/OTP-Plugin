@@ -77,4 +77,31 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
 	}
+
+	await adminApp.locator( '#otp-tab-styles' ).click();
+	const styleControlIds = [
+		'authentication-template',
+		'logo-enabled',
+		'copyright-enabled',
+		'copyright-text',
+		'style-background-color',
+		'style-text-color',
+		'style-accent-color',
+		'style-border-color',
+		'style-border-radius',
+		'style-content-width',
+		'style-spacing',
+		'style-font-size',
+		'style-alignment',
+	];
+
+	for ( const controlId of styleControlIds ) {
+		await expect( adminApp.locator( `#${ controlId }` ) ).toBeVisible();
+	}
+
+	await expect(
+		adminApp.locator( '#authentication-template' )
+	).toHaveValue( 'basic' );
+	await expect( adminApp.locator( '#style-content-width' ) ).toHaveValue( '0' );
+	await expect( adminApp.locator( '#style-border-radius' ) ).toHaveValue( '-1' );
 } );

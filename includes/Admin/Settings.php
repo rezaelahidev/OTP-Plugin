@@ -306,6 +306,16 @@ final class Settings {
 				'logo_attachment_id' => 0,
 				'copyright_enabled'  => true,
 				'copyright_text'     => __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' ),
+				'background_color'   => '',
+				'text_color'         => '',
+				'accent_color'       => '',
+				'border_color'       => '',
+				'border_radius'      => -1,
+				'content_width'      => 0,
+				'spacing'             => 16,
+				'font_size'           => 16,
+				'alignment'           => 'center',
+				// Retained for backward compatibility; no longer controls frontend presentation.
 				'variation'          => 'standard',
 			),
 			'woocommerce'    => array(
@@ -400,7 +410,22 @@ final class Settings {
 
 		$styles = $this->validate_group(
 			$settings['styles'],
-			array( 'logo_enabled', 'logo_attachment_id', 'copyright_enabled', 'copyright_text', 'variation' ),
+			array(
+				'logo_enabled',
+				'logo_attachment_id',
+				'copyright_enabled',
+				'copyright_text',
+				'background_color',
+				'text_color',
+				'accent_color',
+				'border_color',
+				'border_radius',
+				'content_width',
+				'spacing',
+				'font_size',
+				'alignment',
+				'variation',
+			),
 			'styles'
 		);
 
@@ -592,8 +617,43 @@ final class Settings {
 		if ( is_wp_error( $styles['copyright_text'] ) ) {
 			return $styles['copyright_text'];
 		}
+		$color_fields = array( 'background_color', 'text_color', 'accent_color', 'border_color' );
+		foreach ( $color_fields as $field ) {
+			if (
+				! is_string( $styles[ $field ] ) ||
+				( '' !== $styles[ $field ] && ! preg_match( '/^#(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/', $styles[ $field ] ) )
+			) {
+				return $this->invalid_setting( 'styles.' . $field, __( 'Enter an empty value or a valid three- or six-digit hexadecimal color.', 'melipayamak-otp' ) );
+			}
+			$styles[ $field ] = strtolower( $styles[ $field ] );
+		}
+
+		$style_ranges = array(
+			'border_radius' => array( -1, 40, -1 ),
+			'content_width' => array( 0, 1000, 0 ),
+			'spacing'       => array( 8, 48, null ),
+			'font_size'     => array( 12, 24, null ),
+		);
+		foreach ( $style_ranges as $field => $range ) {
+			$value = $styles[ $field ];
+			if ( ! is_int( $value ) ) {
+				return $this->invalid_setting( 'styles.' . $field, __( 'This value must be an integer.', 'melipayamak-otp' ) );
+			}
+			if ( null !== $range[2] && $range[2] === $value ) {
+				continue;
+			}
+			if ( $value < $range[0] || $value > $range[1] || ( 'content_width' === $field && 0 !== $value && $value < 280 ) ) {
+				return $this->invalid_setting( 'styles.' . $field, __( 'This value is outside the supported presentation range.', 'melipayamak-otp' ) );
+			}
+		}
+
+		if ( ! is_string( $styles['alignment'] ) || ! in_array( $styles['alignment'], array( 'left', 'center', 'right' ), true ) ) {
+			return $this->invalid_setting( 'styles.alignment', __( 'Choose left, center, or right alignment.', 'melipayamak-otp' ) );
+		}
+
+		// The legacy variation is accepted and preserved, but is no longer rendered.
 		if ( ! in_array( $styles['variation'], array( 'standard', 'compact', 'minimal' ), true ) ) {
-			return $this->invalid_setting( 'styles.variation', __( 'Choose an allowed form style.', 'melipayamak-otp' ) );
+			return $this->invalid_setting( 'styles.variation', __( 'Choose an allowed legacy form style.', 'melipayamak-otp' ) );
 		}
 
 		$custom_fields = $this->validate_custom_fields( $advanced['custom_fields'] );
@@ -647,6 +707,15 @@ final class Settings {
 				'logo_attachment_id' => $styles['logo_attachment_id'],
 				'copyright_enabled'  => $styles['copyright_enabled'],
 				'copyright_text'     => $styles['copyright_text'],
+				'background_color'   => $styles['background_color'],
+				'text_color'         => $styles['text_color'],
+				'accent_color'       => $styles['accent_color'],
+				'border_color'       => $styles['border_color'],
+				'border_radius'      => $styles['border_radius'],
+				'content_width'      => $styles['content_width'],
+				'spacing'             => $styles['spacing'],
+				'font_size'           => $styles['font_size'],
+				'alignment'           => $styles['alignment'],
 				'variation'          => $styles['variation'],
 			),
 			'woocommerce'    => array(
