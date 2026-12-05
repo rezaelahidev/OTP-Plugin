@@ -309,7 +309,6 @@ final class Settings {
 				'sender_line'          => '',
 				'smart_backup_lines'   => array( '', '', '' ),
 			),
-			'provider'       => $provider,
 			'styles'         => array(
 				'logo_enabled'       => true,
 				'logo_attachment_id' => 0,
@@ -720,6 +719,7 @@ final class Settings {
 				'sender_line'          => $otp['sender_line'],
 				'smart_backup_lines'   => $otp['smart_backup_lines'],
 			),
+			'provider'       => $provider,
 			'styles'         => array(
 				'logo_enabled'       => $styles['logo_enabled'],
 				'logo_attachment_id' => $styles['logo_attachment_id'],
