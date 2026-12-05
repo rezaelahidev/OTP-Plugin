@@ -61,7 +61,7 @@ final class AuthenticationSchema {
 			resend_after datetime NOT NULL,
 			consumed_at datetime DEFAULT NULL,
 			created_at datetime NOT NULL,
-			provider_receipt_id varchar(64) DEFAULT NULL,
+			provider_receipt_id varchar(255) DEFAULT NULL,
 			PRIMARY KEY  (id),
 			KEY phone_created (phone_hash, created_at),
 			KEY ip_created (ip_hash, created_at),
