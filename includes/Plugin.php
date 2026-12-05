@@ -19,6 +19,7 @@ use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\UnavailableOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
+use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
 use Melipayamak\Otp\Provider\UnavailableMeliPayamakOtpTransport;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
@@ -176,7 +177,8 @@ final class Plugin {
 			? new UnavailableOtpDeliveryGateway()
 			: new MeliPayamakOtpDeliveryGateway(
 				$provider_configuration,
-				new UnavailableMeliPayamakOtpTransport()
+				new UnavailableMeliPayamakOtpTransport(),
+				new MeliPayamakRecipientFormatter()
 			);
 
 		$authentication_service = new AuthenticationService(
