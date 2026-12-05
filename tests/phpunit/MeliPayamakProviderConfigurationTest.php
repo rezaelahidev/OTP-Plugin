@@ -1,0 +1,111 @@
+<?php
+/**
+ * Tests MeliPayamak provider configuration and delivery routing.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare(strict_types=1);
+
+namespace Melipayamak\Otp\Tests;
+
+use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakOtpTransport;
+use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
+use PHPUnit\Framework\TestCase;
+use WP_Error;
+
+final class MeliPayamakProviderConfigurationTest extends TestCase {
+
+	public function test_configuration_fails_closed_without_selected_legacy_profile(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['credentials']['auth_model'] = 'console_rest_auth_token';
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
+	public function test_direct_configuration_requires_credentials_and_sender(): void {
+		$settings = $this->valid_direct_settings();
+		unset( $settings['credentials']['legacy_webservice']['password'] );
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+
+		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_line'] = '';
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
+	public function test_pattern_configuration_requires_exactly_one_otp_placeholder(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method'    => 'pattern',
+			'pattern_body_id'    => 123,
+			'pattern_variant'    => 'base_number',
+			'pattern_variables'  => array(
+				array( 'type' => 'text', 'value' => 'Store' ),
+			),
+		);
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+
+		$settings['provider']['pattern_variables'][] = array( 'type' => 'otp', 'value' => '' );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, MeliPayamakProviderConfiguration::from_settings( $settings ) );
+
+		$settings['provider']['pattern_variables'][] = array( 'type' => 'otp', 'value' => '' );
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
+	public function test_gateway_substitutes_generated_otp_without_reordering_pattern_variables(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method'   => 'pattern',
+			'pattern_body_id'   => 123,
+			'pattern_variant'   => 'base_number',
+			'pattern_variables' => array(
+				array( 'type' => 'text', 'value' => 'Store' ),
+				array( 'type' => 'otp', 'value' => '' ),
+				array( 'type' => 'text', 'value' => 'Order' ),
+			),
+		);
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway   = new MeliPayamakOtpDeliveryGateway( $configuration, $transport );
+
+		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
+		$this->assertSame( array( 'Store', '654321', 'Order' ), $transport->variables );
+		$this->assertSame( '+989121234567', $transport->destination );
+	}
+
+	private function valid_direct_settings(): array {
+		return array(
+			'credentials' => array(
+				'auth_model'        => 'legacy_webservice',
+				'legacy_webservice' => array(
+					'username' => 'fixture-user',
+					'password' => 'fixture-api-key',
+				),
+			),
+			'otp' => array( 'sender_line' => '50004001' ),
+			'provider' => array( 'delivery_method' => 'direct_otp' ),
+		);
+	}
+}
+
+final class MeliPayamakProviderTransportFixture implements MeliPayamakOtpTransport {
+	public $destination;
+	public $variables;
+
+	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
+		$this->destination = $destination;
+		return true;
+	}
+
+	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
+		$this->destination = $destination;
+		$this->variables   = $ordered_variables;
+		return true;
+	}
+}
