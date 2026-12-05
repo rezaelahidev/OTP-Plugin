@@ -837,7 +837,7 @@ final class Settings {
 		return array(
 			'delivery_method'   => $provider['delivery_method'],
 			'pattern_body_id'   => $provider['pattern_body_id'],
-			'pattern_variant'   => 'base_number',
+			'pattern_variant'   => 'base_number2',
 			'pattern_variables' => $normalized_variables,
 		);
 	}
