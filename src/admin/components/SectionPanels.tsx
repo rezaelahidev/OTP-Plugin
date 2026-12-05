@@ -611,10 +611,12 @@ export function SectionPanels( {
 								</SettingsCard>
 							);
 
-							return 'console-rest-auth-token' === tab.name ? (
-								consoleRestAuthToken
-							) : (
-								<></>
+							return (
+								'console-rest-auth-token' === tab.name ? (
+									consoleRestAuthToken
+								) : (
+									<></>
+								)
 							);
 						} }
 					</TabPanel>
@@ -804,10 +806,15 @@ export function SectionPanels( {
 												className="button"
 												type="button"
 												onClick={ () =>
-													removePatternVariable( index )
+													removePatternVariable(
+									index
+								)
 												}
 											>
-												{ __( 'Remove variable', 'melipayamak-otp' ) }
+												{ __(
+									'Remove variable',
+									'melipayamak-otp'
+								) }
 											</button>
 										) }
 									</div>
@@ -827,7 +834,9 @@ export function SectionPanels( {
 									'melipayamak-otp'
 								) }
 							</button>
-							{ fieldErrors[ 'provider.pattern_variables' ] && (
+							{ fieldErrors[
+								'provider.pattern_variables'
+							] && (
 								<p
 									className="otp-app__field-error"
 									role="alert"
@@ -1581,7 +1590,7 @@ export function SectionPanels( {
 				) }
 			</SettingsCard>
 		),
-				advanced: (
+		advanced: (
 			<>
 				<SettingsCard
 					title={ __( 'Custom fields', 'melipayamak-otp' ) }
