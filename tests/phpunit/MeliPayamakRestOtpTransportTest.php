@@ -102,8 +102,19 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
 
 		$this->assertInstanceOf( WP_Error::class, $result );
-		$this->assertSame( 'melipayamak_delivery_failed', $result->get_error_code() );
+		$this->assertSame( 'melipayamak_insufficient_credit', $result->get_error_code() );
 		$this->assertStringNotContainsString( 'test-api-key', $result->get_error_message() );
+	}
+
+	public function test_pattern_error_codes_use_the_pattern_specific_mapping(): void {
+		$this->response_body = '-5';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
+
+		$result = $transport->send_pattern( $configuration, '09121234567', array( '654321' ) );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_pattern_variables_mismatch', $result->get_error_code() );
 	}
 
 	public function test_non_success_http_status_is_rejected(): void {
