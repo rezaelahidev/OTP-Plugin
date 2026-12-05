@@ -54,14 +54,14 @@ The routes intentionally have public permission callbacks because visitors must 
 
 ## Delivery boundary and provider integration
 
-`OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`.
+`OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`. The configured provider returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status and an optional internal receipt ID. The unconfigured fallback may return `WP_Error`, which `AuthenticationService` normalizes to a rejection.
 
 The MeliPayamak adapter supports two operations through fixed HTTPS REST endpoints:
 
-- Direct OTP: `POST https://rest.payamak-panel.com/api/SendSMS/SendOtp`, with username, password/API key, sender line, recipient, and generated integer code.
+- Direct OTP: `POST https://rest.payamak-panel.com/api/SendSMS/SendOtp`, with a JSON body (`application/json; charset=utf-8`) containing username, password/API key, sender line, recipient, and generated OTP string in `code`.
 - Approved pattern: `POST https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber`, with username, password/API key, recipient, approved body ID, and an ordered semicolon-delimited `text` string. The adapter standardizes on `SendByBaseNumber2` semantics; the method selector is not exposed in settings.
 
-The authentication service remains responsible for challenge creation, code hashing, expiry, attempt limits, resend cooldown, account policy, and failed-delivery cleanup. Provider failures are normalized to a safe error and never expose provider response bodies or credentials. OTP values are numeric strings without leading zeroes because the direct provider operation accepts an integer code.
+The authentication service remains responsible for challenge creation, code hashing, expiry, attempt limits, resend cooldown, account policy, and failed-delivery cleanup. Only `RetStatus = 1` is accepted as provider success. Definitive rejection and indeterminate outcomes both invalidate the new challenge and return a generic error; ambiguous sends are never retried automatically. Provider failures never expose response bodies or credentials. OTP values are numeric strings without leading zeroes because the direct provider operation expects a numeric code.
 
 The administrator test endpoint is separate from public authentication routes. It requires `manage_options` and a WordPress REST nonce, normalizes the recipient, applies a per-administrator cooldown, generates the test code server-side, and sends through the same provider gateway. It does not accept arbitrary message text and is never called automatically.
 
