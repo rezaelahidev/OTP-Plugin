@@ -69,7 +69,10 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 
 		$settings['provider']['pattern_variables'][] = array( 'type' => 'otp', 'value' => '' );
-		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, MeliPayamakProviderConfiguration::from_settings( $settings ) );
+		$this->assertInstanceOf(
+			MeliPayamakProviderConfiguration::class,
+			MeliPayamakProviderConfiguration::from_settings( $settings )
+		);
 
 		$settings['provider']['pattern_variables'][1]['value'] = 'not-empty';
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
@@ -100,7 +103,11 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
 
 		$transport = new MeliPayamakProviderTransportFixture();
-		$gateway   = new MeliPayamakOtpDeliveryGateway( $configuration, $transport, new MeliPayamakRecipientFormatter() );
+		$gateway   = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			$transport,
+			new MeliPayamakRecipientFormatter()
+		);
 
 		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
 		$this->assertSame( 'direct', $transport->method );
@@ -144,11 +151,15 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
 
 		$transport = new MeliPayamakProviderTransportFixture();
-		$gateway   = new MeliPayamakOtpDeliveryGateway( $configuration, $transport );
+		$gateway   = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			$transport,
+			new MeliPayamakRecipientFormatter()
+		);
 
 		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
 		$this->assertSame( array( 'Store', '654321', 'Order' ), $transport->variables );
-		$this->assertSame( '+989121234567', $transport->destination );
+		$this->assertSame( '09121234567', $transport->destination );
 	}
 
 	private function valid_direct_settings(): array {
