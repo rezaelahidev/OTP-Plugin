@@ -820,7 +820,8 @@ export function SectionPanels( {
 							<button
 								className="button"
 								disabled={
-									settings.provider.pattern_variables
+									settings.provider
+										.pattern_variables
 										.length >= 10
 								}
 								type="button"
