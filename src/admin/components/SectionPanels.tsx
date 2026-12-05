@@ -717,7 +717,10 @@ export function SectionPanels( {
 													`provider.pattern_variables.${ index }.value`
 												) }
 												onChange={ ( value ) =>
-													updatePatternVariable( index, value )
+													updatePatternVariable(
+														index,
+														value
+													)
 												}
 											/>
 										) }
@@ -736,10 +739,9 @@ export function SectionPanels( {
 												className="button"
 												type="button"
 												disabled={
-														index ===
-														settings.provider.pattern_variables.length -
-															1
-												}
+													index ===
+													settings.provider.pattern_variables.length - 1
+											}
 												onClick={ () =>
 													movePatternVariable( index, 1 )
 												}
