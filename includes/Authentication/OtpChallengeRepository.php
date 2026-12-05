@@ -113,7 +113,7 @@ final class OtpChallengeRepository {
 	 * @return bool Whether the metadata was persisted.
 	 */
 	public function set_provider_receipt_id( string $id, string $receipt_id ): bool {
-		if ( ! ctype_digit( $receipt_id ) || strlen( $receipt_id ) > 64 ) {
+		if ( ! ctype_digit( $receipt_id ) || strlen( $receipt_id ) > 255 ) {
 			return false;
 		}
 
