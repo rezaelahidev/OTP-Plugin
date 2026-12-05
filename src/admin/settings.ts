@@ -9,10 +9,17 @@ export type SenderMode =
 
 export type CredentialProfile = 'legacy_webservice' | 'console_rest';
 
-export type AuthModel = 'unconfigured' | 'legacy_webservice' | 'console_rest_auth_token';
+export type AuthModel =
+	| 'unconfigured'
+	| 'legacy_webservice'
+	| 'console_rest_auth_token';
 
 export type OtpDeliveryMethod = 'unconfigured' | 'direct_otp' | 'pattern';
-export type PatternMethodVariant = 'base_number' | 'base_number2' | 'base_number3' | 'base_number4';
+export type PatternMethodVariant =
+	| 'base_number'
+	| 'base_number2'
+	| 'base_number3'
+	| 'base_number4';
 export interface PatternVariableSetting {
 	type: 'otp' | 'text';
 	value: string;
@@ -234,7 +241,9 @@ export function cloneSettings( settings: OtpSettings ): OtpSettings {
 		},
 		provider: {
 			...settings.provider,
-			pattern_variables: settings.provider.pattern_variables.map( ( variable ) => ( { ...variable } ) ),
+			pattern_variables: settings.provider.pattern_variables.map(
+				( variable ) => ( { ...variable } )
+			),
 		},
 		login_register: { ...settings.login_register },
 		otp: {
@@ -307,7 +316,9 @@ export function resetSettingsTab(
 			next.otp.sender_line = defaults.otp.sender_line;
 			next.provider = {
 				...defaults.provider,
-				pattern_variables: defaults.provider.pattern_variables.map( ( variable ) => ( { ...variable } ) ),
+				pattern_variables: defaults.provider.pattern_variables.map(
+					( variable ) => ( { ...variable } )
+				),
 			};
 			next.otp.smart_backup_lines = [
 				...defaults.otp.smart_backup_lines,
@@ -367,7 +378,11 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isBoolean( settings.general.smart_sms_logic ) &&
 		isRecord( settings.credentials ) &&
 		typeof settings.credentials.auth_model === 'string' &&
-		[ 'unconfigured', 'legacy_webservice', 'console_rest_auth_token' ].includes( settings.credentials.auth_model ) &&
+		[
+			'unconfigured',
+			'legacy_webservice',
+			'console_rest_auth_token',
+		].includes( settings.credentials.auth_model ) &&
 		isRecord( settings.credentials.legacy_webservice ) &&
 		isBoolean(
 			settings.credentials.legacy_webservice.username_configured
@@ -379,16 +394,28 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isBoolean( settings.credentials.console_rest.auth_token_configured ) &&
 		isRecord( settings.provider ) &&
 		typeof settings.provider.delivery_method === 'string' &&
-		[ 'unconfigured', 'direct_otp', 'pattern' ].includes( settings.provider.delivery_method ) &&
+		[ 'unconfigured', 'direct_otp', 'pattern' ].includes(
+			settings.provider.delivery_method
+		) &&
 		isNumber( settings.provider.pattern_body_id ) &&
 		Number.isInteger( settings.provider.pattern_body_id ) &&
 		settings.provider.pattern_body_id >= 0 &&
 		typeof settings.provider.pattern_variant === 'string' &&
-		[ 'base_number', 'base_number2', 'base_number3', 'base_number4' ].includes( settings.provider.pattern_variant ) &&
+		[
+			'base_number',
+			'base_number2',
+			'base_number3',
+			'base_number4',
+		].includes( settings.provider.pattern_variant ) &&
 		Array.isArray( settings.provider.pattern_variables ) &&
 		settings.provider.pattern_variables.length >= 1 &&
 		settings.provider.pattern_variables.length <= 10 &&
-		settings.provider.pattern_variables.every( ( variable ) => isRecord( variable ) && ( variable.type === 'otp' || variable.type === 'text' ) && isString( variable.value ) ) &&
+		settings.provider.pattern_variables.every(
+			( variable ) =>
+				isRecord( variable ) &&
+				( variable.type === 'otp' || variable.type === 'text' ) &&
+				isString( variable.value )
+		) &&
 		isRecord( settings.login_register ) &&
 		isString( settings.login_register.template_id ) &&
 		[ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
@@ -475,19 +502,45 @@ export function validateSettings(
 		}
 	};
 
-	checkInteger( 'provider.pattern_body_id', settings.provider.pattern_body_id, 0, 2147483647 );
-	if ( settings.provider.delivery_method === 'pattern' && settings.provider.pattern_body_id < 1 ) {
-		errors[ 'provider.pattern_body_id' ] = __( 'Enter the approved pattern body ID.', 'melipayamak-otp' );
+	checkInteger(
+		'provider.pattern_body_id',
+		settings.provider.pattern_body_id,
+		0,
+		2147483647
+	);
+	if (
+		settings.provider.delivery_method === 'pattern' &&
+		settings.provider.pattern_body_id < 1
+	) {
+		errors[ 'provider.pattern_body_id' ] = __(
+			'Enter the approved pattern body ID.',
+			'melipayamak-otp'
+		);
 	}
-	const otpPlaceholders = settings.provider.pattern_variables.filter( ( variable ) => variable.type === 'otp' ).length;
+	const otpPlaceholders = settings.provider.pattern_variables.filter(
+		( variable ) => variable.type === 'otp'
+	).length;
 	if ( otpPlaceholders !== 1 ) {
-		errors[ 'provider.pattern_variables' ] = __( 'An approved pattern must contain exactly one OTP placeholder.', 'melipayamak-otp' );
+		errors[ 'provider.pattern_variables' ] = __(
+			'An approved pattern must contain exactly one OTP placeholder.',
+			'melipayamak-otp'
+		);
 	}
 	settings.provider.pattern_variables.forEach( ( variable, index ) => {
 		if ( variable.type === 'text' && ! variable.value.trim() ) {
-			errors[ `provider.pattern_variables.${ index }.value` ] = __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' );
-		} else if ( variable.type === 'text' && settings.provider.pattern_variant !== 'base_number' && variable.value.includes( ';' ) ) {
-			errors[ `provider.pattern_variables.${ index }.value` ] = __( 'Remove semicolons from fixed values for this pattern method.', 'melipayamak-otp' );
+			errors[ `provider.pattern_variables.${ index }.value` ] = __(
+				'Pattern text variables cannot be empty.',
+				'melipayamak-otp'
+			);
+		} else if (
+			variable.type === 'text' &&
+			settings.provider.pattern_variant !== 'base_number' &&
+			variable.value.includes( ';' )
+		) {
+			errors[ `provider.pattern_variables.${ index }.value` ] = __(
+				'Remove semicolons from fixed values for this pattern method.',
+				'melipayamak-otp'
+			);
 		}
 	} );
 
