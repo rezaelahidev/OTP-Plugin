@@ -134,7 +134,7 @@ try {
 		'cli',
 		'sh',
 		'-lc',
-		\`wp plugin is-active '\${ pluginFile }' || wp plugin activate '\${ pluginFile }'\`,
+		'wp plugin is-active "' + pluginFile + '" || wp plugin activate "' + pluginFile + '",
 	] );
 
 	console.log( '\n[wp-env] Verifying plugin bootstrap in the development environment.' );
