@@ -29,7 +29,13 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	test.skip( ! pageId, 'WP_E2E_PAGE_ID is provided by the wp-env fixture setup.' );
 
 	await page.setViewportSize( { width: 1280, height: 900 } );
-	await page.goto( `index.php?page_id=${ pageId }` );
+	const frontendUrl = new URL( `/index.php?page_id=${ encodeURIComponent( pageId as string ) }`, baseUrl );
+	const response = await page.goto( frontendUrl.href );
+
+	expect(
+		response?.ok(),
+		`Frontend request failed: ${ response?.status() ?? 'no response' } at ${ page.url() }`
+	).toBeTruthy();
 
 	const forms = page.locator( '.mp-otp-auth' );
 	await expect( forms ).toHaveCount( 2 );
