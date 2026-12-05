@@ -2,7 +2,12 @@ jest.mock( '@wordpress/i18n', () => ( {
 	__: ( message: string ) => message,
 } ) );
 
-import { cloneSettings, DEFAULT_SETTINGS, isOtpSettings, validateSettings } from '../src/admin/settings';
+import {
+	cloneSettings,
+	DEFAULT_SETTINGS,
+	isOtpSettings,
+	validateSettings,
+} from '../src/admin/settings';
 import {
 	createSettingsState,
 	hasCredentialChanges,
@@ -46,7 +51,9 @@ describe( 'OTP admin settings draft state', () => {
 
 		const clone = cloneSettings( settings );
 		clone.provider.pattern_variables[ 0 ].value = 'Changed';
-		expect( settings.provider.pattern_variables[ 0 ].value ).toBe( 'Store' );
+		expect( settings.provider.pattern_variables[ 0 ].value ).toBe(
+			'Store'
+		);
 		expect( isOtpSettings( settings ) ).toBe( true );
 		expect( validateSettings( settings ) ).toEqual( {} );
 
