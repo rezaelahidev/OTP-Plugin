@@ -6,7 +6,7 @@ This specification defines the production OTP provider adapter, its settings con
 
 ## Delivery boundary
 
-The authentication application service continues to depend only on `OtpDeliveryGateway`. The configured MeliPayamak gateway returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status; the unconfigured fallback may return `WP_Error`, which the application service normalizes to a rejection. The provider adapter lives under `Melipayamak\\Otp\\Provider` and is composed in `Plugin`; provider HTTP behavior does not belong in authentication controllers or domain services. An accepted result may carry a provider receipt ID as request-scoped metadata only.
+The authentication application service continues to depend only on `OtpDeliveryGateway`. The configured MeliPayamak gateway returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status; the unconfigured fallback may return `WP_Error`, which the application service normalizes to a rejection. The provider adapter lives under `Melipayamak\\Otp\\Provider` and is composed in `Plugin`; provider HTTP behavior does not belong in authentication controllers or domain services. An accepted result may carry a provider receipt ID; the application persists it in the existing challenge row's nullable `provider_receipt_id` column as internal metadata. Its retention follows the challenge row lifecycle.
 
 ## Authentication profile
 
