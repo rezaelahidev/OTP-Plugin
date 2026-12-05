@@ -41,6 +41,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @return true|WP_Error
 	 */
 	public function deliver( string $phone_e164, string $code ) {
+		$this->last_receipt_id = null;
 		$destination = $this->recipient_formatter->format( $phone_e164 );
 		if ( is_wp_error( $destination ) ) {
 			return $destination;
