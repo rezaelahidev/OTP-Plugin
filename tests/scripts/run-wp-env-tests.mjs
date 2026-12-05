@@ -136,6 +136,22 @@ try {
 		'-lc',
 		'wp plugin is-active "' + pluginFile + '" || wp plugin activate "' + pluginFile + '"',
 	] );
+	const adminUsername = process.env.WP_ADMIN_USERNAME ?? 'admin';
+	console.log( '\n[wp-env] Ensuring the browser test account has administrator capability.' );
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'user',
+		'set-role',
+		adminUsername,
+		'administrator',
+	] );
+	const adminRoles = await wpEnv(
+		[ 'run', 'cli', 'wp', 'user', 'get', adminUsername, '--field=roles' ],
+		{ capture: true }
+	);
+	console.log( `[wp-env] Browser test account roles: ${ adminRoles.trim() }` );
 
 	console.log( '\n[wp-env] Verifying plugin bootstrap in the development environment.' );
 	await wpEnv( [
@@ -145,6 +161,23 @@ try {
 		'eval',
 		'if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "The OTP plugin is active but its authentication shortcode was not registered.\\n" ); exit( 1 ); } echo "Authentication shortcode is registered.\\n";',
 	] );
+	const renderedShortcode = await wpEnv(
+		[
+			'run',
+			'cli',
+			'wp',
+			'eval',
+			'echo do_shortcode( "[melipayamak_otp_auth]" );',
+		],
+		{ capture: true }
+	);
+	if ( ! renderedShortcode.includes( 'mp-otp-auth' ) ) {
+		throw new Error(
+			'The shortcode is registered but does not render the authentication form in the CLI runtime. ' +
+			'Output:\\n' + renderedShortcode.slice( -2400 )
+		);
+	}
+	console.log( '[wp-env] Shortcode renderer returned the expected authentication markup.' );
 
 	console.log( '\n[wp-env] Verifying plugin activation and shortcode registration in the actual web-server container.' );
 	const phpPluginFile = JSON.stringify( pluginFile );
@@ -229,6 +262,17 @@ try {
 		throw new Error( 'wp-env could not create or identify the frontend E2E page.' );
 	}
 
+	const fixtureContent = await wpEnv(
+		[ 'run', 'cli', 'wp', 'post', 'get', fixtureId, '--field=post_content' ],
+		{ capture: true }
+	);
+	const shortcodeOccurrences = ( fixtureContent.match( /\\[melipayamak_otp_auth/g ) ?? [] ).length;
+	if ( 2 !== shortcodeOccurrences ) {
+		throw new Error(
+			`The frontend fixture should contain two authentication shortcodes; found ${ shortcodeOccurrences }. Content:\\n` +
+			fixtureContent.slice( -1600 )
+		);
+	}
 	const port = process.env.WP_ENV_PORT ?? '8888';
 	const baseUrl = process.env.WP_BASE_URL ?? `http://localhost:${ port }`;
 
@@ -239,7 +283,7 @@ try {
 		{
 			env: {
 				WP_BASE_URL: baseUrl,
-				WP_ADMIN_USERNAME: process.env.WP_ADMIN_USERNAME ?? 'admin',
+				WP_ADMIN_USERNAME: adminUsername,
 				WP_ADMIN_PASSWORD: process.env.WP_ADMIN_PASSWORD ?? 'password',
 				WP_E2E_PAGE_ID: fixtureId,
 			},
