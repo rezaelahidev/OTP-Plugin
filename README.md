@@ -15,20 +15,19 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [cre
 
 ## Requirements and setup
 
-- PHP 8.3 or later.
-- WordPress with the `@wordpress/element` and `@wordpress/i18n` packages available in the admin runtime.
-- Node.js LTS and npm to build the admin assets.
-- Composer 2 to install the runtime phone-number metadata library and local PHP quality tools. Dependencies are installed under the standard `vendor/` directory.
-- PHP CLI for syntax and bootstrap checks.
+- Node.js 22.13 or later and npm.
+- Docker with Docker Compose v2.
+- No host PHP, Composer, MySQL, or WordPress installation is required for the integrated test command. wp-env supplies the PHP runtime, Composer, PHPUnit, WP-CLI, and WordPress test library in its CLI container.
 
-From the plugin directory, install dependencies and build the admin assets:
+Install JavaScript dependencies and build the admin assets:
 
 ```sh
-npm install
+npm ci
 npm run typecheck
 npm run build
-php -l otp-plugin.php
 ```
+
+The repository pins `@wordpress/env@12.2.0`. The intentionally minimal `.wp-env.json` lets wp-env use its standard defaults: the latest production WordPress release, its default PHP version, MariaDB LTS, and the development site at `http://localhost:8888`. The plugin directory is mounted and activated automatically. CI runs the same environment with PHP 8.3 and 8.4 by setting the supported `WP_ENV_PHP_VERSION` environment variable; no second test-site containers are created.
 
 Activate **MeliPayamak OTP** from the WordPress Plugins screen after building. The page is limited to users with `manage_options`, and the shell assets are enqueued only on its admin screen. The native WordPress admin toolbar remains visible. At narrow viewports, the sidebar becomes a full-screen section list; selecting a section opens its panel with a keyboard-accessible “Back to sections” control.
 
@@ -43,40 +42,49 @@ The app uses selected Melipayamak UI Kit color, spacing, radius, and shadow toke
 
 ## Local quality checks
 
-Install the JavaScript and PHP development dependencies before running the checks:
+Install JavaScript dependencies:
 
 ```sh
-npm install
-composer install
+npm ci
 ```
 
-GitHub Actions runs the JavaScript and PHP suites, linting, type-checking, and production build for pull requests and pushes to `main`. For local quality checks:
+Run the frontend checks independently:
 
 ```sh
 npm run lint:js
 npm run lint:css
 npm run typecheck
 npm test
-composer phpcs
-composer phpunit
+npm run test:auth-browser
 ```
 
-The Playwright end-to-end suite targets the existing local WordPress installation. Activate the plugin, build its assets, and provide a local administrator test account through environment variables; do not put credentials in the repository. The test runner accepts only local hostnames resolving to loopback/private addresses, blocks requests outside the configured origin, and disables trace capture so authentication values are not retained:
-
-```powershell
-$env:WP_BASE_URL = 'http://otpplugins.local'
-$env:WP_ADMIN_USERNAME = '<local test user>'
-$env:WP_ADMIN_PASSWORD = '<local test password>'
-npm run test:e2e
-```
-
-Install the Playwright Chromium browser once if it is not already available:
+Run the complete isolated WordPress suite with Docker running:
 
 ```sh
-npx playwright install chromium
+npm run test:wp-env
 ```
 
-The browser suite checks the admin shell only. It does not send SMS or call external APIs. Do not use real provider credentials in tests or commit them to the repository.
+This command builds assets, starts and resets the wp-env development site, installs Composer dependencies inside the wp-env CLI container, runs isolated PHPUnit unit tests and genuine WordPress integration tests, checks PHP syntax and PHPCS, creates a temporary page with two shortcode instances, and runs Playwright against the real WordPress frontend and admin. It removes the temporary page and stops wp-env even when a test fails. The integration bootstrap uses the real WordPress test library exposed through `WP_TESTS_DIR`; it does not declare fake WordPress APIs.
+
+The local site defaults to `http://localhost:8888` with the wp-env-only account `admin` / `password`. Never reuse production credentials. Optional overrides:
+
+```sh
+WP_ENV_PHP_VERSION=8.4 npm run test:wp-env
+WP_ENV_PORT=8890 npm run test:wp-env
+```
+
+For manual environment debugging:
+
+```sh
+npm run env:start
+npm run wp-env -- run cli wp plugin list
+npm run wp-env -- run cli sh -lc 'find /var/www/html/wp-content/plugins -type f -name otp-plugin.php -print'
+npm run env:stop
+```
+
+The separate `npm run test:e2e` command remains available for an explicitly configured local WordPress site. It requires `WP_BASE_URL`, `WP_ADMIN_USERNAME`, and `WP_ADMIN_PASSWORD`; the target is restricted to loopback/private addresses, browser requests are limited to that origin, and Playwright traces are disabled.
+
+The suites never send SMS or call live OTP providers. The production delivery adapter remains unavailable; do not add real provider credentials to test configuration or repository files.
 
 ## Scope limitations
 

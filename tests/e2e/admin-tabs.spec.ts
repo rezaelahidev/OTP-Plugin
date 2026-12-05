@@ -36,17 +36,22 @@ test.beforeEach( async ( { page } ) => {
 test( 'selecting each admin tab displays its matching panel', async ( {
 	page,
 } ) => {
-	await page.goto( 'wp-login.php' );
-	await page
-		.locator( '#user_login' )
-		.fill( process.env.WP_ADMIN_USERNAME as string );
-	await page
-		.locator( '#user_pass' )
-		.fill( process.env.WP_ADMIN_PASSWORD as string );
+	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
+	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
+	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
 	await page.locator( '#wp-submit' ).click();
-	await expect( page ).toHaveURL( /\/wp-admin(?:\/|$)/ );
 
-	await page.goto( 'wp-admin/admin.php?page=melipayamak-otp' );
+	const adminUrl = new URL(
+		'/wp-admin/admin.php?page=melipayamak-otp',
+		baseUrl
+	);
+	const adminResponse = await page.goto( adminUrl.href );
+	const responseBody = await page.locator( 'body' ).innerText();
+
+	expect(
+		adminResponse?.ok(),
+		`Admin page request failed: ${ adminResponse?.status() ?? 'no response' }. ${ responseBody.slice( 0, 800 ) }`
+	).toBeTruthy();
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
 	await expect( adminApp ).toBeVisible();

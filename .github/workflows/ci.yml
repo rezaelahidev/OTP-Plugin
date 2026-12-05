@@ -42,58 +42,37 @@ jobs:
       - name: Run frontend authentication browser tests
         run: npm run test:auth-browser
 
-  php:
-    name: PHP quality (PHP ${{ matrix.php-version }})
-    runs-on: ubuntu-22.04
+  wordpress:
+    name: WordPress integration and E2E (PHP ${{ matrix.php-version }})
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         php-version: ['8.3', '8.4']
     env:
-      WP_DEVELOP_DIR: /tmp/wordpress-develop
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: wordpress_test
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=10
+      WP_ENV_PHP_VERSION: ${{ matrix.php-version }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Set up PHP
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Set up PHP and Composer
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-version }}
-          coverage: none
           tools: composer:v2
-          extensions: mysqli, mbstring, intl
-      - name: Install WordPress core test suite
-        run: |
-          git clone --depth 1 https://github.com/WordPress/wordpress-develop.git "$WP_DEVELOP_DIR"
-          cp "$WP_DEVELOP_DIR/wp-tests-config-sample.php" "$WP_DEVELOP_DIR/wp-tests-config.php"
-          sed -i \
-            -e "s/youremptytestdbnamehere/wordpress_test/" \
-            -e "s/yourusernamehere/root/" \
-            -e "s/yourpasswordhere/root/" \
-            -e "s/DB_HOST', 'localhost'/DB_HOST', '127.0.0.1'/" \
-            "$WP_DEVELOP_DIR/wp-tests-config.php"
-      - name: Install PHP dependencies
-        run: composer update yoast/wp-test-utils --with-dependencies --no-interaction --prefer-dist --no-progress
-      - name: Run isolated and WordPress integration tests
-        run: composer phpunit
-      - name: Syntax check PHP source and tests
-        run: find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l
-      - name: Check M11 PHP coding standards
-        run: vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php
-      - name: Check repository-wide PHP coding standards
-        run: composer phpcs
+          coverage: none
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Install JavaScript dependencies
+        run: npm ci
+      - name: Install Chromium for WordPress E2E tests
+        run: npx playwright install --with-deps chromium
+      - name: Run isolated WordPress PHPUnit, PHPCS, and Playwright E2E suites
+        run: npm run test:wp-env
 
   localization:
     name: Localization quality

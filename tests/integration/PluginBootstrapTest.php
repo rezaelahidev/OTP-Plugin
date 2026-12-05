@@ -23,6 +23,13 @@ final class PluginBootstrapTest extends TestCase {
 		$this->assertTrue( function_exists( 'add_action' ) );
 		$this->assertTrue( class_exists( \WP_Error::class ) );
 		$this->assertInstanceOf( \wpdb::class, $GLOBALS['wpdb'] );
+
+		$action_file = ( new \ReflectionFunction( 'add_action' ) )->getFileName();
+		$error_file  = ( new \ReflectionClass( \WP_Error::class ) )->getFileName();
+
+		$this->assertSame( realpath( ABSPATH . 'wp-includes/plugin.php' ), realpath( $action_file ) );
+		$this->assertSame( realpath( ABSPATH . 'wp-includes/class-wp-error.php' ), realpath( $error_file ) );
+		$this->assertDirectoryExists( rtrim( (string) getenv( 'WP_TESTS_DIR' ), '/\\' ) . '/includes' );
 	}
 
 	public function test_plugin_entry_file_is_loaded_by_the_wordpress_bootstrap(): void {

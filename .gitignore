@@ -1,5 +1,6 @@
 task-details.json
 node_modules/
+.wp-env.override.json
 playwright-report/
 test-results/
 .phpunit.result.cache

@@ -13,10 +13,14 @@ define( 'TESTS_PLUGIN_DIR', dirname( __DIR__, 2 ) );
 define( 'TESTS_PLUGIN_FILE', TESTS_PLUGIN_DIR . '/otp-plugin.php' );
 define( 'TESTS_PLUGIN_DATA_DIR', TESTS_PLUGIN_DIR . '/tests/data/' );
 
-$wp_develop_dir = getenv( 'WP_DEVELOP_DIR' );
+$wp_tests_dir = getenv( 'WP_TESTS_DIR' );
 
-if ( ! defined( 'WP_CORE_DIR' ) && false !== $wp_develop_dir && '' !== $wp_develop_dir ) {
-	define( 'WP_CORE_DIR', rtrim( $wp_develop_dir, '/\\' ) . '/src' );
+if ( false === $wp_tests_dir || '' === $wp_tests_dir ) {
+	fwrite(
+		STDERR,
+		'WP_TESTS_DIR is not set. Run the WordPress integration suite inside the wp-env CLI container.' . PHP_EOL
+	);
+	exit( 1 );
 }
 
 if ( ! is_readable( TESTS_PLUGIN_FILE ) ) {
@@ -31,7 +35,7 @@ $tests_dir = WPIntegration\get_path_to_wp_test_dir();
 if ( ! is_dir( $tests_dir . 'includes' ) ) {
 	fwrite(
 		STDERR,
-		'The WordPress PHPUnit test suite could not be found. Set WP_TESTS_DIR or WP_DEVELOP_DIR to a wordpress-develop checkout.' . PHP_EOL
+		'The WordPress PHPUnit test suite could not be found at WP_TESTS_DIR. Start wp-env and run PHPUnit inside its CLI container.' . PHP_EOL
 	);
 	exit( 1 );
 }

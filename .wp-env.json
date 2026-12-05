@@ -1,0 +1,9 @@
+{
+  "testsEnvironment": false,
+  "plugins": [
+    "."
+  ],
+  "lifecycleScripts": {
+    "afterStart": "wp-env run cli sh -lc 'set -eu; wp plugin activate OTP-Plugin/otp-plugin.php --quiet; wp theme activate twentytwentyfive --quiet'"
+  }
+}
