@@ -48,6 +48,10 @@ final class MeliPayamakProviderConfiguration {
 		$legacy      = isset( $credentials['legacy_webservice'] ) && is_array( $credentials['legacy_webservice'] ) ? $credentials['legacy_webservice'] : array();
 		$provider    = isset( $settings['provider'] ) && is_array( $settings['provider'] ) ? $settings['provider'] : array();
 
+		if ( ! isset( $credentials['auth_model'] ) || 'legacy_webservice' !== $credentials['auth_model'] ) {
+			return null;
+		}
+
 		$mode = isset( $provider['delivery_method'] ) && is_string( $provider['delivery_method'] )
 			? $provider['delivery_method']
 			: 'unconfigured';
