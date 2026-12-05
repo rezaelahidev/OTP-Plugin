@@ -16,6 +16,7 @@
 	const { InspectorControls, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const {
 		PanelBody,
+		Dashicon,
 		SelectControl,
 		TextControl,
 		RangeControl,
@@ -50,27 +51,21 @@
 	];
 
 	/**
-	 * Creates a small inline SVG icon for a native inspector panel.
+	 * Returns a native WordPress Dashicon for an inspector panel.
 	 *
-	 * @param {string} path SVG path data.
-	 * @return {Object} SVG element.
+	 * @param {string} name Dashicons icon name.
+	 * @return {Object|null} Native WordPress icon element.
 	 */
-	function panelIcon( path ) {
-		return el(
-			'svg',
-			{
-				viewBox: '0 0 24 24',
-				width: 20,
-				height: 20,
-				fill: 'none',
-				stroke: 'currentColor',
-				strokeWidth: 1.7,
-				strokeLinecap: 'round',
-				strokeLinejoin: 'round',
-				'aria-hidden': true,
-			},
-			el( 'path', { d: path } )
-		);
+	function panelIcon( name ) {
+		if ( ! Dashicon ) {
+			return null;
+		}
+
+		return el( Dashicon, {
+			icon: name,
+			className: 'otp-auth-block__panel-icon',
+			'aria-hidden': true,
+		} );
 	}
 
 	function colorControl( attributes, set, key, label, help ) {
@@ -118,7 +113,7 @@
 				PanelBody,
 				{
 					title: __( 'Form and registration', 'melipayamak-otp' ),
-					icon: panelIcon( 'M4 5h16M4 12h16M4 19h16M8 5v14' ),
+					icon: panelIcon( 'admin-settings' ),
 					initialOpen: true,
 				},
 				el( SelectControl, {
@@ -147,9 +142,7 @@
 				PanelBody,
 				{
 					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon(
-						'M4 5h16v14H4z M8 14l3-3 2 2 2-3 3 4 M8 9h.01'
-					),
+					icon: panelIcon( 'format-image' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -213,9 +206,7 @@
 				PanelBody,
 				{
 					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon(
-						'M12 3v18 M17 7a5 5 0 1 0 0 10 M20 5a9 9 0 1 0 0 14'
-					),
+					icon: panelIcon( 'editor-code' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -244,9 +235,7 @@
 				PanelBody,
 				{
 					title: __( 'Colors', 'melipayamak-otp' ),
-					icon: panelIcon(
-						'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h3a4 4 0 0 0 4-4c0-3-3-6-7-6z M7.5 10h.01 M10 7h.01 M15 7h.01'
-					),
+					icon: panelIcon( 'art' ),
 					initialOpen: true,
 				},
 				colorControl(
@@ -282,9 +271,7 @@
 				PanelBody,
 				{
 					title: __( 'Layout and shape', 'melipayamak-otp' ),
-					icon: panelIcon(
-						'M4 4h16v16H4z M8 8h8v8H8z M2 12h2 M20 12h2'
-					),
+					icon: panelIcon( 'screenoptions' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -353,9 +340,7 @@
 				PanelBody,
 				{
 					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon(
-						'M4 6h16 M4 12h10 M4 18h16 M8 3v6 M14 9v6'
-					),
+					icon: panelIcon( 'editor-paragraph' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
