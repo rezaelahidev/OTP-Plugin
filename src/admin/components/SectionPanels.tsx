@@ -298,19 +298,49 @@ export function SectionPanels( {
 				>
 					<SelectControl
 						id="provider-auth-model"
-						label={ __( 'Active authentication profile', 'melipayamak-otp' ) }
+						label={ __(
+							'Active authentication profile',
+							'melipayamak-otp'
+						) }
 						value={ settings.credentials.auth_model }
 						options={ [
-							{ value: 'unconfigured', label: __( 'Not configured', 'melipayamak-otp' ) },
-							{ value: 'legacy_webservice', label: __( 'Legacy WebService', 'melipayamak-otp' ) },
-							{ value: 'console_rest_auth_token', label: __( 'Console REST Auth Token', 'melipayamak-otp' ) },
+							{
+								value: 'unconfigured',
+								label: __(
+									'Not configured',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'legacy_webservice',
+								label: __(
+									'Legacy WebService',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'console_rest_auth_token',
+								label: __(
+									'Console REST Auth Token',
+									'melipayamak-otp'
+								),
+							},
 						] }
-						description={ __( 'MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile.', 'melipayamak-otp' ) }
+						description={ __(
+							'MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile.',
+							'melipayamak-otp'
+						) }
 						onChange={ updateAuthModel }
 					/>
 					<TabPanel
 						className="otp-tab-panel"
 						activeClass="active-tab"
+						initialTabName={
+							settings.credentials.auth_model ===
+							'console_rest_auth_token'
+								? 'console-rest-auth-token'
+								: 'legacy-webservice'
+						}
 						tabs={ [
 							{
 								name: 'legacy-webservice',
