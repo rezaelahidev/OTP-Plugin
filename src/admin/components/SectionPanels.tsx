@@ -615,7 +615,7 @@ export function SectionPanels( {
 					{ settings.provider.delivery_method === 'direct_otp' && (
 						<p className="otp-app__notice">
 							{ __(
-								'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there. The HTTP transport is being implemented in M14.2.',
+								'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there.',
 								'melipayamak-otp'
 							) }
 						</p>
@@ -641,38 +641,7 @@ export function SectionPanels( {
 									} )
 								}
 							/>
-							<SelectControl
-								id="provider-pattern-variant"
-								label={ __(
-									'Approved pattern method',
-									'melipayamak-otp'
-								) }
-								value={ settings.provider.pattern_variant }
-								options={ [
-									{
-										value: 'base_number',
-										label: 'SendByBaseNumber',
-									},
-									{
-										value: 'base_number2',
-										label: 'SendByBaseNumber2',
-									},
-									{
-										value: 'base_number3',
-										label: 'SendByBaseNumber3',
-									},
-									{
-										value: 'base_number4',
-										label: 'SendByBaseNumber4',
-									},
-								] }
-								onChange={ ( patternVariant ) =>
-									updateProvider( {
-										pattern_variant:
-											patternVariant as OtpSettings[ 'provider' ][ 'pattern_variant' ],
-									} )
-								}
-							/>
+														/>
 							<p className="otp-app__field-description">
 								{ __(
 									'Keep variables in exactly the same order as the approved pattern. Add one OTP placeholder and any fixed text variables required by the pattern.',
@@ -783,7 +752,7 @@ export function SectionPanels( {
 							) }
 							<p className="otp-app__field-description">
 								{ __(
-									'Pattern transport is scheduled for M14.3. This configuration is stored but does not send messages yet.',
+									'Pattern delivery uses the default SendByBaseNumber operation. Keep the configured variables in the same order as the approved pattern.',
 									'melipayamak-otp'
 								) }
 							</p>
