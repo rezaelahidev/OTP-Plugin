@@ -64,7 +64,7 @@ final class MeliPayamakProviderConfiguration {
 		$password = isset( $legacy['password'] ) && is_string( $legacy['password'] ) ? $legacy['password'] : '';
 		$sender   = isset( $otp['sender_line'] ) && is_string( $otp['sender_line'] ) ? trim( $otp['sender_line'] ) : '';
 
-		if ( '' === $username || '' === $password ) {
+		if ( '' === $username || '' === trim( $password ) ) {
 			return null;
 		}
 
@@ -79,7 +79,7 @@ final class MeliPayamakProviderConfiguration {
 		$variant  = isset( $provider['pattern_variant'] ) && is_string( $provider['pattern_variant'] ) ? $provider['pattern_variant'] : '';
 		$variables = isset( $provider['pattern_variables'] ) && is_array( $provider['pattern_variables'] ) ? $provider['pattern_variables'] : array();
 
-		if ( $body_id < 1 || ! in_array( $variant, array( 'base_number', 'base_number2', 'base_number3', 'base_number4' ), true ) ) {
+		if ( $body_id < 1 || $body_id > 2147483647 || ! in_array( $variant, array( 'base_number', 'base_number2', 'base_number3', 'base_number4' ), true ) ) {
 			return null;
 		}
 
@@ -89,14 +89,25 @@ final class MeliPayamakProviderConfiguration {
 
 		$otp_placeholders = 0;
 		foreach ( $variables as $variable ) {
-			if ( ! is_array( $variable ) || ! isset( $variable['type'], $variable['value'] ) || ! is_string( $variable['type'] ) || ! is_string( $variable['value'] ) ) {
+			if (
+				! is_array( $variable ) ||
+				2 !== count( $variable ) ||
+				! isset( $variable['type'], $variable['value'] ) ||
+				! is_string( $variable['type'] ) ||
+				! is_string( $variable['value'] )
+			) {
 				return null;
 			}
+
 			if ( 'otp' === $variable['type'] ) {
+				if ( '' !== $variable['value'] ) {
+					return null;
+				}
 				++$otp_placeholders;
 			} elseif (
 				'text' !== $variable['type'] ||
 				'' === trim( $variable['value'] ) ||
+				strlen( $variable['value'] ) > 100 ||
 				( 'base_number' !== $variant && false !== strpos( $variable['value'], ';' ) )
 			) {
 				return null;
