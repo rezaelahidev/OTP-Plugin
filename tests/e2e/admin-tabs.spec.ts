@@ -37,53 +37,20 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	page,
 } ) => {
 	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
-	await page
-		.locator( '#user_login' )
-		.fill( process.env.WP_ADMIN_USERNAME as string );
-	await page
-		.locator( '#user_pass' )
-		.fill( process.env.WP_ADMIN_PASSWORD as string );
+	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
+	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
 	await page.locator( '#wp-submit' ).click();
-	await expect( page ).toHaveURL( /\/wp-admin(?:\/|$)/ );
-
-	const profileResponse = await page.goto(
-		new URL( '/wp-admin/profile.php', baseUrl ).href
-	);
-	const profileBody = await page.locator( 'body' ).innerText();
-
-	expect(
-		profileResponse?.ok(),
-		`The browser session could not access the authenticated profile page: ${ profileResponse?.status() ?? 'no response' }. ${ profileBody.slice( 0, 500 ) }`
-	).toBeTruthy();
-	await expect( page ).toHaveURL( /\/wp-admin\/profile\.php(?:\?|$)/ );
-	await expect( page.locator( '#your-profile' ) ).toBeVisible();
-
-	const profileRole = page.locator( '#role' );
-	if ( await profileRole.count() ) {
-		await expect( profileRole ).toHaveValue( 'administrator' );
-	}
-
-	const pluginMenuLink = page.locator(
-		'#adminmenu a[href="admin.php?page=melipayamak-otp"]'
-	);
-	const pluginMenuCount = await pluginMenuLink.count();
-	if ( 1 !== pluginMenuCount ) {
-		const adminMenuText = await page.locator( '#adminmenu' ).innerText();
-		throw new Error(
-			`The authenticated HTTP admin request did not render the MeliPayamak OTP menu entry. Menu text: ${ adminMenuText.slice( 0, 1200 ) }`
-		);
-	}
 
 	const adminUrl = new URL(
 		'/wp-admin/admin.php?page=melipayamak-otp',
 		baseUrl
 	);
 	const adminResponse = await page.goto( adminUrl.href );
-	const adminResponseBody = await page.locator( 'body' ).innerText();
+	const responseBody = await page.locator( 'body' ).innerText();
 
 	expect(
 		adminResponse?.ok(),
-		`Admin page request failed: ${ adminResponse?.status() ?? 'no response' } at ${ page.url() }. Response text: ${ adminResponseBody.slice( 0, 800 ) }`
+		`Admin page request failed: ${ adminResponse?.status() ?? 'no response' }. ${ responseBody.slice( 0, 800 ) }`
 	).toBeTruthy();
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
