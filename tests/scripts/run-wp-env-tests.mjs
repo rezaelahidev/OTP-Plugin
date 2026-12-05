@@ -153,6 +153,40 @@ try {
 	);
 	console.log( `[wp-env] Browser test account roles: ${ adminRoles.trim() }` );
 
+	const adminMenuDiagnostic = await wpEnv(
+		[
+			'run',
+			'cli',
+			'wp',
+			'eval',
+			`$user = get_user_by( 'login', ${ JSON.stringify( adminUsername ) } ); if ( ! $user ) { exit( 2 ); } wp_set_current_user( $user->ID ); do_action( 'admin_menu' ); global $menu; $registered = false; foreach ( (array) $menu as $item ) { if ( isset( $item[2] ) && 'melipayamak-otp' === $item[2] ) { $registered = true; break; } } echo 'manage_options=' . ( current_user_can( 'manage_options' ) ? 'yes' : 'no' ) . ';menu=' . ( $registered ? 'registered' : 'missing' ) . "\\n";`,
+		],
+		{ capture: true }
+	);
+	console.log( `[wp-env] Admin menu diagnostic: ${ adminMenuDiagnostic.trim() }` );
+	if ( ! adminMenuDiagnostic.includes( 'manage_options=yes;menu=registered' ) ) {
+		throw new Error( 'The admin user lacks manage_options or the plugin admin menu was not registered.' );
+	}
+
+	const activeTheme = await wpEnv(
+		[ 'run', 'cli', 'wp', 'option', 'get', 'stylesheet' ],
+		{ capture: true }
+	);
+	console.log( `[wp-env] Active WordPress theme: ${ activeTheme.trim() }` );
+	if ( ! activeTheme.trim() ) {
+		const availableThemes = await wpEnv(
+			[ 'run', 'cli', 'wp', 'theme', 'list', '--field=name' ],
+			{ capture: true }
+		);
+		const themeName = availableThemes
+			.split( /\\r?\\n/ )
+			.map( ( line ) => line.trim() )
+			.find( ( line ) => /^[a-z0-9][a-z0-9-]*$/i.test( line ) );
+		if ( ! themeName ) {
+			throw new Error( 'The wp-env installation has no available theme for frontend rendering.' );
+		}
+		await wpEnv( [ 'run', 'cli', 'wp', 'theme', 'activate', themeName ] );
+	}
 	console.log( '\n[wp-env] Verifying plugin bootstrap in the development environment.' );
 	await wpEnv( [
 		'run',
