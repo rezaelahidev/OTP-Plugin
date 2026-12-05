@@ -19,15 +19,20 @@ interface MeliPayamakOtpTransport {
 	/**
 	 * Send through the provider's direct OTP operation.
 	 *
-	 * @return true|WP_Error
+	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
+	 * @param string                           $destination Provider-compatible recipient.
+	 * @param string                           $code Generated OTP.
+	 * @return true|WP_Error Delivery result.
 	 */
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code );
 
 	/**
 	 * Send through an approved provider pattern.
 	 *
-	 * @param array $ordered_variables Variables in the approved pattern order.
-	 * @return true|WP_Error
+	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
+	 * @param string                           $destination Provider-compatible recipient.
+	 * @param array                            $ordered_variables Variables in approved pattern order.
+	 * @return true|WP_Error Delivery result.
 	 */
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables );
 }
