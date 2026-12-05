@@ -51,11 +51,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		baseUrl
 	);
 	const adminResponse = await page.goto( adminUrl.href );
-	const adminResponseBody = await adminResponse?.text();
+	const adminResponseBody = await page.locator( 'body' ).innerText();
 
 	expect(
 		adminResponse?.ok(),
-		`Admin page request failed: ${ adminResponse?.status() ?? 'no response' } at ${ page.url() }. Response: ${ ( adminResponseBody ?? '' ).slice( 0, 1600 ) }`
+		`Admin page request failed: ${ adminResponse?.status() ?? 'no response' } at ${ page.url() }. Response text: ${ adminResponseBody.slice( 0, 800 ) }`
 	).toBeTruthy();
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
