@@ -100,7 +100,8 @@
   },
   "editorStyle": [
     "file:../../assets/css/fonts.css",
-    "file:../../assets/css/authentication-form.css"
+    "file:../../assets/css/authentication-form.css",
+    "file:./editor.css"
   ],
   "editorScript": "file:./index.js"
 }
