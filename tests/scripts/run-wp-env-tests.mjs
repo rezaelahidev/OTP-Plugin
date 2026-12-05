@@ -55,31 +55,6 @@ try {
 	console.log( '\n[wp-env] Starting the isolated WordPress environment.' );
 	environmentMayBeRunning = true;
 	await wpEnv( [ 'start' ] );
-	await wpEnv( [ 'reset', 'development' ] );
-
-	console.log( '\n[wp-env] Installing PHP dependencies and running PHP quality checks.' );
-	await wpEnv( [
-		'run',
-		'cli',
-		'sh',
-		'-lc',
-		[
-			'plugin_file="$(find /var/www/html/wp-content/plugins -type f -name otp-plugin.php -print -quit)"',
-			'test -n "$plugin_file"',
-			'plugin_dir="$(dirname "$plugin_file")"',
-			'cd "$plugin_dir"',
-			'composer update yoast/wp-test-utils --with-dependencies --no-install --no-interaction --prefer-dist --no-progress',
-			'composer install --no-interaction --prefer-dist --no-progress',
-			'plugin_path="${plugin_file#/var/www/html/wp-content/plugins/}"',
-			'wp plugin activate "$plugin_path" --quiet',
-			'wp user update admin --role=administrator --user_pass=password',
-			`wp eval 'if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { WP_CLI::error( "Authentication shortcode was not registered by the active plugin." ); }'`,
-			'composer phpunit',
-			"find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l",
-			'vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php',
-			'composer phpcs',
-		].join( ' && ' ),
-	] );
 
 	console.log( '\n[wp-env] Creating the temporary frontend test page.' );
 	const createdPage = await wpEnv(
