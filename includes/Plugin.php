@@ -36,46 +36,102 @@ final class Plugin {
 
 	public const VERSION = '0.1.0';
 
-	/** @var null|Plugin */
+	/**
+	 * The Plugin's instance is stored in a static field.
+	 *
+	 * @var null|Plugin
+	 */
 	private static $instance = null;
 
-	/** @var string */
+	/**
+	 * Absolute path to the plugin entry file.
+	 *
+	 * @var string
+	 */
 	private $plugin_file;
 
-	/** @var AdminPage */
+	/**
+	 * Plugin administration page component.
+	 *
+	 * @var AdminPage
+	 */
 	private $admin_page;
 
-	/** @var Assets */
+	/**
+	 * Plugin administration assets component.
+	 *
+	 * @var Assets
+	 */
 	private $assets;
 
-	/** @var Settings */
+	/**
+	 * Plugin settings and REST boundary.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
-	/** @var PhoneIdentitySchema */
+	/**
+	 * Phone identity schema lifecycle.
+	 *
+	 * @var PhoneIdentitySchema
+	 */
 	private $phone_identity_schema;
 
-	/** @var PhoneIdentityRepository */
+	/**
+	 * Phone identity repository.
+	 *
+	 * @var PhoneIdentityRepository
+	 */
 	private $phone_identity_repository;
 
-	/** @var PhoneIdentityService */
+	/**
+	 * Shared phone identity application service.
+	 *
+	 * @var PhoneIdentityService
+	 */
 	private $phone_identity_service;
 
-	/** @var LegacyPhoneMetadataMigrator */
+	/**
+	 * Legacy phone metadata migration service.
+	 *
+	 * @var LegacyPhoneMetadataMigrator
+	 */
 	private $legacy_phone_metadata_migrator;
 
-	/** @var AuthenticationSchema */
+	/**
+	 * Site-scoped authentication challenge schema lifecycle.
+	 *
+	 * @var AuthenticationSchema
+	 */
 	private $authentication_schema;
 
-	/** @var AuthenticationController */
+	/**
+	 * Public authentication REST controller.
+	 *
+	 * @var AuthenticationController
+	 */
 	private $authentication_controller;
 
-	/** @var AuthenticationFormRenderer */
+	/**
+	 * Shared frontend authentication form renderer.
+	 *
+	 * @var AuthenticationFormRenderer
+	 */
 	private $authentication_form_renderer;
 
-	/** @var AuthenticationEmbedController */
+	/**
+	 * Gutenberg block and shortcode registration.
+	 *
+	 * @var AuthenticationEmbedController
+	 */
 	private $authentication_embed_controller;
 
-	/** @var PrivacySafeLogger */
+	/**
+	 * Privacy-conscious operational logger shared by backend services.
+	 *
+	 * @var PrivacySafeLogger
+	 */
 	private $privacy_safe_logger;
 
 	/**
@@ -92,13 +148,13 @@ final class Plugin {
 		$this->settings            = new Settings();
 		$this->privacy_safe_logger = new PrivacySafeLogger();
 
-		$this->phone_identity_schema          = new PhoneIdentitySchema();
-		$this->phone_identity_repository      = new PhoneIdentityRepository();
-		$this->phone_identity_service         = new PhoneIdentityService(
+		$this->phone_identity_schema           = new PhoneIdentitySchema();
+		$this->phone_identity_repository       = new PhoneIdentityRepository();
+		$this->phone_identity_service          = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
 			$this->phone_identity_repository
 		);
-		$this->legacy_phone_metadata_migrator = new LegacyPhoneMetadataMigrator(
+		$this->legacy_phone_metadata_migrator  = new LegacyPhoneMetadataMigrator(
 			$this->phone_identity_service,
 			$this->phone_identity_repository,
 			null,
@@ -168,18 +224,36 @@ final class Plugin {
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
 	}
 
+	/**
+	 * Returns the shared frontend authentication form renderer.
+	 *
+	 * @return AuthenticationFormRenderer
+	 */
 	public function get_authentication_form_renderer(): AuthenticationFormRenderer {
 		return $this->authentication_form_renderer;
 	}
 
+	/**
+	 * Returns the shared phone identity application service.
+	 *
+	 * @return PhoneIdentityService
+	 */
 	public function get_phone_identity_service(): PhoneIdentityService {
 		return $this->phone_identity_service;
 	}
 
+	/**
+	 * Returns the legacy phone metadata migration service.
+	 *
+	 * @return LegacyPhoneMetadataMigrator
+	 */
 	public function get_legacy_phone_metadata_migrator(): LegacyPhoneMetadataMigrator {
 		return $this->legacy_phone_metadata_migrator;
 	}
 
+	/**
+	 * Loads the plugin translation files.
+	 */
 	public function load_text_domain(): void {
 		load_plugin_textdomain(
 			'melipayamak-otp',
