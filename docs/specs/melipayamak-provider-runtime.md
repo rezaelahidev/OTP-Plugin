@@ -98,7 +98,7 @@ The test action is an explicit administrator-triggered live SMS operation. It mu
 
 ## Persistence and database decision
 
-Provider configuration reuses the existing non-autoloaded `melipayamak_otp_settings` WordPress option and its credential-redaction rules. OTP challenges continue to use the existing authentication challenge table; canonical phone identities continue to use the existing phone-identity table. Provider receipt IDs are request-scoped metadata only and are not persisted.
+Provider configuration reuses the existing non-autoloaded `melipayamak_otp_settings` WordPress option and its credential-redaction rules. OTP challenges continue to use the existing authentication challenge table; canonical phone identities continue to use the existing phone-identity table. Provider receipt IDs are stored on existing challenge rows as internal metadata; no new provider table is added.
 
 **M14 does not require a new database table.** Do not add a provider log, delivery, queue, or receipt table merely to support synchronous OTP transport. Reconsider a dedicated table only if a separately approved requirement introduces durable delivery history, asynchronous dispatch/retries, delivery-report polling, reconciliation, or retention/audit queries. Such a future schema must define data minimization, retention, access control, indexing, multisite scope, and uninstall behavior before implementation.
 
