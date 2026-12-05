@@ -29,7 +29,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
 		return $this->request(
-			'SendOtp',
+			'SendOTP',
 			array(
 				'username' => $configuration->username(),
 				'password' => $configuration->password(),
@@ -161,7 +161,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	private function is_known_provider_error( string $operation, string $code ): bool {
 		$common = array( '0', '2', '7', '10', '11', '12', '18', '19', '-108', '-109', '-110', '-111', '-112' );
-		$method = 'SendOtp' === $operation
+		$method = 'SendOTP' === $operation
 			? array( '3', '4', '5', '6', '9', '14', '15', '16', '17', '-100' )
 			: array( '-10', '-6', '-5', '-4', '-3', '-2', '-1', '6' );
 
@@ -216,7 +216,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 		);
 
 		$code_map = $common;
-		if ( 'SendOtp' === $operation ) {
+		if ( 'SendOTP' === $operation ) {
 			$code_map = array_merge( $code_map, $direct );
 		} elseif ( 'BaseServiceNumber' === $operation ) {
 			$code_map = array_merge( $code_map, $pattern );
