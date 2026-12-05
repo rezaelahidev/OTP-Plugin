@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Provider;
 
+use Melipayamak\Otp\Authentication\OtpDeliveryGateway;
 use WP_Error;
 use WP_REST_Request;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
@@ -22,7 +23,7 @@ final class MeliPayamakProviderTestController {
 	private const REST_ROUTE     = '/provider/test';
 	private const COOLDOWN       = 60;
 
-	/** @var MeliPayamakOtpDeliveryGateway */
+	/** @var OtpDeliveryGateway */
 	private $gateway;
 
 	/**
@@ -30,7 +31,7 @@ final class MeliPayamakProviderTestController {
 	 *
 	 * @param MeliPayamakOtpDeliveryGateway $gateway Configured delivery gateway.
 	 */
-	public function __construct( MeliPayamakOtpDeliveryGateway $gateway ) {
+	public function __construct( OtpDeliveryGateway $gateway ) {
 		$this->gateway = $gateway;
 	}
 
