@@ -4,15 +4,6 @@
   "phpVersion": "8.3",
   "mariadbVersion": "11.8",
   "port": 8888,
-  "config": {
-    "WP_DEBUG": true,
-    "SCRIPT_DEBUG": true,
-    "WP_ENVIRONMENT_TYPE": "local",
-    "DISABLE_WP_CRON": true
-  },
-  "mappings": {
-    "wp-content/plugins/melipayamak-otp": "."
-  },
   "plugins": [
     "."
   ]
