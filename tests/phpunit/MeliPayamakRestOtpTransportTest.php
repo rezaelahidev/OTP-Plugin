@@ -79,16 +79,6 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 			'code'     => '654321',
 		), json_decode( $this->request_args['body'], true ) );
 		$this->assertSame( 0, $this->request_args['redirection'] );
-		$this->assertSame(
-			array(
-				'username' => 'test-user',
-				'password' => 'test-api-key',
-				'from'     => '50004001',
-				'to'       => '09121234567',
-				'code'     => '654321',
-			),
-			json_decode( $this->request_args['body'], true )
-		);
 	}
 
 	public function test_pattern_uses_rest_operation_and_semicolon_serializes_variable_order(): void {
@@ -137,7 +127,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_pattern_operation_rejects_receipts_shorter_than_sixteen_digits(): void {
-		$this->response_body = '123456';
+		$this->response_body = '{"Value":"123456","RetStatus":1,"StrRetStatus":"Ok"}';
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
 
