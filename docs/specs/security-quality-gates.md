@@ -2,7 +2,7 @@
 
 ## Supported runtime
 
-The plugin header declares WordPress 7.1.5 or later and PHP 8.3 or later. Composer enforces PHP 8.3. The CI PHP quality matrix runs PHPUnit, syntax checks, and scoped coding standards on PHP 8.3 and 8.4. The project does not claim support for older PHP versions.
+The plugin header declares WordPress 7.1.5 or later and PHP 8.3 or later. Composer enforces PHP 8.3. CI runs the real WordPress integration suite, PHP syntax checks, and coding standards on PHP 8.3 and 8.4 using the official wp-env CLI container. The minimal wp-env configuration follows the latest production WordPress release instead of pinning a WordPress version. The project does not claim support for older PHP versions.
 
 WooCommerce-specific behavior is not implemented or activated. The core identity and authentication services do not depend on WooCommerce classes or hooks. The WooCommerce settings tab is explicitly informational/storage-only; checkout and billing-phone integration remain out of scope until a separately scoped integration is tested against supported WooCommerce releases.
 
@@ -34,7 +34,7 @@ Raw phone numbers, user IDs, challenge IDs, OTPs, passwords, API credentials, to
 
 The shared renderer uses explicit labels, unique IDs per instance, semantic sections, a live status region, keyboard-operable buttons/selects, and visible field-level feedback. Direction is derived from WordPress RTL state. Template CSS is scoped under .mp-otp-auth, uses logical properties, and includes a mobile breakpoint. PHPUnit tests cover RTL/LTR markup, accessibility attributes, responsive CSS markers, and multiple instances.
 
-The JavaScript browser regression suite checks the authentication stylesheet in Chromium. The wp-env Playwright E2E suite runs against a real WordPress 7.1.5 site: it verifies the admin shell and frontend shortcode rendering, including multiple instances and customization attributes. All browser requests are restricted to the isolated local origin. Tests do not send live SMS, call the production OTP provider, or replace cross-browser and screen-reader certification.
+The JavaScript browser regression suite checks the authentication stylesheet in Chromium. The wp-env Playwright E2E suite runs against a real WordPress installation: it verifies the admin shell and frontend shortcode rendering, including multiple instances and customization attributes. All browser requests are restricted to the isolated local origin. Tests do not send live SMS, call the production OTP provider, or replace cross-browser and screen-reader certification.
 
 ## Migration, rollback, and recovery
 
@@ -58,8 +58,8 @@ The JavaScript browser regression suite checks the authentication stylesheet in 
 M11.9 is not a production release approval. The following items remain gated:
 
 1. **OTP delivery:** UnavailableOtpDeliveryGateway remains the production adapter. A provider adapter, credential verification, delivery integration tests, and a separate authorization for live messages are required before OTP authentication can be enabled in production.
-2. **Quality gates:** CI requires the full repository PHPCS/WPCS check, full JavaScript lint, CSS lint, TypeScript checking, admin build, JavaScript tests, the Chromium stylesheet regression suite, real WordPress wp-env integration and Playwright E2E, PHP syntax checks, and PHPUnit on PHP 8.3 and 8.4. The M11-specific PHP and frontend lint checks remain explicit alongside the repository-wide checks.
-3. **Runtime matrix:** CI validates WordPress 7.1.5 with PHP 8.3 and 8.4 in isolated wp-env Docker containers. A broader WordPress-version compatibility matrix and supported WooCommerce integration tests have not been completed.
+2. **Quality gates:** CI requires the full repository PHPCS/WPCS check, full JavaScript lint, CSS lint, TypeScript checking, admin build, JavaScript tests, the Chromium stylesheet regression suite, real WordPress wp-env integration and Playwright E2E, PHP syntax checks, and PHPUnit on PHP 8.3 and 8.4.
+3. **Runtime matrix:** CI validates the current production WordPress release on PHP 8.3 and 8.4 in isolated wp-env Docker containers. A broader WordPress-version compatibility matrix and supported WooCommerce integration tests have not been completed.
 4. **Browser validation:** end-to-end live OTP delivery, cross-browser behavior, and assistive-technology certification require an authorized provider test environment and a configured WordPress site.
 
 These blockers must remain visible in release review. Do not activate live delivery, enable remote logging, or claim WooCommerce compatibility as part of M11.
