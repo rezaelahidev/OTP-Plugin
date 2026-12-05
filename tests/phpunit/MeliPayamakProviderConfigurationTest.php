@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Tests;
 
+use Melipayamak\Otp\Authentication\OtpDeliveryResult;
 use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakOtpTransport;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
 use Melipayamak\Otp\Provider\MeliPayamakTransportResult;
 use PHPUnit\Framework\TestCase;
-use WP_Error;
 
 final class MeliPayamakProviderConfigurationTest extends TestCase {
 
@@ -111,7 +111,9 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			new MeliPayamakRecipientFormatter()
 		);
 
-		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
+		$result = $gateway->deliver( '+989121234567', '654321' );
+		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
+		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame( 'direct', $transport->method );
 		$this->assertSame( '09121234567', $transport->destination );
 		$this->assertSame( '654321', $transport->code );
@@ -129,7 +131,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		);
 
 		$this->assertTrue( $gateway->deliver( '+989121234567', '654321' ) );
-		$this->assertSame( '5084123456789012345', $gateway->last_receipt_id() );
+		$this->assertSame( '5084123456789012345', $result->receipt_id() );
 	}
 
 	public function test_gateway_rejects_non_iranian_recipient_formats_without_calling_transport(): void {
@@ -146,8 +148,9 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 		$result = $gateway->deliver( '+14155550123', '654321' );
 
-		$this->assertInstanceOf( WP_Error::class, $result );
-		$this->assertSame( 'melipayamak_recipient_unsupported', $result->get_error_code() );
+		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
+		$this->assertTrue( $result->is_rejected() );
+		$this->assertSame( 'melipayamak_recipient_unsupported', $result->reason_code() );
 		$this->assertNull( $transport->method );
 	}
 
