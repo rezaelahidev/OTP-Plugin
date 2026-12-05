@@ -2,11 +2,13 @@ import { spawn } from 'node:child_process';
 
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const npxCommand = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-const pluginDirectory = 'wp-content/plugins/melipayamak-otp';
 const pageSlug = 'otp-auth-e2e';
 const pageContent =
 	'[melipayamak_otp_auth] ' +
 	'[melipayamak_otp_auth template="snapp" content_width="620" accent_color="#1769aa"]';
+
+let pluginDirectory = '';
+let pluginSlug = '';
 
 function run( command, args, options = {} ) {
 	const { capture = false, env = {} } = options;
@@ -46,8 +48,12 @@ function run( command, args, options = {} ) {
 const wpEnv = ( args, options ) =>
 	run( npmCommand, [ 'run', 'wp-env', '--', ...args ], options );
 
-const pluginCommand = ( command, args = [], options ) =>
-	wpEnv(
+const pluginCommand = ( command, args = [], options ) => {
+	if ( ! pluginDirectory ) {
+		throw new Error( 'The wp-env plugin mount has not been resolved yet.' );
+	}
+
+	return wpEnv(
 		[
 			'run',
 			'cli',
@@ -57,6 +63,7 @@ const pluginCommand = ( command, args = [], options ) =>
 		],
 		options
 	);
+};
 
 let environmentMayBeRunning = false;
 let fixtureId = '';
@@ -72,13 +79,48 @@ try {
 	console.log( '\n[wp-env] Resetting the isolated development database.' );
 	await wpEnv( [ 'reset', 'development' ] );
 
-	console.log( '\n[wp-env] Verifying Composer dependencies are available in the mapped plugin directory.' );
+	console.log( '\n[wp-env] Resolving the plugin mount created from plugins: ["."].' );
+	const pluginEntries = await wpEnv(
+		[
+			'run',
+			'cli',
+			'sh',
+			'-lc',
+			'find /var/www/html/wp-content/plugins -mindepth 2 -maxdepth 3 -type f -name otp-plugin.php -print',
+		],
+		{ capture: true }
+	);
+	const pluginEntry = pluginEntries
+		.split( /\r?\n/ )
+		.map( ( line ) => line.trim() )
+		.find(
+			( line ) =>
+				line.startsWith( '/var/www/html/wp-content/plugins/' ) &&
+				line.endsWith( '/otp-plugin.php' )
+		);
+
+	if ( ! pluginEntry ) {
+		throw new Error(
+			'wp-env did not mount otp-plugin.php under /var/www/html/wp-content/plugins. ' +
+			'Discovered plugin entries:\n' + pluginEntries
+		);
+	}
+
+	pluginDirectory = pluginEntry
+		.slice( '/var/www/html/'.length )
+		.slice( 0, -'/otp-plugin.php'.length );
+	pluginSlug = pluginDirectory.slice( 'wp-content/plugins/'.length );
+	const pluginFile = `${ pluginSlug }/otp-plugin.php`;
+
+	console.log( `[wp-env] Resolved plugin directory: ${ pluginDirectory }` );
+
+	console.log( '\n[wp-env] Verifying Composer dependencies and built assets in the mapped plugin directory.' );
 	await wpEnv( [
 		'run',
 		'wordpress',
 		'sh',
 		'-lc',
-		'test -r /var/www/html/wp-content/plugins/melipayamak-otp/vendor/autoload.php && test -f /var/www/html/wp-content/plugins/melipayamak-otp/build/index.js',
+		`test -r /var/www/html/${ pluginDirectory }/vendor/autoload.php && test -f /var/www/html/${ pluginDirectory }/build/index.js`,
 	] );
 
 	console.log( '\n[wp-env] Activating the plugin.' );
@@ -88,7 +130,7 @@ try {
 		'wp',
 		'plugin',
 		'activate',
-		'melipayamak-otp/otp-plugin.php',
+		pluginFile,
 	] );
 
 	console.log( '\n[wp-env] Verifying plugin bootstrap in the development environment.' );
@@ -101,12 +143,13 @@ try {
 	] );
 
 	console.log( '\n[wp-env] Verifying plugin activation and shortcode registration in the actual web-server container.' );
+	const phpPluginFile = JSON.stringify( pluginFile );
 	await wpEnv( [
 		'run',
 		'wordpress',
 		'php',
 		'-r',
-		'require "/var/www/html/wp-load.php"; $plugin = "melipayamak-otp/otp-plugin.php"; $active = (array) get_option( "active_plugins", array() ); if ( ! in_array( $plugin, $active, true ) ) { fwrite( STDERR, "The web-server WordPress database does not list the OTP plugin as active. Active plugins: " . implode( ", ", $active ) . "\\n" ); exit( 1 ); } if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "The web-server WordPress runtime did not register melipayamak_otp_auth.\\n" ); exit( 1 ); } echo "Web-server runtime has the OTP plugin active and the authentication shortcode registered.\\n";',
+		`require "/var/www/html/wp-load.php"; $plugin = ${ phpPluginFile }; $active = (array) get_option( "active_plugins", array() ); if ( ! in_array( $plugin, $active, true ) ) { fwrite( STDERR, "The web-server WordPress database does not list the OTP plugin as active. Active plugins: " . implode( ", ", $active ) . "\\n" ); exit( 1 ); } if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { fwrite( STDERR, "The web-server WordPress runtime did not register melipayamak_otp_auth.\\n" ); exit( 1 ); } echo "Web-server runtime has the OTP plugin active and the authentication shortcode registered.\\n";`,
 	] );
 
 	console.log( '\n[wp-env] Running isolated unit and real WordPress integration tests.' );
