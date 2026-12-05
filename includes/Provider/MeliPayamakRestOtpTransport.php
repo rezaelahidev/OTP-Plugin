@@ -107,7 +107,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 		// Provider documentation defines a successful receipt as a unique ID
 		// longer than 15 digits; short numeric values are documented error codes.
 		if ( null !== $ret_status && 1 !== (int) $ret_status ) {
-			$status_code = 1 === preg_match( '/^-?[0-9]+$/D', $receipt ) && strlen( ltrim( $receipt, '-' ) ) <= 15
+			$has_provider_error_code = 1 === preg_match( '/^-?[0-9]+$/D', $receipt ) &&
+				strlen( ltrim( $receipt, '-' ) ) <= 15;
+			$status_code             = $has_provider_error_code
 				? $receipt
 				: ( is_numeric( $ret_status ) ? (string) (int) $ret_status : '' );
 			return $this->delivery_error( 'provider_rejected', $operation, $status_code );
