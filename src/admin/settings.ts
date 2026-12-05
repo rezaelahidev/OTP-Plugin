@@ -11,6 +11,13 @@ export type CredentialProfile = 'legacy_webservice' | 'console_rest';
 
 export type AuthModel = 'unconfigured' | CredentialProfile;
 
+export type OtpDeliveryMethod = 'unconfigured' | 'direct_otp' | 'pattern';
+export type PatternMethodVariant = 'base_number' | 'base_number2' | 'base_number3' | 'base_number4';
+export interface PatternVariableSetting {
+	type: 'otp' | 'text';
+	value: string;
+}
+
 export type CustomFieldType =
 	| 'text'
 	| 'email'
@@ -56,6 +63,12 @@ export interface OtpSettings {
 		console_rest: {
 			auth_token_configured: boolean;
 		};
+	};
+	provider: {
+		delivery_method: OtpDeliveryMethod;
+		pattern_body_id: number;
+		pattern_variant: PatternMethodVariant;
+		pattern_variables: PatternVariableSetting[];
 	};
 	login_register: {
 		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi';
@@ -149,6 +162,12 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 			auth_token_configured: false,
 		},
 	},
+	provider: {
+		delivery_method: 'unconfigured',
+		pattern_body_id: 0,
+		pattern_variant: 'base_number',
+		pattern_variables: [ { type: 'otp', value: '' } ],
+	},
 	login_register: {
 		template_id: 'basic',
 		verification_mode: 'otp',
@@ -212,6 +231,10 @@ export function cloneSettings( settings: OtpSettings ): OtpSettings {
 				...settings.credentials.legacy_webservice,
 			},
 			console_rest: { ...settings.credentials.console_rest },
+		},
+		provider: {
+			...settings.provider,
+			pattern_variables: settings.provider.pattern_variables.map( ( variable ) => ( { ...variable } ) ),
 		},
 		login_register: { ...settings.login_register },
 		otp: {
@@ -282,6 +305,10 @@ export function resetSettingsTab(
 			};
 			next.otp.sender_mode = defaults.otp.sender_mode;
 			next.otp.sender_line = defaults.otp.sender_line;
+			next.provider = {
+				...defaults.provider,
+				pattern_variables: defaults.provider.pattern_variables.map( ( variable ) => ( { ...variable } ) ),
+			};
 			next.otp.smart_backup_lines = [
 				...defaults.otp.smart_backup_lines,
 			];
