@@ -49,7 +49,7 @@ Replace the nine static checklist panels with a complete, accessible settings in
 | Provider | Store the two approved MeliPayamak credential profiles only; make no connection or API request. Keep legacy WebService and Console REST/Auth Token credentials distinct as defined in the approved addendum. |
 | Test tab | Show a test-message form but do not allow sending or make network/API calls. |
 | Defaults | OTP length 6; expiry 300 seconds; resend delay 60 seconds; failed attempts 5; temporary lockout 15 minutes. |
-| Login form styles | Standard, Compact, and Minimal. |
+| Authentication templates | Basic, Digikala-inspired, Snapp-inspired, and Tapsi-inspired; selected in the Styles tab and used as the site-wide frontend template. |
 | Custom fields | Label, machine key, type (text, email, phone, select, checkbox), required toggle, and option entries for select fields. Stored only. |
 | Local tests | Do not run tests locally. CI runs Jest and PHPUnit along with lint, type-check, build, and PHPCS. |
 
@@ -78,7 +78,7 @@ Use the task's checklist names as the source for coverage. A blank optional valu
 - Temporary lockout: `15` minutes.
 - Validation bounds: OTP length 4–8 digits; expiry 30–3600 seconds; resend delay 1–600 seconds; failed attempts 1–20; lockout 1–1440 minutes.
 - Registration role: `subscriber` when available; the administrator role is never offered as an automatic registration role.
-- Sender mode: unconfigured; line numbers, template ID, URLs, and custom-field list: empty.
+- Sender mode: unconfigured; line numbers, URLs, and custom-field list: empty; site-wide authentication template: Basic.
 - Runtime-affecting toggles, WooCommerce toggles, fallback methods, webhook, and error reporting: off.
 - Logo and provider copyright display preferences: on; site-wide template: Basic; colors: inherit template colors; border radius: `-1` (template default); content width: `0` (template width); spacing: `16` px; font size: `16` px; alignment: center.
 
