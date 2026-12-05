@@ -494,10 +494,15 @@ export function SectionPanels( {
 						</div>
 					) }
 				</SettingsCard>
-				<SettingsCard title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }>
+				<SettingsCard
+					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
+				>
 					{ settings.credentials.auth_model !== 'legacy_webservice' && (
 						<p className="otp-app__notice" role="status">
-							{ __( 'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.', 'melipayamak-otp' ) }
+							{ __(
+								'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.',
+								'melipayamak-otp'
+							) }
 						</p>
 					) }
 					<p className="otp-app__field-description">
@@ -508,96 +513,236 @@ export function SectionPanels( {
 					</p>
 					<SelectControl
 						id="provider-delivery-method"
-						label={ __( 'OTP delivery method', 'melipayamak-otp' ) }
+						label={ __(
+							'OTP delivery method',
+							'melipayamak-otp'
+						) }
 						value={ settings.provider.delivery_method }
 						options={ [
-							{ value: 'unconfigured', label: __( 'Not configured', 'melipayamak-otp' ) },
-							{ value: 'direct_otp', label: __( 'Direct OTP WebService method', 'melipayamak-otp' ) },
-							{ value: 'pattern', label: __( 'Approved pattern', 'melipayamak-otp' ) },
+							{
+								value: 'unconfigured',
+								label: __(
+									'Not configured',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'direct_otp',
+								label: __(
+									'Direct OTP WebService method',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'pattern',
+								label: __(
+									'Approved pattern',
+									'melipayamak-otp'
+								),
+							},
 						] }
 						onChange={ ( deliveryMethod ) =>
 							updateProvider( {
-								delivery_method: deliveryMethod as OtpSettings[ 'provider' ][ 'delivery_method' ],
+								delivery_method:
+									deliveryMethod as OtpSettings[ 'provider' ][ 'delivery_method' ],
 							} )
 						}
 					/>
 					{ settings.provider.delivery_method === 'direct_otp' && (
 						<p className="otp-app__notice">
-							{ __( 'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there. The HTTP transport is being implemented in M14.2.', 'melipayamak-otp' ) }
+							{ __(
+								'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there. The HTTP transport is being implemented in M14.2.',
+								'melipayamak-otp'
+							) }
 						</p>
 					) }
 					{ settings.provider.delivery_method === 'pattern' && (
 						<>
 							<NumberControl
 								id="provider-pattern-body-id"
-								label={ __( 'Approved pattern body ID', 'melipayamak-otp' ) }
+								label={ __(
+									'Approved pattern body ID',
+									'melipayamak-otp'
+								) }
 								min={ 1 }
 								max={ 2147483647 }
 								value={ settings.provider.pattern_body_id }
-								error={ getFieldError( fieldErrors, 'provider.pattern_body_id' ) }
-								onChange={ ( patternBodyId ) => updateProvider( { pattern_body_id: patternBodyId } ) }
+								error={ getFieldError(
+									fieldErrors,
+									'provider.pattern_body_id'
+								) }
+								onChange={ ( patternBodyId ) =>
+									updateProvider( {
+										pattern_body_id: patternBodyId,
+									} )
+								}
 							/>
 							<SelectControl
 								id="provider-pattern-variant"
-								label={ __( 'Approved pattern method', 'melipayamak-otp' ) }
+								label={ __(
+									'Approved pattern method',
+									'melipayamak-otp'
+								) }
 								value={ settings.provider.pattern_variant }
 								options={ [
-									{ value: 'base_number', label: 'SendByBaseNumber' },
-									{ value: 'base_number2', label: 'SendByBaseNumber2' },
-									{ value: 'base_number3', label: 'SendByBaseNumber3' },
-									{ value: 'base_number4', label: 'SendByBaseNumber4' },
+									{
+										value: 'base_number',
+										label: 'SendByBaseNumber',
+									},
+									{
+										value: 'base_number2',
+										label: 'SendByBaseNumber2',
+									},
+									{
+										value: 'base_number3',
+										label: 'SendByBaseNumber3',
+									},
+									{
+										value: 'base_number4',
+										label: 'SendByBaseNumber4',
+									},
 								] }
-								onChange={ ( patternVariant ) => updateProvider( { pattern_variant: patternVariant as OtpSettings[ 'provider' ][ 'pattern_variant' ] } ) }
+								onChange={ ( patternVariant ) =>
+									updateProvider( {
+										pattern_variant:
+											patternVariant as OtpSettings[ 'provider' ][ 'pattern_variant' ],
+									} )
+								}
 							/>
 							<p className="otp-app__field-description">
-								{ __( 'Keep variables in exactly the same order as the approved pattern. Add one OTP placeholder and any fixed text variables required by the pattern.', 'melipayamak-otp' ) }
+								{ __(
+									'Keep variables in exactly the same order as the approved pattern. Add one OTP placeholder and any fixed text variables required by the pattern.',
+									'melipayamak-otp'
+								) }
 							</p>
-							{ settings.provider.pattern_variables.map( ( variable, index ) => (
-								<div className="otp-app__field-grid" key={ index }>
-									{ variable.type === 'otp' ? (
-										<TextControl
-										id={ `provider-pattern-variable-${ index }` }
-											label={ sprintf( __( 'Variable %1$d — Generated OTP', 'melipayamak-otp' ), index + 1 ) }
-											value={ __( 'Generated authentication code', 'melipayamak-otp' ) }
-											disabled
-										/>
-									) : (
-										<TextControl
-										id={ `provider-pattern-variable-${ index }` }
-											label={ sprintf( __( 'Variable %1$d — Fixed text', 'melipayamak-otp' ), index + 1 ) }
-											value={ variable.value }
-											error={ getFieldError( fieldErrors, `provider.pattern_variables.${ index }.value` ) }
-											onChange={ ( value ) => updateProvider( { pattern_variables: settings.provider.pattern_variables.map( ( item, itemIndex ) => itemIndex === index ? { ...item, value } : item ) } ) }
-										/>
-									) }
-									<div className="otp-app__field-actions">
-										<button className="button" type="button" disabled={ index === 0 } onClick={ () => movePatternVariable( index, -1 ) }>
-											{ __( 'Move up', 'melipayamak-otp' ) }
-										</button>
-										<button className="button" type="button" disabled={ index === settings.provider.pattern_variables.length - 1 } onClick={ () => movePatternVariable( index, 1 ) }>
-											{ __( 'Move down', 'melipayamak-otp' ) }
-										</button>
+							{ settings.provider.pattern_variables.map(
+								( variable, index ) => (
+									<div
+										className="otp-app__field-grid"
+										key={ index }
+									>
+										{ variable.type === 'otp' ? (
+											<TextControl
+												id={ `provider-pattern-variable-${ index }` }
+												label={ sprintf(
+													__(
+														'Variable %1$d — Generated OTP',
+														'melipayamak-otp'
+													),
+													index + 1
+												) }
+												value={ __(
+													'Generated authentication code',
+													'melipayamak-otp'
+												) }
+												disabled
+											/>
+										) : (
+											<TextControl
+												id={ `provider-pattern-variable-${ index }` }
+												label={ sprintf(
+													__(
+														'Variable %1$d — Fixed text',
+														'melipayamak-otp'
+													),
+													index + 1
+												) }
+												value={ variable.value }
+												error={ getFieldError(
+													fieldErrors,
+													`provider.pattern_variables.${ index }.value`
+												) }
+												onChange={ ( value ) =>
+													updateProvider( {
+														pattern_variables:
+															settings.provider.pattern_variables.map(
+																( item, itemIndex ) =>
+																	itemIndex === index
+																		? { ...item, value }
+																		: item
+																)
+														},
+													)
+												}
+											/>
+										) }
+										<div className="otp-app__field-actions">
+											<button
+												className="button"
+												 type="button"
+												disabled={ index === 0 }
+												 onClick={ () =>
+													movePatternVariable( index, -1 )
+												}
+											>
+												{ __( 'Move up', 'melipayamak-otp' ) }
+											</button>
+											<button
+												className="button"
+												 type="button"
+												disabled={
+														index ===
+														settings.provider.pattern_variables.length -
+															1
+												}
+												 onClick={ () =>
+													movePatternVariable( index, 1 )
+												}
+											>
+												{ __( 'Move down', 'melipayamak-otp' ) }
+											</button>
+										</div>
+										{ variable.type === 'text' && (
+											<button
+												className="button"
+												 type="button"
+												 onClick={ () =>
+													updateProvider( {
+														pattern_variables:
+															settings.provider.pattern_variables.filter(
+																( _, itemIndex ) =>
+																	itemIndex !== index
+															)
+													}
+												)
+											}
+											>
+												{ __( 'Remove variable', 'melipayamak-otp' ) }
+											</button>
+										) }
 									</div>
-									{ variable.type === 'text' && (
-										<button className="button" type="button" onClick={ () => updateProvider( { pattern_variables: settings.provider.pattern_variables.filter( ( _, itemIndex ) => itemIndex !== index ) } ) }>
-											{ __( 'Remove variable', 'melipayamak-otp' ) }
-										</button>
-									) }
-								</div>
-							) ) }
+								)
+							) }
 							<button
 								className="button"
-								disabled={ settings.provider.pattern_variables.length >= 10 }
+								disabled={
+									settings.provider.pattern_variables.length >= 10
+								}
 								type="button"
-								onClick={ () => updateProvider( { pattern_variables: [ ...settings.provider.pattern_variables, { type: 'text', value: '' } ] } ) }
+								onClick={ () =>
+									updateProvider( {
+										pattern_variables: [
+											...settings.provider.pattern_variables,
+											{ type: 'text', value: '' },
+										],
+									} )
+								}
 							>
 								{ __( 'Add fixed text variable', 'melipayamak-otp' ) }
 							</button>
 							{ fieldErrors[ 'provider.pattern_variables' ] && (
-								<p className="otp-app__field-error" role="alert">{ fieldErrors[ 'provider.pattern_variables' ] }</p>
+								<p
+									className="otp-app__field-error"
+									role="alert"
+								>
+									{ fieldErrors[ 'provider.pattern_variables' ] }
+								</p>
 							) }
 							<p className="otp-app__field-description">
-								{ __( 'Pattern transport is scheduled for M14.3. This configuration is stored but does not send messages yet.', 'melipayamak-otp' ) }
+								{ __(
+									'Pattern transport is scheduled for M14.3. This configuration is stored but does not send messages yet.',
+									'melipayamak-otp'
+								) }
 							</p>
 						</>
 					) }
