@@ -12,6 +12,7 @@
     "php": "^8.3"
   },
   "require-dev": {
+    "filp/whoops": "^2.19",
     "phpunit/phpunit": "^9.6",
     "squizlabs/php_codesniffer": "^3.10",
     "symfony/var-dumper": "^6.0",

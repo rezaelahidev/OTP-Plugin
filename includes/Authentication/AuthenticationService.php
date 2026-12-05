@@ -161,7 +161,7 @@ final class AuthenticationService {
 
 		try {
 			$sent = $this->delivery->deliver( $phone_e164, $code );
-		} catch ( \\Throwable $exception ) {
+		} catch ( Throwable $exception ) {
 			$sent = OtpDeliveryResult::indeterminate( 'transport_exception' );
 		}
 		if ( is_wp_error( $sent ) ) {
