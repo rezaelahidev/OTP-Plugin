@@ -768,35 +768,36 @@ export function SectionPanels( {
 												disabled={ index === 0 }
 												onClick={ () =>
 													movePatternVariable(
-									index,
-									-1
-								)
+														index,
+														-1
+													)
 												}
 											>
 												{ __(
-									'Move up',
-									'melipayamak-otp'
-								) }
+													'Move up',
+													'melipayamak-otp'
+												) }
 											</button>
 											<button
 												className="button"
 												type="button"
 												disabled={
 													index ===
-													settings.provider.pattern_variables
-									.length - 1
+													settings.provider
+														.pattern_variables
+														.length - 1
 											}
 												onClick={ () =>
 													movePatternVariable(
-									index,
-									1
-								)
+														index,
+														1
+													)
 												}
 											>
 												{ __(
-									'Move down',
-									'melipayamak-otp'
-								) }
+													'Move down',
+													'melipayamak-otp'
+												) }
 											</button>
 										</div>
 										{ variable.type === 'text' && (
