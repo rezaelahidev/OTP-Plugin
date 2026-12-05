@@ -101,6 +101,12 @@ export function SectionPanels( {
 		( option ) =>
 			Number( option.value ) === settings.advanced.redirect_page_id
 	);
+	const providerTestReady =
+		settings.credentials.auth_model === 'legacy_webservice' &&
+		settings.credentials.legacy_webservice.username_configured &&
+		settings.credentials.legacy_webservice.password_configured &&
+		( ( settings.provider.delivery_method === 'direct_otp' && Boolean( settings.otp.sender_line.trim() ) ) ||
+			( settings.provider.delivery_method === 'pattern' && settings.provider.pattern_body_id > 0 ) );
 	const selectedRole = currentRoleIsAvailable
 		? settings.login_register.default_role
 		: '';
@@ -1486,11 +1492,17 @@ export function SectionPanels( {
 					label={ __( 'Recipient phone number', 'melipayamak-otp' ) }
 					type="tel"
 					value={ testRecipient }
+					description={ __( 'Enter an Iranian mobile number, for example 09121234567.', 'melipayamak-otp' ) }
 					onChange={ setTestRecipient }
 				/>
+				{ ! providerTestReady && (
+					<p className="otp-app__notice" role="status">
+						{ __( 'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.', 'melipayamak-otp' ) }
+					</p>
+				) }
 				<button
 					className="button button-primary"
-					disabled={ testSending || ! testRecipient.trim() }
+					disabled={ ! providerTestReady || testSending || ! testRecipient.trim() }
 					onClick={ () => void sendTestCode() }
 					type="button"
 				>
