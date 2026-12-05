@@ -110,7 +110,7 @@ export function SectionPanels( {
 		).length === 1 &&
 		settings.provider.pattern_variables.every(
 			( variable ) =>
-				variable.type === 'otp' || Boolean( variable.value.trim() )
+				variable.type === 'otp' || ( Boolean( variable.value.trim() ) && ! variable.value.includes( ';' ) )
 		);
 	const providerTestReady =
 		settings.credentials.auth_model === 'legacy_webservice' &&
@@ -802,7 +802,7 @@ export function SectionPanels( {
 							) }
 							<p className="otp-app__field-description">
 								{ __(
-									'Pattern delivery uses the default SendByBaseNumber operation. Keep the configured variables in the same order as the approved pattern.',
+									'Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons.',
 									'melipayamak-otp'
 								) }
 							</p>
