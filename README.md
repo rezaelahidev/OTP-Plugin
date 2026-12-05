@@ -15,6 +15,12 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [cre
 
 Both operations use fixed HTTPS REST endpoints, JSON request bodies (`Content-Type: application/json; charset=utf-8`), and TLS verification enabled. A response is accepted only when the JSON object contains `RetStatus: 1` and a valid `Value`; a provider receipt means accepted by the provider, not delivered to the handset. The adapter does not fall back to the provider's HTTP SOAP endpoints. The direct operation accepts an integer OTP, so generated codes do not begin with zero. Provider acceptance (`recId`) is not a handset delivery receipt.
 
+## Provider data storage
+
+MeliPayamak delivery settings and Legacy WebService credentials reuse the existing non-autoloaded `melipayamak_otp_settings` WordPress option. OTP challenges and canonical phone identities continue to use their existing dedicated tables. Provider send-record IDs are request-scoped metadata and are not persisted.
+
+M14 does not add a database table: synchronous delivery does not require a durable provider queue, send-history store, or receipt ledger. A future requirement for delivery history, asynchronous dispatch, delivery-report polling, or audit retention must be separately specified with privacy, retention, access-control, indexing, multisite, and uninstall behavior before introducing a table.
+
 ## Embedding the authentication form
 
 - Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its React-based inspector exposes native **Settings** and **Styles** tabs for per-instance presentation overrides. The plugin admin **Styles** tab configures the shared frontend defaults (template, branding, logo, copyright, colors, radius, width, spacing, font size, and alignment); explicit block/shortcode values override those defaults.
