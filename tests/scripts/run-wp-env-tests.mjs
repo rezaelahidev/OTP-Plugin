@@ -73,7 +73,7 @@ try {
 			'plugin_path="${plugin_file#/var/www/html/wp-content/plugins/}"',
 			'wp plugin activate "$plugin_path" --quiet',
 			'wp user update admin --role=administrator --user_pass=password',
-			`'if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { WP_CLI::error( "Authentication shortcode was not registered by the active plugin." ); }'`,
+			`wp eval 'if ( ! shortcode_exists( "melipayamak_otp_auth" ) ) { WP_CLI::error( "Authentication shortcode was not registered by the active plugin." ); }'`,
 			'composer phpunit',
 			"find includes tests -name '*.php' -print0 | xargs -0 -n1 php -l",
 			'vendor/bin/phpcs --standard=phpcs.xml includes/Phone includes/Authentication includes/Frontend includes/Logging includes/Plugin.php otp-plugin.php',
