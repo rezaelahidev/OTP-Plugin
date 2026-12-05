@@ -85,6 +85,13 @@ final class FakeOtpAuthenticationDatabase {
 	}
 
 	public function update( string $table, array $data, array $where, array $format = array(), array $where_format = array() ) {
+		if ( isset( $where['id'], $this->challenges[ $where['id'] ] ) ) {
+			foreach ( $data as $key => $value ) {
+				$this->challenges[ $where['id'] ]->{$key} = $value;
+			}
+			return 1;
+		}
+
 		foreach ( $this->identities as $row ) {
 			$matches = true;
 			foreach ( $where as $key => $value ) {
@@ -150,12 +157,13 @@ final class FakeOtpAuthenticationDelivery implements OtpDeliveryGateway {
 	public $code = '';
 	public $fail = false;
 	public $indeterminate = false;
+	public $receipt_id = null;
 
 	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult {
 		if ( $this->indeterminate ) return OtpDeliveryResult::indeterminate( 'test_timeout' );
 		if ( $this->fail ) return OtpDeliveryResult::rejected( 'delivery_failed' );
 		$this->code = $code;
-		return OtpDeliveryResult::accepted();
+		return OtpDeliveryResult::accepted( $this->receipt_id );
 	}
 }
 
@@ -182,6 +190,17 @@ final class AuthenticationServiceTest extends TestCase {
 			'ID' => $user_id,
 			'user_login' => 'user_' . $user_id,
 			'user_pass' => password_hash( $password, PASSWORD_DEFAULT ),
+		);
+	}
+
+	public function test_provider_receipt_is_persisted_as_internal_challenge_metadata(): void {
+		$this->delivery->receipt_id = '5084123456789012345';
+
+		$challenge = $this->service->request_otp( '09123456789', '192.0.2.8' );
+
+		$this->assertSame(
+			'5084123456789012345',
+			$this->database->challenges[ $challenge['challenge_id'] ]->provider_receipt_id
 		);
 	}
 
@@ -317,6 +336,7 @@ final class AuthenticationServiceTest extends TestCase {
 				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + 60 ),
 				'consumed_at'  => null,
 				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+				'provider_receipt_id' => null,
 			)
 		);
 
