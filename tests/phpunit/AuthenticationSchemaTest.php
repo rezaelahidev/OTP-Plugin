@@ -18,6 +18,7 @@ final class AuthenticationSchemaTest extends TestCase {
 		global $wpdb;
 
 		$schema = new AuthenticationSchema();
+		update_option( AuthenticationSchema::OPTION_NAME, '1.0.0', false );
 		$this->assertTrue( $schema->maybe_upgrade() );
 
 		$table   = $schema->get_table_name();
