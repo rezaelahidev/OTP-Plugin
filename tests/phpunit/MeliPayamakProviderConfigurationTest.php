@@ -53,6 +53,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
 
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$this->assertSame( 'base_number2', $configuration->variant() );
 		$this->assertSame( '', $configuration->sender() );
 	}
 
