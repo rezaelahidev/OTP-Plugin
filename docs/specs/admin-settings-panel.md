@@ -258,3 +258,13 @@ Only dependency-ready work with disjoint ownership may proceed in parallel. No C
 - After specification approval, present the technical plan and obtain approval for source/config writes, dependencies, and any commands. The user has authorized creating local branch `feat/otp-admin-settings` from the updated local `main`; no commit, push, PR, or remote write is authorized.
 - User explicitly requested not to run tests locally. The implementation may add focused tests to be run by the approved GitHub Actions workflow; do not execute test commands in the local environment.
 - No build, linters, or CI run has yet been performed for this feature.
+
+
+## Runtime extension: MeliPayamak provider
+
+This document records the original settings-only scope. The later provider integration extends that scope without changing the existing settings persistence or credential-redaction contract. The provider runtime behavior is specified in [MeliPayamak provider runtime](./melipayamak-provider-runtime.md).
+
+- The Test tab now sends a generated verification code only after an administrator enters a recipient and explicitly clicks the send action. The action is capability- and nonce-protected, rate-limited, and may incur provider charges.
+- The Test tab does not accept arbitrary message text. Direct OTP uses the provider's fixed message; pattern mode uses the approved pattern body and ordered variables.
+- The provider selector offers Direct OTP and Approved pattern. Pattern delivery uses the standard array-based `SendByBaseNumber` operation; the SOAP method-variant selector is not exposed.
+- When a valid Legacy WebService configuration is saved, the existing authentication service sends login/registration OTP challenges through the configured provider gateway. The authentication service remains the owner of challenge policy and lifecycle.
