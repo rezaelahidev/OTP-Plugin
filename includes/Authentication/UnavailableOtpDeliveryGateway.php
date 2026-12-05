@@ -9,8 +9,6 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Authentication;
 
-use WP_Error;
-
 /**
  * Prevents accidental SMS/voice delivery until an adapter is explicitly wired.
  */
@@ -21,13 +19,9 @@ final class UnavailableOtpDeliveryGateway implements OtpDeliveryGateway {
 	 *
 	 * @param string $phone_e164 Canonical destination.
 	 * @param string $code Plaintext OTP.
-	 * @return WP_Error
+	 * @return OtpDeliveryResult
 	 */
-	public function deliver( string $phone_e164, string $code ) {
-		return new WP_Error(
-			'otp_delivery_unavailable',
-			__( 'OTP delivery is not configured.', 'melipayamak-otp' ),
-			array( 'status' => 503 )
-		);
+	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult {
+		return OtpDeliveryResult::rejected( 'delivery_unavailable' );
 	}
 }
