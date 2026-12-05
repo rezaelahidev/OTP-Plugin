@@ -293,6 +293,14 @@ final class Settings {
 				'fallback_bale_enabled'  => false,
 				'fallback_voice_enabled' => false,
 			),
+			'provider'       => array(
+				'delivery_method'   => 'unconfigured',
+				'pattern_body_id'   => 0,
+				'pattern_variant'   => 'base_number',
+				'pattern_variables' => array(
+					array( 'type' => 'otp', 'value' => '' ),
+				),
+			),
 			'otp'            => array(
 				'length'               => 6,
 				'expiry_seconds'       => 300,
@@ -301,6 +309,7 @@ final class Settings {
 				'sender_line'          => '',
 				'smart_backup_lines'   => array( '', '', '' ),
 			),
+			'provider'       => $provider,
 			'styles'         => array(
 				'logo_enabled'       => true,
 				'logo_attachment_id' => 0,
@@ -354,7 +363,7 @@ final class Settings {
 	private function validate_settings( array $settings ) {
 		$error = $this->require_keys(
 			$settings,
-			array( 'schema_version', 'general', 'login_register', 'otp', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
+			array( 'schema_version', 'general', 'login_register', 'otp', 'provider', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
 			'settings'
 		);
 
@@ -406,6 +415,11 @@ final class Settings {
 
 		if ( is_wp_error( $otp ) ) {
 			return $otp;
+		}
+
+		$provider = $this->validate_provider_settings( $settings['provider'] );
+		if ( is_wp_error( $provider ) ) {
+			return $provider;
 		}
 
 		$styles = $this->validate_group(
@@ -746,6 +760,83 @@ final class Settings {
 	}
 
 	/**
+	 * Validates the MeliPayamak delivery mode and approved-pattern configuration.
+	 *
+	 * @param mixed $settings Submitted provider settings.
+	 * @return array|WP_Error Normalized provider settings or a field error.
+	 */
+	private function validate_provider_settings( $settings ) {
+		$provider = $this->validate_group(
+			$settings,
+			array( 'delivery_method', 'pattern_body_id', 'pattern_variant', 'pattern_variables' ),
+			'provider'
+		);
+		if ( is_wp_error( $provider ) ) {
+			return $provider;
+		}
+
+		if ( ! is_string( $provider['delivery_method'] ) || ! in_array( $provider['delivery_method'], array( 'unconfigured', 'direct_otp', 'pattern' ), true ) ) {
+			return $this->invalid_setting( 'provider.delivery_method', __( 'Choose a supported OTP delivery method.', 'melipayamak-otp' ) );
+		}
+
+		if ( ! is_int( $provider['pattern_body_id'] ) || $provider['pattern_body_id'] < 0 || $provider['pattern_body_id'] > 2147483647 ) {
+			return $this->invalid_setting( 'provider.pattern_body_id', __( 'Pattern body ID must be a positive integer.', 'melipayamak-otp' ) );
+		}
+
+		if ( ! is_string( $provider['pattern_variant'] ) || ! in_array( $provider['pattern_variant'], array( 'base_number', 'base_number2', 'base_number3', 'base_number4' ), true ) ) {
+			return $this->invalid_setting( 'provider.pattern_variant', __( 'Choose a supported approved-pattern method.', 'melipayamak-otp' ) );
+		}
+
+		$variables = $provider['pattern_variables'];
+		if ( ! is_array( $variables ) || ! $this->is_list( $variables ) || count( $variables ) < 1 || count( $variables ) > 10 ) {
+			return $this->invalid_setting( 'provider.pattern_variables', __( 'Provide between one and ten ordered pattern variables.', 'melipayamak-otp' ) );
+		}
+
+		$normalized_variables = array();
+		$otp_count = 0;
+		foreach ( $variables as $index => $variable ) {
+			$field = 'provider.pattern_variables.' . $index;
+			if ( ! is_array( $variable ) ) {
+				return $this->invalid_setting( $field, __( 'Each pattern variable must be an object.', 'melipayamak-otp' ) );
+			}
+			$error = $this->require_keys( $variable, array( 'type', 'value' ), $field );
+			if ( is_wp_error( $error ) ) {
+				return $error;
+			}
+			if ( ! is_string( $variable['type'] ) || ! in_array( $variable['type'], array( 'otp', 'text' ), true ) ) {
+				return $this->invalid_setting( $field . '.type', __( 'Pattern variable type must be OTP or text.', 'melipayamak-otp' ) );
+			}
+			if ( 'otp' === $variable['type'] ) {
+				++$otp_count;
+				if ( '' !== $variable['value'] ) {
+					return $this->invalid_setting( $field . '.value', __( 'The OTP placeholder value must remain empty.', 'melipayamak-otp' ) );
+				}
+				$normalized_variables[] = array( 'type' => 'otp', 'value' => '' );
+				continue;
+			}
+			$value = $this->bounded_text( $variable['value'], $field . '.value', 100 );
+			if ( is_wp_error( $value ) || '' === trim( $value ) ) {
+				return is_wp_error( $value ) ? $value : $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' ) );
+			}
+			$normalized_variables[] = array( 'type' => 'text', 'value' => $value );
+		}
+
+		if ( 1 !== $otp_count ) {
+			return $this->invalid_setting( 'provider.pattern_variables', __( 'An approved pattern must contain exactly one OTP placeholder.', 'melipayamak-otp' ) );
+		}
+		if ( 'pattern' === $provider['delivery_method'] && $provider['pattern_body_id'] < 1 ) {
+			return $this->invalid_setting( 'provider.pattern_body_id', __( 'Enter the approved pattern body ID before selecting pattern delivery.', 'melipayamak-otp' ) );
+		}
+
+		return array(
+			'delivery_method'   => $provider['delivery_method'],
+			'pattern_body_id'   => $provider['pattern_body_id'],
+			'pattern_variant'   => $provider['pattern_variant'],
+			'pattern_variables' => $normalized_variables,
+		);
+	}
+
+	/**
 	 * Validates partial credential field updates without altering secret contents.
 	 *
 	 * @param mixed $updates Submitted credential updates.
@@ -976,7 +1067,7 @@ final class Settings {
 		$public = self::defaults();
 		foreach ( $public as $key => $default_value ) {
 			if ( 'credentials' !== $key && array_key_exists( $key, $settings ) ) {
-				if ( in_array( $key, array( 'login_register', 'styles' ), true ) && is_array( $settings[ $key ] ) ) {
+				if ( in_array( $key, array( 'login_register', 'styles', 'provider' ), true ) && is_array( $settings[ $key ] ) ) {
 					$public[ $key ] = array_merge( $default_value, $settings[ $key ] );
 					if ( 'login_register' === $key && empty( $public[ $key ]['template_id'] ) ) {
 						$public[ $key ]['template_id'] = 'basic';
