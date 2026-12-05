@@ -83,23 +83,19 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
-	public function test_pattern_configuration_uses_array_method_and_preserves_semicolons_in_values(): void {
+	public function test_pattern_configuration_rejects_semicolons_in_fixed_values(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['provider'] = array(
 			'delivery_method'   => 'pattern',
 			'pattern_body_id'   => 123,
-			'pattern_variant'   => 'base_number3',
+			'pattern_variant'   => 'base_number4',
 			'pattern_variables' => array(
 				array( 'type' => 'text', 'value' => 'Store;reference' ),
 				array( 'type' => 'otp', 'value' => '' ),
 			),
 		);
 
-		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
-
-		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
-		$this->assertSame( 'base_number', $configuration->variant() );
-		$this->assertSame( 'Store;reference', $configuration->variables()[0]['value'] );
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
 	public function test_gateway_routes_direct_otp_with_the_configured_sender_and_generated_code(): void {
