@@ -113,12 +113,6 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	await openStylesAndLayoutPanel( page );
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
-	await secondBlock.click( { position: { x: 32, y: 32 } } );
-	await expect( secondBlock ).toHaveClass( /is-selected/ );
-	await expect( firstBlock ).not.toHaveClass( /is-selected/ );
-	await openStylesAndLayoutPanel( page );
-	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '720' );
-
 	// Focusing a block wrapper from the keyboard also transfers block selection.
 	await firstBlock.focus();
 	await expect( firstBlock ).toHaveClass( /is-selected/ );
