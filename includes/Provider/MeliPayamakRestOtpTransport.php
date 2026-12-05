@@ -36,8 +36,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'from'     => $configuration->sender(),
 				'to'       => $destination,
 				'code'     => $code,
-			),
-			false
+			)
 		);
 	}
 
@@ -58,8 +57,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'text'     => array_values( $ordered_variables ),
 				'to'       => $destination,
 				'bodyId'   => $configuration->body_id(),
-			),
-			true
+			)
 		);
 	}
 
@@ -71,7 +69,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @param bool   $pattern Whether the operation requires a pattern receipt ID.
 	 * @return true|WP_Error
 	 */
-	private function request( string $operation, array $body, bool $pattern ) {
+	private function request( string $operation, array $body ) {
 		$response = wp_remote_post(
 			self::BASE_URL . $operation,
 			array(
