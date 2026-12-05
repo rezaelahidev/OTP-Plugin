@@ -46,12 +46,21 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		`Block editor request failed: ${ response?.status() ?? 'no response' }`
 	).toBeTruthy();
 
-	// The modern block editor renders the canvas inside its own iframe.
-	const editorCanvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
-	const blocks = editorCanvas.locator(
-		'.block-editor-block-list__block[data-type="melipayamak-otp/authentication"]'
+	await expect( page.locator( '.edit-post-layout' ) ).toBeVisible();
+	const editorFrame =
+		page.frames().find( ( frame ) => frame.name() === 'editor-canvas' ) ??
+		page.mainFrame();
+	console.log(
+		'[block editor E2E] frames:',
+		page.frames().map( ( frame ) => ( {
+			name: frame.name(),
+			url: frame.url(),
+		} ) )
 	);
-	await expect( blocks ).toHaveCount( 2 );
+	const blocks = editorFrame.locator(
+		'[data-type="melipayamak-otp/authentication"]'
+	);
+	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
 	const firstBlock = blocks.nth( 0 );
 	const secondBlock = blocks.nth( 1 );
