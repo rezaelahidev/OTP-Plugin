@@ -83,12 +83,12 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		);
 	}
 
-	public function test_pattern_uses_array_based_rest_operation_and_keeps_variable_order(): void {
+	public function test_pattern_uses_rest_operation_and_semicolon_serializes_variable_order(): void {
 		$transport     = new MeliPayamakRestOtpTransport();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
 
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
-		$result = $transport->send_pattern( $configuration, '09121234567', array( 'Store;name', '654321' ) );
+		$result = $transport->send_pattern( $configuration, '09121234567', array( 'Store', '654321' ) );
 		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
 		$this->assertSame( '1234567890123456', $result->receipt_id() );
 		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber', $this->request_url );
@@ -96,7 +96,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 			array(
 				'username' => 'test-user',
 				'password' => 'test-api-key',
-				'text'     => array( 'Store;name', '654321' ),
+				'text'     => 'Store;654321',
 				'to'       => '09121234567',
 				'bodyId'   => 123,
 			),
