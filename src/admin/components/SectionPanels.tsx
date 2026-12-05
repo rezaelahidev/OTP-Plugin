@@ -798,7 +798,10 @@ export function SectionPanels( {
 				>
 					<SelectControl
 						id="authentication-template"
-						label={ __( 'Authentication template', 'melipayamak-otp' ) }
+						label={ __(
+							'Authentication template',
+							'melipayamak-otp'
+						) }
 						value={ settings.login_register.template_id }
 						options={ [
 							{
@@ -807,15 +810,24 @@ export function SectionPanels( {
 							},
 							{
 								value: 'digikala',
-								label: __( 'Digikala-inspired', 'melipayamak-otp' ),
+								label: __(
+									'Digikala-inspired',
+									'melipayamak-otp'
+								),
 							},
 							{
 								value: 'snapp',
-								label: __( 'Snapp-inspired', 'melipayamak-otp' ),
+								label: __(
+									'Snapp-inspired',
+									'melipayamak-otp'
+								),
 							},
 							{
 								value: 'tapsi',
-								label: __( 'Tapsi-inspired', 'melipayamak-otp' ),
+								label: __(
+									'Tapsi-inspired',
+									'melipayamak-otp'
+								),
 							},
 						] }
 						onChange={ ( templateId ) =>
@@ -832,7 +844,10 @@ export function SectionPanels( {
 							'melipayamak-otp'
 						) }
 						id="logo-enabled"
-						label={ __( 'Show logo by default', 'melipayamak-otp' ) }
+						label={ __(
+							'Show logo by default',
+							'melipayamak-otp'
+						) }
 						onChange={ ( logoEnabled ) =>
 							updateStyles( { logo_enabled: logoEnabled } )
 						}
@@ -846,7 +861,9 @@ export function SectionPanels( {
 						id="logo-attachment"
 						label={ __( 'Default logo image', 'melipayamak-otp' ) }
 						onChange={ ( logoAttachmentId ) =>
-							updateStyles( { logo_attachment_id: logoAttachmentId } )
+							updateStyles( {
+							logo_attachment_id: logoAttachmentId,
+						} )
 						}
 					/>
 					<ToggleControl
@@ -856,14 +873,22 @@ export function SectionPanels( {
 							'melipayamak-otp'
 						) }
 						id="copyright-enabled"
-						label={ __( 'Show copyright by default', 'melipayamak-otp' ) }
+						label={ __(
+							'Show copyright by default',
+							'melipayamak-otp'
+						) }
 						onChange={ ( copyrightEnabled ) =>
-							updateStyles( { copyright_enabled: copyrightEnabled } )
+							updateStyles( {
+							copyright_enabled: copyrightEnabled,
+						} )
 						}
 					/>
 					<TextControl
 						id="copyright-text"
-						label={ __( 'Default copyright text', 'melipayamak-otp' ) }
+						label={ __(
+							'Default copyright text',
+							'melipayamak-otp'
+						) }
 						value={ settings.styles.copyright_text }
 						description={ __(
 							'Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value.',
@@ -874,7 +899,9 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Default colors', 'melipayamak-otp' ) }>
+				<SettingsCard
+					title={ __( 'Default colors', 'melipayamak-otp' ) }
+				>
 					<p className="otp-app__field-description">
 						{ __(
 							'Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults.',
@@ -886,9 +913,14 @@ export function SectionPanels( {
 						label={ __( 'Background color', 'melipayamak-otp' ) }
 						value={ settings.styles.background_color }
 						onChange={ ( backgroundColor ) =>
-							updateStyles( { background_color: backgroundColor } )
+							updateStyles( {
+							background_color: backgroundColor,
+						} )
 						}
-						error={ getFieldError( fieldErrors, 'styles.background_color' ) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.background_color'
+						) }
 					/>
 					<TextControl
 						id="style-text-color"
@@ -897,29 +929,47 @@ export function SectionPanels( {
 						onChange={ ( textColor ) =>
 							updateStyles( { text_color: textColor } )
 						}
-						error={ getFieldError( fieldErrors, 'styles.text_color' ) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.text_color'
+						) }
 					/>
 					<TextControl
 						id="style-accent-color"
-						label={ __( 'Accent and button color', 'melipayamak-otp' ) }
+						label={ __(
+							'Accent and button color',
+							'melipayamak-otp'
+						) }
 						value={ settings.styles.accent_color }
 						onChange={ ( accentColor ) =>
 							updateStyles( { accent_color: accentColor } )
 						}
-						error={ getFieldError( fieldErrors, 'styles.accent_color' ) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.accent_color'
+						) }
 					/>
 					<TextControl
 						id="style-border-color"
-						label={ __( 'Field and border color', 'melipayamak-otp' ) }
+						label={ __(
+							'Field and border color',
+							'melipayamak-otp'
+						) }
 						value={ settings.styles.border_color }
 						onChange={ ( borderColor ) =>
 							updateStyles( { border_color: borderColor } )
 						}
-						error={ getFieldError( fieldErrors, 'styles.border_color' ) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.border_color'
+						) }
 					/>
 				</SettingsCard>
 				<SettingsCard
-					title={ __( 'Default layout and typography', 'melipayamak-otp' ) }
+					title={ __(
+						'Default layout and typography',
+						'melipayamak-otp'
+					) }
 				>
 					<NumberControl
 						id="style-border-radius"
@@ -932,7 +982,10 @@ export function SectionPanels( {
 							'Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels.',
 							'melipayamak-otp'
 						) }
-						error={ getFieldError( fieldErrors, 'styles.border_radius' ) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.border_radius'
+						) }
 						onChange={ ( borderRadius ) =>
 							updateStyles( { border_radius: borderRadius } )
 						}
@@ -948,7 +1001,10 @@ export function SectionPanels( {
 							'Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width.',
 							'melipayamak-otp'
 						) }
-						error={ getFieldError( fieldErrors, 'styles.content_width' ) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.content_width'
+						) }
 						onChange={ ( contentWidth ) =>
 							updateStyles( { content_width: contentWidth } )
 						}
@@ -961,9 +1017,7 @@ export function SectionPanels( {
 						max={ 48 }
 						unit="px"
 						error={ getFieldError( fieldErrors, 'styles.spacing' ) }
-						onChange={ ( spacing ) =>
-							updateStyles( { spacing } )
-						}
+						onChange={ ( spacing ) => updateStyles( { spacing } ) }
 					/>
 					<NumberControl
 						id="style-font-size"
@@ -972,7 +1026,10 @@ export function SectionPanels( {
 						min={ 12 }
 						max={ 24 }
 						unit="px"
-						error={ getFieldError( fieldErrors, 'styles.font_size' ) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.font_size'
+						) }
 						onChange={ ( fontSize ) =>
 							updateStyles( { font_size: fontSize } )
 						}
@@ -982,9 +1039,18 @@ export function SectionPanels( {
 						label={ __( 'Form alignment', 'melipayamak-otp' ) }
 						value={ settings.styles.alignment }
 						options={ [
-							{ value: 'left', label: __( 'Left', 'melipayamak-otp' ) },
-							{ value: 'center', label: __( 'Center', 'melipayamak-otp' ) },
-							{ value: 'right', label: __( 'Right', 'melipayamak-otp' ) },
+							{
+								value: 'left',
+								label: __( 'Left', 'melipayamak-otp' ),
+							},
+							{
+								value: 'center',
+								label: __( 'Center', 'melipayamak-otp' ),
+							},
+							{
+								value: 'right',
+								label: __( 'Right', 'melipayamak-otp' ),
+							},
 						] }
 						onChange={ ( alignment ) =>
 							updateStyles( {
