@@ -64,12 +64,17 @@ final class MeliPayamakProviderConfiguration {
 		$password = isset( $legacy['password'] ) && is_string( $legacy['password'] ) ? $legacy['password'] : '';
 		$sender   = isset( $otp['sender_line'] ) && is_string( $otp['sender_line'] ) ? trim( $otp['sender_line'] ) : '';
 
-		if ( '' === $username || '' === trim( $password ) ) {
+		if (
+			'' === $username ||
+			strlen( $username ) > 255 ||
+			'' === trim( $password ) ||
+			strlen( $password ) > 4096
+		) {
 			return null;
 		}
 
 		if ( 'direct_otp' === $mode ) {
-			if ( '' === $sender ) {
+			if ( '' === $sender || strlen( $sender ) > 32 ) {
 				return null;
 			}
 			return new self( $mode, $username, $password, $sender, 0, '', array() );
