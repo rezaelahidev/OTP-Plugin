@@ -269,5 +269,5 @@ This document records the original settings-only scope. The later provider integ
 
 - The Test tab now sends a generated verification code only after an administrator enters a recipient and explicitly clicks the send action. The action is capability- and nonce-protected, rate-limited, and may incur provider charges.
 - The Test tab does not accept arbitrary message text. Direct OTP uses the provider's fixed message; pattern mode uses the approved pattern body and ordered variables.
-- The provider selector offers Direct OTP and Approved pattern. Pattern delivery uses the standard array-based `SendByBaseNumber` operation; the SOAP method-variant selector is not exposed.
+- The provider selector offers Direct OTP and Approved pattern. Pattern delivery uses the HTTPS REST `BaseServiceNumber` operation with `SendByBaseNumber2` semantics; the method-variant selector is not exposed.
 - When a valid Legacy WebService configuration is saved, the existing authentication service sends login/registration OTP challenges through the configured provider gateway. The authentication service remains the owner of challenge policy and lifecycle.
