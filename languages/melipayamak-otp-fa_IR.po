@@ -1834,3 +1834,9 @@ msgstr "سرویس‌دهنده پیامک نتوانست پیام تأیید ر
 
 msgid "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control."
 msgstr "ارسال کد آزمایشی با سرویس‌دهنده پیامک ارتباط برقرار می‌کند و ممکن است هزینه پیامک داشته باشد. ابتدا تنظیمات سرویس‌دهنده را ذخیره کنید و از شماره‌ای استفاده کنید که در اختیار شماست."
+
+msgid "Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons."
+msgstr "ارسال الگوی تأییدشده از متد REST استاندارد BaseServiceNumber با مقادیر جداشده با نقطه‌ویرگول استفاده می‌کند. متغیرها را مطابق ترتیب الگو وارد کنید؛ مقادیر متنی ثابت نباید شامل نقطه‌ویرگول باشند."
+
+msgid "Pattern text variables cannot contain semicolons."
+msgstr "مقادیر متنی متغیرهای الگو نباید شامل نقطه‌ویرگول باشند."
