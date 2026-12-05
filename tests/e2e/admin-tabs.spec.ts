@@ -36,7 +36,7 @@ test.beforeEach( async ( { page } ) => {
 test( 'selecting each admin tab displays its matching panel', async ( {
 	page,
 } ) => {
-	await page.goto( 'wp-login.php' );
+	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
 	await page
 		.locator( '#user_login' )
 		.fill( process.env.WP_ADMIN_USERNAME as string );
@@ -46,7 +46,16 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await page.locator( '#wp-submit' ).click();
 	await expect( page ).toHaveURL( /\/wp-admin(?:\/|$)/ );
 
-	await page.goto( 'wp-admin/admin.php?page=melipayamak-otp' );
+	const adminUrl = new URL(
+		'/wp-admin/admin.php?page=melipayamak-otp',
+		baseUrl
+	);
+	const adminResponse = await page.goto( adminUrl.href );
+
+	expect(
+		adminResponse?.ok(),
+		`Admin page request failed: ${ adminResponse?.status() ?? 'no response' } at ${ page.url() }`
+	).toBeTruthy();
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
 	await expect( adminApp ).toBeVisible();
