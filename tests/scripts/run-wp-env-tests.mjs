@@ -168,18 +168,22 @@ try {
 		throw new Error( 'The admin user lacks manage_options or the plugin admin menu was not registered.' );
 	}
 
-	const activeTheme = await wpEnv(
+	const activeThemeOutput = await wpEnv(
 		[ 'run', 'cli', 'wp', 'option', 'get', 'stylesheet' ],
 		{ capture: true }
 	);
-	console.log( `[wp-env] Active WordPress theme: ${ activeTheme.trim() }` );
-	if ( ! activeTheme.trim() ) {
+	const activeThemeName = activeThemeOutput
+		.split( /\r?\n/ )
+		.map( ( line ) => line.trim() )
+		.find( ( line ) => /^[a-z0-9][a-z0-9-]*$/i.test( line ) );
+	console.log( \`[wp-env] Active WordPress theme: \${ activeThemeName ?? '(none)' }\` );
+	if ( ! activeThemeName ) {
 		const availableThemes = await wpEnv(
 			[ 'run', 'cli', 'wp', 'theme', 'list', '--field=name' ],
 			{ capture: true }
 		);
 		const themeName = availableThemes
-			.split( /\\r?\\n/ )
+			.split( /\r?\n/ )
 			.map( ( line ) => line.trim() )
 			.find( ( line ) => /^[a-z0-9][a-z0-9-]*$/i.test( line ) );
 		if ( ! themeName ) {
