@@ -1831,3 +1831,6 @@ msgstr "کد تأیید آزمایشی توسط سرویس‌دهنده پیام
 
 msgid "The SMS provider could not accept the verification message."
 msgstr "سرویس‌دهنده پیامک نتوانست پیام تأیید را بپذیرد."
+
+msgid "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control."
+msgstr "ارسال کد آزمایشی با سرویس‌دهنده پیامک ارتباط برقرار می‌کند و ممکن است هزینه پیامک داشته باشد. ابتدا تنظیمات سرویس‌دهنده را ذخیره کنید و از شماره‌ای استفاده کنید که در اختیار شماست."
