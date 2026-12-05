@@ -106,11 +106,38 @@ final class MeliPayamakProviderConfiguration {
 		return new self( $mode, $username, $password, '', $body_id, $variant, $variables );
 	}
 
-	public function mode(): string { return $this->mode; }
-	public function username(): string { return $this->username; }
-	public function password(): string { return $this->password; }
-	public function sender(): string { return $this->sender; }
-	public function body_id(): int { return $this->body_id; }
-	public function variant(): string { return $this->variant; }
-	public function variables(): array { return $this->variables; }
+	/** @return string Configured delivery mode. */
+	public function mode(): string {
+		return $this->mode;
+	}
+
+	/** @return string Legacy WebService username. */
+	public function username(): string {
+		return $this->username;
+	}
+
+	/** @return string Legacy WebService password or API key. */
+	public function password(): string {
+		return $this->password;
+	}
+
+	/** @return string Sender line; empty for approved-pattern delivery. */
+	public function sender(): string {
+		return $this->sender;
+	}
+
+	/** @return int Approved pattern body ID. */
+	public function body_id(): int {
+		return $this->body_id;
+	}
+
+	/** @return string Approved pattern method variant. */
+	public function variant(): string {
+		return $this->variant;
+	}
+
+	/** @return array Ordered pattern variables. */
+	public function variables(): array {
+		return $this->variables;
+	}
 }
