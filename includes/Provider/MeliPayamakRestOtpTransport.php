@@ -87,8 +87,12 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			)
 		);
 
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return $this->delivery_error();
+		if ( is_wp_error( $response ) ) {
+			return $this->delivery_error( 'transport_failed' );
+		}
+
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return $this->delivery_error( 'http_failed' );
 		}
 
 		$raw_payload = trim( (string) wp_remote_retrieve_body( $response ) );
@@ -103,24 +107,77 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 
 		// Provider documentation defines a successful receipt as a unique ID
 		// longer than 15 digits; short numeric values are documented error codes.
-		if (
-			1 !== preg_match( '/^[0-9]{16,}$/D', $receipt ) ||
-			( null !== $ret_status && 1 !== (int) $ret_status )
-		) {
-			return $this->delivery_error();
+		if ( null !== $ret_status && 1 !== (int) $ret_status ) {
+			return $this->delivery_error( 'provider_rejected', $operation, $receipt );
+		}
+
+		if ( 1 !== preg_match( '/^-?[0-9]+$/D', $receipt ) ) {
+			return $this->delivery_error( 'response_invalid' );
+		}
+
+		if ( strlen( ltrim( $receipt, '-' ) ) <= 15 ) {
+			return $this->delivery_error( 'provider_rejected', $operation, $receipt );
 		}
 
 		return true;
 	}
 
 	/**
-	 * Return a stable error without leaking provider responses or credentials.
+	 * Return a stable, method-aware error without leaking provider details.
 	 *
+	 * @param string      $kind Internal failure category.
+	 * @param string|null $operation Provider operation.
+	 * @param string|null $provider_code Provider response code.
 	 * @return WP_Error
 	 */
-	private function delivery_error(): WP_Error {
+	private function delivery_error( string $kind, ?string $operation = null, ?string $provider_code = null ): WP_Error {
+		$common = array(
+			'0'   => 'credentials_invalid',
+			'2'   => 'insufficient_credit',
+			'6'   => 'provider_maintenance',
+			'7'   => 'message_rejected',
+			'10'  => 'account_inactive',
+			'11'  => 'provider_rejected',
+			'12'  => 'account_documents_incomplete',
+			'16'  => 'recipient_not_found',
+			'17'  => 'message_empty',
+			'18'  => 'recipient_invalid',
+			'-108'=> 'provider_ip_blocked',
+			'-109'=> 'provider_ip_not_allowed',
+			'-110'=> 'api_key_required',
+		);
+		$direct = array(
+			'3'  => 'daily_limit_reached',
+			'4'  => 'volume_limit_reached',
+			'5'  => 'sender_invalid',
+			'9'  => 'sender_not_allowed',
+			'14' => 'message_rejected',
+			'15' => 'sender_policy_rejected',
+			'35' => 'recipient_blacklisted',
+		);
+		$pattern = array(
+			'-10' => 'pattern_variable_rejected',
+			'-7'  => 'pattern_sender_invalid',
+			'-6'  => 'provider_internal_error',
+			'-5'  => 'pattern_variables_mismatch',
+			'-4'  => 'pattern_body_not_approved',
+			'-3'  => 'pattern_sender_unavailable',
+			'-2'  => 'recipient_count_invalid',
+			'-1'  => 'pattern_service_disabled',
+			'19'  => 'hourly_limit_reached',
+		);
+
+		$code_map = $common;
+		if ( 'SendOtp' === $operation ) {
+			$code_map = array_merge( $code_map, $direct );
+		} elseif ( 'BaseServiceNumber' === $operation ) {
+			$code_map = array_merge( $code_map, $pattern );
+		}
+
+		$error_code = 'melipayamak_' . ( isset( $code_map[ (string) $provider_code ] ) ? $code_map[ (string) $provider_code ] : $kind );
+
 		return new WP_Error(
-			'melipayamak_delivery_failed',
+			$error_code,
 			__( 'The SMS provider could not accept the verification message.', 'melipayamak-otp' ),
 			array( 'status' => 503 )
 		);
