@@ -68,6 +68,7 @@ try {
 			'test -n "$plugin_file"',
 			'plugin_dir="$(dirname "$plugin_file")"',
 			'cd "$plugin_dir"',
+			'composer update yoast/wp-test-utils --with-dependencies --no-install --no-interaction --prefer-dist --no-progress',
 			'composer install --no-interaction --prefer-dist --no-progress',
 			'plugin_path="${plugin_file#/var/www/html/wp-content/plugins/}"',
 			'wp plugin is-active "$plugin_path"',
