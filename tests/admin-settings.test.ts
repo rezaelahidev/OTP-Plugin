@@ -60,9 +60,9 @@ describe( 'OTP admin settings draft state', () => {
 		settings.provider.pattern_variables = [
 			{ type: 'text', value: 'Missing OTP placeholder' },
 		];
-		expect( validateSettings( settings ) ).toHaveProperty(
-			'provider.pattern_variables'
-		);
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables',
+		] );
 
 		settings.provider.pattern_variables = [
 			{ type: 'text', value: 'Store;reference' },
