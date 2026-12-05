@@ -1669,3 +1669,114 @@ msgstr "تراز فرم را از میان چپ، وسط یا راست انتخ�
 #: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
 msgid "Choose an allowed legacy form style."
 msgstr "یک سبک قدیمی فرم مجاز انتخاب کنید."
+
+msgid "Active authentication profile"
+msgstr "نمایه احراز هویت فعال"
+
+msgid "MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile."
+msgstr "ارسال رمز یک‌بارمصرف ملی پیامک از طریق وب‌سرویس از نمایه Legacy WebService استفاده می‌کند. نمایه Console REST Auth Token جداگانه نگهداری می‌شود."
+
+msgid "OTP delivery provider"
+msgstr "سرویس‌دهنده ارسال رمز یک‌بارمصرف"
+
+msgid "Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter."
+msgstr "برای فعال‌سازی این تنظیمات، نمایه احراز هویت Legacy WebService را انتخاب کنید. اطلاعات Console REST در این اتصال وب‌سرویس استفاده نمی‌شود."
+
+msgid "Choose how the MeliPayamak WebService should deliver authentication codes. Delivery remains unavailable until the matching transport implementation is installed."
+msgstr "روش ارسال کدهای احراز هویت از طریق وب‌سرویس ملی پیامک را انتخاب کنید. تا زمان پیاده‌سازی انتقال متناظر، ارسال غیرفعال می‌ماند."
+
+msgid "OTP delivery method"
+msgstr "روش ارسال رمز یک‌بارمصرف"
+
+msgid "Direct OTP WebService method"
+msgstr "روش مستقیم رمز یک‌بارمصرف وب‌سرویس"
+
+msgid "Approved pattern"
+msgstr "الگوی تأییدشده"
+
+msgid "The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there. The HTTP transport is being implemented in M14.2."
+msgstr "عملیات مستقیم رمز یک‌بارمصرف به نمایه Legacy WebService و شماره خط فرستنده نیاز دارد. در تنظیمات رمز یک‌بارمصرف، حالت فرستنده را روی «خط اختصاصی» قرار دهید و شماره خط را وارد کنید. انتقال HTTP آن در M14.2 پیاده‌سازی می‌شود."
+
+msgid "Approved pattern body ID"
+msgstr "شناسه بدنه الگوی تأییدشده"
+
+msgid "Approved pattern method"
+msgstr "متد الگوی تأییدشده"
+
+msgid "Keep variables in exactly the same order as the approved pattern. Add one OTP placeholder and any fixed text variables required by the pattern."
+msgstr "متغیرها را دقیقاً به همان ترتیب الگوی تأییدشده نگه دارید. یک جای‌نگهدار رمز یک‌بارمصرف و متغیرهای متنی ثابت موردنیاز الگو را اضافه کنید."
+
+msgid "Variable %1$d — Generated OTP"
+msgstr "متغیر %1$d — رمز یک‌بارمصرف تولیدشده"
+
+msgid "Generated authentication code"
+msgstr "کد احراز هویت تولیدشده"
+
+msgid "Variable %1$d — Fixed text"
+msgstr "متغیر %1$d — متن ثابت"
+
+msgid "Move up"
+msgstr "انتقال به بالا"
+
+msgid "Move down"
+msgstr "انتقال به پایین"
+
+msgid "Remove variable"
+msgstr "حذف متغیر"
+
+msgid "Add fixed text variable"
+msgstr "افزودن متغیر متن ثابت"
+
+msgid "Pattern transport is scheduled for M14.3. This configuration is stored but does not send messages yet."
+msgstr "انتقال از طریق الگو در M14.3 پیاده‌سازی می‌شود. این تنظیمات ذخیره می‌شوند، اما هنوز پیامی ارسال نمی‌کنند."
+
+msgid "Enter the approved pattern body ID."
+msgstr "شناسه بدنه الگوی تأییدشده را وارد کنید."
+
+msgid "An approved pattern must contain exactly one OTP placeholder."
+msgstr "الگوی تأییدشده باید دقیقاً یک جای‌نگهدار رمز یک‌بارمصرف داشته باشد."
+
+msgid "Pattern text variables cannot be empty."
+msgstr "متغیرهای متنی الگو نمی‌توانند خالی باشند."
+
+msgid "Remove semicolons from fixed values for this pattern method."
+msgstr "برای این روش الگو، نقطه‌ویرگول را از مقادیر ثابت حذف کنید."
+
+msgid "A sender line is required for direct OTP delivery."
+msgstr "برای ارسال مستقیم رمز یک‌بارمصرف، شماره خط فرستنده الزامی است."
+
+msgid "Choose a supported OTP delivery method."
+msgstr "یک روش پشتیبانی‌شده برای ارسال رمز یک‌بارمصرف انتخاب کنید."
+
+msgid "Pattern body ID must be a positive integer."
+msgstr "شناسه بدنه الگو باید یک عدد صحیح مثبت باشد."
+
+msgid "Choose a supported approved-pattern method."
+msgstr "یک متد پشتیبانی‌شده برای الگوی تأییدشده انتخاب کنید."
+
+msgid "Provide between one and ten ordered pattern variables."
+msgstr "بین یک تا ده متغیر الگو را به ترتیب وارد کنید."
+
+msgid "Each pattern variable must be an object."
+msgstr "هر متغیر الگو باید یک شیء معتبر باشد."
+
+msgid "Pattern variable type must be OTP or text."
+msgstr "نوع متغیر الگو باید رمز یک‌بارمصرف یا متن باشد."
+
+msgid "The OTP placeholder value must remain empty."
+msgstr "مقدار جای‌نگهدار رمز یک‌بارمصرف باید خالی بماند."
+
+msgid "This pattern method uses semicolons as variable separators; remove semicolons from fixed values."
+msgstr "این روش الگو از نقطه‌ویرگول برای جداسازی متغیرها استفاده می‌کند؛ نقطه‌ویرگول را از مقادیر ثابت حذف کنید."
+
+msgid "Enter the approved pattern body ID before selecting pattern delivery."
+msgstr "پیش از انتخاب ارسال الگویی، شناسه بدنه الگوی تأییدشده را وارد کنید."
+
+msgid "MeliPayamak direct OTP delivery is not available yet."
+msgstr "ارسال مستقیم رمز یک‌بارمصرف ملی پیامک هنوز در دسترس نیست."
+
+msgid "MeliPayamak pattern delivery is not available yet."
+msgstr "ارسال رمز یک‌بارمصرف با الگوی ملی پیامک هنوز در دسترس نیست."
+
+msgid "MeliPayamak delivery is not configured."
+msgstr "تنظیمات ارسال ملی پیامک کامل نیست."
