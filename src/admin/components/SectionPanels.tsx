@@ -245,6 +245,15 @@ export function SectionPanels( {
 					<TabPanel
 						className="otp-tab-panel"
 						activeClass="active-tab"
+						onSelect={ ( tabName ) =>
+							onChange( {
+								...settings,
+								credentials: {
+									...settings.credentials,
+									auth_model: tabName === 'legacy-webservice' ? 'legacy_webservice' : 'console_rest_auth_token',
+								},
+							} )
+						}
 						tabs={ [
 							{
 								name: 'legacy-webservice',
