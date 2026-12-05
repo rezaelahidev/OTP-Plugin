@@ -94,7 +94,11 @@ final class MeliPayamakProviderConfiguration {
 			}
 			if ( 'otp' === $variable['type'] ) {
 				++$otp_placeholders;
-			} elseif ( 'text' !== $variable['type'] || '' === trim( $variable['value'] ) ) {
+			} elseif (
+				'text' !== $variable['type'] ||
+				'' === trim( $variable['value'] ) ||
+				( 'base_number' !== $variant && false !== strpos( $variable['value'], ';' ) )
+			) {
 				return null;
 			}
 		}
