@@ -620,12 +620,6 @@ export function SectionPanels( {
 							) }
 						</p>
 					) }
-					<p className="otp-app__field-description">
-						{ __(
-							'Choose how the MeliPayamak WebService should deliver authentication codes. Delivery remains unavailable until the matching transport implementation is installed.',
-							'melipayamak-otp'
-						) }
-					</p>
 					<SelectControl
 						id="provider-delivery-method"
 						label={ __(
