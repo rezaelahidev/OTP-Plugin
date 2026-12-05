@@ -170,6 +170,28 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$this->assertStringNotContainsString( 'Insufficient credit', $result->get_error_message() );
 	}
 
+	public function test_direct_code_six_uses_direct_method_error_mapping(): void {
+		$this->response_body = '{"Value":"6","RetStatus":35,"StrRetStatus":"InvalidData"}';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
+
+		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_sender_not_allowed_or_provider_updating', $result->get_error_code() );
+	}
+
+	public function test_pattern_code_six_uses_pattern_method_error_mapping(): void {
+		$this->response_body = '{"Value":"6","RetStatus":35,"StrRetStatus":"InvalidData"}';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
+
+		$result = $transport->send_pattern( $configuration, '09121234567', array( '654321' ) );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_provider_maintenance', $result->get_error_code() );
+	}
+
 	public function test_missing_ret_status_is_rejected_even_when_value_looks_like_a_receipt(): void {
 		$this->response_body = '{"Value":"1234567890123456"}';
 		$transport            = new MeliPayamakRestOtpTransport();
