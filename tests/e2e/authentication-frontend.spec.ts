@@ -29,6 +29,24 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	test.skip( ! pageId, 'WP_E2E_PAGE_ID is provided by the wp-env fixture setup.' );
 
 	await page.setViewportSize( { width: 1280, height: 900 } );
+
+	const restUrl = new URL(
+		`/wp-json/wp/v2/pages/${ encodeURIComponent( pageId as string ) }`,
+		baseUrl
+	);
+	const restResponse = await page.request.get( restUrl.href );
+	const restBody = await restResponse.text();
+
+	expect(
+		restResponse.ok(),
+		`WordPress HTTP REST could not find the published E2E page: ${ restResponse.status() }. ${ restBody.slice( 0, 1000 ) }`
+	).toBeTruthy();
+
+	const restPage = JSON.parse( restBody ) as {
+		content?: { rendered?: string };
+	};
+	expect( restPage.content?.rendered ).toContain( 'mp-otp-auth' );
+
 	const frontendUrl = new URL(
 		`/index.php?page_id=${ encodeURIComponent( pageId as string ) }`,
 		baseUrl
