@@ -25,7 +25,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
 	 * @param string                           $destination National-format recipient.
 	 * @param string                           $code Generated OTP.
-	 * @return true|WP_Error Delivery result.
+	 * @return MeliPayamakTransportResult|WP_Error Delivery result.
 	 */
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
 		return $this->request(
@@ -66,8 +66,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 *
 	 * @param string $operation Fixed provider operation name.
 	 * @param array  $body Form fields.
-	 * @param bool   $pattern Whether the operation requires a pattern receipt ID.
-	 * @return true|WP_Error
+	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	private function request( string $operation, array $body ) {
 		$response = wp_remote_post(
@@ -76,7 +75,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'timeout'             => self::TIMEOUT,
 				'redirection'         => 0,
 				'blocking'            => true,
-				'sslverify'            => true,
+				'sslverify'           => true,
 				'reject_unsafe_urls'  => true,
 				'limit_response_size' => 16384,
 				'headers'             => array(
@@ -96,12 +95,12 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 		}
 
 		$raw_payload = trim( (string) wp_remote_retrieve_body( $response ) );
-		$payload     = json_decode( $raw_payload, true );
+		$payload     = json_decode( $raw_payload, true, 512, JSON_BIGINT_AS_STRING );
 		$value       = is_array( $payload )
 			? ( $payload['ReturnValue'] ?? $payload['returnValue'] ?? $payload['Value'] ?? $payload['value'] ?? null )
-			: $raw_payload;
+			: ( is_string( $payload ) ? $payload : $raw_payload );
 		$ret_status  = is_array( $payload ) ? ( $payload['RetStatus'] ?? $payload['retStatus'] ?? null ) : null;
-		$receipt     = is_string( $value ) || is_int( $value ) || is_float( $value )
+		$receipt     = is_string( $value ) || is_int( $value )
 			? trim( (string) $value )
 			: '';
 
@@ -132,7 +131,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	private function delivery_error( string $kind, ?string $operation = null, ?string $provider_code = null ): WP_Error {
 		$common = array(
-			'-111'=> 'requester_invalid',
+			'-111' => 'requester_invalid',
 			'0'   => 'credentials_invalid',
 			'2'   => 'insufficient_credit',
 			'6'   => 'provider_maintenance',
@@ -143,9 +142,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			'16'  => 'recipient_not_found',
 			'17'  => 'message_empty',
 			'18'  => 'recipient_invalid',
-			'-108'=> 'provider_ip_blocked',
-			'-109'=> 'provider_ip_not_allowed',
-			'-110'=> 'api_key_required',
+			'-108' => 'provider_ip_blocked',
+			'-109' => 'provider_ip_not_allowed',
+			'-110' => 'api_key_required',
 		);
 		$direct = array(
 			'3'  => 'daily_limit_reached',
