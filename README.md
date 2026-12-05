@@ -13,7 +13,7 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [cre
 5. Save the settings. Use the Test tab to send a generated test code to a mobile number you control. This action sends a real SMS and may incur provider charges; it is protected by administrator capability and a WordPress REST nonce and has a per-administrator cooldown.
 6. Once configured, the existing login/register OTP forms use the same provider gateway automatically. A failed provider send invalidates the corresponding challenge.
 
-Both operations use fixed HTTPS REST endpoints with TLS verification enabled. The adapter does not fall back to the provider's HTTP SOAP endpoints. The direct operation accepts an integer OTP, so generated codes do not begin with zero. Provider acceptance (`recId`) is not a handset delivery receipt.
+Both operations use fixed HTTPS REST endpoints, JSON request bodies (`Content-Type: application/json; charset=utf-8`), and TLS verification enabled. A response is accepted only when the JSON object contains `RetStatus: 1` and a valid `Value`; a provider receipt means accepted by the provider, not delivered to the handset. The adapter does not fall back to the provider's HTTP SOAP endpoints. The direct operation accepts an integer OTP, so generated codes do not begin with zero. Provider acceptance (`recId`) is not a handset delivery receipt.
 
 ## Embedding the authentication form
 
