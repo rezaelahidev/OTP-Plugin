@@ -24,6 +24,9 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param MeliPayamakOtpTransport          $transport Provider transport implementation.
 	 * @param MeliPayamakRecipientFormatter    $recipient_formatter Formats canonical destinations.
 	 */
+	/** @var string|null Provider send record ID for internal request-scoped correlation. */
+	private $last_receipt_id = null;
+
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
 		private MeliPayamakOtpTransport $transport,
@@ -44,10 +47,12 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		}
 
 		if ( 'direct_otp' === $this->configuration->mode() ) {
-			return $this->transport->send_direct_otp(
-				$this->configuration,
-				$destination,
-				$code
+			return $this->normalize_transport_result(
+				$this->transport->send_direct_otp(
+					$this->configuration,
+					$destination,
+					$code
+				)
 			);
 		}
 
@@ -64,10 +69,38 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 			$variables[] = 'otp' === $variable['type'] ? $code : $variable['value'];
 		}
 
-		return $this->transport->send_pattern(
-			$this->configuration,
-			$destination,
-			$variables
+		return $this->normalize_transport_result(
+			$this->transport->send_pattern(
+				$this->configuration,
+				$destination,
+				$variables
+			)
 		);
+	}
+
+	/**
+	 * Converts provider acceptance into the application gateway's boolean contract.
+	 *
+	 * @param true|MeliPayamakTransportResult|WP_Error $result Transport result.
+	 * @return true|WP_Error
+	 */
+	private function normalize_transport_result( $result ) {
+		$this->last_receipt_id = null;
+
+		if ( $result instanceof MeliPayamakTransportResult ) {
+			$this->last_receipt_id = $result->receipt_id();
+			return true;
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Returns the provider receipt for internal correlation in this request only.
+	 *
+	 * @return string|null
+	 */
+	public function last_receipt_id(): ?string {
+		return $this->last_receipt_id;
 	}
 }
