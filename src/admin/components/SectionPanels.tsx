@@ -835,13 +835,13 @@ export function SectionPanels( {
 								) }
 							</button>
 							{ fieldErrors[ 'provider.pattern_variables' ] && (
-										'provider.pattern_variables'
-									] }
+								<p
+									className="otp-app__field-error"
 									role="alert"
 								>
 									{ fieldErrors[
-									'provider.pattern_variables'
-								] }
+										'provider.pattern_variables'
+									] }
 								</p>
 							) }
 							<p className="otp-app__field-description">
