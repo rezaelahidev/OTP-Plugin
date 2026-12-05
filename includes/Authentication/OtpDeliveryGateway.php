@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Authentication;
 
-use WP_Error;
+
 
 /**
  * Adapter contract implemented by a separately authorized delivery provider.
@@ -21,7 +21,7 @@ interface OtpDeliveryGateway {
 	 *
 	 * @param string $phone_e164 Canonical destination.
 	 * @param string $code Plaintext code; implementations must never log it.
-	 * @return true|WP_Error
+	 * @return OtpDeliveryResult
 	 */
-	public function deliver( string $phone_e164, string $code );
+	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult;
 }
