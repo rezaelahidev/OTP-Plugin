@@ -13,7 +13,6 @@ use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakOtpTransport;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use PHPUnit\Framework\TestCase;
-use WP_Error;
 
 final class MeliPayamakProviderConfigurationTest extends TestCase {
 
