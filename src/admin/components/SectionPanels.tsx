@@ -1552,9 +1552,9 @@ export function SectionPanels( {
 					type="tel"
 					value={ testRecipient }
 					description={ __(
-					'Enter an Iranian mobile number, for example 09121234567.',
-					'melipayamak-otp'
-				) }
+						'Enter an Iranian mobile number, for example 09121234567.',
+						'melipayamak-otp'
+					) }
 					onChange={ setTestRecipient }
 				/>
 				{ ! providerTestReady && (
@@ -1568,10 +1568,10 @@ export function SectionPanels( {
 				<button
 					className="button button-primary"
 					disabled={
-					! providerTestReady ||
-					testSending ||
-					! testRecipient.trim()
-				}
+						! providerTestReady ||
+						testSending ||
+						! testRecipient.trim()
+					}
 					onClick={ () => void sendTestCode() }
 					type="button"
 				>
