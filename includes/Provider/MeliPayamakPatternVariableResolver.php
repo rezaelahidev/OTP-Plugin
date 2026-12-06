@@ -23,12 +23,11 @@ final class MeliPayamakPatternVariableResolver {
 	 *
 	 * @param string   $type Variable type.
 	 * @param string   $value Static text or configured custom-field key.
-	 * @param string   $phone_e164 Canonical destination.
 	 * @param int|null $user_id Verified WordPress user ID, when known.
 	 * @param array    $custom_field_keys Allowlisted plugin registration field keys.
 	 * @return string Safe, delimiter-free value.
 	 */
-	public function resolve( string $type, string $value, string $phone_e164, ?int $user_id, array $custom_field_keys, bool $is_link = false ): string {
+	public function resolve( string $type, string $value, ?int $user_id, array $custom_field_keys, bool $is_link = false ): string {
 		if ( 'text' === $type ) {
 			return $is_link
 				? $this->sanitize_relative_link( $value )
