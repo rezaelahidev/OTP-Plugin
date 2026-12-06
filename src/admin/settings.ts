@@ -389,6 +389,7 @@ export function resetSettingsTab(
 			next.login_register = {
 				...defaults.login_register,
 				template_id: next.login_register.template_id,
+				line_number: next.login_register.line_number,
 				fallback_bale_enabled:
 					next.login_register.fallback_bale_enabled,
 				fallback_voice_enabled:
@@ -403,6 +404,7 @@ export function resetSettingsTab(
 			next.general = { ...defaults.general };
 			next.login_register = {
 				...next.login_register,
+				line_number: defaults.login_register.line_number,
 				fallback_bale_enabled:
 					defaults.login_register.fallback_bale_enabled,
 				fallback_voice_enabled:
