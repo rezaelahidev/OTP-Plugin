@@ -7,6 +7,7 @@ import {
 	DEFAULT_SETTINGS,
 	isOtpSettings,
 	validateSettings,
+	resetSettingsTab,
 } from '../src/admin/settings';
 import {
 	createSettingsState,
@@ -141,6 +142,72 @@ describe( 'OTP admin settings draft state', () => {
 		expect( reset.draft.styles ).toEqual( initial.styles );
 		expect( reset.persisted ).toEqual( initial );
 		expect( isSettingsDirty( reset ) ).toBe( true );
+	} );
+
+	it( 'resets relocated fields according to their visible tab ownership', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.general.send_voice_logic = true;
+		initial.general.smart_sms_logic = true;
+		initial.login_register.verification_mode = 'both';
+		initial.login_register.template_id = 'snapp';
+		initial.login_register.line_number = '50004001';
+		initial.login_register.fallback_bale_enabled = true;
+		initial.login_register.fallback_voice_enabled = true;
+		initial.otp.length = 8;
+		initial.advanced.custom_fields = [
+			{
+				label: 'Customer code',
+				key: 'customer_code',
+				type: 'text',
+				required: false,
+				options: [],
+			},
+		];
+		initial.advanced.redirect_page_id = 42;
+		initial.advanced.webhook_enabled = true;
+		initial.advanced.webhook_url = 'https://example.test/hook';
+
+		const resetOtp = resetSettingsTab( initial, 'otp-settings' );
+		expect( resetOtp.otp ).toEqual( DEFAULT_SETTINGS.otp );
+		expect( resetOtp.general ).toEqual( DEFAULT_SETTINGS.general );
+		expect( resetOtp.login_register.fallback_bale_enabled ).toBe( false );
+		expect( resetOtp.login_register.fallback_voice_enabled ).toBe( false );
+		expect( resetOtp.login_register.verification_mode ).toBe( 'both' );
+		expect( resetOtp.advanced.custom_fields ).toEqual(
+			initial.advanced.custom_fields
+		);
+
+		const resetLogin = resetSettingsTab( initial, 'login-register' );
+		expect( resetLogin.login_register.verification_mode ).toBe(
+			DEFAULT_SETTINGS.login_register.verification_mode
+		);
+		expect( resetLogin.login_register.template_id ).toBe( 'snapp' );
+		expect( resetLogin.login_register.fallback_bale_enabled ).toBe( true );
+		expect( resetLogin.advanced.custom_fields ).toEqual( [] );
+		expect( resetLogin.advanced.redirect_page_id ).toBe(
+			DEFAULT_SETTINGS.advanced.redirect_page_id
+		);
+		expect( resetLogin.advanced.webhook_enabled ).toBe( true );
+
+		const resetStyles = resetSettingsTab( initial, 'styles' );
+		expect( resetStyles.styles ).toEqual( DEFAULT_SETTINGS.styles );
+		expect( resetStyles.login_register.template_id ).toBe(
+			DEFAULT_SETTINGS.login_register.template_id
+		);
+		expect( resetStyles.login_register.verification_mode ).toBe( 'both' );
+
+		const resetAdvanced = resetSettingsTab( initial, 'advanced' );
+		expect( resetAdvanced.advanced.webhook_enabled ).toBe( false );
+		expect( resetAdvanced.advanced.webhook_url ).toBe( '' );
+		expect( resetAdvanced.advanced.custom_fields ).toEqual(
+			initial.advanced.custom_fields
+		);
+		expect( resetAdvanced.advanced.redirect_page_id ).toBe( 42 );
+
+		const resetGeneral = resetSettingsTab( initial, 'general' );
+		expect( resetGeneral.general ).toEqual( initial.general );
+		expect( resetGeneral.otp ).toEqual( initial.otp );
+		expect( resetGeneral.provider ).toEqual( DEFAULT_SETTINGS.provider );
 	} );
 
 	it( 'stages Reset All as a draft change only', () => {
