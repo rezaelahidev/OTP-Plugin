@@ -591,4 +591,27 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
 	}
 
+	public function test_public_settings_strip_legacy_link_flags_from_composable_parts(): void {
+		$stored = Settings::defaults();
+		$stored['provider']['pattern_variables'] = array(
+			array(
+				'parts' => array(
+					array( 'type' => 'text', 'value' => '/account?tab=profile', 'is_link' => true ),
+					array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
+				),
+			),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $stored;
+
+		$public = Settings::get_settings();
+
+		$this->assertSame(
+			array(
+				array( 'type' => 'text', 'value' => '/account?tab=profile' ),
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+			$public['provider']['pattern_variables'][0]['parts']
+		);
+	}
+
 }
