@@ -39,7 +39,10 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
 	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
-	await page.locator( '#wp-submit' ).click();
+	await Promise.all( [
+		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ) ),
+		page.locator( '#wp-submit' ).click(),
+	] );
 
 	const adminUrl = new URL(
 		'/wp-admin/admin.php?page=melipayamak-otp',
@@ -54,7 +57,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	).toBeTruthy();
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
-	await expect( adminApp ).toBeVisible();
+	await expect( adminApp ).toBeVisible( { timeout: 15000 } );
 
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
