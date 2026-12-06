@@ -144,21 +144,29 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		page.getByText( 'Form and registration', { exact: true } )
 	).toBeVisible();
 
-	const inspectorSections = [
+	const settingsSections = [
 		'Form and registration',
 		'Logo and branding',
 		'Copyright and attribution',
-		'Colors',
-		'Layout and shape',
-		'Typography and spacing',
 	];
-	for ( const section of inspectorSections ) {
+	for ( const section of settingsSections ) {
 		const panelButton = page.getByRole( 'button', { name: section } );
 		await expect( panelButton ).toBeVisible();
-		await expect( panelButton.locator( 'svg[aria-hidden="true"]' ) ).toHaveCount( 1 );
+		await expect(
+			panelButton.locator( 'svg[aria-hidden="true"]' )
+		).toHaveCount( 1 );
 	}
 
 	await openStylesAndLayoutPanel( page );
+
+	const styleSections = [ 'Colors', 'Layout and shape', 'Typography and spacing' ];
+	for ( const section of styleSections ) {
+		const panelButton = page.getByRole( 'button', { name: section } );
+		await expect( panelButton ).toBeVisible();
+		await expect(
+			panelButton.locator( 'svg[aria-hidden="true"]' )
+		).toHaveCount( 1 );
+	}
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
 	// Focusing a block wrapper from the keyboard also transfers block selection.
