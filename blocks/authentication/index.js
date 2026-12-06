@@ -15,7 +15,6 @@
 	const { InspectorControls, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const {
 		PanelBody,
-		Dashicon,
 		SelectControl,
 		TextControl,
 		RangeControl,
@@ -49,22 +48,43 @@
 		{ name: __( 'Light gray', 'melipayamak-otp' ), color: '#f3f4f6' },
 	];
 
+	const iconPaths = {
+		'user-round': [ 'M20 21a8 8 0 0 0-16 0', 'M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z' ],
+		image: [ 'M3 3h18v18H3z', 'm21 15-5-5L5 21', 'M8.5 8.5h.01' ],
+		'badge-check': [ 'm12 3 2.2 1.3 2.6-.1 1.3 2.2 2.2 1.3-.1 2.6L21.5 12l-1.3 2.2.1 2.6-2.2 1.3-1.3 2.2-2.6-.1L12 21.5l-2.2-1.3-2.6.1-1.3-2.2-2.2-1.3.1-2.6L2.5 12l1.3-2.2-.1-2.6 2.2-1.3 1.3-2.2 2.6.1Z', 'm8 12 2.5 2.5L16 9' ],
+		palette: [ 'M12 22a10 10 0 1 1 10-10c0 1.7-1.3 3-3 3h-1.8a1.2 1.2 0 0 0-.9 2c.4.5.7 1 .7 1.6A3.4 3.4 0 0 1 14 22Z', 'M13.5 6.5h.01', 'M17.5 10.5h.01', 'M8.5 7.5h.01', 'M6.5 12.5h.01' ],
+		'layout-dashboard': [ 'M3 3h8v8H3z', 'M13 3h8v5h-8z', 'M13 10h8v11h-8z', 'M3 13h8v8H3z' ],
+		type: [ 'M4 7V4h16v3', 'M9 20h6', 'M12 4v16' ],
+		'send': [ 'm22 2-7 20-4-9-9-4Z', 'M22 2 11 13' ],
+		'rotate-ccw': [ 'M3 7v6h6', 'M3.5 13a9 9 0 1 0 2.1-6.1L3 13' ],
+		'undo-2': [ 'M9 14 4 9l5-5', 'M4 9h10a6 6 0 0 1 0 12h-2' ],
+	};
+
 	/**
-	 * Returns a native WordPress Dashicon for an inspector panel.
+	 * Returns a locally defined decorative SVG icon.
 	 *
-	 * @param {string} name Dashicons icon name.
-	 * @return {Object|null} Native WordPress icon element.
+	 * @param {string} name Icon name.
+	 * @return {Object} SVG icon element.
 	 */
 	function panelIcon( name ) {
-		if ( ! Dashicon ) {
-			return null;
-		}
-
-		return el( Dashicon, {
-			icon: name,
-			className: 'otp-auth-block__panel-icon',
-			'aria-hidden': true,
-		} );
+		const paths = iconPaths[ name ] || [];
+		return el(
+			'svg',
+			{
+				className: 'otp-auth-block__panel-icon',
+				viewBox: '0 0 24 24',
+				width: 18,
+				height: 18,
+				fill: 'none',
+				stroke: 'currentColor',
+				strokeWidth: 1.8,
+				strokeLinecap: 'round',
+				strokeLinejoin: 'round',
+				'aria-hidden': true,
+				focusable: false,
+			},
+			...paths.map( ( d ) => el( 'path', { d, key: d } ) )
+		);
 	}
 
 	function colorControl( attributes, set, key, label, help ) {
@@ -115,7 +135,7 @@
 				PanelBody,
 				{
 					title: __( 'Form and registration', 'melipayamak-otp' ),
-					icon: panelIcon( 'admin-settings' ),
+					icon: panelIcon( 'user-round' ),
 					initialOpen: true,
 				},
 				el( SelectControl, {
@@ -144,7 +164,7 @@
 				PanelBody,
 				{
 					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon( 'format-image' ),
+					icon: panelIcon( 'image' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -194,6 +214,7 @@
 							Button,
 							{
 								variant: 'tertiary',
+								icon: panelIcon( 'undo-2' ),
 								onClick: () =>
 									props.setAttributes( {
 										logo_id: 0,
@@ -208,7 +229,7 @@
 				PanelBody,
 				{
 					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-code' ),
+					icon: panelIcon( 'badge-check' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -237,7 +258,7 @@
 				PanelBody,
 				{
 					title: __( 'Colors', 'melipayamak-otp' ),
-					icon: panelIcon( 'art' ),
+					icon: panelIcon( 'palette' ),
 					initialOpen: true,
 				},
 				colorControl(
@@ -273,7 +294,7 @@
 				PanelBody,
 				{
 					title: __( 'Layout and shape', 'melipayamak-otp' ),
-					icon: panelIcon( 'screenoptions' ),
+					icon: panelIcon( 'layout-dashboard' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -292,6 +313,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'border_radius', -1 ),
 					children: __(
 						'Use template default radius',
@@ -311,6 +333,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'content_width', 0 ),
 					children: __( 'Use template width', 'melipayamak-otp' ),
 				} ),
@@ -342,7 +365,7 @@
 				PanelBody,
 				{
 					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-paragraph' ),
+					icon: panelIcon( 'type' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -354,6 +377,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'spacing', 0 ),
 					children: __(
 						'Use site default spacing',
@@ -369,6 +393,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'font_size', 0 ),
 					children: __(
 						'Use site default font size',
