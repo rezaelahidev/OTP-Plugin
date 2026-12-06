@@ -870,7 +870,7 @@ export function SectionPanels( {
 							/>
 							<p className="otp-app__field-description">
 								{ __(
-									'Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete. Missing user values are sent as a dash (-).',
+									'Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable.',
 									'melipayamak-otp'
 								) }
 							</p>
