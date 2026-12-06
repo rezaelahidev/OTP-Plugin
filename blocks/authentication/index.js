@@ -48,49 +48,87 @@
 		{ name: __( 'Light gray', 'melipayamak-otp' ), color: '#f3f4f6' },
 	];
 
-	const iconPaths = {
+	const iconShapes = {
 		'user-round': [
-			'M20 21a8 8 0 0 0-16 0',
-			'M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z',
+			{ tag: 'circle', attributes: { cx: 12, cy: 8, r: 5 } },
+			{
+				tag: 'path',
+				attributes: { d: 'M20 21a8 8 0 0 0-16 0' },
+			},
 		],
-		image: [ 'M3 3h18v18H3z', 'm21 15-5-5L5 21', 'M8.5 8.5h.01' ],
+		image: [
+			{
+				tag: 'rect',
+				attributes: {
+					width: 18,
+					height: 18,
+					x: 3,
+					y: 3,
+					rx: 2,
+					ry: 2,
+				},
+			},
+			{ tag: 'circle', attributes: { cx: 9, cy: 9, r: 2 } },
+			{
+				tag: 'path',
+				attributes: {
+					d: 'm21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21',
+				},
+			},
+		],
 		'badge-check': [
-			'm12 3 2.2 1.3 2.6-.1 1.3 2.2 2.2 1.3-.1 2.6L21.5 12l-1.3 2.2.1 2.6-2.2 1.3-1.3 2.2-2.6-.1L12 21.5l-2.2-1.3-2.6.1-1.3-2.2-2.2-1.3.1-2.6L2.5 12l1.3-2.2-.1-2.6 2.2-1.3 1.3-2.2 2.6.1Z',
-			'm8 12 2.5 2.5L16 9',
+			{
+				tag: 'path',
+				attributes: {
+					d: 'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76',
+				},
+			},
+			{
+				tag: 'path',
+				attributes: { d: 'm16 9-5.5 5.5L8 12' },
+			},
 		],
 		palette: [
-			'M12 22a10 10 0 1 1 10-10c0 1.7-1.3 3-3 3h-1.8a1.2 1.2 0 0 0-.9 2c.4.5.7 1 .7 1.6A3.4 3.4 0 0 1 14 22Z',
-			'M13.5 6.5h.01',
-			'M17.5 10.5h.01',
-			'M8.5 7.5h.01',
-			'M6.5 12.5h.01',
+			{
+				tag: 'path',
+				attributes: {
+					d: 'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
+				},
+			},
+			{ tag: 'circle', attributes: { cx: 13.5, cy: 6.5, r: 0.5, fill: 'currentColor' } },
+			{ tag: 'circle', attributes: { cx: 17.5, cy: 10.5, r: 0.5, fill: 'currentColor' } },
+			{ tag: 'circle', attributes: { cx: 6.5, cy: 12.5, r: 0.5, fill: 'currentColor' } },
+			{ tag: 'circle', attributes: { cx: 8.5, cy: 7.5, r: 0.5, fill: 'currentColor' } },
 		],
 		'layout-dashboard': [
-			'M3 3h8v8H3z',
-			'M13 3h8v5h-8z',
-			'M13 10h8v11h-8z',
-			'M3 13h8v8H3z',
+			{ tag: 'rect', attributes: { width: 7, height: 9, x: 3, y: 3, rx: 1 } },
+			{ tag: 'rect', attributes: { width: 7, height: 5, x: 14, y: 3, rx: 1 } },
+			{ tag: 'rect', attributes: { width: 7, height: 9, x: 14, y: 12, rx: 1 } },
+			{ tag: 'rect', attributes: { width: 7, height: 5, x: 3, y: 16, rx: 1 } },
 		],
-		type: [ 'M4 7V4h16v3', 'M9 20h6', 'M12 4v16' ],
-		send: [ 'm22 2-7 20-4-9-9-4Z', 'M22 2 11 13' ],
-		'rotate-ccw': [
-			'M3 7v6h6',
-			'M3.5 13a9 9 0 1 0 2.1-6.1L3 13',
+		type: [
+			{ tag: 'path', attributes: { d: 'M12 4v16' } },
+			{ tag: 'path', attributes: { d: 'M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2' } },
+			{ tag: 'path', attributes: { d: 'M9 20h6' } },
 		],
 		'undo-2': [
-			'M9 14 4 9l5-5',
-			'M4 9h10a6 6 0 0 1 0 12h-2',
+			{ tag: 'path', attributes: { d: 'M9 14 4 9l5-5' } },
+			{ tag: 'path', attributes: { d: 'M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11' } },
+		],
+		'rotate-ccw': [
+			{ tag: 'path', attributes: { d: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8' } },
+			{ tag: 'path', attributes: { d: 'M3 3v5h5' } },
 		],
 	};
 
 	/**
-	 * Returns a locally defined decorative SVG icon.
+	 * Returns a locally bundled decorative Lucide SVG icon.
 	 *
 	 * @param {string} name Icon name.
 	 * @return {Object} SVG icon element.
 	 */
 	function panelIcon( name ) {
-		const paths = iconPaths[ name ] || [];
+		const shapes = iconShapes[ name ] || [];
 		return el(
 			'svg',
 			{
@@ -100,13 +138,15 @@
 				height: 18,
 				fill: 'none',
 				stroke: 'currentColor',
-				strokeWidth: 1.8,
+				strokeWidth: 2,
 				strokeLinecap: 'round',
 				strokeLinejoin: 'round',
 				'aria-hidden': true,
 				focusable: false,
 			},
-			...paths.map( ( d ) => el( 'path', { d, key: d } ) )
+			...shapes.map( ( shape, index ) =>
+				el( shape.tag, { ...shape.attributes, key: index } )
+			)
 		);
 	}
 
