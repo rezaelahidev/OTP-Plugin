@@ -148,32 +148,49 @@ export function SectionPanels( {
 		( option ) =>
 			Number( option.value ) === settings.advanced.redirect_page_id
 	);
+	const patternParts = settings.provider.pattern_variables.flatMap(
+		( argument ) => argument.parts
+	);
 	const hasValidPatternTestConfiguration =
 		settings.provider.pattern_body_id > 0 &&
 		settings.provider.pattern_variables.length >= 1 &&
 		settings.provider.pattern_variables.length <= 10 &&
-		settings.provider.pattern_variables.filter(
-			( variable ) => variable.type === 'otp' && variable.value === ''
+		settings.provider.pattern_variables.every(
+			( argument ) =>
+				argument.parts.length >= 1 && argument.parts.length <= 10
+		) &&
+		patternParts.filter(
+			( part ) => part.type === 'otp' && part.value === ''
 		).length >= 1 &&
-		settings.provider.pattern_variables.every( ( variable ) => {
-			if ( variable.type === 'otp' ) {
-				return variable.value === '';
+		patternParts.every( ( part ) => {
+			if ( part.type === 'otp' ) {
+				return part.value === '';
 			}
 
-			if ( variable.type === 'text' ) {
+			if ( part.type === 'text' ) {
+				const validRelativeLink =
+					! part.is_link ||
+					( part.value.startsWith( '/' ) &&
+						! part.value.startsWith( '//' ) &&
+						! /[\\\\\\s\\x00-\\x1F\\x7F;]/.test(
+							part.value
+						) &&
+						! /^[a-z][a-z0-9+.-]*:/i.test( part.value ) );
+
 				return (
-					Boolean( variable.value.trim() ) &&
-					! variable.value.includes( ';' )
+					Boolean( part.value.trim() ) &&
+					! part.value.includes( ';' ) &&
+					validRelativeLink
 				);
 			}
 
-			if ( variable.type === 'user_custom_field' ) {
+			if ( part.type === 'user_custom_field' ) {
 				return settings.advanced.custom_fields.some(
-					( field ) => field.key === variable.value
+					( field ) => field.key === part.value
 				);
 			}
 
-			return variable.value === '';
+			return part.value === '';
 		} );
 	const providerTestReady =
 		settings.credentials.auth_model === 'legacy_webservice' &&
