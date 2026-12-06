@@ -445,7 +445,7 @@ final class SettingsTest extends TestCase {
 	public function test_fixed_pattern_text_automatically_accepts_relative_paths_and_persian_but_rejects_domains(): void {
 		$settings = new Settings();
 		$settings->activate();
-		foreach ( array( '/account', '/account?tab=profile', 'account/profile?ref=123', 'کد تأیید شما', 'متن فارسی و English' ) as $value ) {
+		foreach ( array( '/account', '/account?tab=profile', 'account/profile?ref=123', 'Visit /account', 'کد تأیید شما', 'متن فارسی و English' ) as $value ) {
 			$submitted = Settings::defaults();
 			$submitted['provider']['delivery_method'] = 'pattern';
 			$submitted['provider']['pattern_body_id'] = 12345;
