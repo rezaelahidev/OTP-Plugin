@@ -117,7 +117,7 @@ export function MediaPickerControl( {
 						onClick={ () => onChange( 0 ) }
 						type="button"
 					>
-						<AdminIcon name="undo-2" size={ 15 } />
+						<AdminIcon name="trash" size={ 15 } />
 						{ __( 'Remove image', 'melipayamak-otp' ) }
 					</button>
 				) }
