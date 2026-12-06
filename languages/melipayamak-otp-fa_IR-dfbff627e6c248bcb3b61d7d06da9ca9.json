@@ -996,6 +996,9 @@
       ],
       "Dynamic pattern variables do not accept a custom value.": [
         "برای متغیرهای پویای الگو نمی‌توان مقدار دلخواه تعیین کرد."
+      ],
+      "Keep variables in the approved pattern order. Add exactly one OTP placeholder. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete. Missing user values are sent as a dash (-).": [
+        "متغیرها را مطابق ترتیب الگوی تأییدشده وارد کنید و دقیقاً یک جای‌نگهدار رمز یک‌بارمصرف قرار دهید. مقادیر کاربر از حساب وردپرسیِ تأییدشده خوانده می‌شوند؛ ثبت‌نام‌های جدید تا پیش از تکمیل تأیید، نمایه کاربری ندارند. در صورت نبود مقدار کاربر، خط تیره (-) ارسال می‌شود."
       ]
     }
   }
