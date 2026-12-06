@@ -132,44 +132,49 @@ final class MeliPayamakProviderConfiguration {
 
 		$otp_placeholders = 0;
 		$allowed_types = array(
-			'otp', 'text', 'user_id', 'user_login', 'user_display_name', 'user_email',
-			'user_first_name', 'user_last_name', 'user_nickname', 'user_url',
-			'user_registered', 'user_role', 'user_phone', 'user_custom_field',
+			'otp', 'text', 'user_login', 'user_display_name', 'user_first_name',
+			'user_last_name', 'user_nickname', 'user_role', 'user_custom_field',
 			'user_billing_first_name', 'user_billing_last_name', 'user_billing_company',
-			'user_billing_address_1', 'user_billing_address_2', 'user_billing_city',
-			'user_billing_state', 'user_billing_postcode', 'user_billing_country',
-			'user_billing_email', 'user_billing_phone',
-			'site_name', 'site_url', 'home_url', 'admin_email', 'site_description',
-			'site_language', 'site_timezone', 'current_year',
+			'site_name', 'site_description',
 		);
-		foreach ( $variables as $variable ) {
-			if (
-				! is_array( $variable ) ||
-				2 !== count( $variable ) ||
-				! isset( $variable['type'], $variable['value'] ) ||
-				! is_string( $variable['type'] ) ||
-				! in_array( $variable['type'], $allowed_types, true ) ||
-				! is_string( $variable['value'] )
-			) {
+		$normalized_variables = array();
+		foreach ( $variables as $variable_index => $variable ) {
+			// Normalize legacy flat rows to a one-part argument without changing stored options.
+			if ( is_array( $variable ) && isset( $variable['type'], $variable['value'] ) && ! isset( $variable['parts'] ) ) {
+				$variable = array( 'parts' => array( $variable ) );
+			}
+			if ( ! is_array( $variable ) || ! isset( $variable['parts'] ) || ! is_array( $variable['parts'] ) ||
+				! array_is_list( $variable['parts'] ) || count( $variable['parts'] ) < 1 || count( $variable['parts'] ) > 10 ) {
 				return null;
 			}
-
-			if ( 'otp' === $variable['type'] ) {
-				if ( '' !== $variable['value'] ) {
+			$normalized_parts = array();
+			foreach ( $variable['parts'] as $part ) {
+				if ( ! is_array( $part ) || ! isset( $part['type'], $part['value'] ) ||
+					! is_string( $part['type'] ) || ! in_array( $part['type'], $allowed_types, true ) ||
+					! is_string( $part['value'] ) ) {
 					return null;
 				}
-				++$otp_placeholders;
-			} elseif ( 'text' === $variable['type'] ) {
-				if ( '' === trim( $variable['value'] ) || strlen( $variable['value'] ) > 100 || false !== strpos( $variable['value'], ';' ) ) {
+				$type = $part['type'];
+				$value = $part['value'];
+				$is_link = isset( $part['is_link'] ) ? $part['is_link'] : false;
+				if ( ! is_bool( $is_link ) || ( 'text' !== $type && $is_link ) ) {
 					return null;
 				}
-			} elseif ( 'user_custom_field' === $variable['type'] ) {
-				if ( ! in_array( $variable['value'], $custom_field_keys, true ) ) {
+				if ( 'otp' === $type ) {
+					if ( '' !== $value ) { return null; }
+					++$otp_placeholders;
+				} elseif ( 'text' === $type ) {
+					if ( '' === trim( $value ) || strlen( $value ) > 100 || false !== strpos( $value, ';' ) ) { return null; }
+					if ( $is_link && ( '/' !== $value && ( ! str_starts_with( $value, '/' ) || str_starts_with( $value, '//' ) ) ) ) { return null; }
+					if ( $is_link && preg_match( '/[\\\\\\s\\x00-\\x1F\\x7F]|^[\\/]{2}|^[a-z][a-z0-9+.-]*:/i', $value ) ) { return null; }
+				} elseif ( 'user_custom_field' === $type ) {
+					if ( ! in_array( $value, $custom_field_keys, true ) ) { return null; }
+				} elseif ( '' !== $value ) {
 					return null;
 				}
-			} elseif ( '' !== $variable['value'] ) {
-				return null;
+				$normalized_parts[] = array( 'type' => $type, 'value' => $value, 'is_link' => $is_link );
 			}
+			$normalized_variables[] = array( 'parts' => $normalized_parts );
 		}
 
 		if ( $otp_placeholders < 1 ) {
@@ -182,7 +187,7 @@ final class MeliPayamakProviderConfiguration {
 			$password,
 			'',
 			$body_id,
-			$variables,
+			$normalized_variables,
 			$custom_field_keys
 		);
 	}
