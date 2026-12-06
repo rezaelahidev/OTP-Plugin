@@ -68,9 +68,9 @@ describe( 'OTP admin settings draft state', () => {
 			{ type: 'text', value: 'Store;reference' },
 			{ type: 'otp', value: '' },
 		];
-		expect( validateSettings( settings ) ).toHaveProperty(
-			'provider.pattern_variables.0.value'
-		);
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.0.value',
+		] );
 	} );
 
 	it( 'resets the current tab to defaults without changing persisted settings', () => {
