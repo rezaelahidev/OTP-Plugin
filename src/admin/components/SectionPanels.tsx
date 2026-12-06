@@ -231,6 +231,9 @@ export function SectionPanels( {
 	const [ testSending, setTestSending ] = useState( false );
 	const [ testFeedback, setTestFeedback ] = useState( '' );
 	const patternVariablesLength = settings.provider.pattern_variables.length;
+	const otpPlaceholderCount = settings.provider.pattern_variables.filter(
+		( variable ) => variable.type === 'otp'
+	).length;
 	const patternVariablesError = fieldErrors[ 'provider.pattern_variables' ];
 	const currentRoleIsAvailable = roleOptions.some(
 		( option ) => option.value === settings.login_register.default_role
@@ -245,7 +248,7 @@ export function SectionPanels( {
 		settings.provider.pattern_variables.length <= 10 &&
 		settings.provider.pattern_variables.filter(
 			( variable ) => variable.type === 'otp' && variable.value === ''
-		).length === 1 &&
+		).length >= 1 &&
 		settings.provider.pattern_variables.every( ( variable ) => {
 			if ( variable.type === 'otp' ) {
 				return variable.value === '';
@@ -874,25 +877,12 @@ export function SectionPanels( {
 							/>
 							<p className="otp-app__field-description">
 								{ __(
-									'Keep variables in the approved pattern order. Add exactly one OTP placeholder. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete. Missing user values are sent as a dash (-).',
+									'Keep variables in the approved pattern order. Add at least one OTP placeholder; any variable type, including the OTP code, can be repeated. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete. Missing user values are sent as a dash (-).',
 									'melipayamak-otp'
 								) }
 							</p>
 							{ settings.provider.pattern_variables.map(
 								( variable, index ) => {
-									const hasAnotherOtp =
-										settings.provider.pattern_variables.some(
-											( candidate, candidateIndex ) =>
-												candidateIndex !== index &&
-												candidate.type === 'otp'
-										);
-									const variableOptions =
-										patternVariableTypeOptions.filter(
-											( option ) =>
-												option.value !== 'otp' ||
-												variable.type === 'otp' ||
-												! hasAnotherOtp
-										);
 									const variableLabel =
 										patternVariableTypeOptions.find(
 											( option ) =>
@@ -1007,7 +997,7 @@ export function SectionPanels( {
 													index + 1
 												) }
 												value={ variable.type }
-												options={ variableOptions }
+												options={ patternVariableTypeOptions }
 												onChange={ ( value ) =>
 													updatePatternVariableType(
 														index,
@@ -1053,7 +1043,7 @@ export function SectionPanels( {
 														'melipayamak-otp'
 													) }
 												</button>
-												{ variable.type !== 'otp' && (
+												{ ( variable.type !== 'otp' || otpPlaceholderCount > 1 ) && (
 													<button
 														className="button"
 														type="button"
