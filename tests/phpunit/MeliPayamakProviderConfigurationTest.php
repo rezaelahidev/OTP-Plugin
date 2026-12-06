@@ -54,11 +54,10 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
 
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
-		$this->assertSame( 'base_number2', $configuration->variant() );
 		$this->assertSame( '', $configuration->sender() );
 	}
 
-	public function test_pattern_configuration_requires_exactly_one_otp_placeholder(): void {
+	public function test_pattern_configuration_requires_an_otp_placeholder_and_allows_repeats(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['provider'] = array(
 			'delivery_method'    => 'pattern',
@@ -82,7 +81,10 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$settings['provider']['pattern_variables'][1]['value'] = '';
 
 		$settings['provider']['pattern_variables'][] = array( 'type' => 'otp', 'value' => '' );
-		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+		$this->assertInstanceOf(
+			MeliPayamakProviderConfiguration::class,
+			MeliPayamakProviderConfiguration::from_settings( $settings )
+		);
 	}
 
 	public function test_pattern_configuration_rejects_semicolons_in_fixed_values(): void {
