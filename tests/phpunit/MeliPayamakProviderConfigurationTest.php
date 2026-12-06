@@ -121,6 +121,78 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertSame( '50004001', $transport->configuration->sender() );
 	}
 
+	public function test_gateway_resolves_allowlisted_wordpress_user_custom_and_site_values_in_order(): void {
+		$user_id = wp_insert_user(
+			array(
+				'user_login'   => 'pattern_user_fixture',
+				'user_pass'    => 'fixture-password',
+				'user_email'   => 'pattern-user@example.test',
+				'display_name' => 'Pattern Customer',
+			)
+		);
+		$this->assertIsInt( $user_id );
+		update_user_meta( $user_id, 'melipayamak_otp_field_customer_code', 'VIP' );
+
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method'   => 'pattern',
+			'pattern_body_id'   => 123,
+			'pattern_variant'   => 'base_number2',
+			'pattern_variables' => array(
+				array( 'type' => 'user_login', 'value' => '' ),
+				array( 'type' => 'user_display_name', 'value' => '' ),
+				array( 'type' => 'user_custom_field', 'value' => 'customer_code' ),
+				array( 'type' => 'user_phone', 'value' => '' ),
+				array( 'type' => 'site_name', 'value' => '' ),
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+		);
+		$settings['advanced'] = array(
+			'custom_fields' => array(
+				array(
+					'label'    => 'Customer code',
+					'key'      => 'customer_code',
+					'type'     => 'text',
+					'required' => false,
+					'options'  => array(),
+				),
+			),
+		);
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway   = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			$transport,
+			new MeliPayamakRecipientFormatter()
+		);
+		$result = $gateway->deliver( '+989121234567', '654321', false, $user_id );
+
+		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
+		$this->assertTrue( $result->is_accepted() );
+		$this->assertSame(
+			array( 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321' ),
+			$transport->variables
+		);
+		wp_delete_user( $user_id );
+	}
+
+	public function test_configuration_rejects_unregistered_custom_user_meta_keys(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method'   => 'pattern',
+			'pattern_body_id'   => 123,
+			'pattern_variables' => array(
+				array( 'type' => 'user_custom_field', 'value' => 'private_token' ),
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+		);
+		$settings['advanced'] = array( 'custom_fields' => array() );
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
 	public function test_gateway_keeps_provider_receipt_as_internal_metadata_only(): void {
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->valid_direct_settings() );
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
