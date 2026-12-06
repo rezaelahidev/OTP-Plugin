@@ -189,14 +189,20 @@ const iconArtwork: Record< AdminIconName, ReactNode > = {
 	),
 };
 
-/** Renders a decorative, locally bundled Lucide SVG icon. */
-export function AdminIcon( {
-	name,
-	size = 18,
-}: {
+/**
+ * Renders a decorative, locally bundled Lucide SVG icon.
+ *
+ * @param {Object} props
+ * @param {AdminIconName} props.name
+ * @param {number} [props.size=18]
+ * @return {JSX.Element}
+ */
+export function AdminIcon( props: {
 	name: AdminIconName;
 	size?: number;
 } ) {
+	const { name, size = 18 } = props;
+
 	return (
 		<svg
 			aria-hidden="true"
