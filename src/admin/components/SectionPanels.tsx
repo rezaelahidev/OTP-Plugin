@@ -774,7 +774,7 @@ export function SectionPanels( {
 							</p>
 							{ settings.provider.pattern_variables.map( ( argument, index ) => (
 								<div className="otp-app__card" key={ index }>
-									<p className="otp-app__field-label">{ sprintf( __( 'Pattern argument %1$d', 'melipayamak-otp' ), index + 1 ) }</p>
+									<p className="otp-app__field-label">{ sprintf( /* translators: %1$d is the one-based position of this argument in the approved pattern. */ __( 'Pattern argument %1$d', 'melipayamak-otp' ), index + 1 ) }</p>
 									<p className="otp-app__field-description">{ __( 'Parts are concatenated in order and sent as one pattern value.', 'melipayamak-otp' ) }</p>
 									{ argument.parts.map( ( part, partIndex ) => {
 										const label = patternVariableTypeOptions.find( ( option ) => option.value === part.type )?.label || '';
@@ -786,10 +786,10 @@ export function SectionPanels( {
 										} else if ( part.type === 'user_custom_field' ) {
 											control = <SelectControl id={ `provider-pattern-custom-${ index }-${ partIndex }` } label={ __( 'Registration custom field', 'melipayamak-otp' ) } value={ part.value } options={ [ { value: '', label: __( 'Choose a custom field', 'melipayamak-otp' ) }, ...settings.advanced.custom_fields.map( ( field ) => ( { value: field.key, label: field.label } ) ) ] } onChange={ ( value ) => updatePatternPart( index, partIndex, { value } ) } />;
 										} else {
-											control = <p className="otp-app__field-description">{ sprintf( __( '%s is resolved from WordPress when the OTP is sent.', 'melipayamak-otp' ), label ) }</p>;
+											control = <p className="otp-app__field-description">{ sprintf( /* translators: %s is the selected dynamic pattern variable type. */ __( '%s is resolved from WordPress when the OTP is sent.', 'melipayamak-otp' ), label ) }</p>;
 										}
 										return <div className="otp-app__field-grid" key={ partIndex }>
-											<SelectControl id={ `provider-pattern-type-${ index }-${ partIndex }` } label={ sprintf( __( 'Part %1$d type', 'melipayamak-otp' ), partIndex + 1 ) } value={ part.type } options={ patternVariableTypeOptions } onChange={ ( value ) => updatePatternPartType( index, partIndex, value as PatternVariableType ) } />
+											<SelectControl id={ `provider-pattern-type-${ index }-${ partIndex }` } label={ sprintf( /* translators: %1$d is the one-based position of this part within a pattern argument. */ __( 'Part %1$d type', 'melipayamak-otp' ), partIndex + 1 ) } value={ part.type } options={ patternVariableTypeOptions } onChange={ ( value ) => updatePatternPartType( index, partIndex, value as PatternVariableType ) } />
 											{ control }
 											<div className="otp-app__field-actions">
 												<button className="button" type="button" disabled={ partIndex === 0 } onClick={ () => movePatternPart( index, partIndex, -1 ) }>{ __( 'Move part up', 'melipayamak-otp' ) }</button>
