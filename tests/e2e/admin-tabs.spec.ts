@@ -180,13 +180,17 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 	for ( const width of [ 768, 390, 360 ] ) {
 		await page.setViewportSize( { width, height: 844 } );
 		await adminApp.locator( '#otp-tab-styles' ).click();
-		await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeVisible( {
-			visible: width <= 782,
-		} );
+		if ( width <= 782 ) {
+			await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeVisible();
+		} else {
+			await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeHidden();
+		}
 		const hasHorizontalOverflow = await page.evaluate(
 			() => document.documentElement.scrollWidth > window.innerWidth
 		);
 		expect( hasHorizontalOverflow, `Unexpected horizontal overflow at ${ width }px` ).toBeFalsy();
-		await adminApp.locator( '.otp-app__mobile-back' ).click().catch( () => undefined );
+		if ( width <= 782 ) {
+			await adminApp.locator( '.otp-app__mobile-back' ).click();
+		}
 	}
 } );
