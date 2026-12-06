@@ -183,6 +183,10 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 	await page.keyboard.press( 'Escape' );
 	await expect( dialog ).toBeHidden();
 
+	await page.setViewportSize( { width: 768, height: 844 } );
+	await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeVisible();
+	await adminApp.locator( '.otp-app__mobile-back' ).click();
+
 	for ( const width of [ 768, 390, 360 ] ) {
 		await page.setViewportSize( { width, height: 844 } );
 		await adminApp.locator( '#otp-tab-styles' ).click();
