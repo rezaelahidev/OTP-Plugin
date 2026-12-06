@@ -30,7 +30,7 @@ export type AdminIconName =
  * The original SVG remains bundled in assets/icons/svgrepo/eva; CSS applies
  * currentColor so the same source artwork works across themes and states.
  *
- * @param props Icon properties.
+ * @param props      Icon properties.
  * @param props.name Semantic icon name.
  * @param props.size Icon dimensions in pixels.
  * @return Decorative, locally bundled SVGRepo icon.
