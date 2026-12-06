@@ -291,25 +291,80 @@
 	gap: var(--otp-space-2);
 }
 
+#otp-plugin-admin-app .otp-app__panel-content {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	align-items: start;
+	gap: var(--otp-space-5);
+}
+
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
+	grid-column: span 6;
+	margin: 0;
+}
+
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card--wide,
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
+	grid-column: 1 / -1;
+}
+
 #otp-plugin-admin-app .otp-app__card-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--otp-space-4);
 }
 
+#otp-plugin-admin-app .otp-app__card-grid .otp-app__card {
+	grid-column: auto;
+	margin: 0;
+}
+
 #otp-plugin-admin-app .otp-app__card {
-	margin-block-end: var(--otp-space-4);
+	min-width: 0;
+	margin: 0;
 	border: 1px solid var(--otp-neutral-200);
 	border-radius: var(--otp-radius-card);
 	padding: var(--otp-space-5);
 	background: var(--otp-neutral-0);
+	box-shadow: 0 5px 18px rgb(22 34 51 / 4%);
 }
 
-#otp-plugin-admin-app .otp-app__card h3 {
-	margin: 0 0 var(--otp-space-4);
+#otp-plugin-admin-app .otp-app__card-header {
+	margin-block-end: var(--otp-space-4);
+}
+
+#otp-plugin-admin-app .otp-app__card-title {
+	display: flex;
+	align-items: center;
+	gap: var(--otp-space-2);
+}
+
+#otp-plugin-admin-app .otp-app__card-title .otp-app__icon {
+	color: var(--otp-brand-600);
+}
+
+#otp-plugin-admin-app .otp-app__card-title h3 {
+	margin: 0;
 	color: var(--otp-neutral-900);
-	font-size: 17px;
-	font-weight: 600;
+	font-size: 16px;
+	font-weight: 650;
+	line-height: 1.4;
+}
+
+#otp-plugin-admin-app .otp-app__card-description {
+	margin: var(--otp-space-2) 0 0;
+	color: var(--otp-neutral-600);
+	font-size: 13px;
+	line-height: 1.65;
+}
+
+#otp-plugin-admin-app .otp-app__card-body {
+	display: grid;
+	gap: var(--otp-space-4);
+}
+
+#otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
+	margin-block-end: 0;
 }
 
 #otp-plugin-admin-app .otp-app__field-grid {
@@ -571,6 +626,13 @@
 	50% {
 		opacity: 0.35;
 		transform: scale(0.75);
+	}
+}
+
+@media (max-width: 1024px) {
+
+	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
+		grid-column: 1 / -1;
 	}
 }
 
