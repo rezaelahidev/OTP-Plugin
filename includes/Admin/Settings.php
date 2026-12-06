@@ -298,7 +298,7 @@ final class Settings {
 				'pattern_body_id'   => 0,
 				'pattern_variant'   => 'base_number2',
 				'pattern_variables' => array(
-					array( 'parts' => array( array( 'type' => 'otp', 'value' => '', 'is_link' => false ) ) ),
+					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
 				),
 			),
 			'otp'            => array(
@@ -825,10 +825,6 @@ final class Settings {
 					! in_array( $part['type'], $allowed_types, true ) ) {
 					return $this->invalid_setting( $part_field, __( 'Choose a supported pattern variable type and provide a string value.', 'melipayamak-otp' ) );
 				}
-				$is_link = isset( $part['is_link'] ) ? $part['is_link'] : false;
-				if ( ! is_bool( $is_link ) || ( 'text' !== $part['type'] && $is_link ) ) {
-					return $this->invalid_setting( $part_field . '.is_link', __( 'Only fixed text parts can be marked as relative links.', 'melipayamak-otp' ) );
-				}
 				$type = $part['type'];
 				$value = $part['value'];
 				if ( 'otp' === $type ) {
@@ -841,11 +837,8 @@ final class Settings {
 					if ( is_wp_error( $value ) || '' === trim( $value ) || false !== strpos( $value, ';' ) ) {
 						return is_wp_error( $value ) ? $value : $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
 					}
-					if ( $is_link && ( '/' !== $value && ( ! str_starts_with( $value, '/' ) || str_starts_with( $value, '//' ) ) ) ) {
-						return $this->invalid_setting( $part_field . '.value', __( 'Relative links must start with one slash and cannot contain a domain or URL scheme.', 'melipayamak-otp' ) );
-					}
-					if ( $is_link && ( str_contains( $value, '\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) ) {
-						return $this->invalid_setting( $part_field . '.value', __( 'Relative links cannot contain whitespace, control characters, or URL schemes.', 'melipayamak-otp' ) );
+					if ( ! \Melipayamak\Otp\Provider\MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) {
+						return $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
 					}
 			} elseif ( 'user_custom_field' === $type ) {
 					$value = $this->bounded_text( $value, $part_field . '.value', 50 );
@@ -861,7 +854,7 @@ final class Settings {
 				} elseif ( '' !== $value ) {
 					return $this->invalid_setting( $part_field . '.value', __( 'Dynamic pattern variables do not accept a custom value.', 'melipayamak-otp' ) );
 				}
-				$normalized_parts[] = array( 'type' => $type, 'value' => $value, 'is_link' => $is_link );
+				$normalized_parts[] = array( 'type' => $type, 'value' => $value );
 			}
 			$normalized_variables[] = array( 'parts' => $normalized_parts );
 		}
@@ -1131,10 +1124,18 @@ final class Settings {
 					$normalized[] = array( 'parts' => array( array(
 						'type' => $argument['type'],
 						'value' => $argument['value'],
-						'is_link' => false,
 					) ) );
 				} elseif ( is_array( $argument ) && isset( $argument['parts'] ) && is_array( $argument['parts'] ) ) {
-					$normalized[] = $argument;
+					$parts = array();
+					foreach ( $argument['parts'] as $part ) {
+						if ( is_array( $part ) && isset( $part['type'], $part['value'] ) ) {
+							$parts[] = array(
+								'type'  => $part['type'],
+								'value' => $part['value'],
+							);
+						}
+					}
+					$normalized[] = array( 'parts' => $parts );
 				}
 			}
 			$public['provider']['pattern_variables'] = $normalized;

@@ -58,7 +58,13 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
 	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
-	await page.locator( '#wp-submit' ).click();
+	await Promise.all( [
+		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ) ),
+		page.locator( '#wp-submit' ).click(),
+	] );
+	// Confirm WordPress has established an authenticated admin session before
+	// navigating directly to the editor; URL transition alone can be transient.
+	await expect( page.locator( '#wpadminbar' ) ).toBeVisible();
 
 	const editorUrl = new URL(
 		`/wp-admin/post.php?post=${ encodeURIComponent( blockPageId as string ) }&action=edit`,

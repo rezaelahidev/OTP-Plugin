@@ -9,6 +9,7 @@ import { TabPanel } from '@wordpress/components';
 /**
  * Internal dependencies
  */
+import { isValidPatternText } from '../settings';
 import { TAB_DEFINITIONS } from '../tabs';
 import type {
 	AdminOption,
@@ -168,22 +169,8 @@ export function SectionPanels( {
 			}
 
 			if ( part.type === 'text' ) {
-				const validRelativeLink =
-					! part.is_link ||
-					( part.value.startsWith( '/' ) &&
-						! part.value.startsWith( '//' ) &&
-						! part.value.includes( '\\' ) &&
-						! /\s/.test( part.value ) &&
-						! /[\u0000-\u001F\u007F;]/.test( part.value ) &&
-						! /^[a-z][a-z0-9+.-]*:/i.test( part.value ) );
-
-				return (
-					Boolean( part.value.trim() ) &&
-					! part.value.includes( ';' ) &&
-					validRelativeLink
-				);
+				return isValidPatternText( part.value );
 			}
-
 			if ( part.type === 'user_custom_field' ) {
 				return settings.advanced.custom_fields.some(
 					( field ) => field.key === part.value
@@ -287,7 +274,6 @@ export function SectionPanels( {
 		updatePatternPart( argumentIndex, partIndex, {
 			type,
 			value: '',
-			is_link: false,
 		} );
 	}
 
@@ -301,7 +287,6 @@ export function SectionPanels( {
 								{
 									type: 'text' as const,
 									value: '',
-									is_link: false,
 								},
 							],
 					  }
@@ -364,7 +349,7 @@ export function SectionPanels( {
 		updateProvider( {
 			pattern_variables: [
 				...settings.provider.pattern_variables,
-				{ parts: [ { type: 'text', value: '', is_link: false } ] },
+				{ parts: [ { type: 'text', value: '' } ] },
 			],
 		} );
 	}
@@ -950,32 +935,6 @@ export function SectionPanels( {
 																		partIndex,
 																		{
 																			value,
-																		}
-																	)
-																}
-															/>
-															<ToggleControl
-																checked={ Boolean(
-																	part.is_link
-																) }
-																id={ `provider-pattern-link-${ index }-${ partIndex }` }
-																label={ __(
-																	'Treat this text as a relative link',
-																	'melipayamak-otp'
-																) }
-																description={ __(
-																	'Only root-relative paths such as /account or /account/?tab=profile are accepted. Domains and absolute URLs are rejected.',
-																	'melipayamak-otp'
-																) }
-																onChange={ (
-																	isLink
-																) =>
-																	updatePatternPart(
-																		index,
-																		partIndex,
-																		{
-																			is_link:
-																				isLink,
 																		}
 																	)
 																}

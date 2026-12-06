@@ -27,11 +27,9 @@ final class MeliPayamakPatternVariableResolver {
 	 * @param array    $custom_field_keys Allowlisted plugin registration field keys.
 	 * @return string Safe, delimiter-free value.
 	 */
-	public function resolve( string $type, string $value, ?int $user_id, array $custom_field_keys, bool $is_link = false ): string {
+	public function resolve( string $type, string $value, ?int $user_id, array $custom_field_keys ): string {
 		if ( 'text' === $type ) {
-			return $is_link
-				? $this->sanitize_relative_link( $value )
-				: $this->sanitize_value( $value );
+			return self::is_valid_fixed_text( $value ) ? $this->sanitize_value( $value ) : '';
 		}
 
 		$user = null;
@@ -104,24 +102,44 @@ final class MeliPayamakPatternVariableResolver {
 	}
 
 	/**
-	 * Accepts only a root-relative path for text parts explicitly marked as links.
+	 * Validate fixed text and automatically recognize relative-path-shaped values.
+	 * Legacy is_link flags are ignored; domain-like text is rejected in every part.
 	 *
-	 * @param string $value Candidate relative URL.
-	 * @return string Safe relative URL or an empty value.
+	 * @param string $value Candidate fixed text.
+	 * @return bool Whether the value is safe for a provider pattern argument.
 	 */
-	private function sanitize_relative_link( string $value ): string {
-		$value = trim( $value );
+	public static function is_valid_fixed_text( string $value ): bool {
 		if (
-			'' === $value ||
-			'/' !== $value[0] ||
-			str_starts_with( $value, '//' ) ||
-			str_contains( $value, '\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) ||
+			'' === trim( $value ) ||
+			strlen( $value ) > 100 ||
+			str_contains( $value, ';' ) ||
+			preg_match( '/[\\x00-\\x1F\\x7F]/', $value ) ||
+			preg_match( '/\\p{L}\\.\\p{L}/u', $value ) ||
 			preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value )
 		) {
-			return '';
+			return false;
 		}
 
-		return strlen( $value ) <= 100 ? $value : '';
+		$looks_like_path = str_starts_with( $value, '/' ) ||
+			( str_contains( $value, '/' ) && ! preg_match( '/\\s/u', $value ) ) ||
+			( str_contains( $value, '?' ) && str_contains( $value, '=' ) && ! preg_match( '/\\s/u', $value ) );
+		if ( ! $looks_like_path ) {
+			return true;
+		}
+
+		if (
+			str_starts_with( $value, '//' ) ||
+			str_contains( $value, '\\\\' ) ||
+			preg_match( '/\\s/u', $value ) ||
+			preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value )
+		) {
+			return false;
+		}
+
+		return 1 === preg_match(
+			'/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._\\/:@]*)?\\z/u',
+			$value
+		);
 	}
 
 	/**

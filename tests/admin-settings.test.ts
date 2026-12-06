@@ -110,7 +110,6 @@ describe( 'OTP admin settings draft state', () => {
 					{
 						type: 'text',
 						value: '/account/?tab=profile',
-						is_link: true,
 					},
 				],
 			},
@@ -124,7 +123,7 @@ describe( 'OTP admin settings draft state', () => {
 			'provider.pattern_variables.0.parts.0.value',
 		] );
 
-		settings.provider.pattern_variables[ 0 ].parts[ 0 ].is_link = false;
+		settings.provider.pattern_variables[ 0 ].parts[ 0 ].value = 'account/profile?ref=123';
 		expect( validateSettings( settings ) ).toEqual( {} );
 	} );
 
@@ -322,4 +321,22 @@ describe( 'OTP admin settings draft state', () => {
 			saved.draft.credentials.legacy_webservice.username_configured
 		).toBe( true );
 	} );
+
+	test( 'automatically validates relative paths and rejects domain-like fixed text', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.provider.pattern_body_id = 123;
+		settings.provider.delivery_method = 'pattern';
+		settings.provider.pattern_variables = [
+			{ parts: [ { type: 'text', value: 'account/profile?ref=123' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
+		];
+		expect( validateSettings( settings ) ).toEqual( {} );
+		settings.provider.pattern_variables[ 0 ].parts[ 0 ].value = 'کد تأیید شما';
+		expect( validateSettings( settings ) ).toEqual( {} );
+		settings.provider.pattern_variables[ 0 ].parts[ 0 ].value = 'متن example.com';
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.0.parts.0.value',
+		] );
+	} );
+
 } );

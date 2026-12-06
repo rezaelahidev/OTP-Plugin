@@ -364,8 +364,8 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'base_number2', $result['provider']['pattern_variant'] );
 		$this->assertSame(
 			array(
-				array( 'parts' => array( array( 'type' => 'text', 'value' => 'Store', 'is_link' => false ) ) ),
-				array( 'parts' => array( array( 'type' => 'otp', 'value' => '', 'is_link' => false ) ) ),
+				array( 'parts' => array( array( 'type' => 'text', 'value' => 'Store' ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
 			),
 			$result['provider']['pattern_variables']
 		);
@@ -411,7 +411,7 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'provider.pattern_variables.0.parts.0.value', $error->get_error_data()['field'] );
 	}
 
-	public function test_composite_pattern_arguments_validate_relative_links_and_allow_repeated_otp_parts(): void {
+	public function test_composite_pattern_arguments_validate_paths_and_allow_repeated_otp_parts(): void {
 		$settings = new Settings();
 		$settings->activate();
 		$submitted = Settings::defaults();
@@ -420,25 +420,71 @@ final class SettingsTest extends TestCase {
 		$submitted['provider']['pattern_variables'] = array(
 			array(
 				'parts' => array(
-					array( 'type' => 'text', 'value' => 'Visit ', 'is_link' => false ),
+					array( 'type' => 'text', 'value' => 'Visit ' ),
 					array( 'type' => 'text', 'value' => '/account/?tab=profile', 'is_link' => true ),
 				),
 			),
 			array(
 				'parts' => array(
-					array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
-					array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
+					array( 'type' => 'otp', 'value' => '' ),
+					array( 'type' => 'otp', 'value' => '' ),
 				),
 			),
 		);
 		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
 		$this->assertIsArray( $result );
 		$this->assertCount( 2, $result['provider']['pattern_variables'] );
+		$this->assertArrayNotHasKey( 'is_link', $result['provider']['pattern_variables'][0]['parts'][1] );
 
 		$submitted['provider']['pattern_variables'][0]['parts'][1]['value'] = 'https://example.com/account';
 		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
 		$this->assertInstanceOf( WP_Error::class, $error );
 		$this->assertSame( 'provider.pattern_variables.0.parts.1.value', $error->get_error_data()['field'] );
+	}
+
+	public function test_fixed_pattern_text_automatically_accepts_relative_paths_and_persian_but_rejects_domains(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$valid_values = array(
+			'/account',
+			'/account?tab=profile',
+			'account/profile?ref=123',
+			'Visit /account',
+			'کد تأیید شما',
+			'متن فارسی و English',
+		);
+		foreach ( $valid_values as $value ) {
+			$submitted = Settings::defaults();
+			$submitted['provider']['delivery_method'] = 'pattern';
+			$submitted['provider']['pattern_body_id'] = 12345;
+			$submitted['provider']['pattern_variables'] = array(
+				array( 'parts' => array( array( 'type' => 'text', 'value' => $value, 'is_link' => true ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+			);
+			$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertIsArray( $result, $value );
+			$this->assertArrayNotHasKey( 'is_link', $result['provider']['pattern_variables'][0]['parts'][0] );
+		}
+
+		$invalid_values = array(
+			'example.com',
+			'example.com/account',
+			'https://example.com',
+			'https://localhost',
+			'//example.com',
+			'متن example.com',
+		);
+		foreach ( $invalid_values as $value ) {
+			$submitted = Settings::defaults();
+			$submitted['provider']['delivery_method'] = 'pattern';
+			$submitted['provider']['pattern_body_id'] = 12345;
+			$submitted['provider']['pattern_variables'] = array(
+				array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+			);
+			$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertInstanceOf( WP_Error::class, $error, $value );
+		}
 	}
 
 	public function test_template_and_branding_settings_are_allowlisted_and_persisted(): void {
@@ -563,6 +609,29 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 16, $public['styles']['font_size'] );
 		$this->assertSame( 'center', $public['styles']['alignment'] );
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
+	}
+
+	public function test_public_settings_strip_legacy_link_flags_from_composable_parts(): void {
+		$stored = Settings::defaults();
+		$stored['provider']['pattern_variables'] = array(
+			array(
+				'parts' => array(
+					array( 'type' => 'text', 'value' => '/account?tab=profile', 'is_link' => true ),
+					array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
+				),
+			),
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $stored;
+
+		$public = Settings::get_settings();
+
+		$this->assertSame(
+			array(
+				array( 'type' => 'text', 'value' => '/account?tab=profile' ),
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+			$public['provider']['pattern_variables'][0]['parts']
+		);
 	}
 
 }

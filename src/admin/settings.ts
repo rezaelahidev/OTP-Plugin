@@ -39,11 +39,50 @@ export type PatternVariableType =
 export interface PatternVariablePartSetting {
 	type: PatternVariableType;
 	value: string;
-	is_link?: boolean;
 }
 
 export interface PatternVariableSetting {
 	parts: PatternVariablePartSetting[];
+}
+
+/**
+ * Mirrors server-side fixed-text and automatic relative-path validation.
+ *
+ * @param value Fixed text to validate.
+ */
+export function isValidPatternText( value: string ): boolean {
+	if (
+		! value.trim() ||
+		value.includes( ';' ) ||
+		/[\u0000-\u001F\u007F]/.test( value ) ||
+		/\p{L}\.\p{L}/u.test( value ) ||
+		/^[a-z][a-z0-9+.-]*:/i.test( value )
+	) {
+		return false;
+	}
+
+	const looksLikePath =
+		value.startsWith( '/' ) ||
+		( value.includes( '/' ) && ! /\s/u.test( value ) ) ||
+		( value.includes( '?' ) &&
+			value.includes( '=' ) &&
+			! /\s/u.test( value ) );
+	if ( ! looksLikePath ) {
+		return true;
+	}
+
+	if (
+		value.startsWith( '//' ) ||
+		value.includes( '\\' ) ||
+		/\s/u.test( value ) ||
+		/^[a-z][a-z0-9+.-]*:/i.test( value )
+	) {
+		return false;
+	}
+
+	return /^\/?(?:[\p{L}\p{N}_~%-]+\/)*[\p{L}\p{N}_~%-]+\/?(?:\?[\p{L}\p{N}_~%=&+\-._/:@]*)?$/u.test(
+		value
+	);
 }
 
 export type CustomFieldType =
@@ -464,10 +503,7 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 							'site_name',
 							'site_description',
 						].includes( part.type ) &&
-						isString( part.value ) &&
-						( part.is_link === undefined ||
-							typeof part.is_link === 'boolean' ) &&
-						( part.type === 'text' || ! part.is_link )
+						isString( part.value )
 				)
 		) &&
 		isRecord( settings.login_register ) &&
@@ -586,26 +622,7 @@ export function validateSettings(
 	settings.provider.pattern_variables.forEach( ( argument, index ) => {
 		argument.parts.forEach( ( part, partIndex ) => {
 			const field = `provider.pattern_variables.${ index }.parts.${ partIndex }.value`;
-			if ( part.type === 'text' && ! part.value.trim() ) {
-				errors[ field ] = __(
-					'Pattern text variables cannot be empty.',
-					'melipayamak-otp'
-				);
-			} else if ( part.type === 'text' && part.value.includes( ';' ) ) {
-				errors[ field ] = __(
-					'Pattern text variables cannot contain semicolons.',
-					'melipayamak-otp'
-				);
-			} else if (
-				part.type === 'text' &&
-				part.is_link &&
-				( ! part.value.startsWith( '/' ) ||
-					part.value.startsWith( '//' ) ||
-					part.value.includes( '\\' ) ||
-					/\s/.test( part.value ) ||
-					/[\u0000-\u001F\u007F;]/.test( part.value ) ||
-					/^[a-z][a-z0-9+.-]*:/i.test( part.value ) )
-			) {
+			if ( part.type === 'text' && ! isValidPatternText( part.value ) ) {
 				errors[ field ] = __(
 					'Use a root-relative path without a domain or URL scheme.',
 					'melipayamak-otp'
