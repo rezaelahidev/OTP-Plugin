@@ -318,7 +318,14 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						ref={ backButtonRef }
 						type="button"
 					>
-						<AdminIcon name={ direction === 'rtl' ? 'arrow-right' : 'arrow-left' } size={ 16 } />
+						<AdminIcon
+							name={
+								direction === 'rtl'
+									? 'arrow-right'
+									: 'arrow-left'
+							}
+							size={ 16 }
+						/>
 						{ __( 'Back to sections', 'melipayamak-otp' ) }
 					</button>
 
@@ -328,7 +335,12 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							aria-label={ __( 'Breadcrumb', 'melipayamak-otp' ) }
 						>
 							<ol>
-								<li>{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }</li>
+								<li>
+									{ __(
+										'MeliPayamak OTP',
+										'melipayamak-otp'
+									) }
+								</li>
 								<li aria-current="page">{ activeTabLabel }</li>
 							</ol>
 						</nav>
