@@ -65,6 +65,7 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		baseUrl
 	);
 	const response = await page.goto( editorUrl.href );
+	await expect( page ).toHaveURL( /\/wp-admin\/post\.php/ );
 	expect(
 		response?.ok(),
 		`Block editor request failed: ${ response?.status() ?? 'no response' }`
@@ -72,23 +73,36 @@ test( 'authentication block preview selects its own inspector and remains non-in
 
 	// Gutenberg can render the block canvas in an iframe or directly in the
 	// editor document, depending on the installed WordPress version.
-	const getEditorBlocks = () => {
-		const editorFrame = page.frames().find(
-			( frame ) => frame.parentFrame() === page.mainFrame()
-		);
-		const editorRoot = editorFrame
-			? editorFrame.locator( '.block-editor-block-list__layout' )
-			: page.locator( '.block-editor-block-list__layout' );
+	const blockSelector =
+		'[data-type="melipayamak-otp/authentication"]';
+	const getEditorBlocks = async () => {
+		for ( const frame of page.frames() ) {
+			const frameBlocks = frame.locator( blockSelector );
+			if ( ( await frameBlocks.count() ) === 2 ) {
+				return frameBlocks;
+			}
+		}
 
-		return editorRoot.locator(
-			'[data-type="melipayamak-otp/authentication"]'
-		);
+		return page.locator( blockSelector );
 	};
 
 	await expect
-		.poll( async () => getEditorBlocks().count(), { timeout: 15000 } )
-		.toBe( 2 );
+		.poll(
+			async () => {
+				const frameCounts = await Promise.all(
+					page.frames().map( ( frame ) =>
+						frame.locator( blockSelector ).count()
+					)
+				);
+				frameCounts.push(
+					await page.locator( blockSelector ).count()
+				);
 
+				return Math.max( ...frameCounts );
+			},
+			{ timeout: 15000 }
+		)
+		.toBe( 2 );
 	// A fresh wp-env install can show Gutenberg's first-run welcome guide.
 	// Dismiss it before interacting with the canvas so its modal overlay
 	// cannot intercept the block-selection pointer events.
