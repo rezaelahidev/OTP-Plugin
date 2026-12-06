@@ -709,6 +709,15 @@
 	opacity: 0.78;
 }
 
+#otp-plugin-admin-app .otp-app__save-button > svg,
+#otp-plugin-admin-app .otp-app__mobile-back > svg {
+	flex: 0 0 auto;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions button > svg {
+	flex: 0 0 auto;
+}
+
 #otp-plugin-admin-app .otp-app__panel-title {
 	min-width: 0;
 }
@@ -727,12 +736,6 @@
 #otp-plugin-admin-app .otp-app__tab[aria-selected="true"] > svg {
 	color: var(--otp-brand-500);
 	opacity: 1;
-}
-
-#otp-plugin-admin-app .otp-app__save-button > svg,
-#otp-plugin-admin-app .otp-app__mobile-back > svg,
-#otp-plugin-admin-app .otp-app__panel-actions button > svg {
-	flex: 0 0 auto;
 }
 
 #otp-plugin-admin-app .otp-app__breadcrumbs {
@@ -761,21 +764,6 @@
 	font-weight: 600;
 }
 
-#otp-plugin-admin-app .otp-app__credential-actions button,
-#otp-plugin-admin-app .otp-app__media-picker-actions button,
-#otp-plugin-admin-app .otp-app__field-actions button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 7px;
-}
-
-#otp-plugin-admin-app .otp-app__field-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--otp-space-2);
-}
-
 /* WordPress Modal portals are rendered outside the plugin root element. */
 .components-modal__content .otp-app__modal-actions {
 	display: flex;
@@ -790,6 +778,21 @@
 	align-items: center;
 	justify-content: center;
 	gap: 7px;
+}
+
+#otp-plugin-admin-app .otp-app__credential-actions button,
+#otp-plugin-admin-app .otp-app__media-picker-actions button,
+#otp-plugin-admin-app .otp-app__field-actions button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+}
+
+#otp-plugin-admin-app .otp-app__field-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--otp-space-2);
 }
 
 #otp-plugin-admin-app .otp-app__panel-actions button {
