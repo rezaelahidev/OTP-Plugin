@@ -837,3 +837,18 @@
 		width: 100%;
 	}
 }
+
+#otp-plugin-admin-app .otp-app__credential-actions button,
+#otp-plugin-admin-app .otp-app__media-picker-actions button,
+#otp-plugin-admin-app .otp-app__field-actions button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+}
+
+#otp-plugin-admin-app .otp-app__field-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--otp-space-2);
+}
