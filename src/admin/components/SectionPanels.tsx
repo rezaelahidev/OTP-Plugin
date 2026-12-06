@@ -1044,9 +1044,10 @@ export function SectionPanels( {
 														'Move down',
 														'melipayamak-otp'
 													) }
-													) }</button>
+												{ (
+													variable.type !== 'otp' ||
 													otpPlaceholderCount > 1
-														1
+												) && (
 												) && (
 													<button
 														className="button"
