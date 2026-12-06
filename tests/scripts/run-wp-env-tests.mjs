@@ -135,8 +135,8 @@ try {
 		{
 			env: {
 				WP_BASE_URL: baseUrl,
-				WP_ADMIN_USERNAME: process.env.WP_ADMIN_USERNAME ?? 'admin',
-				WP_ADMIN_PASSWORD: process.env.WP_ADMIN_PASSWORD ?? 'password',
+				WP_ADMIN_USERNAME: process.env.WP_ADMIN_USERNAME || 'admin',
+				WP_ADMIN_PASSWORD: process.env.WP_ADMIN_PASSWORD || 'password',
 				WP_E2E_PAGE_ID: fixtureId,
 				WP_E2E_BLOCK_PAGE_ID: blockFixtureId,
 			},
