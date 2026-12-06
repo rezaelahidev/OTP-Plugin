@@ -86,33 +86,39 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		return page.locator( blockSelector );
 	};
 
+	const getMaxEditorBlockCount = async () => {
+		const frameCounts = await Promise.all(
+			page.frames().map( ( frame ) =>
+				frame.locator( blockSelector ).count()
+			)
+		);
+		frameCounts.push( await page.locator( blockSelector ).count() );
+
+		return Math.max( ...frameCounts );
+	};
+
+	// A fresh wp-env install can show Gutenberg's first-run welcome guide.
+	// Dismiss it before waiting for or interacting with the editor canvas.
+	const welcomeGuideOverlay = page.locator( '.components-modal__screen-overlay' );
 	await expect
 		.poll(
-			async () => {
-				const frameCounts = await Promise.all(
-					page.frames().map( ( frame ) =>
-						frame.locator( blockSelector ).count()
-					)
-				);
-				frameCounts.push(
-					await page.locator( blockSelector ).count()
-				);
-
-				return Math.max( ...frameCounts );
-			},
+			async () =>
+				( await welcomeGuideOverlay.isVisible().catch( () => false ) ) ||
+				( await getMaxEditorBlockCount() ) === 2,
 			{ timeout: 15000 }
 		)
-		.toBe( 2 );
-	// A fresh wp-env install can show Gutenberg's first-run welcome guide.
-	// Dismiss it before interacting with the canvas so its modal overlay
-	// cannot intercept the block-selection pointer events.
-	const welcomeGuideOverlay = page.locator( '.components-modal__screen-overlay' );
+		.toBe( true );
+
 	if ( await welcomeGuideOverlay.isVisible().catch( () => false ) ) {
 		await page.keyboard.press( 'Escape' );
 		await expect( welcomeGuideOverlay ).toBeHidden();
 	}
 
-	const blocks = getEditorBlocks();
+	await expect
+		.poll( getMaxEditorBlockCount, { timeout: 15000 } )
+		.toBe( 2 );
+
+	const blocks = await getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
 	const firstBlock = blocks.nth( 0 );
