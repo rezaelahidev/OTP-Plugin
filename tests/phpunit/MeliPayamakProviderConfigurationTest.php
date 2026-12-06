@@ -146,6 +146,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 				array( 'type' => 'user_phone', 'value' => '' ),
 				array( 'type' => 'site_name', 'value' => '' ),
 				array( 'type' => 'otp', 'value' => '' ),
+				array( 'type' => 'otp', 'value' => '' ),
 			),
 		);
 		$settings['advanced'] = array(
@@ -173,7 +174,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
 		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame(
-			array( 'pattern_user_fixture', 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321' ),
+			array( 'pattern_user_fixture', 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321', '654321' ),
 			$transport->variables
 		);
 		require_once ABSPATH . 'wp-admin/includes/user.php';
