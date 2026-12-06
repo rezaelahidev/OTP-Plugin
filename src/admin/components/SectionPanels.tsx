@@ -888,16 +888,16 @@ export function SectionPanels( {
 										);
 									const variableOptions =
 										patternVariableTypeOptions.filter(
-										( option ) =>
-											option.value !== 'otp' ||
-											variable.type === 'otp' ||
-											! hasAnotherOtp
-									);
+											( option ) =>
+												option.value !== 'otp' ||
+												variable.type === 'otp' ||
+												! hasAnotherOtp
+										);
 									const variableLabel =
 										patternVariableTypeOptions.find(
-										( option ) =>
-											option.value === variable.type
-									)?.label || '';
+											( option ) =>
+												option.value === variable.type
+										)?.label || '';
 
 									let variableControl: ReactNode;
 
@@ -931,7 +931,10 @@ export function SectionPanels( {
 													`provider.pattern_variables.${ index }.value`
 												) }
 												onChange={ ( value ) =>
-													updatePatternVariable( index, value )
+													updatePatternVariable(
+														index,
+														value
+													)
 												}
 											/>
 										);
@@ -1023,7 +1026,10 @@ export function SectionPanels( {
 													}
 												>
 													{
-														__( 'Move up', 'melipayamak-otp' )
+														__(
+															'Move up',
+															'melipayamak-otp'
+														)
 													}
 												</button>
 												<button
@@ -1042,7 +1048,10 @@ export function SectionPanels( {
 													}
 												>
 													{
-														__( 'Move down', 'melipayamak-otp' )
+														__(
+															'Move down',
+															'melipayamak-otp'
+														)
 													}
 												</button>
 												{ variable.type !== 'otp' && (
@@ -1056,7 +1065,10 @@ export function SectionPanels( {
 														}
 													>
 														{
-															__( 'Remove variable', 'melipayamak-otp' )
+															__(
+																'Remove variable',
+																'melipayamak-otp'
+															)
 														}
 													</button>
 												) }
