@@ -1,0 +1,47 @@
+name: M14 Build Persian translation binaries
+
+on:
+  push:
+    branches:
+      - feat/m14-1-melipayamak-provider-infrastructure
+    paths:
+      - .github/workflows/m14-catalog-build.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out M14 branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/m14-1-melipayamak-provider-infrastructure
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install gettext and WP-CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gettext
+          curl -sSLo wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          chmod +x wp-cli.phar
+          sudo mv wp-cli.phar /usr/local/bin/wp
+      - name: Build and compile Persian catalogs
+        run: |
+          npm run build
+          npm run i18n:make-mo
+          npm run i18n:make-json
+      - name: Commit catalog binaries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add languages
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Compile M14 Persian translation assets"
+          git push origin HEAD:feat/m14-1-melipayamak-provider-infrastructure
