@@ -222,7 +222,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame(
-			array( '-', '-', '-', '+989121234567', get_bloginfo( 'name' ), '123456' ),
+			array( '-', '-', '-', '-', get_bloginfo( 'name' ), '123456' ),
 			$transport->variables
 		);
 	}
