@@ -28,7 +28,8 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
 		private MeliPayamakOtpTransport $transport,
-		private MeliPayamakRecipientFormatter $recipient_formatter
+		private MeliPayamakRecipientFormatter $recipient_formatter,
+		private MeliPayamakPatternVariableResolver $variable_resolver
 	) {}
 
 	/**
@@ -38,7 +39,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param string $code Generated OTP.
 	 * @return OtpDeliveryResult
 	 */
-	public function deliver( string $phone_e164, string $code, bool $is_test = false ): OtpDeliveryResult {
+	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult {
 		$destination = $this->recipient_formatter->format( $phone_e164 );
 		if ( is_wp_error( $destination ) ) {
 			return OtpDeliveryResult::rejected( $destination->get_error_code() );
@@ -61,7 +62,15 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 		$variables = array();
 		foreach ( $this->configuration->variables() as $variable ) {
-			$variables[] = 'otp' === $variable['type'] ? $code : $variable['value'];
+			$variables[] = 'otp' === $variable['type']
+				? $code
+				: $this->variable_resolver->resolve(
+					$variable['type'],
+					$variable['value'],
+					$phone_e164,
+					$user_id,
+					$this->configuration->custom_fields()
+				);
 		}
 
 		return $this->normalize_transport_result(
