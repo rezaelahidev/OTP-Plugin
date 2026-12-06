@@ -172,7 +172,7 @@ final class MeliPayamakProviderConfiguration {
 			}
 		}
 
-		if ( 1 !== $otp_placeholders ) {
+		if ( $otp_placeholders < 1 ) {
 			return null;
 		}
 
