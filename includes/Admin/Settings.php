@@ -416,7 +416,8 @@ final class Settings {
 			return $otp;
 		}
 
-		$provider = $this->validate_provider_settings( $settings['provider'] );
+		$available_custom_fields = isset( $settings['advanced']['custom_fields'] ) && is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
+		$provider = $this->validate_provider_settings( $settings['provider'], $available_custom_fields );
 		if ( is_wp_error( $provider ) ) {
 			return $provider;
 		}
@@ -769,7 +770,7 @@ final class Settings {
 	 * @param mixed $settings Submitted provider settings.
 	 * @return array|WP_Error Normalized provider settings or a field error.
 	 */
-	private function validate_provider_settings( $settings ) {
+	private function validate_provider_settings( $settings, array $available_custom_fields = array() ) {
 		$provider = $this->validate_group(
 			$settings,
 			array( 'delivery_method', 'pattern_body_id', 'pattern_variant', 'pattern_variables' ),
@@ -841,8 +842,14 @@ final class Settings {
 			}
 			if ( 'user_custom_field' === $variable['type'] ) {
 				$value = $this->bounded_text( $variable['value'], $field . '.value', 50 );
-				if ( is_wp_error( $value ) || ! preg_match( '/^[a-zA-Z0-9_-]+$/D', $value ) ) {
-					return $this->invalid_setting( $field . '.value', __( 'Choose a valid registration custom field.', 'melipayamak-otp' ) );
+				$available_keys = array();
+				foreach ( $available_custom_fields as $custom_field ) {
+					if ( is_array( $custom_field ) && isset( $custom_field['key'] ) && is_string( $custom_field['key'] ) ) {
+						$available_keys[] = $custom_field['key'];
+					}
+				}
+				if ( is_wp_error( $value ) || ! in_array( $value, $available_keys, true ) ) {
+					return $this->invalid_setting( $field . '.value', __( 'Choose an available registration custom field.', 'melipayamak-otp' ) );
 				}
 				$normalized_variables[] = array( 'type' => 'user_custom_field', 'value' => $value );
 				continue;
