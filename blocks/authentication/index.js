@@ -217,6 +217,7 @@
 										Button,
 										{
 											variant: 'secondary',
+											icon: panelIcon( 'image' ),
 											onClick: media.open,
 										},
 										attributes.logo_id
