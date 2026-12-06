@@ -1045,11 +1045,9 @@ export function SectionPanels( {
 													{ __(
 														'Move down',
 														'melipayamak-otp'
-													) }</button>
-												{ (
-													variable.type !== 'otp' ||
-													otpPlaceholderCount > 1
-												) && (
+													) }
+											</button>
+											{ canRemoveVariable && (
 													<button
 														className="button"
 														type="button"
