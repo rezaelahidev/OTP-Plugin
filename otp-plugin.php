@@ -52,6 +52,7 @@ if ( ! is_readable( $autoload_file ) ) {
 // Load the autoloader files.
 require_once $autoload_file;
 
+// Enable Whoops error handler in debug mode.
 if (defined('WP_DEBUG') && WP_DEBUG) {
 	$whoops = new \Whoops\Run;
 	$whoops->pushHandler(new \Whoops\Handler\PrettyPageHandler);
