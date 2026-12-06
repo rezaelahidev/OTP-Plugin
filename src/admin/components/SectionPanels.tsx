@@ -1029,10 +1029,10 @@ export function SectionPanels( {
 													}
 												>
 													{ __(
-															'Move up',
-															'melipayamak-otp'
-														) }
-												</button>
+														'Move up',
+														'melipayamak-otp'
+													) }
+											</button>
 												<button
 													className="button"
 													type="button"
@@ -1049,10 +1049,10 @@ export function SectionPanels( {
 													}
 												>
 													{ __(
-															'Move down',
-															'melipayamak-otp'
-														) }
-												</button>
+														'Move down',
+														'melipayamak-otp'
+													) }
+											</button>
 												{ variable.type !== 'otp' && (
 													<button
 														className="button"
@@ -1064,10 +1064,10 @@ export function SectionPanels( {
 														}
 													>
 														{ __(
-																'Remove variable',
-																'melipayamak-otp'
-															) }
-													</button>
+															'Remove variable',
+															'melipayamak-otp'
+														) }
+												</button>
 												) }
 											</div>
 										</div>
