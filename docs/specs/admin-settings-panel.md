@@ -271,3 +271,14 @@ This document records the original settings-only scope. The later provider integ
 - The Test tab does not accept arbitrary message text. Direct OTP uses the provider's fixed message; pattern mode uses the approved pattern body and ordered variables.
 - The provider selector offers Direct OTP and Approved pattern. Pattern delivery uses the HTTPS REST `BaseServiceNumber` operation with the single M14 semicolon-delimited ordered `text` serialization contract; the method-variant selector is not exposed. Each ordered pattern row has a variable-type selector for OTP, fixed text, allowlisted WordPress user fields, OTP-Plugin registration custom fields, WooCommerce billing fields, and WordPress site fields. Repeated variable types, including generated OTP, are allowed; at least one generated OTP placeholder is required. Dynamic values are resolved server-side from the verified WordPress user and current site context, never from browser-submitted data.
 - When a valid Legacy WebService configuration is saved, the existing authentication service sends login/registration OTP challenges through the configured provider gateway. The authentication service remains the owner of challenge policy and lifecycle.
+
+
+## M14 pattern argument editor extension
+
+The approved-pattern editor models each provider argument as an ordered group containing one or more parts. Administrators can add, remove, and reorder arguments and their parts independently. Parts concatenate directly without automatic spaces or separators; the outer argument groups remain the semicolon-delimited values sent to the provider. The editor keeps the OTP type available for every part, and every OTP part receives the same generated challenge code.
+
+The selectable variable types are limited to: `otp`, `text`, `user_login`, `user_display_name`, `user_first_name`, `user_last_name`, `user_nickname`, `user_role`, `user_custom_field`, `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `site_name`, and `site_description`. Types outside this list are rejected by the server.
+
+Only fixed-text parts expose the **Treat this text as a relative link** toggle. When enabled, the value must be a root-relative path beginning with one slash; absolute URLs, protocol-relative URLs, hostnames/domain paths, whitespace, control characters, and semicolons are rejected. The restriction does not apply to ordinary text parts. Every completed argument is capped at 100 bytes after concatenation.
+
+Legacy flat `{ type, value }` settings are normalized as one-part arguments when loaded, preserving existing saved configurations without introducing a database table or schema-version migration.
