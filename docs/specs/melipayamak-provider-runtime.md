@@ -36,15 +36,14 @@ Pattern delivery requires an approved `pattern_body_id` and ordered variables. T
 
 The REST `BaseServiceNumber` operation accepts `text` as a string, `to` as one recipient, and integer `bodyId` as a separate field. The official REST example sends JSON with `Content-Type: application/json; charset=utf-8`. M14 standardizes ordered variables as a semicolon-delimited `text` string; this is the single supported pattern serialization and is not an administrator-selectable method variant. Existing stored `pattern_variant` values are ignored by the runtime adapter for backward compatibility. Fixed text variables must not contain semicolons because semicolons delimit the ordered values.
 
-Each pattern variable is an ordered `{ "type": "...", "value": "..." }` entry. Supported types are:
-- `otp`: the generated authentication code; at least one is required and its value must remain empty. Multiple OTP rows are supported and each receives the same generated code.
-- `text`: administrator-defined fixed text; the value is required, limited to 100 bytes, and cannot contain semicolons.
-- WordPress user fields: `user_id`, `user_login`, `user_display_name`, `user_email`, `user_first_name`, `user_last_name`, `user_nickname`, `user_url`, `user_registered`, `user_role`, and `user_phone`.
-- WooCommerce billing fields: `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `user_billing_address_1`, `user_billing_address_2`, `user_billing_city`, `user_billing_state`, `user_billing_postcode`, `user_billing_country`, `user_billing_email`, and `user_billing_phone`.
-- OTP-Plugin registration custom fields: `user_custom_field`, with `value` set to the key of a currently configured registration custom field. Arbitrary user-meta keys are not supported.
-- WordPress site fields: `site_name`, `site_url`, `home_url`, `admin_email`, `site_description`, `site_language`, `site_timezone`, and `current_year`.
+Each outer pattern argument is an ordered `{ "parts": [...] }` group. The parts are concatenated directly, in order, to produce one provider argument; the outer argument groups are then serialized with semicolons. Supported part types are exactly: `otp`, `text`, `user_login`, `user_display_name`, `user_first_name`, `user_last_name`, `user_nickname`, `user_role`, `user_custom_field`, `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `site_name`, and `site_description`.
 
-All dynamic types except `user_custom_field` require an empty `value`; `user_custom_field` stores only its allowlisted field key. Repeated dynamic types, including `otp`, are supported and preserve their individual positions. At least one `otp` placeholder is required; every OTP position receives the same generated code.
+- `otp`: generated authentication code; at least one OTP part is required, its value is empty, and every OTP part receives the same generated code.
+- `text`: administrator-defined text, limited to 100 bytes per part, non-empty, and cannot contain semicolons. Multiple text and dynamic parts can be composed into one argument.
+- `user_custom_field`: value is the key of a currently configured OTP-Plugin registration custom field. Arbitrary user-meta keys are not supported.
+- All other dynamic types require an empty `value` and resolve only from the corresponding allowlisted WordPress or WooCommerce field.
+
+A text part may optionally set `is_link: true`. This applies link validation only to that part: it must be a root-relative path beginning with exactly one slash (for example `/account` or `/account/?tab=profile`). Absolute URLs, protocol-relative URLs, hostnames/domain paths, whitespace, control characters, and semicolons are rejected. Ordinary text parts are not subject to the relative-path restriction. Each completed argument is capped at 100 bytes after concatenation. Existing flat `{ "type": "...", "value": "..." }` settings are normalized as one-part arguments for backward compatibility.
 
 At OTP request time, `AuthenticationService` passes the verified identity's WordPress user ID to the delivery boundary when one exists. The provider-side resolver reads only the allowlisted WordPress user properties, configured OTP-Plugin registration metadata, and known WooCommerce billing metadata. It never reads arbitrary user metadata, passwords, session data, API keys, or authentication tokens. All resolved values are sanitized, truncated to the provider argument limit, and stripped of semicolons/control characters before serialization.
 
