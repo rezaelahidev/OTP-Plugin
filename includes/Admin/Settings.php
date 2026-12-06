@@ -298,7 +298,7 @@ final class Settings {
 				'pattern_body_id'   => 0,
 				'pattern_variant'   => 'base_number2',
 				'pattern_variables' => array(
-					array( 'type' => 'otp', 'value' => '' ),
+					array( 'parts' => array( array( 'type' => 'otp', 'value' => '', 'is_link' => false ) ) ),
 				),
 			),
 			'otp'            => array(
