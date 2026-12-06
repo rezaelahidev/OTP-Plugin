@@ -34,6 +34,17 @@ export type PatternVariableType =
 	| 'user_registered'
 	| 'user_role'
 	| 'user_phone'
+	| 'user_billing_first_name'
+	| 'user_billing_last_name'
+	| 'user_billing_company'
+	| 'user_billing_address_1'
+	| 'user_billing_address_2'
+	| 'user_billing_city'
+	| 'user_billing_state'
+	| 'user_billing_postcode'
+	| 'user_billing_country'
+	| 'user_billing_email'
+	| 'user_billing_phone'
 	| 'user_custom_field'
 	| 'site_name'
 	| 'site_url'
@@ -453,6 +464,17 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 					'user_registered',
 					'user_role',
 					'user_phone',
+					'user_billing_first_name',
+					'user_billing_last_name',
+					'user_billing_company',
+					'user_billing_address_1',
+					'user_billing_address_2',
+					'user_billing_city',
+					'user_billing_state',
+					'user_billing_postcode',
+					'user_billing_country',
+					'user_billing_email',
+					'user_billing_phone',
 					'user_custom_field',
 					'site_name',
 					'site_url',
