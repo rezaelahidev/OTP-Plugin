@@ -21,7 +21,8 @@ final class UnavailableOtpDeliveryGateway implements OtpDeliveryGateway {
 	 *
 	 * @param string $phone_e164 Canonical destination.
 	 * @param string $code Plaintext OTP.
-	 * @param bool $is_test Indicates if the delivery is for testing purposes.
+	 * @param bool     $is_test Indicates if the delivery is for testing purposes.
+	 * @param int|null $user_id Verified recipient account, when known.
 	 * @return WP_Error
 	 */
 	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult|WP_Error {
