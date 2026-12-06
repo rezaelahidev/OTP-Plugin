@@ -32,7 +32,8 @@ final class MeliPayamakProviderConfiguration {
 		private string $sender,
 		private int $body_id,
 		private string $variant,
-		private array $variables
+		private array $variables,
+		private array $custom_fields
 	) {}
 
 	/**
@@ -57,6 +58,14 @@ final class MeliPayamakProviderConfiguration {
 		$provider = isset( $settings['provider'] ) && is_array( $settings['provider'] )
 			? $settings['provider']
 			: array();
+		$advanced = isset( $settings['advanced'] ) && is_array( $settings['advanced'] ) ? $settings['advanced'] : array();
+		$custom_fields = isset( $advanced['custom_fields'] ) && is_array( $advanced['custom_fields'] ) ? $advanced['custom_fields'] : array();
+		$custom_field_keys = array();
+		foreach ( $custom_fields as $custom_field ) {
+			if ( is_array( $custom_field ) && isset( $custom_field['key'] ) && is_string( $custom_field['key'] ) ) {
+				$custom_field_keys[] = $custom_field['key'];
+			}
+		}
 
 		if ( ! isset( $credentials['auth_model'] ) || 'legacy_webservice' !== $credentials['auth_model'] ) {
 			return null;
@@ -100,6 +109,7 @@ final class MeliPayamakProviderConfiguration {
 				$sender,
 				0,
 				'',
+				array(),
 				array()
 			);
 		}
@@ -124,12 +134,24 @@ final class MeliPayamakProviderConfiguration {
 		}
 
 		$otp_placeholders = 0;
+		$allowed_types = array(
+			'otp', 'text', 'user_id', 'user_login', 'user_display_name', 'user_email',
+			'user_first_name', 'user_last_name', 'user_nickname', 'user_url',
+			'user_registered', 'user_role', 'user_phone', 'user_custom_field',
+			'user_billing_first_name', 'user_billing_last_name', 'user_billing_company',
+			'user_billing_address_1', 'user_billing_address_2', 'user_billing_city',
+			'user_billing_state', 'user_billing_postcode', 'user_billing_country',
+			'user_billing_email', 'user_billing_phone',
+			'site_name', 'site_url', 'home_url', 'admin_email', 'site_description',
+			'site_language', 'site_timezone', 'current_year',
+		);
 		foreach ( $variables as $variable ) {
 			if (
 				! is_array( $variable ) ||
 				2 !== count( $variable ) ||
 				! isset( $variable['type'], $variable['value'] ) ||
 				! is_string( $variable['type'] ) ||
+				! in_array( $variable['type'], $allowed_types, true ) ||
 				! is_string( $variable['value'] )
 			) {
 				return null;
@@ -140,12 +162,15 @@ final class MeliPayamakProviderConfiguration {
 					return null;
 				}
 				++$otp_placeholders;
-			} elseif (
-				'text' !== $variable['type'] ||
-				'' === trim( $variable['value'] ) ||
-				strlen( $variable['value'] ) > 100 ||
-				false !== strpos( $variable['value'], ';' )
-			) {
+			} elseif ( 'text' === $variable['type'] ) {
+				if ( '' === trim( $variable['value'] ) || strlen( $variable['value'] ) > 100 || false !== strpos( $variable['value'], ';' ) ) {
+					return null;
+				}
+			} elseif ( 'user_custom_field' === $variable['type'] ) {
+				if ( ! in_array( $variable['value'], $custom_field_keys, true ) ) {
+					return null;
+				}
+			} elseif ( '' !== $variable['value'] ) {
 				return null;
 			}
 		}
@@ -161,7 +186,8 @@ final class MeliPayamakProviderConfiguration {
 			'',
 			$body_id,
 			$variant,
-			$variables
+			$variables,
+			$custom_field_keys
 		);
 	}
 
