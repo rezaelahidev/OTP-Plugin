@@ -175,6 +175,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			array( 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321' ),
 			$transport->variables
 		);
+		require_once ABSPATH . 'wp-admin/includes/user.php';
 		wp_delete_user( $user_id );
 	}
 
