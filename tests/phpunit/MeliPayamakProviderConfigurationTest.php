@@ -187,9 +187,22 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			'pattern_body_id'   => 456,
 			'pattern_variables' => array(
 				array( 'type' => 'user_display_name', 'value' => '' ),
+				array( 'type' => 'user_billing_city', 'value' => '' ),
+				array( 'type' => 'user_custom_field', 'value' => 'customer_code' ),
 				array( 'type' => 'user_phone', 'value' => '' ),
 				array( 'type' => 'site_name', 'value' => '' ),
 				array( 'type' => 'otp', 'value' => '' ),
+			),
+		);
+		$settings['advanced'] = array(
+			'custom_fields' => array(
+				array(
+					'label'    => 'Customer code',
+					'key'      => 'customer_code',
+					'type'     => 'text',
+					'required' => false,
+					'options'  => array(),
+				),
 			),
 		);
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
@@ -205,7 +218,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame(
-			array( '-', '+989121234567', get_bloginfo( 'name' ), '123456' ),
+			array( '-', '-', '-', '+989121234567', get_bloginfo( 'name' ), '123456' ),
 			$transport->variables
 		);
 	}
