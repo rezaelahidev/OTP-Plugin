@@ -102,13 +102,13 @@ Use the same stroke weight, viewBox, dimensions, and color inheritance across su
 - Focus indicators remain visible on dark sidebar and light content surfaces.
 - Notices use `role="status"` for non-urgent updates and `role="alert"` for actionable errors.
 - Test pointer target, keyboard, and native control behavior in a real browser; JSDOM alone is insufficient for hit testing.
-- Verify Persian locale/RTL and English/LTR at desktop and mobile widths, including 1440, 1280, 768, 390, and 360 CSS pixels.
+- Verify the PHP admin mount emits `fa-IR`/RTL and `en-US`/LTR metadata; run the responsive Playwright viewport matrix in the default English/LTR admin locale at 1440, 1280, 768, 390, and 360 CSS pixels. Persian translations are verified by the localization quality pipeline..
 - No horizontal overflow; mobile navigation/back behavior remains intact.
 
 ## Test plan
 
 - Extend component/unit coverage for icon mapping and accessible names where applicable.
-- Extend WordPress Playwright coverage for all tabs, headings/breadcrumb, button icons, reset staging/confirmation, notices, keyboard/focus, and RTL/LTR.
+- Extend WordPress Playwright coverage for all tabs, headings/breadcrumb, button icons, reset staging/confirmation, provider-readiness notices, keyboard navigation/focus, and responsive LTR layouts; PHPUnit covers the Persian RTL and English LTR admin mount metadata.
 - Keep existing settings-field presence assertions and add inventory assertions for any field whose placement changes.
 - Test the six Gutenberg PanelBody sections in the editor and confirm each has its expected icon without changing block attributes.
 - Run the exact repository-wide checks: `npm run lint:js`, `npm run lint:css`, `npm run typecheck`, `npm test`, authentication browser suite, real WordPress wp-env/PHPUnit/PHPCS/E2E, and localization quality through CI.
