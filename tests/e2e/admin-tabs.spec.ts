@@ -252,6 +252,7 @@ test( 'supports keyboard navigation and returns focus to the selected tab', asyn
 	await page.keyboard.press( 'ArrowDown' );
 	await expect( generalTab ).toHaveAttribute( 'aria-selected', 'true' );
 	await expect( generalTab ).toBeFocused();
+	await expect( generalTab ).toHaveCSS( 'outline-style', 'solid' );
 
 	await page.keyboard.press( 'End' );
 	await expect( advancedTab ).toHaveAttribute( 'aria-selected', 'true' );
