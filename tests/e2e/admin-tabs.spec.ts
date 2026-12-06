@@ -33,9 +33,7 @@ test.beforeEach( async ( { page } ) => {
 	} );
 } );
 
-test( 'selecting each admin tab displays its matching panel', async ( {
-	page,
-} ) => {
+async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
 	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
@@ -58,7 +56,13 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
 	await expect( adminApp ).toBeVisible( { timeout: 15000 } );
+	return adminApp;
+}
 
+test( 'selecting each admin tab displays its matching panel', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
 
@@ -114,4 +118,40 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		testPanel.getByRole( 'button', { name: 'Send test code' } )
 	).toBeVisible();
+} );
+
+test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-advanced' ).click();
+
+	const toggle = adminApp.locator( '#webhook-enabled' );
+	const label = adminApp.locator( 'label[for="webhook-enabled"]' );
+	const switchSurface = toggle.locator( 'xpath=..' );
+	const initialChecked = await toggle.isChecked();
+
+	await label.click();
+	await expect( toggle ).toBeChecked( { checked: ! initialChecked } );
+
+	await switchSurface.click( { position: { x: 7, y: 13 } } );
+	await expect( toggle ).toBeChecked( { checked: initialChecked } );
+
+	await switchSurface.click( { position: { x: 36, y: 13 } } );
+	await expect( toggle ).toBeChecked( { checked: ! initialChecked } );
+
+	await toggle.focus();
+	await expect( toggle ).toBeFocused();
+	await page.keyboard.press( 'Space' );
+	await expect( toggle ).toBeChecked( { checked: initialChecked } );
+
+	for ( const direction of [ 'ltr', 'rtl' ] ) {
+		await adminApp.evaluate( ( element, dir ) => {
+			element.setAttribute( 'dir', dir );
+		}, direction );
+		await switchSurface.click( { position: { x: 22, y: 13 } } );
+		await expect( toggle ).toBeChecked( { checked: ! initialChecked } );
+		await switchSurface.click( { position: { x: 22, y: 13 } } );
+		await expect( toggle ).toBeChecked( { checked: initialChecked } );
+	}
 } );
