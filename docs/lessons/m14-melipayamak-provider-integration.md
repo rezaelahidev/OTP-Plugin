@@ -32,6 +32,16 @@ scope: direct OTP and approved-pattern REST delivery
 - Never automatically retry an indeterminate send. Invalidate the newly created challenge and return a generic public error; retain the internal outcome distinction for safe diagnostics.
 - Do not expose provider response bodies, credentials, OTP values, phone numbers, or raw provider codes to public responses or logs.
 
+## Dynamic pattern-variable resolution
+
+- Keep the row model ordered and explicit: `type` plus `value`. Exactly one `otp` slot is mandatory; repeated user, site, WooCommerce, and fixed-text variable types are valid.
+- Use a per-row admin selector. A type change clears stale values; fixed text gets an editable value, OTP is read-only, and plugin custom fields use a second selector populated only from the configured registration fields.
+- Resolve values on the server for each send. Pass the verified identity's WordPress user ID from `AuthenticationService` through the delivery boundary; never trust a user ID or profile values from the browser.
+- A registration request cannot use the future WordPress account's profile because that account is created only after OTP verification. User-specific fields therefore resolve to empty strings when no verified account exists. Ensure the provider-approved pattern accepts this, or use site/static/OTP values for registration.
+- Keep the resolver allowlisted. Core WordPress profile fields, the current verified phone, explicitly supported WooCommerce billing keys, and OTP-Plugin registration custom fields are supported. Do not expose arbitrary user-meta keys, password hashes, session tokens, API credentials, or unrestricted option values.
+- Normalize dynamic output before semicolon serialization: scalar values only, strip tags/control characters, replace semicolons, and cap each argument at 100 bytes. This prevents a user-controlled profile value from injecting additional pattern arguments.
+- Test repeated variables, missing user context, missing custom-field values, semicolon injection, and exact order in transport tests. The administrator test endpoint continues to use generated direct OTP and does not send arbitrary test pattern values.
+
 ## Persistence decision
 
 - M14 does not need a new table. Provider settings reuse the existing WordPress settings option; challenge state and canonical phone identity continue using their existing dedicated tables.
