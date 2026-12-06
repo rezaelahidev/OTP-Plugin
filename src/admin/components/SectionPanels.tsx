@@ -939,7 +939,6 @@ export function SectionPanels( {
 																	)
 																}
 															/>
-
 													</>
 													);
 												} else if (
