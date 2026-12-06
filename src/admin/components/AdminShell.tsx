@@ -1,9 +1,9 @@
 /**
  * External dependencies
  */
-import { __ } from '@wordpress/i18n';
 import { Button, Modal } from '@wordpress/components';
 import { useEffect, useReducer, useRef, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
@@ -393,7 +393,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 								) }
 							</p>
 							<div className="otp-app__modal-actions">
-									<Button
+								<Button
 									variant="primary"
 									isDestructive
 									onClick={ resetAll }
