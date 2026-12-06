@@ -888,6 +888,8 @@ export function SectionPanels( {
 											( option ) =>
 												option.value === variable.type
 										)?.label || '';
+									const canRemoveVariable =
+										variable.type !== 'otp' || otpPlaceholderCount > 1;
 
 									let variableControl: ReactNode;
 
