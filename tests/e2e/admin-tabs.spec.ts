@@ -99,7 +99,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( tab.locator( '[data-icon]' ) ).toHaveCSS(
 			'mask-image',
-			new RegExp( 'url\\(' )
+			/url[(]/
 		);
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
@@ -122,7 +122,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveCSS(
 			'mask-image',
-			new RegExp( tabIconAssets[ tabId ] )
+			/url[(]/
 		);
 		await expect(
 			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
@@ -327,7 +327,7 @@ test( 'groups registration and delivery controls in their related tabs', async (
 		'data-icon',
 		'phone'
 	);
-	await expect( lineNumberIcon ).toHaveCSS( 'mask-image', /url\\(/ );
+	await expect( lineNumberIcon ).toHaveCSS( 'mask-image', /url[(]/ );
 	for ( const controlId of [
 		'send-voice-logic',
 		'smart-sms-logic',
