@@ -80,7 +80,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await tab.click();
 
 		await expect( tab ).toHaveAttribute( 'aria-selected', 'true' );
-		await expect( tab.locator( 'svg[aria-hidden="true"]' ) ).toHaveCount( 1 );
+		await expect( tab.locator( '[data-icon]' ) ).toHaveCount( 1 );
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
 		await expect( panel ).toBeVisible();
@@ -94,7 +94,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
 		await expect(
-			panel.locator( 'h2 svg[aria-hidden="true"]' )
+			panel.locator( 'h2 [data-icon]' )
 		).toHaveCount( 1 );
 		await expect(
 			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
