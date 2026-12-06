@@ -291,6 +291,22 @@
 	gap: var(--otp-space-2);
 }
 
+#otp-plugin-admin-app .otp-app__card {
+	min-width: 0;
+	margin: 0;
+	border: 1px solid var(--otp-neutral-200);
+	border-radius: var(--otp-radius-card);
+	padding: var(--otp-space-5);
+	background: var(--otp-neutral-0);
+	box-shadow: 0 5px 18px rgb(22 34 51 / 4%);
+}
+
+#otp-plugin-admin-app .otp-app__card-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--otp-space-4);
+}
+
 #otp-plugin-admin-app .otp-app__panel-content {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -308,25 +324,9 @@
 	grid-column: 1 / -1;
 }
 
-#otp-plugin-admin-app .otp-app__card-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--otp-space-4);
-}
-
 #otp-plugin-admin-app .otp-app__card-grid .otp-app__card {
 	grid-column: auto;
 	margin: 0;
-}
-
-#otp-plugin-admin-app .otp-app__card {
-	min-width: 0;
-	margin: 0;
-	border: 1px solid var(--otp-neutral-200);
-	border-radius: var(--otp-radius-card);
-	padding: var(--otp-space-5);
-	background: var(--otp-neutral-0);
-	box-shadow: 0 5px 18px rgb(22 34 51 / 4%);
 }
 
 #otp-plugin-admin-app .otp-app__card-header {
@@ -337,6 +337,18 @@
 	display: flex;
 	align-items: center;
 	gap: var(--otp-space-2);
+}
+
+#otp-plugin-admin-app .otp-app__icon {
+	display: inline-block;
+	flex: 0 0 auto;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
 }
 
 #otp-plugin-admin-app .otp-app__card-title .otp-app__icon {
@@ -363,10 +375,6 @@
 	gap: var(--otp-space-4);
 }
 
-#otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
-	margin-block-end: 0;
-}
-
 #otp-plugin-admin-app .otp-app__field-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -376,6 +384,10 @@
 #otp-plugin-admin-app .otp-app__field {
 	min-width: 0;
 	margin-block-end: var(--otp-space-4);
+}
+
+#otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
+	margin-block-end: 0;
 }
 
 #otp-plugin-admin-app .otp-app__field-label,
@@ -764,17 +776,6 @@
 
 
 /* SVGRepo Eva outline assets are local masks so icons inherit currentColor. */
-#otp-plugin-admin-app .otp-app__icon {
-	display: inline-block;
-	flex: 0 0 auto;
-	background-color: currentcolor;
-	mask-position: center;
-	mask-repeat: no-repeat;
-	mask-size: contain;
-	-webkit-mask-position: center;
-	-webkit-mask-repeat: no-repeat;
-	-webkit-mask-size: contain;
-}
 
 #otp-plugin-admin-app .otp-app__icon--layout-dashboard {
 	mask-image: url(../icons/svgrepo/eva/home-outline.svg);
