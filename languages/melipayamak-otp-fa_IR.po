@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-06T09:06:52+00:00\n"
+"PO-Revision-Date: 2026-12-06T09:13:36+00:00\n"
 "POT-Creation-Date: 2026-12-02T07:17:32+00:00\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: MeliPayamak OTP 0.1.0\n"
@@ -1188,7 +1188,7 @@ msgid "Approved pattern body ID"
 msgstr "شناسه بدنه الگوی تأییدشده"
 
 #: build/index.js:1
-msgid "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete. Missing user values are sent as a dash (-)."
+msgid "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable."
 msgstr ""
 
 #. translators: %1$d is the one-based position of this argument in the approved pattern.
