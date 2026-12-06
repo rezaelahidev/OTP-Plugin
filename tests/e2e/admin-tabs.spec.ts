@@ -68,6 +68,12 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
 	).toHaveText( 'Dashboard' );
+	await expect(
+		adminApp.getByRole( 'navigation', { name: 'Breadcrumb' } )
+	).toBeVisible();
+	await expect(
+		adminApp.getByRole( 'navigation', { name: 'Settings sections' } )
+	).toBeVisible();
 
 	for ( const tabId of tabIds ) {
 		const tab = adminApp.locator( `#otp-tab-${ tabId }` );
