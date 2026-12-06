@@ -95,11 +95,13 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 | Gutenberg: Layout and shape | `grid-outline.svg` |
 | Gutenberg: Typography and spacing | `text-outline.svg` |
 | Save settings | `save-outline.svg` |
+| Line number card | `phone-outline.svg` |
+| Credential profile actions | `lock-outline.svg` |
 | Reset this tab / Reset all | `refresh-outline.svg` (Reset All retains explicit confirmation and destructive-action text) |
 | Mobile back / forward | `arrow-back-outline.svg` / `arrow-forward-outline.svg` |
 | Add/remove/reorder actions | `plus-outline.svg`, `trash-2-outline.svg`, `arrow-up-outline.svg`, `arrow-down-outline.svg` |
 
-Use the same stroke weight, viewBox, dimensions, and color inheritance across surfaces. RTL changes layout direction, not the semantic meaning of icons except directional navigation.
+Use the same visual weight, viewBox, dimensions, and color inheritance across surfaces. RTL changes layout direction, not the semantic meaning of icons except directional navigation.
 
 ## Accessibility and responsive acceptance
 
