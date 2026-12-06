@@ -69,7 +69,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	);
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
 	const [ resetConfirmationOpen, setResetConfirmationOpen ] = useState( false );
-	const activeTab = TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId ) ?? TAB_DEFINITIONS[ 0 ];
+	const activeTabLabel = TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ?? __( 'Settings sections', 'melipayamak-otp' );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
 	const credentialsDirty = hasCredentialChanges(
@@ -320,10 +320,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					</button>
 
 					<header className="otp-app__page-header">
-						<nav className="otp-app__breadcrumbs" aria-label={ __( 'Breadcrumb', 'melipayamak-otp' ) }>
+						<nav className="otp-app__breadcrumbs" aria-label={ __( 'Settings sections', 'melipayamak-otp' ) }>
 							<ol>
 								<li>{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }</li>
-								<li aria-current="page">{ activeTab.label }</li>
+								<li aria-current="page">{ activeTabLabel }</li>
 							</ol>
 						</nav>
 						<p className="otp-app__eyebrow">
@@ -375,17 +375,14 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					/>
 					{ resetConfirmationOpen && (
 						<Modal
-							title={ __( 'Reset all settings?', 'melipayamak-otp' ) }
+							title={ __( 'Reset all', 'melipayamak-otp' ) }
 							onRequestClose={ () => setResetConfirmationOpen( false ) }
 						>
-							<p>{ __( 'All settings will return to their plugin defaults. This only changes the current draft; nothing is saved until you choose Save settings.', 'melipayamak-otp' ) }</p>
+							<p>{ __( 'Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.', 'melipayamak-otp' ) }</p>
 							<div className="otp-app__modal-actions">
-								<Button variant="tertiary" onClick={ () => setResetConfirmationOpen( false ) }>
-									{ __( 'Cancel', 'melipayamak-otp' ) }
-								</Button>
-								<Button variant="primary" isDestructive onClick={ resetAll }>
+									<Button variant="primary" isDestructive onClick={ resetAll }>
 									<AdminIcon name="rotate-ccw" size={ 15 } />
-									{ __( 'Reset all settings', 'melipayamak-otp' ) }
+									{ __( 'Reset all', 'melipayamak-otp' ) }
 								</Button>
 							</div>
 						</Modal>
