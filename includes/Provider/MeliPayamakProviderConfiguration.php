@@ -23,6 +23,7 @@ final class MeliPayamakProviderConfiguration {
 	 * @param string $sender Sender line.
 	 * @param int    $body_id Approved pattern body ID.
 	 * @param array  $variables Ordered pattern variables.
+	 * @param array  $custom_fields Allowlisted registration custom-field keys.
 	 */
 	private function __construct(
 		private string $mode,
