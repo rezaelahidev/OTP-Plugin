@@ -469,6 +469,7 @@ export function SectionPanels( {
 			<div className="otp-app__card-grid">
 				<SettingsCard
 					title={ __( 'Connection status', 'melipayamak-otp' ) }
+					icon="settings"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Not connected', 'melipayamak-otp' ) }
@@ -480,13 +481,17 @@ export function SectionPanels( {
 						) }
 					</p>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
+				<SettingsCard
+					title={ __( 'Active lines', 'melipayamak-otp' ) }
+					icon="send"
+				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
 					</p>
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'SMS sent today', 'melipayamak-otp' ) }
+					icon="send"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -494,6 +499,7 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'SMS received today', 'melipayamak-otp' ) }
+					icon="send"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -504,6 +510,7 @@ export function SectionPanels( {
 						'Credits and entitlements',
 						'melipayamak-otp'
 					) }
+					icon="badge-check"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
