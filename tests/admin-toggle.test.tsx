@@ -73,7 +73,7 @@ describe( 'ToggleControl', () => {
 	} );
 
 	it( 'dispatches exactly one checked change when the visible label is clicked', () => {
-		const { input, label, onChange } = renderToggle();
+		const { label, onChange } = renderToggle();
 
 		act( () => label.click() );
 
