@@ -1023,7 +1023,9 @@ export function SectionPanels( {
 													className="button"
 													type="button"
 													disabled={
-														index === patternVariablesLength - 1
+														index ===
+														patternVariablesLength -
+															1
 													}
 													onClick={ () =>
 														movePatternVariable( index, 1 )
