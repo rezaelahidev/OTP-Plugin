@@ -51,7 +51,8 @@ export function isValidPatternText( value: string ): boolean {
 		! value.trim() ||
 		value.includes( ';' ) ||
 		/[\\u0000-\\u001F\\u007F]/.test( value ) ||
-		/\\p{L}\\.\\p{L}/u.test( value )
+		/\\p{L}\\.\\p{L}/u.test( value ) ||
+		/^[a-z][a-z0-9+.-]*:/i.test( value )
 	) {
 		return false;
 	}
