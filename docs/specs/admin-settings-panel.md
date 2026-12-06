@@ -296,3 +296,7 @@ The shared `ToggleControl` must use its native checkbox as the single source of 
 - Preserve the existing logical-direction CSS so the switch remains correctly positioned in both LTR and RTL layouts. Do not introduce a second state owner or a separate click handler on the decorative track.
 
 Regression coverage must verify label activation and switch-surface activation independently, assert exactly one state-change callback per activation, cover disabled behavior and accessible name/description, and exercise keyboard plus RTL/LTR browser interactions. Unit tests cover component semantics and callback behavior; WordPress admin Playwright coverage verifies real pointer hit targets and browser keyboard/direction behavior.
+
+## M15.3 professional admin settings UI/UX
+
+The approved M15.3 implementation contract, verified settings inventory, navigation/icon map, reset-dialog semantics, responsive/accessibility requirements, and E2E plan are maintained in [M15.3 — Professional Admin Settings UI/UX](m15-3-professional-admin-settings-ui.md). This specification supplements the existing persistence and settings contracts; it does not change option names, saved values, defaults, validation, or the save lifecycle.
