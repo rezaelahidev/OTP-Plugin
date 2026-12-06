@@ -838,7 +838,7 @@ final class Settings {
 						return is_wp_error( $value ) ? $value : $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
 					}
 					if ( ! \\Melipayamak\\Otp\\Provider\\MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) {
-						return $this->invalid_setting( $part_field . '.value', __( 'Fixed text cannot contain domains, URL schemes, unsafe relative paths, or provider delimiters.', 'melipayamak-otp' ) );
+						return $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
 					}
 			} elseif ( 'user_custom_field' === $type ) {
 					$value = $this->bounded_text( $value, $part_field . '.value', 50 );
