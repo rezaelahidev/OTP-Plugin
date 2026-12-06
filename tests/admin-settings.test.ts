@@ -73,6 +73,34 @@ describe( 'OTP admin settings draft state', () => {
 		] );
 	} );
 
+	it( 'accepts repeated dynamic WordPress variables and configured custom fields', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.advanced.custom_fields = [
+			{
+				label: 'Customer code',
+				key: 'customer_code',
+				type: 'text',
+				required: false,
+				options: [],
+			},
+		];
+		settings.provider.pattern_variables = [
+			{ type: 'user_login', value: '' },
+			{ type: 'user_login', value: '' },
+			{ type: 'user_custom_field', value: 'customer_code' },
+			{ type: 'site_name', value: '' },
+			{ type: 'otp', value: '' },
+		];
+
+		expect( isOtpSettings( settings ) ).toBe( true );
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.provider.pattern_variables[ 2 ].value = 'unregistered_meta_key';
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.2.value',
+		] );
+	} );
+
 	it( 'resets the current tab to defaults without changing persisted settings', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
 		initial.otp.length = 8;
