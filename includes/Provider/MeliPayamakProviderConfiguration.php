@@ -22,7 +22,6 @@ final class MeliPayamakProviderConfiguration {
 	 * @param string $password Legacy WebService API key/password.
 	 * @param string $sender Sender line.
 	 * @param int    $body_id Approved pattern body ID.
-	 * @param string $variant Approved pattern method variant.
 	 * @param array  $variables Ordered pattern variables.
 	 */
 	private function __construct(
@@ -31,7 +30,6 @@ final class MeliPayamakProviderConfiguration {
 		private string $password,
 		private string $sender,
 		private int $body_id,
-		private string $variant,
 		private array $variables,
 		private array $custom_fields
 	) {}
@@ -108,7 +106,6 @@ final class MeliPayamakProviderConfiguration {
 				$password,
 				$sender,
 				0,
-				'',
 				array(),
 				array()
 			);
@@ -117,7 +114,6 @@ final class MeliPayamakProviderConfiguration {
 		$body_id = isset( $provider['pattern_body_id'] ) && is_int( $provider['pattern_body_id'] )
 			? $provider['pattern_body_id']
 			: 0;
-		$variant = 'base_number2';
 		$variables = isset( $provider['pattern_variables'] ) && is_array( $provider['pattern_variables'] )
 			? $provider['pattern_variables']
 			: array();
@@ -185,7 +181,6 @@ final class MeliPayamakProviderConfiguration {
 			$password,
 			'',
 			$body_id,
-			$variant,
 			$variables,
 			$custom_field_keys
 		);
