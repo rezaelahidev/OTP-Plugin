@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import type { AdminIconName } from './components/AdminIcon';
 
 export interface ChecklistSection {
 	readonly heading: string;
@@ -8,6 +9,7 @@ export interface ChecklistSection {
 export interface TabDefinition {
 	readonly id: string;
 	readonly label: string;
+	readonly icon: AdminIconName;
 	readonly description: string;
 	readonly sections: readonly ChecklistSection[];
 }
@@ -15,6 +17,7 @@ export interface TabDefinition {
 export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	{
 		id: 'dashboard',
+		icon: 'layout-dashboard',
 		label: __( 'Dashboard', 'melipayamak-otp' ),
 		description: __(
 			'A preview of the dashboard sections planned for this plugin.',
@@ -38,6 +41,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'general',
+		icon: 'settings',
 		label: __( 'General', 'melipayamak-otp' ),
 		description: __(
 			'A preview of general messaging options planned for this plugin.',
@@ -59,6 +63,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'login-register',
+		icon: 'users',
 		label: __( 'Login/Register', 'melipayamak-otp' ),
 		description: __(
 			'A preview of login and registration sections planned for this plugin.',
@@ -97,6 +102,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'otp-settings',
+		icon: 'shield-check',
 		label: __( 'OTP Settings', 'melipayamak-otp' ),
 		description: __(
 			'A preview of one-time passcode options planned for this plugin.',
@@ -119,6 +125,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'styles',
+		icon: 'palette',
 		label: __( 'Styles', 'melipayamak-otp' ),
 		description: __(
 			'A preview of login and registration appearance options planned for this plugin.',
@@ -140,6 +147,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'woocommerce',
+		icon: 'shopping-bag',
 		label: __( 'WooCommerce Compatibility', 'melipayamak-otp' ),
 		description: __(
 			'A preview of possible WooCommerce-related settings. No WooCommerce behavior is active.',
@@ -164,6 +172,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'logs',
+		icon: 'scroll-text',
 		label: __( 'Logs', 'melipayamak-otp' ),
 		description: __(
 			'A preview of error reporting planned for future support workflows.',
@@ -183,6 +192,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'test',
+		icon: 'send',
 		label: __( 'Test', 'melipayamak-otp' ),
 		description: __(
 			'A preview of an SMS delivery test panel. No test form or delivery action is available.',
@@ -202,6 +212,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'advanced',
+		icon: 'sliders-horizontal',
 		label: __( 'Advanced', 'melipayamak-otp' ),
 		description: __(
 			'A preview of advanced options planned for this plugin.',
