@@ -65,12 +65,14 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
+	await expect( adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' ) ).toHaveText( 'Dashboard' );
 
 	for ( const tabId of tabIds ) {
 		const tab = adminApp.locator( `#otp-tab-${ tabId }` );
 		await tab.click();
 
 		await expect( tab ).toHaveAttribute( 'aria-selected', 'true' );
+		await expect( tab.locator( 'svg[aria-hidden="true"]' ) ).toHaveCount( 1 );
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
 		await expect( panel ).toBeVisible();
@@ -83,6 +85,8 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			`otp-tab-${ tabId }`
 		);
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
+		await expect( panel.locator( 'h2 svg[aria-hidden="true"]' ) ).toHaveCount( 1 );
+		await expect( adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' ) ).toHaveText( await tab.innerText() );
 	}
 
 	await adminApp.locator( '#otp-tab-styles' ).click();
@@ -153,5 +157,36 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 		await expect( toggle ).toBeChecked( { checked: ! initialChecked } );
 		await switchSurface.click( { position: { x: 22, y: 13 } } );
 		await expect( toggle ).toBeChecked( { checked: initialChecked } );
+	}
+} );
+
+
+test( 'reset confirmation preserves staged-reset semantics and narrow layouts', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+
+	await adminApp.locator( '#otp-tab-advanced' ).click();
+	await adminApp.getByRole( 'button', { name: 'Reset all' } ).click();
+
+	const dialog = page.getByRole( 'dialog' );
+	await expect( dialog ).toBeVisible();
+	await expect( dialog ).toContainText(
+		'Your changes will remain unsaved until you choose Save settings.'
+	);
+	await page.keyboard.press( 'Escape' );
+	await expect( dialog ).toBeHidden();
+
+	for ( const width of [ 768, 390, 360 ] ) {
+		await page.setViewportSize( { width, height: 844 } );
+		await adminApp.locator( '#otp-tab-styles' ).click();
+		await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeVisible( {
+			visible: width <= 782,
+		} );
+		const hasHorizontalOverflow = await page.evaluate(
+			() => document.documentElement.scrollWidth > window.innerWidth
+		);
+		expect( hasHorizontalOverflow, `Unexpected horizontal overflow at ${ width }px` ).toBeFalsy();
+		await adminApp.locator( '.otp-app__mobile-back' ).click().catch( () => undefined );
 	}
 } );
