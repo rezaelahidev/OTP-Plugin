@@ -805,8 +805,8 @@
 }
 
 #otp-plugin-admin-app .otp-app__icon--undo-2 {
-	mask-image: url("../icons/svgrepo/eva/undo-outline.svg");
-	-webkit-mask-image: url("../icons/svgrepo/eva/undo-outline.svg");
+	mask-image: url("../icons/svgrepo/eva/refresh-outline.svg");
+	-webkit-mask-image: url("../icons/svgrepo/eva/refresh-outline.svg");
 }
 
 #otp-plugin-admin-app .otp-app__icon--plus {
