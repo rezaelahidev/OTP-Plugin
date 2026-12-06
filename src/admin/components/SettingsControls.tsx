@@ -230,9 +230,8 @@ export function ToggleControl( {
 		<div className="otp-app__toggle-row">
 			<div className="otp-app__toggle-copy">
 				<label
-					className={ `otp-app__toggle-label${ 
-						disabled ? ' is-disabled' : ''
-					}` }
+					aria-disabled={ disabled }
+					className="otp-app__toggle-label"
 					htmlFor={ id }
 				>
 					{ label }
