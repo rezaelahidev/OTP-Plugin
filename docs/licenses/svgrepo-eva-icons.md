@@ -6,6 +6,7 @@ M15.3 uses the **Eva UI Icons Outlined** collection as its single icon family. T
 
 - SVG Repo collection: https://www.svgrepo.com/collection/eva-ui-icons-outlined/
 - Collection page 2: https://www.svgrepo.com/collection/eva-ui-icons-outlined/2
+- Collection page 3: https://www.svgrepo.com/collection/eva-ui-icons-outlined/3
 - Collection page 4: https://www.svgrepo.com/collection/eva-ui-icons-outlined/4
 - Collection page 5: https://www.svgrepo.com/collection/eva-ui-icons-outlined/5
 - Verified individual asset listing: https://www.svgrepo.com/svg/305567/settings-outline (Eva Icons; MIT License)
