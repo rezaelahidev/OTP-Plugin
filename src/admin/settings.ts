@@ -396,8 +396,7 @@ export function resetSettingsTab(
 					next.login_register.fallback_voice_enabled,
 			};
 			next.advanced.custom_fields = [];
-			next.advanced.redirect_page_id =
-				defaults.advanced.redirect_page_id;
+			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
 		case 'otp-settings':
 			next.otp = cloneSettings( defaults ).otp;
