@@ -997,7 +997,9 @@ export function SectionPanels( {
 													index + 1
 												) }
 												value={ variable.type }
-												options={ patternVariableTypeOptions }
+												options={
+													patternVariableTypeOptions
+												}
 												onChange={ ( value ) =>
 													updatePatternVariableType(
 														index,
@@ -1043,7 +1045,11 @@ export function SectionPanels( {
 														'melipayamak-otp'
 													) }
 												</button>
-												{ ( variable.type !== 'otp' || otpPlaceholderCount > 1 ) && (
+												{ (
+													variable.type !== 'otp' ||
+													otpPlaceholderCount >
+														1
+												) && (
 													<button
 														className="button"
 														type="button"
