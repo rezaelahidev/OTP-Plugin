@@ -18,6 +18,8 @@ use WP_Error;
  */
 final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
+	private MeliPayamakPatternVariableResolver $variable_resolver;
+
 	/**
 	 * Creates the provider delivery gateway.
 	 *
@@ -29,8 +31,12 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		private MeliPayamakProviderConfiguration $configuration,
 		private MeliPayamakOtpTransport $transport,
 		private MeliPayamakRecipientFormatter $recipient_formatter,
-		private MeliPayamakPatternVariableResolver $variable_resolver
-	) {}
+		?MeliPayamakPatternVariableResolver $variable_resolver = null
+	) {
+		$this->variable_resolver = $variable_resolver instanceof MeliPayamakPatternVariableResolver
+			? $variable_resolver
+			: new MeliPayamakPatternVariableResolver();
+	}
 
 	/**
 	 * Dispatch the existing authentication challenge to the configured method.
