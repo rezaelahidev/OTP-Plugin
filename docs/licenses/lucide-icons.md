@@ -1,6 +1,6 @@
 # Lucide SVG icon attribution
 
-The M15.3 admin interface uses a small, locally embedded set of SVG path data embedded from the upstream Lucide icon files listed below. The markup is rendered locally with a shared 24×24 viewBox and current-color stroke.
+The M15.3 admin interface embeds selected SVG path and shape data from the upstream Lucide icon files listed below. The icons are rendered locally with a shared 24×24 viewBox, 2px stroke, and current-color inheritance.
 
 - Upstream project: https://github.com/lucide-icons/lucide
 - Official license: https://github.com/lucide-icons/lucide/blob/main/LICENSE
