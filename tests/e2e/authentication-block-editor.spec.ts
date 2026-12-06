@@ -70,17 +70,24 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		`Block editor request failed: ${ response?.status() ?? 'no response' }`
 	).toBeTruthy();
 
-	// Avoid depending on a Gutenberg wrapper class that changes between WordPress releases.
-	// The child editor canvas is the stable boundary needed by this test.
+	// Gutenberg can render the block canvas in an iframe or directly in the
+	// editor document, depending on the installed WordPress version.
+	const getEditorBlocks = () => {
+		const editorFrame = page.frames().find(
+			( frame ) => frame.parentFrame() === page.mainFrame()
+		);
+		const editorRoot = editorFrame
+			? editorFrame.locator( '.block-editor-block-list__layout' )
+			: page.locator( '.block-editor-block-list__layout' );
+
+		return editorRoot.locator(
+			'[data-type="melipayamak-otp/authentication"]'
+		);
+	};
+
 	await expect
-		.poll(
-			() =>
-				page.frames().some(
-					( frame ) => frame.parentFrame() === page.mainFrame()
-				),
-			{ timeout: 15000 }
-		)
-		.toBe( true );
+		.poll( async () => getEditorBlocks().count(), { timeout: 15000 } )
+		.toBe( 2 );
 
 	// A fresh wp-env install can show Gutenberg's first-run welcome guide.
 	// Dismiss it before interacting with the canvas so its modal overlay
@@ -91,16 +98,7 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		await expect( welcomeGuideOverlay ).toBeHidden();
 	}
 
-	// Gutenberg renders the block canvas in a child iframe. Its name and URL
-	// are not stable across WordPress versions, so identify it by frame ownership.
-	const editorFrame = page.frames().find(
-		( frame ) => frame.parentFrame() === page.mainFrame()
-	);
-	expect( editorFrame, 'Gutenberg block editor canvas iframe was not found.' ).toBeDefined();
-
-	const blocks = editorFrame!.locator(
-		'[data-type="melipayamak-otp/authentication"]'
-	);
+	const blocks = getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
 	const firstBlock = blocks.nth( 0 );
