@@ -1194,10 +1194,7 @@ export function SectionPanels( {
 								type="button"
 								onClick={ addPatternVariable }
 							>
-								<AdminIcon
-									name="plus"
-									size={ 14 }
-								/>
+								<AdminIcon name="plus" size={ 14 } />
 								{ __(
 									'Add pattern argument',
 									'melipayamak-otp'
@@ -2179,10 +2176,7 @@ export function SectionPanels( {
 								}
 								type="button"
 							>
-								<AdminIcon
-									name="trash"
-									size={ 14 }
-								/>
+								<AdminIcon name="trash" size={ 14 } />
 								{ __( 'Remove field', 'melipayamak-otp' ) }
 							</button>
 						</fieldset>
