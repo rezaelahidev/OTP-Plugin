@@ -65,7 +65,9 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
-	await expect( adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' ) ).toHaveText( 'Dashboard' );
+	await expect(
+		adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
+	).toHaveText( 'Dashboard' );
 
 	for ( const tabId of tabIds ) {
 		const tab = adminApp.locator( `#otp-tab-${ tabId }` );
@@ -85,8 +87,12 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			`otp-tab-${ tabId }`
 		);
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
-		await expect( panel.locator( 'h2 svg[aria-hidden="true"]' ) ).toHaveCount( 1 );
-		await expect( adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' ) ).toHaveText( await tab.innerText() );
+		await expect(
+			panel.locator( 'h2 svg[aria-hidden="true"]' )
+		).toHaveCount( 1 );
+		await expect(
+			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
+		).toHaveText( await tab.innerText() );
 	}
 
 	await adminApp.locator( '#otp-tab-styles' ).click();
@@ -181,14 +187,21 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 		await page.setViewportSize( { width, height: 844 } );
 		await adminApp.locator( '#otp-tab-styles' ).click();
 		if ( width <= 782 ) {
-			await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeVisible();
+			await expect(
+				adminApp.locator( '.otp-app__mobile-back' )
+			).toBeVisible();
 		} else {
-			await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeHidden();
+			await expect(
+				adminApp.locator( '.otp-app__mobile-back' )
+			).toBeHidden();
 		}
 		const hasHorizontalOverflow = await page.evaluate(
 			() => document.documentElement.scrollWidth > window.innerWidth
 		);
-		expect( hasHorizontalOverflow, `Unexpected horizontal overflow at ${ width }px` ).toBeFalsy();
+		expect(
+			hasHorizontalOverflow,
+			`Unexpected horizontal overflow at ${ width }px`
+		).toBeFalsy();
 		if ( width <= 782 ) {
 			await adminApp.locator( '.otp-app__mobile-back' ).click();
 		}
