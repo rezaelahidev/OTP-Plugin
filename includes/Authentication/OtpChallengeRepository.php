@@ -95,7 +95,7 @@ final class OtpChallengeRepository {
 		$result = $this->database->insert(
 			$this->get_table_name(),
 			$challenge,
-			array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
+			array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s' )
 		);
 
 		if ( false === $result ) {
@@ -103,6 +103,29 @@ final class OtpChallengeRepository {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Stores a provider receipt ID on the existing challenge row.
+	 *
+	 * @param string $id Challenge identifier.
+	 * @param string $receipt_id Provider receipt ID.
+	 * @return bool Whether the metadata was persisted.
+	 */
+	public function set_provider_receipt_id( string $id, string $receipt_id ): bool {
+		if ( ! ctype_digit( $receipt_id ) || strlen( $receipt_id ) > 255 ) {
+			return false;
+		}
+
+		$result = $this->database->update(
+			$this->get_table_name(),
+			array( 'provider_receipt_id' => $receipt_id ),
+			array( 'id' => $id ),
+			array( '%s' ),
+			array( '%s' )
+		);
+
+		return false !== $result && 1 === (int) $result;
 	}
 
 	/**

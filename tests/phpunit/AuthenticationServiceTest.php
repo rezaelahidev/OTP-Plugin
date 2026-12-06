@@ -13,6 +13,7 @@ use Melipayamak\Otp\Authentication\AuthenticationService;
 use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\OtpDeliveryGateway;
+use Melipayamak\Otp\Authentication\OtpDeliveryResult;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
@@ -84,6 +85,13 @@ final class FakeOtpAuthenticationDatabase {
 	}
 
 	public function update( string $table, array $data, array $where, array $format = array(), array $where_format = array() ) {
+		if ( isset( $where['id'], $this->challenges[ $where['id'] ] ) ) {
+			foreach ( $data as $key => $value ) {
+				$this->challenges[ $where['id'] ]->{$key} = $value;
+			}
+			return 1;
+		}
+
 		foreach ( $this->identities as $row ) {
 			$matches = true;
 			foreach ( $where as $key => $value ) {
@@ -148,11 +156,16 @@ final class FakeOtpAuthenticationDatabase {
 final class FakeOtpAuthenticationDelivery implements OtpDeliveryGateway {
 	public $code = '';
 	public $fail = false;
+	public $indeterminate = false;
+	public $receipt_id = null;
+	public $user_id = null;
 
-	public function deliver( string $phone_e164, string $code ) {
-		if ( $this->fail ) return new WP_Error( 'delivery_failed', 'Delivery failed.' );
+	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult {
+		$this->user_id = $user_id;
+		if ( $this->indeterminate ) return OtpDeliveryResult::indeterminate( 'test_timeout' );
+		if ( $this->fail ) return OtpDeliveryResult::rejected( 'delivery_failed' );
 		$this->code = $code;
-		return true;
+		return OtpDeliveryResult::accepted( $this->receipt_id );
 	}
 }
 
@@ -182,9 +195,34 @@ final class AuthenticationServiceTest extends TestCase {
 		);
 	}
 
+	public function test_provider_receipt_is_persisted_as_internal_challenge_metadata(): void {
+		$this->delivery->receipt_id = '5084123456789012345';
+
+		$challenge = $this->service->request_otp( '09123456789', '192.0.2.8' );
+
+		$this->assertSame(
+			'5084123456789012345',
+			$this->database->challenges[ $challenge['challenge_id'] ]->provider_receipt_id
+		);
+		$this->assertArrayNotHasKey( 'provider_receipt_id', $challenge );
+		$this->assertArrayNotHasKey( 'receipt_id', $challenge );
+	}
+
+	public function test_indeterminate_delivery_invalidates_challenge_and_returns_generic_error(): void {
+		$this->delivery->indeterminate = true;
+
+		$result = $this->service->request_otp( '09123456789', '192.0.2.9' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'otp_delivery_unavailable', $result->get_error_code() );
+		$this->assertSame( array(), $this->database->challenges );
+		$this->assertStringNotContainsString( 'test_timeout', $result->get_error_message() );
+	}
+
 	public function test_otp_login_requires_a_verified_identity_and_sets_a_wordpress_session(): void {
 		$this->add_verified_user( 15, '+989123456789', 'strong-password-123' );
 		$challenge = $this->service->request_otp( '09123456789', '192.0.2.10' );
+		$this->assertSame( 15, $this->delivery->user_id );
 		$result = $this->service->verify_otp( '09123456789', $challenge['challenge_id'], $this->delivery->code, '192.0.2.10' );
 		$this->assertSame( array( 'authenticated' => true ), $result );
 		$this->assertSame( 15, $GLOBALS['otp_test_auth_cookie'][0] );
@@ -303,6 +341,7 @@ final class AuthenticationServiceTest extends TestCase {
 				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + 60 ),
 				'consumed_at'  => null,
 				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+				'provider_receipt_id' => null,
 			)
 		);
 

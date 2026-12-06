@@ -9,7 +9,42 @@ export type SenderMode =
 
 export type CredentialProfile = 'legacy_webservice' | 'console_rest';
 
-export type AuthModel = 'unconfigured' | CredentialProfile;
+export type AuthModel =
+	| 'unconfigured'
+	| 'legacy_webservice'
+	| 'console_rest_auth_token';
+
+export type OtpDeliveryMethod = 'unconfigured' | 'direct_otp' | 'pattern';
+export type PatternMethodVariant =
+	| 'base_number'
+	| 'base_number2'
+	| 'base_number3'
+	| 'base_number4';
+export type PatternVariableType =
+	| 'otp'
+	| 'text'
+	| 'user_login'
+	| 'user_display_name'
+	| 'user_first_name'
+	| 'user_last_name'
+	| 'user_nickname'
+	| 'user_role'
+	| 'user_custom_field'
+	| 'user_billing_first_name'
+	| 'user_billing_last_name'
+	| 'user_billing_company'
+	| 'site_name'
+	| 'site_description';
+
+export interface PatternVariablePartSetting {
+	type: PatternVariableType;
+	value: string;
+	is_link?: boolean;
+}
+
+export interface PatternVariableSetting {
+	parts: PatternVariablePartSetting[];
+}
 
 export type CustomFieldType =
 	| 'text'
@@ -56,6 +91,12 @@ export interface OtpSettings {
 		console_rest: {
 			auth_token_configured: boolean;
 		};
+	};
+	provider: {
+		delivery_method: OtpDeliveryMethod;
+		pattern_body_id: number;
+		pattern_variant: PatternMethodVariant;
+		pattern_variables: PatternVariableSetting[];
 	};
 	login_register: {
 		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi';
@@ -114,6 +155,7 @@ export interface OtpSettings {
 export interface AdminBootstrap {
 	settings: OtpSettings;
 	saveUrl: string;
+	testUrl: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
 	roleOptions?: Array< { value: string; label: string } >;
@@ -148,6 +190,12 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		console_rest: {
 			auth_token_configured: false,
 		},
+	},
+	provider: {
+		delivery_method: 'unconfigured',
+		pattern_body_id: 0,
+		pattern_variant: 'base_number2',
+		pattern_variables: [ { parts: [ { type: 'otp', value: '' } ] } ],
 	},
 	login_register: {
 		template_id: 'basic',
@@ -212,6 +260,14 @@ export function cloneSettings( settings: OtpSettings ): OtpSettings {
 				...settings.credentials.legacy_webservice,
 			},
 			console_rest: { ...settings.credentials.console_rest },
+		},
+		provider: {
+			...settings.provider,
+			pattern_variables: settings.provider.pattern_variables.map(
+				( argument ) => ( {
+					parts: argument.parts.map( ( part ) => ( { ...part } ) ),
+				} )
+			),
 		},
 		login_register: { ...settings.login_register },
 		otp: {
@@ -282,6 +338,16 @@ export function resetSettingsTab(
 			};
 			next.otp.sender_mode = defaults.otp.sender_mode;
 			next.otp.sender_line = defaults.otp.sender_line;
+			next.provider = {
+				...defaults.provider,
+				pattern_variables: defaults.provider.pattern_variables.map(
+					( argument ) => ( {
+						parts: argument.parts.map( ( part ) => ( {
+							...part,
+						} ) ),
+					} )
+				),
+			};
 			next.otp.smart_backup_lines = [
 				...defaults.otp.smart_backup_lines,
 			];
@@ -339,6 +405,12 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isBoolean( settings.general.send_voice_logic ) &&
 		isBoolean( settings.general.smart_sms_logic ) &&
 		isRecord( settings.credentials ) &&
+		typeof settings.credentials.auth_model === 'string' &&
+		[
+			'unconfigured',
+			'legacy_webservice',
+			'console_rest_auth_token',
+		].includes( settings.credentials.auth_model ) &&
 		isRecord( settings.credentials.legacy_webservice ) &&
 		isBoolean(
 			settings.credentials.legacy_webservice.username_configured
@@ -348,6 +420,56 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		) &&
 		isRecord( settings.credentials.console_rest ) &&
 		isBoolean( settings.credentials.console_rest.auth_token_configured ) &&
+		isRecord( settings.provider ) &&
+		typeof settings.provider.delivery_method === 'string' &&
+		[ 'unconfigured', 'direct_otp', 'pattern' ].includes(
+			settings.provider.delivery_method
+		) &&
+		isNumber( settings.provider.pattern_body_id ) &&
+		Number.isInteger( settings.provider.pattern_body_id ) &&
+		settings.provider.pattern_body_id >= 0 &&
+		typeof settings.provider.pattern_variant === 'string' &&
+		[
+			'base_number',
+			'base_number2',
+			'base_number3',
+			'base_number4',
+		].includes( settings.provider.pattern_variant ) &&
+		Array.isArray( settings.provider.pattern_variables ) &&
+		settings.provider.pattern_variables.length >= 1 &&
+		settings.provider.pattern_variables.length <= 10 &&
+		settings.provider.pattern_variables.every(
+			( argument ) =>
+				isRecord( argument ) &&
+				Array.isArray( argument.parts ) &&
+				argument.parts.length > 0 &&
+				argument.parts.length <= 10 &&
+				argument.parts.every(
+					( part ) =>
+						isRecord( part ) &&
+						typeof part.type === 'string' &&
+						[
+							'otp',
+							'text',
+							'user_login',
+							'user_display_name',
+							'user_first_name',
+							'user_last_name',
+							'user_nickname',
+							'user_role',
+							'user_custom_field',
+							'user_billing_first_name',
+							'user_billing_last_name',
+							'user_billing_company',
+							'site_name',
+							'site_description',
+						].includes( part.type ) &&
+						isString( part.value ) &&
+						( part.is_link === undefined ||
+							typeof part.is_link === 'boolean' ) &&
+						( part.type === 'text' || ! part.is_link )
+				)
+		) &&
 		isRecord( settings.login_register ) &&
 		isString( settings.login_register.template_id ) &&
 		[ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
@@ -433,6 +555,88 @@ export function validateSettings(
 			);
 		}
 	};
+
+	checkInteger(
+		'provider.pattern_body_id',
+		settings.provider.pattern_body_id,
+		0,
+		2147483647
+	);
+	if (
+		settings.provider.delivery_method === 'pattern' &&
+		settings.provider.pattern_body_id < 1
+	) {
+		errors[ 'provider.pattern_body_id' ] = __(
+			'Enter the approved pattern body ID.',
+			'melipayamak-otp'
+		);
+	}
+	const allParts = settings.provider.pattern_variables.flatMap(
+		( argument ) => argument.parts
+	);
+	const otpPlaceholders = allParts.filter(
+		( part ) => part.type === 'otp'
+	).length;
+	if ( otpPlaceholders < 1 ) {
+		errors[ 'provider.pattern_variables' ] = __(
+			'An approved pattern must contain at least one OTP placeholder.',
+			'melipayamak-otp'
+		);
+	}
+	settings.provider.pattern_variables.forEach( ( argument, index ) => {
+		argument.parts.forEach( ( part, partIndex ) => {
+			const field = `provider.pattern_variables.${ index }.parts.${ partIndex }.value`;
+			if ( part.type === 'text' && ! part.value.trim() ) {
+				errors[ field ] = __(
+					'Pattern text variables cannot be empty.',
+					'melipayamak-otp'
+				);
+			} else if ( part.type === 'text' && part.value.includes( ';' ) ) {
+				errors[ field ] = __(
+					'Pattern text variables cannot contain semicolons.',
+					'melipayamak-otp'
+				);
+			} else if (
+				part.type === 'text' &&
+				part.is_link &&
+				( ! part.value.startsWith( '/' ) ||
+					part.value.startsWith( '//' ) ||
+					part.value.includes( '\\' ) ||
+					/\s/.test( part.value ) ||
+					/[\u0000-\u001F\u007F;]/.test( part.value ) ||
+					/^[a-z][a-z0-9+.-]*:/i.test( part.value ) )
+			) {
+				errors[ field ] = __(
+					'Use a root-relative path without a domain or URL scheme.',
+					'melipayamak-otp'
+				);
+			} else if (
+				part.type === 'user_custom_field' &&
+				! settings.advanced.custom_fields.some(
+					( customField ) => customField.key === part.value
+				)
+			) {
+				errors[ field ] = __(
+					'Choose an available registration custom field.',
+					'melipayamak-otp'
+				);
+			} else if ( part.type === 'otp' && part.value !== '' ) {
+				errors[ field ] = __(
+					'The OTP placeholder value must remain empty.',
+					'melipayamak-otp'
+				);
+			} else if (
+				part.type !== 'text' &&
+				part.type !== 'user_custom_field' &&
+				part.value !== ''
+			) {
+				errors[ field ] = __(
+					'Dynamic pattern variables do not accept a custom value.',
+					'melipayamak-otp'
+				);
+			}
+		} );
+	} );
 
 	checkInteger( 'otp.length', settings.otp.length, 4, 8 );
 	checkInteger( 'otp.expiry_seconds', settings.otp.expiry_seconds, 30, 3600 );

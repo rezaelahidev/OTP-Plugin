@@ -17,6 +17,11 @@ use Melipayamak\Otp\Authentication\AuthenticationSchema;
 use Melipayamak\Otp\Authentication\AuthenticationService;
 use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\UnavailableOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
+use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
+use Melipayamak\Otp\Provider\MeliPayamakRestOtpTransport;
+use Melipayamak\Otp\Provider\MeliPayamakProviderTestController;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
@@ -132,6 +137,13 @@ final class Plugin {
 	private $privacy_safe_logger;
 
 	/**
+	 * Administrator-only provider test endpoint.
+	 *
+	 * @var MeliPayamakProviderTestController
+	 */
+	private $provider_test_controller;
+
+	/**
 	 * Creates the plugin and its administration components.
 	 *
 	 * @param string $plugin_file Absolute path to the plugin entry file.
@@ -157,11 +169,32 @@ final class Plugin {
 			null,
 			$this->privacy_safe_logger
 		);
-		$this->authentication_schema           = new AuthenticationSchema();
-		$authentication_service                = new AuthenticationService(
+		$this->authentication_schema = new AuthenticationSchema();
+
+		/*
+		 * Provider configuration is read only from the private server-side option.
+		 * The public Settings DTO intentionally redacts all credential values.
+		 * The provider transport uses fixed HTTPS REST endpoints and keeps TLS
+		 * verification enabled.
+		 */
+		$stored_settings         = get_option( 'melipayamak_otp_settings', array() );
+		$provider_configuration = MeliPayamakProviderConfiguration::from_settings(
+			is_array( $stored_settings ) ? $stored_settings : array()
+		);
+		$delivery_gateway = null === $provider_configuration
+			? new UnavailableOtpDeliveryGateway()
+			: new MeliPayamakOtpDeliveryGateway(
+				$provider_configuration,
+				new MeliPayamakRestOtpTransport(),
+				new MeliPayamakRecipientFormatter()
+			);
+
+		$this->provider_test_controller = new MeliPayamakProviderTestController( $delivery_gateway );
+
+		$authentication_service = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
-			new UnavailableOtpDeliveryGateway(),
+			$delivery_gateway,
 			$this->privacy_safe_logger
 		);
 		$this->authentication_controller       = new AuthenticationController( $authentication_service );
@@ -197,6 +230,7 @@ final class Plugin {
 		$this->phone_identity_repository->register();
 		$this->authentication_schema->register();
 		$this->authentication_controller->register();
+		$this->provider_test_controller->register();
 		$this->authentication_embed_controller->register();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );

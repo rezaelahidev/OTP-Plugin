@@ -92,6 +92,7 @@ final class Assets {
 				'bootstrap' => array(
 					'settings'               => Settings::get_settings(),
 					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
+					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
 					'nonce'                  => wp_create_nonce( 'wp_rest' ),
 					'credentialsSaveAllowed' => Settings::credentials_may_be_saved_over_current_transport(),
 					'roleOptions'            => Settings::get_allowed_role_options(),

@@ -6,15 +6,17 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-02T07:17:32+00:00\n"
+"PO-Revision-Date: 2026-12-06T09:13:36+00:00\n"
 "POT-Creation-Date: 2026-12-02T07:17:32+00:00\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: MeliPayamak OTP 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 
 #. Plugin Name of the plugin
-#: otp-plugin.php:3 includes/Admin/AdminPage.php:46
-#: includes/Admin/AdminPage.php:47 build/index.js:1
+#: otp-plugin.php:3
+#: includes/Admin/AdminPage.php:46
+#: includes/Admin/AdminPage.php:47
+#: build/index.js:1
 msgid "MeliPayamak OTP"
 msgstr "ملی پیامک OTP"
 
@@ -33,12 +35,8 @@ msgid "You are not allowed to access this page."
 msgstr "شما اجازه دسترسی به این صفحه را ندارید."
 
 #: includes/Admin/AdminPage.php:69
-msgid ""
-"The admin interface assets are not built yet. Run npm install and npm run "
-"build in the plugin directory."
-msgstr ""
-"فایل‌های رابط مدیریت هنوز ساخته نشده‌اند. در پوشه افزونه دستورهای npm install "
-"و npm run build را اجرا کنید."
+msgid "The admin interface assets are not built yet. Run npm install and npm run build in the plugin directory."
+msgstr "فایل‌های رابط مدیریت هنوز ساخته نشده‌اند. در پوشه افزونه دستورهای npm install و npm run build را اجرا کنید."
 
 #: includes/Admin/Settings.php:121
 msgid "You are not allowed to manage OTP settings."
@@ -46,9 +44,7 @@ msgstr "شما اجازه مدیریت تنظیمات رمز یک‌بارمصر
 
 #: includes/Admin/Settings.php:129
 msgid "The REST nonce is missing or invalid. Refresh the page and try again."
-msgstr ""
-"توکن امنیتی REST وجود ندارد یا معتبر نیست. صفحه را تازه‌سازی کنید و دوباره "
-"تلاش کنید."
+msgstr "توکن امنیتی REST وجود ندارد یا معتبر نیست. صفحه را تازه‌سازی کنید و دوباره تلاش کنید."
 
 #: includes/Admin/Settings.php:149
 msgid "Submit the complete settings object as a JSON object."
@@ -59,178 +55,262 @@ msgid "A profile cannot be cleared and updated in the same request."
 msgstr "نمی‌توان یک نمایه را در همان درخواست هم پاک کرد و هم به‌روزرسانی کرد."
 
 #: includes/Admin/Settings.php:197
-msgid ""
-"Use HTTPS to save or clear credentials. For local development, set the "
-"WordPress environment type to local or configure the site host to resolve "
-"only to localhost or loopback addresses."
-msgstr ""
-"برای ذخیره یا پاک‌کردن اطلاعات ورود از HTTPS استفاده کنید. برای توسعه محلی، "
-"نوع محیط وردپرس را روی local تنظیم کنید یا میزبان سایت را طوری پیکربندی کنید "
-"که فقط به localhost یا نشانی‌های loopback ترجمه شود."
+msgid "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses."
+msgstr "برای ذخیره یا پاک‌کردن اطلاعات ورود از HTTPS استفاده کنید. برای توسعه محلی، نوع محیط وردپرس را روی local تنظیم کنید یا میزبان سایت را طوری پیکربندی کنید که فقط به localhost یا نشانی‌های loopback ترجمه شود."
 
 #: includes/Admin/Settings.php:240
 msgid "Settings could not be saved. Please try again."
 msgstr "ذخیره تنظیمات انجام نشد. لطفاً دوباره تلاش کنید."
 
-#: includes/Admin/Settings.php:308
+#: includes/Admin/Settings.php:316
 #: includes/Frontend/AuthenticationFormRenderer.php:86
-#: includes/Frontend/AuthenticationFormRenderer.php:169 build/index.js:1
+#: includes/Frontend/AuthenticationFormRenderer.php:169
+#: build/index.js:1
 msgid "قدرت‌گرفته از ملی پیامک"
 msgstr "قدرت‌گرفته از ملی پیامک"
 
-#: includes/Admin/Settings.php:356
+#: includes/Admin/Settings.php:374
 msgid "Schema version must be 1."
 msgstr "نسخه طرح‌واره باید ۱ باشد."
 
-#: includes/Admin/Settings.php:447
+#: includes/Admin/Settings.php:486
 msgid "Choose an allowed authentication model."
 msgstr "یک مدل احراز هویت مجاز انتخاب کنید."
 
-#: includes/Admin/Settings.php:475 includes/Admin/Settings.php:499
-#: includes/Admin/Settings.php:605 includes/Admin/Settings.php:744
-#: includes/Admin/Settings.php:1061
+#: includes/Admin/Settings.php:514
+#: includes/Admin/Settings.php:538
+#: includes/Admin/Settings.php:683
+#: includes/Admin/Settings.php:949
+#: includes/Admin/Settings.php:1283
 msgid "This value must be true or false."
 msgstr "این مقدار باید درست یا نادرست باشد."
 
-#: includes/Admin/Settings.php:504
+#: includes/Admin/Settings.php:543
 msgid "Choose OTP, password, or both verification methods."
 msgstr "روش تأیید را روی رمز یک‌بارمصرف، گذرواژه یا هر دو تنظیم کنید."
 
-#: includes/Admin/Settings.php:515 build/index.js:1
+#: includes/Admin/Settings.php:554
+#: build/index.js:1
 msgid "Choose one of the available authentication templates."
 msgstr "یکی از قالب‌های احراز هویت موجود را انتخاب کنید."
 
-#: includes/Admin/Settings.php:531
+#: includes/Admin/Settings.php:570
 msgid "Choose an installed role other than administrator."
 msgstr "یک نقش نصب‌شده به‌جز مدیر انتخاب کنید."
 
-#: includes/Admin/Settings.php:561
+#: includes/Admin/Settings.php:600
 msgid "Choose an allowed sender mode."
 msgstr "یک حالت مجاز برای فرستنده انتخاب کنید."
 
-#: includes/Admin/Settings.php:570
+#: includes/Admin/Settings.php:609
+msgid "A sender line is required for direct OTP delivery."
+msgstr "برای ارسال مستقیم رمز یک‌بارمصرف، شماره خط فرستنده الزامی است."
+
+#: includes/Admin/Settings.php:613
 msgid "Provide exactly three backup line values."
 msgstr "دقیقاً سه مقدار برای خطوط پشتیبان وارد کنید."
 
-#: includes/Admin/Settings.php:586 build/index.js:1
+#: includes/Admin/Settings.php:629
+#: build/index.js:1
 msgid "Choose a valid image from the media library."
 msgstr "یک تصویر معتبر از کتابخانه رسانه انتخاب کنید."
 
-#: includes/Admin/Settings.php:589
+#: includes/Admin/Settings.php:632
 msgid "The selected logo must be an image attachment from this site."
 msgstr "نشان انتخاب‌شده باید یک پیوست تصویری از همین سایت باشد."
 
-#: includes/Admin/Settings.php:596
-msgid "Choose an allowed form style."
-msgstr "یک سبک مجاز برای فرم انتخاب کنید."
+#: includes/Admin/Settings.php:644
+msgid "Enter an empty value or a valid three- or six-digit hexadecimal color."
+msgstr "یک رنگ هگزادسیمال معتبر سه یا شش رقمی وارد کنید یا مقدار را خالی بگذارید."
 
-#: includes/Admin/Settings.php:687
+#: includes/Admin/Settings.php:658
+msgid "This value must be an integer."
+msgstr "این مقدار باید عدد صحیح باشد."
+
+#: includes/Admin/Settings.php:664
+msgid "This value is outside the supported presentation range."
+msgstr "این مقدار خارج از بازه مجاز تنظیمات ظاهری است."
+
+#: includes/Admin/Settings.php:669
+msgid "Choose left, center, or right alignment."
+msgstr "تراز فرم را از میان چپ، وسط یا راست انتخاب کنید."
+
+#: includes/Admin/Settings.php:674
+msgid "Choose an allowed legacy form style."
+msgstr "یک سبک قدیمی فرم مجاز انتخاب کنید."
+
+#: includes/Admin/Settings.php:784
+msgid "Choose a supported OTP delivery method."
+msgstr "یک روش پشتیبانی‌شده برای ارسال رمز یک‌بارمصرف انتخاب کنید."
+
+#: includes/Admin/Settings.php:788
+msgid "Pattern body ID must be a positive integer."
+msgstr "شناسه بدنه الگو باید یک عدد صحیح مثبت باشد."
+
+#: includes/Admin/Settings.php:796
+msgid "Provide between one and ten ordered pattern variables."
+msgstr "بین یک تا ده متغیر الگو را به ترتیب وارد کنید."
+
+#: includes/Admin/Settings.php:810
+msgid "Each pattern argument must be an object."
+msgstr "هر آرگومان الگو باید یک شیء باشد."
+
+#: includes/Admin/Settings.php:818
+msgid "Each pattern argument must contain between one and ten ordered parts."
+msgstr "هر آرگومان الگو باید بین یک تا ده جزء مرتب‌شده داشته باشد."
+
+#: includes/Admin/Settings.php:826
+msgid "Choose a supported pattern variable type and provide a string value."
+msgstr "نوع متغیر الگوی پشتیبانی‌شده را انتخاب کرده و یک مقدار متنی وارد کنید."
+
+#: includes/Admin/Settings.php:830
+msgid "Only fixed text parts can be marked as relative links."
+msgstr "فقط اجزای متن ثابت را می‌توان به‌عنوان پیوند نسبی مشخص کرد."
+
+#: includes/Admin/Settings.php:837
+#: build/index.js:1
+msgid "The OTP placeholder value must remain empty."
+msgstr "مقدار جای‌نگهدار رمز یک‌بارمصرف باید خالی بماند."
+
+#: includes/Admin/Settings.php:842
+msgid "Fixed text must be non-empty and cannot contain semicolons."
+msgstr "متن ثابت نباید خالی باشد یا نقطه‌ویرگول داشته باشد."
+
+#: includes/Admin/Settings.php:845
+msgid "Relative links must start with one slash and cannot contain a domain or URL scheme."
+msgstr "پیوندهای نسبی باید با یک ممیز آغاز شوند و نباید شامل دامنه یا طرح نشانی باشند."
+
+#: includes/Admin/Settings.php:848
+msgid "Relative links cannot contain whitespace, control characters, or URL schemes."
+msgstr "پیوندهای نسبی نباید شامل فاصله، نویسه‌های کنترلی یا طرح نشانی باشند."
+
+#: includes/Admin/Settings.php:859
+#: build/index.js:1
+msgid "Choose an available registration custom field."
+msgstr "یک فیلد سفارشی ثبت‌نامِ موجود انتخاب کنید."
+
+#: includes/Admin/Settings.php:862
+#: build/index.js:1
+msgid "Dynamic pattern variables do not accept a custom value."
+msgstr "برای متغیرهای پویای الگو نمی‌توان مقدار دلخواه تعیین کرد."
+
+#: includes/Admin/Settings.php:870
+#: build/index.js:1
+msgid "An approved pattern must contain at least one OTP placeholder."
+msgstr "الگوی تأییدشده باید حداقل یک جای‌نگهدار رمز یک‌بارمصرف داشته باشد."
+
+#: includes/Admin/Settings.php:873
+msgid "Enter the approved pattern body ID before selecting pattern delivery."
+msgstr "پیش از انتخاب ارسال الگویی، شناسه بدنه الگوی تأییدشده را وارد کنید."
+
+#: includes/Admin/Settings.php:892
 msgid "Credential updates must be an object."
 msgstr "به‌روزرسانی اطلاعات ورود باید یک شیء معتبر باشد."
 
-#: includes/Admin/Settings.php:692
+#: includes/Admin/Settings.php:897
 msgid "Choose a supported credential profile."
 msgstr "یک نمایه اطلاعات ورود پشتیبانی‌شده انتخاب کنید."
 
-#: includes/Admin/Settings.php:698
+#: includes/Admin/Settings.php:903
 msgid "Credential fields must be an object."
 msgstr "فیلدهای اطلاعات ورود باید یک شیء معتبر باشند."
 
-#: includes/Admin/Settings.php:706
+#: includes/Admin/Settings.php:911
 msgid "Unknown credential field."
 msgstr "فیلد اطلاعات ورود ناشناخته است."
 
-#: includes/Admin/Settings.php:714
+#: includes/Admin/Settings.php:919
 msgid "Credential text exceeds the allowed length or has an invalid type."
 msgstr "متن اطلاعات ورود از طول مجاز فراتر رفته یا نوع نامعتبری دارد."
 
-#: includes/Admin/Settings.php:731
+#: includes/Admin/Settings.php:936
 msgid "Profile clear flags must be an object."
 msgstr "پرچم‌های پاک‌سازی نمایه باید یک شیء معتبر باشند."
 
-#: includes/Admin/Settings.php:960
+#: includes/Admin/Settings.php:1182
 msgid "This settings group must be an object."
 msgstr "گروه تنظیمات باید یک شیء باشد."
 
-#: includes/Admin/Settings.php:979
+#: includes/Admin/Settings.php:1201
 msgid "Unknown setting key."
 msgstr "کلید تنظیمات ناشناخته است."
 
-#: includes/Admin/Settings.php:985
+#: includes/Admin/Settings.php:1207
 msgid "This setting is required."
 msgstr "این تنظیم الزامی است."
 
-#: includes/Admin/Settings.php:1000
+#: includes/Admin/Settings.php:1222
 msgid "Provide no more than 20 custom fields."
 msgstr "حداکثر ۲۰ فیلد سفارشی وارد کنید."
 
-#: includes/Admin/Settings.php:1026
+#: includes/Admin/Settings.php:1248
 msgid "Each custom field must be an object."
 msgstr "هر فیلد سفارشی باید یک شیء باشد."
 
-#: includes/Admin/Settings.php:1038
+#: includes/Admin/Settings.php:1260
 msgid "A custom field label is required."
 msgstr "واردکردن برچسب فیلد سفارشی الزامی است."
 
-#: includes/Admin/Settings.php:1042
+#: includes/Admin/Settings.php:1264
 msgid "Provide a valid machine key."
 msgstr "یک کلید ماشینی معتبر وارد کنید."
 
-#: includes/Admin/Settings.php:1047
+#: includes/Admin/Settings.php:1269
 msgid "This machine key is invalid or reserved."
 msgstr "این کلید ماشینی نامعتبر یا رزروشده است."
 
-#: includes/Admin/Settings.php:1051
+#: includes/Admin/Settings.php:1273
 msgid "Machine keys must be unique."
 msgstr "کلیدهای ماشینی باید یکتا باشند."
 
-#: includes/Admin/Settings.php:1057
+#: includes/Admin/Settings.php:1279
 msgid "Choose an allowed custom field type."
 msgstr "یک نوع مجاز برای فیلد سفارشی انتخاب کنید."
 
-#: includes/Admin/Settings.php:1065
+#: includes/Admin/Settings.php:1287
 msgid "Provide no more than 50 select choices."
 msgstr "حداکثر ۵۰ گزینه برای فهرست انتخابی وارد کنید."
 
-#: includes/Admin/Settings.php:1069
+#: includes/Admin/Settings.php:1291
 msgid "Choices are only allowed for select fields."
 msgstr "گزینه‌ها فقط برای فیلدهای انتخابی مجاز هستند."
 
-#: includes/Admin/Settings.php:1073
+#: includes/Admin/Settings.php:1295
 msgid "Select fields require at least one choice."
 msgstr "فیلدهای انتخابی باید حداقل یک گزینه داشته باشند."
 
-#: includes/Admin/Settings.php:1084
+#: includes/Admin/Settings.php:1306
 msgid "Choice text cannot be empty."
 msgstr "متن گزینه نمی‌تواند خالی باشد."
 
-#: includes/Admin/Settings.php:1088
+#: includes/Admin/Settings.php:1310
 msgid "Select choices must be unique."
 msgstr "گزینه‌های فهرست انتخابی باید یکتا باشند."
 
-#: includes/Admin/Settings.php:1115 includes/Admin/Settings.php:1121
+#: includes/Admin/Settings.php:1337
+#: includes/Admin/Settings.php:1343
 msgid "Provide text within the allowed length."
 msgstr "متنی با طول مجاز وارد کنید."
 
-#: includes/Admin/Settings.php:1136
+#: includes/Admin/Settings.php:1358
 msgid "Provide a valid URL no longer than 2048 characters."
 msgstr "یک نشانی معتبر با حداکثر ۲۰۴۸ نویسه وارد کنید."
 
-#: includes/Admin/Settings.php:1153
+#: includes/Admin/Settings.php:1375
 msgid "Provide a valid HTTP or HTTPS URL."
 msgstr "یک نشانی معتبر با پروتکل HTTP یا HTTPS وارد کنید."
 
 #. translators: 1: minimum value, 2: maximum value.
-#: includes/Admin/Settings.php:1174
+#: includes/Admin/Settings.php:1396
 #, php-format
 msgid "Enter a whole number from %1$d to %2$d."
 msgstr "یک عدد صحیح بین %1$d تا %2$d وارد کنید."
 
-#: includes/Admin/Settings.php:1192
+#: includes/Admin/Settings.php:1414
 msgid "Choose a local page destination."
 msgstr "یک صفحه محلی را به‌عنوان مقصد انتخاب کنید."
 
-#: includes/Admin/Settings.php:1196
+#: includes/Admin/Settings.php:1418
 msgid "Choose an existing local WordPress page."
 msgstr "یک برگه موجود وردپرس در همین سایت انتخاب کنید."
 
@@ -238,45 +318,45 @@ msgstr "یک برگه موجود وردپرس در همین سایت انتخا�
 msgid "Please wait before requesting another code."
 msgstr "برای درخواست کد جدید کمی صبر کنید."
 
-#: includes/Authentication/AuthenticationService.php:159
-#: includes/Authentication/AuthenticationService.php:581
+#: includes/Authentication/AuthenticationService.php:160
+#: includes/Authentication/AuthenticationService.php:601
 msgid "A verification challenge could not be created."
 msgstr "ایجاد درخواست تأیید امکان‌پذیر نبود."
 
-#: includes/Authentication/AuthenticationService.php:176
+#: includes/Authentication/AuthenticationService.php:185
 msgid "Verification delivery is temporarily unavailable."
 msgstr "ارسال کد تأیید موقتاً در دسترس نیست."
 
-#: includes/Authentication/AuthenticationService.php:230
+#: includes/Authentication/AuthenticationService.php:250
 msgid "Choose a password to complete registration."
 msgstr "برای تکمیل ثبت‌نام یک گذرواژه انتخاب کنید."
 
-#: includes/Authentication/AuthenticationService.php:234
-#: includes/Authentication/AuthenticationService.php:364
+#: includes/Authentication/AuthenticationService.php:254
+#: includes/Authentication/AuthenticationService.php:384
 msgid "Use a password containing at least 12 characters."
 msgstr "از گذرواژه‌ای با حداقل ۱۲ نویسه استفاده کنید."
 
-#: includes/Authentication/AuthenticationService.php:379
+#: includes/Authentication/AuthenticationService.php:399
 msgid "A safe registration role is not available."
 msgstr "هیچ نقش امنی برای ثبت‌نام در دسترس نیست."
 
-#: includes/Authentication/AuthenticationService.php:448
+#: includes/Authentication/AuthenticationService.php:468
 msgid "Registration details are invalid."
 msgstr "اطلاعات ثبت‌نام معتبر نیست."
 
-#: includes/Authentication/AuthenticationService.php:464
+#: includes/Authentication/AuthenticationService.php:484
 msgid "A registration field is not recognized."
 msgstr "یکی از فیلدهای ثبت‌نام شناخته‌شده نیست."
 
-#: includes/Authentication/AuthenticationService.php:542
+#: includes/Authentication/AuthenticationService.php:562
 msgid "Please check this registration field."
 msgstr "لطفاً این فیلد ثبت‌نام را بررسی کنید."
 
-#: includes/Authentication/AuthenticationService.php:742
+#: includes/Authentication/AuthenticationService.php:762
 msgid "The phone number or verification details are invalid. Please try again."
 msgstr "شماره تلفن یا اطلاعات تأیید معتبر نیست. لطفاً دوباره تلاش کنید."
 
-#: includes/Authentication/UnavailableOtpDeliveryGateway.php:29
+#: includes/Authentication/UnavailableOtpDeliveryGateway.php:31
 msgid "OTP delivery is not configured."
 msgstr "ارسال رمز یک‌بارمصرف پیکربندی نشده است."
 
@@ -295,125 +375,159 @@ msgid "ورود"
 msgstr "ورود"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:109
-#: includes/Frontend/AuthenticationFormRenderer.php:280
-#: includes/Frontend/AuthenticationFormRenderer.php:340
+#: includes/Frontend/AuthenticationFormRenderer.php:308
+#: includes/Frontend/AuthenticationFormRenderer.php:368
 #: assets/js/authentication-form.js:163
 msgid "ایجاد حساب کاربری"
 msgstr "ایجاد حساب کاربری"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:122
-#: includes/Frontend/AuthenticationFormRenderer.php:290
-#: assets/js/authentication-form.js:520
+#: includes/Frontend/AuthenticationFormRenderer.php:318
+#: assets/js/authentication-form.js:529
 msgid "تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید"
 msgstr "تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:279
-#: includes/Frontend/AuthenticationFormRenderer.php:340
+#: includes/Frontend/AuthenticationFormRenderer.php:307
+#: includes/Frontend/AuthenticationFormRenderer.php:368
 #: assets/js/authentication-form.js:153
 msgid "ادامه"
 msgstr "ادامه"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:281
+#: includes/Frontend/AuthenticationFormRenderer.php:309
 #: assets/js/authentication-form.js:158
 msgid "تأیید رمز یک‌بارمصرف"
 msgstr "تأیید رمز یک‌بارمصرف"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:282
-#: assets/js/authentication-form.js:321
+#: includes/Frontend/AuthenticationFormRenderer.php:310
+#: assets/js/authentication-form.js:330
 msgid "رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید."
 msgstr "رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:283
-#: assets/js/authentication-form.js:356 assets/js/authentication-form.js:376
+#: includes/Frontend/AuthenticationFormRenderer.php:311
+#: assets/js/authentication-form.js:365
+#: assets/js/authentication-form.js:385
 msgid "با موفقیت وارد حساب کاربری خود شدید."
 msgstr "با موفقیت وارد حساب کاربری خود شدید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:284
-#: assets/js/authentication-form.js:349
+#: includes/Frontend/AuthenticationFormRenderer.php:312
+#: assets/js/authentication-form.js:358
 msgid "حساب کاربری شما با موفقیت ایجاد شد و وارد شدید."
 msgstr "حساب کاربری شما با موفقیت ایجاد شد و وارد شدید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:285
-#: assets/js/authentication-form.js:283 assets/js/authentication-form.js:294
+#: includes/Frontend/AuthenticationFormRenderer.php:313
+#: assets/js/authentication-form.js:292
+#: assets/js/authentication-form.js:303
 msgid "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
 msgstr "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:286
-#: assets/js/authentication-form.js:237
+#: includes/Frontend/AuthenticationFormRenderer.php:314
+#: assets/js/authentication-form.js:246
 msgid "لطفاً این فیلد را بررسی کنید."
 msgstr "لطفاً این فیلد را بررسی کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:287
-#: includes/Frontend/AuthenticationFormRenderer.php:341
-#: assets/js/authentication-form.js:181
+#: includes/Frontend/AuthenticationFormRenderer.php:315
+#: includes/Frontend/AuthenticationFormRenderer.php:369
+#: assets/js/authentication-form.js:188
 msgid "ارسال مجدد رمز"
 msgstr "ارسال مجدد رمز"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:288
-#: assets/js/authentication-form.js:185
+#: includes/Frontend/AuthenticationFormRenderer.php:316
+#: assets/js/authentication-form.js:192
 msgid "ارسال مجدد تا"
 msgstr "ارسال مجدد تا"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:289
-#: assets/js/authentication-form.js:513
+#: includes/Frontend/AuthenticationFormRenderer.php:317
+#: assets/js/authentication-form.js:522
 msgid "بازگشت به ورود"
 msgstr "بازگشت به ورود"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:317
+#: includes/Frontend/AuthenticationFormRenderer.php:345
 msgid "شماره تلفن همراه"
 msgstr "شماره تلفن همراه"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:327
+#: includes/Frontend/AuthenticationFormRenderer.php:355
 msgid "گذرواژه"
 msgstr "گذرواژه"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:330
-msgid ""
-"برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی "
-"بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
+#: includes/Frontend/AuthenticationFormRenderer.php:358
+msgid "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 msgstr "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:335
+#: includes/Frontend/AuthenticationFormRenderer.php:363
 msgid "رمز یک‌بارمصرف"
 msgstr "رمز یک‌بارمصرف"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:371
+#: includes/Frontend/AuthenticationFormRenderer.php:399
 msgid "یک گزینه را انتخاب کنید"
 msgstr "یک گزینه را انتخاب کنید"
 
-#: otp-plugin.php:39
-msgid ""
-"Composer dependencies are missing. Run composer install in the plugin "
-"directory."
-msgstr ""
-"وابستگی‌های Composer نصب نشده‌اند. دستور composer install را در پوشه افزونه "
-"اجرا کنید."
+#: includes/Provider/MeliPayamakProviderTestController.php:69
+msgid "You are not allowed to test SMS delivery."
+msgstr "شما مجاز به آزمایش ارسال پیامک نیستید."
 
-#: assets/js/authentication-form.js:187
+#: includes/Provider/MeliPayamakProviderTestController.php:73
+msgid "The security token is invalid. Refresh the page and try again."
+msgstr "توکن امنیتی معتبر نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+
+#: includes/Provider/MeliPayamakProviderTestController.php:90
+msgid "Please wait before sending another test code."
+msgstr "برای ارسال کد آزمایشی بعدی کمی صبر کنید."
+
+#: includes/Provider/MeliPayamakProviderTestController.php:100
+msgid "Enter a valid Iranian mobile number."
+msgstr "یک شماره موبایل معتبر ایران وارد کنید."
+
+#: includes/Provider/MeliPayamakProviderTestController.php:114
+msgid "The test verification message could not be sent. Check the provider settings and try again."
+msgstr "ارسال پیام آزمایشی ممکن نشد. تنظیمات سرویس‌دهنده را بررسی و دوباره تلاش کنید."
+
+#: includes/Provider/MeliPayamakProviderTestController.php:119
+msgid "The test verification code was accepted by the SMS provider."
+msgstr "کد تأیید آزمایشی توسط سرویس‌دهنده پیامک پذیرفته شد."
+
+#: includes/Provider/MeliPayamakRecipientFormatter.php:34
+msgid "MeliPayamak WebService currently supports Iranian mobile numbers only."
+msgstr "وب‌سرویس ملی پیامک در حال حاضر فقط از شماره‌های موبایل ایران پشتیبانی می‌کند."
+
+#: includes/Provider/MeliPayamakRestOtpTransport.php:229
+msgid "The SMS provider could not accept the verification message."
+msgstr "سرویس‌دهنده پیامک نتوانست پیام تأیید را بپذیرد."
+
+#: otp-plugin.php:39
+msgid "Composer dependencies are missing. Run composer install in the plugin directory."
+msgstr "وابستگی‌های Composer نصب نشده‌اند. دستور composer install را در پوشه افزونه اجرا کنید."
+
+#: assets/js/authentication-form.js:194
 msgid "ثانیه"
 msgstr "ثانیه"
 
-#: assets/js/authentication-form.js:409
+#: assets/js/authentication-form.js:418
 msgid "انجام درخواست ممکن نشد."
 msgstr "انجام درخواست ممکن نشد."
 
-#: blocks/authentication/index.js:29 blocks/authentication/index.js:39
+#: blocks/authentication/index.js:29
+#: blocks/authentication/index.js:39
+#: blocks/authentication/index.js:322
 msgid "Use site default"
 msgstr "استفاده از پیش‌فرض سایت"
 
-#: blocks/authentication/index.js:30 build/index.js:1
+#: blocks/authentication/index.js:30
+#: build/index.js:1
 msgid "Basic"
 msgstr "پایه"
 
-#: blocks/authentication/index.js:32 build/index.js:1
+#: blocks/authentication/index.js:32
+#: build/index.js:1
 msgid "Digikala-inspired"
 msgstr "با الهام از دیجی‌کالا"
 
-#: blocks/authentication/index.js:35 build/index.js:1
+#: blocks/authentication/index.js:35
+#: build/index.js:1
 msgid "Snapp-inspired"
 msgstr "با الهام از اسنپ"
 
-#: blocks/authentication/index.js:36 build/index.js:1
+#: blocks/authentication/index.js:36
+#: build/index.js:1
 msgid "Tapsi-inspired"
 msgstr "با الهام از تپسی"
 
@@ -449,153 +563,163 @@ msgstr "سفید"
 msgid "Light gray"
 msgstr "خاکستری روشن"
 
-#: blocks/authentication/index.js:108
+#: blocks/authentication/index.js:105
 msgid "The authentication preview is unavailable in this editor context."
 msgstr "پیش‌نمایش احراز هویت در این محیط ویرایشگر در دسترس نیست."
 
-#: blocks/authentication/index.js:120
+#: blocks/authentication/index.js:117
 msgid "Form and registration"
 msgstr "فرم و ثبت‌نام"
 
-#: blocks/authentication/index.js:125
+#: blocks/authentication/index.js:122
 msgid "Template"
 msgstr "قالب"
 
-#: blocks/authentication/index.js:126
+#: blocks/authentication/index.js:123
 msgid "Choose a template or inherit the site-wide template."
 msgstr "یک قالب انتخاب کنید یا از قالب سراسری سایت استفاده کنید."
 
-#: blocks/authentication/index.js:135
+#: blocks/authentication/index.js:132
 msgid "Registration form"
 msgstr "فرم ثبت‌نام"
 
-#: blocks/authentication/index.js:136
-msgid ""
-"You can hide registration here. The site-wide setting can still disable it "
-"globally."
+#: blocks/authentication/index.js:133
+msgid "You can hide registration here. The site-wide setting can still disable it globally."
 msgstr "در این بخش می‌توانید ثبت‌نام را مخفی کنید. تنظیمات سراسری سایت همچنان می‌تواند ثبت‌نام را به‌طور کامل غیرفعال کند."
 
-#: blocks/authentication/index.js:149
+#: blocks/authentication/index.js:146
 msgid "Logo and branding"
 msgstr "نشان و هویت بصری"
 
-#: blocks/authentication/index.js:156
+#: blocks/authentication/index.js:151
 msgid "Logo visibility"
 msgstr "نمایش نشان"
 
-#: blocks/authentication/index.js:157
+#: blocks/authentication/index.js:152
 msgid "Override the logo visibility configured in plugin settings."
 msgstr "وضعیت نمایش نشان در تنظیمات افزونه را برای این بلوک بازنویسی کنید."
 
-#: blocks/authentication/index.js:185
+#: blocks/authentication/index.js:180
 msgid "Replace instance logo"
 msgstr "جایگزینی نشان این نمونه"
 
-#: blocks/authentication/index.js:189
+#: blocks/authentication/index.js:184
 msgid "Choose instance logo"
 msgstr "انتخاب نشان این نمونه"
 
-#: blocks/authentication/index.js:208
+#: blocks/authentication/index.js:203
 msgid "Use site logo"
 msgstr "استفاده از نشان سایت"
 
-#: blocks/authentication/index.js:215
+#: blocks/authentication/index.js:210
 msgid "Copyright and attribution"
 msgstr "حق نشر و انتساب"
 
-#: blocks/authentication/index.js:222
+#: blocks/authentication/index.js:215
 msgid "Copyright visibility"
 msgstr "نمایش حق نشر"
 
-#: blocks/authentication/index.js:228
+#: blocks/authentication/index.js:221
 msgid "Instance copyright text"
 msgstr "متن حق نشر این نمونه"
 
-#: blocks/authentication/index.js:229
+#: blocks/authentication/index.js:222
 msgid "Leave empty to use the site-wide copyright text."
 msgstr "برای استفاده از متن حق نشر سراسری سایت، این قسمت را خالی بگذارید."
 
-#: blocks/authentication/index.js:246
+#: blocks/authentication/index.js:239
 msgid "Colors"
 msgstr "رنگ‌ها"
 
-#: blocks/authentication/index.js:256
+#: blocks/authentication/index.js:247
+#: build/index.js:1
 msgid "Background color"
 msgstr "رنگ پس‌زمینه"
 
-#: blocks/authentication/index.js:257
+#: blocks/authentication/index.js:248
 msgid "Clear to inherit the theme or template background."
 msgstr "برای ارث‌بری رنگ پس‌زمینه از پوسته یا قالب، این مقدار را پاک کنید."
 
-#: blocks/authentication/index.js:266
+#: blocks/authentication/index.js:257
+#: build/index.js:1
 msgid "Text color"
 msgstr "رنگ متن"
 
-#: blocks/authentication/index.js:272
+#: blocks/authentication/index.js:263
+#: build/index.js:1
 msgid "Accent and button color"
 msgstr "رنگ تأکیدی و دکمه"
 
-#: blocks/authentication/index.js:278
+#: blocks/authentication/index.js:269
+#: build/index.js:1
 msgid "Field and border color"
 msgstr "رنگ فیلد و کادر"
 
-#: blocks/authentication/index.js:284
+#: blocks/authentication/index.js:275
 msgid "Layout and shape"
 msgstr "چیدمان و شکل"
 
-#: blocks/authentication/index.js:291
+#: blocks/authentication/index.js:280
+#: build/index.js:1
 msgid "Border radius"
 msgstr "گردی گوشه‌ها"
 
-#: blocks/authentication/index.js:292
+#: blocks/authentication/index.js:281
 msgid "The template radius is used when this value is reset."
 msgstr "با بازنشانی این مقدار، شعاع گوشه‌های پیش‌فرض قالب استفاده می‌شود."
 
-#: blocks/authentication/index.js:307
+#: blocks/authentication/index.js:296
 msgid "Use template default radius"
 msgstr "استفاده از شعاع پیش‌فرض قالب"
 
-#: blocks/authentication/index.js:313
+#: blocks/authentication/index.js:302
+#: build/index.js:1
 msgid "Form width"
 msgstr "عرض فرم"
 
-#: blocks/authentication/index.js:326
+#: blocks/authentication/index.js:315
 msgid "Use template width"
 msgstr "استفاده از عرض قالب"
 
-#: blocks/authentication/index.js:329
+#: blocks/authentication/index.js:318
+#: build/index.js:1
 msgid "Form alignment"
 msgstr "تراز فرم"
 
-#: blocks/authentication/index.js:333
+#: blocks/authentication/index.js:326
+#: build/index.js:1
 msgid "Left"
 msgstr "چپ"
 
-#: blocks/authentication/index.js:337
+#: blocks/authentication/index.js:330
+#: build/index.js:1
 msgid "Center"
 msgstr "وسط"
 
-#: blocks/authentication/index.js:341
+#: blocks/authentication/index.js:334
+#: build/index.js:1
 msgid "Right"
 msgstr "راست"
 
-#: blocks/authentication/index.js:351
+#: blocks/authentication/index.js:344
 msgid "Typography and spacing"
 msgstr "تایپوگرافی و فاصله‌گذاری"
 
-#: blocks/authentication/index.js:358
+#: blocks/authentication/index.js:349
+#: build/index.js:1
 msgid "Field spacing"
 msgstr "فاصله بین فیلدها"
 
-#: blocks/authentication/index.js:365
-msgid "Base font size"
-msgstr "اندازه پایه قلم"
-
-#: blocks/authentication/index.js:372
+#: blocks/authentication/index.js:358
 msgid "Use site default spacing"
 msgstr "استفاده از فاصله‌گذاری پیش‌فرض سایت"
 
-#: blocks/authentication/index.js:387
+#: blocks/authentication/index.js:364
+#: build/index.js:1
+msgid "Base font size"
+msgstr "اندازه پایه قلم"
+
+#: blocks/authentication/index.js:373
 msgid "Use site default font size"
 msgstr "استفاده از اندازه قلم پیش‌فرض سایت"
 
@@ -712,8 +836,7 @@ msgid "Resend delay"
 msgstr "تأخیر ارسال مجدد"
 
 #: build/index.js:1
-msgid ""
-"Send from: specific line, service, shared line, smart backup lines, or voice"
+msgid "Send from: specific line, service, shared line, smart backup lines, or voice"
 msgstr "ارسال از: خط مشخص، سرویس، خط اشتراکی، خطوط پشتیبان هوشمند یا صوت"
 
 #: build/index.js:1
@@ -721,9 +844,7 @@ msgid "Styles"
 msgstr "استایل‌ها"
 
 #: build/index.js:1
-msgid ""
-"A preview of login and registration appearance options planned for this "
-"plugin."
+msgid "A preview of login and registration appearance options planned for this plugin."
 msgstr "پیش‌نمایش گزینه‌های ظاهری ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
 
 #: build/index.js:1
@@ -747,9 +868,7 @@ msgid "WooCommerce Compatibility"
 msgstr "سازگاری با ووکامرس"
 
 #: build/index.js:1
-msgid ""
-"A preview of possible WooCommerce-related settings. No WooCommerce behavior "
-"is active."
+msgid "A preview of possible WooCommerce-related settings. No WooCommerce behavior is active."
 msgstr "پیش‌نمایش تنظیمات احتمالی ووکامرس. هیچ قابلیتی برای ووکامرس فعال نیست."
 
 #: build/index.js:1
@@ -789,11 +908,8 @@ msgid "Test"
 msgstr "آزمایش"
 
 #: build/index.js:1
-msgid ""
-"A preview of an SMS delivery test panel. No test form or delivery action is "
-"available."
-msgstr ""
-"پیش‌نمایش پنل آزمایش ارسال پیامک. فرم آزمایش یا عملیات ارسال در دسترس نیست."
+msgid "A preview of an SMS delivery test panel. No test form or delivery action is available."
+msgstr "پیش‌نمایش پنل آزمایش ارسال پیامک. فرم آزمایش یا عملیات ارسال در دسترس نیست."
 
 #: build/index.js:1
 msgid "Test checklist"
@@ -833,8 +949,7 @@ msgstr "تصویر پیوست‌شده انتخاب‌شده"
 
 #: build/index.js:1
 msgid "No logo selected. The default MeliPayamak wordmark will be used."
-msgstr ""
-"هیچ نشانی انتخاب نشده است. از نشان نوشتاری پیش‌فرض ملی پیامک استفاده خواهد شد."
+msgstr "هیچ نشانی انتخاب نشده است. از نشان نوشتاری پیش‌فرض ملی پیامک استفاده خواهد شد."
 
 #: build/index.js:1
 msgid "Select a logo"
@@ -897,6 +1012,62 @@ msgid "Voice"
 msgstr "صوتی"
 
 #: build/index.js:1
+msgid "Generated OTP code"
+msgstr "کد رمز یک‌بارمصرف تولیدشده"
+
+#: build/index.js:1
+msgid "Fixed text"
+msgstr "متن ثابت"
+
+#: build/index.js:1
+msgid "User — Username"
+msgstr "کاربر — نام کاربری"
+
+#: build/index.js:1
+msgid "User — Display name"
+msgstr "کاربر — نام نمایشی"
+
+#: build/index.js:1
+msgid "User — First name"
+msgstr "کاربر — نام"
+
+#: build/index.js:1
+msgid "User — Last name"
+msgstr "کاربر — نام خانوادگی"
+
+#: build/index.js:1
+msgid "User — Nickname"
+msgstr "کاربر — نام مستعار"
+
+#: build/index.js:1
+msgid "User — Role"
+msgstr "کاربر — نقش"
+
+#: build/index.js:1
+msgid "User — OTP-Plugin custom field"
+msgstr "کاربر — فیلد سفارشی افزونه OTP"
+
+#: build/index.js:1
+msgid "WooCommerce — Billing first name"
+msgstr "ووکامرس — نام صورتحساب"
+
+#: build/index.js:1
+msgid "WooCommerce — Billing last name"
+msgstr "ووکامرس — نام خانوادگی صورتحساب"
+
+#: build/index.js:1
+msgid "WooCommerce — Billing company"
+msgstr "ووکامرس — شرکت صورتحساب"
+
+#: build/index.js:1
+msgid "Site — Site name"
+msgstr "سایت — نام سایت"
+
+#: build/index.js:1
+msgid "Site — Description"
+msgstr "سایت — توضیحات"
+
+#: build/index.js:1
 msgid "Backup line 1"
 msgstr "خط پشتیبان ۱"
 
@@ -913,12 +1084,8 @@ msgid "Not connected"
 msgstr "متصل نیست"
 
 #: build/index.js:1
-msgid ""
-"Credential profiles may be stored, but they are unverified. No connection or "
-"API request is attempted."
-msgstr ""
-"ممکن است نمایه‌های اطلاعات ورود ذخیره شده باشند، اما تأیید نشده‌اند. هیچ "
-"اتصالی برقرار یا درخواستی به API ارسال نمی‌شود."
+msgid "Credential profiles may be stored, but they are unverified. No connection or API request is attempted."
+msgstr "ممکن است نمایه‌های اطلاعات ورود ذخیره شده باشند، اما تأیید نشده‌اند. هیچ اتصالی برقرار یا درخواستی به API ارسال نمی‌شود."
 
 #: build/index.js:1
 msgid "Unavailable"
@@ -941,12 +1108,20 @@ msgid "MeliPayamak Authentication"
 msgstr "احراز هویت ملی پیامک"
 
 #: build/index.js:1
+msgid "Active authentication profile"
+msgstr "نمایه احراز هویت فعال"
+
+#: build/index.js:1
 msgid "Legacy WebService"
 msgstr "وب‌سرویس قدیمی"
 
 #: build/index.js:1
 msgid "Console REST Auth Token"
 msgstr "توکن احراز هویت REST کنسول"
+
+#: build/index.js:1
+msgid "MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile."
+msgstr "ارسال رمز یک‌بارمصرف ملی پیامک از طریق وب‌سرویس از نمایه Legacy WebService استفاده می‌کند. نمایه Console REST Auth Token جداگانه نگهداری می‌شود."
 
 #: build/index.js:1
 msgid "Username / Password / API key"
@@ -977,21 +1152,126 @@ msgid "Leave blank to keep the saved Auth Token."
 msgstr "برای حفظ توکن احراز هویت ذخیره‌شده، این فیلد را خالی بگذارید."
 
 #: build/index.js:1
-msgid ""
-"Credential values are stored in the WordPress database without encryption at "
-"rest. Saved values are never returned to the browser. No connection is "
-"attempted."
-msgstr ""
-"اطلاعات ورود بدون رمزنگاری در پایگاه داده وردپرس ذخیره می‌شوند. مقادیر "
-"ذخیره‌شده هرگز به مرورگر بازگردانده نمی‌شوند. هیچ اتصالی برقرار نمی‌شود."
+msgid "Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted."
+msgstr "اطلاعات ورود بدون رمزنگاری در پایگاه داده وردپرس ذخیره می‌شوند. مقادیر ذخیره‌شده هرگز به مرورگر بازگردانده نمی‌شوند. هیچ اتصالی برقرار نمی‌شود."
 
 #: build/index.js:1
-msgid ""
-"Credential changes are unavailable because this site is not using HTTPS and "
-"has not been verified as local development."
-msgstr ""
-"تغییر اطلاعات ورود در دسترس نیست، زیرا این سایت از HTTPS استفاده نمی‌کند و "
-"به‌عنوان محیط توسعه محلی تأیید نشده است."
+msgid "Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development."
+msgstr "تغییر اطلاعات ورود در دسترس نیست، زیرا این سایت از HTTPS استفاده نمی‌کند و به‌عنوان محیط توسعه محلی تأیید نشده است."
+
+#: build/index.js:1
+msgid "OTP delivery provider"
+msgstr "سرویس‌دهنده ارسال رمز یک‌بارمصرف"
+
+#: build/index.js:1
+msgid "Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter."
+msgstr "برای فعال‌سازی این تنظیمات، نمایه احراز هویت Legacy WebService را انتخاب کنید. اطلاعات Console REST در این اتصال وب‌سرویس استفاده نمی‌شود."
+
+#: build/index.js:1
+msgid "OTP delivery method"
+msgstr "روش ارسال رمز یک‌بارمصرف"
+
+#: build/index.js:1
+msgid "Direct OTP WebService method"
+msgstr "روش مستقیم رمز یک‌بارمصرف وب‌سرویس"
+
+#: build/index.js:1
+msgid "Approved pattern"
+msgstr "الگوی تأییدشده"
+
+#: build/index.js:1
+msgid "The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there."
+msgstr "عملیات مستقیم رمز یک‌بارمصرف به نمایه وب‌سرویس قدیمی و یک خط ارسال نیاز دارد. در تنظیمات رمز یک‌بارمصرف، حالت خط ارسال را روی «خط مشخص» قرار دهید و شماره خط را وارد کنید."
+
+#: build/index.js:1
+msgid "Approved pattern body ID"
+msgstr "شناسه بدنه الگوی تأییدشده"
+
+#: build/index.js:1
+msgid "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable."
+msgstr "حداقل یک جزء رمز یک‌بارمصرف اضافه کنید. همه اجزای رمز یک‌بارمصرف تکراری از همان کد تولیدشده استفاده می‌کنند. اجزای داخل هر آرگومان به‌ترتیب به هم متصل می‌شوند و هر آرگومان به یک متغیر ارسالی تبدیل می‌شود."
+
+#. translators: %1$d is the one-based position of this argument in the approved pattern.
+#: build/index.js:1
+#, js-format
+msgid "Pattern argument %1$d"
+msgstr "آرگومان الگو %1$d"
+
+#: build/index.js:1
+msgid "Parts are concatenated in order and sent as one pattern value."
+msgstr "اجزا به‌ترتیب به هم متصل شده و به‌عنوان یک مقدار الگو ارسال می‌شوند."
+
+#: build/index.js:1
+msgid "Generated by the authentication service"
+msgstr "تولیدشده توسط سرویس احراز هویت"
+
+#: build/index.js:1
+msgid "Fixed text value"
+msgstr "مقدار متن ثابت"
+
+#: build/index.js:1
+msgid "Treat this text as a relative link"
+msgstr "این متن را به‌عنوان پیوند نسبی در نظر بگیر"
+
+#: build/index.js:1
+msgid "Only root-relative paths such as /account or /account/?tab=profile are accepted. Domains and absolute URLs are rejected."
+msgstr "فقط مسیرهای نسبی از ریشه مانند ‎/account‎ یا ‎/account/?tab=profile‎ پذیرفته می‌شوند. دامنه‌ها و نشانی‌های مطلق رد می‌شوند."
+
+#: build/index.js:1
+msgid "Registration custom field"
+msgstr "فیلد سفارشی ثبت‌نام"
+
+#: build/index.js:1
+msgid "Choose a custom field"
+msgstr "یک فیلد سفارشی انتخاب کنید"
+
+#. translators: %s is the selected dynamic pattern variable type.
+#: build/index.js:1
+#, js-format
+msgid "%s is resolved from WordPress when the OTP is sent."
+msgstr "مقدار «%s» هنگام ارسال رمز یک‌بارمصرف از وردپرس دریافت می‌شود."
+
+#. translators: %1$d is the one-based position of this part within a pattern argument.
+#: build/index.js:1
+#, js-format
+msgid "Part %1$d type"
+msgstr "نوع جزء %1$d"
+
+#: build/index.js:1
+msgid "Move part up"
+msgstr "انتقال جزء به بالا"
+
+#: build/index.js:1
+msgid "Move part down"
+msgstr "انتقال جزء به پایین"
+
+#: build/index.js:1
+msgid "Remove part"
+msgstr "حذف جزء"
+
+#: build/index.js:1
+msgid "Add part to this argument"
+msgstr "افزودن جزء به این آرگومان"
+
+#: build/index.js:1
+msgid "Move argument up"
+msgstr "انتقال آرگومان به بالا"
+
+#: build/index.js:1
+msgid "Move argument down"
+msgstr "انتقال آرگومان به پایین"
+
+#: build/index.js:1
+msgid "Remove argument"
+msgstr "حذف آرگومان"
+
+#: build/index.js:1
+msgid "Add pattern argument"
+msgstr "افزودن آرگومان الگو"
+
+#: build/index.js:1
+msgid "Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons."
+msgstr "ارسال الگوی تأییدشده از متد REST استاندارد BaseServiceNumber با مقادیر جداشده با نقطه‌ویرگول استفاده می‌کند. متغیرها را مطابق ترتیب الگو وارد کنید؛ مقادیر متنی ثابت نباید شامل نقطه‌ویرگول باشند."
 
 #: build/index.js:1
 msgid "Message routing options"
@@ -999,8 +1279,7 @@ msgstr "گزینه‌های مسیریابی پیام"
 
 #: build/index.js:1
 msgid "Stored for future configuration only; it does not send voice messages."
-msgstr ""
-"این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و پیام صوتی ارسال نمی‌کند."
+msgstr "این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و پیام صوتی ارسال نمی‌کند."
 
 #: build/index.js:1
 msgid "SendVoiceLogic"
@@ -1008,8 +1287,7 @@ msgstr "SendVoiceLogic"
 
 #: build/index.js:1
 msgid "Stored for future configuration only; provider behavior is not active."
-msgstr ""
-"این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و رفتار ارائه‌دهنده فعال نیست."
+msgstr "این گزینه فقط برای پیکربندی آینده ذخیره می‌شود و رفتار ارائه‌دهنده فعال نیست."
 
 #: build/index.js:1
 msgid "SmartSMSLogic"
@@ -1044,20 +1322,8 @@ msgid "Enable new account registration"
 msgstr "فعال‌کردن ثبت‌نام حساب کاربری جدید"
 
 #: build/index.js:1
-msgid ""
-"Disabling registration leaves existing-account login available and prevents "
-"new account creation."
-msgstr ""
-"با غیرفعال‌کردن ثبت‌نام، ورود کاربران فعلی همچنان امکان‌پذیر است و ایجاد حساب "
-"جدید انجام نمی‌شود."
-
-#: build/index.js:1
-msgid "Template and line"
-msgstr "الگو و خط"
-
-#: build/index.js:1
-msgid "Authentication template"
-msgstr "قالب احراز هویت"
+msgid "Disabling registration leaves existing-account login available and prevents new account creation."
+msgstr "با غیرفعال‌کردن ثبت‌نام، ورود کاربران فعلی همچنان امکان‌پذیر است و ایجاد حساب جدید انجام نمی‌شود."
 
 #: build/index.js:1
 msgid "Line number"
@@ -1084,12 +1350,8 @@ msgid "Registration and security"
 msgstr "ثبت‌نام و امنیت"
 
 #: build/index.js:1
-msgid ""
-"Only roles provided by the server are available. Administrator and other "
-"unsafe roles are excluded by the server."
-msgstr ""
-"فقط نقش‌های ارائه‌شده توسط سرور در دسترس هستند. نقش مدیر و سایر نقش‌های ناامن "
-"توسط سرور حذف می‌شوند."
+msgid "Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server."
+msgstr "فقط نقش‌های ارائه‌شده توسط سرور در دسترس هستند. نقش مدیر و سایر نقش‌های ناامن توسط سرور حذف می‌شوند."
 
 #: build/index.js:1
 msgid "Default registration role"
@@ -1104,18 +1366,12 @@ msgid "No safe roles were provided."
 msgstr "هیچ نقش امنی ارائه نشده است."
 
 #: build/index.js:1
-msgid ""
-"The saved role is not in the current safe role list. Choose an available "
-"role to replace it."
-msgstr ""
-"نقش ذخیره‌شده در فهرست نقش‌های امن فعلی نیست. برای جایگزینی آن یک نقش موجود "
-"انتخاب کنید."
+msgid "The saved role is not in the current safe role list. Choose an available role to replace it."
+msgstr "نقش ذخیره‌شده در فهرست نقش‌های امن فعلی نیست. برای جایگزینی آن یک نقش موجود انتخاب کنید."
 
 #: build/index.js:1
-msgid ""
-"Role choices are unavailable until the server supplies safe role options."
-msgstr ""
-"تا زمانی که سرور گزینه‌های نقش امن را ارائه نکند، انتخاب نقش در دسترس نیست."
+msgid "Role choices are unavailable until the server supplies safe role options."
+msgstr "تا زمانی که سرور گزینه‌های نقش امن را ارائه نکند، انتخاب نقش در دسترس نیست."
 
 #: build/index.js:1
 msgid "Maximum failed attempts"
@@ -1166,68 +1422,68 @@ msgid "seconds"
 msgstr "ثانیه"
 
 #: build/index.js:1
-msgid "Login form appearance"
-msgstr "ظاهر فرم ورود"
+msgid "Template and branding"
+msgstr "قالب و نشان تجاری"
 
 #: build/index.js:1
-msgid "Applied to the shared frontend authentication forms."
-msgstr "این قالب در فرم‌های مشترک احراز هویت بخش کاربری اعمال می‌شود."
+msgid "Authentication template"
+msgstr "قالب احراز هویت"
 
 #: build/index.js:1
-msgid "Show logo"
-msgstr "نمایش نشان"
+msgid "Used as the site-wide default. A block or shortcode can override visibility for its own instance."
+msgstr "این مقدار به‌عنوان پیش‌فرض سراسری سایت استفاده می‌شود. بلوک یا شورت‌کد می‌تواند نمایش را برای نمونه خود تغییر دهد."
 
 #: build/index.js:1
-msgid ""
-"Choose an image from this site's WordPress Media Library. The saved value is "
-"an attachment ID, not an arbitrary URL."
-msgstr ""
-"تصویری را از کتابخانه رسانه وردپرس این سایت انتخاب کنید. مقدار ذخیره‌شده "
-"شناسه پیوست است، نه یک نشانی دلخواه."
+msgid "Show logo by default"
+msgstr "نمایش پیش‌فرض لوگو"
 
 #: build/index.js:1
-msgid "Logo image"
-msgstr "تصویر نشان"
+msgid "Choose a local Media Library image. A per-instance logo ID overrides this site-wide image."
+msgstr "یک تصویر از کتابخانه رسانه همین سایت انتخاب کنید. شناسه لوگوی هر نمونه می‌تواند این تصویر سراسری را جایگزین کند."
 
 #: build/index.js:1
-msgid "Show MeliPayamak copyright"
-msgstr "نمایش حق نشر ملی پیامک"
+msgid "Default logo image"
+msgstr "تصویر پیش‌فرض لوگو"
 
 #: build/index.js:1
-msgid "Copyright text"
-msgstr "متن حق نشر"
+msgid "Show copyright by default"
+msgstr "نمایش پیش‌فرض متن حق نشر"
 
 #: build/index.js:1
-msgid "Plain text only. HTML is not accepted."
-msgstr "فقط متن ساده مجاز است. کد HTML پذیرفته نمی‌شود."
+msgid "Default copyright text"
+msgstr "متن پیش‌فرض حق نشر"
 
 #: build/index.js:1
-msgid "Style variation"
-msgstr "گونه ظاهری"
+msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value."
+msgstr "فقط متن ساده، حداکثر ۲۵۰ نویسه. مقدار غیرخالی copyright_text در بلوک یا شورت‌کد، این مقدار را جایگزین می‌کند."
 
 #: build/index.js:1
-msgid "Standard"
-msgstr "استاندارد"
+msgid "Default colors"
+msgstr "رنگ‌های پیش‌فرض"
 
 #: build/index.js:1
-msgid "Compact"
-msgstr "فشرده"
+msgid "Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults."
+msgstr "یک رنگ هگزادسیمال سه یا شش رقمی وارد کنید. برای استفاده از رنگ قالب انتخاب‌شده، فیلد را خالی بگذارید. رنگ‌های صریح بلوک یا شورت‌کد بر این پیش‌فرض‌ها اولویت دارند."
 
 #: build/index.js:1
-msgid "Minimal"
-msgstr "ساده"
+msgid "Default layout and typography"
+msgstr "چیدمان و تایپوگرافی پیش‌فرض"
+
+#: build/index.js:1
+msgid "Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels."
+msgstr "برای استفاده از شعاع گوشه‌های قالب انتخاب‌شده، مقدار ‎-1‎ را وارد کنید؛ در غیر این صورت عددی بین ۰ تا ۴۰ پیکسل وارد کنید."
+
+#: build/index.js:1
+msgid "Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width."
+msgstr "برای استفاده از عرض قالب، مقدار ۰ را وارد کنید؛ در غیر این صورت عرضی بین ۲۸۰ تا ۱۰۰۰ پیکسل تعیین کنید. عرض نهایی در هر حال از عرض ظرف والد بیشتر نخواهد شد."
 
 #: build/index.js:1
 msgid "WooCommerce settings"
 msgstr "تنظیمات ووکامرس"
 
 #: build/index.js:1
-msgid ""
-"These preferences are stored only. No WooCommerce hooks or checkout behavior "
-"are active."
-msgstr ""
-"این ترجیحات فقط ذخیره می‌شوند. هیچ هوک یا رفتاری برای تسویه‌حساب ووکامرس فعال "
-"نیست."
+msgid "These preferences are stored only. No WooCommerce hooks or checkout behavior are active."
+msgstr "این ترجیحات فقط ذخیره می‌شوند. هیچ هوک یا رفتاری برای تسویه‌حساب ووکامرس فعال نیست."
 
 #: build/index.js:1
 msgid "Billing phone metadata compatibility"
@@ -1238,54 +1494,60 @@ msgid "Operational logging"
 msgstr "ثبت رویدادهای عملیاتی"
 
 #: build/index.js:1
-msgid ""
-"Enables local operational events with allowlisted fields only. Phone "
-"numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no "
-"remote reporting is enabled."
-msgstr ""
-"ثبت رویدادهای عملیاتی محلی را فقط با فیلدهای مجاز فعال می‌کند. شماره تلفن، "
-"رمزهای یک‌بارمصرف، گذرواژه‌ها، اطلاعات ورود، توکن‌ها و نشانی‌ها هرگز ثبت نمی‌شوند "
-"و گزارش‌دهی از راه دور فعال نخواهد شد."
+msgid "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled."
+msgstr "ثبت رویدادهای عملیاتی محلی را فقط با فیلدهای مجاز فعال می‌کند. شماره تلفن، رمزهای یک‌بارمصرف، گذرواژه‌ها، اطلاعات ورود، توکن‌ها و نشانی‌ها هرگز ثبت نمی‌شوند و گزارش‌دهی از راه دور فعال نخواهد شد."
 
 #: build/index.js:1
 msgid "Enable privacy-safe operational logs"
 msgstr "فعال‌کردن گزارش‌های عملیاتی با رعایت حریم خصوصی"
 
 #: build/index.js:1
-msgid "Test message"
-msgstr "پیام آزمایشی"
+msgid "Test OTP delivery"
+msgstr "آزمایش ارسال رمز یک‌بارمصرف"
 
 #: build/index.js:1
-msgid ""
-"Sending is unavailable until provider credentials and integration are "
-"configured and separate approval for a live message is given."
-msgstr ""
-"ارسال تا زمان پیکربندی اطلاعات ورود و یکپارچه‌سازی ارائه‌دهنده و دریافت تأیید "
-"جداگانه برای ارسال پیام واقعی در دسترس نیست."
+msgid "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control."
+msgstr "ارسال کد آزمایشی با سرویس‌دهنده پیامک ارتباط برقرار می‌کند و ممکن است هزینه پیامک داشته باشد. ابتدا تنظیمات سرویس‌دهنده را ذخیره کنید و از شماره‌ای استفاده کنید که در اختیار شماست."
 
 #: build/index.js:1
 msgid "Recipient phone number"
 msgstr "شماره تلفن گیرنده"
 
 #: build/index.js:1
-msgid "Message"
-msgstr "پیام"
+msgid "Enter an Iranian mobile number, for example 09121234567."
+msgstr "شماره موبایل ایران را وارد کنید؛ برای نمونه 09121234567."
 
 #: build/index.js:1
-msgid "Send test message"
-msgstr "ارسال پیام آزمایشی"
+msgid "Configure the Legacy WebService credentials and a valid delivery method before sending a test code."
+msgstr "پیش از ارسال کد آزمایشی، اطلاعات Legacy WebService و روش ارسال معتبر را تنظیم کنید."
+
+#: build/index.js:1
+msgid "The test code could not be sent."
+msgstr "ارسال کد آزمایشی انجام نشد."
+
+#: build/index.js:1
+msgid "The test code was accepted by the SMS provider."
+msgstr "کد آزمایشی توسط سرویس‌دهنده پیامک پذیرفته شد."
+
+#: build/index.js:1
+msgid "The test service is unavailable. Refresh the page and try again."
+msgstr "سرویس آزمایش در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+
+#: build/index.js:1
+msgid "Sending…"
+msgstr "در حال ارسال…"
+
+#: build/index.js:1
+msgid "Send test code"
+msgstr "ارسال کد آزمایشی"
 
 #: build/index.js:1
 msgid "Custom fields"
 msgstr "فیلدهای سفارشی"
 
 #: build/index.js:1
-msgid ""
-"Custom fields are rendered only in registration forms and validated by the "
-"authentication service. They never appear in login forms."
-msgstr ""
-"فیلدهای سفارشی فقط در فرم‌های ثبت‌نام نمایش داده می‌شوند و توسط سرویس احراز "
-"هویت اعتبارسنجی می‌شوند. این فیلدها در فرم ورود نمایش داده نمی‌شوند."
+msgid "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms."
+msgstr "فیلدهای سفارشی فقط در فرم‌های ثبت‌نام نمایش داده می‌شوند و توسط سرویس احراز هویت اعتبارسنجی می‌شوند. این فیلدها در فرم ورود نمایش داده نمی‌شوند."
 
 #: build/index.js:1
 msgid "Custom field"
@@ -1372,12 +1634,8 @@ msgid "After-login destination"
 msgstr "مقصد پس از ورود"
 
 #: build/index.js:1
-msgid ""
-"Only local page choices supplied by WordPress are listed. No external page "
-"destinations are accepted."
-msgstr ""
-"فقط صفحات محلی ارائه‌شده توسط وردپرس فهرست می‌شوند. مقصدهای خارجی پذیرفته "
-"نمی‌شوند."
+msgid "Only local page choices supplied by WordPress are listed. No external page destinations are accepted."
+msgstr "فقط صفحات محلی ارائه‌شده توسط وردپرس فهرست می‌شوند. مقصدهای خارجی پذیرفته نمی‌شوند."
 
 #: build/index.js:1
 msgid "Redirect page"
@@ -1392,18 +1650,12 @@ msgid "No destination"
 msgstr "بدون مقصد"
 
 #: build/index.js:1
-msgid ""
-"Local page choices are unavailable until the server supplies page options."
-msgstr ""
-"تا زمانی که سرور گزینه‌های صفحه را ارائه نکند، انتخاب صفحه محلی در دسترس نیست."
+msgid "Local page choices are unavailable until the server supplies page options."
+msgstr "تا زمانی که سرور گزینه‌های صفحه را ارائه نکند، انتخاب صفحه محلی در دسترس نیست."
 
 #: build/index.js:1
-msgid ""
-"Configuration is stored only. No OTP delivery or other runtime behavior is "
-"activated."
-msgstr ""
-"پیکربندی فقط ذخیره می‌شود. ارسال رمز یک‌بارمصرف یا هیچ رفتار اجرایی دیگری فعال "
-"نیست."
+msgid "Configuration is stored only. No OTP delivery or other runtime behavior is activated."
+msgstr "پیکربندی فقط ذخیره می‌شود. ارسال رمز یک‌بارمصرف یا هیچ رفتار اجرایی دیگری فعال نیست."
 
 #: build/index.js:1
 msgid "Reset this tab"
@@ -1426,12 +1678,8 @@ msgid "Sender line"
 msgstr "خط فرستنده"
 
 #: build/index.js:1
-msgid ""
-"Choose a sender mode when you are ready to configure a line. No provider "
-"connection is attempted."
-msgstr ""
-"هر زمان آماده پیکربندی خط بودید، حالت فرستنده را انتخاب کنید. هیچ اتصالی به "
-"ارائه‌دهنده برقرار نمی‌شود."
+msgid "Choose a sender mode when you are ready to configure a line. No provider connection is attempted."
+msgstr "هر زمان آماده پیکربندی خط بودید، حالت فرستنده را انتخاب کنید. هیچ اتصالی به ارائه‌دهنده برقرار نمی‌شود."
 
 #: build/index.js:1
 msgid "Saving settings…"
@@ -1490,6 +1738,22 @@ msgid "Enter a whole number within the allowed range."
 msgstr "یک عدد صحیح در محدوده مجاز وارد کنید."
 
 #: build/index.js:1
+msgid "Enter the approved pattern body ID."
+msgstr "شناسه بدنه الگوی تأییدشده را وارد کنید."
+
+#: build/index.js:1
+msgid "Pattern text variables cannot contain semicolons."
+msgstr "مقادیر متنی متغیرهای الگو نباید شامل نقطه‌ویرگول باشند."
+
+#: build/index.js:1
+msgid "Use a root-relative path without a domain or URL scheme."
+msgstr "از مسیر نسبی ریشه بدون دامنه یا طرح نشانی استفاده کنید."
+
+#: build/index.js:1
+msgid "Pattern text variables cannot be empty."
+msgstr "متغیرهای متنی الگو نمی‌توانند خالی باشند."
+
+#: build/index.js:1
 msgid "Administrator cannot be used as the automatic registration role."
 msgstr "نقش مدیر نمی‌تواند به‌عنوان نقش خودکار ثبت‌نام انتخاب شود."
 
@@ -1510,12 +1774,8 @@ msgid "Each custom field key must be unique."
 msgstr "کلید هر فیلد سفارشی باید یکتا باشد."
 
 #: build/index.js:1
-msgid ""
-"Use a unique key starting with a lowercase letter and containing only "
-"lowercase letters, numbers, and underscores."
-msgstr ""
-"کلیدی یکتا وارد کنید که با حرف کوچک آغاز شود و فقط شامل حروف کوچک، عدد و "
-"زیرخط باشد."
+msgid "Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores."
+msgstr "کلیدی یکتا وارد کنید که با حرف کوچک آغاز شود و فقط شامل حروف کوچک، عدد و زیرخط باشد."
 
 #: build/index.js:1
 msgid "A select field can have no more than 50 choices."
@@ -1534,19 +1794,12 @@ msgid "The settings could not be saved. Try again."
 msgstr "تنظیمات ذخیره نشدند. دوباره تلاش کنید."
 
 #: build/index.js:1
-msgid ""
-"The server returned an invalid settings response. Your draft is still "
-"available."
-msgstr ""
-"پاسخ تنظیمات دریافتی از سرور معتبر نیست. پیش‌نویس شما همچنان در دسترس است."
+msgid "The server returned an invalid settings response. Your draft is still available."
+msgstr "پاسخ تنظیمات دریافتی از سرور معتبر نیست. پیش‌نویس شما همچنان در دسترس است."
 
 #: build/index.js:1
-msgid ""
-"The settings could not be saved because the request failed. Your draft is "
-"still available."
-msgstr ""
-"به‌دلیل ناموفق‌بودن درخواست، تنظیمات ذخیره نشدند. پیش‌نویس شما همچنان در دسترس "
-"است."
+msgid "The settings could not be saved because the request failed. Your draft is still available."
+msgstr "به‌دلیل ناموفق‌بودن درخواست، تنظیمات ذخیره نشدند. پیش‌نویس شما همچنان در دسترس است."
 
 #: build/index.js:1
 msgid "Back to sections"
@@ -1557,36 +1810,20 @@ msgid "OTP settings"
 msgstr "تنظیمات رمز یک‌بارمصرف"
 
 #: build/index.js:1
-msgid ""
-"Manage stored configuration. These settings do not activate OTP delivery or "
-"other runtime behavior."
-msgstr ""
-"پیکربندی ذخیره‌شده را مدیریت کنید. این تنظیمات ارسال رمز یک‌بارمصرف یا رفتار "
-"اجرایی دیگری را فعال نمی‌کنند."
+msgid "Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior."
+msgstr "پیکربندی ذخیره‌شده را مدیریت کنید. این تنظیمات ارسال رمز یک‌بارمصرف یا رفتار اجرایی دیگری را فعال نمی‌کنند."
 
 #: build/index.js:1
-msgid ""
-"Settings could not be loaded because the admin bootstrap is unavailable or "
-"invalid. Contact a site administrator."
-msgstr ""
-"تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. "
-"با مدیر سایت تماس بگیرید."
+msgid "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator."
+msgstr "تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. با مدیر سایت تماس بگیرید."
 
 #: build/index.js:1
-msgid ""
-"Clear this credential profile? The change will remain unsaved until you "
-"choose Save settings."
-msgstr ""
-"اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را "
-"انتخاب نکنید ذخیره نمی‌شود."
+msgid "Clear this credential profile? The change will remain unsaved until you choose Save settings."
+msgstr "اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
 
 #: build/index.js:1
-msgid ""
-"Reset all settings to plugin defaults? Your changes will remain unsaved "
-"until you choose Save settings."
-msgstr ""
-"همه تنظیمات به مقادیر پیش‌فرض افزونه بازنشانی شوند؟ تغییرات تا زمان انتخاب "
-"«ذخیره تنظیمات» ذخیره نخواهند شد."
+msgid "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings."
+msgstr "همه تنظیمات به مقادیر پیش‌فرض افزونه بازنشانی شوند؟ تغییرات تا زمان انتخاب «ذخیره تنظیمات» ذخیره نخواهند شد."
 
 #: blocks/authentication/block.json
 msgctxt "block title"
@@ -1597,75 +1834,3 @@ msgstr "ورود و ثبت‌نام ملی پیامک"
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Template and branding"
-msgstr "قالب و نشان تجاری"
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Show logo by default"
-msgstr "نمایش پیش‌فرض لوگو"
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Used as the site-wide default. A block or shortcode can override visibility for its own instance."
-msgstr "این مقدار به‌عنوان پیش‌فرض سراسری سایت استفاده می‌شود. بلوک یا شورت‌کد می‌تواند نمایش را برای نمونه خود تغییر دهد."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Choose a local Media Library image. A per-instance logo ID overrides this site-wide image."
-msgstr "یک تصویر از کتابخانه رسانه همین سایت انتخاب کنید. شناسه لوگوی هر نمونه می‌تواند این تصویر سراسری را جایگزین کند."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Default logo image"
-msgstr "تصویر پیش‌فرض لوگو"
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Show copyright by default"
-msgstr "نمایش پیش‌فرض متن حق نشر"
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Default copyright text"
-msgstr "متن پیش‌فرض حق نشر"
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value."
-msgstr "فقط متن ساده، حداکثر ۲۵۰ نویسه. مقدار غیرخالی copyright_text در بلوک یا شورت‌کد، این مقدار را جایگزین می‌کند."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Default colors"
-msgstr "رنگ‌های پیش‌فرض"
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults."
-msgstr "یک رنگ هگزادسیمال سه یا شش رقمی وارد کنید. برای استفاده از رنگ قالب انتخاب‌شده، فیلد را خالی بگذارید. رنگ‌های صریح بلوک یا شورت‌کد بر این پیش‌فرض‌ها اولویت دارند."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Default layout and typography"
-msgstr "چیدمان و تایپوگرافی پیش‌فرض"
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels."
-msgstr "برای استفاده از شعاع گوشه‌های قالب انتخاب‌شده، مقدار ‎-1‎ را وارد کنید؛ در غیر این صورت عددی بین ۰ تا ۴۰ پیکسل وارد کنید."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width."
-msgstr "برای استفاده از عرض قالب، مقدار ۰ را وارد کنید؛ در غیر این صورت عرضی بین ۲۸۰ تا ۱۰۰۰ پیکسل تعیین کنید. عرض نهایی در هر حال از عرض ظرف والد بیشتر نخواهد شد."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Enter an empty value or a valid three- or six-digit hexadecimal color."
-msgstr "یک رنگ هگزادسیمال معتبر سه یا شش رقمی وارد کنید یا مقدار را خالی بگذارید."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "This value must be an integer."
-msgstr "این مقدار باید عدد صحیح باشد."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "This value is outside the supported presentation range."
-msgstr "این مقدار خارج از بازه مجاز تنظیمات ظاهری است."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Choose left, center, or right alignment."
-msgstr "تراز فرم را از میان چپ، وسط یا راست انتخاب کنید."
-
-#: src/admin/components/SectionPanels.tsx includes/Admin/Settings.php
-msgid "Choose an allowed legacy form style."
-msgstr "یک سبک قدیمی فرم مجاز انتخاب کنید."

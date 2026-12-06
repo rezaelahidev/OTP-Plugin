@@ -128,7 +128,7 @@ final class AuthenticationService {
 		}
 
 		$length  = (int) $settings['otp']['length'];
-		$code    = str_pad( (string) random_int( 0, ( 10 ** $length ) - 1 ), $length, '0', STR_PAD_LEFT );
+		$code    = (string) random_int( 10 ** ( $length - 1 ), ( 10 ** $length ) - 1 );
 		$id      = bin2hex( random_bytes( 32 ) );
 		$now     = time();
 		$expires = (int) $settings['otp']['expiry_seconds'];
@@ -145,6 +145,7 @@ final class AuthenticationService {
 				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
 				'consumed_at'  => null,
 				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+				'provider_receipt_id' => null,
 			)
 		);
 
@@ -160,20 +161,39 @@ final class AuthenticationService {
 		}
 
 		try {
-			$sent = $this->delivery->deliver( $phone_e164, $code );
-		} catch ( \Throwable $exception ) {
-			$sent = new WP_Error( 'otp_delivery_failed', 'The OTP transport failed.' );
+			$delivery_user_id = ! is_wp_error( $identity ) && is_object( $identity ) && isset( $identity->user_id ) ? (int) $identity->user_id : null;
+			$sent = $this->delivery->deliver( $phone_e164, $code, false, $delivery_user_id );
+		} catch ( Throwable $exception ) {
+			$sent = OtpDeliveryResult::indeterminate( 'transport_exception' );
 		}
-		if ( is_wp_error( $sent ) || true !== $sent ) {
+		if ( is_wp_error( $sent ) ) {
+			$sent = OtpDeliveryResult::rejected( $sent->get_error_code() );
+		}
+
+		if ( ! $sent instanceof OtpDeliveryResult || ! $sent->is_accepted() ) {
+			$reason = $sent instanceof OtpDeliveryResult && $sent->is_indeterminate()
+				? 'delivery_indeterminate'
+				: 'delivery_rejected';
 			$this->logger->log(
 				'authentication.delivery_failed',
 				array(
 					'component' => 'otp',
-					'reason'    => 'transport_unavailable',
+					'reason'    => $reason,
 				)
 			);
 			$this->challenges->delete( $id );
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+		}
+
+		$receipt_id = $sent->receipt_id();
+		if ( null !== $receipt_id && ! $this->challenges->set_provider_receipt_id( $id, $receipt_id ) ) {
+			$this->logger->log(
+				'authentication.delivery_metadata_failed',
+				array(
+					'component' => 'otp',
+					'reason'    => 'receipt_persistence_failed',
+				)
+			);
 		}
 
 		return array(

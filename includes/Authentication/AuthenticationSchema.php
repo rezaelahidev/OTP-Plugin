@@ -14,7 +14,7 @@ namespace Melipayamak\Otp\Authentication;
  */
 final class AuthenticationSchema {
 
-	public const VERSION      = '1.0.0';
+	public const VERSION      = '1.1.0';
 	public const OPTION_NAME  = 'melipayamak_otp_authentication_schema_version';
 	public const TABLE_SUFFIX = 'melipayamak_otp_challenges';
 
@@ -61,6 +61,7 @@ final class AuthenticationSchema {
 			resend_after datetime NOT NULL,
 			consumed_at datetime DEFAULT NULL,
 			created_at datetime NOT NULL,
+			provider_receipt_id varchar(255) DEFAULT NULL,
 			PRIMARY KEY  (id),
 			KEY phone_created (phone_hash, created_at),
 			KEY ip_created (ip_hash, created_at),
@@ -109,7 +110,7 @@ final class AuthenticationSchema {
 		}
 
 		$required = array_fill_keys(
-			array( 'id', 'phone_hash', 'code_hash', 'purpose', 'ip_hash', 'attempts', 'expires_at', 'resend_after', 'consumed_at', 'created_at' ),
+			array( 'id', 'phone_hash', 'code_hash', 'purpose', 'ip_hash', 'attempts', 'expires_at', 'resend_after', 'consumed_at', 'created_at', 'provider_receipt_id' ),
 			false
 		);
 

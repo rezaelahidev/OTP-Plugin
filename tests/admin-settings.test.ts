@@ -2,7 +2,12 @@ jest.mock( '@wordpress/i18n', () => ( {
 	__: ( message: string ) => message,
 } ) );
 
-import { cloneSettings, DEFAULT_SETTINGS } from '../src/admin/settings';
+import {
+	cloneSettings,
+	DEFAULT_SETTINGS,
+	isOtpSettings,
+	validateSettings,
+} from '../src/admin/settings';
 import {
 	createSettingsState,
 	hasCredentialChanges,
@@ -33,6 +38,94 @@ describe( 'OTP admin settings draft state', () => {
 		} );
 		expect( isSettingsDirty( restored ) ).toBe( false );
 		expect( isSaveDisabled( restored ) ).toBe( true );
+	} );
+
+	it( 'deep-clones and validates provider delivery settings', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.provider.delivery_method = 'pattern';
+		settings.provider.pattern_body_id = 12345;
+		settings.provider.pattern_variables = [
+			{ parts: [ { type: 'text', value: 'Store' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
+		];
+
+		const clone = cloneSettings( settings );
+		clone.provider.pattern_variables[ 0 ].parts[ 0 ].value = 'Changed';
+		expect( settings.provider.pattern_variables[ 0 ].parts[ 0 ].value ).toBe(
+			'Store'
+		);
+		expect( isOtpSettings( settings ) ).toBe( true );
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.provider.pattern_variables = [
+			{ parts: [ { type: 'text', value: 'Missing OTP placeholder' } ] },
+		];
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables',
+		] );
+
+		settings.provider.pattern_variables = [
+			{ parts: [ { type: 'text', value: 'Store;reference' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
+		];
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.0.parts.0.value',
+		] );
+	} );
+
+	it( 'accepts repeated dynamic WordPress variables and configured custom fields', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.advanced.custom_fields = [
+			{
+				label: 'Customer code',
+				key: 'customer_code',
+				type: 'text',
+				required: false,
+				options: [],
+			},
+		];
+		settings.provider.pattern_variables = [
+			{ parts: [ { type: 'user_login', value: '' } ] },
+			{ parts: [ { type: 'user_login', value: '' } ] },
+			{ parts: [ { type: 'user_custom_field', value: 'customer_code' } ] },
+			{ parts: [ { type: 'site_name', value: '' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
+		];
+
+		expect( isOtpSettings( settings ) ).toBe( true );
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.provider.pattern_variables[ 2 ].parts[ 0 ].value = 'unregistered_meta_key';
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.2.parts.0.value',
+		] );
+	} );
+
+	it( 'validates relative links only when the text-part link toggle is enabled', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.provider.pattern_variables = [
+			{
+				parts: [
+					{
+						type: 'text',
+						value: '/account/?tab=profile',
+						is_link: true,
+					},
+				],
+			},
+			{ parts: [ { type: 'otp', value: '' } ] },
+		];
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.provider.pattern_variables[ 0 ].parts[ 0 ].value =
+			'https://example.com/account';
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.0.parts.0.value',
+		] );
+
+		settings.provider.pattern_variables[ 0 ].parts[ 0 ].is_link = false;
+		expect( validateSettings( settings ) ).toEqual( {} );
 	} );
 
 	it( 'resets the current tab to defaults without changing persisted settings', () => {

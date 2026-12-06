@@ -1,6 +1,6 @@
 <?php
 /**
- * Owns persisted OTP administration settings and their REST boundary.
+ * Owns persisted OTP settings, credential redaction, validation, and REST boundary.
  *
  * @package MelipayamakOTP
  */
@@ -293,6 +293,14 @@ final class Settings {
 				'fallback_bale_enabled'  => false,
 				'fallback_voice_enabled' => false,
 			),
+			'provider'       => array(
+				'delivery_method'   => 'unconfigured',
+				'pattern_body_id'   => 0,
+				'pattern_variant'   => 'base_number2',
+				'pattern_variables' => array(
+					array( 'parts' => array( array( 'type' => 'otp', 'value' => '', 'is_link' => false ) ) ),
+				),
+			),
 			'otp'            => array(
 				'length'               => 6,
 				'expiry_seconds'       => 300,
@@ -354,7 +362,7 @@ final class Settings {
 	private function validate_settings( array $settings ) {
 		$error = $this->require_keys(
 			$settings,
-			array( 'schema_version', 'general', 'login_register', 'otp', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
+			array( 'schema_version', 'general', 'login_register', 'otp', 'provider', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
 			'settings'
 		);
 
@@ -406,6 +414,12 @@ final class Settings {
 
 		if ( is_wp_error( $otp ) ) {
 			return $otp;
+		}
+
+		$available_custom_fields = isset( $settings['advanced']['custom_fields'] ) && is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
+		$provider = $this->validate_provider_settings( $settings['provider'], $available_custom_fields );
+		if ( is_wp_error( $provider ) ) {
+			return $provider;
 		}
 
 		$styles = $this->validate_group(
@@ -591,6 +605,10 @@ final class Settings {
 			return $otp['sender_line'];
 		}
 
+		if ( 'direct_otp' === $provider['delivery_method'] && '' === trim( $otp['sender_line'] ) ) {
+			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for direct OTP delivery.', 'melipayamak-otp' ) );
+		}
+
 		if ( ! $this->is_list( $otp['smart_backup_lines'] ) || 3 !== count( $otp['smart_backup_lines'] ) ) {
 			return $this->invalid_setting( 'otp.smart_backup_lines', __( 'Provide exactly three backup line values.', 'melipayamak-otp' ) );
 		}
@@ -702,6 +720,7 @@ final class Settings {
 				'sender_line'          => $otp['sender_line'],
 				'smart_backup_lines'   => $otp['smart_backup_lines'],
 			),
+			'provider'       => $provider,
 			'styles'         => array(
 				'logo_enabled'       => $styles['logo_enabled'],
 				'logo_attachment_id' => $styles['logo_attachment_id'],
@@ -742,6 +761,123 @@ final class Settings {
 					'auth_token_configured' => $console_status['auth_token_configured'],
 				),
 			),
+		);
+	}
+
+	/**
+	 * Validates the MeliPayamak delivery mode and approved-pattern configuration.
+	 *
+	 * @param mixed $settings Submitted provider settings.
+	 * @return array|WP_Error Normalized provider settings or a field error.
+	 */
+	private function validate_provider_settings( $settings, array $available_custom_fields = array() ) {
+		$provider = $this->validate_group(
+			$settings,
+			array( 'delivery_method', 'pattern_body_id', 'pattern_variant', 'pattern_variables' ),
+			'provider'
+		);
+		if ( is_wp_error( $provider ) ) {
+			return $provider;
+		}
+
+		if ( ! is_string( $provider['delivery_method'] ) || ! in_array( $provider['delivery_method'], array( 'unconfigured', 'direct_otp', 'pattern' ), true ) ) {
+			return $this->invalid_setting( 'provider.delivery_method', __( 'Choose a supported OTP delivery method.', 'melipayamak-otp' ) );
+		}
+
+		if ( ! is_int( $provider['pattern_body_id'] ) || $provider['pattern_body_id'] < 0 || $provider['pattern_body_id'] > 2147483647 ) {
+			return $this->invalid_setting( 'provider.pattern_body_id', __( 'Pattern body ID must be a positive integer.', 'melipayamak-otp' ) );
+		}
+
+		// Keep the legacy field in the settings schema for backward compatibility.
+		// Runtime delivery always uses the standardized semicolon-delimited REST operation.
+
+		$variables = $provider['pattern_variables'];
+		if ( ! is_array( $variables ) || ! $this->is_list( $variables ) || count( $variables ) < 1 || count( $variables ) > 10 ) {
+			return $this->invalid_setting( 'provider.pattern_variables', __( 'Provide between one and ten ordered pattern variables.', 'melipayamak-otp' ) );
+		}
+
+		$normalized_variables = array();
+		$otp_count = 0;
+		$allowed_types = array(
+			'otp', 'text', 'user_login', 'user_display_name', 'user_first_name',
+			'user_last_name', 'user_nickname', 'user_role', 'user_custom_field',
+			'user_billing_first_name', 'user_billing_last_name', 'user_billing_company',
+			'site_name', 'site_description',
+		);
+		foreach ( $variables as $index => $variable ) {
+			$field = 'provider.pattern_variables.' . $index;
+			if ( ! is_array( $variable ) ) {
+				return $this->invalid_setting( $field, __( 'Each pattern argument must be an object.', 'melipayamak-otp' ) );
+			}
+			// Normalize legacy flat entries as a single-part argument.
+			if ( isset( $variable['type'], $variable['value'] ) && ! isset( $variable['parts'] ) ) {
+				$variable = array( 'parts' => array( $variable ) );
+			}
+			if ( ! isset( $variable['parts'] ) || ! is_array( $variable['parts'] ) || ! $this->is_list( $variable['parts'] ) ||
+				count( $variable['parts'] ) < 1 || count( $variable['parts'] ) > 10 ) {
+				return $this->invalid_setting( $field . '.parts', __( 'Each pattern argument must contain between one and ten ordered parts.', 'melipayamak-otp' ) );
+			}
+			$normalized_parts = array();
+			foreach ( $variable['parts'] as $part_index => $part ) {
+				$part_field = $field . '.parts.' . $part_index;
+				if ( ! is_array( $part ) || ! isset( $part['type'], $part['value'] ) ||
+					! is_string( $part['type'] ) || ! is_string( $part['value'] ) ||
+					! in_array( $part['type'], $allowed_types, true ) ) {
+					return $this->invalid_setting( $part_field, __( 'Choose a supported pattern variable type and provide a string value.', 'melipayamak-otp' ) );
+				}
+				$is_link = isset( $part['is_link'] ) ? $part['is_link'] : false;
+				if ( ! is_bool( $is_link ) || ( 'text' !== $part['type'] && $is_link ) ) {
+					return $this->invalid_setting( $part_field . '.is_link', __( 'Only fixed text parts can be marked as relative links.', 'melipayamak-otp' ) );
+				}
+				$type = $part['type'];
+				$value = $part['value'];
+				if ( 'otp' === $type ) {
+					++$otp_count;
+					if ( '' !== $value ) {
+						return $this->invalid_setting( $part_field . '.value', __( 'The OTP placeholder value must remain empty.', 'melipayamak-otp' ) );
+					}
+				} elseif ( 'text' === $type ) {
+					$value = $this->bounded_text( $value, $part_field . '.value', 100 );
+					if ( is_wp_error( $value ) || '' === trim( $value ) || false !== strpos( $value, ';' ) ) {
+						return is_wp_error( $value ) ? $value : $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
+					}
+					if ( $is_link && ( '/' !== $value && ( ! str_starts_with( $value, '/' ) || str_starts_with( $value, '//' ) ) ) ) {
+						return $this->invalid_setting( $part_field . '.value', __( 'Relative links must start with one slash and cannot contain a domain or URL scheme.', 'melipayamak-otp' ) );
+					}
+					if ( $is_link && ( str_contains( $value, '\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) ) {
+						return $this->invalid_setting( $part_field . '.value', __( 'Relative links cannot contain whitespace, control characters, or URL schemes.', 'melipayamak-otp' ) );
+					}
+			} elseif ( 'user_custom_field' === $type ) {
+					$value = $this->bounded_text( $value, $part_field . '.value', 50 );
+					$available_keys = array();
+					foreach ( $available_custom_fields as $custom_field ) {
+						if ( is_array( $custom_field ) && isset( $custom_field['key'] ) && is_string( $custom_field['key'] ) ) {
+							$available_keys[] = $custom_field['key'];
+						}
+					}
+					if ( is_wp_error( $value ) || ! in_array( $value, $available_keys, true ) ) {
+						return $this->invalid_setting( $part_field . '.value', __( 'Choose an available registration custom field.', 'melipayamak-otp' ) );
+					}
+				} elseif ( '' !== $value ) {
+					return $this->invalid_setting( $part_field . '.value', __( 'Dynamic pattern variables do not accept a custom value.', 'melipayamak-otp' ) );
+				}
+				$normalized_parts[] = array( 'type' => $type, 'value' => $value, 'is_link' => $is_link );
+			}
+			$normalized_variables[] = array( 'parts' => $normalized_parts );
+		}
+
+		if ( $otp_count < 1 ) {
+			return $this->invalid_setting( 'provider.pattern_variables', __( 'An approved pattern must contain at least one OTP placeholder.', 'melipayamak-otp' ) );
+		}
+		if ( 'pattern' === $provider['delivery_method'] && $provider['pattern_body_id'] < 1 ) {
+			return $this->invalid_setting( 'provider.pattern_body_id', __( 'Enter the approved pattern body ID before selecting pattern delivery.', 'melipayamak-otp' ) );
+		}
+
+		return array(
+			'delivery_method'   => $provider['delivery_method'],
+			'pattern_body_id'   => $provider['pattern_body_id'],
+			'pattern_variant'   => 'base_number2',
+			'pattern_variables' => $normalized_variables,
 		);
 	}
 
@@ -976,7 +1112,7 @@ final class Settings {
 		$public = self::defaults();
 		foreach ( $public as $key => $default_value ) {
 			if ( 'credentials' !== $key && array_key_exists( $key, $settings ) ) {
-				if ( in_array( $key, array( 'login_register', 'styles' ), true ) && is_array( $settings[ $key ] ) ) {
+				if ( in_array( $key, array( 'login_register', 'styles', 'provider' ), true ) && is_array( $settings[ $key ] ) ) {
 					$public[ $key ] = array_merge( $default_value, $settings[ $key ] );
 					if ( 'login_register' === $key && empty( $public[ $key ]['template_id'] ) ) {
 						$public[ $key ]['template_id'] = 'basic';
@@ -985,6 +1121,23 @@ final class Settings {
 					$public[ $key ] = $settings[ $key ];
 				}
 			}
+		}
+
+		// Present legacy flat variables to the current admin as one-part arguments.
+		if ( isset( $public['provider']['pattern_variables'] ) && is_array( $public['provider']['pattern_variables'] ) ) {
+			$normalized = array();
+			foreach ( $public['provider']['pattern_variables'] as $argument ) {
+				if ( is_array( $argument ) && isset( $argument['type'], $argument['value'] ) && ! isset( $argument['parts'] ) ) {
+					$normalized[] = array( 'parts' => array( array(
+						'type' => $argument['type'],
+						'value' => $argument['value'],
+						'is_link' => false,
+					) ) );
+				} elseif ( is_array( $argument ) && isset( $argument['parts'] ) && is_array( $argument['parts'] ) ) {
+					$normalized[] = $argument;
+				}
+			}
+			$public['provider']['pattern_variables'] = $normalized;
 		}
 
 		$credentials = isset( $settings['credentials'] ) && is_array( $settings['credentials'] )

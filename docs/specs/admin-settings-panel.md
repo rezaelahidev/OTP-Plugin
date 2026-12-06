@@ -1,5 +1,8 @@
 # OTP Admin Settings Panel — Requirements Specification
 
+> **Scope history:** Sections 1–8 record the original settings-only approval and its exclusions at that point in the project. The later MeliPayamak provider runtime extension supersedes the earlier statements that OTP delivery, provider API calls, and the Test tab send action are inactive. The current behavior and security contract are defined in [MeliPayamak provider runtime](./melipayamak-provider-runtime.md) and the runtime extension at the end of this document.
+
+
 ## Document control
 
 - Specification ID: `otp-admin-settings-panel`
@@ -258,3 +261,24 @@ Only dependency-ready work with disjoint ownership may proceed in parallel. No C
 - After specification approval, present the technical plan and obtain approval for source/config writes, dependencies, and any commands. The user has authorized creating local branch `feat/otp-admin-settings` from the updated local `main`; no commit, push, PR, or remote write is authorized.
 - User explicitly requested not to run tests locally. The implementation may add focused tests to be run by the approved GitHub Actions workflow; do not execute test commands in the local environment.
 - No build, linters, or CI run has yet been performed for this feature.
+
+
+## Runtime extension: MeliPayamak provider
+
+This document records the original settings-only scope. The later provider integration extends that scope without changing the existing settings persistence or credential-redaction contract. The provider runtime behavior is specified in [MeliPayamak provider runtime](./melipayamak-provider-runtime.md).
+
+- The Test tab now sends a generated verification code only after an administrator enters a recipient and explicitly clicks the send action. The action is capability- and nonce-protected, rate-limited, and may incur provider charges.
+- The Test tab does not accept arbitrary message text. Direct OTP uses the provider's fixed message; pattern mode uses the approved pattern body and ordered variables.
+- The provider selector offers Direct OTP and Approved pattern. Pattern delivery uses the HTTPS REST `BaseServiceNumber` operation with the single M14 semicolon-delimited ordered `text` serialization contract; the method-variant selector is not exposed. Each ordered pattern row has a variable-type selector for OTP, fixed text, allowlisted WordPress user fields, OTP-Plugin registration custom fields, WooCommerce billing fields, and WordPress site fields. Repeated variable types, including generated OTP, are allowed; at least one generated OTP placeholder is required. Dynamic values are resolved server-side from the verified WordPress user and current site context, never from browser-submitted data.
+- When a valid Legacy WebService configuration is saved, the existing authentication service sends login/registration OTP challenges through the configured provider gateway. The authentication service remains the owner of challenge policy and lifecycle.
+
+
+## M14 pattern argument editor extension
+
+The approved-pattern editor models each provider argument as an ordered group containing one or more parts. Administrators can add, remove, and reorder arguments and their parts independently. Parts concatenate directly without automatic spaces or separators; the outer argument groups remain the semicolon-delimited values sent to the provider. The editor keeps the OTP type available for every part, and every OTP part receives the same generated challenge code.
+
+The selectable variable types are limited to: `otp`, `text`, `user_login`, `user_display_name`, `user_first_name`, `user_last_name`, `user_nickname`, `user_role`, `user_custom_field`, `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `site_name`, and `site_description`. Types outside this list are rejected by the server.
+
+Only fixed-text parts expose the **Treat this text as a relative link** toggle. When enabled, the value must be a root-relative path beginning with one slash; absolute URLs, protocol-relative URLs, hostnames/domain paths, whitespace, control characters, and semicolons are rejected. The restriction does not apply to ordinary text parts. Every completed argument is capped at 100 bytes after concatenation.
+
+Legacy flat `{ type, value }` settings are normalized as one-part arguments when loaded, preserving existing saved configurations without introducing a database table or schema-version migration.

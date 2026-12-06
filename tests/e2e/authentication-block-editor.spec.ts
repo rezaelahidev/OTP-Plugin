@@ -65,32 +65,60 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		baseUrl
 	);
 	const response = await page.goto( editorUrl.href );
+	await expect( page ).toHaveURL( /\/wp-admin\/post\.php/ );
 	expect(
 		response?.ok(),
 		`Block editor request failed: ${ response?.status() ?? 'no response' }`
 	).toBeTruthy();
 
-	await expect( page.locator( '.edit-post-layout' ) ).toBeVisible();
+	// Gutenberg can render the block canvas in an iframe or directly in the
+	// editor document, depending on the installed WordPress version.
+	const blockSelector =
+		'[data-type="melipayamak-otp/authentication"]';
+	const getEditorBlocks = async () => {
+		for ( const frame of page.frames() ) {
+			const frameBlocks = frame.locator( blockSelector );
+			if ( ( await frameBlocks.count() ) === 2 ) {
+				return frameBlocks;
+			}
+		}
+
+		return page.locator( blockSelector );
+	};
+
+	const getMaxEditorBlockCount = async () => {
+		const frameCounts = await Promise.all(
+			page.frames().map( ( frame ) =>
+				frame.locator( blockSelector ).count()
+			)
+		);
+		frameCounts.push( await page.locator( blockSelector ).count() );
+
+		return Math.max( ...frameCounts );
+	};
 
 	// A fresh wp-env install can show Gutenberg's first-run welcome guide.
-	// Dismiss it before interacting with the canvas so its modal overlay
-	// cannot intercept the block-selection pointer events.
+	// Dismiss it before waiting for or interacting with the editor canvas.
 	const welcomeGuideOverlay = page.locator( '.components-modal__screen-overlay' );
+	await expect
+		.poll(
+			async () =>
+				( await welcomeGuideOverlay.isVisible().catch( () => false ) ) ||
+				( await getMaxEditorBlockCount() ) === 2,
+			{ timeout: 15000 }
+		)
+		.toBe( true );
+
 	if ( await welcomeGuideOverlay.isVisible().catch( () => false ) ) {
 		await page.keyboard.press( 'Escape' );
 		await expect( welcomeGuideOverlay ).toBeHidden();
 	}
 
-	// Gutenberg renders the block canvas in a child iframe. Its name and URL
-	// are not stable across WordPress versions, so identify it by frame ownership.
-	const editorFrame = page.frames().find(
-		( frame ) => frame.parentFrame() === page.mainFrame()
-	);
-	expect( editorFrame, 'Gutenberg block editor canvas iframe was not found.' ).toBeDefined();
+	await expect
+		.poll( getMaxEditorBlockCount, { timeout: 15000 } )
+		.toBe( 2 );
 
-	const blocks = editorFrame!.locator(
-		'[data-type="melipayamak-otp/authentication"]'
-	);
+	const blocks = await getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
 	const firstBlock = blocks.nth( 0 );
