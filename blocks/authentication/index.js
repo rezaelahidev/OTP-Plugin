@@ -95,28 +95,70 @@
 					d: 'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z',
 				},
 			},
-			{ tag: 'circle', attributes: { cx: 13.5, cy: 6.5, r: 0.5, fill: 'currentColor' } },
-			{ tag: 'circle', attributes: { cx: 17.5, cy: 10.5, r: 0.5, fill: 'currentColor' } },
-			{ tag: 'circle', attributes: { cx: 6.5, cy: 12.5, r: 0.5, fill: 'currentColor' } },
-			{ tag: 'circle', attributes: { cx: 8.5, cy: 7.5, r: 0.5, fill: 'currentColor' } },
+			{
+				tag: 'circle',
+				attributes: { cx: 13.5, cy: 6.5, r: 0.5, fill: 'currentColor' },
+			},
+			{
+				tag: 'circle',
+				attributes: {
+					cx: 17.5,
+					cy: 10.5,
+					r: 0.5,
+					fill: 'currentColor',
+				},
+			},
+			{
+				tag: 'circle',
+				attributes: { cx: 6.5, cy: 12.5, r: 0.5, fill: 'currentColor' },
+			},
+			{
+				tag: 'circle',
+				attributes: { cx: 8.5, cy: 7.5, r: 0.5, fill: 'currentColor' },
+			},
 		],
 		'layout-dashboard': [
-			{ tag: 'rect', attributes: { width: 7, height: 9, x: 3, y: 3, rx: 1 } },
-			{ tag: 'rect', attributes: { width: 7, height: 5, x: 14, y: 3, rx: 1 } },
-			{ tag: 'rect', attributes: { width: 7, height: 9, x: 14, y: 12, rx: 1 } },
-			{ tag: 'rect', attributes: { width: 7, height: 5, x: 3, y: 16, rx: 1 } },
+			{
+				tag: 'rect',
+				attributes: { width: 7, height: 9, x: 3, y: 3, rx: 1 },
+			},
+			{
+				tag: 'rect',
+				attributes: { width: 7, height: 5, x: 14, y: 3, rx: 1 },
+			},
+			{
+				tag: 'rect',
+				attributes: { width: 7, height: 9, x: 14, y: 12, rx: 1 },
+			},
+			{
+				tag: 'rect',
+				attributes: { width: 7, height: 5, x: 3, y: 16, rx: 1 },
+			},
 		],
 		type: [
 			{ tag: 'path', attributes: { d: 'M12 4v16' } },
-			{ tag: 'path', attributes: { d: 'M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2' } },
+			{
+				tag: 'path',
+				attributes: { d: 'M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2' },
+			},
 			{ tag: 'path', attributes: { d: 'M9 20h6' } },
 		],
 		'undo-2': [
 			{ tag: 'path', attributes: { d: 'M9 14 4 9l5-5' } },
-			{ tag: 'path', attributes: { d: 'M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11' } },
+			{
+				tag: 'path',
+				attributes: {
+					d: 'M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11',
+				},
+			},
 		],
 		'rotate-ccw': [
-			{ tag: 'path', attributes: { d: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8' } },
+			{
+				tag: 'path',
+				attributes: {
+					d: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8',
+				},
+			},
 			{ tag: 'path', attributes: { d: 'M3 3v5h5' } },
 		],
 	};
