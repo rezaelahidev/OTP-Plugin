@@ -1090,7 +1090,9 @@ export function SectionPanels( {
 																>
 																	<AdminIcon
 																		name="trash"
-																		size={ 14 }
+																		size={
+																			14
+																		}
 																	/>
 																	{ __(
 																		'Remove part',
@@ -1114,10 +1116,7 @@ export function SectionPanels( {
 													addPatternPart( index )
 												}
 											>
-												<AdminIcon
-													name="plus"
-													size={ 14 }
-												/>
+												<AdminIcon name="plus" size={ 14 } />
 												{ __(
 													'Add part to this argument',
 													'melipayamak-otp'
@@ -1177,7 +1176,9 @@ export function SectionPanels( {
 											>
 												<AdminIcon
 													name="trash"
-													size={ 14 }
+													size={
+														14
+													}
 												/>
 												{ __(
 													'Remove argument',
@@ -2115,7 +2116,9 @@ export function SectionPanels( {
 												>
 													<AdminIcon
 														name="trash"
-														size={ 14 }
+														size={
+															14
+														}
 													/>
 													{ __(
 														'Remove choice',
@@ -2152,10 +2155,7 @@ export function SectionPanels( {
 										}
 										type="button"
 									>
-										<AdminIcon
-											name="plus"
-											size={ 14 }
-										/>
+										<AdminIcon name="plus" size={ 14 } />
 										{ __(
 											'Add choice',
 											'melipayamak-otp'
