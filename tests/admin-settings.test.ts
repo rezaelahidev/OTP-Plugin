@@ -45,31 +45,31 @@ describe( 'OTP admin settings draft state', () => {
 		settings.provider.delivery_method = 'pattern';
 		settings.provider.pattern_body_id = 12345;
 		settings.provider.pattern_variables = [
-			{ type: 'text', value: 'Store' },
-			{ type: 'otp', value: '' },
+			{ parts: [ { type: 'text', value: 'Store' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
 		];
 
 		const clone = cloneSettings( settings );
-		clone.provider.pattern_variables[ 0 ].value = 'Changed';
-		expect( settings.provider.pattern_variables[ 0 ].value ).toBe(
+		clone.provider.pattern_variables[ 0 ].parts[ 0 ].value = 'Changed';
+		expect( settings.provider.pattern_variables[ 0 ].parts[ 0 ].value ).toBe(
 			'Store'
 		);
 		expect( isOtpSettings( settings ) ).toBe( true );
 		expect( validateSettings( settings ) ).toEqual( {} );
 
 		settings.provider.pattern_variables = [
-			{ type: 'text', value: 'Missing OTP placeholder' },
+			{ parts: [ { type: 'text', value: 'Missing OTP placeholder' } ] },
 		];
 		expect( validateSettings( settings ) ).toHaveProperty( [
 			'provider.pattern_variables',
 		] );
 
 		settings.provider.pattern_variables = [
-			{ type: 'text', value: 'Store;reference' },
-			{ type: 'otp', value: '' },
+			{ parts: [ { type: 'text', value: 'Store;reference' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
 		];
 		expect( validateSettings( settings ) ).toHaveProperty( [
-			'provider.pattern_variables.0.value',
+			'provider.pattern_variables.0.parts.0.value',
 		] );
 	} );
 
@@ -85,21 +85,47 @@ describe( 'OTP admin settings draft state', () => {
 			},
 		];
 		settings.provider.pattern_variables = [
-			{ type: 'user_login', value: '' },
-			{ type: 'user_login', value: '' },
-			{ type: 'user_custom_field', value: 'customer_code' },
-			{ type: 'site_name', value: '' },
-			{ type: 'otp', value: '' },
-			{ type: 'otp', value: '' },
+			{ parts: [ { type: 'user_login', value: '' } ] },
+			{ parts: [ { type: 'user_login', value: '' } ] },
+			{ parts: [ { type: 'user_custom_field', value: 'customer_code' } ] },
+			{ parts: [ { type: 'site_name', value: '' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
+			{ parts: [ { type: 'otp', value: '' } ] },
 		];
 
 		expect( isOtpSettings( settings ) ).toBe( true );
 		expect( validateSettings( settings ) ).toEqual( {} );
 
-		settings.provider.pattern_variables[ 2 ].value = 'unregistered_meta_key';
+		settings.provider.pattern_variables[ 2 ].parts[ 0 ].value = 'unregistered_meta_key';
 		expect( validateSettings( settings ) ).toHaveProperty( [
-			'provider.pattern_variables.2.value',
+			'provider.pattern_variables.2.parts.0.value',
 		] );
+	} );
+
+	it( 'validates relative links only when the text-part link toggle is enabled', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.provider.pattern_variables = [
+			{
+				parts: [
+					{
+						type: 'text',
+						value: '/account/?tab=profile',
+						is_link: true,
+					},
+				],
+			},
+			{ parts: [ { type: 'otp', value: '' } ] },
+		];
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.provider.pattern_variables[ 0 ].parts[ 0 ].value =
+			'https://example.com/account';
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.0.parts.0.value',
+		] );
+
+		settings.provider.pattern_variables[ 0 ].parts[ 0 ].is_link = false;
+		expect( validateSettings( settings ) ).toEqual( {} );
 	} );
 
 	it( 'resets the current tab to defaults without changing persisted settings', () => {
