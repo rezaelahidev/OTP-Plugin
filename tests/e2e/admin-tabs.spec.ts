@@ -17,6 +17,18 @@ const tabIds = [
 	'advanced',
 ];
 
+const tabIconAssets: Record< string, string > = {
+	dashboard: 'home-outline.svg',
+	general: 'settings-outline.svg',
+	'login-register': 'people-outline.svg',
+	'otp-settings': 'shield-outline.svg',
+	styles: 'color-palette-outline.svg',
+	woocommerce: 'shopping-bag-outline.svg',
+	logs: 'file-text-outline.svg',
+	test: 'paper-plane-outline.svg',
+	advanced: 'settings-2-outline.svg',
+};
+
 test.beforeEach( async ( { page } ) => {
 	await assertLocalTargetResolvesLocally( baseUrl );
 
@@ -81,6 +93,10 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 		await expect( tab ).toHaveAttribute( 'aria-selected', 'true' );
 		await expect( tab.locator( '[data-icon]' ) ).toHaveCount( 1 );
+		await expect( tab.locator( '[data-icon]' ) ).toHaveCSS(
+			'mask-image',
+			new RegExp( tabIconAssets[ tabId ] )
+		);
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
 		await expect( panel ).toBeVisible();
@@ -96,6 +112,10 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect(
 			panel.locator( 'h2 [data-icon]' )
 		).toHaveCount( 1 );
+		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveCSS(
+			'mask-image',
+			new RegExp( tabIconAssets[ tabId ] )
+		);
 		await expect(
 			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
 		).toHaveText( await tab.innerText() );
