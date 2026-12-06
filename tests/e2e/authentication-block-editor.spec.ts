@@ -153,7 +153,7 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		const panelButton = page.getByRole( 'button', { name: section } );
 		await expect( panelButton ).toBeVisible();
 		await expect(
-			panelButton.locator( 'svg[aria-hidden="true"]' )
+			panelButton.locator( 'svg.otp-auth-block__panel-icon' )
 		).toHaveCount( 1 );
 	}
 
