@@ -403,7 +403,7 @@
 	cursor: pointer;
 }
 
-#otp-plugin-admin-app .otp-app__toggle-label.is-disabled {
+#otp-plugin-admin-app .otp-app__toggle-label[aria-disabled="true"] {
 	cursor: not-allowed;
 }
 
