@@ -125,9 +125,17 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await adminApp.locator( '#otp-tab-test' ).click();
 	const testPanel = adminApp.locator( '#otp-panel-test' );
 	await expect( testPanel.getByLabel( 'Recipient phone number' ) ).toBeVisible();
-	await expect(
-		testPanel.getByRole( 'button', { name: 'Send test code' } )
-	).toBeVisible();
+	const sendTestButton = testPanel.getByRole( 'button', {
+		name: 'Send test code',
+	} );
+	await expect( sendTestButton ).toBeVisible();
+	await testPanel
+		.getByLabel( 'Recipient phone number' )
+		.fill( '09121234567' );
+	await expect( sendTestButton ).toBeDisabled();
+	await expect( testPanel.getByRole( 'status' ) ).toContainText(
+		'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.'
+	);
 } );
 
 test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', async ( {
