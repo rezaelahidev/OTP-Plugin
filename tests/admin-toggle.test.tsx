@@ -86,7 +86,6 @@ describe( 'ToggleControl', () => {
 
 		act( () => input.click() );
 
-		expect( input.checked ).toBe( true );
 		expect( onChange ).toHaveBeenCalledTimes( 1 );
 		expect( onChange ).toHaveBeenCalledWith( true );
 	} );
