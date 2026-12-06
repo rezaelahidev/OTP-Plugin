@@ -1292,19 +1292,7 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Line number', 'melipayamak-otp' ) }
-					icon="phone"
-				>
-					<TextControl
-						id="login-line-number"
-						label={ __( 'Line number', 'melipayamak-otp' ) }
-						value={ settings.login_register.line_number }
-						onChange={ ( lineNumber ) =>
-							updateLogin( { line_number: lineNumber } )
-						}
-					/>
-				</SettingsCard>
+
 				<SettingsCard
 					title={ __( 'Login path', 'melipayamak-otp' ) }
 					icon="arrow-right"
@@ -1821,6 +1809,19 @@ export function SectionPanels( {
 						updateOtp( { smart_backup_lines: lines } );
 					} }
 				/>
+				<SettingsCard
+					title={ __( 'Line number', 'melipayamak-otp' ) }
+					icon="phone"
+				>
+					<TextControl
+						id="login-line-number"
+						label={ __( 'Line number', 'melipayamak-otp' ) }
+						value={ settings.login_register.line_number }
+						onChange={ ( lineNumber ) =>
+							updateLogin( { line_number: lineNumber } )
+						}
+					/>
+				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Message routing options', 'melipayamak-otp' ) }
 					icon="sliders-horizontal"
