@@ -43,13 +43,12 @@ describe( 'ToggleControl', () => {
 		expect( label.textContent ).toBe( 'Enable test feature' );
 		expect( input.labels ).toHaveLength( 1 );
 		expect( input.labels?.[ 0 ] ).toBe( label );
-		expect( input ).toHaveAttribute(
-			'aria-describedby',
+		expect( input.getAttribute( 'aria-describedby' ) ).toBe(
 			'test-toggle-description'
 		);
 		expect(
 			container.querySelector( '.screen-reader-text' )
-		).not.toBeInTheDocument();
+		).toBeNull();
 	} );
 
 	it( 'dispatches exactly one checked change when the visible label is clicked', () => {
