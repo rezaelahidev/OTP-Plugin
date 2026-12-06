@@ -134,6 +134,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		);
 		$this->assertIsInt( $user_id );
 		update_user_meta( $user_id, 'melipayamak_otp_field_customer_code', 'VIP' );
+		update_user_meta( $user_id, 'first_name', 'Ada' );
 
 		$settings = $this->valid_direct_settings();
 		$settings['provider'] = array(
@@ -145,7 +146,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 				array( 'type' => 'user_login', 'value' => '' ),
 				array( 'type' => 'user_display_name', 'value' => '' ),
 				array( 'type' => 'user_custom_field', 'value' => 'customer_code' ),
-				array( 'type' => 'user_phone', 'value' => '' ),
+				array( 'type' => 'user_first_name', 'value' => '' ),
 				array( 'type' => 'site_name', 'value' => '' ),
 				array( 'type' => 'otp', 'value' => '' ),
 				array( 'type' => 'otp', 'value' => '' ),
@@ -176,7 +177,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
 		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame(
-			array( 'pattern_user_fixture', 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321', '654321' ),
+			array( 'pattern_user_fixture', 'pattern_user_fixture', 'Pattern Customer', 'VIP', 'Ada', get_bloginfo( 'name' ), '654321', '654321' ),
 			$transport->variables
 		);
 		require_once ABSPATH . 'wp-admin/includes/user.php';
@@ -190,9 +191,9 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			'pattern_body_id'   => 456,
 			'pattern_variables' => array(
 				array( 'type' => 'user_display_name', 'value' => '' ),
-				array( 'type' => 'user_billing_city', 'value' => '' ),
+				array( 'type' => 'user_billing_company', 'value' => '' ),
 				array( 'type' => 'user_custom_field', 'value' => 'customer_code' ),
-				array( 'type' => 'user_phone', 'value' => '' ),
+				array( 'type' => 'user_nickname', 'value' => '' ),
 				array( 'type' => 'site_name', 'value' => '' ),
 				array( 'type' => 'otp', 'value' => '' ),
 			),
