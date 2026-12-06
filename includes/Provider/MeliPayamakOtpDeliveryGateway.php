@@ -70,16 +70,21 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		}
 
 		$variables = array();
-		foreach ( $this->configuration->variables() as $variable ) {
-			$variables[] = 'otp' === $variable['type']
-				? $code
-				: $this->variable_resolver->resolve(
-					$variable['type'],
-					$variable['value'],
-					$phone_e164,
-					$user_id,
-					$this->configuration->custom_fields()
-				);
+		foreach ( $this->configuration->variables() as $argument ) {
+			$parts = array();
+			foreach ( $argument['parts'] as $part ) {
+				$parts[] = 'otp' === $part['type']
+					? $code
+					: $this->variable_resolver->resolve(
+						$part['type'],
+						$part['value'],
+						$phone_e164,
+						$user_id,
+						$this->configuration->custom_fields(),
+						! empty( $part['is_link'] )
+					);
+			}
+			$variables[] = implode( '', $parts );
 		}
 
 		return $this->normalize_transport_result(
