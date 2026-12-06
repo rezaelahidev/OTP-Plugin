@@ -1,5 +1,5 @@
 import type { ChangeEvent, ReactNode } from 'react';
-import { AdminIcon } from './AdminIcon';
+import { AdminIcon, type AdminIconName } from './AdminIcon';
 
 type FieldProps = {
 	id: string;
@@ -272,7 +272,7 @@ export function SettingsCard( {
 }: {
 	title: string;
 	description?: string;
-	icon?: import( './AdminIcon' ).AdminIconName;
+	icon?: AdminIconName;
 	wide?: boolean;
 	children: ReactNode;
 } ) {
