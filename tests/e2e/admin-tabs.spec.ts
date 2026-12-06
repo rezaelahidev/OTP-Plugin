@@ -283,7 +283,9 @@ test( 'groups registration and delivery controls in their related tabs', async (
 
 	await adminApp.locator( '#otp-tab-login-register' ).click();
 	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
-	await expect( loginPanel.locator( '#custom-field-key-0' ) ).toBeVisible();
+	await expect(
+		loginPanel.getByRole( 'button', { name: 'Add custom field' } )
+	).toBeVisible();
 	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
 	await expect( loginPanel.locator( '#fallback-bale' ) ).toHaveCount( 0 );
 	await expect( loginPanel.locator( '#fallback-voice' ) ).toHaveCount( 0 );
