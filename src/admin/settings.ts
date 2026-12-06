@@ -58,7 +58,7 @@ export function isValidPatternText( value: string ): boolean {
 
 	const looksLikePath =
 		value.startsWith( '/' ) ||
-		value.includes( '/' ) ||
+		( value.includes( '/' ) && ! /\\s/u.test( value ) ) ||
 		( value.includes( '?' ) && value.includes( '=' ) && ! /\\s/u.test( value ) );
 	if ( ! looksLikePath ) {
 		return true;
@@ -73,7 +73,7 @@ export function isValidPatternText( value: string ): boolean {
 		return false;
 	}
 
-	return /^\\/?(?:[\\p{L}\\p{N}_~%-]+\\/)*[\\p{L}\\p{N}_~%-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._]*)?$/u.test(
+	return /^\\/?(?:[\\p{L}\\p{N}_~%-]+\\/)*[\\p{L}\\p{N}_~%-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._/:@]*)?$/u.test(
 		value
 	);
 }
