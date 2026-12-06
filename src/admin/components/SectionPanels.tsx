@@ -2202,10 +2202,7 @@ export function SectionPanels( {
 						}
 						type="button"
 					>
-						<AdminIcon
-							name="plus"
-							size={ 14 }
-						/>
+						<AdminIcon name="plus" size={ 14 } />
 						{ __( 'Add custom field', 'melipayamak-otp' ) }
 					</button>
 					{ fieldErrors[ 'advanced.custom_fields' ] && (
