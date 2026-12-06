@@ -56,7 +56,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'melipayamak-otp'
 					),
 					__( 'MeliPayamak credential profiles', 'melipayamak-otp' ),
-					__( 'OTP delivery method and approved pattern configuration', 'melipayamak-otp' ),
+					__(
+						'OTP delivery method and approved pattern configuration',
+						'melipayamak-otp'
+					),
 				],
 			},
 		],
@@ -94,9 +97,9 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 					),
 					__(
 						'Registration custom fields',
-					__( 'Post-login destination', 'melipayamak-otp' ),
 						'melipayamak-otp'
 					),
+					__( 'Post-login destination', 'melipayamak-otp' ),
 				],
 			},
 		],
