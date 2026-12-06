@@ -874,7 +874,7 @@ export function SectionPanels( {
 							/>
 							<p className="otp-app__field-description">
 								{ __(
-									'Keep variables in the approved pattern order. Add exactly one OTP placeholder. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete.',
+									'Keep variables in the approved pattern order. Add exactly one OTP placeholder. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete. Missing user values are sent as a dash (-).',
 									'melipayamak-otp'
 								) }
 							</p>
