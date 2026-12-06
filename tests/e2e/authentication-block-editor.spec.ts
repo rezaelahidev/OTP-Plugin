@@ -70,7 +70,17 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		`Block editor request failed: ${ response?.status() ?? 'no response' }`
 	).toBeTruthy();
 
-	await expect( page.locator( '.edit-post-layout' ) ).toBeVisible();
+	// Avoid depending on a Gutenberg wrapper class that changes between WordPress releases.
+	// The child editor canvas is the stable boundary needed by this test.
+	await expect
+		.poll(
+			() =>
+				page.frames().some(
+					( frame ) => frame.parentFrame() === page.mainFrame()
+				),
+			{ timeout: 15000 }
+		)
+		.toBe( true );
 
 	// A fresh wp-env install can show Gutenberg's first-run welcome guide.
 	// Dismiss it before interacting with the canvas so its modal overlay
