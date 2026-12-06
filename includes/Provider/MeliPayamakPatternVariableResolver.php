@@ -119,7 +119,8 @@ final class MeliPayamakPatternVariableResolver {
 			return false;
 		}
 
-		$looks_like_path = str_starts_with( $value, '/' ) || str_contains( $value, '/' ) ||
+		$looks_like_path = str_starts_with( $value, '/' ) ||
+			( str_contains( $value, '/' ) && ! preg_match( '/\\s/u', $value ) ) ||
 			( str_contains( $value, '?' ) && str_contains( $value, '=' ) && ! preg_match( '/\\s/u', $value ) );
 		if ( ! $looks_like_path ) {
 			return true;
@@ -135,7 +136,7 @@ final class MeliPayamakPatternVariableResolver {
 		}
 
 		return 1 === preg_match(
-			'/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._]*)?\\z/u',
+			'/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._/:@]*)?\\z/u',
 			$value
 		);
 	}
