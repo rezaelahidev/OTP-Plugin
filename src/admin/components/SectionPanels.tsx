@@ -1910,6 +1910,7 @@ export function SectionPanels( {
 					onClick={ () => void sendTestCode() }
 					type="button"
 				>
+					<AdminIcon name="send" size={ 15 } />
 					{ testSending
 						? __( 'Sending…', 'melipayamak-otp' )
 						: __( 'Send test code', 'melipayamak-otp' ) }
@@ -2278,6 +2279,7 @@ export function SectionPanels( {
 								onClick={ onResetTab }
 								type="button"
 							>
+								<AdminIcon name="rotate-ccw" size={ 15 } />
 								{ __( 'Reset this tab', 'melipayamak-otp' ) }
 							</button>
 							<button
@@ -2285,6 +2287,7 @@ export function SectionPanels( {
 								onClick={ onResetAll }
 								type="button"
 							>
+								<AdminIcon name="rotate-ccw" size={ 15 } />
 								{ __( 'Reset all', 'melipayamak-otp' ) }
 							</button>
 						</div>
