@@ -1124,7 +1124,6 @@ final class Settings {
 					$normalized[] = array( 'parts' => array( array(
 						'type' => $argument['type'],
 						'value' => $argument['value'],
-						'is_link' => false,
 					) ) );
 				} elseif ( is_array( $argument ) && isset( $argument['parts'] ) && is_array( $argument['parts'] ) ) {
 					$normalized[] = $argument;
