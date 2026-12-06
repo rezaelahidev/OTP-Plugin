@@ -576,8 +576,9 @@ export function validateSettings(
 		);
 	}
 	settings.provider.pattern_variables.forEach( ( variable, index ) => {
+		const field = `provider.pattern_variables.${ index }.value`;
 		if ( variable.type === 'text' && ! variable.value.trim() ) {
-			errors[ `provider.pattern_variables.${ index }.value` ] = __(
+			errors[ field ] = __(
 				'Pattern text variables cannot be empty.',
 				'melipayamak-otp'
 			);
@@ -585,8 +586,27 @@ export function validateSettings(
 			variable.type === 'text' &&
 			variable.value.includes( ';' )
 		) {
-			errors[ `provider.pattern_variables.${ index }.value` ] = __(
+			errors[ field ] = __(
 				'Pattern text variables cannot contain semicolons.',
+				'melipayamak-otp'
+			);
+		} else if (
+			variable.type === 'user_custom_field' &&
+			! settings.advanced.custom_fields.some(
+				( customField ) => customField.key === variable.value
+			)
+		) {
+			errors[ field ] = __(
+				'Choose an available registration custom field.',
+				'melipayamak-otp'
+			);
+		} else if (
+			variable.type !== 'text' &&
+			variable.type !== 'user_custom_field' &&
+			variable.value !== ''
+		) {
+			errors[ field ] = __(
+				'Dynamic pattern variables do not accept a custom value.',
 				'melipayamak-otp'
 			);
 		}
