@@ -860,8 +860,8 @@ final class Settings {
 			$normalized_variables[] = array( 'type' => $variable['type'], 'value' => '' );
 		}
 
-		if ( 1 !== $otp_count ) {
-			return $this->invalid_setting( 'provider.pattern_variables', __( 'An approved pattern must contain exactly one OTP placeholder.', 'melipayamak-otp' ) );
+		if ( $otp_count < 1 ) {
+			return $this->invalid_setting( 'provider.pattern_variables', __( 'An approved pattern must contain at least one OTP placeholder.', 'melipayamak-otp' ) );
 		}
 		if ( 'pattern' === $provider['delivery_method'] && $provider['pattern_body_id'] < 1 ) {
 			return $this->invalid_setting( 'provider.pattern_body_id', __( 'Enter the approved pattern body ID before selecting pattern delivery.', 'melipayamak-otp' ) );
