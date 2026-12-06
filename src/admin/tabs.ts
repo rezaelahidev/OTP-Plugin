@@ -20,7 +20,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'layout-dashboard',
 		label: __( 'Dashboard', 'melipayamak-otp' ),
 		description: __(
-			'A preview of the dashboard sections planned for this plugin.',
+			'Review provider readiness and the account information currently available to the plugin.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -44,7 +44,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'settings',
 		label: __( 'General', 'melipayamak-otp' ),
 		description: __(
-			'A preview of general messaging options planned for this plugin.',
+			'Configure the MeliPayamak account profile and message-sending behavior.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -66,7 +66,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'users',
 		label: __( 'Login/Register', 'melipayamak-otp' ),
 		description: __(
-			'A preview of login and registration sections planned for this plugin.',
+			'Set login and registration policies, account roles, and authentication safeguards.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -105,7 +105,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'shield-check',
 		label: __( 'OTP Settings', 'melipayamak-otp' ),
 		description: __(
-			'A preview of one-time passcode options planned for this plugin.',
+			'Configure OTP lifetime, resend timing, and message delivery mode.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -128,7 +128,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'palette',
 		label: __( 'Styles', 'melipayamak-otp' ),
 		description: __(
-			'A preview of login and registration appearance options planned for this plugin.',
+			'Customize the shared authentication form template, branding, and layout.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -150,7 +150,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'shopping-bag',
 		label: __( 'WooCommerce Compatibility', 'melipayamak-otp' ),
 		description: __(
-			'A preview of possible WooCommerce-related settings. No WooCommerce behavior is active.',
+			'Control how OTP-Plugin works alongside WooCommerce checkout and billing data.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -175,7 +175,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'scroll-text',
 		label: __( 'Logs', 'melipayamak-otp' ),
 		description: __(
-			'A preview of error reporting planned for future support workflows.',
+			'Choose whether the plugin records diagnostic events for support.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -195,7 +195,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'send',
 		label: __( 'Test', 'melipayamak-otp' ),
 		description: __(
-			'A preview of an SMS delivery test panel. No test form or delivery action is available.',
+			'Send a controlled test OTP to verify the configured delivery provider.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -215,7 +215,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'sliders-horizontal',
 		label: __( 'Advanced', 'melipayamak-otp' ),
 		description: __(
-			'A preview of advanced options planned for this plugin.',
+			'Manage registration custom fields, webhook options, and post-login destination.',
 			'melipayamak-otp'
 		),
 		sections: [
