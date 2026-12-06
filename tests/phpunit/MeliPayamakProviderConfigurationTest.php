@@ -127,7 +127,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 				'user_login'   => 'pattern_user_fixture',
 				'user_pass'    => 'fixture-password',
 				'user_email'   => 'pattern-user@example.test',
-				'display_name' => 'Pattern Customer',
+				'display_name' => 'Pattern; Customer',
 			)
 		);
 		$this->assertIsInt( $user_id );
@@ -140,10 +140,12 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			'pattern_variant'   => 'base_number2',
 			'pattern_variables' => array(
 				array( 'type' => 'user_login', 'value' => '' ),
+				array( 'type' => 'user_login', 'value' => '' ),
 				array( 'type' => 'user_display_name', 'value' => '' ),
 				array( 'type' => 'user_custom_field', 'value' => 'customer_code' ),
 				array( 'type' => 'user_phone', 'value' => '' ),
 				array( 'type' => 'site_name', 'value' => '' ),
+				array( 'type' => 'otp', 'value' => '' ),
 				array( 'type' => 'otp', 'value' => '' ),
 			),
 		);
@@ -172,10 +174,54 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
 		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame(
-			array( 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321' ),
+			array( 'pattern_user_fixture', 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321', '654321' ),
 			$transport->variables
 		);
+		require_once ABSPATH . 'wp-admin/includes/user.php';
 		wp_delete_user( $user_id );
+	}
+
+	public function test_gateway_keeps_user_variables_empty_without_a_verified_account(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method'   => 'pattern',
+			'pattern_body_id'   => 456,
+			'pattern_variables' => array(
+				array( 'type' => 'user_display_name', 'value' => '' ),
+				array( 'type' => 'user_billing_city', 'value' => '' ),
+				array( 'type' => 'user_custom_field', 'value' => 'customer_code' ),
+				array( 'type' => 'user_phone', 'value' => '' ),
+				array( 'type' => 'site_name', 'value' => '' ),
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+		);
+		$settings['advanced'] = array(
+			'custom_fields' => array(
+				array(
+					'label'    => 'Customer code',
+					'key'      => 'customer_code',
+					'type'     => 'text',
+					'required' => false,
+					'options'  => array(),
+				),
+			),
+		);
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway   = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			$transport,
+			new MeliPayamakRecipientFormatter()
+		);
+		$result = $gateway->deliver( '+989121234567', '123456' );
+
+		$this->assertTrue( $result->is_accepted() );
+		$this->assertSame(
+			array( '-', '-', '-', '+989121234567', get_bloginfo( 'name' ), '123456' ),
+			$transport->variables
+		);
 	}
 
 	public function test_configuration_rejects_unregistered_custom_user_meta_keys(): void {

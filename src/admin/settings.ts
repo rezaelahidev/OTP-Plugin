@@ -591,9 +591,9 @@ export function validateSettings(
 	const otpPlaceholders = settings.provider.pattern_variables.filter(
 		( variable ) => variable.type === 'otp'
 	).length;
-	if ( otpPlaceholders !== 1 ) {
+	if ( otpPlaceholders < 1 ) {
 		errors[ 'provider.pattern_variables' ] = __(
-			'An approved pattern must contain exactly one OTP placeholder.',
+			'An approved pattern must contain at least one OTP placeholder.',
 			'melipayamak-otp'
 		);
 	}

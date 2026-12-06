@@ -90,6 +90,7 @@ describe( 'OTP admin settings draft state', () => {
 			{ type: 'user_custom_field', value: 'customer_code' },
 			{ type: 'site_name', value: '' },
 			{ type: 'otp', value: '' },
+			{ type: 'otp', value: '' },
 		];
 
 		expect( isOtpSettings( settings ) ).toBe( true );

@@ -70,39 +70,138 @@ const senderModeOptions = [
 ];
 
 const patternVariableTypeOptions = [
-	{ value: 'otp', label: __( 'Generated OTP code', 'melipayamak-otp' ) },
-	{ value: 'text', label: __( 'Fixed text', 'melipayamak-otp' ) },
-	{ value: 'user_id', label: __( 'User — ID', 'melipayamak-otp' ) },
-	{ value: 'user_login', label: __( 'User — Username', 'melipayamak-otp' ) },
-	{ value: 'user_display_name', label: __( 'User — Display name', 'melipayamak-otp' ) },
-	{ value: 'user_email', label: __( 'User — Email', 'melipayamak-otp' ) },
-	{ value: 'user_first_name', label: __( 'User — First name', 'melipayamak-otp' ) },
-	{ value: 'user_last_name', label: __( 'User — Last name', 'melipayamak-otp' ) },
-	{ value: 'user_nickname', label: __( 'User — Nickname', 'melipayamak-otp' ) },
-	{ value: 'user_url', label: __( 'User — Website', 'melipayamak-otp' ) },
-	{ value: 'user_registered', label: __( 'User — Registration date', 'melipayamak-otp' ) },
-	{ value: 'user_role', label: __( 'User — Role', 'melipayamak-otp' ) },
-	{ value: 'user_phone', label: __( 'User — Verified phone number', 'melipayamak-otp' ) },
-	{ value: 'user_custom_field', label: __( 'User — OTP-Plugin custom field', 'melipayamak-otp' ) },
-	{ value: 'user_billing_first_name', label: __( 'WooCommerce — Billing first name', 'melipayamak-otp' ) },
-	{ value: 'user_billing_last_name', label: __( 'WooCommerce — Billing last name', 'melipayamak-otp' ) },
-	{ value: 'user_billing_company', label: __( 'WooCommerce — Billing company', 'melipayamak-otp' ) },
-	{ value: 'user_billing_address_1', label: __( 'WooCommerce — Billing address', 'melipayamak-otp' ) },
-	{ value: 'user_billing_address_2', label: __( 'WooCommerce — Billing address 2', 'melipayamak-otp' ) },
-	{ value: 'user_billing_city', label: __( 'WooCommerce — Billing city', 'melipayamak-otp' ) },
-	{ value: 'user_billing_state', label: __( 'WooCommerce — Billing state', 'melipayamak-otp' ) },
-	{ value: 'user_billing_postcode', label: __( 'WooCommerce — Billing postcode', 'melipayamak-otp' ) },
-	{ value: 'user_billing_country', label: __( 'WooCommerce — Billing country', 'melipayamak-otp' ) },
-	{ value: 'user_billing_email', label: __( 'WooCommerce — Billing email', 'melipayamak-otp' ) },
-	{ value: 'user_billing_phone', label: __( 'WooCommerce — Billing phone', 'melipayamak-otp' ) },
-	{ value: 'site_name', label: __( 'Site — Site name', 'melipayamak-otp' ) },
-	{ value: 'site_url', label: __( 'Site — Site URL', 'melipayamak-otp' ) },
-	{ value: 'home_url', label: __( 'Site — Home URL', 'melipayamak-otp' ) },
-	{ value: 'admin_email', label: __( 'Site — Administration email', 'melipayamak-otp' ) },
-	{ value: 'site_description', label: __( 'Site — Description', 'melipayamak-otp' ) },
-	{ value: 'site_language', label: __( 'Site — Language', 'melipayamak-otp' ) },
-	{ value: 'site_timezone', label: __( 'Site — Timezone', 'melipayamak-otp' ) },
-	{ value: 'current_year', label: __( 'Site — Current year', 'melipayamak-otp' ) },
+	{
+		value: 'otp',
+		label: __( 'Generated OTP code', 'melipayamak-otp' ),
+	},
+	{
+		value: 'text',
+		label: __( 'Fixed text', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_id',
+		label: __( 'User — ID', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_login',
+		label: __( 'User — Username', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_display_name',
+		label: __( 'User — Display name', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_email',
+		label: __( 'User — Email', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_first_name',
+		label: __( 'User — First name', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_last_name',
+		label: __( 'User — Last name', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_nickname',
+		label: __( 'User — Nickname', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_url',
+		label: __( 'User — Website', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_registered',
+		label: __( 'User — Registration date', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_role',
+		label: __( 'User — Role', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_phone',
+		label: __( 'User — Verified phone number', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_custom_field',
+		label: __( 'User — OTP-Plugin custom field', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_first_name',
+		label: __( 'WooCommerce — Billing first name', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_last_name',
+		label: __( 'WooCommerce — Billing last name', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_company',
+		label: __( 'WooCommerce — Billing company', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_address_1',
+		label: __( 'WooCommerce — Billing address', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_address_2',
+		label: __( 'WooCommerce — Billing address 2', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_city',
+		label: __( 'WooCommerce — Billing city', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_state',
+		label: __( 'WooCommerce — Billing state', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_postcode',
+		label: __( 'WooCommerce — Billing postcode', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_country',
+		label: __( 'WooCommerce — Billing country', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_email',
+		label: __( 'WooCommerce — Billing email', 'melipayamak-otp' ),
+	},
+	{
+		value: 'user_billing_phone',
+		label: __( 'WooCommerce — Billing phone', 'melipayamak-otp' ),
+	},
+	{
+		value: 'site_name',
+		label: __( 'Site — Site name', 'melipayamak-otp' ),
+	},
+	{
+		value: 'site_url',
+		label: __( 'Site — Site URL', 'melipayamak-otp' ),
+	},
+	{
+		value: 'home_url',
+		label: __( 'Site — Home URL', 'melipayamak-otp' ),
+	},
+	{
+		value: 'admin_email',
+		label: __( 'Site — Administration email', 'melipayamak-otp' ),
+	},
+	{
+		value: 'site_description',
+		label: __( 'Site — Description', 'melipayamak-otp' ),
+	},
+	{
+		value: 'site_language',
+		label: __( 'Site — Language', 'melipayamak-otp' ),
+	},
+	{
+		value: 'site_timezone',
+		label: __( 'Site — Timezone', 'melipayamak-otp' ),
+	},
+	{
+		value: 'current_year',
+		label: __( 'Site — Current year', 'melipayamak-otp' ),
+	},
 ];
 const backupLineLabels = [
 	__( 'Backup line 1', 'melipayamak-otp' ),
@@ -132,6 +231,9 @@ export function SectionPanels( {
 	const [ testSending, setTestSending ] = useState( false );
 	const [ testFeedback, setTestFeedback ] = useState( '' );
 	const patternVariablesLength = settings.provider.pattern_variables.length;
+	const otpPlaceholderCount = settings.provider.pattern_variables.filter(
+		( variable ) => variable.type === 'otp'
+	).length;
 	const patternVariablesError = fieldErrors[ 'provider.pattern_variables' ];
 	const currentRoleIsAvailable = roleOptions.some(
 		( option ) => option.value === settings.login_register.default_role
@@ -146,19 +248,25 @@ export function SectionPanels( {
 		settings.provider.pattern_variables.length <= 10 &&
 		settings.provider.pattern_variables.filter(
 			( variable ) => variable.type === 'otp' && variable.value === ''
-		).length === 1 &&
+		).length >= 1 &&
 		settings.provider.pattern_variables.every( ( variable ) => {
 			if ( variable.type === 'otp' ) {
 				return variable.value === '';
 			}
+
 			if ( variable.type === 'text' ) {
-				return Boolean( variable.value.trim() ) && ! variable.value.includes( ';' );
+				return (
+					Boolean( variable.value.trim() ) &&
+					! variable.value.includes( ';' )
+				);
 			}
+
 			if ( variable.type === 'user_custom_field' ) {
 				return settings.advanced.custom_fields.some(
 					( field ) => field.key === variable.value
 				);
 			}
+
 			return variable.value === '';
 		} );
 	const providerTestReady =
@@ -244,9 +352,7 @@ export function SectionPanels( {
 		updateProvider( {
 			pattern_variables: settings.provider.pattern_variables.map(
 				( variable, variableIndex ) =>
-					variableIndex === index
-						? { type, value: '' }
-						: variable
+					variableIndex === index ? { type, value: '' } : variable
 			),
 		} );
 	}
@@ -771,27 +877,110 @@ export function SectionPanels( {
 							/>
 							<p className="otp-app__field-description">
 								{ __(
-									'Keep variables in the approved pattern order. Add exactly one OTP placeholder. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete.',
+									'Keep variables in the approved pattern order. Add at least one OTP placeholder; any variable type, including the OTP code, can be repeated. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete. Missing user values are sent as a dash (-).',
 									'melipayamak-otp'
 								) }
 							</p>
 							{ settings.provider.pattern_variables.map(
 								( variable, index ) => {
-									const hasAnotherOtp = settings.provider.pattern_variables.some(
-										( candidate, candidateIndex ) =>
-											candidateIndex !== index &&
-											candidate.type === 'otp'
-									);
-									const variableOptions = patternVariableTypeOptions.filter(
-										( option ) =>
-											option.value !== 'otp' ||
-											variable.type === 'otp' ||
-											! hasAnotherOtp
-									);
 									const variableLabel =
-									patternVariableTypeOptions.find(
-										( option ) => option.value === variable.type
-									)?.label || '';
+										patternVariableTypeOptions.find(
+											( option ) =>
+												option.value === variable.type
+										)?.label || '';
+
+									let variableControl: ReactNode;
+
+									if ( variable.type === 'otp' ) {
+										variableControl = (
+											<TextControl
+												id={ `provider-pattern-variable-${ index }` }
+												label={ __(
+													'Generated OTP code',
+													'melipayamak-otp'
+												) }
+												value={ __(
+													'Generated by the authentication service',
+													'melipayamak-otp'
+												) }
+												onChange={ () => undefined }
+												disabled
+											/>
+										);
+									} else if ( variable.type === 'text' ) {
+										variableControl = (
+											<TextControl
+												id={ `provider-pattern-variable-${ index }` }
+												label={ __(
+													'Fixed text value',
+													'melipayamak-otp'
+												) }
+												value={ variable.value }
+												error={ getFieldError(
+													fieldErrors,
+													`provider.pattern_variables.${ index }.value`
+												) }
+												onChange={ ( value ) =>
+													updatePatternVariable(
+														index,
+														value
+													)
+												}
+											/>
+										);
+									} else if (
+										variable.type === 'user_custom_field'
+									) {
+										variableControl = (
+											<SelectControl
+												id={ `provider-pattern-variable-custom-field-${ index }` }
+												label={ __(
+													'Registration custom field',
+													'melipayamak-otp'
+												) }
+												value={ variable.value }
+												options={ [
+													{
+														value: '',
+														label: __(
+															'Choose a custom field',
+															'melipayamak-otp'
+														),
+													},
+													...settings.advanced.custom_fields.map(
+														( field ) => ( {
+															value: field.key,
+															label: field.label,
+														} )
+													),
+												] }
+												error={ getFieldError(
+													fieldErrors,
+													`provider.pattern_variables.${ index }.value`
+												) }
+												onChange={ ( value ) =>
+													updatePatternVariable(
+														index,
+														value
+													)
+												}
+											/>
+										);
+									} else {
+										variableControl = (
+											<p className="otp-app__field-description">
+												{ sprintf(
+													/* translators: %s is the selected dynamic pattern variable type. */
+													__(
+														'%s is resolved from WordPress when the OTP is sent.',
+														'melipayamak-otp'
+													),
+													variableLabel
+												) }
+											</p>
+										);
+									}
+
 									return (
 										<div
 											className="otp-app__field-grid"
@@ -800,11 +989,15 @@ export function SectionPanels( {
 											<SelectControl
 												id={ `provider-pattern-variable-type-${ index }` }
 												label={ sprintf(
-													__( 'Variable %1$d type', 'melipayamak-otp' ),
+													/* translators: %1$d is the one-based position of this variable in the approved pattern. */
+													__(
+														'Variable %1$d type',
+														'melipayamak-otp'
+													),
 													index + 1
 												) }
 												value={ variable.type }
-												options={ variableOptions }
+												options={ patternVariableTypeOptions }
 												onChange={ ( value ) =>
 													updatePatternVariableType(
 														index,
@@ -812,81 +1005,58 @@ export function SectionPanels( {
 													)
 												}
 											/>
-											{ variable.type === 'otp' ? (
-												<TextControl
-													id={ `provider-pattern-variable-${ index }` }
-													label={ __( 'Generated OTP code', 'melipayamak-otp' ) }
-													value={ __( 'Generated by the authentication service', 'melipayamak-otp' ) }
-													onChange={ () => undefined }
-													disabled
-												/>
-											) : variable.type === 'text' ? (
-												<TextControl
-													id={ `provider-pattern-variable-${ index }` }
-													label={ __( 'Fixed text value', 'melipayamak-otp' ) }
-													value={ variable.value }
-													error={ getFieldError(
-														fieldErrors,
-														`provider.pattern_variables.${ index }.value`
-													) }
-													onChange={ ( value ) =>
-														updatePatternVariable( index, value )
-													}
-												/>
-											) : variable.type === 'user_custom_field' ? (
-												<SelectControl
-													id={ `provider-pattern-variable-custom-field-${ index }` }
-													label={ __( 'Registration custom field', 'melipayamak-otp' ) }
-													value={ variable.value }
-													options={ [
-														{ value: '', label: __( 'Choose a custom field', 'melipayamak-otp' ) },
-														...settings.advanced.custom_fields.map(
-															( field ) => ( {
-																value: field.key,
-																label: field.label,
-															} )
-														),
-													] }
-													error={ getFieldError(
-														fieldErrors,
-														`provider.pattern_variables.${ index }.value`
-													) }
-													onChange={ ( value ) =>
-														updatePatternVariable( index, value )
-													}
-												/>
-											) : (
-												<p className="otp-app__field-description">
-													{ sprintf(
-														__( '%s is resolved from WordPress when the OTP is sent.', 'melipayamak-otp' ),
-														variableLabel
-													) }
-												</p>
-											) }
+											{ variableControl }
 											<div className="otp-app__field-actions">
 												<button
 													className="button"
 													type="button"
 													disabled={ index === 0 }
-													onClick={ () => movePatternVariable( index, -1 ) }
+													onClick={ () =>
+														movePatternVariable(
+															index,
+															-1
+														)
+													}
 												>
-													{ __( 'Move up', 'melipayamak-otp' ) }
+													{ __(
+														'Move up',
+														'melipayamak-otp'
+													) }
 												</button>
 												<button
 													className="button"
 													type="button"
-													disabled={ index === patternVariablesLength - 1 }
-													onClick={ () => movePatternVariable( index, 1 ) }
+													disabled={
+														index ===
+														patternVariablesLength -
+															1
+													}
+													onClick={ () =>
+														movePatternVariable(
+															index,
+															1
+														)
+													}
 												>
-													{ __( 'Move down', 'melipayamak-otp' ) }
+													{ __(
+														'Move down',
+														'melipayamak-otp'
+													) }
 												</button>
-												{ variable.type !== 'otp' && (
+												{ ( variable.type !== 'otp' || otpPlaceholderCount > 1 ) && (
 													<button
 														className="button"
 														type="button"
-														onClick={ () => removePatternVariable( index ) }
+														onClick={ () =>
+															removePatternVariable(
+																index
+															)
+														}
 													>
-														{ __( 'Remove variable', 'melipayamak-otp' ) }
+														{ __(
+															'Remove variable',
+															'melipayamak-otp'
+														) }
 													</button>
 												) }
 											</div>

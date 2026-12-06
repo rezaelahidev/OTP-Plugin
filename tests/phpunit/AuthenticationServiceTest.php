@@ -158,8 +158,10 @@ final class FakeOtpAuthenticationDelivery implements OtpDeliveryGateway {
 	public $fail = false;
 	public $indeterminate = false;
 	public $receipt_id = null;
+	public $user_id = null;
 
-	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult {
+	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult {
+		$this->user_id = $user_id;
 		if ( $this->indeterminate ) return OtpDeliveryResult::indeterminate( 'test_timeout' );
 		if ( $this->fail ) return OtpDeliveryResult::rejected( 'delivery_failed' );
 		$this->code = $code;

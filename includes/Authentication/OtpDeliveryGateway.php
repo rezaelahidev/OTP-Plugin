@@ -21,8 +21,8 @@ interface OtpDeliveryGateway {
 	 *
 	 * @param string $phone_e164 Canonical destination.
 	 * @param string $code Plaintext code; implementations must never log it.
-	 * @param bool      $is_test Indicates if the delivery is for testing purposes.
-	 * @param int|null  $user_id Verified WordPress user associated with the destination, when known.
+	 * @param bool     $is_test Indicates if the delivery is for testing purposes.
+	 * @param int|null $user_id Verified WordPress user associated with the destination, when known.
 	 *
 	 * @return OtpDeliveryResult|WP_Error
 	 */
