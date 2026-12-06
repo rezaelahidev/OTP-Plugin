@@ -307,6 +307,12 @@ test( 'groups registration and delivery controls in their related tabs', async (
 		loginPanel.getByRole( 'button', { name: 'Add custom field' } )
 	).toBeVisible();
 	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
+	const lineNumberIcon = loginPanel
+		.locator( 'section[aria-label="Line number"] [data-icon="phone"]' );
+	await expect( lineNumberIcon ).toHaveCSS(
+		'mask-image',
+		/phone-outline\.svg/
+	);
 	await expect( loginPanel.locator( '#fallback-bale' ) ).toHaveCount( 0 );
 	await expect( loginPanel.locator( '#fallback-voice' ) ).toHaveCount( 0 );
 	await expect( loginPanel.locator( '#webhook-enabled' ) ).toHaveCount( 0 );
