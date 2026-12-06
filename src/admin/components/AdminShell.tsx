@@ -2,6 +2,7 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
+import { Button, Modal } from '@wordpress/components';
 import { useEffect, useReducer, useRef, useState } from '@wordpress/element';
 
 /**
@@ -29,9 +30,10 @@ import {
 	emptyCredentialUpdates,
 	getLocalizedPageOptions,
 } from './helpers';
-import { resolveActiveTabId } from '../tabs';
+import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
+import { AdminIcon } from './AdminIcon';
 
 type TextDirection = 'ltr' | 'rtl';
 
@@ -66,6 +68,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		resolveActiveTabId( window.location.hash.slice( 1 ) )
 	);
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
+	const [ resetConfirmationOpen, setResetConfirmationOpen ] = useState( false );
+	const activeTab = TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId ) ?? TAB_DEFINITIONS[ 0 ];
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
 	const credentialsDirty = hasCredentialChanges(
@@ -267,18 +271,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function resetAll(): void {
-		// eslint-disable-next-line no-alert -- Reset All must be confirmed before staging defaults.
-		const confirmed = window.confirm(
-			__(
-				'Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.',
-				'melipayamak-otp'
-			)
-		);
-		if ( confirmed ) {
-			setCredentialUpdates( emptyCredentialUpdates() );
-			setClearProfiles( emptyClearProfiles() );
-			dispatch( { type: 'reset-all' } );
-		}
+		setCredentialUpdates( emptyCredentialUpdates() );
+		setClearProfiles( emptyClearProfiles() );
+		dispatch( { type: 'reset-all' } );
+		setResetConfirmationOpen( false );
 	}
 
 	function resetActiveTab(): void {
@@ -319,13 +315,17 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						ref={ backButtonRef }
 						type="button"
 					>
-						<span aria-hidden="true">
-							{ direction === 'rtl' ? '→' : '←' }
-						</span>
+						<AdminIcon name={ direction === 'rtl' ? 'arrow-right' : 'arrow-left' } size={ 16 } />
 						{ __( 'Back to sections', 'melipayamak-otp' ) }
 					</button>
 
 					<header className="otp-app__page-header">
+						<nav className="otp-app__breadcrumbs" aria-label={ __( 'Breadcrumb', 'melipayamak-otp' ) }>
+							<ol>
+								<li>{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }</li>
+								<li aria-current="page">{ activeTab.label }</li>
+							</ol>
+						</nav>
 						<p className="otp-app__eyebrow">
 							{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
 						</p>
@@ -370,9 +370,26 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						onChange={ ( draft ) =>
 							dispatch( { type: 'update', draft } )
 						}
-						onResetAll={ resetAll }
+						onResetAll={ () => setResetConfirmationOpen( true ) }
 						onResetTab={ resetActiveTab }
 					/>
+					{ resetConfirmationOpen && (
+						<Modal
+							title={ __( 'Reset all settings?', 'melipayamak-otp' ) }
+							onRequestClose={ () => setResetConfirmationOpen( false ) }
+						>
+							<p>{ __( 'All settings will return to their plugin defaults. This only changes the current draft; nothing is saved until you choose Save settings.', 'melipayamak-otp' ) }</p>
+							<div className="otp-app__modal-actions">
+								<Button variant="tertiary" onClick={ () => setResetConfirmationOpen( false ) }>
+									{ __( 'Cancel', 'melipayamak-otp' ) }
+								</Button>
+								<Button variant="primary" isDestructive onClick={ resetAll }>
+									<AdminIcon name="rotate-ccw" size={ 15 } />
+									{ __( 'Reset all settings', 'melipayamak-otp' ) }
+								</Button>
+							</div>
+						</Modal>
+					) }
 				</main>
 			</div>
 		</div>
