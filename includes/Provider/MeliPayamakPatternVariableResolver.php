@@ -138,9 +138,14 @@ final class MeliPayamakPatternVariableResolver {
 		}
 
 		if ( strlen( $value ) > 100 ) {
-			$value = function_exists( 'mb_strcut' )
-				? mb_strcut( $value, 0, 100, 'UTF-8' )
-				: substr( $value, 0, 100 );
+			if ( function_exists( 'mb_strcut' ) ) {
+				$value = mb_strcut( $value, 0, 100, 'UTF-8' );
+			} else {
+				$value = substr( $value, 0, 100 );
+				while ( '' !== $value && 1 !== preg_match( '//u', $value ) ) {
+					$value = substr( $value, 0, -1 );
+				}
+			}
 		}
 
 		return $value;
