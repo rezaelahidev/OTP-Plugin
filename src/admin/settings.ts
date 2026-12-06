@@ -20,8 +20,32 @@ export type PatternMethodVariant =
 	| 'base_number2'
 	| 'base_number3'
 	| 'base_number4';
+export type PatternVariableType =
+	| 'otp'
+	| 'text'
+	| 'user_id'
+	| 'user_login'
+	| 'user_display_name'
+	| 'user_email'
+	| 'user_first_name'
+	| 'user_last_name'
+	| 'user_nickname'
+	| 'user_url'
+	| 'user_registered'
+	| 'user_role'
+	| 'user_phone'
+	| 'user_custom_field'
+	| 'site_name'
+	| 'site_url'
+	| 'home_url'
+	| 'admin_email'
+	| 'site_description'
+	| 'site_language'
+	| 'site_timezone'
+	| 'current_year';
+
 export interface PatternVariableSetting {
-	type: 'otp' | 'text';
+	type: PatternVariableType;
 	value: string;
 }
 
@@ -414,7 +438,31 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		settings.provider.pattern_variables.every(
 			( variable ) =>
 				isRecord( variable ) &&
-				( variable.type === 'otp' || variable.type === 'text' ) &&
+				typeof variable.type === 'string' &&
+				[
+					'otp',
+					'text',
+					'user_id',
+					'user_login',
+					'user_display_name',
+					'user_email',
+					'user_first_name',
+					'user_last_name',
+					'user_nickname',
+					'user_url',
+					'user_registered',
+					'user_role',
+					'user_phone',
+					'user_custom_field',
+					'site_name',
+					'site_url',
+					'home_url',
+					'admin_email',
+					'site_description',
+					'site_language',
+					'site_timezone',
+					'current_year',
+				].includes( variable.type ) &&
 				isString( variable.value )
 		) &&
 		isRecord( settings.login_register ) &&
