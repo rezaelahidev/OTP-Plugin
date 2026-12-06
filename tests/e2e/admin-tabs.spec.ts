@@ -268,3 +268,41 @@ test( 'supports keyboard navigation and returns focus to the selected tab', asyn
 	await expect( dashboardTab ).toHaveAttribute( 'aria-selected', 'true' );
 	await expect( dashboardTab ).toBeFocused();
 } );
+
+
+test( 'groups registration and delivery controls in their related tabs', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+
+	await adminApp.locator( '#otp-tab-general' ).click();
+	const generalPanel = adminApp.locator( '#otp-panel-general' );
+	await expect( generalPanel.locator( '#provider-auth-model' ) ).toBeVisible();
+	await expect( generalPanel.locator( '#send-voice-logic' ) ).toHaveCount( 0 );
+	await expect( generalPanel.locator( '#smart-sms-logic' ) ).toHaveCount( 0 );
+
+	await adminApp.locator( '#otp-tab-login-register' ).click();
+	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
+	await expect( loginPanel.locator( '#custom-field-key-0' ) ).toBeVisible();
+	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
+	await expect( loginPanel.locator( '#fallback-bale' ) ).toHaveCount( 0 );
+	await expect( loginPanel.locator( '#fallback-voice' ) ).toHaveCount( 0 );
+	await expect( loginPanel.locator( '#webhook-enabled' ) ).toHaveCount( 0 );
+
+	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
+	for ( const controlId of [
+		'send-voice-logic',
+		'smart-sms-logic',
+		'fallback-bale',
+		'fallback-voice',
+	] ) {
+		await expect( otpPanel.locator( `#${ controlId }` ) ).toBeVisible();
+	}
+
+	await adminApp.locator( '#otp-tab-advanced' ).click();
+	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
+	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
+	await expect( advancedPanel.locator( '#redirect-page-id' ) ).toHaveCount( 0 );
+	await expect( advancedPanel.getByRole( 'button', { name: 'Add custom field' } ) ).toHaveCount( 0 );
+} );
