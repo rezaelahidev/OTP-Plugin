@@ -282,3 +282,17 @@ The selectable variable types are limited to: `otp`, `text`, `user_login`, `user
 Only fixed-text parts expose the **Treat this text as a relative link** toggle. When enabled, the value must be a root-relative path beginning with one slash; absolute URLs, protocol-relative URLs, hostnames/domain paths, whitespace, control characters, and semicolons are rejected. The restriction does not apply to ordinary text parts. Every completed argument is capped at 100 bytes after concatenation.
 
 Legacy flat `{ type, value }` settings are normalized as one-part arguments when loaded, preserving existing saved configurations without introducing a database table or schema-version migration.
+
+
+## M15.2 — Shared toggle interaction addendum (2026-12-06)
+
+The shared `ToggleControl` must use its native checkbox as the single source of truth for pointer, label, and keyboard interaction.
+
+- The visible text label is the checkbox's only associated label and accessible name. Do not add a second hidden label that duplicates or changes that name.
+- The complete visible switch surface (track and thumb) must be a pointer hit target for the native checkbox. The decorative track must not intercept pointer events.
+- The native checkbox remains focusable and keyboard-operable. Its checked state is exposed through native checkbox semantics, and the adjacent track displays a visible focus indicator for keyboard focus.
+- When a description is provided, connect it to the checkbox with `aria-describedby`.
+- Support a native disabled state; disabled controls must not change through pointer, label, or keyboard activation and must have a non-interactive cursor affordance.
+- Preserve the existing logical-direction CSS so the switch remains correctly positioned in both LTR and RTL layouts. Do not introduce a second state owner or a separate click handler on the decorative track.
+
+Regression coverage must verify label activation and switch-surface activation independently, assert exactly one state-change callback per activation, cover disabled behavior and accessible name/description, and exercise keyboard plus RTL/LTR browser interactions. Unit tests cover component semantics and callback behavior; WordPress admin Playwright coverage verifies real pointer hit targets and browser keyboard/direction behavior.
