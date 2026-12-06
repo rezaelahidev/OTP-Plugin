@@ -33,8 +33,8 @@ This inventory was checked against `src/admin/tabs.ts`, the `panels` map and reu
 |---|---|
 | Dashboard | Connection status; active lines; SMS sent/received today; credits and entitlements. Account/usage values are explicitly unavailable and the dashboard does not initiate a connection check. |
 | General | Active authentication profile; Legacy WebService username/password; Console REST auth-token profile; OTP delivery method; approved-pattern body ID and ordered pattern argument/part editor. |
-| Login/Register | Verification method; registration enablement; login line number; login-path enablement/value; default role; maximum failed attempts; lockout duration; registration custom-field builder; post-login destination. Custom fields and destination retain their existing `advanced.*` storage keys. |
-| OTP Settings | OTP length, expiry, resend delay, sender mode, sender line, and conditional backup sender lines; SendVoiceLogic and SmartSMSLogic routing preferences; Bale Bot and Voice OTP fallback toggles. |
+| Login/Register | Verification method; registration enablement; login-path enablement/value; default role; maximum failed attempts; lockout duration; registration custom-field builder; post-login destination. Custom fields and destination retain their existing `advanced.*` storage keys. |
+| OTP Settings | OTP length, expiry, resend delay, sender mode, sender line, conditional backup sender lines, and the existing login line number; SendVoiceLogic and SmartSMSLogic routing preferences; Bale Bot and Voice OTP fallback toggles. |
 | Styles | Authentication template; logo visibility and Media Library attachment; copyright visibility/text; background, text, accent and border colors; border radius; form width; field spacing; base font size; form alignment. |
 | WooCommerce Compatibility | WooCommerce checkout integration; billing-phone metadata compatibility; force-login-before-checkout behavior. |
 | Logs | Error-reporting preference. |
@@ -49,9 +49,9 @@ M15.3 explicitly relocates fields where the current tab did not match the admini
 - Move SendVoiceLogic and SmartSMSLogic from General to OTP Settings, alongside OTP sender and delivery configuration.
 - Move Bale Bot and Voice OTP fallback toggles from Login/Register to OTP Settings because they represent alternate delivery channels, not authentication policy.
 - Keep provider authentication profiles, credentials, delivery method, approved pattern body and ordered arguments together in General.
-- Keep the legacy login line number in Login/Register; do not rename or reinterpret its persisted meaning.
+- Move the legacy login line number into OTP Settings beside sender configuration; do not rename or reinterpret its persisted meaning.
 
-These are presentation/ownership changes only. Do not rename, migrate, delete, or reshape any setting key. Reset This Tab must follow visible field ownership: Login/Register resets the relocated custom fields and destination while preserving the template selection; OTP Settings resets its delivery toggles and the existing `general.*` routing booleans; Styles resets `styles.*` and `login_register.template_id`; Advanced resets webhook fields only. General resets provider/credential configuration without clearing routing preferences. Every reset remains staged until Save.
+These are presentation/ownership changes only. Do not rename, migrate, delete, or reshape any setting key. Reset This Tab must follow visible field ownership: Login/Register resets the relocated custom fields and destination while preserving the template selection, line number, and fallback toggles now owned by other tabs; OTP Settings resets its delivery toggles, line number, and the existing `general.*` routing booleans; Styles resets `styles.*` and `login_register.template_id`; Advanced resets webhook fields only. General resets provider/credential configuration without clearing routing preferences. Every reset remains staged until Save.
 
 Dashboard values that the plugin cannot currently retrieve remain visibly unavailable; this work does not fabricate metrics or add a new account API call.
 
