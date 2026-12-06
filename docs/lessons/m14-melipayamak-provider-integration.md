@@ -34,7 +34,7 @@ scope: direct OTP and approved-pattern REST delivery
 
 ## Dynamic pattern-variable resolution
 
-- Keep the row model ordered and explicit: `type` plus `value`. Exactly one `otp` slot is mandatory; repeated user, site, WooCommerce, and fixed-text variable types are valid.
+- Keep the row model ordered and explicit: `type` plus `value`. At least one `otp` slot is mandatory; repeated user, site, WooCommerce, fixed-text, and OTP variable types are valid. Every OTP slot receives the same generated challenge code.
 - Use a per-row admin selector. A type change clears stale values; fixed text gets an editable value, OTP is read-only, and plugin custom fields use a second selector populated only from the configured registration fields.
 - Resolve values on the server for each send. Pass the verified identity's WordPress user ID from `AuthenticationService` through the delivery boundary; never trust a user ID or profile values from the browser.
 - A registration request cannot use the future WordPress account's profile because that account is created only after OTP verification. User-specific fields therefore resolve to a non-empty `-` fallback when no verified account exists. This avoids assuming that an empty pattern argument is accepted by the provider; administrators should account for the fallback in the approved pattern wording.
