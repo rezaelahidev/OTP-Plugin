@@ -2214,6 +2214,7 @@ export function SectionPanels( {
 			<SettingsCard
 				title={ __( 'Operational logging', 'melipayamak-otp' ) }
 				icon="scroll-text"
+				wide
 			>
 				<ToggleControl
 					checked={ settings.logs.error_reports_enabled }
