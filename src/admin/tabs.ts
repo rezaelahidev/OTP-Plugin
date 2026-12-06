@@ -44,7 +44,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'settings',
 		label: __( 'General', 'melipayamak-otp' ),
 		description: __(
-			'Configure the MeliPayamak account profile and message-sending behavior.',
+			'Configure MeliPayamak credentials, provider authentication, and approved OTP message delivery.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -55,8 +55,8 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'MeliPayamak requirements to send SMS',
 						'melipayamak-otp'
 					),
-					__( 'MeliPayamak SendVoiceLogic', 'melipayamak-otp' ),
-					__( 'MeliPayamak SmartSMSLogic', 'melipayamak-otp' ),
+					__( 'MeliPayamak credential profiles', 'melipayamak-otp' ),
+					__( 'OTP delivery method and approved pattern configuration', 'melipayamak-otp' ),
 				],
 			},
 		],
@@ -66,7 +66,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'users',
 		label: __( 'Login/Register', 'melipayamak-otp' ),
 		description: __(
-			'Set login and registration policies, account roles, and authentication safeguards.',
+			'Set login and registration policies, registration fields, account roles, security safeguards, and the post-login destination.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -93,7 +93,8 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'melipayamak-otp'
 					),
 					__(
-						'Fallback login or registration methods',
+						'Registration custom fields',
+					__( 'Post-login destination', 'melipayamak-otp' ),
 						'melipayamak-otp'
 					),
 				],
@@ -105,7 +106,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'shield-check',
 		label: __( 'OTP Settings', 'melipayamak-otp' ),
 		description: __(
-			'Configure OTP lifetime, resend timing, and message delivery mode.',
+			'Configure OTP lifetime, sender settings, message routing, and fallback delivery methods.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -119,6 +120,8 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'Send from: specific line, service, shared line, smart backup lines, or voice',
 						'melipayamak-otp'
 					),
+					__( 'Message routing preferences', 'melipayamak-otp' ),
+					__( 'Fallback delivery methods', 'melipayamak-otp' ),
 				],
 			},
 		],
@@ -215,18 +218,14 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'sliders-horizontal',
 		label: __( 'Advanced', 'melipayamak-otp' ),
 		description: __(
-			'Manage registration custom fields, webhook options, and post-login destination.',
+			'Configure technical webhook integration options.',
 			'melipayamak-otp'
 		),
 		sections: [
 			{
 				heading: __( 'Advanced checklist', 'melipayamak-otp' ),
 				items: [
-					__(
-						'Custom fields for login and registration forms',
-						'melipayamak-otp'
-					),
-					__(
+										__(
 						'Webhook during login or registration',
 						'melipayamak-otp'
 					),
