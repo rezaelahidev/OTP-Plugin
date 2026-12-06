@@ -5,6 +5,7 @@ The M15.3 admin interface uses a small, locally embedded set of SVG path data em
 - Upstream project: https://github.com/lucide-icons/lucide
 - Official license: https://github.com/lucide-icons/lucide/blob/main/LICENSE
 - Icon source: Lucide Icons and Contributors; upstream files are in the repository's `icons/` directory.
+- Verified upstream SVG files: `layout-dashboard`, `settings`, `users`, `shield-check`, `palette`, `shopping-bag`, `scroll-text`, `send`, `sliders-horizontal`, `user-round`, `image`, `badge-check`, `type`, `save`, `rotate-ccw`, `arrow-left`, `arrow-right`, `key-round`, `undo-2`, `plus`, `trash`, `arrow-up`, and `arrow-down`.
 - No Lucide runtime package, CDN request, or external asset request is required by the plugin.
 
 The Lucide project is distributed under the ISC License. The following icon concepts used here are also listed by Lucide as derived from Feather and covered by the MIT License: `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `plus`, `shopping-bag`, `trash`, and `type`.
