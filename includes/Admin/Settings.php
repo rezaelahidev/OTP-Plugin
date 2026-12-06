@@ -844,7 +844,7 @@ final class Settings {
 					if ( $is_link && ( '/' !== $value && ( ! str_starts_with( $value, '/' ) || str_starts_with( $value, '//' ) ) ) ) {
 						return $this->invalid_setting( $part_field . '.value', __( 'Relative links must start with one slash and cannot contain a domain or URL scheme.', 'melipayamak-otp' ) );
 					}
-					if ( $is_link && ( str_contains( $value, '\\\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) ) {
+					if ( $is_link && ( str_contains( $value, '\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) ) {
 						return $this->invalid_setting( $part_field . '.value', __( 'Relative links cannot contain whitespace, control characters, or URL schemes.', 'melipayamak-otp' ) );
 					}
 			} elseif ( 'user_custom_field' === $type ) {
