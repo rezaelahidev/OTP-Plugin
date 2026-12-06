@@ -325,7 +325,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					<header className="otp-app__page-header">
 						<nav
 							className="otp-app__breadcrumbs"
-							aria-label={ __( 'Settings sections', 'melipayamak-otp' ) }
+							aria-label={ __( 'Breadcrumb', 'melipayamak-otp' ) }
 						>
 							<ol>
 								<li>{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }</li>
