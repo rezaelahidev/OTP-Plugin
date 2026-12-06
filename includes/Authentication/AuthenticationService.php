@@ -161,7 +161,8 @@ final class AuthenticationService {
 		}
 
 		try {
-			$sent = $this->delivery->deliver( $phone_e164, $code );
+			$delivery_user_id = ! is_wp_error( $identity ) && is_object( $identity ) && isset( $identity->user_id ) ? (int) $identity->user_id : null;
+			$sent = $this->delivery->deliver( $phone_e164, $code, false, $delivery_user_id );
 		} catch ( Throwable $exception ) {
 			$sent = OtpDeliveryResult::indeterminate( 'transport_exception' );
 		}
