@@ -9,8 +9,8 @@ import { TabPanel } from '@wordpress/components';
 /**
  * Internal dependencies
  */
-import { TAB_DEFINITIONS } from '../tabs';
 import { isValidPatternText } from '../settings';
+import { TAB_DEFINITIONS } from '../tabs';
 import type {
 	AdminOption,
 	ClearCredentialProfiles,
@@ -939,7 +939,7 @@ export function SectionPanels( {
 																	)
 																}
 															/>
-															
+
 														</>
 													);
 												} else if (
