@@ -1,13 +1,13 @@
 # Lucide SVG icon attribution
 
-The M15.3 admin interface uses a small, locally embedded set of hand-authored/adjusted SVG paths based on the Lucide icon family and its visual conventions.
+The M15.3 admin interface uses a small, locally embedded set of SVG path data embedded from the upstream Lucide icon files listed below. The markup is rendered locally with a shared 24×24 viewBox and current-color stroke.
 
 - Upstream project: https://github.com/lucide-icons/lucide
 - Official license: https://github.com/lucide-icons/lucide/blob/main/LICENSE
-- Icon source: Lucide Icons and Contributors.
+- Icon source: Lucide Icons and Contributors; upstream files are in the repository's `icons/` directory.
 - No Lucide runtime package, CDN request, or external asset request is required by the plugin.
 
-The Lucide project is distributed under the ISC License. The following icon concepts used here are also listed by Lucide as derived from Feather and covered by the MIT License: `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `plus`, `shopping-bag`, `trash-2`, and `type`.
+The Lucide project is distributed under the ISC License. The following icon concepts used here are also listed by Lucide as derived from Feather and covered by the MIT License: `arrow-down`, `arrow-left`, `arrow-right`, `arrow-up`, `plus`, `shopping-bag`, `trash`, and `type`.
 
 ## ISC License
 
