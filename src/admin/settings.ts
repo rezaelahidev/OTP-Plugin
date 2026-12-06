@@ -47,14 +47,35 @@ export interface PatternVariableSetting {
 
 /** Mirrors server-side fixed-text and automatic relative-path validation. */
 export function isValidPatternText( value: string ): boolean {
-	if ( ! value.trim() || value.includes( ';' ) ||
-		/[\u0000-\u001F\u007F]/.test( value ) || /\p{L}\.\p{L}/u.test( value ) ) return false;
-	const looksLikePath = value.startsWith( '/' ) || value.includes( '/' ) ||
-		( value.includes( '?' ) && value.includes( '=' ) && ! /\s/u.test( value ) );
-	if ( ! looksLikePath ) return true;
-	if ( value.startsWith( '//' ) || value.includes( '\\' ) || /\s/u.test( value ) ||
-		/^[a-z][a-z0-9+.-]*:/i.test( value ) ) return false;
-	return /^\/?(?:[\p{L}\p{N}_~%-]+\/)*[\p{L}\p{N}_~%-]+\/?(?:\?[\p{L}\p{N}_~%=&+\-._]*)?$/u.test( value );
+	if (
+		! value.trim() ||
+		value.includes( ';' ) ||
+		/[\\u0000-\\u001F\\u007F]/.test( value ) ||
+		/\\p{L}\\.\\p{L}/u.test( value )
+	) {
+		return false;
+	}
+
+	const looksLikePath =
+		value.startsWith( '/' ) ||
+		value.includes( '/' ) ||
+		( value.includes( '?' ) && value.includes( '=' ) && ! /\\s/u.test( value ) );
+	if ( ! looksLikePath ) {
+		return true;
+	}
+
+	if (
+		value.startsWith( '//' ) ||
+		value.includes( '\\\\' ) ||
+		/\\s/u.test( value ) ||
+		/^[a-z][a-z0-9+.-]*:/i.test( value )
+	) {
+		return false;
+	}
+
+	return /^\\/?(?:[\\p{L}\\p{N}_~%-]+\\/)*[\\p{L}\\p{N}_~%-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._]*)?$/u.test(
+		value
+	);
 }
 
 export type CustomFieldType =
