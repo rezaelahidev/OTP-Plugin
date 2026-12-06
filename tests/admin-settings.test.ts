@@ -334,9 +334,9 @@ describe( 'OTP admin settings draft state', () => {
 		settings.provider.pattern_variables[ 0 ].parts[ 0 ].value = 'کد تأیید شما';
 		expect( validateSettings( settings ) ).toEqual( {} );
 		settings.provider.pattern_variables[ 0 ].parts[ 0 ].value = 'متن example.com';
-		expect( validateSettings( settings ) ).toHaveProperty(
-			'provider.pattern_variables.0.parts.0.value'
-		);
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'provider.pattern_variables.0.parts.0.value',
+		] );
 	} );
 
 } );
