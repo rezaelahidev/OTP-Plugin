@@ -44,7 +44,7 @@ Each pattern variable is an ordered `{ "type": "...", "value": "..." }` entry. S
 - OTP-Plugin registration custom fields: `user_custom_field`, with `value` set to the key of a currently configured registration custom field. Arbitrary user-meta keys are not supported.
 - WordPress site fields: `site_name`, `site_url`, `home_url`, `admin_email`, `site_description`, `site_language`, `site_timezone`, and `current_year`.
 
-All dynamic types except `user_custom_field` require an empty `value`; `user_custom_field` stores only its allowlisted field key. Repeated dynamic types are supported and preserve their individual positions. Exactly one `otp` placeholder is required.
+All dynamic types except `user_custom_field` require an empty `value`; `user_custom_field` stores only its allowlisted field key. Repeated dynamic types, including `otp`, are supported and preserve their individual positions. At least one `otp` placeholder is required; every OTP position receives the same generated code.
 
 At OTP request time, `AuthenticationService` passes the verified identity's WordPress user ID to the delivery boundary when one exists. The provider-side resolver reads only the allowlisted WordPress user properties, configured OTP-Plugin registration metadata, and known WooCommerce billing metadata. It never reads arbitrary user metadata, passwords, session data, API keys, or authentication tokens. All resolved values are sanitized, truncated to the provider argument limit, and stripped of semicolons/control characters before serialization.
 
