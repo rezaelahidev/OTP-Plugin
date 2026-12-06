@@ -56,10 +56,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'melipayamak-otp'
 					),
 					__( 'MeliPayamak Authentication', 'melipayamak-otp' ),
-					__(
-						'OTP delivery method',
-						'melipayamak-otp'
-					),
+					__( 'OTP delivery method', 'melipayamak-otp' ),
 				],
 			},
 		],
@@ -91,10 +88,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'Security settings and login attempt limits',
 						'melipayamak-otp'
 					),
-					__(
-						'Custom fields',
-						'melipayamak-otp'
-					),
+					__( 'Custom fields', 'melipayamak-otp' ),
 					__( 'Post-login destination', 'melipayamak-otp' ),
 				],
 			},
@@ -119,10 +113,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'Send from: specific line, service, shared line, smart backup lines, or voice',
 						'melipayamak-otp'
 					),
-					__(
-						'Line number',
-						'melipayamak-otp'
-					),
+					__( 'Line number', 'melipayamak-otp' ),
 					__( 'Message routing options', 'melipayamak-otp' ),
 					__( 'Fallback methods', 'melipayamak-otp' ),
 				],
