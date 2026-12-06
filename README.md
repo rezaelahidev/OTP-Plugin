@@ -11,7 +11,7 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [cre
 1. Configure the **Legacy WebService** username and password/API credential in the General settings section. The Console REST Auth Token profile is separate and is not used by this adapter.
 2. In OTP delivery settings, select either **Direct OTP** or **Approved pattern**.
 3. Direct OTP uses the provider's fixed OTP message and requires a configured sender line.
-4. Approved pattern requires a provider-approved body ID and ordered variables. Exactly one variable is the generated OTP. The implementation uses the REST `BaseServiceNumber` operation with the M14 semicolon-delimited ordered `text` serialization contract; fixed text values cannot contain semicolons, and there is no method-variant selector.
+4. Approved pattern requires a provider-approved body ID and ordered variables. At least one variable is the generated OTP; the same code may occupy multiple pattern positions. The implementation uses the REST `BaseServiceNumber` operation with the M14 semicolon-delimited ordered `text` serialization contract; fixed text values cannot contain semicolons, and there is no method-variant selector.
 5. Save the settings. Use the Test tab to send a generated test code to a mobile number you control. This action sends a real SMS and may incur provider charges; it is protected by administrator capability and a WordPress REST nonce and has a per-administrator cooldown.
 6. Once configured, the existing login/register OTP forms use the same provider gateway automatically. A failed provider send invalidates the corresponding challenge.
 
