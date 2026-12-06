@@ -1,4 +1,3 @@
-import { __ } from '@wordpress/i18n';
 import type { ChangeEvent, ReactNode } from 'react';
 
 type FieldProps = {
@@ -213,6 +212,7 @@ type ToggleControlProps = {
 	checked: boolean;
 	onChange: ( checked: boolean ) => void;
 	description?: string;
+	disabled?: boolean;
 };
 
 export function ToggleControl( {
@@ -221,6 +221,7 @@ export function ToggleControl( {
 	checked,
 	onChange,
 	description,
+	disabled = false,
 }: ToggleControlProps ) {
 	const onChangeToggle = ( event: ChangeEvent< HTMLInputElement > ) =>
 		onChange( event.currentTarget.checked );
@@ -232,23 +233,27 @@ export function ToggleControl( {
 					{ label }
 				</label>
 				{ description && (
-					<p className="otp-app__field-description">
+					<p
+						className="otp-app__field-description"
+						id={ `${ id }-description` }
+					>
 						{ description }
 					</p>
 				) }
 			</div>
 			<span className="otp-app__switch">
 				<input
+					aria-describedby={
+						description ? `${ id }-description` : undefined
+					}
 					checked={ checked }
+					disabled={ disabled }
 					id={ id }
 					onChange={ onChangeToggle }
 					type="checkbox"
 				/>
 				<span className="otp-app__switch-track" aria-hidden="true" />
 			</span>
-			<label className="screen-reader-text" htmlFor={ id }>
-				{ __( 'Toggle', 'melipayamak-otp' ) }: { label }
-			</label>
 		</div>
 	);
 }
