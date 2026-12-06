@@ -181,6 +181,9 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 	const adminApp = await openAdminSettings( page );
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
+	await adminApp.getByRole( 'button', { name: 'Reset this tab' } ).click();
+	await expect( page.getByRole( 'dialog' ) ).toBeHidden();
+
 	await adminApp.getByRole( 'button', { name: 'Reset all' } ).click();
 
 	const dialog = page.getByRole( 'dialog' );
