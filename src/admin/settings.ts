@@ -264,7 +264,9 @@ export function cloneSettings( settings: OtpSettings ): OtpSettings {
 		provider: {
 			...settings.provider,
 			pattern_variables: settings.provider.pattern_variables.map(
-				( variable ) => ( { ...variable } )
+				( argument ) => ( {
+					parts: argument.parts.map( ( part ) => ( { ...part } ) ),
+				} )
 			),
 		},
 		login_register: { ...settings.login_register },
@@ -339,7 +341,9 @@ export function resetSettingsTab(
 			next.provider = {
 				...defaults.provider,
 				pattern_variables: defaults.provider.pattern_variables.map(
-					( variable ) => ( { ...variable } )
+					( argument ) => ( {
+						parts: argument.parts.map( ( part ) => ( { ...part } ) ),
+					} )
 				),
 			};
 			next.otp.smart_backup_lines = [
