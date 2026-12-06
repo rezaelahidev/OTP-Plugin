@@ -33,6 +33,7 @@ import {
 	CredentialProfileActions,
 } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
+import { AdminIcon } from './AdminIcon';
 
 type SectionPanelsProps = {
 	activeTabId: string;
@@ -468,6 +469,7 @@ export function SectionPanels( {
 			<div className="otp-app__card-grid">
 				<SettingsCard
 					title={ __( 'Connection status', 'melipayamak-otp' ) }
+					icon="settings"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Not connected', 'melipayamak-otp' ) }
@@ -479,13 +481,17 @@ export function SectionPanels( {
 						) }
 					</p>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
+				<SettingsCard
+					title={ __( 'Active lines', 'melipayamak-otp' ) }
+					icon="send"
+				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
 					</p>
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'SMS sent today', 'melipayamak-otp' ) }
+					icon="send"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -493,6 +499,7 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'SMS received today', 'melipayamak-otp' ) }
+					icon="send"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -503,6 +510,7 @@ export function SectionPanels( {
 						'Credits and entitlements',
 						'melipayamak-otp'
 					) }
+					icon="badge-check"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -517,6 +525,8 @@ export function SectionPanels( {
 						'MeliPayamak Authentication',
 						'melipayamak-otp'
 					) }
+					icon="settings"
+					wide
 				>
 					<SelectControl
 						id="provider-auth-model"
@@ -584,7 +594,10 @@ export function SectionPanels( {
 					>
 						{ ( tab ) => {
 							const legacy = (
-								<SettingsCard title={ tab.title }>
+								<SettingsCard
+									title={ tab.title }
+									icon="key-round"
+								>
 									<CredentialStatusLine
 										configured={
 											! credentialUpdates
@@ -782,6 +795,8 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
+					icon="send"
+					wide
 				>
 					{ settings.credentials.auth_model !==
 						'legacy_webservice' && (
@@ -1039,6 +1054,10 @@ export function SectionPanels( {
 																	)
 																}
 															>
+																<AdminIcon
+																	name="arrow-up"
+																	size={ 14 }
+																/>
 																{ __(
 																	'Move part up',
 																	'melipayamak-otp'
@@ -1062,6 +1081,10 @@ export function SectionPanels( {
 																	)
 																}
 															>
+																<AdminIcon
+																	name="arrow-down"
+																	size={ 14 }
+																/>
 																{ __(
 																	'Move part down',
 																	'melipayamak-otp'
@@ -1079,6 +1102,12 @@ export function SectionPanels( {
 																		)
 																	}
 																>
+																	<AdminIcon
+																		name="trash"
+																		size={
+																			14
+																		}
+																	/>
 																	{ __(
 																		'Remove part',
 																		'melipayamak-otp'
@@ -1101,6 +1130,10 @@ export function SectionPanels( {
 													addPatternPart( index )
 												}
 											>
+												<AdminIcon
+													name="plus"
+													size={ 14 }
+												/>
 												{ __(
 													'Add part to this argument',
 													'melipayamak-otp'
@@ -1117,6 +1150,10 @@ export function SectionPanels( {
 													)
 												}
 											>
+												<AdminIcon
+													name="arrow-up"
+													size={ 14 }
+												/>
 												{ __(
 													'Move argument up',
 													'melipayamak-otp'
@@ -1136,6 +1173,10 @@ export function SectionPanels( {
 													)
 												}
 											>
+												<AdminIcon
+													name="arrow-down"
+													size={ 14 }
+												/>
 												{ __(
 													'Move argument down',
 													'melipayamak-otp'
@@ -1150,6 +1191,10 @@ export function SectionPanels( {
 													)
 												}
 											>
+												<AdminIcon
+													name="trash"
+													size={ 14 }
+												/>
 												{ __(
 													'Remove argument',
 													'melipayamak-otp'
@@ -1165,6 +1210,7 @@ export function SectionPanels( {
 								type="button"
 								onClick={ addPatternVariable }
 							>
+								<AdminIcon name="plus" size={ 14 } />
 								{ __(
 									'Add pattern argument',
 									'melipayamak-otp'
@@ -1187,40 +1233,13 @@ export function SectionPanels( {
 						</>
 					) }
 				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Message routing options', 'melipayamak-otp' ) }
-				>
-					<ToggleControl
-						checked={ settings.general.send_voice_logic }
-						description={ __(
-							'Stored for future configuration only; it does not send voice messages.',
-							'melipayamak-otp'
-						) }
-						id="send-voice-logic"
-						label={ __( 'SendVoiceLogic', 'melipayamak-otp' ) }
-						onChange={ ( checked ) =>
-							updateGeneral( { send_voice_logic: checked } )
-						}
-					/>
-					<ToggleControl
-						checked={ settings.general.smart_sms_logic }
-						description={ __(
-							'Stored for future configuration only; provider behavior is not active.',
-							'melipayamak-otp'
-						) }
-						id="smart-sms-logic"
-						label={ __( 'SmartSMSLogic', 'melipayamak-otp' ) }
-						onChange={ ( checked ) =>
-							updateGeneral( { smart_sms_logic: checked } )
-						}
-					/>
-				</SettingsCard>
 			</>
 		),
 		'login-register': (
 			<>
 				<SettingsCard
 					title={ __( 'Authentication behavior', 'melipayamak-otp' ) }
+					icon="users"
 				>
 					<SelectControl
 						id="verification-mode"
@@ -1272,17 +1291,11 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }>
-					<TextControl
-						id="login-line-number"
-						label={ __( 'Line number', 'melipayamak-otp' ) }
-						value={ settings.login_register.line_number }
-						onChange={ ( lineNumber ) =>
-							updateLogin( { line_number: lineNumber } )
-						}
-					/>
-				</SettingsCard>
-				<SettingsCard title={ __( 'Login path', 'melipayamak-otp' ) }>
+
+				<SettingsCard
+					title={ __( 'Login path', 'melipayamak-otp' ) }
+					icon="arrow-right"
+				>
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
 						description={ __(
@@ -1319,6 +1332,7 @@ export function SectionPanels( {
 						'Registration and security',
 						'melipayamak-otp'
 					) }
+					icon="shield-check"
 				>
 					<SelectControl
 						description={ __(
@@ -1412,518 +1426,11 @@ export function SectionPanels( {
 						/>
 					</div>
 				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
-				>
-					<ToggleControl
-						checked={
-							settings.login_register.fallback_bale_enabled
-						}
-						description={ __(
-							'Stored only. No Bale Bot connection or message is activated.',
-							'melipayamak-otp'
-						) }
-						id="fallback-bale"
-						label={ __( 'Bale Bot fallback', 'melipayamak-otp' ) }
-						onChange={ ( fallbackBaleEnabled ) =>
-							updateLogin( {
-								fallback_bale_enabled: fallbackBaleEnabled,
-							} )
-						}
-					/>
-					<ToggleControl
-						checked={
-							settings.login_register.fallback_voice_enabled
-						}
-						description={ __(
-							'Stored only. Voice delivery is not activated.',
-							'melipayamak-otp'
-						) }
-						id="fallback-voice"
-						label={ __( 'Voice OTP fallback', 'melipayamak-otp' ) }
-						onChange={ ( fallbackVoiceEnabled ) =>
-							updateLogin( {
-								fallback_voice_enabled: fallbackVoiceEnabled,
-							} )
-						}
-					/>
-				</SettingsCard>
-			</>
-		),
-		'otp-settings': (
-			<>
-				<SettingsCard
-					title={ __(
-						'Code timing and security',
-						'melipayamak-otp'
-					) }
-				>
-					<div className="otp-app__field-grid">
-						<NumberControl
-							error={ getFieldError( fieldErrors, 'otp.length' ) }
-							id="otp-length"
-							label={ __( 'OTP length', 'melipayamak-otp' ) }
-							max={ 8 }
-							min={ 4 }
-							unit={ __( 'digits', 'melipayamak-otp' ) }
-							value={ settings.otp.length }
-							onChange={ ( length ) => updateOtp( { length } ) }
-						/>
-						<NumberControl
-							error={ getFieldError(
-								fieldErrors,
-								'otp.expiry_seconds'
-							) }
-							id="otp-expiry"
-							label={ __( 'OTP expiry', 'melipayamak-otp' ) }
-							max={ 3600 }
-							min={ 30 }
-							unit={ __( 'seconds', 'melipayamak-otp' ) }
-							value={ settings.otp.expiry_seconds }
-							onChange={ ( expirySeconds ) =>
-								updateOtp( { expiry_seconds: expirySeconds } )
-							}
-						/>
-						<NumberControl
-							error={ getFieldError(
-								fieldErrors,
-								'otp.resend_delay_seconds'
-							) }
-							id="otp-resend-delay"
-							label={ __( 'Resend delay', 'melipayamak-otp' ) }
-							max={ 600 }
-							min={ 1 }
-							unit={ __( 'seconds', 'melipayamak-otp' ) }
-							value={ settings.otp.resend_delay_seconds }
-							onChange={ ( resendDelaySeconds ) =>
-								updateOtp( {
-									resend_delay_seconds: resendDelaySeconds,
-								} )
-							}
-						/>
-					</div>
-				</SettingsCard>
-				<SenderControls
-					errorFor={ ( name ) => getFieldError( fieldErrors, name ) }
-					idPrefix="otp"
-					senderLine={ settings.otp.sender_line }
-					senderMode={ settings.otp.sender_mode }
-					smartBackupLines={ settings.otp.smart_backup_lines }
-					onLineChange={ ( senderLine ) =>
-						updateOtp( { sender_line: senderLine } )
-					}
-					onModeChange={ setSenderMode }
-					onSmartLineChange={ ( index, value ) => {
-						const lines = [
-							...settings.otp.smart_backup_lines,
-						] as [ string, string, string ];
-						lines[ index ] = value;
-						updateOtp( { smart_backup_lines: lines } );
-					} }
-				/>
-			</>
-		),
-		styles: (
-			<>
-				<SettingsCard
-					title={ __( 'Template and branding', 'melipayamak-otp' ) }
-				>
-					<SelectControl
-						id="authentication-template"
-						label={ __(
-							'Authentication template',
-							'melipayamak-otp'
-						) }
-						value={ settings.login_register.template_id }
-						options={ [
-							{
-								value: 'basic',
-								label: __( 'Basic', 'melipayamak-otp' ),
-							},
-							{
-								value: 'digikala',
-								label: __(
-									'Digikala-inspired',
-									'melipayamak-otp'
-								),
-							},
-							{
-								value: 'snapp',
-								label: __(
-									'Snapp-inspired',
-									'melipayamak-otp'
-								),
-							},
-							{
-								value: 'tapsi',
-								label: __(
-									'Tapsi-inspired',
-									'melipayamak-otp'
-								),
-							},
-						] }
-						onChange={ ( templateId ) =>
-							updateLogin( {
-								template_id:
-									templateId as OtpSettings[ 'login_register' ][ 'template_id' ],
-							} )
-						}
-					/>
-					<ToggleControl
-						checked={ settings.styles.logo_enabled }
-						description={ __(
-							'Used as the site-wide default. A block or shortcode can override visibility for its own instance.',
-							'melipayamak-otp'
-						) }
-						id="logo-enabled"
-						label={ __(
-							'Show logo by default',
-							'melipayamak-otp'
-						) }
-						onChange={ ( logoEnabled ) =>
-							updateStyles( { logo_enabled: logoEnabled } )
-						}
-					/>
-					<MediaPickerControl
-						attachmentId={ settings.styles.logo_attachment_id }
-						description={ __(
-							'Choose a local Media Library image. A per-instance logo ID overrides this site-wide image.',
-							'melipayamak-otp'
-						) }
-						id="logo-attachment"
-						label={ __( 'Default logo image', 'melipayamak-otp' ) }
-						onChange={ ( logoAttachmentId ) =>
-							updateStyles( {
-								logo_attachment_id: logoAttachmentId,
-							} )
-						}
-					/>
-					<ToggleControl
-						checked={ settings.styles.copyright_enabled }
-						description={ __(
-							'Used as the site-wide default. A block or shortcode can override visibility for its own instance.',
-							'melipayamak-otp'
-						) }
-						id="copyright-enabled"
-						label={ __(
-							'Show copyright by default',
-							'melipayamak-otp'
-						) }
-						onChange={ ( copyrightEnabled ) =>
-							updateStyles( {
-								copyright_enabled: copyrightEnabled,
-							} )
-						}
-					/>
-					<TextControl
-						id="copyright-text"
-						label={ __(
-							'Default copyright text',
-							'melipayamak-otp'
-						) }
-						value={ settings.styles.copyright_text }
-						description={ __(
-							'Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value.',
-							'melipayamak-otp'
-						) }
-						onChange={ ( copyrightText ) =>
-							updateStyles( { copyright_text: copyrightText } )
-						}
-					/>
-				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Default colors', 'melipayamak-otp' ) }
-				>
-					<p className="otp-app__field-description">
-						{ __(
-							'Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults.',
-							'melipayamak-otp'
-						) }
-					</p>
-					<TextControl
-						id="style-background-color"
-						label={ __( 'Background color', 'melipayamak-otp' ) }
-						value={ settings.styles.background_color }
-						onChange={ ( backgroundColor ) =>
-							updateStyles( {
-								background_color: backgroundColor,
-							} )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.background_color'
-						) }
-					/>
-					<TextControl
-						id="style-text-color"
-						label={ __( 'Text color', 'melipayamak-otp' ) }
-						value={ settings.styles.text_color }
-						onChange={ ( textColor ) =>
-							updateStyles( { text_color: textColor } )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.text_color'
-						) }
-					/>
-					<TextControl
-						id="style-accent-color"
-						label={ __(
-							'Accent and button color',
-							'melipayamak-otp'
-						) }
-						value={ settings.styles.accent_color }
-						onChange={ ( accentColor ) =>
-							updateStyles( { accent_color: accentColor } )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.accent_color'
-						) }
-					/>
-					<TextControl
-						id="style-border-color"
-						label={ __(
-							'Field and border color',
-							'melipayamak-otp'
-						) }
-						value={ settings.styles.border_color }
-						onChange={ ( borderColor ) =>
-							updateStyles( { border_color: borderColor } )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.border_color'
-						) }
-					/>
-				</SettingsCard>
-				<SettingsCard
-					title={ __(
-						'Default layout and typography',
-						'melipayamak-otp'
-					) }
-				>
-					<NumberControl
-						id="style-border-radius"
-						label={ __( 'Border radius', 'melipayamak-otp' ) }
-						value={ settings.styles.border_radius }
-						min={ -1 }
-						max={ 40 }
-						unit="px"
-						description={ __(
-							'Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels.',
-							'melipayamak-otp'
-						) }
-						error={ getFieldError(
-							fieldErrors,
-							'styles.border_radius'
-						) }
-						onChange={ ( borderRadius ) =>
-							updateStyles( { border_radius: borderRadius } )
-						}
-					/>
-					<NumberControl
-						id="style-content-width"
-						label={ __( 'Form width', 'melipayamak-otp' ) }
-						value={ settings.styles.content_width }
-						min={ 0 }
-						max={ 1000 }
-						unit="px"
-						description={ __(
-							'Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width.',
-							'melipayamak-otp'
-						) }
-						error={ getFieldError(
-							fieldErrors,
-							'styles.content_width'
-						) }
-						onChange={ ( contentWidth ) =>
-							updateStyles( { content_width: contentWidth } )
-						}
-					/>
-					<NumberControl
-						id="style-spacing"
-						label={ __( 'Field spacing', 'melipayamak-otp' ) }
-						value={ settings.styles.spacing }
-						min={ 8 }
-						max={ 48 }
-						unit="px"
-						error={ getFieldError( fieldErrors, 'styles.spacing' ) }
-						onChange={ ( spacing ) => updateStyles( { spacing } ) }
-					/>
-					<NumberControl
-						id="style-font-size"
-						label={ __( 'Base font size', 'melipayamak-otp' ) }
-						value={ settings.styles.font_size }
-						min={ 12 }
-						max={ 24 }
-						unit="px"
-						error={ getFieldError(
-							fieldErrors,
-							'styles.font_size'
-						) }
-						onChange={ ( fontSize ) =>
-							updateStyles( { font_size: fontSize } )
-						}
-					/>
-					<SelectControl
-						id="style-alignment"
-						label={ __( 'Form alignment', 'melipayamak-otp' ) }
-						value={ settings.styles.alignment }
-						options={ [
-							{
-								value: 'left',
-								label: __( 'Left', 'melipayamak-otp' ),
-							},
-							{
-								value: 'center',
-								label: __( 'Center', 'melipayamak-otp' ),
-							},
-							{
-								value: 'right',
-								label: __( 'Right', 'melipayamak-otp' ),
-							},
-						] }
-						onChange={ ( alignment ) =>
-							updateStyles( {
-								alignment:
-									alignment as OtpSettings[ 'styles' ][ 'alignment' ],
-							} )
-						}
-					/>
-				</SettingsCard>
-			</>
-		),
-		woocommerce: (
-			<SettingsCard
-				title={ __( 'WooCommerce settings', 'melipayamak-otp' ) }
-			>
-				<p className="otp-app__field-description">
-					{ __(
-						'These preferences are stored only. No WooCommerce hooks or checkout behavior are active.',
-						'melipayamak-otp'
-					) }
-				</p>
-				<ToggleControl
-					checked={ settings.woocommerce.checkout_enabled }
-					id="woocommerce-checkout-enabled"
-					label={ __(
-						'Change WooCommerce checkout behavior',
-						'melipayamak-otp'
-					) }
-					onChange={ ( checkoutEnabled ) =>
-						updateWooCommerce( {
-							checkout_enabled: checkoutEnabled,
-						} )
-					}
-				/>
-				<ToggleControl
-					checked={ settings.woocommerce.billing_phone_compatibility }
-					id="billing-phone-compatibility"
-					label={ __(
-						'Billing phone metadata compatibility',
-						'melipayamak-otp'
-					) }
-					onChange={ ( billingPhoneCompatibility ) =>
-						updateWooCommerce( {
-							billing_phone_compatibility:
-								billingPhoneCompatibility,
-						} )
-					}
-				/>
-				<ToggleControl
-					checked={ settings.woocommerce.force_login_before_checkout }
-					id="force-login-before-checkout"
-					label={ __(
-						'Require login before checkout',
-						'melipayamak-otp'
-					) }
-					onChange={ ( forceLoginBeforeCheckout ) =>
-						updateWooCommerce( {
-							force_login_before_checkout:
-								forceLoginBeforeCheckout,
-						} )
-					}
-				/>
-			</SettingsCard>
-		),
-		logs: (
-			<SettingsCard
-				title={ __( 'Operational logging', 'melipayamak-otp' ) }
-			>
-				<ToggleControl
-					checked={ settings.logs.error_reports_enabled }
-					description={ __(
-						'Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.',
-						'melipayamak-otp'
-					) }
-					id="error-reports-enabled"
-					label={ __(
-						'Enable privacy-safe operational logs',
-						'melipayamak-otp'
-					) }
-					onChange={ ( errorReportsEnabled ) =>
-						updateLogs( {
-							error_reports_enabled: errorReportsEnabled,
-						} )
-					}
-				/>
-			</SettingsCard>
-		),
-		test: (
-			<SettingsCard
-				title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }
-			>
-				<p className="otp-app__notice">
-					{ __(
-						'Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control.',
-						'melipayamak-otp'
-					) }
-				</p>
-				<TextControl
-					id="test-recipient"
-					label={ __( 'Recipient phone number', 'melipayamak-otp' ) }
-					type="tel"
-					value={ testRecipient }
-					description={ __(
-						'Enter an Iranian mobile number, for example 09121234567.',
-						'melipayamak-otp'
-					) }
-					onChange={ setTestRecipient }
-				/>
-				{ ! providerTestReady && (
-					<p className="otp-app__notice" role="status">
-						{ __(
-							'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.',
-							'melipayamak-otp'
-						) }
-					</p>
-				) }
-				<button
-					className="button button-primary"
-					disabled={
-						! providerTestReady ||
-						testSending ||
-						! testRecipient.trim()
-					}
-					onClick={ () => void sendTestCode() }
-					type="button"
-				>
-					{ testSending
-						? __( 'Sending…', 'melipayamak-otp' )
-						: __( 'Send test code', 'melipayamak-otp' ) }
-				</button>
-				{ testFeedback && (
-					<p className="otp-app__notice" role="status">
-						{ testFeedback }
-					</p>
-				) }
-			</SettingsCard>
-		),
-		advanced: (
-			<>
+
 				<SettingsCard
 					title={ __( 'Custom fields', 'melipayamak-otp' ) }
+					icon="users"
+					wide
 				>
 					<p className="otp-app__field-description">
 						{ __(
@@ -2082,6 +1589,10 @@ export function SectionPanels( {
 													}
 													type="button"
 												>
+													<AdminIcon
+														name="trash"
+														size={ 14 }
+													/>
 													{ __(
 														'Remove choice',
 														'melipayamak-otp'
@@ -2117,6 +1628,7 @@ export function SectionPanels( {
 										}
 										type="button"
 									>
+										<AdminIcon name="plus" size={ 14 } />
 										{ __(
 											'Add choice',
 											'melipayamak-otp'
@@ -2137,6 +1649,7 @@ export function SectionPanels( {
 								}
 								type="button"
 							>
+								<AdminIcon name="trash" size={ 14 } />
 								{ __( 'Remove field', 'melipayamak-otp' ) }
 							</button>
 						</fieldset>
@@ -2162,6 +1675,7 @@ export function SectionPanels( {
 						}
 						type="button"
 					>
+						<AdminIcon name="plus" size={ 14 } />
 						{ __( 'Add custom field', 'melipayamak-otp' ) }
 					</button>
 					{ fieldErrors[ 'advanced.custom_fields' ] && (
@@ -2170,37 +1684,9 @@ export function SectionPanels( {
 						</p>
 					) }
 				</SettingsCard>
-				<SettingsCard title={ __( 'Webhook', 'melipayamak-otp' ) }>
-					<ToggleControl
-						checked={ settings.advanced.webhook_enabled }
-						description={ __(
-							'Stored only. No webhook requests are made.',
-							'melipayamak-otp'
-						) }
-						id="webhook-enabled"
-						label={ __( 'Enable webhook', 'melipayamak-otp' ) }
-						onChange={ ( webhookEnabled ) =>
-							updateAdvanced( {
-								webhook_enabled: webhookEnabled,
-							} )
-						}
-					/>
-					<TextControl
-						error={ getFieldError(
-							fieldErrors,
-							'advanced.webhook_url'
-						) }
-						id="webhook-url"
-						label={ __( 'Webhook URL', 'melipayamak-otp' ) }
-						type="url"
-						value={ settings.advanced.webhook_url }
-						onChange={ ( webhookUrl ) =>
-							updateAdvanced( { webhook_url: webhookUrl } )
-						}
-					/>
-				</SettingsCard>
 				<SettingsCard
 					title={ __( 'After-login destination', 'melipayamak-otp' ) }
+					icon="arrow-right"
 				>
 					<SelectControl
 						description={ __(
@@ -2249,6 +1735,604 @@ export function SectionPanels( {
 				</SettingsCard>
 			</>
 		),
+		'otp-settings': (
+			<>
+				<SettingsCard
+					title={ __(
+						'Code timing and security',
+						'melipayamak-otp'
+					) }
+					icon="shield-check"
+				>
+					<div className="otp-app__field-grid">
+						<NumberControl
+							error={ getFieldError( fieldErrors, 'otp.length' ) }
+							id="otp-length"
+							label={ __( 'OTP length', 'melipayamak-otp' ) }
+							max={ 8 }
+							min={ 4 }
+							unit={ __( 'digits', 'melipayamak-otp' ) }
+							value={ settings.otp.length }
+							onChange={ ( length ) => updateOtp( { length } ) }
+						/>
+						<NumberControl
+							error={ getFieldError(
+								fieldErrors,
+								'otp.expiry_seconds'
+							) }
+							id="otp-expiry"
+							label={ __( 'OTP expiry', 'melipayamak-otp' ) }
+							max={ 3600 }
+							min={ 30 }
+							unit={ __( 'seconds', 'melipayamak-otp' ) }
+							value={ settings.otp.expiry_seconds }
+							onChange={ ( expirySeconds ) =>
+								updateOtp( { expiry_seconds: expirySeconds } )
+							}
+						/>
+						<NumberControl
+							error={ getFieldError(
+								fieldErrors,
+								'otp.resend_delay_seconds'
+							) }
+							id="otp-resend-delay"
+							label={ __( 'Resend delay', 'melipayamak-otp' ) }
+							max={ 600 }
+							min={ 1 }
+							unit={ __( 'seconds', 'melipayamak-otp' ) }
+							value={ settings.otp.resend_delay_seconds }
+							onChange={ ( resendDelaySeconds ) =>
+								updateOtp( {
+									resend_delay_seconds: resendDelaySeconds,
+								} )
+							}
+						/>
+					</div>
+				</SettingsCard>
+				<SenderControls
+					errorFor={ ( name ) => getFieldError( fieldErrors, name ) }
+					idPrefix="otp"
+					senderLine={ settings.otp.sender_line }
+					senderMode={ settings.otp.sender_mode }
+					smartBackupLines={ settings.otp.smart_backup_lines }
+					onLineChange={ ( senderLine ) =>
+						updateOtp( { sender_line: senderLine } )
+					}
+					onModeChange={ setSenderMode }
+					onSmartLineChange={ ( index, value ) => {
+						const lines = [
+							...settings.otp.smart_backup_lines,
+						] as [ string, string, string ];
+						lines[ index ] = value;
+						updateOtp( { smart_backup_lines: lines } );
+					} }
+				/>
+				<SettingsCard
+					title={ __( 'Line number', 'melipayamak-otp' ) }
+					icon="phone"
+				>
+					<TextControl
+						id="login-line-number"
+						label={ __( 'Line number', 'melipayamak-otp' ) }
+						value={ settings.login_register.line_number }
+						onChange={ ( lineNumber ) =>
+							updateLogin( { line_number: lineNumber } )
+						}
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __( 'Message routing options', 'melipayamak-otp' ) }
+					icon="sliders-horizontal"
+				>
+					<ToggleControl
+						checked={ settings.general.send_voice_logic }
+						description={ __(
+							'Stored for future configuration only; it does not send voice messages.',
+							'melipayamak-otp'
+						) }
+						id="send-voice-logic"
+						label={ __( 'SendVoiceLogic', 'melipayamak-otp' ) }
+						onChange={ ( checked ) =>
+							updateGeneral( { send_voice_logic: checked } )
+						}
+					/>
+					<ToggleControl
+						checked={ settings.general.smart_sms_logic }
+						description={ __(
+							'Stored for future configuration only; provider behavior is not active.',
+							'melipayamak-otp'
+						) }
+						id="smart-sms-logic"
+						label={ __( 'SmartSMSLogic', 'melipayamak-otp' ) }
+						onChange={ ( checked ) =>
+							updateGeneral( { smart_sms_logic: checked } )
+						}
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
+					icon="send"
+				>
+					<ToggleControl
+						checked={
+							settings.login_register.fallback_bale_enabled
+						}
+						description={ __(
+							'Stored only. No Bale Bot connection or message is activated.',
+							'melipayamak-otp'
+						) }
+						id="fallback-bale"
+						label={ __( 'Bale Bot fallback', 'melipayamak-otp' ) }
+						onChange={ ( fallbackBaleEnabled ) =>
+							updateLogin( {
+								fallback_bale_enabled: fallbackBaleEnabled,
+							} )
+						}
+					/>
+					<ToggleControl
+						checked={
+							settings.login_register.fallback_voice_enabled
+						}
+						description={ __(
+							'Stored only. Voice delivery is not activated.',
+							'melipayamak-otp'
+						) }
+						id="fallback-voice"
+						label={ __( 'Voice OTP fallback', 'melipayamak-otp' ) }
+						onChange={ ( fallbackVoiceEnabled ) =>
+							updateLogin( {
+								fallback_voice_enabled: fallbackVoiceEnabled,
+							} )
+						}
+					/>
+				</SettingsCard>
+			</>
+		),
+		styles: (
+			<>
+				<SettingsCard
+					title={ __( 'Template and branding', 'melipayamak-otp' ) }
+					icon="palette"
+					wide
+				>
+					<SelectControl
+						id="authentication-template"
+						label={ __(
+							'Authentication template',
+							'melipayamak-otp'
+						) }
+						value={ settings.login_register.template_id }
+						options={ [
+							{
+								value: 'basic',
+								label: __( 'Basic', 'melipayamak-otp' ),
+							},
+							{
+								value: 'digikala',
+								label: __(
+									'Digikala-inspired',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'snapp',
+								label: __(
+									'Snapp-inspired',
+									'melipayamak-otp'
+								),
+							},
+							{
+								value: 'tapsi',
+								label: __(
+									'Tapsi-inspired',
+									'melipayamak-otp'
+								),
+							},
+						] }
+						onChange={ ( templateId ) =>
+							updateLogin( {
+								template_id:
+									templateId as OtpSettings[ 'login_register' ][ 'template_id' ],
+							} )
+						}
+					/>
+					<ToggleControl
+						checked={ settings.styles.logo_enabled }
+						description={ __(
+							'Used as the site-wide default. A block or shortcode can override visibility for its own instance.',
+							'melipayamak-otp'
+						) }
+						id="logo-enabled"
+						label={ __(
+							'Show logo by default',
+							'melipayamak-otp'
+						) }
+						onChange={ ( logoEnabled ) =>
+							updateStyles( { logo_enabled: logoEnabled } )
+						}
+					/>
+					<MediaPickerControl
+						attachmentId={ settings.styles.logo_attachment_id }
+						description={ __(
+							'Choose a local Media Library image. A per-instance logo ID overrides this site-wide image.',
+							'melipayamak-otp'
+						) }
+						id="logo-attachment"
+						label={ __( 'Default logo image', 'melipayamak-otp' ) }
+						onChange={ ( logoAttachmentId ) =>
+							updateStyles( {
+								logo_attachment_id: logoAttachmentId,
+							} )
+						}
+					/>
+					<ToggleControl
+						checked={ settings.styles.copyright_enabled }
+						description={ __(
+							'Used as the site-wide default. A block or shortcode can override visibility for its own instance.',
+							'melipayamak-otp'
+						) }
+						id="copyright-enabled"
+						label={ __(
+							'Show copyright by default',
+							'melipayamak-otp'
+						) }
+						onChange={ ( copyrightEnabled ) =>
+							updateStyles( {
+								copyright_enabled: copyrightEnabled,
+							} )
+						}
+					/>
+					<TextControl
+						id="copyright-text"
+						label={ __(
+							'Default copyright text',
+							'melipayamak-otp'
+						) }
+						value={ settings.styles.copyright_text }
+						description={ __(
+							'Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value.',
+							'melipayamak-otp'
+						) }
+						onChange={ ( copyrightText ) =>
+							updateStyles( { copyright_text: copyrightText } )
+						}
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __( 'Default colors', 'melipayamak-otp' ) }
+					icon="palette"
+				>
+					<p className="otp-app__field-description">
+						{ __(
+							'Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults.',
+							'melipayamak-otp'
+						) }
+					</p>
+					<TextControl
+						id="style-background-color"
+						label={ __( 'Background color', 'melipayamak-otp' ) }
+						value={ settings.styles.background_color }
+						onChange={ ( backgroundColor ) =>
+							updateStyles( {
+								background_color: backgroundColor,
+							} )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.background_color'
+						) }
+					/>
+					<TextControl
+						id="style-text-color"
+						label={ __( 'Text color', 'melipayamak-otp' ) }
+						value={ settings.styles.text_color }
+						onChange={ ( textColor ) =>
+							updateStyles( { text_color: textColor } )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.text_color'
+						) }
+					/>
+					<TextControl
+						id="style-accent-color"
+						label={ __(
+							'Accent and button color',
+							'melipayamak-otp'
+						) }
+						value={ settings.styles.accent_color }
+						onChange={ ( accentColor ) =>
+							updateStyles( { accent_color: accentColor } )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.accent_color'
+						) }
+					/>
+					<TextControl
+						id="style-border-color"
+						label={ __(
+							'Field and border color',
+							'melipayamak-otp'
+						) }
+						value={ settings.styles.border_color }
+						onChange={ ( borderColor ) =>
+							updateStyles( { border_color: borderColor } )
+						}
+						error={ getFieldError(
+							fieldErrors,
+							'styles.border_color'
+						) }
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __(
+						'Default layout and typography',
+						'melipayamak-otp'
+					) }
+					icon="type"
+				>
+					<NumberControl
+						id="style-border-radius"
+						label={ __( 'Border radius', 'melipayamak-otp' ) }
+						value={ settings.styles.border_radius }
+						min={ -1 }
+						max={ 40 }
+						unit="px"
+						description={ __(
+							'Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels.',
+							'melipayamak-otp'
+						) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.border_radius'
+						) }
+						onChange={ ( borderRadius ) =>
+							updateStyles( { border_radius: borderRadius } )
+						}
+					/>
+					<NumberControl
+						id="style-content-width"
+						label={ __( 'Form width', 'melipayamak-otp' ) }
+						value={ settings.styles.content_width }
+						min={ 0 }
+						max={ 1000 }
+						unit="px"
+						description={ __(
+							'Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width.',
+							'melipayamak-otp'
+						) }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.content_width'
+						) }
+						onChange={ ( contentWidth ) =>
+							updateStyles( { content_width: contentWidth } )
+						}
+					/>
+					<NumberControl
+						id="style-spacing"
+						label={ __( 'Field spacing', 'melipayamak-otp' ) }
+						value={ settings.styles.spacing }
+						min={ 8 }
+						max={ 48 }
+						unit="px"
+						error={ getFieldError( fieldErrors, 'styles.spacing' ) }
+						onChange={ ( spacing ) => updateStyles( { spacing } ) }
+					/>
+					<NumberControl
+						id="style-font-size"
+						label={ __( 'Base font size', 'melipayamak-otp' ) }
+						value={ settings.styles.font_size }
+						min={ 12 }
+						max={ 24 }
+						unit="px"
+						error={ getFieldError(
+							fieldErrors,
+							'styles.font_size'
+						) }
+						onChange={ ( fontSize ) =>
+							updateStyles( { font_size: fontSize } )
+						}
+					/>
+					<SelectControl
+						id="style-alignment"
+						label={ __( 'Form alignment', 'melipayamak-otp' ) }
+						value={ settings.styles.alignment }
+						options={ [
+							{
+								value: 'left',
+								label: __( 'Left', 'melipayamak-otp' ),
+							},
+							{
+								value: 'center',
+								label: __( 'Center', 'melipayamak-otp' ),
+							},
+							{
+								value: 'right',
+								label: __( 'Right', 'melipayamak-otp' ),
+							},
+						] }
+						onChange={ ( alignment ) =>
+							updateStyles( {
+								alignment:
+									alignment as OtpSettings[ 'styles' ][ 'alignment' ],
+							} )
+						}
+					/>
+				</SettingsCard>
+			</>
+		),
+		woocommerce: (
+			<SettingsCard
+				title={ __( 'WooCommerce settings', 'melipayamak-otp' ) }
+				icon="shopping-bag"
+				wide
+			>
+				<p className="otp-app__field-description">
+					{ __(
+						'These preferences are stored only. No WooCommerce hooks or checkout behavior are active.',
+						'melipayamak-otp'
+					) }
+				</p>
+				<ToggleControl
+					checked={ settings.woocommerce.checkout_enabled }
+					id="woocommerce-checkout-enabled"
+					label={ __(
+						'Change WooCommerce checkout behavior',
+						'melipayamak-otp'
+					) }
+					onChange={ ( checkoutEnabled ) =>
+						updateWooCommerce( {
+							checkout_enabled: checkoutEnabled,
+						} )
+					}
+				/>
+				<ToggleControl
+					checked={ settings.woocommerce.billing_phone_compatibility }
+					id="billing-phone-compatibility"
+					label={ __(
+						'Billing phone metadata compatibility',
+						'melipayamak-otp'
+					) }
+					onChange={ ( billingPhoneCompatibility ) =>
+						updateWooCommerce( {
+							billing_phone_compatibility:
+								billingPhoneCompatibility,
+						} )
+					}
+				/>
+				<ToggleControl
+					checked={ settings.woocommerce.force_login_before_checkout }
+					id="force-login-before-checkout"
+					label={ __(
+						'Require login before checkout',
+						'melipayamak-otp'
+					) }
+					onChange={ ( forceLoginBeforeCheckout ) =>
+						updateWooCommerce( {
+							force_login_before_checkout:
+								forceLoginBeforeCheckout,
+						} )
+					}
+				/>
+			</SettingsCard>
+		),
+		logs: (
+			<SettingsCard
+				title={ __( 'Operational logging', 'melipayamak-otp' ) }
+				icon="scroll-text"
+				wide
+			>
+				<ToggleControl
+					checked={ settings.logs.error_reports_enabled }
+					description={ __(
+						'Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.',
+						'melipayamak-otp'
+					) }
+					id="error-reports-enabled"
+					label={ __(
+						'Enable privacy-safe operational logs',
+						'melipayamak-otp'
+					) }
+					onChange={ ( errorReportsEnabled ) =>
+						updateLogs( {
+							error_reports_enabled: errorReportsEnabled,
+						} )
+					}
+				/>
+			</SettingsCard>
+		),
+		test: (
+			<SettingsCard
+				title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }
+				icon="send"
+				wide
+			>
+				<p className="otp-app__notice">
+					{ __(
+						'Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control.',
+						'melipayamak-otp'
+					) }
+				</p>
+				<TextControl
+					id="test-recipient"
+					label={ __( 'Recipient phone number', 'melipayamak-otp' ) }
+					type="tel"
+					value={ testRecipient }
+					description={ __(
+						'Enter an Iranian mobile number, for example 09121234567.',
+						'melipayamak-otp'
+					) }
+					onChange={ setTestRecipient }
+				/>
+				{ ! providerTestReady && (
+					<p className="otp-app__notice" role="status">
+						{ __(
+							'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.',
+							'melipayamak-otp'
+						) }
+					</p>
+				) }
+				<button
+					className="button button-primary"
+					disabled={
+						! providerTestReady ||
+						testSending ||
+						! testRecipient.trim()
+					}
+					onClick={ () => void sendTestCode() }
+					type="button"
+				>
+					<AdminIcon name="send" size={ 15 } />
+					{ testSending
+						? __( 'Sending…', 'melipayamak-otp' )
+						: __( 'Send test code', 'melipayamak-otp' ) }
+				</button>
+				{ testFeedback && (
+					<p className="otp-app__notice" role="status">
+						{ testFeedback }
+					</p>
+				) }
+			</SettingsCard>
+		),
+		advanced: (
+			<>
+				<SettingsCard
+					title={ __( 'Webhook', 'melipayamak-otp' ) }
+					icon="sliders-horizontal"
+					wide
+				>
+					<ToggleControl
+						checked={ settings.advanced.webhook_enabled }
+						description={ __(
+							'Stored only. No webhook requests are made.',
+							'melipayamak-otp'
+						) }
+						id="webhook-enabled"
+						label={ __( 'Enable webhook', 'melipayamak-otp' ) }
+						onChange={ ( webhookEnabled ) =>
+							updateAdvanced( {
+								webhook_enabled: webhookEnabled,
+							} )
+						}
+					/>
+					<TextControl
+						error={ getFieldError(
+							fieldErrors,
+							'advanced.webhook_url'
+						) }
+						id="webhook-url"
+						label={ __( 'Webhook URL', 'melipayamak-otp' ) }
+						type="url"
+						value={ settings.advanced.webhook_url }
+						onChange={ ( webhookUrl ) =>
+							updateAdvanced( { webhook_url: webhookUrl } )
+						}
+					/>
+				</SettingsCard>
+			</>
+		),
 	};
 
 	return (
@@ -2264,14 +2348,12 @@ export function SectionPanels( {
 					tabIndex={ 0 }
 				>
 					<div className="otp-app__panel-heading">
-						<div>
-							<h2>{ tab.label }</h2>
-							<p>
-								{ __(
-									'Configuration is stored only. No OTP delivery or other runtime behavior is activated.',
-									'melipayamak-otp'
-								) }
-							</p>
+						<div className="otp-app__panel-title">
+							<h2>
+								<AdminIcon name={ tab.icon } size={ 22 } />
+								{ tab.label }
+							</h2>
+							<p>{ tab.description }</p>
 						</div>
 						<div className="otp-app__panel-actions">
 							<button
@@ -2282,6 +2364,7 @@ export function SectionPanels( {
 								onClick={ onResetTab }
 								type="button"
 							>
+								<AdminIcon name="rotate-ccw" size={ 15 } />
 								{ __( 'Reset this tab', 'melipayamak-otp' ) }
 							</button>
 							<button
@@ -2289,11 +2372,14 @@ export function SectionPanels( {
 								onClick={ onResetAll }
 								type="button"
 							>
+								<AdminIcon name="rotate-ccw" size={ 15 } />
 								{ __( 'Reset all', 'melipayamak-otp' ) }
 							</button>
 						</div>
 					</div>
-					{ panels[ tab.id ] }
+					<div className="otp-app__panel-content">
+						{ panels[ tab.id ] }
+					</div>
 				</section>
 			) ) }
 		</>
@@ -2320,7 +2406,10 @@ function SenderControls( {
 	onSmartLineChange: ( index: 0 | 1 | 2, value: string ) => void;
 } ) {
 	return (
-		<SettingsCard title={ __( 'Sender settings', 'melipayamak-otp' ) }>
+		<SettingsCard
+			title={ __( 'Sender settings', 'melipayamak-otp' ) }
+			icon="send"
+		>
 			<SelectControl
 				id={ `${ idPrefix }-sender-mode` }
 				label={ __( 'Sender mode', 'melipayamak-otp' ) }

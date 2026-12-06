@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import type { AdminIconName } from './components/AdminIcon';
 
 export interface ChecklistSection {
 	readonly heading: string;
@@ -8,6 +9,7 @@ export interface ChecklistSection {
 export interface TabDefinition {
 	readonly id: string;
 	readonly label: string;
+	readonly icon: AdminIconName;
 	readonly description: string;
 	readonly sections: readonly ChecklistSection[];
 }
@@ -15,9 +17,10 @@ export interface TabDefinition {
 export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	{
 		id: 'dashboard',
+		icon: 'layout-dashboard',
 		label: __( 'Dashboard', 'melipayamak-otp' ),
 		description: __(
-			'A preview of the dashboard sections planned for this plugin.',
+			'Review provider readiness and the account information currently available to the plugin.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -38,9 +41,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'general',
+		icon: 'settings',
 		label: __( 'General', 'melipayamak-otp' ),
 		description: __(
-			'A preview of general messaging options planned for this plugin.',
+			'Configure the MeliPayamak account profile and message-sending behavior.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -51,17 +55,18 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'MeliPayamak requirements to send SMS',
 						'melipayamak-otp'
 					),
-					__( 'MeliPayamak SendVoiceLogic', 'melipayamak-otp' ),
-					__( 'MeliPayamak SmartSMSLogic', 'melipayamak-otp' ),
+					__( 'MeliPayamak Authentication', 'melipayamak-otp' ),
+					__( 'OTP delivery method', 'melipayamak-otp' ),
 				],
 			},
 		],
 	},
 	{
 		id: 'login-register',
+		icon: 'users',
 		label: __( 'Login/Register', 'melipayamak-otp' ),
 		description: __(
-			'A preview of login and registration sections planned for this plugin.',
+			'Set login and registration policies, account roles, and authentication safeguards.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -71,10 +76,6 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 					'melipayamak-otp'
 				),
 				items: [
-					__(
-						'Base section: template ID and line number',
-						'melipayamak-otp'
-					),
 					__(
 						'Login behavior and WordPress login path',
 						'melipayamak-otp'
@@ -87,19 +88,18 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'Security settings and login attempt limits',
 						'melipayamak-otp'
 					),
-					__(
-						'Fallback login or registration methods',
-						'melipayamak-otp'
-					),
+					__( 'Custom fields', 'melipayamak-otp' ),
+					__( 'After-login destination', 'melipayamak-otp' ),
 				],
 			},
 		],
 	},
 	{
 		id: 'otp-settings',
+		icon: 'shield-check',
 		label: __( 'OTP Settings', 'melipayamak-otp' ),
 		description: __(
-			'A preview of one-time passcode options planned for this plugin.',
+			'Configure OTP lifetime, resend timing, and message delivery mode.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -113,15 +113,19 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'Send from: specific line, service, shared line, smart backup lines, or voice',
 						'melipayamak-otp'
 					),
+					__( 'Line number', 'melipayamak-otp' ),
+					__( 'Message routing options', 'melipayamak-otp' ),
+					__( 'Fallback methods', 'melipayamak-otp' ),
 				],
 			},
 		],
 	},
 	{
 		id: 'styles',
+		icon: 'palette',
 		label: __( 'Styles', 'melipayamak-otp' ),
 		description: __(
-			'A preview of login and registration appearance options planned for this plugin.',
+			'Customize the shared authentication form template, branding, and layout.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -140,9 +144,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'woocommerce',
+		icon: 'shopping-bag',
 		label: __( 'WooCommerce Compatibility', 'melipayamak-otp' ),
 		description: __(
-			'A preview of possible WooCommerce-related settings. No WooCommerce behavior is active.',
+			'Control how OTP-Plugin works alongside WooCommerce checkout and billing data.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -164,9 +169,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'logs',
+		icon: 'scroll-text',
 		label: __( 'Logs', 'melipayamak-otp' ),
 		description: __(
-			'A preview of error reporting planned for future support workflows.',
+			'Choose whether the plugin records diagnostic events for support.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -183,9 +189,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'test',
+		icon: 'send',
 		label: __( 'Test', 'melipayamak-otp' ),
 		description: __(
-			'A preview of an SMS delivery test panel. No test form or delivery action is available.',
+			'Send a controlled test OTP to verify the configured delivery provider.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -202,9 +209,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'advanced',
+		icon: 'sliders-horizontal',
 		label: __( 'Advanced', 'melipayamak-otp' ),
 		description: __(
-			'A preview of advanced options planned for this plugin.',
+			'Webhook during login or registration',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -212,14 +220,9 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 				heading: __( 'Advanced checklist', 'melipayamak-otp' ),
 				items: [
 					__(
-						'Custom fields for login and registration forms',
-						'melipayamak-otp'
-					),
-					__(
 						'Webhook during login or registration',
 						'melipayamak-otp'
 					),
-					__( 'Redirect after login', 'melipayamak-otp' ),
 				],
 			},
 		],

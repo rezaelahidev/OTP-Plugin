@@ -17,6 +17,18 @@ const tabIds = [
 	'advanced',
 ];
 
+const tabIconNames: Record< string, string > = {
+	dashboard: 'layout-dashboard',
+	general: 'settings',
+	'login-register': 'users',
+	'otp-settings': 'shield-check',
+	styles: 'palette',
+	woocommerce: 'shopping-bag',
+	logs: 'scroll-text',
+	test: 'send',
+	advanced: 'sliders-horizontal',
+};
+
 test.beforeEach( async ( { page } ) => {
 	await assertLocalTargetResolvesLocally( baseUrl );
 
@@ -65,12 +77,30 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
+	await expect(
+		adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
+	).toHaveText( 'Dashboard' );
+	await expect(
+		adminApp.getByRole( 'navigation', { name: 'Breadcrumb' } )
+	).toBeVisible();
+	await expect(
+		adminApp.getByRole( 'navigation', { name: 'Settings sections' } )
+	).toBeVisible();
 
 	for ( const tabId of tabIds ) {
 		const tab = adminApp.locator( `#otp-tab-${ tabId }` );
 		await tab.click();
 
 		await expect( tab ).toHaveAttribute( 'aria-selected', 'true' );
+		await expect( tab.locator( '[data-icon]' ) ).toHaveCount( 1 );
+		await expect( tab.locator( '[data-icon]' ) ).toHaveAttribute(
+			'data-icon',
+			tabIconNames[ tabId ]
+		);
+		await expect( tab.locator( '[data-icon]' ) ).toHaveCSS(
+			'mask-image',
+			/url[(]/
+		);
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
 		await expect( panel ).toBeVisible();
@@ -83,6 +113,20 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			`otp-tab-${ tabId }`
 		);
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
+		await expect(
+			panel.locator( 'h2 [data-icon]' )
+		).toHaveCount( 1 );
+		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveAttribute(
+			'data-icon',
+			tabIconNames[ tabId ]
+		);
+		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveCSS(
+			'mask-image',
+			/url[(]/
+		);
+		await expect(
+			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
+		).toHaveText( await tab.innerText() );
 	}
 
 	await adminApp.locator( '#otp-tab-styles' ).click();
@@ -115,9 +159,17 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await adminApp.locator( '#otp-tab-test' ).click();
 	const testPanel = adminApp.locator( '#otp-panel-test' );
 	await expect( testPanel.getByLabel( 'Recipient phone number' ) ).toBeVisible();
-	await expect(
-		testPanel.getByRole( 'button', { name: 'Send test code' } )
-	).toBeVisible();
+	const sendTestButton = testPanel.getByRole( 'button', {
+		name: 'Send test code',
+	} );
+	await expect( sendTestButton ).toBeVisible();
+	await testPanel
+		.getByLabel( 'Recipient phone number' )
+		.fill( '09121234567' );
+	await expect( sendTestButton ).toBeDisabled();
+	await expect( testPanel.getByRole( 'status' ) ).toContainText(
+		'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.'
+	);
 } );
 
 test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', async ( {
@@ -154,4 +206,140 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 		await switchSurface.click( { position: { x: 22, y: 13 } } );
 		await expect( toggle ).toBeChecked( { checked: initialChecked } );
 	}
+} );
+
+
+test( 'reset confirmation preserves staged-reset semantics and narrow layouts', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+
+	await adminApp.locator( '#otp-tab-login-register' ).click();
+	await adminApp.getByLabel( 'Enable new account registration' ).click();
+	await expect( adminApp.locator( '.otp-app__save-status' ) ).toContainText(
+		'You have unsaved changes.'
+	);
+	await expect( adminApp.locator( '.otp-app__save-status' ) ).toHaveAttribute(
+		'role',
+		'status'
+	);
+
+	await adminApp.locator( '#otp-tab-advanced' ).click();
+	await adminApp.getByRole( 'button', { name: 'Reset this tab' } ).click();
+	await expect( page.getByRole( 'dialog' ) ).toBeHidden();
+
+	await adminApp.getByRole( 'button', { name: 'Reset all' } ).click();
+
+	const dialog = page.getByRole( 'dialog' );
+	await expect( dialog ).toBeVisible();
+	await expect( dialog ).toContainText(
+		'Your changes will remain unsaved until you choose Save settings.'
+	);
+	await page.keyboard.press( 'Escape' );
+	await expect( dialog ).toBeHidden();
+
+	await page.setViewportSize( { width: 768, height: 844 } );
+	await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeVisible();
+	await adminApp.locator( '.otp-app__mobile-back' ).click();
+
+	for ( const width of [ 1440, 1280, 768, 390, 360 ] ) {
+		await page.setViewportSize( { width, height: 844 } );
+		if (
+			width <= 782 &&
+			( await adminApp.locator( '.otp-app__mobile-back' ).isVisible() )
+		) {
+			await adminApp.locator( '.otp-app__mobile-back' ).click();
+		}
+		await adminApp.locator( '#otp-tab-styles' ).click();
+		if ( width <= 782 ) {
+			await expect(
+				adminApp.locator( '.otp-app__mobile-back' )
+			).toBeVisible();
+		} else {
+			await expect(
+				adminApp.locator( '.otp-app__mobile-back' )
+			).toBeHidden();
+		}
+		const hasHorizontalOverflow = await adminApp.evaluate(
+			( element ) => element.scrollWidth > element.clientWidth
+		);
+		expect(
+			hasHorizontalOverflow,
+			`Unexpected horizontal overflow at ${ width }px`
+		).toBeFalsy();
+		if ( width <= 782 ) {
+			await adminApp.locator( '.otp-app__mobile-back' ).click();
+		}
+	}
+} );
+
+
+test( 'supports keyboard navigation and returns focus to the selected tab', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	const dashboardTab = adminApp.getByRole( 'tab', { name: 'Dashboard' } );
+	const generalTab = adminApp.getByRole( 'tab', { name: 'General' } );
+	const advancedTab = adminApp.getByRole( 'tab', { name: 'Advanced' } );
+
+	await dashboardTab.focus();
+	await page.keyboard.press( 'ArrowDown' );
+	await expect( generalTab ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( generalTab ).toBeFocused();
+	await expect( generalTab ).toHaveCSS( 'outline-style', 'solid' );
+
+	await page.keyboard.press( 'End' );
+	await expect( advancedTab ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( advancedTab ).toBeFocused();
+
+	await page.keyboard.press( 'Home' );
+	await expect( dashboardTab ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( dashboardTab ).toBeFocused();
+} );
+
+
+test( 'groups registration and delivery controls in their related tabs', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+
+	await adminApp.locator( '#otp-tab-general' ).click();
+	const generalPanel = adminApp.locator( '#otp-panel-general' );
+	await expect( generalPanel.locator( '#provider-auth-model' ) ).toBeVisible();
+	await expect( generalPanel.locator( '#send-voice-logic' ) ).toHaveCount( 0 );
+	await expect( generalPanel.locator( '#smart-sms-logic' ) ).toHaveCount( 0 );
+
+	await adminApp.locator( '#otp-tab-login-register' ).click();
+	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
+	await expect(
+		loginPanel.getByRole( 'button', { name: 'Add custom field' } )
+	).toBeVisible();
+	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
+	await expect( loginPanel.locator( '#fallback-bale' ) ).toHaveCount( 0 );
+	await expect( loginPanel.locator( '#fallback-voice' ) ).toHaveCount( 0 );
+	await expect( loginPanel.locator( '#webhook-enabled' ) ).toHaveCount( 0 );
+
+	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
+	const lineNumberIcon = otpPanel
+		.locator( 'section[aria-label="Line number"] [data-icon="phone"]' );
+	await expect( lineNumberIcon ).toHaveAttribute(
+		'data-icon',
+		'phone'
+	);
+	await expect( lineNumberIcon ).toHaveCSS( 'mask-image', /url[(]/ );
+	for ( const controlId of [
+		'send-voice-logic',
+		'smart-sms-logic',
+		'fallback-bale',
+		'fallback-voice',
+	] ) {
+		await expect( otpPanel.locator( `#${ controlId }` ) ).toBeVisible();
+	}
+
+	await adminApp.locator( '#otp-tab-advanced' ).click();
+	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
+	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
+	await expect( advancedPanel.locator( '#redirect-page-id' ) ).toHaveCount( 0 );
+	await expect( advancedPanel.getByRole( 'button', { name: 'Add custom field' } ) ).toHaveCount( 0 );
 } );

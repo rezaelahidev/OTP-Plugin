@@ -15,7 +15,6 @@
 	const { InspectorControls, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const {
 		PanelBody,
-		Dashicon,
 		SelectControl,
 		TextControl,
 		RangeControl,
@@ -50,20 +49,21 @@
 	];
 
 	/**
-	 * Returns a native WordPress Dashicon for an inspector panel.
+	 * Returns a decorative SVGRepo Eva outline icon.
 	 *
-	 * @param {string} name Dashicons icon name.
-	 * @return {Object|null} Native WordPress icon element.
+	 * WordPress may replace the icon element's className when it is supplied
+	 * to PanelBody. The data-icon attribute remains stable and selects the
+	 * corresponding locally bundled SVG mask in authentication-form.css.
+	 *
+	 * @param {string} name Semantic icon name.
+	 * @return {Object} Decorative icon element.
 	 */
 	function panelIcon( name ) {
-		if ( ! Dashicon ) {
-			return null;
-		}
-
-		return el( Dashicon, {
-			icon: name,
-			className: 'otp-auth-block__panel-icon',
+		return el( 'span', {
+			className: 'otp-auth-block__icon',
+			'data-icon': name,
 			'aria-hidden': true,
+			focusable: false,
 		} );
 	}
 
@@ -115,7 +115,7 @@
 				PanelBody,
 				{
 					title: __( 'Form and registration', 'melipayamak-otp' ),
-					icon: panelIcon( 'admin-settings' ),
+					icon: panelIcon( 'user-round' ),
 					initialOpen: true,
 				},
 				el( SelectControl, {
@@ -144,7 +144,7 @@
 				PanelBody,
 				{
 					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon( 'format-image' ),
+					icon: panelIcon( 'image' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -174,6 +174,7 @@
 										Button,
 										{
 											variant: 'secondary',
+											icon: panelIcon( 'image' ),
 											onClick: media.open,
 										},
 										attributes.logo_id
@@ -194,6 +195,7 @@
 							Button,
 							{
 								variant: 'tertiary',
+								icon: panelIcon( 'undo-2' ),
 								onClick: () =>
 									props.setAttributes( {
 										logo_id: 0,
@@ -208,7 +210,7 @@
 				PanelBody,
 				{
 					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-code' ),
+					icon: panelIcon( 'badge-check' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -237,7 +239,7 @@
 				PanelBody,
 				{
 					title: __( 'Colors', 'melipayamak-otp' ),
-					icon: panelIcon( 'art' ),
+					icon: panelIcon( 'palette' ),
 					initialOpen: true,
 				},
 				colorControl(
@@ -273,7 +275,7 @@
 				PanelBody,
 				{
 					title: __( 'Layout and shape', 'melipayamak-otp' ),
-					icon: panelIcon( 'screenoptions' ),
+					icon: panelIcon( 'layout-dashboard' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -292,6 +294,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'border_radius', -1 ),
 					children: __(
 						'Use template default radius',
@@ -311,6 +314,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'content_width', 0 ),
 					children: __( 'Use template width', 'melipayamak-otp' ),
 				} ),
@@ -342,7 +346,7 @@
 				PanelBody,
 				{
 					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-paragraph' ),
+					icon: panelIcon( 'type' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -354,6 +358,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'spacing', 0 ),
 					children: __(
 						'Use site default spacing',
@@ -369,6 +374,7 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
+					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'font_size', 0 ),
 					children: __(
 						'Use site default font size',

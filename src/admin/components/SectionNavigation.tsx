@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import type { KeyboardEvent } from 'react';
 import type { SaveLifecycle } from '../settingsState';
 import { getNextTabId, TAB_DEFINITIONS } from '../tabs';
+import { AdminIcon } from './AdminIcon';
 
 type SectionNavigationProps = {
 	activeTabId: string;
@@ -111,10 +112,7 @@ export function SectionNavigation( {
 							tabIndex={ activeTabId === tab.id ? 0 : -1 }
 							type="button"
 						>
-							<span
-								className="otp-app__tab-marker"
-								aria-hidden="true"
-							/>
+							<AdminIcon name={ tab.icon } size={ 18 } />
 							{ tab.label }
 						</button>
 					) ) }
@@ -128,6 +126,7 @@ export function SectionNavigation( {
 					onClick={ onSave }
 					type="button"
 				>
+					<AdminIcon name="save" size={ 16 } />
 					{ saveButtonLabel }
 				</button>
 				<p

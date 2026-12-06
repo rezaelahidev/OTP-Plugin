@@ -7,6 +7,7 @@ import { __ } from '@wordpress/i18n';
  * Internal dependencies
  */
 import type { CredentialProfile } from '../settings';
+import { AdminIcon } from './AdminIcon';
 
 export function CredentialStatusLine( {
 	configured,
@@ -67,6 +68,10 @@ export function CredentialProfileActions( {
 				}
 				type="button"
 			>
+				<AdminIcon
+					name={ stagedClear ? 'undo-2' : 'key-round' }
+					size={ 15 }
+				/>
 				{ stagedClear
 					? __( 'Undo staged clear', 'melipayamak-otp' )
 					: __( 'Clear profile credentials', 'melipayamak-otp' ) }

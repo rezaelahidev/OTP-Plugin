@@ -71,4 +71,17 @@ final class AdminPageTest extends TestCase {
 		$this->assertStringContainsString( 'dir="rtl"', $output );
 		$this->assertStringContainsString( 'lang="fa-IR"', $output );
 	}
+
+	public function test_render_outputs_ltr_mount_for_english_locale(): void {
+		$GLOBALS['otp_test_locale'] = 'en_US';
+		$page                       = new AdminPage( $this->plugin_directory );
+
+		ob_start();
+		$page->render();
+		$output = ob_get_clean();
+
+		$this->assertStringContainsString( 'id="otp-plugin-admin-app"', $output );
+		$this->assertStringContainsString( 'dir="ltr"', $output );
+		$this->assertStringContainsString( 'lang="en-US"', $output );
+	}
 }

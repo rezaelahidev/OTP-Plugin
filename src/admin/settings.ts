@@ -365,7 +365,6 @@ export function resetSettingsTab(
 
 	switch ( tabId ) {
 		case 'general':
-			next.general = { ...defaults.general };
 			next.credentials = {
 				auth_model: defaults.credentials.auth_model,
 				legacy_webservice: {
@@ -375,8 +374,6 @@ export function resetSettingsTab(
 					...next.credentials.console_rest,
 				},
 			};
-			next.otp.sender_mode = defaults.otp.sender_mode;
-			next.otp.sender_line = defaults.otp.sender_line;
 			next.provider = {
 				...defaults.provider,
 				pattern_variables: defaults.provider.pattern_variables.map(
@@ -387,18 +384,36 @@ export function resetSettingsTab(
 					} )
 				),
 			};
-			next.otp.smart_backup_lines = [
-				...defaults.otp.smart_backup_lines,
-			];
 			break;
 		case 'login-register':
-			next.login_register = { ...defaults.login_register };
+			next.login_register = {
+				...defaults.login_register,
+				template_id: next.login_register.template_id,
+				line_number: next.login_register.line_number,
+				fallback_bale_enabled:
+					next.login_register.fallback_bale_enabled,
+				fallback_voice_enabled:
+					next.login_register.fallback_voice_enabled,
+			};
+			next.advanced.custom_fields = [];
+			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
 		case 'otp-settings':
 			next.otp = cloneSettings( defaults ).otp;
+			next.general = { ...defaults.general };
+			next.login_register = {
+				...next.login_register,
+				line_number: defaults.login_register.line_number,
+				fallback_bale_enabled:
+					defaults.login_register.fallback_bale_enabled,
+				fallback_voice_enabled:
+					defaults.login_register.fallback_voice_enabled,
+			};
 			break;
 		case 'styles':
 			next.styles = { ...defaults.styles };
+			next.login_register.template_id =
+				defaults.login_register.template_id;
 			break;
 		case 'woocommerce':
 			next.woocommerce = { ...defaults.woocommerce };
@@ -408,8 +423,9 @@ export function resetSettingsTab(
 			break;
 		case 'advanced':
 			next.advanced = {
-				...defaults.advanced,
-				custom_fields: [],
+				...next.advanced,
+				webhook_enabled: defaults.advanced.webhook_enabled,
+				webhook_url: defaults.advanced.webhook_url,
 			};
 			break;
 		default:

@@ -1,4 +1,5 @@
 import type { ChangeEvent, ReactNode } from 'react';
+import { AdminIcon, type AdminIconName } from './AdminIcon';
 
 type FieldProps = {
 	id: string;
@@ -264,15 +265,32 @@ export function ToggleControl( {
 
 export function SettingsCard( {
 	title,
+	description,
+	icon,
+	wide = false,
 	children,
 }: {
 	title: string;
+	description?: string;
+	icon?: AdminIconName;
+	wide?: boolean;
 	children: ReactNode;
 } ) {
 	return (
-		<section className="otp-app__card" aria-label={ title }>
-			<h3>{ title }</h3>
-			{ children }
+		<section
+			aria-label={ title }
+			className={ `otp-app__card ${ wide ? 'otp-app__card--wide' : '' }` }
+		>
+			<header className="otp-app__card-header">
+				<div className="otp-app__card-title">
+					{ icon && <AdminIcon name={ icon } size={ 20 } /> }
+					<h3>{ title }</h3>
+				</div>
+				{ description && (
+					<p className="otp-app__card-description">{ description }</p>
+				) }
+			</header>
+			<div className="otp-app__card-body">{ children }</div>
 		</section>
 	);
 }

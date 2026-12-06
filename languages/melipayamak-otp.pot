@@ -1836,3 +1836,47 @@ msgstr ""
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr ""
+
+#: build/index.js:1
+msgid "Review provider readiness and the account information currently available to the plugin."
+msgstr ""
+
+#: build/index.js:1
+msgid "Configure the MeliPayamak account profile and message-sending behavior."
+msgstr ""
+
+#: build/index.js:1
+msgid "Set login and registration policies, account roles, and authentication safeguards."
+msgstr ""
+
+#: build/index.js:1
+msgid "Configure OTP lifetime, resend timing, and message delivery mode."
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize the shared authentication form template, branding, and layout."
+msgstr ""
+
+#: build/index.js:1
+msgid "Control how OTP-Plugin works alongside WooCommerce checkout and billing data."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose whether the plugin records diagnostic events for support."
+msgstr ""
+
+#: build/index.js:1
+msgid "Send a controlled test OTP to verify the configured delivery provider."
+msgstr ""
+
+#: build/index.js:1
+msgid "Manage registration custom fields, webhook options, and post-login destination."
+msgstr ""
+
+#: build/index.js:1
+msgid "Manage authentication, OTP delivery, and messaging-provider settings for this site."
+msgstr ""
+
+#: build/index.js:1
+msgid "Breadcrumb"
+msgstr ""

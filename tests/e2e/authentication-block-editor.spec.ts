@@ -144,7 +144,49 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		page.getByText( 'Form and registration', { exact: true } )
 	).toBeVisible();
 
+	const settingsSections = [
+		{ title: 'Form and registration', icon: 'user-round', asset: 'people-outline.svg' },
+		{ title: 'Logo and branding', icon: 'image', asset: 'image-outline.svg' },
+		{ title: 'Copyright and attribution', icon: 'badge-check', asset: 'award-outline.svg' },
+	];
+	for ( const section of settingsSections ) {
+		const panelButton = page.getByRole( 'button', {
+			name: section.title,
+		} );
+		const panelIcon = panelButton.locator( '[data-icon]' );
+
+		await expect( panelButton ).toBeVisible();
+		await expect( panelIcon ).toHaveCount( 1 );
+		await expect( panelIcon ).toBeVisible();
+		await expect( panelIcon ).toHaveAttribute( 'data-icon', section.icon );
+		await expect( panelIcon ).toHaveCSS(
+			'mask-image',
+			new RegExp( section.asset )
+		);
+	}
+
 	await openStylesAndLayoutPanel( page );
+
+	const styleSections = [
+		{ title: 'Colors', icon: 'palette', asset: 'color-palette-outline.svg' },
+		{ title: 'Layout and shape', icon: 'layout-dashboard', asset: 'grid-outline.svg' },
+		{ title: 'Typography and spacing', icon: 'type', asset: 'text-outline.svg' },
+	];
+	for ( const section of styleSections ) {
+		const panelButton = page.getByRole( 'button', {
+			name: section.title,
+		} );
+		const panelIcon = panelButton.locator( '[data-icon]' );
+
+		await expect( panelButton ).toBeVisible();
+		await expect( panelIcon ).toHaveCount( 1 );
+		await expect( panelIcon ).toBeVisible();
+		await expect( panelIcon ).toHaveAttribute( 'data-icon', section.icon );
+		await expect( panelIcon ).toHaveCSS(
+			'mask-image',
+			new RegExp( section.asset )
+		);
+	}
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
 	// Focusing a block wrapper from the keyboard also transfers block selection.
