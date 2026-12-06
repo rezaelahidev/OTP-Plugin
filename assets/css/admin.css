@@ -858,7 +858,7 @@
 	color: var(--otp-brand-600);
 }
 
-#otp-plugin-admin-app .otp-app__tab[aria-selected="true"] > svg {
+#otp-plugin-admin-app .otp-app__tab[aria-selected="true"] > .otp-app__icon {
 	color: var(--otp-brand-500);
 	opacity: 1;
 }
