@@ -17,16 +17,16 @@ const tabIds = [
 	'advanced',
 ];
 
-const tabIconAssets: Record< string, string > = {
-	dashboard: 'home-outline.svg',
-	general: 'settings-outline.svg',
-	'login-register': 'people-outline.svg',
-	'otp-settings': 'shield-outline.svg',
-	styles: 'color-palette-outline.svg',
-	woocommerce: 'shopping-bag-outline.svg',
-	logs: 'file-text-outline.svg',
-	test: 'paper-plane-outline.svg',
-	advanced: 'settings-2-outline.svg',
+const tabIconNames: Record< string, string > = {
+	dashboard: 'layout-dashboard',
+	general: 'settings',
+	'login-register': 'users',
+	'otp-settings': 'shield-check',
+	styles: 'palette',
+	woocommerce: 'shopping-bag',
+	logs: 'scroll-text',
+	test: 'send',
+	advanced: 'sliders-horizontal',
 };
 
 test.beforeEach( async ( { page } ) => {
@@ -93,9 +93,13 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 		await expect( tab ).toHaveAttribute( 'aria-selected', 'true' );
 		await expect( tab.locator( '[data-icon]' ) ).toHaveCount( 1 );
+		await expect( tab.locator( '[data-icon]' ) ).toHaveAttribute(
+			'data-icon',
+			tabIconNames[ tabId ]
+		);
 		await expect( tab.locator( '[data-icon]' ) ).toHaveCSS(
 			'mask-image',
-			new RegExp( tabIconAssets[ tabId ] )
+			new RegExp( 'url\\(' )
 		);
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
@@ -112,6 +116,10 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect(
 			panel.locator( 'h2 [data-icon]' )
 		).toHaveCount( 1 );
+		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveAttribute(
+			'data-icon',
+			tabIconNames[ tabId ]
+		);
 		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveCSS(
 			'mask-image',
 			new RegExp( tabIconAssets[ tabId ] )
@@ -315,10 +323,11 @@ test( 'groups registration and delivery controls in their related tabs', async (
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
 	const lineNumberIcon = otpPanel
 		.locator( 'section[aria-label="Line number"] [data-icon="phone"]' );
-	await expect( lineNumberIcon ).toHaveCSS(
-		'mask-image',
-		/phone-outline\.svg/
+	await expect( lineNumberIcon ).toHaveAttribute(
+		'data-icon',
+		'phone'
 	);
+	await expect( lineNumberIcon ).toHaveCSS( 'mask-image', /url\\(/ );
 	for ( const controlId of [
 		'send-voice-logic',
 		'smart-sms-logic',
