@@ -44,7 +44,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'settings',
 		label: __( 'General', 'melipayamak-otp' ),
 		description: __(
-			'Configure MeliPayamak credentials, provider authentication, and approved OTP message delivery.',
+			'Configure the MeliPayamak account profile and message-sending behavior.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -69,7 +69,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'users',
 		label: __( 'Login/Register', 'melipayamak-otp' ),
 		description: __(
-			'Set login and registration policies, registration fields, account roles, security safeguards, and the post-login destination.',
+			'Set login and registration policies, account roles, and authentication safeguards.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -109,7 +109,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'shield-check',
 		label: __( 'OTP Settings', 'melipayamak-otp' ),
 		description: __(
-			'Configure OTP lifetime, sender settings, message routing, and fallback delivery methods.',
+			'Configure OTP lifetime, resend timing, and message delivery mode.',
 			'melipayamak-otp'
 		),
 		sections: [
@@ -221,7 +221,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		icon: 'sliders-horizontal',
 		label: __( 'Advanced', 'melipayamak-otp' ),
 		description: __(
-			'Configure technical webhook integration options.',
+			'Webhook during login or registration',
 			'melipayamak-otp'
 		),
 		sections: [
