@@ -80,10 +80,6 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 				),
 				items: [
 					__(
-						'Line number',
-						'melipayamak-otp'
-					),
-					__(
 						'Login behavior and WordPress login path',
 						'melipayamak-otp'
 					),
@@ -121,6 +117,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 					__( 'Resend delay', 'melipayamak-otp' ),
 					__(
 						'Send from: specific line, service, shared line, smart backup lines, or voice',
+						'melipayamak-otp'
+					),
+					__(
+						'Line number',
 						'melipayamak-otp'
 					),
 					__( 'Message routing options', 'melipayamak-otp' ),
