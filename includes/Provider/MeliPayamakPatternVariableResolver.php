@@ -114,7 +114,7 @@ final class MeliPayamakPatternVariableResolver {
 		$looks_like_path = str_starts_with( $value, '/' ) || str_contains( $value, '/' ) ||
 			( str_contains( $value, '?' ) && str_contains( $value, '=' ) && ! preg_match( '/\\s/u', $value ) );
 		if ( ! $looks_like_path ) { return true; }
-		if ( str_starts_with( $value, '//' ) || str_contains( $value, '\\\\' ) || preg_match( '/\\s/u', $value ) ||
+		if ( str_starts_with( $value, '//' ) || str_contains( $value, '\\' ) || preg_match( '/\\s/u', $value ) ||
 			preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) { return false; }
 		return 1 === preg_match( '/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._]*)?\\z/u', $value );
 	}
