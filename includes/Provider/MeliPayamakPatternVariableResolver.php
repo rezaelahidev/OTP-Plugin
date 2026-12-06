@@ -28,13 +28,11 @@ final class MeliPayamakPatternVariableResolver {
 	 * @param array    $custom_field_keys Allowlisted plugin registration field keys.
 	 * @return string Safe, delimiter-free value.
 	 */
-	public function resolve( string $type, string $value, string $phone_e164, ?int $user_id, array $custom_field_keys ): string {
+	public function resolve( string $type, string $value, string $phone_e164, ?int $user_id, array $custom_field_keys, bool $is_link = false ): string {
 		if ( 'text' === $type ) {
-			return $this->sanitize_value( $value );
-		}
-
-		if ( 'user_phone' === $type ) {
-			return $this->sanitize_value( $phone_e164, true );
+			return $is_link
+				? $this->sanitize_relative_link( $value )
+				: $this->sanitize_value( $value );
 		}
 
 		$user = null;
@@ -44,15 +42,11 @@ final class MeliPayamakPatternVariableResolver {
 		}
 
 		$user_values = array(
-			'user_id'           => $user ? (string) $user->ID : '',
 			'user_login'        => $user ? (string) $user->user_login : '',
 			'user_display_name' => $user ? (string) $user->display_name : '',
-			'user_email'        => $user ? (string) $user->user_email : '',
 			'user_first_name'   => $user ? (string) $user->first_name : '',
 			'user_last_name'    => $user ? (string) $user->last_name : '',
 			'user_nickname'     => $user ? (string) $user->nickname : '',
-			'user_url'          => $user ? (string) $user->user_url : '',
-			'user_registered'   => $user ? (string) $user->user_registered : '',
 			'user_role'         => $user && isset( $user->roles ) && is_array( $user->roles )
 				? implode( ', ', $user->roles )
 				: '',
@@ -66,14 +60,6 @@ final class MeliPayamakPatternVariableResolver {
 			'user_billing_first_name' => 'billing_first_name',
 			'user_billing_last_name'  => 'billing_last_name',
 			'user_billing_company'    => 'billing_company',
-			'user_billing_address_1'  => 'billing_address_1',
-			'user_billing_address_2'  => 'billing_address_2',
-			'user_billing_city'       => 'billing_city',
-			'user_billing_state'      => 'billing_state',
-			'user_billing_postcode'   => 'billing_postcode',
-			'user_billing_country'    => 'billing_country',
-			'user_billing_email'      => 'billing_email',
-			'user_billing_phone'      => 'billing_phone',
 		);
 
 		if ( isset( $billing_fields[ $type ] ) ) {
@@ -114,6 +100,27 @@ final class MeliPayamakPatternVariableResolver {
 		return array_key_exists( $type, $site_values )
 			? $this->sanitize_value( $site_values[ $type ], true )
 			: '-';
+	}
+
+	/**
+	 * Accepts only a root-relative path for text parts explicitly marked as links.
+	 *
+	 * @param string $value Candidate relative URL.
+	 * @return string Safe relative URL or an empty value.
+	 */
+	private function sanitize_relative_link( string $value ): string {
+		$value = trim( $value );
+		if (
+			'' === $value ||
+			'/' !== $value[0] ||
+			str_starts_with( $value, '//' ) ||
+			preg_match( '/[\\\\\\s\\x00-\\x1F\\x7F;]/', $value ) ||
+			preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value )
+		) {
+			return '';
+		}
+
+		return strlen( $value ) <= 100 ? $value : '';
 	}
 
 	/**
