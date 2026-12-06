@@ -144,6 +144,20 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		page.getByText( 'Form and registration', { exact: true } )
 	).toBeVisible();
 
+	const inspectorSections = [
+		'Form and registration',
+		'Logo and branding',
+		'Copyright and attribution',
+		'Colors',
+		'Layout and shape',
+		'Typography and spacing',
+	];
+	for ( const section of inspectorSections ) {
+		const panelButton = page.getByRole( 'button', { name: section } );
+		await expect( panelButton ).toBeVisible();
+		await expect( panelButton.locator( 'svg[aria-hidden="true"]' ) ).toHaveCount( 1 );
+	}
+
 	await openStylesAndLayoutPanel( page );
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
