@@ -518,7 +518,8 @@ export function SectionPanels( {
 						'MeliPayamak Authentication',
 						'melipayamak-otp'
 					) }
-				>
+				
+					icon="settings" wide>
 					<SelectControl
 						id="provider-auth-model"
 						label={ __(
@@ -783,7 +784,8 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
-				>
+				
+					icon="send" wide>
 					{ settings.credentials.auth_model !==
 						'legacy_webservice' && (
 						<p className="otp-app__notice" role="status">
@@ -1226,7 +1228,8 @@ export function SectionPanels( {
 			<>
 				<SettingsCard
 					title={ __( 'Authentication behavior', 'melipayamak-otp' ) }
-				>
+				
+					icon="users">
 					<SelectControl
 						id="verification-mode"
 						label={ __( 'Verification method', 'melipayamak-otp' ) }
@@ -1277,7 +1280,8 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }>
+				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }
+					icon="key-round">
 					<TextControl
 						id="login-line-number"
 						label={ __( 'Line number', 'melipayamak-otp' ) }
@@ -1287,7 +1291,8 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Login path', 'melipayamak-otp' ) }>
+				<SettingsCard title={ __( 'Login path', 'melipayamak-otp' ) }
+					icon="arrow-right">
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
 						description={ __(
@@ -1324,7 +1329,8 @@ export function SectionPanels( {
 						'Registration and security',
 						'melipayamak-otp'
 					) }
-				>
+				
+					icon="shield-check">
 					<SelectControl
 						description={ __(
 							'Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server.',
@@ -1420,7 +1426,8 @@ export function SectionPanels( {
 
 				<SettingsCard
 					title={ __( 'Custom fields', 'melipayamak-otp' ) }
-				>
+				
+					icon="users" wide>
 					<p className="otp-app__field-description">
 						{ __(
 							'Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.',
@@ -1675,7 +1682,8 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'After-login destination', 'melipayamak-otp' ) }
-				>
+				
+					icon="arrow-right">
 					<SelectControl
 						description={ __(
 							'Only local page choices supplied by WordPress are listed. No external page destinations are accepted.',
@@ -1731,7 +1739,8 @@ export function SectionPanels( {
 						'Code timing and security',
 						'melipayamak-otp'
 					) }
-				>
+				
+					icon="shield-check">
 					<div className="otp-app__field-grid">
 						<NumberControl
 							error={ getFieldError( fieldErrors, 'otp.length' ) }
@@ -1797,7 +1806,8 @@ export function SectionPanels( {
 				/>
 				<SettingsCard
 					title={ __( 'Message routing options', 'melipayamak-otp' ) }
-				>
+				
+					icon="sliders-horizontal">
 					<ToggleControl
 						checked={ settings.general.send_voice_logic }
 						description={ __(
@@ -1825,7 +1835,8 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
-				>
+				
+					icon="send">
 					<ToggleControl
 						checked={
 							settings.login_register.fallback_bale_enabled
@@ -1866,7 +1877,8 @@ export function SectionPanels( {
 			<>
 				<SettingsCard
 					title={ __( 'Template and branding', 'melipayamak-otp' ) }
-				>
+				
+					icon="palette" wide>
 					<SelectControl
 						id="authentication-template"
 						label={ __(
@@ -1972,7 +1984,8 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Default colors', 'melipayamak-otp' ) }
-				>
+				
+					icon="palette">
 					<p className="otp-app__field-description">
 						{ __(
 							'Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults.',
@@ -2041,7 +2054,8 @@ export function SectionPanels( {
 						'Default layout and typography',
 						'melipayamak-otp'
 					) }
-				>
+				
+					icon="type">
 					<NumberControl
 						id="style-border-radius"
 						label={ __( 'Border radius', 'melipayamak-otp' ) }
@@ -2136,7 +2150,8 @@ export function SectionPanels( {
 		woocommerce: (
 			<SettingsCard
 				title={ __( 'WooCommerce settings', 'melipayamak-otp' ) }
-			>
+			
+				icon="shopping-bag" wide>
 				<p className="otp-app__field-description">
 					{ __(
 						'These preferences are stored only. No WooCommerce hooks or checkout behavior are active.',
@@ -2189,7 +2204,8 @@ export function SectionPanels( {
 		logs: (
 			<SettingsCard
 				title={ __( 'Operational logging', 'melipayamak-otp' ) }
-			>
+			
+				icon="scroll-text">
 				<ToggleControl
 					checked={ settings.logs.error_reports_enabled }
 					description={ __(
@@ -2212,7 +2228,8 @@ export function SectionPanels( {
 		test: (
 			<SettingsCard
 				title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }
-			>
+			
+				icon="send" wide>
 				<p className="otp-app__notice">
 					{ __(
 						'Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control.',
@@ -2263,7 +2280,8 @@ export function SectionPanels( {
 		advanced: (
 			<>
 
-				<SettingsCard title={ __( 'Webhook', 'melipayamak-otp' ) }>
+				<SettingsCard title={ __( 'Webhook', 'melipayamak-otp' ) }
+					icon="sliders-horizontal" wide>
 					<ToggleControl
 						checked={ settings.advanced.webhook_enabled }
 						description={ __(
@@ -2368,7 +2386,8 @@ function SenderControls( {
 	onSmartLineChange: ( index: 0 | 1 | 2, value: string ) => void;
 } ) {
 	return (
-		<SettingsCard title={ __( 'Sender settings', 'melipayamak-otp' ) }>
+		<SettingsCard title={ __( 'Sender settings', 'melipayamak-otp' ) }
+			icon="send">
 			<SelectControl
 				id={ `${ idPrefix }-sender-mode` }
 				label={ __( 'Sender mode', 'melipayamak-otp' ) }
