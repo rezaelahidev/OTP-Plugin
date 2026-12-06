@@ -594,7 +594,10 @@ export function SectionPanels( {
 					>
 						{ ( tab ) => {
 							const legacy = (
-								<SettingsCard title={ tab.title }>
+								<SettingsCard
+											title={ tab.title }
+											icon="key-round"
+										>
 									<CredentialStatusLine
 										configured={
 											! credentialUpdates
