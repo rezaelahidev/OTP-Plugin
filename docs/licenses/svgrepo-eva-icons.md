@@ -18,9 +18,6 @@ SVG Repo is the asset discovery and listing reference. The checked-in SVG files 
 
 - `assets/icons/svgrepo/eva/lock-outline.svg` — [SVG Repo collection](https://www.svgrepo.com/collection/eva-ui-icons-outlined/) · [original SVG source](https://github.com/akveo/eva-icons/blob/master/package/icons/outline/svg/lock-outline.svg)
 - `assets/icons/svgrepo/eva/phone-outline.svg` — [SVG Repo collection](https://www.svgrepo.com/collection/eva-ui-icons-outlined/) · [original SVG source](https://github.com/akveo/eva-icons/blob/master/package/icons/outline/svg/phone-outline.svg)
-
-## Bundled assets
-
 - `assets/icons/svgrepo/eva/home-outline.svg` — [SVG Repo collection](https://www.svgrepo.com/collection/eva-ui-icons-outlined/) · [original SVG source](https://github.com/akveo/eva-icons/blob/master/package/icons/outline/svg/home-outline.svg)
 - `assets/icons/svgrepo/eva/settings-outline.svg` — [SVG Repo collection](https://www.svgrepo.com/collection/eva-ui-icons-outlined/) · [original SVG source](https://github.com/akveo/eva-icons/blob/master/package/icons/outline/svg/settings-outline.svg)
 - `assets/icons/svgrepo/eva/people-outline.svg` — [SVG Repo collection](https://www.svgrepo.com/collection/eva-ui-icons-outlined/) · [original SVG source](https://github.com/akveo/eva-icons/blob/master/package/icons/outline/svg/people-outline.svg)
