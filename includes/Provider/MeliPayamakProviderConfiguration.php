@@ -166,7 +166,7 @@ final class MeliPayamakProviderConfiguration {
 				} elseif ( 'text' === $type ) {
 					if ( '' === trim( $value ) || strlen( $value ) > 100 || false !== strpos( $value, ';' ) ) { return null; }
 					if ( $is_link && ( '/' !== $value && ( ! str_starts_with( $value, '/' ) || str_starts_with( $value, '//' ) ) ) ) { return null; }
-					if ( $is_link && ( str_contains( $value, '\\\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) ) { return null; }
+					if ( $is_link && ( str_contains( $value, '\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) ) { return null; }
 				} elseif ( 'user_custom_field' === $type ) {
 					if ( ! in_array( $value, $custom_field_keys, true ) ) { return null; }
 				} elseif ( '' !== $value ) {
