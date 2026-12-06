@@ -172,7 +172,9 @@ export function SectionPanels( {
 					! part.is_link ||
 					( part.value.startsWith( '/' ) &&
 						! part.value.startsWith( '//' ) &&
-						! /[\\\\\\s\\x00-\\x1F\\x7F;]/.test( part.value ) &&
+						! part.value.includes( '\\' ) &&
+						! /\s/.test( part.value ) &&
+						! /[\u0000-\u001F\u007F;]/.test( part.value ) &&
 						! /^[a-z][a-z0-9+.-]*:/i.test( part.value ) );
 
 				return (
