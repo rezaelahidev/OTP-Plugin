@@ -85,15 +85,7 @@ final class MeliPayamakPatternVariableResolver {
 
 		$site_values = array(
 			'site_name'        => get_bloginfo( 'name' ),
-			'site_url'         => site_url(),
-			'home_url'         => home_url(),
-			'admin_email'      => get_option( 'admin_email' ),
 			'site_description' => get_bloginfo( 'description' ),
-			'site_language'    => get_locale(),
-			'site_timezone'    => function_exists( 'wp_timezone_string' )
-				? wp_timezone_string()
-				: get_option( 'timezone_string', 'UTC' ),
-			'current_year'     => function_exists( 'wp_date' ) ? wp_date( 'Y' ) : gmdate( 'Y' ),
 		);
 
 		return array_key_exists( $type, $site_values )
