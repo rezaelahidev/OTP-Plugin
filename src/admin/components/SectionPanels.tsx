@@ -1294,7 +1294,7 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Line number', 'melipayamak-otp' ) }
-					icon="key-round"
+					icon="phone"
 				>
 					<TextControl
 						id="login-line-number"
