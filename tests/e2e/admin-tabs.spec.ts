@@ -180,6 +180,16 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 } ) => {
 	const adminApp = await openAdminSettings( page );
 
+	await adminApp.locator( '#otp-tab-login-register' ).click();
+	await adminApp.getByLabel( 'Enable new account registration' ).click();
+	await expect( adminApp.locator( '.otp-app__save-status' ) ).toContainText(
+		'You have unsaved changes.'
+	);
+	await expect( adminApp.locator( '.otp-app__save-status' ) ).toHaveAttribute(
+		'role',
+		'status'
+	);
+
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	await adminApp.getByRole( 'button', { name: 'Reset this tab' } ).click();
 	await expect( page.getByRole( 'dialog' ) ).toBeHidden();
