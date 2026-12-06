@@ -187,8 +187,14 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 	await expect( adminApp.locator( '.otp-app__mobile-back' ) ).toBeVisible();
 	await adminApp.locator( '.otp-app__mobile-back' ).click();
 
-	for ( const width of [ 768, 390, 360 ] ) {
+	for ( const width of [ 1440, 1280, 768, 390, 360 ] ) {
 		await page.setViewportSize( { width, height: 844 } );
+		if (
+			width <= 782 &&
+			( await adminApp.locator( '.otp-app__mobile-back' ).isVisible() )
+		) {
+			await adminApp.locator( '.otp-app__mobile-back' ).click();
+		}
 		await adminApp.locator( '#otp-tab-styles' ).click();
 		if ( width <= 782 ) {
 			await expect(
