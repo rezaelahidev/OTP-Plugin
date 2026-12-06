@@ -710,10 +710,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__save-button > svg,
-#otp-plugin-admin-app .otp-app__mobile-back > svg {
-	flex: 0 0 auto;
-}
-
+#otp-plugin-admin-app .otp-app__mobile-back > svg,
 #otp-plugin-admin-app .otp-app__panel-actions button > svg {
 	flex: 0 0 auto;
 }
