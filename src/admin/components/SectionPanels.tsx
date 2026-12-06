@@ -1048,7 +1048,6 @@ export function SectionPanels( {
 													variable.type !== 'otp' ||
 													otpPlaceholderCount > 1
 												) && (
-												) && (
 													<button
 														className="button"
 														type="button"
