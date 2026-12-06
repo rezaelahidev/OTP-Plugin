@@ -33,6 +33,7 @@ import {
 	CredentialProfileActions,
 } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
+import { AdminIcon } from './AdminIcon';
 
 type SectionPanelsProps = {
 	activeTabId: string;
@@ -2264,14 +2265,9 @@ export function SectionPanels( {
 					tabIndex={ 0 }
 				>
 					<div className="otp-app__panel-heading">
-						<div>
-							<h2>{ tab.label }</h2>
-							<p>
-								{ __(
-									'Configuration is stored only. No OTP delivery or other runtime behavior is activated.',
-									'melipayamak-otp'
-								) }
-							</p>
+						<div className="otp-app__panel-title">
+							<h2><AdminIcon name={ tab.icon } size={ 22 } />{ tab.label }</h2>
+							<p>{ tab.description }</p>
 						</div>
 						<div className="otp-app__panel-actions">
 							<button
