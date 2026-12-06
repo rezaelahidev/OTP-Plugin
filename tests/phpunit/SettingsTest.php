@@ -411,7 +411,7 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'provider.pattern_variables.0.parts.0.value', $error->get_error_data()['field'] );
 	}
 
-	public function test_composite_pattern_arguments_validate_relative_links_and_allow_repeated_otp_parts(): void {
+	public function test_composite_pattern_arguments_validate_paths_and_allow_repeated_otp_parts(): void {
 		$settings = new Settings();
 		$settings->activate();
 		$submitted = Settings::defaults();
@@ -445,7 +445,15 @@ final class SettingsTest extends TestCase {
 	public function test_fixed_pattern_text_automatically_accepts_relative_paths_and_persian_but_rejects_domains(): void {
 		$settings = new Settings();
 		$settings->activate();
-		foreach ( array( '/account', '/account?tab=profile', 'account/profile?ref=123', 'Visit /account', 'کد تأیید شما', 'متن فارسی و English' ) as $value ) {
+		$valid_values = array(
+			'/account',
+			'/account?tab=profile',
+			'account/profile?ref=123',
+			'Visit /account',
+			'کد تأیید شما',
+			'متن فارسی و English',
+		);
+		foreach ( $valid_values as $value ) {
 			$submitted = Settings::defaults();
 			$submitted['provider']['delivery_method'] = 'pattern';
 			$submitted['provider']['pattern_body_id'] = 12345;
@@ -453,9 +461,20 @@ final class SettingsTest extends TestCase {
 				array( 'parts' => array( array( 'type' => 'text', 'value' => $value, 'is_link' => true ) ) ),
 				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
 			);
-			$this->assertIsArray( $settings->save_settings( new WP_REST_Request( $submitted ) ), $value );
+			$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertIsArray( $result, $value );
+			$this->assertArrayNotHasKey( 'is_link', $result['provider']['pattern_variables'][0]['parts'][0] );
 		}
-		foreach ( array( 'example.com', 'example.com/account', 'https://example.com', '//example.com', 'متن example.com' ) as $value ) {
+
+		$invalid_values = array(
+			'example.com',
+			'example.com/account',
+			'https://example.com',
+			'https://localhost',
+			'//example.com',
+			'متن example.com',
+		);
+		foreach ( $invalid_values as $value ) {
 			$submitted = Settings::defaults();
 			$submitted['provider']['delivery_method'] = 'pattern';
 			$submitted['provider']['pattern_body_id'] = 12345;
@@ -463,7 +482,8 @@ final class SettingsTest extends TestCase {
 				array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
 				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
 			);
-			$this->assertInstanceOf( WP_Error::class, $settings->save_settings( new WP_REST_Request( $submitted ) ), $value );
+			$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertInstanceOf( WP_Error::class, $error, $value );
 		}
 	}
 
