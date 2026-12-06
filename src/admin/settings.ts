@@ -23,41 +23,27 @@ export type PatternMethodVariant =
 export type PatternVariableType =
 	| 'otp'
 	| 'text'
-	| 'user_id'
 	| 'user_login'
 	| 'user_display_name'
-	| 'user_email'
 	| 'user_first_name'
 	| 'user_last_name'
 	| 'user_nickname'
-	| 'user_url'
-	| 'user_registered'
 	| 'user_role'
-	| 'user_phone'
+	| 'user_custom_field'
 	| 'user_billing_first_name'
 	| 'user_billing_last_name'
 	| 'user_billing_company'
-	| 'user_billing_address_1'
-	| 'user_billing_address_2'
-	| 'user_billing_city'
-	| 'user_billing_state'
-	| 'user_billing_postcode'
-	| 'user_billing_country'
-	| 'user_billing_email'
-	| 'user_billing_phone'
-	| 'user_custom_field'
 	| 'site_name'
-	| 'site_url'
-	| 'home_url'
-	| 'admin_email'
-	| 'site_description'
-	| 'site_language'
-	| 'site_timezone'
-	| 'current_year';
+	| 'site_description';
 
-export interface PatternVariableSetting {
+export interface PatternVariablePartSetting {
 	type: PatternVariableType;
 	value: string;
+	is_link?: boolean;
+}
+
+export interface PatternVariableSetting {
+	parts: PatternVariablePartSetting[];
 }
 
 export type CustomFieldType =
@@ -209,7 +195,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		delivery_method: 'unconfigured',
 		pattern_body_id: 0,
 		pattern_variant: 'base_number2',
-		pattern_variables: [ { type: 'otp', value: '' } ],
+		pattern_variables: [ { parts: [ { type: 'otp', value: '' } ] } ],
 	},
 	login_register: {
 		template_id: 'basic',
