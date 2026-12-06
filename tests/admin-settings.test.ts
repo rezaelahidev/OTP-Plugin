@@ -173,6 +173,9 @@ describe( 'OTP admin settings draft state', () => {
 		expect( resetOtp.login_register.fallback_bale_enabled ).toBe( false );
 		expect( resetOtp.login_register.fallback_voice_enabled ).toBe( false );
 		expect( resetOtp.login_register.verification_mode ).toBe( 'both' );
+		expect( resetOtp.login_register.line_number ).toBe(
+			DEFAULT_SETTINGS.login_register.line_number
+		);
 		expect( resetOtp.advanced.custom_fields ).toEqual(
 			initial.advanced.custom_fields
 		);
@@ -182,6 +185,7 @@ describe( 'OTP admin settings draft state', () => {
 			DEFAULT_SETTINGS.login_register.verification_mode
 		);
 		expect( resetLogin.login_register.template_id ).toBe( 'snapp' );
+		expect( resetLogin.login_register.line_number ).toBe( '50004001' );
 		expect( resetLogin.login_register.fallback_bale_enabled ).toBe( true );
 		expect( resetLogin.advanced.custom_fields ).toEqual( [] );
 		expect( resetLogin.advanced.redirect_page_id ).toBe(
