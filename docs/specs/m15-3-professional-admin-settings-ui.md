@@ -27,21 +27,31 @@ Polish the existing WordPress admin settings interface while retaining the sideb
 
 ## Existing settings information architecture
 
-Keep all persisted setting keys and their current owning sections:
+This inventory was checked against `src/admin/tabs.ts`, the `panels` map and reusable controls in `src/admin/components/SectionPanels.tsx`, `src/admin/settings.ts`, the nine-tab real-browser test, and the M14 provider integration introduced by PR #49. It is not inferred from tab names.
 
-| Existing panel | Existing content groups |
+| Existing panel | Verified controls and content groups |
 |---|---|
-| Dashboard | Provider connection status and unavailable account/usage/credit summaries |
-| General | MeliPayamak authentication profile, credentials, sender logic, provider configuration |
-| Login/Register | Login path, registration role, failed-attempt and lockout controls, fallback methods |
-| OTP Settings | OTP length, expiry, resend delay, sender mode and conditional sender lines |
-| Styles | Authentication template, logo/copyright, colors, radius, width, spacing, font size, alignment |
-| WooCommerce Compatibility | Checkout behavior, billing phone metadata compatibility, login-before-checkout |
-| Logs | Error-reporting preference |
-| Test | Recipient and protected administrator test-code action with provider readiness feedback |
-| Advanced | Registration custom fields, webhook configuration, post-login destination |
+| Dashboard | Connection status; active lines; SMS sent/received today; credits and entitlements. Account/usage values are explicitly unavailable and the dashboard does not initiate a connection check. |
+| General | Active authentication profile; Legacy WebService username/password; Console REST auth-token profile; OTP delivery method; approved-pattern body ID and ordered pattern argument/part editor; SendVoiceLogic and SmartSMSLogic. |
+| Login/Register | Verification method; registration enablement; login line number; login-path enablement/value; default role; maximum failed attempts; lockout duration; Bale Bot and voice OTP fallback toggles. |
+| OTP Settings | OTP length, expiry, resend delay, sender mode, sender line, and conditional backup sender lines. |
+| Styles | Authentication template; logo visibility and Media Library attachment; copyright visibility/text; background, text, accent and border colors; border radius; form width; field spacing; base font size; form alignment. |
+| WooCommerce Compatibility | WooCommerce checkout integration; billing-phone metadata compatibility; force-login-before-checkout behavior. |
+| Logs | Error-reporting preference. |
+| Test | Recipient phone number; provider-readiness feedback; explicit administrator test-code action with charge warning and success/error status. |
+| Advanced | Registration custom fields (label, key, type, required/options); webhook enablement and URL; post-login redirect page. |
 
-Field placement may be refined only where the existing control inventory demonstrates a clear information-architecture improvement. Do not duplicate controls or change setting keys, values, defaults, validation, option shape, capability checks, REST contracts, or runtime behavior.
+### Field-placement decision
+
+No existing setting is moved in M15.3. The verified groups already map to distinct administrator tasks, and moving controls would add risk without evidence of a navigation or discoverability problem. The M14 additions remain in General because authentication profile, credentials, delivery method, pattern body and its ordered variables form one provider-configuration workflow. OTP timing and sender controls remain in OTP Settings; the test-send action remains in Test. The existing field IDs and the E2E field-presence assertions remain stable.
+
+Dashboard values that the plugin cannot currently retrieve remain visibly unavailable; this work does not fabricate metrics or add a new account API call.
+
+## Design references and applied principles
+
+- The MeliPayamak UI Kit `AI-HANDOFF.md` and `styles/tokens.css` are the primary visual source: IRANSans, brand green `#6ac847`, neutral palette, 5px card radius, 48px form controls, 46px primary actions, and the documented 1280/1440, 768, 390, and 360 viewport checks. The admin stylesheet already exposes corresponding scoped tokens, so this change reuses them instead of creating a parallel token system.
+- [Good Admin Panel Design](https://aspirity.com/blog/good-admin-panel-design) reinforces fixed sidebar/content separation, obvious active-section context, simple restrained color, and low-distraction icons. M15.3 therefore keeps the existing sidebar architecture, adds breadcrumb/panel context, and uses icons as secondary navigation/action cues rather than decoration.
+- The admin panel is task-oriented rather than a marketing surface: Save remains in the persistent sidebar footer, panel reset actions stay together in the content header, and Reset All requires explicit confirmation. No animation or visual effect is added where it does not improve task feedback.
 
 ## Design requirements
 
