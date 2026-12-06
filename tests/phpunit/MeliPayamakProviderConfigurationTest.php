@@ -127,7 +127,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 				'user_login'   => 'pattern_user_fixture',
 				'user_pass'    => 'fixture-password',
 				'user_email'   => 'pattern-user@example.test',
-				'display_name' => 'Pattern Customer',
+				'display_name' => 'Pattern; Customer',
 			)
 		);
 		$this->assertIsInt( $user_id );
@@ -139,6 +139,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			'pattern_body_id'   => 123,
 			'pattern_variant'   => 'base_number2',
 			'pattern_variables' => array(
+				array( 'type' => 'user_login', 'value' => '' ),
 				array( 'type' => 'user_login', 'value' => '' ),
 				array( 'type' => 'user_display_name', 'value' => '' ),
 				array( 'type' => 'user_custom_field', 'value' => 'customer_code' ),
@@ -172,7 +173,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertInstanceOf( OtpDeliveryResult::class, $result );
 		$this->assertTrue( $result->is_accepted() );
 		$this->assertSame(
-			array( 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321' ),
+			array( 'pattern_user_fixture', 'pattern_user_fixture', 'Pattern Customer', 'VIP', '+989121234567', get_bloginfo( 'name' ), '654321' ),
 			$transport->variables
 		);
 		require_once ABSPATH . 'wp-admin/includes/user.php';
