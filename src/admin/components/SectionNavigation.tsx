@@ -113,7 +113,6 @@ export function SectionNavigation( {
 							type="button"
 						>
 							<AdminIcon name={ tab.icon } size={ 18 } />
-							<span className="otp-app__tab-marker" aria-hidden="true" />
 							{ tab.label }
 						</button>
 					) ) }
