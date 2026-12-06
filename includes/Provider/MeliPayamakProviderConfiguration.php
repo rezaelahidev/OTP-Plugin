@@ -246,6 +246,15 @@ final class MeliPayamakProviderConfiguration {
 	}
 
 	/**
+	 * Returns the allowlisted registration custom-field keys.
+	 *
+	 * @return array Custom field keys.
+	 */
+	public function custom_fields(): array {
+		return $this->custom_fields;
+	}
+
+	/**
 	 * Returns ordered pattern variables.
 	 *
 	 * @return array Ordered pattern variables.
