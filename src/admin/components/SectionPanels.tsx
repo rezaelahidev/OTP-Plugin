@@ -1040,7 +1040,10 @@ export function SectionPanels( {
 																	)
 																}
 															>
-																<AdminIcon name="arrow-up" size={ 14 } />
+																<AdminIcon
+																	name="arrow-up"
+																	size={ 14 }
+																/>
 																{ __(
 																	'Move part up',
 																	'melipayamak-otp'
@@ -1064,7 +1067,10 @@ export function SectionPanels( {
 																	)
 																}
 															>
-																<AdminIcon name="arrow-down" size={ 14 } />
+																<AdminIcon
+																	name="arrow-down"
+																	size={ 14 }
+																/>
 																{ __(
 																	'Move part down',
 																	'melipayamak-otp'
@@ -1082,7 +1088,10 @@ export function SectionPanels( {
 																		)
 																	}
 																>
-																	<AdminIcon name="trash" size={ 14 } />
+																	<AdminIcon
+																		name="trash"
+																		size={ 14 }
+																	/>
 																	{ __(
 																		'Remove part',
 																		'melipayamak-otp'
@@ -1105,7 +1114,10 @@ export function SectionPanels( {
 													addPatternPart( index )
 												}
 											>
-												<AdminIcon name="plus" size={ 14 } />
+												<AdminIcon
+													name="plus"
+													size={ 14 }
+												/>
 												{ __(
 													'Add part to this argument',
 													'melipayamak-otp'
@@ -1122,7 +1134,10 @@ export function SectionPanels( {
 													)
 												}
 											>
-												<AdminIcon name="arrow-up" size={ 14 } />
+												<AdminIcon
+													name="arrow-up"
+													size={ 14 }
+												/>
 												{ __(
 													'Move argument up',
 													'melipayamak-otp'
@@ -1142,7 +1157,10 @@ export function SectionPanels( {
 													)
 												}
 											>
-												<AdminIcon name="arrow-down" size={ 14 } />
+												<AdminIcon
+													name="arrow-down"
+													size={ 14 }
+												/>
 												{ __(
 													'Move argument down',
 													'melipayamak-otp'
@@ -1157,7 +1175,10 @@ export function SectionPanels( {
 													)
 												}
 											>
-												<AdminIcon name="trash" size={ 14 } />
+												<AdminIcon
+													name="trash"
+													size={ 14 }
+												/>
 												{ __(
 													'Remove argument',
 													'melipayamak-otp'
@@ -1173,7 +1194,10 @@ export function SectionPanels( {
 								type="button"
 								onClick={ addPatternVariable }
 							>
-								<AdminIcon name="plus" size={ 14 } />
+								<AdminIcon
+									name="plus"
+									size={ 14 }
+								/>
 								{ __(
 									'Add pattern argument',
 									'melipayamak-otp'
@@ -2092,7 +2116,10 @@ export function SectionPanels( {
 													}
 													type="button"
 												>
-													<AdminIcon name="trash" size={ 14 } />
+													<AdminIcon
+														name="trash"
+														size={ 14 }
+													/>
 													{ __(
 														'Remove choice',
 														'melipayamak-otp'
@@ -2128,7 +2155,10 @@ export function SectionPanels( {
 										}
 										type="button"
 									>
-										<AdminIcon name="plus" size={ 14 } />
+										<AdminIcon
+											name="plus"
+											size={ 14 }
+										/>
 										{ __(
 											'Add choice',
 											'melipayamak-otp'
@@ -2149,7 +2179,10 @@ export function SectionPanels( {
 								}
 								type="button"
 							>
-								<AdminIcon name="trash" size={ 14 } />
+								<AdminIcon
+									name="trash"
+									size={ 14 }
+								/>
 								{ __( 'Remove field', 'melipayamak-otp' ) }
 							</button>
 						</fieldset>
@@ -2175,7 +2208,10 @@ export function SectionPanels( {
 						}
 						type="button"
 					>
-						<AdminIcon name="plus" size={ 14 } />
+						<AdminIcon
+							name="plus"
+							size={ 14 }
+						/>
 						{ __( 'Add custom field', 'melipayamak-otp' ) }
 					</button>
 					{ fieldErrors[ 'advanced.custom_fields' ] && (
