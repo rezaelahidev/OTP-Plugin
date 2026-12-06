@@ -195,8 +195,8 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 				adminApp.locator( '.otp-app__mobile-back' )
 			).toBeHidden();
 		}
-		const hasHorizontalOverflow = await page.evaluate(
-			() => document.documentElement.scrollWidth > window.innerWidth
+		const hasHorizontalOverflow = await adminApp.evaluate(
+			( element ) => element.scrollWidth > element.clientWidth
 		);
 		expect(
 			hasHorizontalOverflow,
