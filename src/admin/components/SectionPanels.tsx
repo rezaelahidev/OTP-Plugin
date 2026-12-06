@@ -113,11 +113,6 @@ export function SectionPanels( {
 	const [ testSending, setTestSending ] = useState( false );
 	const [ testFeedback, setTestFeedback ] = useState( '' );
 	const patternVariablesLength = settings.provider.pattern_variables.length;
-	const otpPlaceholderCount = settings.provider.pattern_variables.reduce(
-		( count, argument ) =>
-			count + argument.parts.filter( ( part ) => part.type === 'otp' ).length,
-		0
-	);
 	const patternVariablesError = fieldErrors[ 'provider.pattern_variables' ];
 	const currentRoleIsAvailable = roleOptions.some(
 		( option ) => option.value === settings.login_register.default_role
