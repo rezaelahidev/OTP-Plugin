@@ -852,3 +852,20 @@
 	flex-wrap: wrap;
 	gap: var(--otp-space-2);
 }
+
+
+/* WordPress Modal portals are rendered outside the plugin root element. */
+.components-modal__content .otp-app__modal-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-block-start: 24px;
+}
+
+.components-modal__content .otp-app__modal-actions button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+}
