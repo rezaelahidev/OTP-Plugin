@@ -806,8 +806,19 @@ final class Settings {
 			if ( is_wp_error( $error ) ) {
 				return $error;
 			}
-			if ( ! is_string( $variable['type'] ) || ! in_array( $variable['type'], array( 'otp', 'text' ), true ) ) {
-				return $this->invalid_setting( $field . '.type', __( 'Pattern variable type must be OTP or text.', 'melipayamak-otp' ) );
+			$allowed_types = array(
+				'otp', 'text', 'user_id', 'user_login', 'user_display_name', 'user_email',
+				'user_first_name', 'user_last_name', 'user_nickname', 'user_url',
+				'user_registered', 'user_role', 'user_phone', 'user_custom_field',
+				'user_billing_first_name', 'user_billing_last_name', 'user_billing_company',
+				'user_billing_address_1', 'user_billing_address_2', 'user_billing_city',
+				'user_billing_state', 'user_billing_postcode', 'user_billing_country',
+				'user_billing_email', 'user_billing_phone',
+				'site_name', 'site_url', 'home_url', 'admin_email', 'site_description',
+				'site_language', 'site_timezone', 'current_year',
+			);
+			if ( ! is_string( $variable['type'] ) || ! in_array( $variable['type'], $allowed_types, true ) ) {
+				return $this->invalid_setting( $field . '.type', __( 'Choose a supported pattern variable type.', 'melipayamak-otp' ) );
 			}
 			if ( 'otp' === $variable['type'] ) {
 				++$otp_count;
@@ -817,14 +828,29 @@ final class Settings {
 				$normalized_variables[] = array( 'type' => 'otp', 'value' => '' );
 				continue;
 			}
-			$value = $this->bounded_text( $variable['value'], $field . '.value', 100 );
-			if ( is_wp_error( $value ) || '' === trim( $value ) ) {
-				return is_wp_error( $value ) ? $value : $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' ) );
+			if ( 'text' === $variable['type'] ) {
+				$value = $this->bounded_text( $variable['value'], $field . '.value', 100 );
+				if ( is_wp_error( $value ) || '' === trim( $value ) ) {
+					return is_wp_error( $value ) ? $value : $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' ) );
+				}
+				if ( false !== strpos( $value, ';' ) ) {
+					return $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot contain semicolons.', 'melipayamak-otp' ) );
+				}
+				$normalized_variables[] = array( 'type' => 'text', 'value' => $value );
+				continue;
 			}
-			if ( false !== strpos( $value, ';' ) ) {
-				return $this->invalid_setting( $field . '.value', __( 'Pattern text variables cannot contain semicolons.', 'melipayamak-otp' ) );
+			if ( 'user_custom_field' === $variable['type'] ) {
+				$value = $this->bounded_text( $variable['value'], $field . '.value', 50 );
+				if ( is_wp_error( $value ) || ! preg_match( '/^[a-zA-Z0-9_-]+$/D', $value ) ) {
+					return $this->invalid_setting( $field . '.value', __( 'Choose a valid registration custom field.', 'melipayamak-otp' ) );
+				}
+				$normalized_variables[] = array( 'type' => 'user_custom_field', 'value' => $value );
+				continue;
 			}
-			$normalized_variables[] = array( 'type' => 'text', 'value' => $value );
+			if ( '' !== $variable['value'] ) {
+				return $this->invalid_setting( $field . '.value', __( 'Dynamic pattern variables do not accept a custom value.', 'melipayamak-otp' ) );
+			}
+			$normalized_variables[] = array( 'type' => $variable['type'], 'value' => '' );
 		}
 
 		if ( 1 !== $otp_count ) {
