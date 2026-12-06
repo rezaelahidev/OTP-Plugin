@@ -1082,7 +1082,7 @@ export function SectionPanels( {
 																		)
 																	}
 																>
-																	<AdminIcon name="trash-2" size={ 14 } />
+																	<AdminIcon name="trash" size={ 14 } />
 																	{ __(
 																		'Remove part',
 																		'melipayamak-otp'
@@ -1157,7 +1157,7 @@ export function SectionPanels( {
 													)
 												}
 											>
-												<AdminIcon name="trash-2" size={ 14 } />
+												<AdminIcon name="trash" size={ 14 } />
 												{ __(
 													'Remove argument',
 													'melipayamak-otp'
@@ -2092,7 +2092,7 @@ export function SectionPanels( {
 													}
 													type="button"
 												>
-													<AdminIcon name="trash-2" size={ 14 } />
+													<AdminIcon name="trash" size={ 14 } />
 													{ __(
 														'Remove choice',
 														'melipayamak-otp'
@@ -2149,7 +2149,7 @@ export function SectionPanels( {
 								}
 								type="button"
 							>
-								<AdminIcon name="trash-2" size={ 14 } />
+								<AdminIcon name="trash" size={ 14 } />
 								{ __( 'Remove field', 'melipayamak-otp' ) }
 							</button>
 						</fieldset>
