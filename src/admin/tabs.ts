@@ -80,7 +80,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 				),
 				items: [
 					__(
-						'Base section: template ID and line number',
+						'Login line number',
 						'melipayamak-otp'
 					),
 					__(
@@ -228,11 +228,10 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 			{
 				heading: __( 'Advanced checklist', 'melipayamak-otp' ),
 				items: [
-										__(
+					__(
 						'Webhook during login or registration',
 						'melipayamak-otp'
 					),
-					__( 'Redirect after login', 'melipayamak-otp' ),
 				],
 			},
 		],
