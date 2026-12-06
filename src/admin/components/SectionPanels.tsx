@@ -595,9 +595,9 @@ export function SectionPanels( {
 						{ ( tab ) => {
 							const legacy = (
 								<SettingsCard
-											title={ tab.title }
-											icon="key-round"
-										>
+									title={ tab.title }
+									icon="key-round"
+								>
 									<CredentialStatusLine
 										configured={
 											! credentialUpdates
@@ -1233,7 +1233,6 @@ export function SectionPanels( {
 						</>
 					) }
 				</SettingsCard>
-
 			</>
 		),
 		'login-register': (
@@ -2301,7 +2300,6 @@ export function SectionPanels( {
 		),
 		advanced: (
 			<>
-
 				<SettingsCard
 					title={ __( 'Webhook', 'melipayamak-otp' ) }
 					icon="sliders-horizontal"
