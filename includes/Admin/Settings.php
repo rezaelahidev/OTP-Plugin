@@ -837,7 +837,7 @@ final class Settings {
 					if ( is_wp_error( $value ) || '' === trim( $value ) || false !== strpos( $value, ';' ) ) {
 						return is_wp_error( $value ) ? $value : $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
 					}
-					if ( ! \\Melipayamak\\Otp\\Provider\\MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) {
+					if ( ! \Melipayamak\Otp\Provider\MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) {
 						return $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
 					}
 			} elseif ( 'user_custom_field' === $type ) {
