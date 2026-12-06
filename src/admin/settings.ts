@@ -433,45 +433,26 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		settings.provider.pattern_variables.length >= 1 &&
 		settings.provider.pattern_variables.length <= 10 &&
 		settings.provider.pattern_variables.every(
-			( variable ) =>
-				isRecord( variable ) &&
-				typeof variable.type === 'string' &&
-				[
-					'otp',
-					'text',
-					'user_id',
-					'user_login',
-					'user_display_name',
-					'user_email',
-					'user_first_name',
-					'user_last_name',
-					'user_nickname',
-					'user_url',
-					'user_registered',
-					'user_role',
-					'user_phone',
-					'user_billing_first_name',
-					'user_billing_last_name',
-					'user_billing_company',
-					'user_billing_address_1',
-					'user_billing_address_2',
-					'user_billing_city',
-					'user_billing_state',
-					'user_billing_postcode',
-					'user_billing_country',
-					'user_billing_email',
-					'user_billing_phone',
-					'user_custom_field',
-					'site_name',
-					'site_url',
-					'home_url',
-					'admin_email',
-					'site_description',
-					'site_language',
-					'site_timezone',
-					'current_year',
-				].includes( variable.type ) &&
-				isString( variable.value )
+			( argument ) =>
+				isRecord( argument ) &&
+				Array.isArray( argument.parts ) &&
+				argument.parts.length > 0 &&
+				argument.parts.length <= 10 &&
+				argument.parts.every(
+					( part ) =>
+						isRecord( part ) &&
+						typeof part.type === 'string' &&
+						[
+							'otp', 'text', 'user_login', 'user_display_name',
+							'user_first_name', 'user_last_name', 'user_nickname',
+							'user_role', 'user_custom_field', 'user_billing_first_name',
+							'user_billing_last_name', 'user_billing_company',
+							'site_name', 'site_description',
+						].includes( part.type ) &&
+						isString( part.value ) &&
+						( part.is_link === undefined || typeof part.is_link === 'boolean' ) &&
+						( part.type === 'text' || ! part.is_link )
+				)
 		) &&
 		isRecord( settings.login_register ) &&
 		isString( settings.login_register.template_id ) &&
@@ -574,8 +555,11 @@ export function validateSettings(
 			'melipayamak-otp'
 		);
 	}
-	const otpPlaceholders = settings.provider.pattern_variables.filter(
-		( variable ) => variable.type === 'otp'
+	const allParts = settings.provider.pattern_variables.flatMap(
+		( argument ) => argument.parts
+	);
+	const otpPlaceholders = allParts.filter(
+		( part ) => part.type === 'otp'
 	).length;
 	if ( otpPlaceholders < 1 ) {
 		errors[ 'provider.pattern_variables' ] = __(
@@ -583,41 +567,27 @@ export function validateSettings(
 			'melipayamak-otp'
 		);
 	}
-	settings.provider.pattern_variables.forEach( ( variable, index ) => {
-		const field = `provider.pattern_variables.${ index }.value`;
-		if ( variable.type === 'text' && ! variable.value.trim() ) {
-			errors[ field ] = __(
-				'Pattern text variables cannot be empty.',
-				'melipayamak-otp'
-			);
-		} else if (
-			variable.type === 'text' &&
-			variable.value.includes( ';' )
-		) {
-			errors[ field ] = __(
-				'Pattern text variables cannot contain semicolons.',
-				'melipayamak-otp'
-			);
-		} else if (
-			variable.type === 'user_custom_field' &&
-			! settings.advanced.custom_fields.some(
-				( customField ) => customField.key === variable.value
-			)
-		) {
-			errors[ field ] = __(
-				'Choose an available registration custom field.',
-				'melipayamak-otp'
-			);
-		} else if (
-			variable.type !== 'text' &&
-			variable.type !== 'user_custom_field' &&
-			variable.value !== ''
-		) {
-			errors[ field ] = __(
-				'Dynamic pattern variables do not accept a custom value.',
-				'melipayamak-otp'
-			);
-		}
+	settings.provider.pattern_variables.forEach( ( argument, index ) => {
+		argument.parts.forEach( ( part, partIndex ) => {
+			const field = `provider.pattern_variables.${ index }.parts.${ partIndex }.value`;
+			if ( part.type === 'text' && ! part.value.trim() ) {
+				errors[ field ] = __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' );
+			} else if ( part.type === 'text' && part.value.includes( ';' ) ) {
+				errors[ field ] = __( 'Pattern text variables cannot contain semicolons.', 'melipayamak-otp' );
+			} else if ( part.type === 'text' && part.is_link &&
+				( ! part.value.startsWith( '/' ) || part.value.startsWith( '//' ) ||
+				/[\\\\\\s\\x00-\\x1F\\x7F;]/.test( part.value ) ||
+				/^[a-z][a-z0-9+.-]*:/i.test( part.value ) ) ) {
+				errors[ field ] = __( 'Use a root-relative path without a domain or URL scheme.', 'melipayamak-otp' );
+			} else if ( part.type === 'user_custom_field' &&
+				! settings.advanced.custom_fields.some( ( customField ) => customField.key === part.value ) ) {
+				errors[ field ] = __( 'Choose an available registration custom field.', 'melipayamak-otp' );
+			} else if ( part.type === 'otp' && part.value !== '' ) {
+				errors[ field ] = __( 'The OTP placeholder value must remain empty.', 'melipayamak-otp' );
+			} else if ( part.type !== 'text' && part.type !== 'user_custom_field' && part.value !== '' ) {
+				errors[ field ] = __( 'Dynamic pattern variables do not accept a custom value.', 'melipayamak-otp' );
+			}
+		} );
 	} );
 
 	checkInteger( 'otp.length', settings.otp.length, 4, 8 );
