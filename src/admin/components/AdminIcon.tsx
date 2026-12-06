@@ -19,7 +19,11 @@ export type AdminIconName =
 	| 'arrow-left'
 	| 'arrow-right'
 	| 'key-round'
-	| 'undo-2';
+	| 'undo-2'
+	| 'plus'
+	| 'trash-2'
+	| 'arrow-up'
+	| 'arrow-down';
 
 const iconArtwork: Record< AdminIconName, ReactNode > = {
 	'layout-dashboard': <><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="5" rx="1" /><rect x="13" y="10" width="8" height="11" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /></>,
@@ -41,6 +45,10 @@ const iconArtwork: Record< AdminIconName, ReactNode > = {
 	'arrow-right': <><path d="m12 5 7 7-7 7M19 12H5" /></>,
 	'key-round': <><circle cx="7.5" cy="15.5" r="5.5" /><path d="m21 2-9.6 9.6M15.5 7.5l3 3M18.5 4.5l3 3" /></>,
 	'undo-2': <><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-2" /></>,
+	plus: <><path d="M12 5v14M5 12h14" /></>,
+	'trash-2': <><path d="M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6" /><path d="M10 11v6M14 11v6" /></>,
+	'arrow-up': <><path d="m18 15-6-6-6 6M12 9v12" /></>,
+	'arrow-down': <><path d="m6 9 6 6 6-6M12 15V3" /></>,
 };
 
 /**
