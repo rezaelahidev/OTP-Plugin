@@ -342,7 +342,9 @@ export function resetSettingsTab(
 				...defaults.provider,
 				pattern_variables: defaults.provider.pattern_variables.map(
 					( argument ) => ( {
-						parts: argument.parts.map( ( part ) => ( { ...part } ) ),
+						parts: argument.parts.map( ( part ) => ( {
+							...part,
+						} ) ),
 					} )
 				),
 			};
@@ -447,14 +449,24 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 						isRecord( part ) &&
 						typeof part.type === 'string' &&
 						[
-							'otp', 'text', 'user_login', 'user_display_name',
-							'user_first_name', 'user_last_name', 'user_nickname',
-							'user_role', 'user_custom_field', 'user_billing_first_name',
-							'user_billing_last_name', 'user_billing_company',
-							'site_name', 'site_description',
+							'otp',
+							'text',
+							'user_login',
+							'user_display_name',
+							'user_first_name',
+							'user_last_name',
+							'user_nickname',
+							'user_role',
+							'user_custom_field',
+							'user_billing_first_name',
+							'user_billing_last_name',
+							'user_billing_company',
+							'site_name',
+							'site_description',
 						].includes( part.type ) &&
 						isString( part.value ) &&
-						( part.is_link === undefined || typeof part.is_link === 'boolean' ) &&
+						( part.is_link === undefined ||
+							typeof part.is_link === 'boolean' ) &&
 						( part.type === 'text' || ! part.is_link )
 				)
 		) &&
@@ -575,21 +587,51 @@ export function validateSettings(
 		argument.parts.forEach( ( part, partIndex ) => {
 			const field = `provider.pattern_variables.${ index }.parts.${ partIndex }.value`;
 			if ( part.type === 'text' && ! part.value.trim() ) {
-				errors[ field ] = __( 'Pattern text variables cannot be empty.', 'melipayamak-otp' );
+				errors[ field ] = __(
+					'Pattern text variables cannot be empty.',
+					'melipayamak-otp'
+				);
 			} else if ( part.type === 'text' && part.value.includes( ';' ) ) {
-				errors[ field ] = __( 'Pattern text variables cannot contain semicolons.', 'melipayamak-otp' );
-			} else if ( part.type === 'text' && part.is_link &&
-				( ! part.value.startsWith( '/' ) || part.value.startsWith( '//' ) ||
-				/[\\\\\\s\\x00-\\x1F\\x7F;]/.test( part.value ) ||
-				/^[a-z][a-z0-9+.-]*:/i.test( part.value ) ) ) {
-				errors[ field ] = __( 'Use a root-relative path without a domain or URL scheme.', 'melipayamak-otp' );
-			} else if ( part.type === 'user_custom_field' &&
-				! settings.advanced.custom_fields.some( ( customField ) => customField.key === part.value ) ) {
-				errors[ field ] = __( 'Choose an available registration custom field.', 'melipayamak-otp' );
+				errors[ field ] = __(
+					'Pattern text variables cannot contain semicolons.',
+					'melipayamak-otp'
+				);
+			} else if (
+				part.type === 'text' &&
+				part.is_link &&
+				( ! part.value.startsWith( '/' ) ||
+					part.value.startsWith( '//' ) ||
+					/[\\\\\\s\\x00-\\x1F\\x7F;]/.test( part.value ) ||
+					/^[a-z][a-z0-9+.-]*:/i.test( part.value ) )
+			) {
+				errors[ field ] = __(
+					'Use a root-relative path without a domain or URL scheme.',
+					'melipayamak-otp'
+				);
+			} else if (
+				part.type === 'user_custom_field' &&
+				! settings.advanced.custom_fields.some(
+					( customField ) => customField.key === part.value
+				)
+			) {
+				errors[ field ] = __(
+					'Choose an available registration custom field.',
+					'melipayamak-otp'
+				);
 			} else if ( part.type === 'otp' && part.value !== '' ) {
-				errors[ field ] = __( 'The OTP placeholder value must remain empty.', 'melipayamak-otp' );
-			} else if ( part.type !== 'text' && part.type !== 'user_custom_field' && part.value !== '' ) {
-				errors[ field ] = __( 'Dynamic pattern variables do not accept a custom value.', 'melipayamak-otp' );
+				errors[ field ] = __(
+					'The OTP placeholder value must remain empty.',
+					'melipayamak-otp'
+				);
+			} else if (
+				part.type !== 'text' &&
+				part.type !== 'user_custom_field' &&
+				part.value !== ''
+			) {
+				errors[ field ] = __(
+					'Dynamic pattern variables do not accept a custom value.',
+					'melipayamak-otp'
+				);
 			}
 		} );
 	} );
