@@ -145,33 +145,39 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	).toBeVisible();
 
 	const settingsSections = [
-		'Form and registration',
-		'Logo and branding',
-		'Copyright and attribution',
+		{ title: 'Form and registration', icon: 'user-round' },
+		{ title: 'Logo and branding', icon: 'image' },
+		{ title: 'Copyright and attribution', icon: 'badge-check' },
 	];
 	for ( const section of settingsSections ) {
-		const panelButton = page.getByRole( 'button', { name: section } );
-		const panelIcon = panelButton.locator(
-			'svg.components-panel__icon'
-		);
+		const panelButton = page.getByRole( 'button', {
+			name: section.title,
+		} );
+		const panelIcon = panelButton.locator( '[data-icon]' );
 
 		await expect( panelButton ).toBeVisible();
 		await expect( panelIcon ).toHaveCount( 1 );
 		await expect( panelIcon ).toBeVisible();
+		await expect( panelIcon ).toHaveAttribute( 'data-icon', section.icon );
 	}
 
 	await openStylesAndLayoutPanel( page );
 
-	const styleSections = [ 'Colors', 'Layout and shape', 'Typography and spacing' ];
+	const styleSections = [
+		{ title: 'Colors', icon: 'palette' },
+		{ title: 'Layout and shape', icon: 'layout-dashboard' },
+		{ title: 'Typography and spacing', icon: 'type' },
+	];
 	for ( const section of styleSections ) {
-		const panelButton = page.getByRole( 'button', { name: section } );
-		const panelIcon = panelButton.locator(
-			'svg.components-panel__icon'
-		);
+		const panelButton = page.getByRole( 'button', {
+			name: section.title,
+		} );
+		const panelIcon = panelButton.locator( '[data-icon]' );
 
 		await expect( panelButton ).toBeVisible();
 		await expect( panelIcon ).toHaveCount( 1 );
 		await expect( panelIcon ).toBeVisible();
+		await expect( panelIcon ).toHaveAttribute( 'data-icon', section.icon );
 	}
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
