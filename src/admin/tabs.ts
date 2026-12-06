@@ -55,9 +55,9 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'MeliPayamak requirements to send SMS',
 						'melipayamak-otp'
 					),
-					__( 'MeliPayamak credential profiles', 'melipayamak-otp' ),
+					__( 'MeliPayamak Authentication', 'melipayamak-otp' ),
 					__(
-						'OTP delivery method and approved pattern configuration',
+						'OTP delivery method',
 						'melipayamak-otp'
 					),
 				],
@@ -80,7 +80,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 				),
 				items: [
 					__(
-						'Login line number',
+						'Line number',
 						'melipayamak-otp'
 					),
 					__(
@@ -96,7 +96,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'melipayamak-otp'
 					),
 					__(
-						'Registration custom fields',
+						'Custom fields',
 						'melipayamak-otp'
 					),
 					__( 'Post-login destination', 'melipayamak-otp' ),
@@ -123,8 +123,8 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 						'Send from: specific line, service, shared line, smart backup lines, or voice',
 						'melipayamak-otp'
 					),
-					__( 'Message routing preferences', 'melipayamak-otp' ),
-					__( 'Fallback delivery methods', 'melipayamak-otp' ),
+					__( 'Message routing options', 'melipayamak-otp' ),
+					__( 'Fallback methods', 'melipayamak-otp' ),
 				],
 			},
 		],
