@@ -324,6 +324,59 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertSame( '09121234567', $transport->destination );
 	}
 
+	public function test_gateway_concatenates_ordered_parts_into_one_argument_and_reuses_the_same_otp(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method' => 'pattern',
+			'pattern_body_id' => 321,
+			'pattern_variables' => array(
+				array(
+					'parts' => array(
+						array( 'type' => 'text', 'value' => 'Hello ', 'is_link' => false ),
+						array( 'type' => 'user_login', 'value' => '', 'is_link' => false ),
+					),
+				),
+				array(
+					'parts' => array(
+						array( 'type' => 'text', 'value' => '/account/?tab=profile', 'is_link' => true ),
+						array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
+						array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
+					),
+				),
+			),
+		);
+		$user_id = wp_insert_user(
+			array(
+				'user_login' => 'composed_fixture',
+				'user_pass' => 'fixture-password',
+				'user_email' => 'composed@example.test',
+			)
+		);
+		$this->assertIsInt( $user_id );
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway = new MeliPayamakOtpDeliveryGateway( $configuration, $transport, new MeliPayamakRecipientFormatter() );
+		$result = $gateway->deliver( '+989121234567', '654321', false, $user_id );
+		$this->assertTrue( $result->is_accepted() );
+		$this->assertSame( array( 'Hello composed_fixture', '/account/?tab=profile654321654321' ), $transport->variables );
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		wp_delete_user( $user_id );
+	}
+
+	public function test_configuration_rejects_absolute_urls_for_text_parts_marked_as_links(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method' => 'pattern',
+			'pattern_body_id' => 321,
+			'pattern_variables' => array(
+				array( 'parts' => array( array( 'type' => 'text', 'value' => 'https://example.com/path', 'is_link' => true ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '', 'is_link' => false ) ) ),
+			),
+		);
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
 	private function valid_direct_settings(): array {
 		return array(
 			'credentials' => array(
