@@ -17,6 +17,7 @@ export type AdminIconName =
 	| 'arrow-left'
 	| 'arrow-right'
 	| 'key-round'
+	| 'phone'
 	| 'undo-2'
 	| 'plus'
 	| 'trash'
