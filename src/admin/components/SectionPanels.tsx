@@ -147,12 +147,20 @@ export function SectionPanels( {
 		settings.provider.pattern_variables.filter(
 			( variable ) => variable.type === 'otp' && variable.value === ''
 		).length === 1 &&
-		settings.provider.pattern_variables.every(
-			( variable ) =>
-				variable.type === 'otp' ||
-				( Boolean( variable.value.trim() ) &&
-					! variable.value.includes( ';' ) )
-		);
+		settings.provider.pattern_variables.every( ( variable ) => {
+			if ( variable.type === 'otp' ) {
+				return variable.value === '';
+			}
+			if ( variable.type === 'text' ) {
+				return Boolean( variable.value.trim() ) && ! variable.value.includes( ';' );
+			}
+			if ( variable.type === 'user_custom_field' ) {
+				return settings.advanced.custom_fields.some(
+					( field ) => field.key === variable.value
+				);
+			}
+			return variable.value === '';
+		} );
 	const providerTestReady =
 		settings.credentials.auth_model === 'legacy_webservice' &&
 		settings.credentials.legacy_webservice.username_configured &&
@@ -763,7 +771,7 @@ export function SectionPanels( {
 							/>
 							<p className="otp-app__field-description">
 								{ __(
-									'Keep variables in exactly the same order as the approved pattern. Add one OTP placeholder and any fixed text variables required by the pattern.',
+									'Keep variables in the approved pattern order. Add exactly one OTP placeholder. User values are read from an existing verified WordPress account; new registrations do not have a user profile until verification is complete.',
 									'melipayamak-otp'
 								) }
 							</p>
