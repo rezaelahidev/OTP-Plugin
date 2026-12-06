@@ -109,14 +109,35 @@ final class MeliPayamakPatternVariableResolver {
 	 * @return bool Whether the value is safe for a provider pattern argument.
 	 */
 	public static function is_valid_fixed_text( string $value ): bool {
-		if ( '' === trim( $value ) || strlen( $value ) > 100 || str_contains( $value, ';' ) ||
-			preg_match( '/[\\x00-\\x1F\\x7F]/', $value ) || preg_match( '/\\p{L}\\.\\p{L}/u', $value ) ) { return false; }
+		if (
+			'' === trim( $value ) ||
+			strlen( $value ) > 100 ||
+			str_contains( $value, ';' ) ||
+			preg_match( '/[\\x00-\\x1F\\x7F]/', $value ) ||
+			preg_match( '/\\p{L}\\.\\p{L}/u', $value )
+		) {
+			return false;
+		}
+
 		$looks_like_path = str_starts_with( $value, '/' ) || str_contains( $value, '/' ) ||
 			( str_contains( $value, '?' ) && str_contains( $value, '=' ) && ! preg_match( '/\\s/u', $value ) );
-		if ( ! $looks_like_path ) { return true; }
-		if ( str_starts_with( $value, '//' ) || str_contains( $value, '\\' ) || preg_match( '/\\s/u', $value ) ||
-			preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) { return false; }
-		return 1 === preg_match( '/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._]*)?\\z/u', $value );
+		if ( ! $looks_like_path ) {
+			return true;
+		}
+
+		if (
+			str_starts_with( $value, '//' ) ||
+			str_contains( $value, '\\\\' ) ||
+			preg_match( '/\\s/u', $value ) ||
+			preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value )
+		) {
+			return false;
+		}
+
+		return 1 === preg_match(
+			'/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._]*)?\\z/u',
+			$value
+		);
 	}
 
 	/**
