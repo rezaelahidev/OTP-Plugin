@@ -1733,7 +1733,6 @@ export function SectionPanels( {
 						</p>
 					) }
 				</SettingsCard>
-
 			</>
 		),
 		'otp-settings': (
@@ -1887,7 +1886,6 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-
 			</>
 		),
 		styles: (
@@ -2333,7 +2331,6 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-
 			</>
 		),
 	};
