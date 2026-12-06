@@ -45,7 +45,11 @@ export interface PatternVariableSetting {
 	parts: PatternVariablePartSetting[];
 }
 
-/** Mirrors server-side fixed-text and automatic relative-path validation. */
+/**
+ * Mirrors server-side fixed-text and automatic relative-path validation.
+ *
+ * @param value Fixed text to validate.
+ */
 export function isValidPatternText( value: string ): boolean {
 	if (
 		! value.trim() ||
@@ -60,7 +64,9 @@ export function isValidPatternText( value: string ): boolean {
 	const looksLikePath =
 		value.startsWith( '/' ) ||
 		( value.includes( '/' ) && ! /\s/u.test( value ) ) ||
-		( value.includes( '?' ) && value.includes( '=' ) && ! /\s/u.test( value ) );
+		( value.includes( '?' ) &&
+			value.includes( '=' ) &&
+			! /\s/u.test( value ) );
 	if ( ! looksLikePath ) {
 		return true;
 	}
@@ -617,7 +623,10 @@ export function validateSettings(
 		argument.parts.forEach( ( part, partIndex ) => {
 			const field = `provider.pattern_variables.${ index }.parts.${ partIndex }.value`;
 			if ( part.type === 'text' && ! isValidPatternText( part.value ) ) {
-				errors[ field ] = __( 'Use a root-relative path without a domain or URL scheme.', 'melipayamak-otp' );
+				errors[ field ] = __(
+					'Use a root-relative path without a domain or URL scheme.',
+					'melipayamak-otp'
+				);
 			} else if (
 				part.type === 'user_custom_field' &&
 				! settings.advanced.custom_fields.some(
