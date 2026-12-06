@@ -1126,7 +1126,16 @@ final class Settings {
 						'value' => $argument['value'],
 					) ) );
 				} elseif ( is_array( $argument ) && isset( $argument['parts'] ) && is_array( $argument['parts'] ) ) {
-					$normalized[] = $argument;
+					$parts = array();
+					foreach ( $argument['parts'] as $part ) {
+						if ( is_array( $part ) && isset( $part['type'], $part['value'] ) ) {
+							$parts[] = array(
+								'type'  => $part['type'],
+								'value' => $part['value'],
+							);
+						}
+					}
+					$normalized[] = array( 'parts' => $parts );
 				}
 			}
 			$public['provider']['pattern_variables'] = $normalized;
