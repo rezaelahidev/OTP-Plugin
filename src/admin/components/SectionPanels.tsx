@@ -2339,7 +2339,9 @@ export function SectionPanels( {
 							</button>
 						</div>
 					</div>
-					{ panels[ tab.id ] }
+					<div className="otp-app__panel-content">
+						{ panels[ tab.id ] }
+					</div>
 				</section>
 			) ) }
 		</>
