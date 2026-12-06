@@ -800,6 +800,7 @@ export function SectionPanels( {
 											<SelectControl
 												id={ `provider-pattern-variable-type-${ index }` }
 												label={ sprintf(
+													/* translators: %1$d is the one-based position of this variable in the approved pattern. */
 													__( 'Variable %1$d type', 'melipayamak-otp' ),
 													index + 1
 												) }
@@ -858,7 +859,8 @@ export function SectionPanels( {
 											) : (
 												<p className="otp-app__field-description">
 													{ sprintf(
-														__( '%s is resolved from WordPress when the OTP is sent.', 'melipayamak-otp' ),
+														/* translators: %s is the selected dynamic pattern variable type. */
+													__( '%s is resolved from WordPress when the OTP is sent.', 'melipayamak-otp' ),
 														variableLabel
 													) }
 												</p>
