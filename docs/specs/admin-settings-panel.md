@@ -63,14 +63,14 @@ Use the task's checklist names as the source for coverage. A blank optional valu
 | Tab | Controls and behavior in this milestone |
 |---|---|
 | Dashboard | Non-editable connection state explains that saved credentials remain unverified and integration is inactive. Account lines, SMS counters, and credit/entitlement values show an unavailable/not connected state; no fabricated live metrics. |
-| General | Store SendVoiceLogic and SmartSMSLogic choices, sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
-| Login/Register | Line number; disabled-by-default custom login-path toggle and path field; default registration role selected from installed non-administrator roles; failed-attempt limit and temporary-lockout duration; stored-only fallback toggles for Bale Bot and Voice OTP. The site-wide authentication template is configured in Styles. |
-| OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode (specific line, service/shared line, smart with three backup-line inputs, or voice), and conditional sender/line inputs. All values are configuration only. |
+| General | MeliPayamak authentication profile and credential profiles; OTP delivery method; approved-pattern body ID and ordered argument/part editor. Provider readiness remains unverified until an explicit provider operation; never claim service availability. |
+| Login/Register | Verification method and registration enablement; login line number; custom login-path toggle and path; default non-administrator registration role; failed-attempt limit and temporary lockout; registration custom-field builder; post-login destination selected from local WordPress pages. The site-wide authentication template remains in Styles. |
+| OTP Settings | OTP length, expiry seconds, resend-delay seconds; sender mode and conditional sender/backup-line inputs; SendVoiceLogic and SmartSMSLogic routing preferences; stored-only Bale Bot and Voice OTP fallback toggles. These controls are delivery-related preferences; they do not activate unimplemented channels. |
 | Styles | Site-wide authentication template; logo visibility and Media Library attachment; copyright visibility and text; background, text, accent, and border colors; border radius, form width, field spacing, base font size, and alignment. These values are applied by the shared frontend renderer as defaults; explicit block/shortcode values take precedence. |
 | WooCommerce Compatibility | Stored toggles for checkout-system change, billing-phone metadata compatibility, and login-before-checkout. No WooCommerce hooks or behavior are activated. |
 | Logs | Stored opt-in setting for future error reporting. No new logging, retention, or remote reporting is enabled. |
 | Test | Recipient and message inputs with a disabled send control and an explanation that provider credentials/integration and separate live-message approval are required. No API call is made. |
-| Advanced | Repeater for the agreed custom-field types; webhook URL and enable toggle; post-login destination selector backed by local WordPress pages. Values are stored only; no field injection, webhook request, or redirect occurs. |
+| Advanced | Webhook URL and enable toggle. Values are stored only; no webhook request is made. Registration fields and post-login destination are presented in Login/Register while retaining their existing persisted keys. |
 
 ### Initial values
 
