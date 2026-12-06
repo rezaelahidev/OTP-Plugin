@@ -595,7 +595,7 @@ export function validateSettings(
 		argument.parts.forEach( ( part, partIndex ) => {
 			const field = `provider.pattern_variables.${ index }.parts.${ partIndex }.value`;
 			if ( part.type === 'text' && ! isValidPatternText( part.value ) ) {
-				errors[ field ] = __( 'Use ordinary text or a safe relative path; domains and absolute URLs are not allowed.', 'melipayamak-otp' );
+				errors[ field ] = __( 'Use a root-relative path without a domain or URL scheme.', 'melipayamak-otp' );
 			} else if (
 				part.type === 'user_custom_field' &&
 				! settings.advanced.custom_fields.some(
