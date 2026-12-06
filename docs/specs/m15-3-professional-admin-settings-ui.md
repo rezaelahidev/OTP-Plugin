@@ -7,11 +7,11 @@
 - Status: approved for implementation
 - Baseline: `main` after M15.2 / PR #57
 - Design source: [MeliPayamak UI Kit](https://github.com/rezaelahidev/melipayamak-ui-kit)
-- Icon source: [Lucide](https://lucide.dev), ISC license
+- Icon source: [SVGRepo — Eva UI Icons Outlined](https://www.svgrepo.com/collection/eva-ui-icons-outlined/), MIT license; original author assets are bundled locally and documented in `docs/licenses/svgrepo-eva-icons.md`
 
 ## Goal
 
-Polish the existing WordPress admin settings interface while retaining the sidebar tablist/content-panel architecture, the current settings contract, and WordPress-native interaction semantics.
+Redesign every WordPress admin settings content panel with a modern, responsive card layout; correct the settings information architecture by relocating fields to the tabs that match their administrator task; and use SVGRepo-sourced icons consistently in the admin and Gutenberg inspector. Preserve the sidebar tablist/content-panel architecture, all persisted setting contracts, and WordPress-native interaction semantics.
 
 ## Verified baseline
 
@@ -32,18 +32,26 @@ This inventory was checked against `src/admin/tabs.ts`, the `panels` map and reu
 | Existing panel | Verified controls and content groups |
 |---|---|
 | Dashboard | Connection status; active lines; SMS sent/received today; credits and entitlements. Account/usage values are explicitly unavailable and the dashboard does not initiate a connection check. |
-| General | Active authentication profile; Legacy WebService username/password; Console REST auth-token profile; OTP delivery method; approved-pattern body ID and ordered pattern argument/part editor; SendVoiceLogic and SmartSMSLogic. |
-| Login/Register | Verification method; registration enablement; login line number; login-path enablement/value; default role; maximum failed attempts; lockout duration; Bale Bot and voice OTP fallback toggles. |
-| OTP Settings | OTP length, expiry, resend delay, sender mode, sender line, and conditional backup sender lines. |
+| General | Active authentication profile; Legacy WebService username/password; Console REST auth-token profile; OTP delivery method; approved-pattern body ID and ordered pattern argument/part editor. |
+| Login/Register | Verification method; registration enablement; login line number; login-path enablement/value; default role; maximum failed attempts; lockout duration; registration custom-field builder; post-login destination. Custom fields and destination retain their existing `advanced.*` storage keys. |
+| OTP Settings | OTP length, expiry, resend delay, sender mode, sender line, and conditional backup sender lines; SendVoiceLogic and SmartSMSLogic routing preferences; Bale Bot and Voice OTP fallback toggles. |
 | Styles | Authentication template; logo visibility and Media Library attachment; copyright visibility/text; background, text, accent and border colors; border radius; form width; field spacing; base font size; form alignment. |
 | WooCommerce Compatibility | WooCommerce checkout integration; billing-phone metadata compatibility; force-login-before-checkout behavior. |
 | Logs | Error-reporting preference. |
 | Test | Recipient phone number; provider-readiness feedback; explicit administrator test-code action with charge warning and success/error status. |
-| Advanced | Registration custom fields (label, key, type, required/options); webhook enablement and URL; post-login redirect page. |
+| Advanced | Webhook enablement and URL. Registration custom fields and post-login destination are displayed in Login/Register but keep their existing `advanced.custom_fields` and `advanced.redirect_page_id` persistence paths. |
 
 ### Field-placement decision
 
-No existing setting is moved in M15.3. The verified groups already map to distinct administrator tasks, and moving controls would add risk without evidence of a navigation or discoverability problem. The M14 additions remain in General because authentication profile, credentials, delivery method, pattern body and its ordered variables form one provider-configuration workflow. OTP timing and sender controls remain in OTP Settings; the test-send action remains in Test. The existing field IDs and the E2E field-presence assertions remain stable.
+M15.3 explicitly relocates fields where the current tab did not match the administrator's task:
+
+- Move registration custom fields and post-login destination from Advanced to Login/Register. Both directly configure account creation and the post-authentication journey.
+- Move SendVoiceLogic and SmartSMSLogic from General to OTP Settings, alongside OTP sender and delivery configuration.
+- Move Bale Bot and Voice OTP fallback toggles from Login/Register to OTP Settings because they represent alternate delivery channels, not authentication policy.
+- Keep provider authentication profiles, credentials, delivery method, approved pattern body and ordered arguments together in General.
+- Keep the legacy login line number in Login/Register; do not rename or reinterpret its persisted meaning.
+
+These are presentation/ownership changes only. Do not rename, migrate, delete, or reshape any setting key. Reset This Tab must follow visible field ownership: Login/Register resets the relocated custom fields and destination while preserving the template selection; OTP Settings resets its delivery toggles and the existing `general.*` routing booleans; Styles resets `styles.*` and `login_register.template_id`; Advanced resets webhook fields only. General resets provider/credential configuration without clearing routing preferences. Every reset remains staged until Save.
 
 Dashboard values that the plugin cannot currently retrieve remain visibly unavailable; this work does not fabricate metrics or add a new account API call.
 
@@ -59,9 +67,9 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 1. Preserve the sidebar navigation and corresponding content panels.
 2. Add a consistent page breadcrumb/context line and stronger page/panel heading hierarchy; retain localized text and correct document direction.
 3. Improve panel descriptions, card grouping, whitespace, field layout, and action hierarchy using existing UI Kit tokens and WordPress conventions.
-4. Align controls and cards with the UI Kit: restrained neutral surfaces, brand-green primary action, consistent spacing, readable labels/help/error text, and visible focus.
-5. Provide one consistent Lucide SVG icon set for all nine admin tabs, all six Gutenberg PanelBody sections, and admin actions where the icon improves recognition. Use inline/local SVG paths, not a runtime CDN or a new runtime dependency. Keep icons decorative when adjacent text already names the action; hide them from assistive technology.
-6. Verify Lucide ISC license and add a local attribution/license note. Do not introduce paid, proprietary, or unverified SVG assets.
+4. Redesign each settings tab as a responsive content grid of modern cards with consistent header/body hierarchy, whitespace, descriptions, field groupings, and action placement. Complex editors span the full content width; simpler groups use a two-column desktop layout and collapse to one column at tablet/mobile widths.
+5. Use SVGRepo Eva outline assets for all nine admin tab icons, settings-card/action icons, and all six Gutenberg `PanelBody` icons. Bundle original SVG files locally and render them with `currentColor`-aware masks; do not use hand-drawn substitute paths, Lucide icons, remote SVG/CDN requests, or new runtime dependencies.
+6. Keep a provenance/licence record in `docs/licenses/svgrepo-eva-icons.md`, including the SVGRepo collection reference, original author/source, exact bundled asset list, and MIT licence text. Do not use any asset whose source/licence cannot be verified.
 7. Make Reset This Tab and Reset All visually distinct. Reset All must retain explicit confirmation. Both remain staged until Save; do not alter credential-clear staging or persistence semantics.
 8. Present success, pending, warning, and error feedback with appropriate accessible status/alert semantics. Do not change the save lifecycle or provider test action.
 9. Preserve WordPress-native keyboard operation, tab/panel ARIA relationships, visible focus, screen-reader announcements, translations, RTL/LTR, and reduced-motion behavior.
@@ -69,29 +77,27 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 
 ## Icon map
 
-| Surface | Icon concept |
+| Surface | SVGRepo Eva outline asset |
 |---|---|
-| Dashboard | layout-dashboard |
-| General | settings |
-| Login/Register | users |
-| OTP Settings | shield-check |
-| Styles | palette |
-| WooCommerce Compatibility | shopping-bag |
-| Logs | scroll-text |
-| Test | send |
-| Advanced | sliders-horizontal |
-| Gutenberg: Form and registration | user-round |
-| Gutenberg: Logo and branding | image |
-| Gutenberg: Copyright and attribution | badge-check |
-| Gutenberg: Colors | palette |
-| Gutenberg: Layout and shape | layout-dashboard |
-| Gutenberg: Typography and spacing | type |
-| Save settings | save |
-| Reset this tab | rotate-ccw |
-| Reset all | rotate-ccw (with stronger destructive-action treatment and text) |
-| Mobile back | arrow-left / arrow-right according to direction |
-| Test send | send |
-| Credential clear/cancel actions | key-round / undo-2 where helpful |
+| Dashboard | `home-outline.svg` |
+| General | `settings-outline.svg` |
+| Login/Register | `people-outline.svg` |
+| OTP Settings | `shield-outline.svg` |
+| Styles | `color-palette-outline.svg` |
+| WooCommerce Compatibility | `shopping-bag-outline.svg` |
+| Logs | `file-text-outline.svg` |
+| Test | `paper-plane-outline.svg` |
+| Advanced | `settings-2-outline.svg` |
+| Gutenberg: Form and registration | `people-outline.svg` |
+| Gutenberg: Logo and branding | `image-outline.svg` |
+| Gutenberg: Copyright and attribution | `award-outline.svg` |
+| Gutenberg: Colors | `color-palette-outline.svg` |
+| Gutenberg: Layout and shape | `grid-outline.svg` |
+| Gutenberg: Typography and spacing | `text-outline.svg` |
+| Save settings | `save-outline.svg` |
+| Reset this tab / Reset all | `refresh-outline.svg` (Reset All retains explicit confirmation and destructive-action text) |
+| Mobile back / forward | `arrow-back-outline.svg` / `arrow-forward-outline.svg` |
+| Add/remove/reorder actions | `plus-outline.svg`, `trash-2-outline.svg`, `arrow-up-outline.svg`, `arrow-down-outline.svg` |
 
 Use the same stroke weight, viewBox, dimensions, and color inheritance across surfaces. RTL changes layout direction, not the semantic meaning of icons except directional navigation.
 
