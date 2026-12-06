@@ -180,6 +180,36 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		wp_delete_user( $user_id );
 	}
 
+	public function test_gateway_keeps_user_variables_empty_without_a_verified_account(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['provider'] = array(
+			'delivery_method'   => 'pattern',
+			'pattern_body_id'   => 456,
+			'pattern_variables' => array(
+				array( 'type' => 'user_display_name', 'value' => '' ),
+				array( 'type' => 'user_phone', 'value' => '' ),
+				array( 'type' => 'site_name', 'value' => '' ),
+				array( 'type' => 'otp', 'value' => '' ),
+			),
+		);
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway   = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			$transport,
+			new MeliPayamakRecipientFormatter()
+		);
+		$result = $gateway->deliver( '+989121234567', '123456' );
+
+		$this->assertTrue( $result->is_accepted() );
+		$this->assertSame(
+			array( '', '+989121234567', get_bloginfo( 'name' ), '123456' ),
+			$transport->variables
+		);
+	}
+
 	public function test_configuration_rejects_unregistered_custom_user_meta_keys(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['provider'] = array(
