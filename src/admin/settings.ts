@@ -50,8 +50,8 @@ export function isValidPatternText( value: string ): boolean {
 	if (
 		! value.trim() ||
 		value.includes( ';' ) ||
-		/[\\u0000-\\u001F\\u007F]/.test( value ) ||
-		/\\p{L}\\.\\p{L}/u.test( value ) ||
+		/[\u0000-\u001F\u007F]/.test( value ) ||
+		/\p{L}\.\p{L}/u.test( value ) ||
 		/^[a-z][a-z0-9+.-]*:/i.test( value )
 	) {
 		return false;
@@ -59,22 +59,22 @@ export function isValidPatternText( value: string ): boolean {
 
 	const looksLikePath =
 		value.startsWith( '/' ) ||
-		( value.includes( '/' ) && ! /\\s/u.test( value ) ) ||
-		( value.includes( '?' ) && value.includes( '=' ) && ! /\\s/u.test( value ) );
+		( value.includes( '/' ) && ! /\s/u.test( value ) ) ||
+		( value.includes( '?' ) && value.includes( '=' ) && ! /\s/u.test( value ) );
 	if ( ! looksLikePath ) {
 		return true;
 	}
 
 	if (
 		value.startsWith( '//' ) ||
-		value.includes( '\\\\' ) ||
-		/\\s/u.test( value ) ||
+		value.includes( '\\' ) ||
+		/\s/u.test( value ) ||
 		/^[a-z][a-z0-9+.-]*:/i.test( value )
 	) {
 		return false;
 	}
 
-	return /^\\/?(?:[\\p{L}\\p{N}_~%-]+\\/)*[\\p{L}\\p{N}_~%-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._/:@]*)?$/u.test(
+	return /^\/?(?:[\p{L}\p{N}_~%-]+\/)*[\p{L}\p{N}_~%-]+\/?(?:\?[\p{L}\p{N}_~%=&+\-._/:@]*)?$/u.test(
 		value
 	);
 }
