@@ -68,7 +68,10 @@ export function CredentialProfileActions( {
 				}
 				type="button"
 			>
-				<AdminIcon name={ stagedClear ? 'undo-2' : 'key-round' } size={ 15 } />
+				<AdminIcon
+				name={ stagedClear ? 'undo-2' : 'key-round' }
+				size={ 15 }
+			/>
 				{ stagedClear
 					? __( 'Undo staged clear', 'melipayamak-otp' )
 					: __( 'Clear profile credentials', 'melipayamak-otp' ) }
