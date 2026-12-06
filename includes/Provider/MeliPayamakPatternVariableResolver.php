@@ -137,7 +137,7 @@ final class MeliPayamakPatternVariableResolver {
 		}
 
 		return 1 === preg_match(
-			'/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._/:@]*)?\\z/u',
+			'/\\A\\/?(?:[\\p{L}\\p{N}_~%\\-]+\\/)*[\\p{L}\\p{N}_~%\\-]+\\/?(?:\\?[\\p{L}\\p{N}_~%=&+\\-._\\/:@]*)?\\z/u',
 			$value
 		);
 	}
