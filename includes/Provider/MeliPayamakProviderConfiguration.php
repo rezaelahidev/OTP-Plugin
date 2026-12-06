@@ -156,23 +156,17 @@ final class MeliPayamakProviderConfiguration {
 				}
 				$type = $part['type'];
 				$value = $part['value'];
-				$is_link = isset( $part['is_link'] ) ? $part['is_link'] : false;
-				if ( ! is_bool( $is_link ) || ( 'text' !== $type && $is_link ) ) {
-					return null;
-				}
 				if ( 'otp' === $type ) {
 					if ( '' !== $value ) { return null; }
 					++$otp_placeholders;
 				} elseif ( 'text' === $type ) {
-					if ( '' === trim( $value ) || strlen( $value ) > 100 || false !== strpos( $value, ';' ) ) { return null; }
-					if ( $is_link && ( '/' !== $value && ( ! str_starts_with( $value, '/' ) || str_starts_with( $value, '//' ) ) ) ) { return null; }
-					if ( $is_link && ( str_contains( $value, '\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value ) ) ) { return null; }
+					if ( ! MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) { return null; }
 				} elseif ( 'user_custom_field' === $type ) {
 					if ( ! in_array( $value, $custom_field_keys, true ) ) { return null; }
 				} elseif ( '' !== $value ) {
 					return null;
 				}
-				$normalized_parts[] = array( 'type' => $type, 'value' => $value, 'is_link' => $is_link );
+				$normalized_parts[] = array( 'type' => $type, 'value' => $value );
 			}
 			$normalized_variables[] = array( 'parts' => $normalized_parts );
 		}
