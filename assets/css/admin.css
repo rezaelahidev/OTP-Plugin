@@ -400,6 +400,11 @@
 
 #otp-plugin-admin-app .otp-app__toggle-label {
 	margin: 0;
+	cursor: pointer;
+}
+
+#otp-plugin-admin-app .otp-app__toggle-label.is-disabled {
+	cursor: not-allowed;
 }
 
 #otp-plugin-admin-app .otp-app__toggle-row .otp-app__field-description {
