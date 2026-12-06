@@ -41,6 +41,7 @@ export function AdminIcon( props: { name: AdminIconName; size?: number } ) {
 		<span
 			aria-hidden="true"
 			className={ `otp-app__icon otp-app__icon--${ name }` }
+			data-icon={ name }
 			style={ { width: size, height: size } }
 		/>
 	);
