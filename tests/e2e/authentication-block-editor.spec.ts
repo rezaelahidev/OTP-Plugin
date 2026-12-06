@@ -168,10 +168,16 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	const styleSections = [ 'Colors', 'Layout and shape', 'Typography and spacing' ];
 	for ( const section of styleSections ) {
 		const panelButton = page.getByRole( 'button', { name: section } );
+		const panelBody = page
+			.locator( '.components-panel__body' )
+			.filter( { has: panelButton } );
+		const panelIcon = panelBody.locator(
+			'svg.otp-auth-block__panel-icon'
+		);
+
 		await expect( panelButton ).toBeVisible();
-		await expect(
-			panelButton.locator( 'svg[aria-hidden="true"]' )
-		).toHaveCount( 1 );
+		await expect( panelIcon ).toHaveCount( 1 );
+		await expect( panelIcon ).toBeVisible();
 	}
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
