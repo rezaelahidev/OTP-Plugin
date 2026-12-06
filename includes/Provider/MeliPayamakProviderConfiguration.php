@@ -232,15 +232,6 @@ final class MeliPayamakProviderConfiguration {
 	}
 
 	/**
-	 * Returns the approved pattern method variant.
-	 *
-	 * @return string Method variant.
-	 */
-	public function variant(): string {
-		return $this->variant;
-	}
-
-	/**
 	 * Returns the allowlisted registration custom-field keys.
 	 *
 	 * @return array Custom field keys.
