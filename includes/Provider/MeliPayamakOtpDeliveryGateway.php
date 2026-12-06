@@ -26,6 +26,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param MeliPayamakProviderConfiguration $configuration Validated provider configuration.
 	 * @param MeliPayamakOtpTransport          $transport Provider transport implementation.
 	 * @param MeliPayamakRecipientFormatter    $recipient_formatter Formats canonical destinations.
+	 * @param MeliPayamakPatternVariableResolver|null $variable_resolver Resolves approved dynamic values.
 	 */
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
@@ -42,7 +43,9 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * Dispatch the existing authentication challenge to the configured method.
 	 *
 	 * @param string $phone_e164 Canonical destination.
-	 * @param string $code Generated OTP.
+	 * @param string   $code Generated OTP.
+	 * @param bool     $is_test Test delivery flag.
+	 * @param int|null $user_id Verified recipient account, when known.
 	 * @return OtpDeliveryResult
 	 */
 	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult {
