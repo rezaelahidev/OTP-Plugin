@@ -34,7 +34,7 @@ final class MeliPayamakPatternVariableResolver {
 		}
 
 		if ( 'user_phone' === $type ) {
-			return $this->sanitize_value( $phone_e164 );
+			return $this->sanitize_value( $phone_e164, true );
 		}
 
 		$user = null;
@@ -57,7 +57,7 @@ final class MeliPayamakPatternVariableResolver {
 		);
 
 		if ( array_key_exists( $type, $user_values ) ) {
-			return $this->sanitize_value( $user_values[ $type ] );
+			return $this->sanitize_value( $user_values[ $type ], true );
 		}
 
 		$billing_fields = array(
@@ -74,11 +74,11 @@ final class MeliPayamakPatternVariableResolver {
 			'user_billing_phone'      => 'billing_phone',
 		);
 		if ( isset( $billing_fields[ $type ] ) && $user ) {
-			return $this->sanitize_value( get_user_meta( (int) $user->ID, $billing_fields[ $type ], true ) );
+			return $this->sanitize_value( get_user_meta( (int) $user->ID, $billing_fields[ $type ], true ), true );
 		}
 
 		if ( 'user_custom_field' === $type && $user && in_array( $value, $custom_field_keys, true ) ) {
-			return $this->sanitize_value( get_user_meta( (int) $user->ID, 'melipayamak_otp_field_' . $value, true ) );
+			return $this->sanitize_value( get_user_meta( (int) $user->ID, 'melipayamak_otp_field_' . $value, true ), true );
 		}
 
 		$site_values = array(
@@ -93,7 +93,7 @@ final class MeliPayamakPatternVariableResolver {
 		);
 
 		return array_key_exists( $type, $site_values )
-			? $this->sanitize_value( $site_values[ $type ] )
+			? $this->sanitize_value( $site_values[ $type ], true )
 			: '';
 	}
 
@@ -103,15 +103,18 @@ final class MeliPayamakPatternVariableResolver {
 	 * @param mixed $value Raw WordPress value.
 	 * @return string
 	 */
-	private function sanitize_value( $value ): string {
+	private function sanitize_value( $value, bool $use_fallback = false ): string {
 		if ( ! is_scalar( $value ) ) {
-			return '';
+			return $use_fallback ? '-' : '';
 		}
 
 		$value = sanitize_text_field( (string) $value );
 		$value = str_replace( ';', ' ', $value );
 		$value = preg_replace( '/[\r\n\t]+/u', ' ', $value );
 		$value = trim( is_string( $value ) ? $value : '' );
+		if ( '' === $value && $use_fallback ) {
+			return '-';
+		}
 
 		if ( strlen( $value ) > 100 ) {
 			$value = function_exists( 'mb_strcut' )
