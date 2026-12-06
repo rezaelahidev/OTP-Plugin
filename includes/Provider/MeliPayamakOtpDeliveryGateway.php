@@ -78,7 +78,6 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 					: $this->variable_resolver->resolve(
 						$part['type'],
 						$part['value'],
-						$phone_e164,
 						$user_id,
 						$this->configuration->custom_fields(),
 						! empty( $part['is_link'] )
