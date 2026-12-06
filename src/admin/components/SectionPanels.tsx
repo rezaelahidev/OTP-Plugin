@@ -1116,7 +1116,10 @@ export function SectionPanels( {
 													addPatternPart( index )
 												}
 											>
-												<AdminIcon name="plus" size={ 14 } />
+												<AdminIcon
+													name="plus"
+													size={ 14 }
+												/>
 												{ __(
 													'Add part to this argument',
 													'melipayamak-otp'
