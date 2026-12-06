@@ -434,6 +434,7 @@ final class SettingsTest extends TestCase {
 		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
 		$this->assertIsArray( $result );
 		$this->assertCount( 2, $result['provider']['pattern_variables'] );
+		$this->assertArrayNotHasKey( 'is_link', $result['provider']['pattern_variables'][0]['parts'][1] );
 
 		$submitted['provider']['pattern_variables'][0]['parts'][1]['value'] = 'https://example.com/account';
 		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
