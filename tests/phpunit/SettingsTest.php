@@ -364,8 +364,8 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'base_number2', $result['provider']['pattern_variant'] );
 		$this->assertSame(
 			array(
-				array( 'parts' => array( array( 'type' => 'text', 'value' => 'Store', 'is_link' => false ) ) ),
-				array( 'parts' => array( array( 'type' => 'otp', 'value' => '', 'is_link' => false ) ) ),
+				array( 'parts' => array( array( 'type' => 'text', 'value' => 'Store' ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
 			),
 			$result['provider']['pattern_variables']
 		);
@@ -420,14 +420,14 @@ final class SettingsTest extends TestCase {
 		$submitted['provider']['pattern_variables'] = array(
 			array(
 				'parts' => array(
-					array( 'type' => 'text', 'value' => 'Visit ', 'is_link' => false ),
+					array( 'type' => 'text', 'value' => 'Visit ' ),
 					array( 'type' => 'text', 'value' => '/account/?tab=profile', 'is_link' => true ),
 				),
 			),
 			array(
 				'parts' => array(
-					array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
-					array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
+					array( 'type' => 'otp', 'value' => '' ),
+					array( 'type' => 'otp', 'value' => '' ),
 				),
 			),
 		);
@@ -439,6 +439,31 @@ final class SettingsTest extends TestCase {
 		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
 		$this->assertInstanceOf( WP_Error::class, $error );
 		$this->assertSame( 'provider.pattern_variables.0.parts.1.value', $error->get_error_data()['field'] );
+	}
+
+	public function test_fixed_pattern_text_automatically_accepts_relative_paths_and_persian_but_rejects_domains(): void {
+		$settings = new Settings();
+		$settings->activate();
+		foreach ( array( '/account', '/account?tab=profile', 'account/profile?ref=123', 'کد تأیید شما', 'متن فارسی و English' ) as $value ) {
+			$submitted = Settings::defaults();
+			$submitted['provider']['delivery_method'] = 'pattern';
+			$submitted['provider']['pattern_body_id'] = 12345;
+			$submitted['provider']['pattern_variables'] = array(
+				array( 'parts' => array( array( 'type' => 'text', 'value' => $value, 'is_link' => true ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+			);
+			$this->assertIsArray( $settings->save_settings( new WP_REST_Request( $submitted ) ), $value );
+		}
+		foreach ( array( 'example.com', 'example.com/account', 'https://example.com', '//example.com', 'متن example.com' ) as $value ) {
+			$submitted = Settings::defaults();
+			$submitted['provider']['delivery_method'] = 'pattern';
+			$submitted['provider']['pattern_body_id'] = 12345;
+			$submitted['provider']['pattern_variables'] = array(
+				array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+			);
+			$this->assertInstanceOf( WP_Error::class, $settings->save_settings( new WP_REST_Request( $submitted ) ), $value );
+		}
 	}
 
 	public function test_template_and_branding_settings_are_allowlisted_and_persisted(): void {
