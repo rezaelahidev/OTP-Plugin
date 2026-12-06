@@ -21,7 +21,9 @@ interface OtpDeliveryGateway {
 	 *
 	 * @param string $phone_e164 Canonical destination.
 	 * @param string $code Plaintext code; implementations must never log it.
+	 * @param bool $is_test Indicates if the delivery is for testing purposes.
+	 *
 	 * @return OtpDeliveryResult|WP_Error
 	 */
-	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult|WP_Error;
+	public function deliver( string $phone_e164, string $code, bool $is_test = false ): OtpDeliveryResult|WP_Error;
 }

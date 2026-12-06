@@ -38,13 +38,14 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param string $code Generated OTP.
 	 * @return OtpDeliveryResult
 	 */
-	public function deliver( string $phone_e164, string $code ): OtpDeliveryResult {
+	public function deliver( string $phone_e164, string $code, bool $is_test = false ): OtpDeliveryResult {
 		$destination = $this->recipient_formatter->format( $phone_e164 );
 		if ( is_wp_error( $destination ) ) {
 			return OtpDeliveryResult::rejected( $destination->get_error_code() );
 		}
 
-		if ( 'direct_otp' === $this->configuration->mode() ) {
+		// Direct OTP mode is always used for test deliveries, regardless of the configured mode.
+		if ( 'direct_otp' === $this->configuration->mode() || $is_test ) {
 			return $this->normalize_transport_result(
 				$this->transport->send_direct_otp(
 					$this->configuration,
