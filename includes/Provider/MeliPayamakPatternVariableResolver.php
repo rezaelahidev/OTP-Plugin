@@ -103,6 +103,16 @@ final class MeliPayamakPatternVariableResolver {
 	}
 
 	/**
+	 * Sanitizes a concatenated argument after all configured parts are resolved.
+	 *
+	 * @param string $value Concatenated pattern argument.
+	 * @return string Safe argument capped at 100 bytes.
+	 */
+	public function sanitize_argument( string $value ): string {
+		return $this->sanitize_value( $value );
+	}
+
+	/**
 	 * Accepts only a root-relative path for text parts explicitly marked as links.
 	 *
 	 * @param string $value Candidate relative URL.
