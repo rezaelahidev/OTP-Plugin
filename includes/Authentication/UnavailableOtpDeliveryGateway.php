@@ -24,7 +24,7 @@ final class UnavailableOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param bool $is_test Indicates if the delivery is for testing purposes.
 	 * @return WP_Error
 	 */
-	public function deliver( string $phone_e164, string $code, bool $is_test = false ): OtpDeliveryResult|WP_Error {
+	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult|WP_Error {
 		return new WP_Error(
 			'otp_delivery_unavailable',
 			__( 'OTP delivery is not configured.', 'melipayamak-otp' ),
