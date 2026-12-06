@@ -37,7 +37,7 @@ Pattern delivery requires an approved `pattern_body_id` and ordered variables. T
 The REST `BaseServiceNumber` operation accepts `text` as a string, `to` as one recipient, and integer `bodyId` as a separate field. The official REST example sends JSON with `Content-Type: application/json; charset=utf-8`. M14 standardizes ordered variables as a semicolon-delimited `text` string; this is the single supported pattern serialization and is not an administrator-selectable method variant. Existing stored `pattern_variant` values are ignored by the runtime adapter for backward compatibility. Fixed text variables must not contain semicolons because semicolons delimit the ordered values.
 
 Each pattern variable is an ordered `{ "type": "...", "value": "..." }` entry. Supported types are:
-- `otp`: the generated authentication code; exactly one is required and its value must remain empty.
+- `otp`: the generated authentication code; at least one is required and its value must remain empty. Multiple OTP rows are supported and each receives the same generated code.
 - `text`: administrator-defined fixed text; the value is required, limited to 100 bytes, and cannot contain semicolons.
 - WordPress user fields: `user_id`, `user_login`, `user_display_name`, `user_email`, `user_first_name`, `user_last_name`, `user_nickname`, `user_url`, `user_registered`, `user_role`, and `user_phone`.
 - WooCommerce billing fields: `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `user_billing_address_1`, `user_billing_address_2`, `user_billing_city`, `user_billing_state`, `user_billing_postcode`, `user_billing_country`, `user_billing_email`, and `user_billing_phone`.
