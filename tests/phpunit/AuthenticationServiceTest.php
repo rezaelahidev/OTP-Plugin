@@ -220,6 +220,7 @@ final class AuthenticationServiceTest extends TestCase {
 	public function test_otp_login_requires_a_verified_identity_and_sets_a_wordpress_session(): void {
 		$this->add_verified_user( 15, '+989123456789', 'strong-password-123' );
 		$challenge = $this->service->request_otp( '09123456789', '192.0.2.10' );
+		$this->assertSame( 15, $this->delivery->user_id );
 		$result = $this->service->verify_otp( '09123456789', $challenge['challenge_id'], $this->delivery->code, '192.0.2.10' );
 		$this->assertSame( array( 'authenticated' => true ), $result );
 		$this->assertSame( 15, $GLOBALS['otp_test_auth_cookie'][0] );
