@@ -1123,6 +1123,23 @@ final class Settings {
 			}
 		}
 
+		// Present legacy flat variables to the current admin as one-part arguments.
+		if ( isset( $public['provider']['pattern_variables'] ) && is_array( $public['provider']['pattern_variables'] ) ) {
+			$normalized = array();
+			foreach ( $public['provider']['pattern_variables'] as $argument ) {
+				if ( is_array( $argument ) && isset( $argument['type'], $argument['value'] ) && ! isset( $argument['parts'] ) ) {
+					$normalized[] = array( 'parts' => array( array(
+						'type' => $argument['type'],
+						'value' => $argument['value'],
+						'is_link' => false,
+					) ) );
+				} elseif ( is_array( $argument ) && isset( $argument['parts'] ) && is_array( $argument['parts'] ) ) {
+					$normalized[] = $argument;
+				}
+			}
+			$public['provider']['pattern_variables'] = $normalized;
+		}
+
 		$credentials = isset( $settings['credentials'] ) && is_array( $settings['credentials'] )
 			? $settings['credentials']
 			: array();
