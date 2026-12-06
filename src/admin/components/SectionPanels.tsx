@@ -887,14 +887,14 @@ export function SectionPanels( {
 												candidate.type === 'otp'
 										);
 									const variableOptions =
-									patternVariableTypeOptions.filter(
+										patternVariableTypeOptions.filter(
 										( option ) =>
 											option.value !== 'otp' ||
 											variable.type === 'otp' ||
 											! hasAnotherOtp
 									);
 									const variableLabel =
-									patternVariableTypeOptions.find(
+										patternVariableTypeOptions.find(
 										( option ) =>
 											option.value === variable.type
 									)?.label || '';
@@ -935,7 +935,9 @@ export function SectionPanels( {
 												}
 											/>
 										);
-									} else if ( variable.type === 'user_custom_field' ) {
+									} else if (
+										variable.type === 'user_custom_field'
+									) {
 										variableControl = (
 											<SelectControl
 												id={ `provider-pattern-variable-custom-field-${ index }` }
@@ -957,7 +959,7 @@ export function SectionPanels( {
 															value: field.key,
 															label: field.label,
 														} )
-													)
+													),
 												] }
 												error={ getFieldError(
 													fieldErrors,
@@ -1014,10 +1016,15 @@ export function SectionPanels( {
 													type="button"
 													disabled={ index === 0 }
 													onClick={ () =>
-														movePatternVariable( index, -1 )
+														movePatternVariable(
+															index,
+															-1
+														)
 													}
 												>
-													{ __( 'Move up', 'melipayamak-otp' ) }
+													{
+														__( 'Move up', 'melipayamak-otp' )
+													}
 												</button>
 												<button
 													className="button"
@@ -1028,20 +1035,29 @@ export function SectionPanels( {
 															1
 													}
 													onClick={ () =>
-														movePatternVariable( index, 1 )
+														movePatternVariable(
+															index,
+															1
+														)
 													}
 												>
-													{ __( 'Move down', 'melipayamak-otp' ) }
+													{
+														__( 'Move down', 'melipayamak-otp' )
+													}
 												</button>
 												{ variable.type !== 'otp' && (
 													<button
 														className="button"
 														type="button"
 														onClick={ () =>
-															removePatternVariable( index )
+															removePatternVariable(
+																index
+															)
 														}
 													>
-														{ __( 'Remove variable', 'melipayamak-otp' ) }
+														{
+															__( 'Remove variable', 'melipayamak-otp' )
+														}
 													</button>
 												) }
 											</div>
