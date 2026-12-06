@@ -62,18 +62,21 @@ The editor uses server-side rendering for a preview of the same output used on t
 
 ## Inspector panel icon verification
 
-The authentication block uses the native WordPress `Dashicon` component for all inspector panel icons. This keeps the icons local to WordPress, avoids remote asset requests, and follows the editor's built-in icon font and sizing conventions.
+The six inspector sections use locally rendered Lucide-style SVG icons with a consistent 24×24 viewBox, stroke weight, and current-color inheritance. No icon package, remote asset, or runtime CDN request is added. The icon attribution and applicable ISC/MIT license notices are recorded in [Lucide icon attribution](../licenses/lucide-icons.md).
 
 Visual verification checklist (WordPress block editor):
 
-- [ ] Form and registration uses the `admin-settings` icon.
-- [ ] Logo and branding uses the `format-image` icon.
-- [ ] Copyright and attribution uses the `editor-code` icon.
-- [ ] Colors uses the `art` icon.
-- [ ] Layout and shape uses the `screenoptions` icon.
-- [ ] Typography and spacing uses the `editor-paragraph` icon.
-- [ ] All icons render at the native inspector size, inherit the editor text color, and are decorative to assistive technology.
+- [ ] Form and registration uses the `user-round` icon.
+- [ ] Logo and branding uses the `image` icon.
+- [ ] Copyright and attribution uses the `badge-check` icon.
+- [ ] Colors uses the `palette` icon.
+- [ ] Layout and shape uses the `layout-dashboard` icon.
+- [ ] Typography and spacing uses the `type` icon.
+- [ ] All icons inherit editor text color and are decorative to assistive technology.
+- [ ] Playwright verifies all six icons render in the real WordPress editor.
 - [ ] No icon assets are fetched remotely and the inspector has no missing-icon or JavaScript console errors.
+
+The broader settings navigation, reset, responsive, and accessibility requirements are defined in [M15.3 admin settings UI/UX](m15-3-professional-admin-settings-ui.md).
 
 ## Advanced shortcode attributes
 
