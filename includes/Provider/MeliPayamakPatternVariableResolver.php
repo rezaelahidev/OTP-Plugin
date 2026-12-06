@@ -115,7 +115,7 @@ final class MeliPayamakPatternVariableResolver {
 			'' === $value ||
 			'/' !== $value[0] ||
 			str_starts_with( $value, '//' ) ||
-			preg_match( '/[\\\\\\s\\x00-\\x1F\\x7F;]/', $value ) ||
+			str_contains( $value, '\\\\' ) || preg_match( '/[\\s\\x00-\\x1F\\x7F;]/', $value ) ||
 			preg_match( '/^[a-z][a-z0-9+.-]*:/i', $value )
 		) {
 			return '';
