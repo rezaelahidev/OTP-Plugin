@@ -225,3 +225,26 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 		}
 	}
 } );
+
+
+test( 'supports keyboard navigation and returns focus to the selected tab', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	const dashboardTab = adminApp.getByRole( 'tab', { name: 'Dashboard' } );
+	const generalTab = adminApp.getByRole( 'tab', { name: 'General' } );
+	const advancedTab = adminApp.getByRole( 'tab', { name: 'Advanced' } );
+
+	await dashboardTab.focus();
+	await page.keyboard.press( 'ArrowDown' );
+	await expect( generalTab ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( generalTab ).toBeFocused();
+
+	await page.keyboard.press( 'End' );
+	await expect( advancedTab ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( advancedTab ).toBeFocused();
+
+	await page.keyboard.press( 'Home' );
+	await expect( dashboardTab ).toHaveAttribute( 'aria-selected', 'true' );
+	await expect( dashboardTab ).toBeFocused();
+} );
