@@ -1176,9 +1176,7 @@ export function SectionPanels( {
 											>
 												<AdminIcon
 													name="trash"
-													size={
-														14
-													}
+													size={ 14 }
 												/>
 												{ __(
 													'Remove argument',
@@ -2116,9 +2114,7 @@ export function SectionPanels( {
 												>
 													<AdminIcon
 														name="trash"
-														size={
-															14
-														}
+														size={ 14 }
 													/>
 													{ __(
 														'Remove choice',
