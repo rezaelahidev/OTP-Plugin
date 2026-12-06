@@ -364,7 +364,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		wp_delete_user( $user_id );
 	}
 
-	public function test_configuration_rejects_absolute_urls_for_text_parts_marked_as_links(): void {
+	public function test_configuration_rejects_absolute_urls_in_fixed_text_parts(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['provider'] = array(
 			'delivery_method' => 'pattern',
@@ -378,21 +378,42 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 	}
 
 	public function test_configuration_automatically_accepts_relative_paths_and_rejects_domain_like_text(): void {
-		foreach ( array( '/account', '/account?tab=profile', 'account/profile?ref=123', 'کد تأیید شما' ) as $value ) {
+		$valid_values = array(
+			'/account',
+			'/account?tab=profile',
+			'account/profile?ref=123',
+			'کد تأیید شما',
+		);
+		foreach ( $valid_values as $value ) {
 			$settings = $this->valid_direct_settings();
 			$settings['provider'] = array(
-				'delivery_method' => 'pattern', 'pattern_body_id' => 321,
+				'delivery_method'   => 'pattern',
+				'pattern_body_id'   => 321,
 				'pattern_variables' => array(
 					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
 					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
 				),
 			);
-			$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, MeliPayamakProviderConfiguration::from_settings( $settings ), $value );
+			$this->assertInstanceOf(
+				MeliPayamakProviderConfiguration::class,
+				MeliPayamakProviderConfiguration::from_settings( $settings ),
+				$value
+			);
 		}
-		foreach ( array( 'example.com', 'example.com/account', 'https://example.com', '//example.com', 'متن example.com' ) as $value ) {
+
+		$invalid_values = array(
+			'example.com',
+			'example.com/account',
+			'https://example.com',
+			'https://localhost',
+			'//example.com',
+			'متن example.com',
+		);
+		foreach ( $invalid_values as $value ) {
 			$settings = $this->valid_direct_settings();
 			$settings['provider'] = array(
-				'delivery_method' => 'pattern', 'pattern_body_id' => 321,
+				'delivery_method'   => 'pattern',
+				'pattern_body_id'   => 321,
 				'pattern_variables' => array(
 					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
 					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
