@@ -332,7 +332,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						<h1>{ __( 'OTP settings', 'melipayamak-otp' ) }</h1>
 						<p>
 							{ __(
-								'Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior.',
+								'Manage authentication, OTP delivery, and messaging-provider settings for this site.',
 								'melipayamak-otp'
 							) }
 						</p>
