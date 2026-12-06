@@ -332,15 +332,15 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			'pattern_variables' => array(
 				array(
 					'parts' => array(
-						array( 'type' => 'text', 'value' => 'Hello ', 'is_link' => false ),
-						array( 'type' => 'user_login', 'value' => '', 'is_link' => false ),
+						array( 'type' => 'text', 'value' => 'Hello ' ),
+						array( 'type' => 'user_login', 'value' => '' ),
 					),
 				),
 				array(
 					'parts' => array(
-						array( 'type' => 'text', 'value' => '/account/?tab=profile', 'is_link' => true ),
-						array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
-						array( 'type' => 'otp', 'value' => '', 'is_link' => false ),
+						array( 'type' => 'text', 'value' => '/account/?tab=profile' ),
+						array( 'type' => 'otp', 'value' => '' ),
+						array( 'type' => 'otp', 'value' => '' ),
 					),
 				),
 			),
@@ -371,10 +371,35 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			'pattern_body_id' => 321,
 			'pattern_variables' => array(
 				array( 'parts' => array( array( 'type' => 'text', 'value' => 'https://example.com/path', 'is_link' => true ) ) ),
-				array( 'parts' => array( array( 'type' => 'otp', 'value' => '', 'is_link' => false ) ) ),
+				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
 			),
 		);
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
+	public function test_configuration_automatically_accepts_relative_paths_and_rejects_domain_like_text(): void {
+		foreach ( array( '/account', '/account?tab=profile', 'account/profile?ref=123', 'کد تأیید شما' ) as $value ) {
+			$settings = $this->valid_direct_settings();
+			$settings['provider'] = array(
+				'delivery_method' => 'pattern', 'pattern_body_id' => 321,
+				'pattern_variables' => array(
+					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
+					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+				),
+			);
+			$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, MeliPayamakProviderConfiguration::from_settings( $settings ), $value );
+		}
+		foreach ( array( 'example.com', 'example.com/account', 'https://example.com', '//example.com', 'متن example.com' ) as $value ) {
+			$settings = $this->valid_direct_settings();
+			$settings['provider'] = array(
+				'delivery_method' => 'pattern', 'pattern_body_id' => 321,
+				'pattern_variables' => array(
+					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
+					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+				),
+			);
+			$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ), $value );
+		}
 	}
 
 	private function valid_direct_settings(): array {
