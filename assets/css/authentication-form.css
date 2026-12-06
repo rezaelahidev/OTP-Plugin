@@ -157,7 +157,6 @@
 @media (min-width: 48rem) {
 
 	.mp-otp-auth--separate .mp-otp-auth__forms {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 2rem;
 	}
 }
