@@ -940,7 +940,7 @@ export function SectionPanels( {
 																}
 															/>
 
-														</>
+													</>
 													);
 												} else if (
 													part.type ===
