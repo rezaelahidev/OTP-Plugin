@@ -1046,11 +1046,11 @@ export function SectionPanels( {
 																}
 															>
 																<span
-											className="otp-app__pattern-action-icon"
-											data-icon="arrow-up"
-											aria-hidden="true"
-										/>
-										{ __(
+																	className="otp-app__pattern-action-icon"
+																	data-icon="arrow-up"
+																	aria-hidden="true"
+																/>
+																{ __(
 																	'Move part up',
 																	'melipayamak-otp'
 																) }
@@ -1074,11 +1074,11 @@ export function SectionPanels( {
 																}
 															>
 																<span
-											className="otp-app__pattern-action-icon"
-											data-icon="arrow-down"
-											aria-hidden="true"
-										/>
-										{ __(
+																	className="otp-app__pattern-action-icon"
+																	data-icon="arrow-down"
+																	aria-hidden="true"
+																/>
+																{ __(
 																	'Move part down',
 																	'melipayamak-otp'
 																) }
@@ -1096,11 +1096,11 @@ export function SectionPanels( {
 																	}
 																>
 																	<span
-											className="otp-app__pattern-action-icon"
-											data-icon="trash"
-											aria-hidden="true"
-										/>
-										{ __(
+																		className="otp-app__pattern-action-icon"
+																		data-icon="trash"
+																		aria-hidden="true"
+																	/>
+																	{ __(
 																		'Remove part',
 																		'melipayamak-otp'
 																	) }
@@ -1123,11 +1123,11 @@ export function SectionPanels( {
 												}
 											>
 												<span
-											className="otp-app__pattern-action-icon"
-											data-icon="plus"
-											aria-hidden="true"
-										/>
-										{ __(
+													className="otp-app__pattern-action-icon"
+													data-icon="plus"
+													aria-hidden="true"
+												/>
+												{ __(
 													'Add part to this argument',
 													'melipayamak-otp'
 												) }
@@ -1144,11 +1144,11 @@ export function SectionPanels( {
 												}
 											>
 												<span
-											className="otp-app__pattern-action-icon"
-											data-icon="arrow-up"
-											aria-hidden="true"
-										/>
-										{ __(
+													className="otp-app__pattern-action-icon"
+													data-icon="arrow-up"
+													aria-hidden="true"
+												/>
+												{ __(
 													'Move argument up',
 													'melipayamak-otp'
 												) }
@@ -1168,11 +1168,11 @@ export function SectionPanels( {
 												}
 											>
 												<span
-											className="otp-app__pattern-action-icon"
-											data-icon="arrow-down"
-											aria-hidden="true"
-										/>
-										{ __(
+													className="otp-app__pattern-action-icon"
+													data-icon="arrow-down"
+													aria-hidden="true"
+												/>
+												{ __(
 													'Move argument down',
 													'melipayamak-otp'
 												) }
@@ -1187,11 +1187,11 @@ export function SectionPanels( {
 												}
 											>
 												<span
-											className="otp-app__pattern-action-icon"
-											data-icon="trash"
-											aria-hidden="true"
-										/>
-										{ __(
+													className="otp-app__pattern-action-icon"
+													data-icon="trash"
+													aria-hidden="true"
+												/>
+												{ __(
 													'Remove argument',
 													'melipayamak-otp'
 												) }
@@ -1207,11 +1207,11 @@ export function SectionPanels( {
 								onClick={ addPatternVariable }
 							>
 								<span
-											className="otp-app__pattern-action-icon"
-											data-icon="plus"
-											aria-hidden="true"
-										/>
-										{ __(
+									className="otp-app__pattern-action-icon"
+									data-icon="plus"
+									aria-hidden="true"
+								/>
+								{ __(
 									'Add pattern argument',
 									'melipayamak-otp'
 								) }
