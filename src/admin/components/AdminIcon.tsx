@@ -1,39 +1,21 @@
 export type AdminIconName =
-	| 'layout-dashboard'
+	| 'home-2'
 	| 'settings'
 	| 'users'
 	| 'shield-check'
 	| 'palette'
 	| 'shopping-bag'
-	| 'scroll-text'
+	| 'file-text'
 	| 'send'
-	| 'sliders-horizontal'
-	| 'user-round'
-	| 'image'
-	| 'badge-check'
-	| 'type'
-	| 'save'
-	| 'rotate-ccw'
-	| 'arrow-left'
-	| 'arrow-right'
-	| 'key-round'
-	| 'phone'
-	| 'undo-2'
-	| 'plus'
-	| 'trash'
-	| 'arrow-up'
-	| 'arrow-down';
+	| 'adjustments-horizontal';
 
 /**
- * Renders an SVGRepo Eva outline asset through a local CSS mask.
- *
- * The original SVG remains bundled in assets/icons/svgrepo/eva; CSS applies
- * currentColor so the same source artwork works across themes and states.
+ * Renders a locally bundled Tabler outline icon for settings navigation.
  *
  * @param props      Icon properties.
  * @param props.name Semantic icon name.
  * @param props.size Icon dimensions in pixels.
- * @return Decorative, locally bundled SVGRepo icon.
+ * @return Decorative, locally bundled Tabler icon.
  */
 export function AdminIcon( props: { name: AdminIconName; size?: number } ) {
 	const { name, size = 18 } = props;
