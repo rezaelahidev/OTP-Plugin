@@ -915,3 +915,54 @@
 	border-radius: 50px;
 	padding-inline: 28px;
 }
+
+
+/* M15.4 — reset confirmation modal iconography and actions. */
+.components-modal__content .otp-app__reset-modal-content {
+	display: grid;
+	gap: 16px;
+	max-width: 520px;
+}
+
+.components-modal__content .otp-app__reset-modal-text {
+	margin: 0;
+	line-height: 1.65;
+}
+
+.components-modal__content .otp-app__reset-modal-icon {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+}
+
+.components-modal__content .otp-app__reset-modal-icon--refresh {
+	color: #2271b1;
+	mask-image: url(../icons/tabler/refresh.svg);
+	-webkit-mask-image: url(../icons/tabler/refresh.svg);
+}
+
+.components-modal__content .otp-app__reset-modal-icon--refresh-alert {
+	color: #b32d2e;
+	mask-image: url(../icons/tabler/refresh-alert.svg);
+	-webkit-mask-image: url(../icons/tabler/refresh-alert.svg);
+}
+
+.components-modal__content .otp-app__modal-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-block-start: 8px;
+}
+
+#otp-plugin-admin-app .otp-app__save-notice {
+	max-width: 1240px;
+	margin: 0 auto var(--otp-space-4);
+}

@@ -19,8 +19,10 @@ The icons listed below are copied from the official [Tabler Icons repository](ht
 | user.svg | Gutenberg Form and registration inspector |
 | photo.svg | Gutenberg Logo and branding inspector |
 | typography.svg | Gutenberg Typography and spacing inspector |
+| refresh.svg | Reset This Tab confirmation modal |
+| refresh-alert.svg | Reset All Settings confirmation modal |
 
-Icons are used only for the navigation and the six Gutenberg inspector headings. The design intentionally avoids decorative icon use in cards, notices, save/reset controls, media controls, and ordinary actions.
+Icons are used for navigation, the six Gutenberg inspector headings, and the two reset confirmation modals. The design intentionally avoids decorative icon use in cards, save controls, media controls, and ordinary actions.
 
 ## License
 

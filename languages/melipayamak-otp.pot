@@ -1660,6 +1660,13 @@ msgid "Configuration is stored only. No OTP delivery or other runtime behavior i
 msgstr ""
 
 #: build/index.js:1
+msgid "The settings in this tab will be restored to defaults. Your changes will remain unsaved until you choose Save settings."
+msgstr ""
+
+#: build/index.js:1
+msgid "Cancel"
+msgstr ""
+
 msgid "Reset this tab"
 msgstr ""
 
