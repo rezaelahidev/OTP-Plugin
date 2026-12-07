@@ -152,7 +152,6 @@ final class SettingsTest extends TestCase {
 		$settings->activate();
 		$GLOBALS['otp_test_is_ssl'] = true;
 		$submitted                  = Settings::defaults();
-		$submitted['credentials']['auth_model'] = 'legacy_webservice';
 		$submitted['credential_updates'] = array(
 			'legacy_webservice' => array(
 				'username' => 'synthetic-user-fixture',
@@ -181,6 +180,25 @@ final class SettingsTest extends TestCase {
 			' synthetic-password-fixture ',
 			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice']['password']
 		);
+	}
+
+	public function test_console_rest_token_selects_its_profile_when_legacy_credentials_are_absent(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$GLOBALS['otp_test_is_ssl'] = true;
+		$submitted = Settings::defaults();
+		$submitted['credential_updates'] = array(
+			'console_rest' => array(
+				'auth_token' => 'synthetic-console-token-fixture',
+			),
+		);
+
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'console_rest_auth_token', $result['credentials']['auth_model'] );
+		$this->assertFalse( $result['credentials']['legacy_webservice']['username_configured'] );
+		$this->assertFalse( $result['credentials']['legacy_webservice']['password_configured'] );
+		$this->assertTrue( $result['credentials']['console_rest']['auth_token_configured'] );
 	}
 
 	public function test_blank_credential_updates_preserve_existing_profile_values(): void {
@@ -253,6 +271,7 @@ final class SettingsTest extends TestCase {
 		);
 		$this->assertFalse( $result['credentials']['legacy_webservice']['username_configured'] );
 		$this->assertTrue( $result['credentials']['console_rest']['auth_token_configured'] );
+		$this->assertSame( 'console_rest_auth_token', $result['credentials']['auth_model'] );
 	}
 
 	public function test_credential_writes_require_https_outside_approved_local_conditions(): void {
