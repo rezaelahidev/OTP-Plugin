@@ -400,9 +400,17 @@
 
 /* Tabler outline icons are used only by the six Gutenberg inspector sections. */
 .components-panel__icon[data-icon] {
-	display: inline-block; width: 18px; height: 18px; flex: 0 0 auto;
-	background-color: currentcolor; mask-position: center; mask-repeat: no-repeat; mask-size: contain;
-	-webkit-mask-position: center; -webkit-mask-repeat: no-repeat; -webkit-mask-size: contain;
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	flex: 0 0 auto;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
 }
 .components-panel__icon[data-icon="user"] {
 	mask-image: url(../icons/tabler/user.svg);
