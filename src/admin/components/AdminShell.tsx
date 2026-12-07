@@ -341,7 +341,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					</button>
 
 					<nav
-						aria-label={ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
+						aria-label={ __(
+							'MeliPayamak OTP',
+							'melipayamak-otp'
+						) }
 						className="otp-app__breadcrumbs"
 					>
 						<ol>
