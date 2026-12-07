@@ -373,7 +373,7 @@ test( 'groups registration and delivery controls in their related tabs', async (
 	await expect( loginPanel.locator( '#webhook-enabled' ) ).toHaveCount( 0 );
 
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' ); );
+	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
 	for ( const controlId of [
 		'send-voice-logic',
 		'smart-sms-logic',
