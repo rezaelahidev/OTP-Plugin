@@ -46,7 +46,7 @@ final class AdminPage {
 		$menu_icon = 'dashicons-smartphone';
 
 		if ( is_readable( $icon_path ) ) {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read the bundled local Tabler SVG for the WordPress menu icon.
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read the bundled SVG.
 			$icon_svg = file_get_contents( $icon_path );
 			if ( false !== $icon_svg ) {
 				$menu_icon = 'data:image/svg+xml;base64,' . base64_encode( $icon_svg );

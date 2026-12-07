@@ -303,6 +303,10 @@
 	grid-column: span 6;
 }
 
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card:only-child {
+	grid-column: 1 / -1;
+}
+
 #otp-plugin-admin-app .otp-app__panel-content > .otp-app__card--wide,
 #otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
 	grid-column: 1 / -1;
@@ -848,4 +852,24 @@
 	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
 		grid-column: 1 / -1;
 	}
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .button-secondary {
+	min-height: 46px;
+	border-color: #ffb931;
+	border-radius: 50px;
+	padding-inline: 28px;
+	background: #ffb931;
+	color: #474b53;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .button-secondary:hover {
+	border-color: #e5a323;
+	background: #e5a323;
+	color: #30343b;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
+	border-color: #e4c4c4;
+	color: #9a3434;
 }

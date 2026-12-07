@@ -2282,7 +2282,7 @@ export function SectionPanels( {
 						</div>
 						<div className="otp-app__panel-actions">
 							<button
-								className="button"
+								className="button button-secondary"
 								disabled={
 									tab.id === 'dashboard' || tab.id === 'test'
 								}
@@ -2292,7 +2292,7 @@ export function SectionPanels( {
 								{ __( 'Reset this tab', 'melipayamak-otp' ) }
 							</button>
 							<button
-								className="button"
+								className="button otp-app__button--danger"
 								onClick={ onResetAll }
 								type="button"
 							>

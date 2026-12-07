@@ -149,8 +149,15 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const grid = advancedPanel.locator( '.otp-app__panel-content' );
 	await expect( grid ).toHaveCSS( 'display', 'grid' );
 	await page.setViewportSize( { width: 700, height: 900 } );
-	await expect( grid ).toHaveCSS( 'grid-template-columns', /.+/ );
+	const mobileColumnCount = await grid.evaluate(
+		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
+	);
+	expect( mobileColumnCount ).toBe( 1 );
 	await page.setViewportSize( { width: 1280, height: 900 } );
+	const desktopColumnCount = await grid.evaluate(
+		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
+	);
+	expect( desktopColumnCount ).toBe( 12 );
 
 	await adminApp.locator( '#otp-tab-test' ).click();
 	const testPanel = adminApp.locator( '#otp-panel-test' );
