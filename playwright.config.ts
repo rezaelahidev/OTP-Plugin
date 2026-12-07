@@ -23,6 +23,9 @@ const baseUrl = getLocalBaseUrl();
 export default defineConfig( {
 	testDir: './tests/e2e',
 	fullyParallel: false,
+	// wp-env shares one WordPress database; serialize admin login sessions to avoid
+	// concurrent auth-cookie/session changes across spec files in CI.
+	workers: process.env.CI ? 1 : undefined,
 	forbidOnly: Boolean( process.env.CI ),
 	retries: 0,
 	reporter: 'list',
