@@ -382,8 +382,7 @@ export function resetSettingsTab(
 				verification_mode: defaults.login_register.verification_mode,
 				registration_enabled:
 					defaults.login_register.registration_enabled,
-				login_path_enabled:
-					defaults.login_register.login_path_enabled,
+				login_path_enabled: defaults.login_register.login_path_enabled,
 				login_path: defaults.login_register.login_path,
 				default_role: defaults.login_register.default_role,
 				max_failed_attempts:
@@ -391,13 +390,13 @@ export function resetSettingsTab(
 				lockout_minutes: defaults.login_register.lockout_minutes,
 			};
 			next.advanced.custom_fields = [];
-			next.advanced.redirect_page_id =
-				defaults.advanced.redirect_page_id;
+			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
 		case 'otp-settings':
 			next.otp = cloneSettings( defaults ).otp;
 			next.general = { ...defaults.general };
-			next.login_register.line_number = defaults.login_register.line_number;
+			next.login_register.line_number =
+				defaults.login_register.line_number;
 			next.login_register.fallback_bale_enabled =
 				defaults.login_register.fallback_bale_enabled;
 			next.login_register.fallback_voice_enabled =
