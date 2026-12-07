@@ -7,7 +7,7 @@
 - Status: approved for implementation
 - Baseline: `main` after M15.2 / PR #57
 - Design source: [MeliPayamak UI Kit](https://github.com/rezaelahidev/melipayamak-ui-kit)
-- Icon source: [Tabler Icons — Tabler Icons Outlined](https://www.Tabler Icons.com/collection/eva-ui-icons-outlined/), MIT license; original author assets are bundled locally and documented in `docs/licenses/Tabler Icons-eva-icons.md`
+- Icon source: [official Tabler Icons catalogue](https://tabler.io/icons), MIT license; official outline SVGs are bundled locally and documented in `docs/licenses/tabler-icons.md`
 
 ## Goal
 
@@ -59,7 +59,7 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 
 - The MeliPayamak UI Kit `AI-HANDOFF.md` and `styles/tokens.css` are the primary visual source: brand green `#6ac847`, neutral palette, 5px card radius, 48px form controls, 46px primary actions, and the documented 1280/1440, 768, 390, and 360 viewport checks. The admin stylesheet already exposes corresponding scoped color, spacing, radius, and shadow tokens, so this change reuses them instead of creating a parallel token system.
 - The UI Kit specifies IRANSans, but the OTP-Plugin README and admin-shell specification explicitly state that the copied font files are internal/local use only until public redistribution rights are confirmed. M15.3 therefore keeps the existing safe Tahoma/Arial admin font stack; changing or publicly bundling IRANSans is out of scope until licensing is cleared.
-- [Good Admin Panel Design](https://aspirity.com/blog/good-admin-panel-design) reinforces fixed sidebar/content separation, obvious active-section context, simple restrained color, and low-distraction icons. M15.3 therefore keeps the existing sidebar architecture, adds breadcrumb/panel context, and uses icons as secondary navigation/action cues rather than decoration.
+- [Good Admin Panel Design](https://aspirity.com/blog/good-admin-panel-design) reinforces fixed sidebar/content separation, obvious active-section context, simple restrained color, and low-distraction icons. M15.3 therefore keeps the existing sidebar architecture, adds breadcrumb/panel context, and uses icons only in section navigation and the six Gutenberg inspector section headers.
 - The admin panel is task-oriented rather than a marketing surface: Save remains in the persistent sidebar footer, panel reset actions stay together in the content header, and Reset All requires explicit confirmation. No animation or visual effect is added where it does not improve task feedback.
 
 ## Design requirements
@@ -98,38 +98,10 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 | Gutenberg: Typography and spacing | `typography.svg` |
 
 The palette asset is shared between the Styles navigation tab and Gutenberg Colors section. All SVGs are local under `assets/icons/tabler/`; the WordPress menu icon is encoded from the local SVG. No icon is used for card headings or action controls.
-## Icon map
-
-| Surface | Tabler Icons Eva outline asset |
-|---|---|
-| Dashboard | `home-outline.svg` |
-| General | `settings-outline.svg` |
-| Login/Register | `people-outline.svg` |
-| OTP Settings | `shield-outline.svg` |
-| Styles | `color-palette-outline.svg` |
-| WooCommerce Compatibility | `shopping-bag-outline.svg` |
-| Logs | `file-text-outline.svg` |
-| Test | `paper-plane-outline.svg` |
-| Advanced | `settings-2-outline.svg` |
-| Gutenberg: Form and registration | `people-outline.svg` |
-| Gutenberg: Logo and branding | `image-outline.svg` |
-| Gutenberg: Copyright and attribution | `award-outline.svg` |
-| Gutenberg: Colors | `color-palette-outline.svg` |
-| Gutenberg: Layout and shape | `grid-outline.svg` |
-| Gutenberg: Typography and spacing | `text-outline.svg` |
-| Save settings | `save-outline.svg` |
-| Line number card | `phone-outline.svg` |
-| Credential profile actions | `lock-outline.svg` |
-| Reset this tab / Reset all | `refresh-outline.svg` (Reset All retains explicit confirmation and destructive-action text) |
-| Mobile back / forward | `arrow-back-outline.svg` / `arrow-forward-outline.svg` |
-| Add/remove/reorder actions | `plus-outline.svg`, `trash-2-outline.svg`, `arrow-up-outline.svg`, `arrow-down-outline.svg` |
-
-Use the same visual weight, viewBox, dimensions, and color inheritance across surfaces. RTL changes layout direction, not the semantic meaning of icons except directional navigation.
-
 ## Accessibility and responsive acceptance
 
 - Tablist and panels keep their current IDs, roles, selected state, controls/labelledby relationships, and keyboard navigation.
-- Every icon-only element has an accessible name; icons paired with visible text are decorative.
+- All decorative navigation and inspector icons are hidden from assistive technology; the WordPress admin menu keeps its visible text label.
 - Focus indicators remain visible on dark sidebar and light content surfaces.
 - Notices use `role="status"` for non-urgent updates and `role="alert"` for actionable errors.
 - Test pointer target, keyboard, and native control behavior in a real browser; JSDOM alone is insufficient for hit testing.
@@ -139,9 +111,9 @@ Use the same visual weight, viewBox, dimensions, and color inheritance across su
 ## Test plan
 
 - Extend component/unit coverage for icon mapping and accessible names where applicable.
-- Extend WordPress Playwright coverage for all tabs, headings/breadcrumb, button icons, reset staging/confirmation, provider-readiness notices, keyboard navigation/focus, and responsive LTR layouts; PHPUnit covers the Persian RTL and English LTR admin mount metadata.
+- Extend WordPress Playwright coverage for all tabs, headings/breadcrumb, absence of decorative button/card icons, reset staging/confirmation, provider-readiness notices, keyboard navigation/focus, and responsive LTR layouts; PHPUnit covers the Persian RTL and English LTR admin mount metadata.
 - Keep existing settings-field presence assertions and add inventory assertions for any field whose placement changes.
-- Test the six Gutenberg PanelBody sections in the editor and confirm each has its expected icon without changing block attributes.
+- Test the six Gutenberg PanelBody sections in the editor and confirm each has its expected Tabler icon and action buttons remain icon-free without changing block attributes.
 - Run the exact repository-wide checks: `npm run lint:js`, `npm run lint:css`, `npm run typecheck`, `npm test`, authentication browser suite, real WordPress wp-env/PHPUnit/PHPCS/E2E, and localization quality through CI.
 - Do not claim a command passed unless its result is available.
 
