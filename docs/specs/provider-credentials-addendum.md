@@ -14,21 +14,21 @@
 
 Extend the approved settings-only milestone with admin-managed MeliPayamak credentials for the two documented MeliPayamak authentication models. This addendum covers credential entry and persistence only. It does not implement a provider client or make any API, connection-test, SMS, or voice request.
 
-The two credential profiles belong to MeliPayamak. No other provider or webservice is included. Keep the model selector explicit so a later integration can add a provider implementation without combining authentication contracts.
+The two credential profiles belong to MeliPayamak. No other provider or webservice is included. Keep their credentials independent. The admin UI does not expose a profile selector; the backend derives the internal model from the stored credential profiles.
 
 ## 2. Confirmed decisions
 
 | Topic | Decision |
 |---|---|
 | Current phase | Credential fields and secure administration/storage only; no outbound API calls. |
-| Authentication models | Offer both the legacy WebService username/password profile and the newer Console REST/Auth Token profile as distinct choices. Do not mix their credentials or imply that either has been verified. |
+| Authentication models | Keep the legacy WebService username/password profile and the Console REST/Auth Token profile distinct. Do not mix their credentials or imply that either has been verified. |
 | Profile persistence | Allow both credential profiles to be configured and stored at the same time. |
-| Selected model | Add a selector for future use; default it to `unconfigured` until an administrator chooses. Selection alone has no runtime effect. |
+| Internal model | Derive the internal model on save: complete Legacy WebService username/password takes precedence, otherwise a configured Console REST Auth Token is selected, otherwise `unconfigured`. The selector is not exposed in the UI. |
 | Admin placement | Add a dedicated MeliPayamak authentication section in the existing General tab; do not add a new tab. |
 | Secret display | Do not return or prefill saved secrets in page bootstrap, REST responses, or status text. Show configured/not-configured state only. |
 | Secret input | Inputs load blank. A blank input preserves the stored value. Replacing a secret requires entering a new value. |
 | Clear action | A separate Clear action requires confirmation, stages the deletion in the unsaved draft, and persists only when the existing global Save settings action succeeds. |
-| Reset behavior | General/Reset All returns the selected model to `unconfigured` and discards unsaved credential edits, but does not delete already saved credentials. Only the confirmed Clear action deletes saved values. |
+| Reset behavior | General/Reset All discards unsaved credential edits but does not delete saved credentials. The backend derives the internal model from the remaining stored credentials after save. Only the confirmed Clear action deletes saved values. |
 | Persistence | Use a non-autoloaded WordPress option. Values are not encrypted at rest; access is restricted through the existing `manage_options` and REST nonce boundary. |
 | Transport | Require HTTPS to save credentials, except for verified local development where WordPress reports environment type `local` or the site host resolves to a loopback address. |
 | Connection status | Report credentials as configured but unverified. Never show Connected or fabricate account/credit metrics without an actual, separately approved verification feature. |
@@ -64,8 +64,8 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 ## 6. UI and behavior
 
 - Keep all credential controls within General > MeliPayamak Authentication, preserving the existing nine-tab shell.
-- Provide the authentication-model selector with `Unconfigured`, `Legacy WebService`, and `Console REST/Auth Token` choices.
-- Allow entry of both profiles regardless of which model is selected, because both profiles may be stored together.
+- Render one full-width MeliPayamak Authentication card with a Legacy WebService username, a **Legacy Password** password input, and a separate **Console REST Auth Token** password input. Do not render an authentication-model selector or profile tabs.
+- Allow both credential profiles to be entered and stored together. Keep the two password inputs independent; do not share, alias, or copy secret values between them.
 - Use password-type inputs for secret values. Never render saved secret values or reversible masks.
 - Show a truthful configured/not-configured indicator for each credential field/profile, and label all credentials unverified.
 - Blank fields preserve saved values. A separate Clear action confirms and stages removal; the global Save settings control persists it.
@@ -77,7 +77,7 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 | ID | Criterion | Evidence |
 |---|---|---|
 | CR-01 | Both documented MeliPayamak authentication profiles have the appropriate independent input fields. | UI review and focused React tests in CI |
-| CR-02 | Both credential profiles may be saved together, and the selected model defaults to `unconfigured`. | Focused save/state tests in CI |
+| CR-02 | Both credential profiles may be saved together; the backend derives the internal model with Legacy WebService precedence when its username and password are both configured. | Focused save/state tests in CI |
 | CR-03 | Saved secret values never appear in localized bootstrap data, REST responses, or status text. | Focused PHP tests and security review |
 | CR-04 | Blank secret inputs preserve saved values; a confirmed staged clear removes only the intended profile on Save. | Focused frontend/backend tests in CI |
 | CR-05 | Credentials cannot be saved over non-HTTPS except for the approved verified-local exception. | Focused endpoint tests in CI |
@@ -94,5 +94,5 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 
 - Discovery decisions are recorded above. The user approved this addendum and its implementation plan on 2026-11-28.
 - Source implementation, CI workflow updates, test-source changes, credential persistence, and transport checks are authorized within the approved scope.
-- No local test runs, commits, pushes, PR creation, live API calls, SMS/voice messages, or production operations are authorized by this addendum.
+- Do not run test suites locally; use the GitHub Actions workflow for verification. The separately approved M15.3 task authorizes a dedicated branch and PR. No live API calls, SMS/voice messages, or production operations are authorized.
 - The parent specification remains the base admin-panel contract; reconcile this approved addendum into it after implementation and review.
