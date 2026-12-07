@@ -42,13 +42,18 @@ final class AdminPage {
 	 * Adds the plugin page to the WordPress administration menu.
 	 */
 	public function add_menu_page(): void {
+		$menu_icon_path = $this->plugin_directory . 'assets/icons/tabler/device-mobile-message.svg';
+		$menu_icon      = is_readable( $menu_icon_path )
+			? 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( $menu_icon_path ) )
+			: 'dashicons-smartphone';
+
 		add_menu_page(
 			__( 'MeliPayamak OTP', 'melipayamak-otp' ),
 			__( 'MeliPayamak OTP', 'melipayamak-otp' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render' ),
-			'dashicons-smartphone',
+			$menu_icon,
 			58
 		);
 	}
