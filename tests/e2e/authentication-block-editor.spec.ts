@@ -136,10 +136,15 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		'Typography and spacing',
 	] ) {
 		console.log(
-			`Authentication inspector button DOM (${ title }):`,
+			`Authentication inspector title DOM (${ title }):`,
 			JSON.stringify(
-				await page.getByRole( 'button', { name: title } ).evaluateAll(
-					( elements ) => elements.map( ( element ) => element.outerHTML )
+				await page.getByText( title, { exact: true } ).evaluateAll(
+					( elements ) =>
+						elements.map( ( element ) => ( {
+							element: element.outerHTML,
+							parent: element.parentElement?.outerHTML,
+							grandparent: element.parentElement?.parentElement?.outerHTML,
+						} ) )
 				),
 				null,
 				2
