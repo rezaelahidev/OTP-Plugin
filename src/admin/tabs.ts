@@ -17,7 +17,7 @@ export interface TabDefinition {
 export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	{
 		id: 'dashboard',
-		icon: 'layout-dashboard',
+		icon: 'home-2',
 		label: __( 'Dashboard', 'melipayamak-otp' ),
 		description: __(
 			'Review provider readiness and the account information currently available to the plugin.',
@@ -169,7 +169,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'logs',
-		icon: 'scroll-text',
+		icon: 'file-text',
 		label: __( 'Logs', 'melipayamak-otp' ),
 		description: __(
 			'Choose whether the plugin records diagnostic events for support.',
@@ -209,7 +209,7 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 	},
 	{
 		id: 'advanced',
-		icon: 'sliders-horizontal',
+		icon: 'adjustments-horizontal',
 		label: __( 'Advanced', 'melipayamak-otp' ),
 		description: __(
 			'Webhook during login or registration',
