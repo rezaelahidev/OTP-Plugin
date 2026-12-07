@@ -49,11 +49,11 @@
 	];
 
 	/**
-	 * Returns a decorative SVGRepo Eva outline icon.
+	 * Returns a locally bundled Tabler outline icon.
 	 *
 	 * WordPress may replace the icon element's className when it is supplied
 	 * to PanelBody. The data-icon attribute remains stable and selects the
-	 * corresponding locally bundled SVG mask in authentication-form.css.
+	 * corresponding locally bundled Tabler SVG mask in authentication-form.css.
 	 *
 	 * @param {string} name Semantic icon name.
 	 * @return {Object} Decorative icon element.
@@ -115,7 +115,7 @@
 				PanelBody,
 				{
 					title: __( 'Form and registration', 'melipayamak-otp' ),
-					icon: panelIcon( 'user-round' ),
+					icon: panelIcon( 'user' ),
 					initialOpen: true,
 				},
 				el( SelectControl, {
@@ -144,7 +144,7 @@
 				PanelBody,
 				{
 					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon( 'image' ),
+					icon: panelIcon( 'photo' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -174,7 +174,6 @@
 										Button,
 										{
 											variant: 'secondary',
-											icon: panelIcon( 'image' ),
 											onClick: media.open,
 										},
 										attributes.logo_id
@@ -195,7 +194,6 @@
 							Button,
 							{
 								variant: 'tertiary',
-								icon: panelIcon( 'undo-2' ),
 								onClick: () =>
 									props.setAttributes( {
 										logo_id: 0,
@@ -210,7 +208,7 @@
 				PanelBody,
 				{
 					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon( 'badge-check' ),
+					icon: panelIcon( 'rosette-discount-check' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -294,7 +292,6 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
-					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'border_radius', -1 ),
 					children: __(
 						'Use template default radius',
@@ -314,7 +311,6 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
-					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'content_width', 0 ),
 					children: __( 'Use template width', 'melipayamak-otp' ),
 				} ),
@@ -346,7 +342,7 @@
 				PanelBody,
 				{
 					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon( 'type' ),
+					icon: panelIcon( 'typography' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -358,7 +354,6 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
-					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'spacing', 0 ),
 					children: __(
 						'Use site default spacing',
@@ -374,7 +369,6 @@
 				} ),
 				el( Button, {
 					variant: 'tertiary',
-					icon: panelIcon( 'rotate-ccw' ),
 					onClick: () => set( 'font_size', 0 ),
 					children: __(
 						'Use site default font size',
