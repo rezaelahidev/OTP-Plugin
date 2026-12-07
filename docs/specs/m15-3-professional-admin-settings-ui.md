@@ -68,13 +68,36 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 2. Add a consistent page breadcrumb/context line and stronger page/panel heading hierarchy; retain localized text and correct document direction.
 3. Improve panel descriptions, card grouping, whitespace, field layout, and action hierarchy using existing UI Kit tokens and WordPress conventions.
 4. Redesign each settings tab as a responsive content grid of modern cards with consistent header/body hierarchy, whitespace, descriptions, field groupings, and action placement. Complex editors span the full content width; simpler groups use a two-column desktop layout and collapse to one column at tablet/mobile widths.
-5. Use Tabler Icons Eva outline assets for all nine admin tab icons, settings-card/action icons, and all six Gutenberg `PanelBody` icons. Bundle original SVG files locally and render them with `currentColor`-aware masks; do not use hand-drawn substitute paths, Tabler Icons icons, remote SVG/CDN requests, or new runtime dependencies.
-6. Keep a provenance/licence record in `docs/licenses/Tabler Icons-eva-icons.md`, including the Tabler Icons collection reference, original author/source, exact bundled asset list, and MIT licence text. Do not use any asset whose source/licence cannot be verified.
-7. Make Reset This Tab and Reset All visually distinct. Reset All must retain explicit confirmation. Both remain staged until Save; do not alter credential-clear staging or persistence semantics.
-8. Present success, pending, warning, and error feedback with appropriate accessible status/alert semantics. Do not change the save lifecycle or provider test action.
-9. Preserve WordPress-native keyboard operation, tab/panel ARIA relationships, visible focus, screen-reader announcements, translations, RTL/LTR, and reduced-motion behavior.
-10. Support desktop, tablet, and narrow mobile widths without horizontal page overflow.
+5. Use the official Tabler Icons outline SVGs for all nine admin navigation tabs, all six Gutenberg `PanelBody` section headers, and the WordPress admin menu icon. Bundle the SVGs locally; do not use SVGRepo, Eva, Lucide, remote SVG/CDN requests, or new runtime dependencies.
+6. Keep a provenance/licence record in `docs/licenses/tabler-icons.md`, including the official Tabler source, exact bundled asset inventory, and MIT licence text. Do not use any asset whose source/licence cannot be verified.
+7. Avoid icon overuse: do not render decorative icons in dashboard metrics, settings-card headings, panel titles, notices, save/reset controls, media controls, credential actions, or other action buttons. Keep these surfaces text-led.
+8. Make Reset This Tab and Reset All visually distinct. Reset All must retain explicit confirmation. Both remain staged until Save; do not alter credential-clear staging or persistence semantics.
+9. Present success, pending, warning, and error feedback with appropriate accessible status/alert semantics. Do not change the save lifecycle or provider test action.
+10. Preserve WordPress-native keyboard operation, tab/panel ARIA relationships, visible focus, screen-reader announcements, translations, RTL/LTR, and reduced-motion behavior.
+11. Support desktop, tablet, and narrow mobile widths without horizontal page overflow.
 
+## Icon map
+
+| Surface | Official Tabler outline asset |
+|---|---|
+| WordPress admin menu | `device-mobile-message.svg` |
+| Dashboard | `home-2.svg` |
+| General | `settings.svg` |
+| Login/Register | `users.svg` |
+| OTP Settings | `shield-check.svg` |
+| Styles | `palette.svg` |
+| WooCommerce Compatibility | `shopping-bag.svg` |
+| Logs | `file-text.svg` |
+| Test | `send.svg` |
+| Advanced | `adjustments-horizontal.svg` |
+| Gutenberg: Form and registration | `user.svg` |
+| Gutenberg: Logo and branding | `photo.svg` |
+| Gutenberg: Copyright and attribution | `rosette-discount-check.svg` |
+| Gutenberg: Colors | `palette.svg` |
+| Gutenberg: Layout and shape | `layout-dashboard.svg` |
+| Gutenberg: Typography and spacing | `typography.svg` |
+
+The palette asset is shared between the Styles navigation tab and Gutenberg Colors section. All SVGs are local under `assets/icons/tabler/`; the WordPress menu icon is encoded from the local SVG. No icon is used for card headings or action controls.
 ## Icon map
 
 | Surface | Tabler Icons Eva outline asset |
