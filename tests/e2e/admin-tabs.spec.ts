@@ -85,6 +85,22 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
 	}
 
+	await adminApp.locator( '#otp-tab-general' ).click();
+	const authenticationCard = adminApp.getByRole( 'region', {
+		name: 'MeliPayamak Authentication',
+	} );
+	await expect( authenticationCard ).toHaveClass( /otp-app__card--wide/ );
+	await expect( adminApp.locator( '#provider-auth-model' ) ).toHaveCount( 0 );
+	await expect(
+		authenticationCard.locator( '#legacy-webservice-password' )
+	).toHaveAttribute( 'type', 'password' );
+	await expect(
+		authenticationCard.locator( '#console-rest-auth-token' )
+	).toHaveAttribute( 'type', 'password' );
+	await expect(
+		authenticationCard.locator( '#legacy-webservice-username' )
+	).toBeVisible();
+
 	await adminApp.locator( '#otp-tab-styles' ).click();
 	const styleControlIds = [
 		'authentication-template',
