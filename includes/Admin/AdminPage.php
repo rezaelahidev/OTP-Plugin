@@ -43,7 +43,7 @@ final class AdminPage {
 	 */
 	public function add_menu_page(): void {
 		$menu_icon_path = $this->plugin_directory . 'assets/icons/tabler/device-mobile-message.svg';
-		$menu_icon      = 'dashicons-smartphone';
+		$menu_icon      = '';
 
 		if ( is_readable( $menu_icon_path ) ) {
 			$menu_icon = 'data:image/svg+xml;base64,' . base64_encode(
