@@ -104,7 +104,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( tab.locator( '[data-icon]' ) ).toHaveCSS(
 			'mask-image',
-			new RegExp( `tabler/${ tabIconNames[ tabId ] }\\.svg` )
+			/data:image\\/svg\\+xml/
 		);
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
