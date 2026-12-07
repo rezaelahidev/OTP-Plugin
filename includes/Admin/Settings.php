@@ -227,7 +227,15 @@ final class Settings {
 			}
 		}
 
-		$stored_credentials['auth_model'] = $normalized['credentials']['auth_model'];
+		// The UI no longer asks administrators to select an authentication model.
+		// Derive it from the independently stored credential profiles instead.
+		$has_legacy_credentials =
+			'' !== $stored_credentials['legacy_webservice']['username'] &&
+			'' !== $stored_credentials['legacy_webservice']['password'];
+		$has_console_rest_token = '' !== $stored_credentials['console_rest']['auth_token'];
+		$stored_credentials['auth_model'] = $has_legacy_credentials
+			? 'legacy_webservice'
+			: ( $has_console_rest_token ? 'console_rest_auth_token' : 'unconfigured' );
 
 		$persisted                = $normalized;
 		$persisted['credentials'] = $stored_credentials;
