@@ -127,6 +127,26 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	const blocks = await getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
+	console.log(
+		'Authentication inspector panel DOM:',
+		JSON.stringify(
+			await page.locator( '.components-panel__body' ).evaluateAll(
+				( elements ) => elements.map( ( element ) => element.outerHTML )
+			),
+			null,
+			2
+		)
+	);
+	console.log(
+		'Authentication inspector data-icon nodes:',
+		JSON.stringify(
+			await page.locator( '[data-icon]' ).evaluateAll(
+				( elements ) => elements.map( ( element ) => element.outerHTML )
+			),
+			null,
+			2
+		)
+	);
 	await expect(
 		page.locator( '.otp-auth-block__icon[data-icon]' )
 	).toHaveCount( 6 );
