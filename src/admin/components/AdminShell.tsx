@@ -65,6 +65,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const [ activeTabId, setActiveTabId ] = useState( () =>
 		resolveActiveTabId( window.location.hash.slice( 1 ) )
 	);
+	const activeTabLabel =
+		TAB_DEFINITIONS.find(
+			( tab ) => tab.id === activeTabId
+		)?.label ?? __( 'Dashboard', 'melipayamak-otp' );
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
@@ -282,11 +286,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function resetActiveTab(): void {
-		const activeTab = TAB_DEFINITIONS.find(
-			( tab ) => tab.id === activeTabId
-		);
-		const activeTabLabel =
-			activeTab?.label ?? __( 'Settings sections', 'melipayamak-otp' );
 		// eslint-disable-next-line no-alert -- Resetting a panel stages defaults and requires explicit confirmation.
 		const confirmed = window.confirm(
 			`${ activeTabLabel }: ${ __(
