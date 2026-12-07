@@ -1031,7 +1031,7 @@ export function SectionPanels( {
 														{ control }
 														<div className="otp-app__field-actions">
 															<button
-																className="button"
+																className="button otp-app__pattern-action"
 																type="button"
 																disabled={
 																	partIndex ===
@@ -1044,12 +1044,20 @@ export function SectionPanels( {
 																		-1
 																	)
 																}
-															>
-																{ __(
+									>
+																<span className="otp-app__pattern-action-icon" data-icon="arrow-up" aria-hidden="true" />
+										<span className="otp-app__pattern-action-icon" data-icon="arrow-down" aria-hidden="true" />
+										<span className="otp-app__pattern-action-icon" data-icon="trash" aria-hidden="true" />
+										<span className="otp-app__pattern-action-icon" data-icon="plus" aria-hidden="true" />
+										<span className="otp-app__pattern-action-icon" data-icon="arrow-up" aria-hidden="true" />
+										<span className="otp-app__pattern-action-icon" data-icon="arrow-down" aria-hidden="true" />
+										<span className="otp-app__pattern-action-icon" data-icon="trash" aria-hidden="true" />
+										<span className="otp-app__pattern-action-icon" data-icon="plus" aria-hidden="true" />
+										{ __(
 																	'Move part up',
 																	'melipayamak-otp'
 																) }
-															</button>
+									</button>
 															<button
 																className="button"
 																type="button"
@@ -1072,7 +1080,7 @@ export function SectionPanels( {
 																	'Move part down',
 																	'melipayamak-otp'
 																) }
-															</button>
+									</button>
 															{ argument.parts
 																.length > 1 && (
 																<button
@@ -1089,7 +1097,7 @@ export function SectionPanels( {
 																		'Remove part',
 																		'melipayamak-otp'
 																	) }
-																</button>
+									</button>
 															) }
 														</div>
 													</div>
@@ -1111,7 +1119,7 @@ export function SectionPanels( {
 													'Add part to this argument',
 													'melipayamak-otp'
 												) }
-											</button>
+									</button>
 											<button
 												className="button"
 												type="button"
@@ -1127,7 +1135,7 @@ export function SectionPanels( {
 													'Move argument up',
 													'melipayamak-otp'
 												) }
-											</button>
+									</button>
 											<button
 												className="button"
 												type="button"
@@ -1146,7 +1154,7 @@ export function SectionPanels( {
 													'Move argument down',
 													'melipayamak-otp'
 												) }
-											</button>
+									</button>
 											<button
 												className="button"
 												type="button"
@@ -1160,7 +1168,7 @@ export function SectionPanels( {
 													'Remove argument',
 													'melipayamak-otp'
 												) }
-											</button>
+									</button>
 										</div>
 									</div>
 								)
@@ -1175,7 +1183,7 @@ export function SectionPanels( {
 									'Add pattern argument',
 									'melipayamak-otp'
 								) }
-							</button>
+									</button>
 							{ patternVariablesError && (
 								<p
 									className="otp-app__field-error"
