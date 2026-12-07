@@ -1031,7 +1031,7 @@ export function SectionPanels( {
 														{ control }
 														<div className="otp-app__field-actions">
 															<button
-																className="button"
+																className="button otp-app__pattern-action"
 																type="button"
 																disabled={
 																	partIndex ===
@@ -1045,13 +1045,18 @@ export function SectionPanels( {
 																	)
 																}
 															>
-																{ __(
+																<span
+											className="otp-app__pattern-action-icon"
+											data-icon="arrow-up"
+											aria-hidden="true"
+										/>
+										{ __(
 																	'Move part up',
 																	'melipayamak-otp'
 																) }
 															</button>
 															<button
-																className="button"
+																className="button otp-app__pattern-action"
 																type="button"
 																disabled={
 																	partIndex ===
@@ -1068,7 +1073,12 @@ export function SectionPanels( {
 																	)
 																}
 															>
-																{ __(
+																<span
+											className="otp-app__pattern-action-icon"
+											data-icon="arrow-down"
+											aria-hidden="true"
+										/>
+										{ __(
 																	'Move part down',
 																	'melipayamak-otp'
 																) }
@@ -1076,7 +1086,7 @@ export function SectionPanels( {
 															{ argument.parts
 																.length > 1 && (
 																<button
-																	className="button"
+																	className="button otp-app__pattern-action"
 																	type="button"
 																	onClick={ () =>
 																		removePatternPart(
@@ -1085,7 +1095,12 @@ export function SectionPanels( {
 																		)
 																	}
 																>
-																	{ __(
+																	<span
+											className="otp-app__pattern-action-icon"
+											data-icon="trash"
+											aria-hidden="true"
+										/>
+										{ __(
 																		'Remove part',
 																		'melipayamak-otp'
 																	) }
@@ -1098,7 +1113,7 @@ export function SectionPanels( {
 										) }
 										<div className="otp-app__field-actions">
 											<button
-												className="button"
+												className="button otp-app__pattern-action"
 												type="button"
 												disabled={
 													argument.parts.length >= 10
@@ -1107,13 +1122,18 @@ export function SectionPanels( {
 													addPatternPart( index )
 												}
 											>
-												{ __(
+												<span
+											className="otp-app__pattern-action-icon"
+											data-icon="plus"
+											aria-hidden="true"
+										/>
+										{ __(
 													'Add part to this argument',
 													'melipayamak-otp'
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__pattern-action"
 												type="button"
 												disabled={ index === 0 }
 												onClick={ () =>
@@ -1123,13 +1143,18 @@ export function SectionPanels( {
 													)
 												}
 											>
-												{ __(
+												<span
+											className="otp-app__pattern-action-icon"
+											data-icon="arrow-up"
+											aria-hidden="true"
+										/>
+										{ __(
 													'Move argument up',
 													'melipayamak-otp'
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__pattern-action"
 												type="button"
 												disabled={
 													index ===
@@ -1142,13 +1167,18 @@ export function SectionPanels( {
 													)
 												}
 											>
-												{ __(
+												<span
+											className="otp-app__pattern-action-icon"
+											data-icon="arrow-down"
+											aria-hidden="true"
+										/>
+										{ __(
 													'Move argument down',
 													'melipayamak-otp'
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__pattern-action"
 												type="button"
 												onClick={ () =>
 													removePatternVariable(
@@ -1156,7 +1186,12 @@ export function SectionPanels( {
 													)
 												}
 											>
-												{ __(
+												<span
+											className="otp-app__pattern-action-icon"
+											data-icon="trash"
+											aria-hidden="true"
+										/>
+										{ __(
 													'Remove argument',
 													'melipayamak-otp'
 												) }
@@ -1166,12 +1201,17 @@ export function SectionPanels( {
 								)
 							) }
 							<button
-								className="button"
+								className="button otp-app__pattern-action"
 								disabled={ patternVariablesLength >= 10 }
 								type="button"
 								onClick={ addPatternVariable }
 							>
-								{ __(
+								<span
+											className="otp-app__pattern-action-icon"
+											data-icon="plus"
+											aria-hidden="true"
+										/>
+										{ __(
 									'Add pattern argument',
 									'melipayamak-otp'
 								) }
