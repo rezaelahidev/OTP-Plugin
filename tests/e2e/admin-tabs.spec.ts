@@ -68,6 +68,9 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
 	await expect( adminApp ).toBeVisible( { timeout: 15000 } );
+	await expect(
+		page.locator( '#toplevel_page_melipayamak-otp .wp-menu-image' )
+	).toHaveCSS( 'background-image', /data:image/ );
 	return adminApp;
 }
 
