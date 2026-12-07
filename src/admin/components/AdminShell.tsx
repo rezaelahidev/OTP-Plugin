@@ -321,6 +321,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					</button>
 
 					<header className="otp-app__page-header">
+						<h1>{ __( 'OTP settings', 'melipayamak-otp' ) }</h1>
 						<nav
 							className="otp-app__breadcrumbs"
 							aria-label={ __( 'Breadcrumb', 'melipayamak-otp' ) }
@@ -335,10 +336,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 								<li aria-current="page">{ activeTabLabel }</li>
 							</ol>
 						</nav>
-						<p className="otp-app__eyebrow">
-							{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
-						</p>
-						<h1>{ __( 'OTP settings', 'melipayamak-otp' ) }</h1>
 						<p>
 							{ __(
 								'Manage authentication, OTP delivery, and messaging-provider settings for this site.',
