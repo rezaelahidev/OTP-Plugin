@@ -859,7 +859,7 @@
 	margin-block-start: 24px;
 }
 
- .components-modal__content .otp-app__modal-actions button {
+.components-modal__content .otp-app__modal-actions button {
 	min-height: 38px;
 }
 
@@ -874,7 +874,6 @@
 	min-height: 38px;
 	align-items: center;
 	justify-content: center;
-	gap: 7px;
 }
 
 #otp-plugin-admin-app .otp-app__panel-actions button:last-child {

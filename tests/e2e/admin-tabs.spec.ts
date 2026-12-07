@@ -68,6 +68,8 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 
 	const adminApp = page.locator( '#otp-plugin-admin-app' );
 	await expect( adminApp ).toBeVisible( { timeout: 15000 } );
+	await expect( adminApp.locator( '.otp-app__save-button [data-icon]' ) ).toHaveCount( 0 );
+	await expect( adminApp.locator( '.otp-app__mobile-back [data-icon]' ) ).toHaveCount( 0 );
 	await expect(
 		page.locator( '#toplevel_page_melipayamak-otp .wp-menu-image' )
 	).toHaveCSS( 'background-image', /data:image/ );
@@ -229,6 +231,7 @@ test( 'reset confirmation preserves staged-reset semantics and narrow layouts', 
 
 	const dialog = page.getByRole( 'dialog' );
 	await expect( dialog ).toBeVisible();
+	await expect( dialog.locator( 'button [data-icon]' ) ).toHaveCount( 0 );
 	await expect( dialog ).toContainText(
 		'Your changes will remain unsaved until you choose Save settings.'
 	);
