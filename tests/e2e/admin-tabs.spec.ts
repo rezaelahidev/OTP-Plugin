@@ -122,7 +122,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect(
 			panel.locator( '.otp-app__card-title [data-icon]' )
 		).toHaveCount( 0 );
-		await expect( panel.locator( 'button [data-icon]' ) ).toHaveCount( 0 );
+		await expect(
+			panel.locator(
+				'button:not(.otp-app__pattern-action) [data-icon]'
+			)
+		).toHaveCount( 0 );
 		await expect(
 			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
 		).toHaveText( await tab.innerText() );
@@ -169,6 +173,55 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( testPanel.getByRole( 'status' ) ).toContainText(
 		'Configure the Legacy WebService credentials and a valid delivery method before sending a test code.'
 	);
+} );
+
+
+test( 'pattern variable actions use suitable Tabler icons without hiding labels', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-general' ).click();
+
+	const generalPanel = adminApp.locator( '#otp-panel-general' );
+	await generalPanel.locator( '#provider-delivery-method' ).selectOption( 'pattern' );
+
+	const actionIcon = ( label: string ) =>
+		generalPanel
+			.getByRole( 'button', { name: label } )
+			.locator( '[data-icon]' );
+
+	for ( const [ label, icon ] of [
+		[ 'Add pattern argument', 'plus' ],
+		[ 'Add part to this argument', 'plus' ],
+		[ 'Move argument up', 'arrow-up' ],
+		[ 'Move argument down', 'arrow-down' ],
+		[ 'Remove argument', 'trash' ],
+	] ) {
+		await expect( actionIcon( label ) ).toHaveAttribute( 'data-icon', icon );
+		await expect( actionIcon( label ) ).toHaveAttribute( 'aria-hidden', 'true' );
+		await expect( actionIcon( label ) ).toHaveCSS(
+			'mask-image',
+			new RegExp( `tabler/\${ icon }\\\\.svg` )
+		);
+	}
+
+	await generalPanel
+		.getByRole( 'button', { name: 'Add part to this argument' } )
+		.click();
+
+	for ( const [ label, icon ] of [
+		[ 'Move part up', 'arrow-up' ],
+		[ 'Move part down', 'arrow-down' ],
+		[ 'Remove part', 'trash' ],
+	] ) {
+		await expect( actionIcon( label ) ).toHaveAttribute( 'data-icon', icon );
+		await expect( actionIcon( label ) ).toHaveAttribute( 'aria-hidden', 'true' );
+	}
+
+	await generalPanel
+		.getByRole( 'button', { name: 'Add pattern argument' } )
+		.click();
+	await expect( generalPanel.locator( '.otp-app__pattern-action' ) ).toHaveCount( 15 );
 } );
 
 test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', async ( {
