@@ -145,9 +145,9 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	).toBeVisible();
 
 	const settingsSections = [
-		{ title: 'Form and registration', icon: 'user-round', asset: 'people-outline.svg' },
-		{ title: 'Logo and branding', icon: 'image', asset: 'image-outline.svg' },
-		{ title: 'Copyright and attribution', icon: 'badge-check', asset: 'award-outline.svg' },
+		{ title: 'Form and registration', icon: 'user', asset: 'user.svg' },
+		{ title: 'Logo and branding', icon: 'photo', asset: 'photo.svg' },
+		{ title: 'Copyright and attribution', icon: 'rosette-discount-check', asset: 'rosette-discount-check.svg' },
 	];
 	for ( const section of settingsSections ) {
 		const panelButton = page.getByRole( 'button', {
@@ -168,9 +168,9 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	await openStylesAndLayoutPanel( page );
 
 	const styleSections = [
-		{ title: 'Colors', icon: 'palette', asset: 'color-palette-outline.svg' },
-		{ title: 'Layout and shape', icon: 'layout-dashboard', asset: 'grid-outline.svg' },
-		{ title: 'Typography and spacing', icon: 'type', asset: 'text-outline.svg' },
+		{ title: 'Colors', icon: 'palette', asset: 'palette.svg' },
+		{ title: 'Layout and shape', icon: 'layout-dashboard', asset: 'layout-dashboard.svg' },
+		{ title: 'Typography and spacing', icon: 'typography', asset: 'typography.svg' },
 	];
 	for ( const section of styleSections ) {
 		const panelButton = page.getByRole( 'button', {
