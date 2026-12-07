@@ -249,7 +249,7 @@
 #otp-plugin-admin-app .otp-app__panel-heading {
 	display: flex;
 	align-items: flex-start;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: var(--otp-space-4);
 	margin-block-end: var(--otp-space-5);
 }
@@ -813,6 +813,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__save-button {
+	width: 100%;
 	min-height: 46px;
 	border-radius: 50px;
 	padding-inline: 28px;
@@ -910,5 +911,7 @@
 #otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
 	border-color: #e4c4c4;
 	color: #9a3434;
+	min-height: 46px;
+	border-radius: 50px;
+	padding-inline: 28px;
 }
-

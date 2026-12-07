@@ -338,6 +338,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						{ __( 'Back to sections', 'melipayamak-otp' ) }
 					</button>
 
+					<header className="otp-app__page-header">
+						<h1>{ activeTabLabel }</h1>
+					</header>
+
 					<nav
 						aria-label={ __(
 							'MeliPayamak OTP',
@@ -352,15 +356,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							<li aria-current="page">{ activeTabLabel }</li>
 						</ol>
 					</nav>
-					<header className="otp-app__page-header">
-						<h1>{ activeTabLabel }</h1>
-						<p>
-							{ __(
-								'Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior.',
-								'melipayamak-otp'
-							) }
-						</p>
-					</header>
 
 					{ ! bootstrapAvailable && (
 						<div className="otp-app__error-notice" role="alert">

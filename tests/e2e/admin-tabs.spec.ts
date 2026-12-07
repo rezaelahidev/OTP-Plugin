@@ -82,7 +82,6 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			'aria-labelledby',
 			`otp-tab-${ tabId }`
 		);
-		await expect( panel.locator( 'h2' ) ).toBeVisible();
 	}
 
 	await adminApp.locator( '#otp-tab-styles' ).click();

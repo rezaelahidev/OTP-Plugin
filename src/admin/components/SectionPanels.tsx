@@ -517,6 +517,7 @@ export function SectionPanels( {
 						'MeliPayamak Authentication',
 						'melipayamak-otp'
 					) }
+					wide
 				>
 					<SelectControl
 						id="provider-auth-model"
@@ -2266,15 +2267,6 @@ export function SectionPanels( {
 					tabIndex={ 0 }
 				>
 					<div className="otp-app__panel-heading">
-						<div>
-							<h2>{ tab.label }</h2>
-							<p>
-								{ __(
-									'Configuration is stored only. No OTP delivery or other runtime behavior is activated.',
-									'melipayamak-otp'
-								) }
-							</p>
-						</div>
 						<div className="otp-app__panel-actions">
 							<button
 								className="button button-secondary"
