@@ -127,6 +127,9 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	const blocks = await getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
+	await expect( page.locator( '.components-panel__icon[data-icon]' ) ).toHaveCount( 6 );
+	await expect( page.locator( '.components-button__icon[data-icon]' ) ).toHaveCount( 0 );
+
 	const firstBlock = blocks.nth( 0 );
 	const secondBlock = blocks.nth( 1 );
 	const firstPreview = firstBlock.locator( '.otp-auth-block__preview' );
