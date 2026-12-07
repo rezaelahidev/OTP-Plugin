@@ -43,9 +43,13 @@ final class AdminPage {
 	 */
 	public function add_menu_page(): void {
 		$menu_icon_path = $this->plugin_directory . 'assets/icons/tabler/device-mobile-message.svg';
-		$menu_icon      = is_readable( $menu_icon_path )
-			? 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( $menu_icon_path ) )
-			: 'dashicons-smartphone';
+		$menu_icon      = 'dashicons-smartphone';
+
+		if ( is_readable( $menu_icon_path ) ) {
+			$menu_icon = 'data:image/svg+xml;base64,' . base64_encode(
+				(string) file_get_contents( $menu_icon_path )
+			);
+		}
 
 		add_menu_page(
 			__( 'MeliPayamak OTP', 'melipayamak-otp' ),
