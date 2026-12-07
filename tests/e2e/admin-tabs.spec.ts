@@ -224,7 +224,7 @@ test( 'pattern variable actions use suitable Tabler icons without hiding labels'
 			await expect( iconElement ).toHaveAttribute( 'aria-hidden', 'true' );
 			await expect( iconElement ).toHaveCSS(
 				'mask-image',
-				/data:image\\/svg\\+xml/
+				/data:image\/svg\+xml/
 			);
 		}
 	}
