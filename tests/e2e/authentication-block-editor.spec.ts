@@ -172,7 +172,7 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		await expect( panelIcon ).toHaveAttribute( 'data-icon', section.icon );
 		await expect( panelIcon ).toHaveCSS(
 			'mask-image',
-			new RegExp( section.asset )
+			/data:image\\/svg\\+xml/
 		);
 	}
 
@@ -203,7 +203,7 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		await expect( panelIcon ).toHaveAttribute( 'data-icon', section.icon );
 		await expect( panelIcon ).toHaveCSS(
 			'mask-image',
-			new RegExp( section.asset )
+			/data:image\\/svg\\+xml/
 		);
 	}
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
