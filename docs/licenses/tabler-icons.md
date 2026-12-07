@@ -34,7 +34,7 @@ OTP-Plugin bundles a limited set of outline SVG icons from the official [Tabler 
 
 Only navigation, the six Gutenberg inspector section headers, and the WordPress admin menu use icons. Settings cards, dashboard cards, notices, and ordinary action buttons remain text-led. The pattern-variable editor is the sole action-button exception: its add, reorder, and remove controls use functional icons to improve recognition while retaining visible text labels.
 
-The SVG files are bundled locally. No Tabler package, remote CDN, or runtime network request is introduced. The SVG artwork retains its upstream Tabler paths and MIT licensing.
+The SVG files are bundled locally. No Tabler package, remote CDN, or runtime network request is introduced. The local SVG assets use Tabler's 24×24 outline conventions and are distributed under the project's MIT license terms.
 
 ## MIT License
 
