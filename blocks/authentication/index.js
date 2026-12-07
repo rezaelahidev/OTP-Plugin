@@ -62,6 +62,22 @@
 		} );
 	}
 
+	/**
+	 * Keeps the Tabler icon inside the PanelBody heading content.
+	 *
+	 * @param {string} name  Tabler icon filename without its extension.
+	 * @param {string} label Translated panel heading.
+	 * @return {Object} Panel heading with a decorative icon.
+	 */
+	function panelTitle( name, label ) {
+		return el(
+			'span',
+			{ className: 'otp-auth-block__panel-title' },
+			panelIcon( name ),
+			el( 'span', {}, label )
+		);
+	}
+
 	function colorControl( attributes, set, key, label, help ) {
 		return el(
 			'div',
@@ -109,8 +125,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Form and registration', 'melipayamak-otp' ),
-					icon: panelIcon( 'user' ),
+					title: panelTitle(
+						'user',
+						__( 'Form and registration', 'melipayamak-otp' )
+					),
 					initialOpen: true,
 				},
 				el( SelectControl, {
@@ -138,8 +156,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon( 'photo' ),
+					title: panelTitle(
+						'photo',
+						__( 'Logo and branding', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -202,8 +222,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon( 'file-text' ),
+					title: panelTitle(
+						'file-text',
+						__( 'Copyright and attribution', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -231,8 +253,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Colors', 'melipayamak-otp' ),
-					icon: panelIcon( 'palette' ),
+					title: panelTitle(
+						'palette',
+						__( 'Colors', 'melipayamak-otp' )
+					),
 					initialOpen: true,
 				},
 				colorControl(
@@ -267,8 +291,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Layout and shape', 'melipayamak-otp' ),
-					icon: panelIcon( 'layout-dashboard' ),
+					title: panelTitle(
+						'layout-dashboard',
+						__( 'Layout and shape', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -336,8 +362,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon( 'typography' ),
+					title: panelTitle(
+						'typography',
+						__( 'Typography and spacing', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( RangeControl, {

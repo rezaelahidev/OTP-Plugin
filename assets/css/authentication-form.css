@@ -441,3 +441,9 @@
 	mask-image: url(../icons/tabler/typography.svg);
 	-webkit-mask-image: url(../icons/tabler/typography.svg);
 }
+
+.otp-auth-block__panel-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
