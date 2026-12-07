@@ -827,9 +827,16 @@
 	color: #474b53;
 }
 
-#otp-plugin-admin-app .button:not(.button-primary):hover {
-	border-color: #d1dce8;
-	background: #f7f9fc;
+
+
+
+
+
+
+#otp-plugin-admin-app .otp-app__panel-actions .button {
+	min-height: 40px;
+	border-radius: 3px;
+	padding-inline: 15px;
 }
 
 #otp-plugin-admin-app .button:focus-visible {
@@ -838,10 +845,9 @@
 	box-shadow: none;
 }
 
-#otp-plugin-admin-app .otp-app__panel-actions .button {
-	min-height: 40px;
-	border-radius: 3px;
-	padding-inline: 15px;
+#otp-plugin-admin-app .button:not(.button-primary):hover {
+	border-color: #d1dce8;
+	background: #f7f9fc;
 }
 
 #otp-plugin-admin-app .otp-app__panel-actions .button:last-child {
