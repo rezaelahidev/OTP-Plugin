@@ -66,3 +66,8 @@ A panel reset must ask for confirmation, update only the in-memory draft, and re
 ## Explicit non-goals
 
 No provider/runtime behavior, authentication flow, WooCommerce integration, webhook execution, credential transport, save endpoint, REST schema, external dependency, or public-facing template behavior is changed by M15.3.
+
+
+## M15.3 credential-card follow-up — 2026-12-07
+
+The General panel renders MeliPayamak Authentication as one full-width card. It contains the Legacy WebService username, a dedicated Legacy Password password input, and a separate Console REST Auth Token password input. The profile tabs and authentication-model selector are removed. Both credential profiles remain independently stored using their existing keys; saved secrets remain redacted, blank inputs preserve stored values, and confirmed clears remain staged until Save. The backend derives its internal authentication model from stored credentials: complete Legacy WebService credentials take precedence, otherwise a configured Console REST Auth Token is selected, otherwise the model is unconfigured. The current OTP delivery adapter continues to use only the Legacy WebService profile.
