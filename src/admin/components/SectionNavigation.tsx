@@ -112,8 +112,8 @@ export function SectionNavigation( {
 							type="button"
 						>
 							<span
-								className="otp-app__tab-marker"
 								aria-hidden="true"
+								className={ `otp-app__icon otp-app__icon--${ tab.icon }` }
 							/>
 							{ tab.label }
 						</button>

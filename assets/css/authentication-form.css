@@ -396,3 +396,54 @@
 		transition-duration: 0.01ms !important;
 	}
 }
+
+/* Tabler outline icons for the six Gutenberg inspector sections. */
+.otp-auth-block__panel-icon[data-icon] {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	flex: 0 0 18px;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+}
+
+.components-panel__icon[data-icon="user"] {
+	mask-image: url(../icons/tabler/user.svg);
+	-webkit-mask-image: url(../icons/tabler/user.svg);
+}
+
+.components-panel__icon[data-icon="photo"] {
+	mask-image: url(../icons/tabler/photo.svg);
+	-webkit-mask-image: url(../icons/tabler/photo.svg);
+}
+
+.components-panel__icon[data-icon="file-text"] {
+	mask-image: url(../icons/tabler/file-text.svg);
+	-webkit-mask-image: url(../icons/tabler/file-text.svg);
+}
+
+.components-panel__icon[data-icon="palette"] {
+	mask-image: url(../icons/tabler/palette.svg);
+	-webkit-mask-image: url(../icons/tabler/palette.svg);
+}
+
+.components-panel__icon[data-icon="layout-dashboard"] {
+	mask-image: url(../icons/tabler/layout-dashboard.svg);
+	-webkit-mask-image: url(../icons/tabler/layout-dashboard.svg);
+}
+
+.components-panel__icon[data-icon="typography"] {
+	mask-image: url(../icons/tabler/typography.svg);
+	-webkit-mask-image: url(../icons/tabler/typography.svg);
+}
+
+.otp-auth-block__panel-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}

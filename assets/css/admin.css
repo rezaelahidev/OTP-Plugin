@@ -24,8 +24,8 @@
 	--otp-space-5: 20px;
 	--otp-space-6: 25px;
 	--otp-space-7: 30px;
-	--otp-radius-card: 5px;
-	--otp-shadow-card: 0 3px 30px rgba(59, 101, 169, 0.12);
+	--otp-radius-card: 3px;
+	--otp-shadow-card: 0 5px 18px rgba(22, 34, 51, 0.04);
 	--otp-font-sans: tahoma, arial, sans-serif;
 	position: fixed;
 	z-index: 9990;
@@ -62,7 +62,7 @@
 
 #otp-plugin-admin-app .otp-app__layout {
 	display: grid;
-	grid-template-columns: 300px minmax(0, 1fr);
+	grid-template-columns: 280px minmax(0, 1fr);
 	height: 100%;
 	min-height: 0;
 }
@@ -187,12 +187,6 @@
 	color: var(--otp-sidebar-text);
 }
 
-#otp-plugin-admin-app .otp-app__save-button {
-	width: 100%;
-	min-height: 42px;
-	white-space: normal;
-}
-
 #otp-plugin-admin-app .otp-app__save-status,
 #otp-plugin-admin-app .otp-app__save-error {
 	margin: var(--otp-space-2) 0 0;
@@ -222,13 +216,13 @@
 
 #otp-plugin-admin-app .otp-app__main {
 	overflow-y: auto;
-	padding: 38px clamp(20px, 4vw, 56px);
+	padding: 32px clamp(20px, 4vw, 56px);
 }
 
 #otp-plugin-admin-app .otp-app__page-header,
 #otp-plugin-admin-app .otp-app__error-notice {
 	margin: 0 auto var(--otp-space-6);
-	max-width: 1120px;
+	max-width: 1240px;
 }
 
 #otp-plugin-admin-app .otp-app__page-header h1 {
@@ -241,12 +235,11 @@
 
 #otp-plugin-admin-app .otp-app__panel {
 	max-width: 1120px;
-	min-height: 360px;
+	min-height: 0;
 	margin: 0 auto var(--otp-space-5);
 	border-radius: var(--otp-radius-card);
-	padding: clamp(22px, 3vw, 40px);
-	background: var(--otp-neutral-0);
-	box-shadow: var(--otp-shadow-card);
+	padding: 0;
+	background: transparent;
 }
 
 #otp-plugin-admin-app .otp-app__panel[hidden] {
@@ -294,18 +287,51 @@
 }
 
 #otp-plugin-admin-app .otp-app__card {
-	margin-block-end: var(--otp-space-4);
+	min-width: 0;
+	margin: 0;
 	border: 1px solid var(--otp-neutral-200);
 	border-radius: var(--otp-radius-card);
 	padding: var(--otp-space-5);
 	background: var(--otp-neutral-0);
+	box-shadow: var(--otp-shadow-card);
 }
 
-#otp-plugin-admin-app .otp-app__card h3 {
-	margin: 0 0 var(--otp-space-4);
+#otp-plugin-admin-app .otp-app__panel-content {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	align-items: stretch;
+	gap: var(--otp-space-5);
+}
+
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
+	grid-column: span 6;
+}
+
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card:only-child {
+	grid-column: 1 / -1;
+}
+
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card--wide,
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
+	grid-column: 1 / -1;
+}
+
+#otp-plugin-admin-app .otp-app__card-header {
+	margin-block-end: var(--otp-space-4);
+}
+
+#otp-plugin-admin-app .otp-app__card-title {
+	margin: 0;
 	color: var(--otp-neutral-900);
-	font-size: 17px;
+	font-size: 16px;
 	font-weight: 600;
+	line-height: 1.4;
+}
+
+#otp-plugin-admin-app .otp-app__card-body {
+	display: grid;
+	align-content: start;
+	gap: var(--otp-space-3);
 }
 
 #otp-plugin-admin-app .otp-app__field-grid {
@@ -317,6 +343,10 @@
 #otp-plugin-admin-app .otp-app__field {
 	min-width: 0;
 	margin-block-end: var(--otp-space-4);
+}
+
+#otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
+	margin-block-end: 0;
 }
 
 #otp-plugin-admin-app .otp-app__field-label,
@@ -337,10 +367,10 @@
 #otp-plugin-admin-app .otp-app__select {
 	display: block;
 	width: 100%;
-	min-height: 40px;
-	border: 1px solid var(--otp-neutral-300);
-	border-radius: var(--otp-radius-card);
-	padding: 8px 11px;
+	min-height: 48px;
+	border: 1px solid var(--otp-neutral-200);
+	border-radius: 3px;
+	padding: 13px 15px;
 	background: var(--otp-neutral-0);
 	color: var(--otp-neutral-900);
 	font: inherit;
@@ -682,10 +712,203 @@
 	}
 }
 
-
 .otp-app__media-picker-actions {
 	align-items: center;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 }
+
+/* M15.3 — restrained Tabler navigation icons and responsive panel grid. */
+#otp-plugin-admin-app .otp-app__icon {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	flex: 0 0 20px;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+	opacity: 0.82;
+}
+
+#otp-plugin-admin-app .otp-app__tab[aria-selected="true"] > .otp-app__icon {
+	color: var(--otp-brand-500);
+	opacity: 1;
+}
+
+#otp-plugin-admin-app .otp-app__icon--layout-dashboard {
+	mask-image: url(../icons/tabler/layout-dashboard.svg);
+	-webkit-mask-image: url(../icons/tabler/layout-dashboard.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--settings {
+	mask-image: url(../icons/tabler/settings.svg);
+	-webkit-mask-image: url(../icons/tabler/settings.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--users {
+	mask-image: url(../icons/tabler/users.svg);
+	-webkit-mask-image: url(../icons/tabler/users.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--shield-check {
+	mask-image: url(../icons/tabler/shield-check.svg);
+	-webkit-mask-image: url(../icons/tabler/shield-check.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--palette {
+	mask-image: url(../icons/tabler/palette.svg);
+	-webkit-mask-image: url(../icons/tabler/palette.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--shopping-bag {
+	mask-image: url(../icons/tabler/shopping-bag.svg);
+	-webkit-mask-image: url(../icons/tabler/shopping-bag.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--file-text {
+	mask-image: url(../icons/tabler/file-text.svg);
+	-webkit-mask-image: url(../icons/tabler/file-text.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--send {
+	mask-image: url(../icons/tabler/send.svg);
+	-webkit-mask-image: url(../icons/tabler/send.svg);
+}
+
+#otp-plugin-admin-app .otp-app__icon--adjustments-horizontal {
+	mask-image: url(../icons/tabler/adjustments-horizontal.svg);
+	-webkit-mask-image: url(../icons/tabler/adjustments-horizontal.svg);
+}
+
+#otp-plugin-admin-app .otp-app__breadcrumbs {
+	max-width: 1240px;
+	margin: 0 auto 10px;
+	color: var(--otp-neutral-500);
+	font-size: 12px;
+}
+
+#otp-plugin-admin-app .otp-app__breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#otp-plugin-admin-app .otp-app__breadcrumbs li + li::before {
+	margin-inline-end: 8px;
+	color: var(--otp-neutral-300);
+	content: "/";
+}
+
+#otp-plugin-admin-app .otp-app__breadcrumbs [aria-current="page"] {
+	color: var(--otp-neutral-700);
+	font-weight: 600;
+}
+
+#otp-plugin-admin-app .otp-app__save-button {
+	min-height: 46px;
+	border-radius: 50px;
+	padding-inline: 28px;
+}
+
+#otp-plugin-admin-app .button:not(.button-primary) {
+	min-height: 40px;
+	border-color: #eaeff5;
+	border-radius: 3px;
+	padding-inline: 15px;
+	background: #fff;
+	color: #474b53;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .button {
+	min-height: 40px;
+	border-radius: 3px;
+	padding-inline: 15px;
+}
+
+#otp-plugin-admin-app .button:focus-visible {
+	outline: 2px solid #1d5d34;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+#otp-plugin-admin-app .button:not(.button-primary):hover {
+	border-color: #d1dce8;
+	background: #f7f9fc;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .button:last-child {
+	border-color: #e4c4c4;
+	color: #9a3434;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .button:last-child:hover {
+	border-color: #b32d2e;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+#otp-plugin-admin-app .button.button-primary {
+	min-height: 46px;
+	border-color: #6ac847;
+	border-radius: 50px;
+	padding-inline: 28px;
+	background: #6ac847;
+	box-shadow: none;
+	color: #fff;
+}
+
+#otp-plugin-admin-app .button.button-primary:hover,
+#otp-plugin-admin-app .button.button-primary:focus {
+	border-color: #59b53a;
+	background: #59b53a;
+	color: #fff;
+}
+
+@media (max-width: 1024px) {
+
+	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 782px) {
+
+	#otp-plugin-admin-app .otp-app__panel-content {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--otp-space-4);
+	}
+
+	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card,
+	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
+		grid-column: 1 / -1;
+	}
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .button-secondary {
+	min-height: 46px;
+	border-color: #ffb931;
+	border-radius: 50px;
+	padding-inline: 28px;
+	background: #ffb931;
+	color: #474b53;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .button-secondary:hover {
+	border-color: #e5a323;
+	background: #e5a323;
+	color: #30343b;
+}
+
+#otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
+	border-color: #e4c4c4;
+	color: #9a3434;
+}
+

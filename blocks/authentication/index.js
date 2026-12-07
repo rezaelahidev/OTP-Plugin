@@ -15,7 +15,6 @@
 	const { InspectorControls, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const {
 		PanelBody,
-		Dashicon,
 		SelectControl,
 		TextControl,
 		RangeControl,
@@ -50,21 +49,33 @@
 	];
 
 	/**
-	 * Returns a native WordPress Dashicon for an inspector panel.
+	 * Returns a locally bundled Tabler icon for a Gutenberg inspector section.
 	 *
-	 * @param {string} name Dashicons icon name.
-	 * @return {Object|null} Native WordPress icon element.
+	 * @param {string} name Tabler icon filename without its extension.
+	 * @return {Object} Decorative icon element.
 	 */
 	function panelIcon( name ) {
-		if ( ! Dashicon ) {
-			return null;
-		}
-
-		return el( Dashicon, {
-			icon: name,
+		return el( 'span', {
 			className: 'otp-auth-block__panel-icon',
+			'data-icon': name,
 			'aria-hidden': true,
 		} );
+	}
+
+	/**
+	 * Keeps the Tabler icon inside the PanelBody heading content.
+	 *
+	 * @param {string} name  Tabler icon filename without its extension.
+	 * @param {string} label Translated panel heading.
+	 * @return {Object} Panel heading with a decorative icon.
+	 */
+	function panelTitle( name, label ) {
+		return el(
+			'span',
+			{ className: 'otp-auth-block__panel-title' },
+			panelIcon( name ),
+			el( 'span', {}, label )
+		);
 	}
 
 	function colorControl( attributes, set, key, label, help ) {
@@ -114,8 +125,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Form and registration', 'melipayamak-otp' ),
-					icon: panelIcon( 'admin-settings' ),
+					title: panelTitle(
+						'user',
+						__( 'Form and registration', 'melipayamak-otp' )
+					),
 					initialOpen: true,
 				},
 				el( SelectControl, {
@@ -143,8 +156,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon( 'format-image' ),
+					title: panelTitle(
+						'photo',
+						__( 'Logo and branding', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -207,8 +222,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-code' ),
+					title: panelTitle(
+						'file-text',
+						__( 'Copyright and attribution', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -236,8 +253,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Colors', 'melipayamak-otp' ),
-					icon: panelIcon( 'art' ),
+					title: panelTitle(
+						'palette',
+						__( 'Colors', 'melipayamak-otp' )
+					),
 					initialOpen: true,
 				},
 				colorControl(
@@ -272,8 +291,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Layout and shape', 'melipayamak-otp' ),
-					icon: panelIcon( 'screenoptions' ),
+					title: panelTitle(
+						'layout-dashboard',
+						__( 'Layout and shape', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -341,8 +362,10 @@
 			el(
 				PanelBody,
 				{
-					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-paragraph' ),
+					title: panelTitle(
+						'typography',
+						__( 'Typography and spacing', 'melipayamak-otp' )
+					),
 					initialOpen: false,
 				},
 				el( RangeControl, {

@@ -29,7 +29,7 @@ import {
 	emptyCredentialUpdates,
 	getLocalizedPageOptions,
 } from './helpers';
-import { resolveActiveTabId } from '../tabs';
+import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
 
@@ -65,6 +65,9 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const [ activeTabId, setActiveTabId ] = useState( () =>
 		resolveActiveTabId( window.location.hash.slice( 1 ) )
 	);
+	const activeTabLabel =
+		TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ??
+		__( 'Dashboard', 'melipayamak-otp' );
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
@@ -282,6 +285,16 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function resetActiveTab(): void {
+		// eslint-disable-next-line no-alert -- Resetting a panel stages defaults and requires explicit confirmation.
+		const confirmed = window.confirm(
+			`${ activeTabLabel }: ${ __(
+				'Reset this tab',
+				'melipayamak-otp'
+			) }?`
+		);
+		if ( ! confirmed ) {
+			return;
+		}
 		if ( activeTabId === 'general' ) {
 			setCredentialUpdates( emptyCredentialUpdates() );
 			setClearProfiles( emptyClearProfiles() );
@@ -325,11 +338,22 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						{ __( 'Back to sections', 'melipayamak-otp' ) }
 					</button>
 
+					<nav
+						aria-label={ __(
+							'MeliPayamak OTP',
+							'melipayamak-otp'
+						) }
+						className="otp-app__breadcrumbs"
+					>
+						<ol>
+							<li>
+								{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
+							</li>
+							<li aria-current="page">{ activeTabLabel }</li>
+						</ol>
+					</nav>
 					<header className="otp-app__page-header">
-						<p className="otp-app__eyebrow">
-							{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
-						</p>
-						<h1>{ __( 'OTP settings', 'melipayamak-otp' ) }</h1>
+						<h1>{ activeTabLabel }</h1>
 						<p>
 							{ __(
 								'Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior.',
