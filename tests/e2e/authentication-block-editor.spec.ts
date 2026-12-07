@@ -127,21 +127,34 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	const blocks = await getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
+	for ( const title of [
+		'Form and registration',
+		'Logo and branding',
+		'Copyright and attribution',
+		'Colors',
+		'Layout and shape',
+		'Typography and spacing',
+	] ) {
+		console.log(
+			`Authentication inspector button DOM (${ title }):`,
+			JSON.stringify(
+				await page.getByRole( 'button', { name: title } ).evaluateAll(
+					( elements ) => elements.map( ( element ) => element.outerHTML )
+				),
+				null,
+				2
+			)
+		);
+	}
 	console.log(
-		'Authentication inspector panel DOM:',
+		'Authentication editor frame data-icon nodes:',
 		JSON.stringify(
-			await page.locator( '.components-panel__body' ).evaluateAll(
-				( elements ) => elements.map( ( element ) => element.outerHTML )
-			),
-			null,
-			2
-		)
-	);
-	console.log(
-		'Authentication inspector data-icon nodes:',
-		JSON.stringify(
-			await page.locator( '[data-icon]' ).evaluateAll(
-				( elements ) => elements.map( ( element ) => element.outerHTML )
+			await Promise.all(
+				page.frames().map( ( frame ) =>
+					frame.locator( '[data-icon]' ).evaluateAll(
+						( elements ) => elements.map( ( element ) => element.outerHTML )
+					)
+				)
 			),
 			null,
 			2
