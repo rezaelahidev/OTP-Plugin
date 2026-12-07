@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { AdminIcon } from './AdminIcon';
 
 type MediaSelectionItem = {
 	toJSON: () => { id?: number };
@@ -106,7 +105,6 @@ export function MediaPickerControl( {
 					onClick={ openMediaLibrary }
 					type="button"
 				>
-					<AdminIcon name="image" size={ 15 } />
 					{ attachmentId > 0
 						? __( 'Change image', 'melipayamak-otp' )
 						: __( 'Choose image', 'melipayamak-otp' ) }
@@ -117,7 +115,6 @@ export function MediaPickerControl( {
 						onClick={ () => onChange( 0 ) }
 						type="button"
 					>
-						<AdminIcon name="trash" size={ 15 } />
 						{ __( 'Remove image', 'melipayamak-otp' ) }
 					</button>
 				) }
