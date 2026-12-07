@@ -193,7 +193,6 @@
 	min-height: 46px;
 	align-items: center;
 	justify-content: center;
-	gap: 7px;
 	white-space: normal;
 }
 
@@ -349,10 +348,6 @@
 	-webkit-mask-position: center;
 	-webkit-mask-repeat: no-repeat;
 	-webkit-mask-size: contain;
-}
-
-#otp-plugin-admin-app .otp-app__card-title .otp-app__icon {
-	color: var(--otp-brand-600);
 }
 
 #otp-plugin-admin-app .otp-app__card-title h3 {
@@ -623,7 +618,6 @@
 	display: none;
 	align-items: center;
 	justify-content: center;
-	gap: 7px;
 }
 
 #otp-plugin-admin-app .otp-app__tab:focus-visible,
@@ -865,20 +859,8 @@
 	margin-block-start: 24px;
 }
 
-.components-modal__content .otp-app__modal-actions button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 7px;
-}
-
-#otp-plugin-admin-app .otp-app__credential-actions button,
-#otp-plugin-admin-app .otp-app__media-picker-actions button,
-#otp-plugin-admin-app .otp-app__field-actions button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 7px;
+ .components-modal__content .otp-app__modal-actions button {
+	min-height: 38px;
 }
 
 #otp-plugin-admin-app .otp-app__field-actions {
