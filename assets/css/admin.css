@@ -911,5 +911,7 @@
 #otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
 	border-color: #e4c4c4;
 	color: #9a3434;
+	min-height: 46px;
+	border-radius: 50px;
+	padding-inline: 28px;
 }
-
