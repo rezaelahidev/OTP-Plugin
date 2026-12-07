@@ -1188,7 +1188,6 @@ export function SectionPanels( {
 						</>
 					) }
 				</SettingsCard>
-				
 			</>
 		),
 		'login-register': (
@@ -1246,7 +1245,6 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				
 				<SettingsCard title={ __( 'Login path', 'melipayamak-otp' ) }>
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
@@ -1377,7 +1375,6 @@ export function SectionPanels( {
 						/>
 					</div>
 				</SettingsCard>
-				
 				<SettingsCard
 					title={ __( 'Custom fields', 'melipayamak-otp' ) }
 					wide
@@ -2223,7 +2220,6 @@ export function SectionPanels( {
 		),
 		advanced: (
 			<>
-				
 				<SettingsCard title={ __( 'Webhook', 'melipayamak-otp' ) }>
 					<ToggleControl
 						checked={ settings.advanced.webhook_enabled }
@@ -2253,7 +2249,6 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				
 			</>
 		),
 	};
@@ -2300,7 +2295,9 @@ export function SectionPanels( {
 							</button>
 						</div>
 					</div>
-					<div className="otp-app__panel-content">{ panels[ tab.id ] }</div>
+					<div className="otp-app__panel-content">
+						{ panels[ tab.id ] }
+					</div>
 				</section>
 			) ) }
 		</>

@@ -44,7 +44,7 @@ final class AdminPage {
 	public function add_menu_page(): void {
 		$icon_relative_path = 'assets/icons/tabler/device-mobile-message.svg';
 		$icon_path          = $this->plugin_directory . $icon_relative_path;
-		$menu_icon = 'dashicons-smartphone';
+		$menu_icon          = 'dashicons-smartphone';
 
 		if ( is_readable( $icon_path ) ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read the bundled SVG.

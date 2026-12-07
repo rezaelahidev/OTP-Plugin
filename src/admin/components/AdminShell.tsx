@@ -282,10 +282,15 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function resetActiveTab(): void {
-		const activeTab = TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId );
+		const activeTab = TAB_DEFINITIONS.find(
+			( tab ) => tab.id === activeTabId
+		);
+		const activeTabLabel =
+			activeTab?.label ??
+			__( 'Settings sections', 'melipayamak-otp' );
 		// eslint-disable-next-line no-alert -- Resetting a panel stages defaults and requires explicit confirmation.
 		const confirmed = window.confirm(
-			`${ activeTab?.label ?? __( 'Settings sections', 'melipayamak-otp' ) }: ${ __( 'Reset this tab', 'melipayamak-otp' ) }?`
+			`${ activeTabLabel }: ${ __( 'Reset this tab', 'melipayamak-otp' ) }?`
 		);
 		if ( ! confirmed ) {
 			return;
@@ -334,20 +339,21 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					</button>
 
 					<nav
-						aria-label={ __( 'Settings sections', 'melipayamak-otp' ) }
+						aria-label={ __(
+							'Settings sections',
+							'melipayamak-otp'
+						) }
 						className="otp-app__breadcrumbs"
 					>
 						<ol>
-							<li>{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }</li>
-							<li aria-current="page">
-								{ TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ?? __( 'Dashboard', 'melipayamak-otp' ) }
+							<li>
+								{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
 							</li>
+							<li aria-current="page">{ activeTabLabel }</li>
 						</ol>
 					</nav>
 					<header className="otp-app__page-header">
-						<h1>
-							{ TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ?? __( 'Dashboard', 'melipayamak-otp' ) }
-						</h1>
+						<h1>{ activeTabLabel }</h1>
 						<p>
 							{ __(
 								'Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior.',

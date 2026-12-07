@@ -228,7 +228,7 @@
 #otp-plugin-admin-app .otp-app__page-header,
 #otp-plugin-admin-app .otp-app__error-notice {
 	margin: 0 auto var(--otp-space-6);
-	max-width: 1120px;
+	max-width: 1240px;
 }
 
 #otp-plugin-admin-app .otp-app__page-header h1 {
@@ -241,7 +241,7 @@
 
 #otp-plugin-admin-app .otp-app__panel {
 	max-width: 1120px;
-	min-height: 360px;
+	min-height: 0;
 	margin: 0 auto var(--otp-space-5);
 	border-radius: var(--otp-radius-card);
 	padding: 0;
@@ -295,7 +295,7 @@
 #otp-plugin-admin-app .otp-app__panel-content {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
-	align-items: start;
+	align-items: stretch;
 	gap: var(--otp-space-5);
 }
 
@@ -336,6 +336,7 @@
 
 #otp-plugin-admin-app .otp-app__card-body {
 	display: grid;
+	align-content: start;
 	gap: var(--otp-space-3);
 }
 
@@ -750,34 +751,42 @@
 	mask-image: url(../icons/tabler/layout-dashboard.svg);
 	-webkit-mask-image: url(../icons/tabler/layout-dashboard.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--settings {
 	mask-image: url(../icons/tabler/settings.svg);
 	-webkit-mask-image: url(../icons/tabler/settings.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--users {
 	mask-image: url(../icons/tabler/users.svg);
 	-webkit-mask-image: url(../icons/tabler/users.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--shield-check {
 	mask-image: url(../icons/tabler/shield-check.svg);
 	-webkit-mask-image: url(../icons/tabler/shield-check.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--palette {
 	mask-image: url(../icons/tabler/palette.svg);
 	-webkit-mask-image: url(../icons/tabler/palette.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--shopping-bag {
 	mask-image: url(../icons/tabler/shopping-bag.svg);
 	-webkit-mask-image: url(../icons/tabler/shopping-bag.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--file-text {
 	mask-image: url(../icons/tabler/file-text.svg);
 	-webkit-mask-image: url(../icons/tabler/file-text.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--send {
 	mask-image: url(../icons/tabler/send.svg);
 	-webkit-mask-image: url(../icons/tabler/send.svg);
 }
+
 #otp-plugin-admin-app .otp-app__icon--adjustments-horizontal {
 	mask-image: url(../icons/tabler/adjustments-horizontal.svg);
 	-webkit-mask-image: url(../icons/tabler/adjustments-horizontal.svg);
