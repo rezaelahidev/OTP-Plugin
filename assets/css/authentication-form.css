@@ -398,75 +398,15 @@
 }
 
 
-/* SVGRepo Eva outline icons used by the Gutenberg inspector. */
-.components-panel__icon[data-icon],
-.components-button__icon[data-icon],
-.otp-auth-block__icon[data-icon] {
-	display: inline-block;
-	width: 18px;
-	height: 18px;
-	flex: 0 0 auto;
-	background-color: currentcolor;
-	mask-position: center;
-	mask-repeat: no-repeat;
-	mask-size: contain;
-	-webkit-mask-position: center;
-	-webkit-mask-repeat: no-repeat;
-	-webkit-mask-size: contain;
+/* Tabler outline icons are used only by the six Gutenberg inspector sections. */
+.components-panel__icon[data-icon] {
+	display: inline-block; width: 18px; height: 18px; flex: 0 0 auto;
+	background-color: currentcolor; mask-position: center; mask-repeat: no-repeat; mask-size: contain;
+	-webkit-mask-position: center; -webkit-mask-repeat: no-repeat; -webkit-mask-size: contain;
 }
-
-.components-panel__icon[data-icon="user-round"],
-.components-button__icon[data-icon="user-round"],
-.otp-auth-block__icon[data-icon="user-round"] {
-	mask-image: url(../icons/svgrepo/eva/people-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/people-outline.svg);
-}
-
-.components-panel__icon[data-icon="image"],
-.components-button__icon[data-icon="image"],
-.otp-auth-block__icon[data-icon="image"] {
-	mask-image: url(../icons/svgrepo/eva/image-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/image-outline.svg);
-}
-
-.components-panel__icon[data-icon="badge-check"],
-.components-button__icon[data-icon="badge-check"],
-.otp-auth-block__icon[data-icon="badge-check"] {
-	mask-image: url(../icons/svgrepo/eva/award-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/award-outline.svg);
-}
-
-.components-panel__icon[data-icon="palette"],
-.components-button__icon[data-icon="palette"],
-.otp-auth-block__icon[data-icon="palette"] {
-	mask-image: url(../icons/svgrepo/eva/color-palette-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/color-palette-outline.svg);
-}
-
-.components-panel__icon[data-icon="layout-dashboard"],
-.components-button__icon[data-icon="layout-dashboard"],
-.otp-auth-block__icon[data-icon="layout-dashboard"] {
-	mask-image: url(../icons/svgrepo/eva/grid-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/grid-outline.svg);
-}
-
-.components-panel__icon[data-icon="type"],
-.components-button__icon[data-icon="type"],
-.otp-auth-block__icon[data-icon="type"] {
-	mask-image: url(../icons/svgrepo/eva/text-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/text-outline.svg);
-}
-
-.components-panel__icon[data-icon="undo-2"],
-.components-button__icon[data-icon="undo-2"],
-.otp-auth-block__icon[data-icon="undo-2"] {
-	mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-}
-
-.components-panel__icon[data-icon="rotate-ccw"],
-.components-button__icon[data-icon="rotate-ccw"],
-.otp-auth-block__icon[data-icon="rotate-ccw"] {
-	mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-}
+.components-panel__icon[data-icon="user"] { mask-image: url(../icons/tabler/user.svg); -webkit-mask-image: url(../icons/tabler/user.svg); }
+.components-panel__icon[data-icon="photo"] { mask-image: url(../icons/tabler/photo.svg); -webkit-mask-image: url(../icons/tabler/photo.svg); }
+.components-panel__icon[data-icon="rosette-discount-check"] { mask-image: url(../icons/tabler/rosette-discount-check.svg); -webkit-mask-image: url(../icons/tabler/rosette-discount-check.svg); }
+.components-panel__icon[data-icon="palette"] { mask-image: url(../icons/tabler/palette.svg); -webkit-mask-image: url(../icons/tabler/palette.svg); }
+.components-panel__icon[data-icon="layout-dashboard"] { mask-image: url(../icons/tabler/layout-dashboard.svg); -webkit-mask-image: url(../icons/tabler/layout-dashboard.svg); }
+.components-panel__icon[data-icon="typography"] { mask-image: url(../icons/tabler/typography.svg); -webkit-mask-image: url(../icons/tabler/typography.svg); }
