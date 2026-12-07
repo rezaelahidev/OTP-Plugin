@@ -398,7 +398,7 @@
 }
 
 /* Tabler outline icons for the six Gutenberg inspector sections. */
-.components-panel__icon[data-icon] {
+.otp-auth-block__panel-icon[data-icon] {
 	display: inline-block;
 	width: 18px;
 	height: 18px;

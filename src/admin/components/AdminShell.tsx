@@ -285,10 +285,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		const activeTab = TAB_DEFINITIONS.find(
 			( tab ) => tab.id === activeTabId
 		);
-		const activeTabLabel = activeTab?.label ?? __(
-			'Settings sections',
-			'melipayamak-otp'
-		);
+		const activeTabLabel =
+			activeTab?.label ?? __( 'Settings sections', 'melipayamak-otp' );
 		// eslint-disable-next-line no-alert -- Resetting a panel stages defaults and requires explicit confirmation.
 		const confirmed = window.confirm(
 			`${ activeTabLabel }: ${ __(
@@ -343,10 +341,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					</button>
 
 					<nav
-						aria-label={ __(
-							'Settings sections',
-							'melipayamak-otp'
-						) }
+						aria-label={ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
 						className="otp-app__breadcrumbs"
 					>
 						<ol>

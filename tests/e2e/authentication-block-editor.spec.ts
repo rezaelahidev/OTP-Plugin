@@ -144,7 +144,7 @@ test( 'authentication block preview selects its own inspector and remains non-in
 		page.getByText( 'Form and registration', { exact: true } )
 	).toBeVisible();
 
-	const inspectorIcons = page.locator( '.components-panel__icon[data-icon]' );
+	const inspectorIcons = page.locator( '.otp-auth-block__panel-icon[data-icon]' );
 	await expect( inspectorIcons ).toHaveCount( 3 );
 	for ( const iconName of [ 'user', 'photo', 'file-text' ] ) {
 		await expect(

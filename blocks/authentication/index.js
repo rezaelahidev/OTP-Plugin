@@ -56,7 +56,7 @@
 	 */
 	function panelIcon( name ) {
 		return el( 'span', {
-			className: 'components-panel__icon',
+			className: 'otp-auth-block__panel-icon',
 			'data-icon': name,
 			'aria-hidden': true,
 		} );
