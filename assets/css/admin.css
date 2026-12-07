@@ -775,127 +775,16 @@
 }
 
 
-/* SVGRepo Eva outline assets are local masks so icons inherit currentColor. */
-
-#otp-plugin-admin-app .otp-app__icon--layout-dashboard {
-	mask-image: url(../icons/svgrepo/eva/home-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/home-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--settings {
-	mask-image: url(../icons/svgrepo/eva/settings-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/settings-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--users {
-	mask-image: url(../icons/svgrepo/eva/people-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/people-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--shield-check {
-	mask-image: url(../icons/svgrepo/eva/shield-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/shield-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--palette {
-	mask-image: url(../icons/svgrepo/eva/color-palette-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/color-palette-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--shopping-bag {
-	mask-image: url(../icons/svgrepo/eva/shopping-bag-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/shopping-bag-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--scroll-text {
-	mask-image: url(../icons/svgrepo/eva/file-text-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/file-text-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--send {
-	mask-image: url(../icons/svgrepo/eva/paper-plane-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/paper-plane-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--sliders-horizontal {
-	mask-image: url(../icons/svgrepo/eva/settings-2-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/settings-2-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--user-round {
-	mask-image: url(../icons/svgrepo/eva/people-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/people-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--image {
-	mask-image: url(../icons/svgrepo/eva/image-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/image-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--badge-check {
-	mask-image: url(../icons/svgrepo/eva/award-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/award-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--type {
-	mask-image: url(../icons/svgrepo/eva/text-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/text-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--save {
-	mask-image: url(../icons/svgrepo/eva/save-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/save-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--rotate-ccw {
-	mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--arrow-left {
-	mask-image: url(../icons/svgrepo/eva/arrow-back-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/arrow-back-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--arrow-right {
-	mask-image: url(../icons/svgrepo/eva/arrow-forward-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/arrow-forward-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--key-round {
-	mask-image: url(../icons/svgrepo/eva/lock-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/lock-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--phone {
-	mask-image: url(../icons/svgrepo/eva/phone-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/phone-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--undo-2 {
-	mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/refresh-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--plus {
-	mask-image: url(../icons/svgrepo/eva/plus-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/plus-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--trash {
-	mask-image: url(../icons/svgrepo/eva/trash-2-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/trash-2-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--arrow-up {
-	mask-image: url(../icons/svgrepo/eva/arrow-up-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/arrow-up-outline.svg);
-}
-
-#otp-plugin-admin-app .otp-app__icon--arrow-down {
-	mask-image: url(../icons/svgrepo/eva/arrow-down-outline.svg);
-	-webkit-mask-image: url(../icons/svgrepo/eva/arrow-down-outline.svg);
-}
+/* Tabler outline assets are bundled locally and used only in section navigation. */
+#otp-plugin-admin-app .otp-app__icon--home-2 { mask-image: url(../icons/tabler/home-2.svg); -webkit-mask-image: url(../icons/tabler/home-2.svg); }
+#otp-plugin-admin-app .otp-app__icon--settings { mask-image: url(../icons/tabler/settings.svg); -webkit-mask-image: url(../icons/tabler/settings.svg); }
+#otp-plugin-admin-app .otp-app__icon--users { mask-image: url(../icons/tabler/users.svg); -webkit-mask-image: url(../icons/tabler/users.svg); }
+#otp-plugin-admin-app .otp-app__icon--shield-check { mask-image: url(../icons/tabler/shield-check.svg); -webkit-mask-image: url(../icons/tabler/shield-check.svg); }
+#otp-plugin-admin-app .otp-app__icon--palette { mask-image: url(../icons/tabler/palette.svg); -webkit-mask-image: url(../icons/tabler/palette.svg); }
+#otp-plugin-admin-app .otp-app__icon--shopping-bag { mask-image: url(../icons/tabler/shopping-bag.svg); -webkit-mask-image: url(../icons/tabler/shopping-bag.svg); }
+#otp-plugin-admin-app .otp-app__icon--file-text { mask-image: url(../icons/tabler/file-text.svg); -webkit-mask-image: url(../icons/tabler/file-text.svg); }
+#otp-plugin-admin-app .otp-app__icon--send { mask-image: url(../icons/tabler/send.svg); -webkit-mask-image: url(../icons/tabler/send.svg); }
+#otp-plugin-admin-app .otp-app__icon--adjustments-horizontal { mask-image: url(../icons/tabler/adjustments-horizontal.svg); -webkit-mask-image: url(../icons/tabler/adjustments-horizontal.svg); }
 
 /* M15.3 — admin hierarchy, icon alignment, and responsive polish. */
 
@@ -905,25 +794,8 @@
 	opacity: 0.78;
 }
 
-#otp-plugin-admin-app .otp-app__save-button > .otp-app__icon,
-#otp-plugin-admin-app .otp-app__mobile-back > .otp-app__icon,
-#otp-plugin-admin-app .otp-app__panel-actions button > .otp-app__icon {
-	flex: 0 0 auto;
-}
-
 #otp-plugin-admin-app .otp-app__panel-title {
 	min-width: 0;
-}
-
-#otp-plugin-admin-app .otp-app__panel-title h2 {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
-#otp-plugin-admin-app .otp-app__panel-title h2 .otp-app__icon {
-	flex: 0 0 auto;
-	color: var(--otp-brand-600);
 }
 
 #otp-plugin-admin-app .otp-app__tab[aria-selected="true"] > .otp-app__icon {
