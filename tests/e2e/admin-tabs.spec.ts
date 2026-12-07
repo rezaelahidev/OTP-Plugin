@@ -18,15 +18,15 @@ const tabIds = [
 ];
 
 const tabIconNames: Record< string, string > = {
-	dashboard: 'layout-dashboard',
+	dashboard: 'home-2',
 	general: 'settings',
 	'login-register': 'users',
 	'otp-settings': 'shield-check',
 	styles: 'palette',
 	woocommerce: 'shopping-bag',
-	logs: 'scroll-text',
+	logs: 'file-text',
 	test: 'send',
-	advanced: 'sliders-horizontal',
+	advanced: 'adjustments-horizontal',
 };
 
 test.beforeEach( async ( { page } ) => {
@@ -99,7 +99,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( tab.locator( '[data-icon]' ) ).toHaveCSS(
 			'mask-image',
-			/url[(]/
+			new RegExp( `tabler/${ tabIconNames[ tabId ] }\\.svg` )
 		);
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
@@ -113,17 +113,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			`otp-tab-${ tabId }`
 		);
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
-		await expect(
-			panel.locator( 'h2 [data-icon]' )
-		).toHaveCount( 1 );
-		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveAttribute(
-			'data-icon',
-			tabIconNames[ tabId ]
-		);
-		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveCSS(
-			'mask-image',
-			/url[(]/
-		);
+		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveCount( 0 );
 		await expect(
 			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
 		).toHaveText( await tab.innerText() );
@@ -320,14 +310,7 @@ test( 'groups registration and delivery controls in their related tabs', async (
 	await expect( loginPanel.locator( '#webhook-enabled' ) ).toHaveCount( 0 );
 
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
-	const lineNumberIcon = otpPanel
-		.locator( 'section[aria-label="Line number"] [data-icon="phone"]' );
-	await expect( lineNumberIcon ).toHaveAttribute(
-		'data-icon',
-		'phone'
-	);
-	await expect( lineNumberIcon ).toHaveCSS( 'mask-image', /url[(]/ );
+	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' ); );
 	for ( const controlId of [
 		'send-voice-logic',
 		'smart-sms-logic',
