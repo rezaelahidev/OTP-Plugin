@@ -62,16 +62,16 @@ The editor uses server-side rendering for a preview of the same output used on t
 
 ## Inspector panel icon verification
 
-The six inspector sections use locally rendered Lucide-style SVG icons with a consistent 24×24 viewBox, stroke weight, and current-color inheritance. No icon package, remote asset, or runtime CDN request is added. The icon attribution and applicable ISC/MIT license notices are recorded in [Lucide icon attribution](../licenses/lucide-icons.md).
+The six inspector sections use locally bundled Tabler outline SVGs through current-color CSS masks. No icon package, remote asset, or runtime CDN request is added. The icon inventory and MIT license are recorded in [Tabler icon attribution](../licenses/tabler-icons.md).
 
 Visual verification checklist (WordPress block editor):
 
-- [ ] Form and registration uses the `user-round` icon.
-- [ ] Logo and branding uses the `image` icon.
-- [ ] Copyright and attribution uses the `badge-check` icon.
+- [ ] Form and registration uses the `user` icon.
+- [ ] Logo and branding uses the `photo` icon.
+- [ ] Copyright and attribution uses the `rosette-discount-check` icon.
 - [ ] Colors uses the `palette` icon.
 - [ ] Layout and shape uses the `layout-dashboard` icon.
-- [ ] Typography and spacing uses the `type` icon.
+- [ ] Typography and spacing uses the `typography` icon.
 - [ ] All icons inherit editor text color and are decorative to assistive technology.
 - [ ] Playwright verifies all six icons render in the real WordPress editor.
 - [ ] No icon assets are fetched remotely and the inspector has no missing-icon or JavaScript console errors.
