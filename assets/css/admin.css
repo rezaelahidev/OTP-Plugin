@@ -920,3 +920,42 @@
 		width: 100%;
 	}
 }
+
+
+/* Pattern-variable editor actions use Tabler icons as a functional exception. */
+#otp-plugin-admin-app .otp-app__pattern-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+#otp-plugin-admin-app .otp-app__pattern-action-icon {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	flex: 0 0 16px;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+}
+
+#otp-plugin-admin-app .otp-app__pattern-action-icon[data-icon="plus"] {
+	mask-image: url(../icons/tabler/plus.svg);
+	-webkit-mask-image: url(../icons/tabler/plus.svg);
+}
+
+#otp-plugin-admin-app .otp-app__pattern-action-icon[data-icon="arrow-up"] {
+	mask-image: url(../icons/tabler/arrow-up.svg);
+	-webkit-mask-image: url(../icons/tabler/arrow-up.svg);
+}
+
+#otp-plugin-admin-app .otp-app__pattern-action-icon[data-icon="arrow-down"] {
+	mask-image: url(../icons/tabler/arrow-down.svg);
+	-webkit-mask-image: url(../icons/tabler/arrow-down.svg);
+}
+
+#otp-plugin-admin-app .otp-app__pattern-action-icon[data-icon="trash"] {
+	mask-image: url(../icons/tabler/trash.svg);
+	-webkit-mask-image: url(../icons/tabler/trash.svg);
+}
