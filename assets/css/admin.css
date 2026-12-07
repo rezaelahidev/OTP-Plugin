@@ -187,11 +187,7 @@
 	color: var(--otp-sidebar-text);
 }
 
-#otp-plugin-admin-app .otp-app__save-button {
-	width: 100%;
-	min-height: 42px;
-	white-space: normal;
-}
+
 
 #otp-plugin-admin-app .otp-app__save-status,
 #otp-plugin-admin-app .otp-app__save-error {
@@ -292,6 +288,16 @@
 	gap: var(--otp-space-4);
 }
 
+#otp-plugin-admin-app .otp-app__card {
+	min-width: 0;
+	margin: 0;
+	border: 1px solid var(--otp-neutral-200);
+	border-radius: var(--otp-radius-card);
+	padding: var(--otp-space-5);
+	background: var(--otp-neutral-0);
+	box-shadow: var(--otp-shadow-card);
+}
+
 #otp-plugin-admin-app .otp-app__panel-content {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -312,15 +318,7 @@
 	grid-column: 1 / -1;
 }
 
-#otp-plugin-admin-app .otp-app__card {
-	min-width: 0;
-	margin: 0;
-	border: 1px solid var(--otp-neutral-200);
-	border-radius: var(--otp-radius-card);
-	padding: var(--otp-space-5);
-	background: var(--otp-neutral-0);
-	box-shadow: var(--otp-shadow-card);
-}
+
 
 #otp-plugin-admin-app .otp-app__card-header {
 	margin-block-end: var(--otp-space-4);
@@ -340,9 +338,7 @@
 	gap: var(--otp-space-3);
 }
 
-#otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
-	margin-block-end: 0;
-}
+
 
 #otp-plugin-admin-app .otp-app__field-grid {
 	display: grid;
@@ -353,6 +349,10 @@
 #otp-plugin-admin-app .otp-app__field {
 	min-width: 0;
 	margin-block-end: var(--otp-space-4);
+}
+
+#otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
+	margin-block-end: 0;
 }
 
 #otp-plugin-admin-app .otp-app__field-label,
@@ -825,6 +825,26 @@
 	padding-inline: 28px;
 }
 
+#otp-plugin-admin-app .button:not(.button-primary) {
+	min-height: 40px;
+	border-color: #eaeff5;
+	border-radius: 3px;
+	padding-inline: 15px;
+	background: #fff;
+	color: #474b53;
+}
+
+#otp-plugin-admin-app .button:not(.button-primary):hover {
+	border-color: #d1dce8;
+	background: #f7f9fc;
+}
+
+#otp-plugin-admin-app .button:focus-visible {
+	outline: 2px solid #1d5d34;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
 #otp-plugin-admin-app .otp-app__panel-actions .button {
 	min-height: 40px;
 	border-radius: 3px;
@@ -859,31 +879,24 @@
 	color: #fff;
 }
 
-#otp-plugin-admin-app .button:not(.button-primary) {
-	min-height: 40px;
-	border-color: #eaeff5;
-	border-radius: 3px;
-	padding-inline: 15px;
-	background: #fff;
-	color: #474b53;
-}
 
-#otp-plugin-admin-app .button:not(.button-primary):hover {
-	border-color: #d1dce8;
-	background: #f7f9fc;
-}
+
+
 
 @media (max-width: 1024px) {
+
 	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
 		grid-column: 1 / -1;
 	}
 }
 
 @media (max-width: 782px) {
+
 	#otp-plugin-admin-app .otp-app__panel-content {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--otp-space-4);
 	}
+
 	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card,
 	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
 		grid-column: 1 / -1;
@@ -910,8 +923,4 @@
 	color: #9a3434;
 }
 
-#otp-plugin-admin-app .button:focus-visible {
-	outline: 2px solid #1d5d34;
-	outline-offset: 2px;
-	box-shadow: none;
-}
+
