@@ -127,30 +127,27 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	const blocks = await getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
-	for ( const title of [
-		'Form and registration',
-		'Logo and branding',
-		'Copyright and attribution',
-		'Colors',
-		'Layout and shape',
-		'Typography and spacing',
-	] ) {
-		console.log(
-			`Authentication inspector title DOM (${ title }):`,
-			JSON.stringify(
-				await page.getByText( title, { exact: true } ).evaluateAll(
-					( elements ) =>
-						elements.map( ( element ) => ( {
-							element: element.outerHTML,
-							parent: element.parentElement?.outerHTML,
-							grandparent: element.parentElement?.parentElement?.outerHTML,
-						} ) )
-				),
-				null,
-				2
-			)
-		);
-	}
+	console.log(
+		'Authentication editor frame DOM summary:',
+		JSON.stringify(
+			await Promise.all(
+				page.frames().map( async ( frame ) => ( {
+					url: frame.url(),
+					bodyText: (
+						await frame.locator( 'body' ).innerText().catch( () => '' )
+					).slice( 0, 2500 ),
+					panelNodes: await frame.locator(
+						'[class*="panel"], [data-icon]'
+					).evaluateAll(
+						( elements ) =>
+							elements.slice( 0, 30 ).map( ( element ) => element.outerHTML )
+					),
+				} ) )
+			),
+			null,
+			2
+		)
+	);
 	console.log(
 		'Authentication editor frame data-icon nodes:',
 		JSON.stringify(
