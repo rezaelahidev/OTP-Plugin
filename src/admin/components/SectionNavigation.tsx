@@ -126,7 +126,6 @@ export function SectionNavigation( {
 					onClick={ onSave }
 					type="button"
 				>
-					<AdminIcon name="save" size={ 16 } />
 					{ saveButtonLabel }
 				</button>
 				<p
