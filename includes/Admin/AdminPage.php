@@ -42,7 +42,7 @@ final class AdminPage {
 	 * Adds the plugin page to the WordPress administration menu.
 	 */
 	public function add_menu_page(): void {
-		$icon_relative_path = 'assets/icons/tabler/device-mobile-message.svg';
+		$icon_relative_path = 'assets/img/logo.svg';
 		$icon_path          = $this->plugin_directory . $icon_relative_path;
 		$menu_icon          = 'dashicons-smartphone';
 
@@ -50,6 +50,8 @@ final class AdminPage {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Read the bundled SVG.
 			$icon_svg = file_get_contents( $icon_path );
 			if ( false !== $icon_svg ) {
+				// Match WordPress' standard 20px admin-menu icon dimensions.
+				$icon_svg = str_replace( array( 'width="49"', 'height="55"' ), array( 'width="20"', 'height="20"' ), $icon_svg );
 				$menu_icon = 'data:image/svg+xml;base64,' . base64_encode( $icon_svg );
 			}
 		}
