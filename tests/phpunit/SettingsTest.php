@@ -294,9 +294,8 @@ final class SettingsTest extends TestCase {
 		);
 
 		$public_settings = Settings::defaults();
-		$public_settings['credentials']['auth_model'] = 'legacy_webservice';
 		$public_result = $settings->save_settings( new WP_REST_Request( $public_settings ) );
-		$this->assertSame( 'legacy_webservice', $public_result['credentials']['auth_model'] );
+		$this->assertSame( 'unconfigured', $public_result['credentials']['auth_model'] );
 
 		$GLOBALS['otp_test_environment_type'] = 'local';
 		$local_result = $settings->save_settings( new WP_REST_Request( $submitted ) );
