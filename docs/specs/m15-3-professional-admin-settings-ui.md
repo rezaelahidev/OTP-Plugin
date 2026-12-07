@@ -7,11 +7,11 @@
 - Status: approved for implementation
 - Baseline: `main` after M15.2 / PR #57
 - Design source: [MeliPayamak UI Kit](https://github.com/rezaelahidev/melipayamak-ui-kit)
-- Icon source: [SVGRepo — Eva UI Icons Outlined](https://www.svgrepo.com/collection/eva-ui-icons-outlined/), MIT license; original author assets are bundled locally and documented in `docs/licenses/svgrepo-eva-icons.md`
+- Icon source: [Tabler Icons — Tabler Icons Outlined](https://www.Tabler Icons.com/collection/eva-ui-icons-outlined/), MIT license; original author assets are bundled locally and documented in `docs/licenses/Tabler Icons-eva-icons.md`
 
 ## Goal
 
-Redesign every WordPress admin settings content panel with a modern, responsive card layout; correct the settings information architecture by relocating fields to the tabs that match their administrator task; and use SVGRepo-sourced icons consistently in the admin and Gutenberg inspector. Preserve the sidebar tablist/content-panel architecture, all persisted setting contracts, and WordPress-native interaction semantics.
+Redesign every WordPress admin settings content panel with a modern, responsive card layout; correct the settings information architecture by relocating fields to the tabs that match their administrator task; and use Tabler Icons-sourced icons consistently in the admin and Gutenberg inspector. Preserve the sidebar tablist/content-panel architecture, all persisted setting contracts, and WordPress-native interaction semantics.
 
 ## Verified baseline
 
@@ -68,8 +68,8 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 2. Add a consistent page breadcrumb/context line and stronger page/panel heading hierarchy; retain localized text and correct document direction.
 3. Improve panel descriptions, card grouping, whitespace, field layout, and action hierarchy using existing UI Kit tokens and WordPress conventions.
 4. Redesign each settings tab as a responsive content grid of modern cards with consistent header/body hierarchy, whitespace, descriptions, field groupings, and action placement. Complex editors span the full content width; simpler groups use a two-column desktop layout and collapse to one column at tablet/mobile widths.
-5. Use SVGRepo Eva outline assets for all nine admin tab icons, settings-card/action icons, and all six Gutenberg `PanelBody` icons. Bundle original SVG files locally and render them with `currentColor`-aware masks; do not use hand-drawn substitute paths, Lucide icons, remote SVG/CDN requests, or new runtime dependencies.
-6. Keep a provenance/licence record in `docs/licenses/svgrepo-eva-icons.md`, including the SVGRepo collection reference, original author/source, exact bundled asset list, and MIT licence text. Do not use any asset whose source/licence cannot be verified.
+5. Use Tabler Icons Eva outline assets for all nine admin tab icons, settings-card/action icons, and all six Gutenberg `PanelBody` icons. Bundle original SVG files locally and render them with `currentColor`-aware masks; do not use hand-drawn substitute paths, Tabler Icons icons, remote SVG/CDN requests, or new runtime dependencies.
+6. Keep a provenance/licence record in `docs/licenses/Tabler Icons-eva-icons.md`, including the Tabler Icons collection reference, original author/source, exact bundled asset list, and MIT licence text. Do not use any asset whose source/licence cannot be verified.
 7. Make Reset This Tab and Reset All visually distinct. Reset All must retain explicit confirmation. Both remain staged until Save; do not alter credential-clear staging or persistence semantics.
 8. Present success, pending, warning, and error feedback with appropriate accessible status/alert semantics. Do not change the save lifecycle or provider test action.
 9. Preserve WordPress-native keyboard operation, tab/panel ARIA relationships, visible focus, screen-reader announcements, translations, RTL/LTR, and reduced-motion behavior.
@@ -77,7 +77,7 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 
 ## Icon map
 
-| Surface | SVGRepo Eva outline asset |
+| Surface | Tabler Icons Eva outline asset |
 |---|---|
 | Dashboard | `home-outline.svg` |
 | General | `settings-outline.svg` |
