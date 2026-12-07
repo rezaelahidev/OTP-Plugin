@@ -249,7 +249,7 @@
 #otp-plugin-admin-app .otp-app__panel-heading {
 	display: flex;
 	align-items: flex-start;
-	justify-content: space-between;
+	justify-content: flex-end;
 	gap: var(--otp-space-4);
 	margin-block-end: var(--otp-space-5);
 }
