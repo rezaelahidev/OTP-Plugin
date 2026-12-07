@@ -1836,3 +1836,23 @@ msgstr ""
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr ""
+
+#: build/index.js:1
+msgid "Legacy Password"
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank to keep the saved Legacy Password."
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank to keep the saved Console REST Auth Token."
+msgstr ""
+
+#: build/index.js:1
+msgid "Legacy WebService credentials are used by the current OTP delivery adapter. The Console REST Auth Token is stored separately for Console REST integrations. Saved values are never returned to the browser, and no connection is attempted here."
+msgstr ""
+
+#: build/index.js:1
+msgid "Configure both Legacy WebService credentials to activate this provider configuration. The Console REST Auth Token is stored separately and is not used by this adapter."
+msgstr ""
