@@ -398,7 +398,8 @@
 }
 
 
-/* Tabler outline icons are used only by the six Gutenberg inspector sections. */
+/* Tabler outline icons are used only by the six Gutenberg
+ * inspector sections. */
 .components-panel__icon[data-icon] {
 	display: inline-block;
 	width: 18px;
@@ -412,26 +413,32 @@
 	-webkit-mask-repeat: no-repeat;
 	-webkit-mask-size: contain;
 }
+
 .components-panel__icon[data-icon="user"] {
 	mask-image: url(../icons/tabler/user.svg);
 	-webkit-mask-image: url(../icons/tabler/user.svg);
 }
+
 .components-panel__icon[data-icon="photo"] {
 	mask-image: url(../icons/tabler/photo.svg);
 	-webkit-mask-image: url(../icons/tabler/photo.svg);
 }
+
 .components-panel__icon[data-icon="rosette-discount-check"] {
 	mask-image: url(../icons/tabler/rosette-discount-check.svg);
 	-webkit-mask-image: url(../icons/tabler/rosette-discount-check.svg);
 }
+
 .components-panel__icon[data-icon="palette"] {
 	mask-image: url(../icons/tabler/palette.svg);
 	-webkit-mask-image: url(../icons/tabler/palette.svg);
 }
+
 .components-panel__icon[data-icon="layout-dashboard"] {
 	mask-image: url(../icons/tabler/layout-dashboard.svg);
 	-webkit-mask-image: url(../icons/tabler/layout-dashboard.svg);
 }
+
 .components-panel__icon[data-icon="typography"] {
 	mask-image: url(../icons/tabler/typography.svg);
 	-webkit-mask-image: url(../icons/tabler/typography.svg);
