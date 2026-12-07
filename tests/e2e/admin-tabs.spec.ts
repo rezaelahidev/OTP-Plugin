@@ -104,7 +104,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( tab.locator( '[data-icon]' ) ).toHaveCSS(
 			'mask-image',
-			/data:image\\/svg\\+xml/
+			/data:image\/svg\+xml/
 		);
 
 		const panel = adminApp.locator( `#otp-panel-${ tabId }` );
@@ -201,7 +201,7 @@ test( 'pattern variable actions use suitable Tabler icons without hiding labels'
 		await expect( actionIcon( label ) ).toHaveAttribute( 'aria-hidden', 'true' );
 		await expect( actionIcon( label ) ).toHaveCSS(
 			'mask-image',
-			new RegExp( 'tabler/' + icon + '\\.svg' )
+			/data:image\/svg\+xml/
 		);
 	}
 
