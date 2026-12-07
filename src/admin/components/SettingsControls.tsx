@@ -265,14 +265,21 @@ export function ToggleControl( {
 export function SettingsCard( {
 	title,
 	children,
+	wide = false,
 }: {
 	title: string;
 	children: ReactNode;
+	wide?: boolean;
 } ) {
 	return (
-		<section className="otp-app__card" aria-label={ title }>
-			<h3>{ title }</h3>
-			{ children }
+		<section
+			aria-label={ title }
+			className={ `otp-app__card ${ wide ? 'otp-app__card--wide' : '' }` }
+		>
+			<header className="otp-app__card-header">
+				<h3 className="otp-app__card-title">{ title }</h3>
+			</header>
+			<div className="otp-app__card-body">{ children }</div>
 		</section>
 	);
 }

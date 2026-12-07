@@ -782,6 +782,7 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
+					wide
 				>
 					{ settings.credentials.auth_model !==
 						'legacy_webservice' && (
@@ -1187,34 +1188,7 @@ export function SectionPanels( {
 						</>
 					) }
 				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Message routing options', 'melipayamak-otp' ) }
-				>
-					<ToggleControl
-						checked={ settings.general.send_voice_logic }
-						description={ __(
-							'Stored for future configuration only; it does not send voice messages.',
-							'melipayamak-otp'
-						) }
-						id="send-voice-logic"
-						label={ __( 'SendVoiceLogic', 'melipayamak-otp' ) }
-						onChange={ ( checked ) =>
-							updateGeneral( { send_voice_logic: checked } )
-						}
-					/>
-					<ToggleControl
-						checked={ settings.general.smart_sms_logic }
-						description={ __(
-							'Stored for future configuration only; provider behavior is not active.',
-							'melipayamak-otp'
-						) }
-						id="smart-sms-logic"
-						label={ __( 'SmartSMSLogic', 'melipayamak-otp' ) }
-						onChange={ ( checked ) =>
-							updateGeneral( { smart_sms_logic: checked } )
-						}
-					/>
-				</SettingsCard>
+				
 			</>
 		),
 		'login-register': (
@@ -1272,16 +1246,7 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }>
-					<TextControl
-						id="login-line-number"
-						label={ __( 'Line number', 'melipayamak-otp' ) }
-						value={ settings.login_register.line_number }
-						onChange={ ( lineNumber ) =>
-							updateLogin( { line_number: lineNumber } )
-						}
-					/>
-				</SettingsCard>
+				
 				<SettingsCard title={ __( 'Login path', 'melipayamak-otp' ) }>
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
@@ -1412,41 +1377,303 @@ export function SectionPanels( {
 						/>
 					</div>
 				</SettingsCard>
+				
 				<SettingsCard
-					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
+					title={ __( 'Custom fields', 'melipayamak-otp' ) }
+					wide
 				>
-					<ToggleControl
-						checked={
-							settings.login_register.fallback_bale_enabled
-						}
-						description={ __(
-							'Stored only. No Bale Bot connection or message is activated.',
+					<p className="otp-app__field-description">
+						{ __(
+							'Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.',
 							'melipayamak-otp'
 						) }
-						id="fallback-bale"
-						label={ __( 'Bale Bot fallback', 'melipayamak-otp' ) }
-						onChange={ ( fallbackBaleEnabled ) =>
-							updateLogin( {
-								fallback_bale_enabled: fallbackBaleEnabled,
+					</p>
+					{ settings.advanced.custom_fields.map( ( field, index ) => (
+						<fieldset className="otp-app__repeatable" key={ index }>
+							<legend>
+								{ __( 'Custom field', 'melipayamak-otp' ) }{ ' ' }
+								{ index + 1 }
+							</legend>
+							<div className="otp-app__field-grid">
+								<TextControl
+									error={ getFieldError(
+										fieldErrors,
+										`advanced.custom_fields.${ index }.label`
+									) }
+									id={ `custom-field-${ index }-label` }
+									label={ __( 'Label', 'melipayamak-otp' ) }
+									value={ field.label }
+									onChange={ ( label ) =>
+										updateCustomField( index, { label } )
+									}
+								/>
+								<TextControl
+									error={ getFieldError(
+										fieldErrors,
+										`advanced.custom_fields.${ index }.key`
+									) }
+									id={ `custom-field-${ index }-key` }
+									label={ __(
+										'Machine key',
+										'melipayamak-otp'
+									) }
+									value={ field.key }
+									onChange={ ( key ) =>
+										updateCustomField( index, { key } )
+									}
+								/>
+								<SelectControl
+									id={ `custom-field-${ index }-type` }
+									label={ __(
+										'Field type',
+										'melipayamak-otp'
+									) }
+									options={ [
+										{
+											value: 'text',
+											label: __(
+												'Text',
+												'melipayamak-otp'
+											),
+										},
+										{
+											value: 'email',
+											label: __(
+												'Email',
+												'melipayamak-otp'
+											),
+										},
+										{
+											value: 'phone',
+											label: __(
+												'Phone',
+												'melipayamak-otp'
+											),
+										},
+										{
+											value: 'select',
+											label: __(
+												'Select',
+												'melipayamak-otp'
+											),
+										},
+										{
+											value: 'checkbox',
+											label: __(
+												'Checkbox',
+												'melipayamak-otp'
+											),
+										},
+									] }
+									value={ field.type }
+									onChange={ ( type ) =>
+										updateCustomField( index, {
+											type: type as typeof field.type,
+										} )
+									}
+								/>
+							</div>
+							<ToggleControl
+								checked={ field.required }
+								id={ `custom-field-${ index }-required` }
+								label={ __(
+									'Required field',
+									'melipayamak-otp'
+								) }
+								onChange={ ( required ) =>
+									updateCustomField( index, { required } )
+								}
+							/>
+							{ field.type === 'select' && (
+								<div className="otp-app__choice-list">
+									<h4>
+										{ __(
+											'Select choices',
+											'melipayamak-otp'
+										) }
+									</h4>
+									{ field.options.map(
+										( choice, choiceIndex ) => (
+											<div
+												className="otp-app__choice-row"
+												key={ choiceIndex }
+											>
+												<TextControl
+													id={ `custom-field-${ index }-choice-${ choiceIndex }` }
+													label={ __(
+														'Choice',
+														'melipayamak-otp'
+													) }
+													value={ choice }
+													onChange={ ( value ) => {
+														const options = [
+															...field.options,
+														];
+														options[ choiceIndex ] =
+															value;
+														updateCustomField(
+															index,
+															{
+																options,
+															}
+														);
+													} }
+												/>
+												<button
+													className="button"
+													onClick={ () =>
+														updateCustomField(
+															index,
+															{
+																options:
+																	field.options.filter(
+																		(
+																			_,
+																			itemIndex
+																		) =>
+																			itemIndex !==
+																			choiceIndex
+																	),
+															}
+														)
+													}
+													type="button"
+												>
+													{ __(
+														'Remove choice',
+														'melipayamak-otp'
+													) }
+												</button>
+											</div>
+										)
+									) }
+									{ fieldErrors[
+										`advanced.custom_fields.${ index }.options`
+									] && (
+										<p
+											className="otp-app__field-error"
+											role="alert"
+										>
+											{
+												fieldErrors[
+													`advanced.custom_fields.${ index }.options`
+												]
+											}
+										</p>
+									) }
+									<button
+										className="button"
+										disabled={ field.options.length >= 50 }
+										onClick={ () =>
+											updateCustomField( index, {
+												options: [
+													...field.options,
+													'',
+												],
+											} )
+										}
+										type="button"
+									>
+										{ __(
+											'Add choice',
+											'melipayamak-otp'
+										) }
+									</button>
+								</div>
+							) }
+							<button
+								className="button"
+								onClick={ () =>
+									updateAdvanced( {
+										custom_fields:
+											settings.advanced.custom_fields.filter(
+												( _, itemIndex ) =>
+													itemIndex !== index
+											),
+									} )
+								}
+								type="button"
+							>
+								{ __( 'Remove field', 'melipayamak-otp' ) }
+							</button>
+						</fieldset>
+					) ) }
+					<button
+						className="button"
+						disabled={
+							settings.advanced.custom_fields.length >= 20
+						}
+						onClick={ () =>
+							updateAdvanced( {
+								custom_fields: [
+									...settings.advanced.custom_fields,
+									{
+										label: '',
+										key: '',
+										type: 'text',
+										required: false,
+										options: [],
+									},
+								],
+							} )
+						}
+						type="button"
+					>
+						{ __( 'Add custom field', 'melipayamak-otp' ) }
+					</button>
+					{ fieldErrors[ 'advanced.custom_fields' ] && (
+						<p className="otp-app__field-error" role="alert">
+							{ fieldErrors[ 'advanced.custom_fields' ] }
+						</p>
+					) }
+				</SettingsCard>
+				<SettingsCard
+					title={ __( 'After-login destination', 'melipayamak-otp' ) }
+				>
+					<SelectControl
+						description={ __(
+							'Only local page choices supplied by WordPress are listed. No external page destinations are accepted.',
+							'melipayamak-otp'
+						) }
+						id="redirect-page-id"
+						label={ __( 'Redirect page', 'melipayamak-otp' ) }
+						options={ [
+							...( settings.advanced.redirect_page_id &&
+							! selectedPageIsAvailable
+								? [
+										{
+											value: '',
+											label: __(
+												'Saved page is not in the local page list.',
+												'melipayamak-otp'
+											),
+										},
+								  ]
+								: [] ),
+							{
+								value: '0',
+								label: __(
+									'No destination',
+									'melipayamak-otp'
+								),
+							},
+							...pageOptions,
+						] }
+						value={ selectedPage }
+						onChange={ ( redirectPageId ) =>
+							updateAdvanced( {
+								redirect_page_id: Number( redirectPageId ),
 							} )
 						}
 					/>
-					<ToggleControl
-						checked={
-							settings.login_register.fallback_voice_enabled
-						}
-						description={ __(
-							'Stored only. Voice delivery is not activated.',
-							'melipayamak-otp'
-						) }
-						id="fallback-voice"
-						label={ __( 'Voice OTP fallback', 'melipayamak-otp' ) }
-						onChange={ ( fallbackVoiceEnabled ) =>
-							updateLogin( {
-								fallback_voice_enabled: fallbackVoiceEnabled,
-							} )
-						}
-					/>
+					{ pageOptions.length === 0 && (
+						<p className="otp-app__field-description" role="status">
+							{ __(
+								'Local page choices are unavailable until the server supplies page options.',
+								'melipayamak-otp'
+							) }
+						</p>
+					) }
 				</SettingsCard>
 			</>
 		),
@@ -1521,6 +1748,80 @@ export function SectionPanels( {
 						updateOtp( { smart_backup_lines: lines } );
 					} }
 				/>
+				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }>
+					<TextControl
+						id="login-line-number"
+						label={ __( 'Line number', 'melipayamak-otp' ) }
+						value={ settings.login_register.line_number }
+						onChange={ ( lineNumber ) =>
+							updateLogin( { line_number: lineNumber } )
+						}
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __( 'Message routing options', 'melipayamak-otp' ) }
+				>
+					<ToggleControl
+						checked={ settings.general.send_voice_logic }
+						description={ __(
+							'Stored for future configuration only; it does not send voice messages.',
+							'melipayamak-otp'
+						) }
+						id="send-voice-logic"
+						label={ __( 'SendVoiceLogic', 'melipayamak-otp' ) }
+						onChange={ ( checked ) =>
+							updateGeneral( { send_voice_logic: checked } )
+						}
+					/>
+					<ToggleControl
+						checked={ settings.general.smart_sms_logic }
+						description={ __(
+							'Stored for future configuration only; provider behavior is not active.',
+							'melipayamak-otp'
+						) }
+						id="smart-sms-logic"
+						label={ __( 'SmartSMSLogic', 'melipayamak-otp' ) }
+						onChange={ ( checked ) =>
+							updateGeneral( { smart_sms_logic: checked } )
+						}
+					/>
+				</SettingsCard>
+				<SettingsCard
+					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
+				>
+					<ToggleControl
+						checked={
+							settings.login_register.fallback_bale_enabled
+						}
+						description={ __(
+							'Stored only. No Bale Bot connection or message is activated.',
+							'melipayamak-otp'
+						) }
+						id="fallback-bale"
+						label={ __( 'Bale Bot fallback', 'melipayamak-otp' ) }
+						onChange={ ( fallbackBaleEnabled ) =>
+							updateLogin( {
+								fallback_bale_enabled: fallbackBaleEnabled,
+							} )
+						}
+					/>
+					<ToggleControl
+						checked={
+							settings.login_register.fallback_voice_enabled
+						}
+						description={ __(
+							'Stored only. Voice delivery is not activated.',
+							'melipayamak-otp'
+						) }
+						id="fallback-voice"
+						label={ __( 'Voice OTP fallback', 'melipayamak-otp' ) }
+						onChange={ ( fallbackVoiceEnabled ) =>
+							updateLogin( {
+								fallback_voice_enabled: fallbackVoiceEnabled,
+							} )
+						}
+					/>
+				</SettingsCard>
 			</>
 		),
 		styles: (
@@ -1922,254 +2223,7 @@ export function SectionPanels( {
 		),
 		advanced: (
 			<>
-				<SettingsCard
-					title={ __( 'Custom fields', 'melipayamak-otp' ) }
-				>
-					<p className="otp-app__field-description">
-						{ __(
-							'Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.',
-							'melipayamak-otp'
-						) }
-					</p>
-					{ settings.advanced.custom_fields.map( ( field, index ) => (
-						<fieldset className="otp-app__repeatable" key={ index }>
-							<legend>
-								{ __( 'Custom field', 'melipayamak-otp' ) }{ ' ' }
-								{ index + 1 }
-							</legend>
-							<div className="otp-app__field-grid">
-								<TextControl
-									error={ getFieldError(
-										fieldErrors,
-										`advanced.custom_fields.${ index }.label`
-									) }
-									id={ `custom-field-${ index }-label` }
-									label={ __( 'Label', 'melipayamak-otp' ) }
-									value={ field.label }
-									onChange={ ( label ) =>
-										updateCustomField( index, { label } )
-									}
-								/>
-								<TextControl
-									error={ getFieldError(
-										fieldErrors,
-										`advanced.custom_fields.${ index }.key`
-									) }
-									id={ `custom-field-${ index }-key` }
-									label={ __(
-										'Machine key',
-										'melipayamak-otp'
-									) }
-									value={ field.key }
-									onChange={ ( key ) =>
-										updateCustomField( index, { key } )
-									}
-								/>
-								<SelectControl
-									id={ `custom-field-${ index }-type` }
-									label={ __(
-										'Field type',
-										'melipayamak-otp'
-									) }
-									options={ [
-										{
-											value: 'text',
-											label: __(
-												'Text',
-												'melipayamak-otp'
-											),
-										},
-										{
-											value: 'email',
-											label: __(
-												'Email',
-												'melipayamak-otp'
-											),
-										},
-										{
-											value: 'phone',
-											label: __(
-												'Phone',
-												'melipayamak-otp'
-											),
-										},
-										{
-											value: 'select',
-											label: __(
-												'Select',
-												'melipayamak-otp'
-											),
-										},
-										{
-											value: 'checkbox',
-											label: __(
-												'Checkbox',
-												'melipayamak-otp'
-											),
-										},
-									] }
-									value={ field.type }
-									onChange={ ( type ) =>
-										updateCustomField( index, {
-											type: type as typeof field.type,
-										} )
-									}
-								/>
-							</div>
-							<ToggleControl
-								checked={ field.required }
-								id={ `custom-field-${ index }-required` }
-								label={ __(
-									'Required field',
-									'melipayamak-otp'
-								) }
-								onChange={ ( required ) =>
-									updateCustomField( index, { required } )
-								}
-							/>
-							{ field.type === 'select' && (
-								<div className="otp-app__choice-list">
-									<h4>
-										{ __(
-											'Select choices',
-											'melipayamak-otp'
-										) }
-									</h4>
-									{ field.options.map(
-										( choice, choiceIndex ) => (
-											<div
-												className="otp-app__choice-row"
-												key={ choiceIndex }
-											>
-												<TextControl
-													id={ `custom-field-${ index }-choice-${ choiceIndex }` }
-													label={ __(
-														'Choice',
-														'melipayamak-otp'
-													) }
-													value={ choice }
-													onChange={ ( value ) => {
-														const options = [
-															...field.options,
-														];
-														options[ choiceIndex ] =
-															value;
-														updateCustomField(
-															index,
-															{
-																options,
-															}
-														);
-													} }
-												/>
-												<button
-													className="button"
-													onClick={ () =>
-														updateCustomField(
-															index,
-															{
-																options:
-																	field.options.filter(
-																		(
-																			_,
-																			itemIndex
-																		) =>
-																			itemIndex !==
-																			choiceIndex
-																	),
-															}
-														)
-													}
-													type="button"
-												>
-													{ __(
-														'Remove choice',
-														'melipayamak-otp'
-													) }
-												</button>
-											</div>
-										)
-									) }
-									{ fieldErrors[
-										`advanced.custom_fields.${ index }.options`
-									] && (
-										<p
-											className="otp-app__field-error"
-											role="alert"
-										>
-											{
-												fieldErrors[
-													`advanced.custom_fields.${ index }.options`
-												]
-											}
-										</p>
-									) }
-									<button
-										className="button"
-										disabled={ field.options.length >= 50 }
-										onClick={ () =>
-											updateCustomField( index, {
-												options: [
-													...field.options,
-													'',
-												],
-											} )
-										}
-										type="button"
-									>
-										{ __(
-											'Add choice',
-											'melipayamak-otp'
-										) }
-									</button>
-								</div>
-							) }
-							<button
-								className="button"
-								onClick={ () =>
-									updateAdvanced( {
-										custom_fields:
-											settings.advanced.custom_fields.filter(
-												( _, itemIndex ) =>
-													itemIndex !== index
-											),
-									} )
-								}
-								type="button"
-							>
-								{ __( 'Remove field', 'melipayamak-otp' ) }
-							</button>
-						</fieldset>
-					) ) }
-					<button
-						className="button"
-						disabled={
-							settings.advanced.custom_fields.length >= 20
-						}
-						onClick={ () =>
-							updateAdvanced( {
-								custom_fields: [
-									...settings.advanced.custom_fields,
-									{
-										label: '',
-										key: '',
-										type: 'text',
-										required: false,
-										options: [],
-									},
-								],
-							} )
-						}
-						type="button"
-					>
-						{ __( 'Add custom field', 'melipayamak-otp' ) }
-					</button>
-					{ fieldErrors[ 'advanced.custom_fields' ] && (
-						<p className="otp-app__field-error" role="alert">
-							{ fieldErrors[ 'advanced.custom_fields' ] }
-						</p>
-					) }
-				</SettingsCard>
+				
 				<SettingsCard title={ __( 'Webhook', 'melipayamak-otp' ) }>
 					<ToggleControl
 						checked={ settings.advanced.webhook_enabled }
@@ -2199,54 +2253,7 @@ export function SectionPanels( {
 						}
 					/>
 				</SettingsCard>
-				<SettingsCard
-					title={ __( 'After-login destination', 'melipayamak-otp' ) }
-				>
-					<SelectControl
-						description={ __(
-							'Only local page choices supplied by WordPress are listed. No external page destinations are accepted.',
-							'melipayamak-otp'
-						) }
-						id="redirect-page-id"
-						label={ __( 'Redirect page', 'melipayamak-otp' ) }
-						options={ [
-							...( settings.advanced.redirect_page_id &&
-							! selectedPageIsAvailable
-								? [
-										{
-											value: '',
-											label: __(
-												'Saved page is not in the local page list.',
-												'melipayamak-otp'
-											),
-										},
-								  ]
-								: [] ),
-							{
-								value: '0',
-								label: __(
-									'No destination',
-									'melipayamak-otp'
-								),
-							},
-							...pageOptions,
-						] }
-						value={ selectedPage }
-						onChange={ ( redirectPageId ) =>
-							updateAdvanced( {
-								redirect_page_id: Number( redirectPageId ),
-							} )
-						}
-					/>
-					{ pageOptions.length === 0 && (
-						<p className="otp-app__field-description" role="status">
-							{ __(
-								'Local page choices are unavailable until the server supplies page options.',
-								'melipayamak-otp'
-							) }
-						</p>
-					) }
-				</SettingsCard>
+				
 			</>
 		),
 	};
@@ -2293,7 +2300,7 @@ export function SectionPanels( {
 							</button>
 						</div>
 					</div>
-					{ panels[ tab.id ] }
+					<div className="otp-app__panel-content">{ panels[ tab.id ] }</div>
 				</section>
 			) ) }
 		</>

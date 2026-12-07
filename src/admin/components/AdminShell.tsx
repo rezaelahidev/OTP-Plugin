@@ -29,7 +29,7 @@ import {
 	emptyCredentialUpdates,
 	getLocalizedPageOptions,
 } from './helpers';
-import { resolveActiveTabId } from '../tabs';
+import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
 
@@ -282,6 +282,14 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function resetActiveTab(): void {
+		const activeTab = TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId );
+		// eslint-disable-next-line no-alert -- Resetting a panel stages defaults and requires explicit confirmation.
+		const confirmed = window.confirm(
+			`${ activeTab?.label ?? __( 'Settings sections', 'melipayamak-otp' ) }: ${ __( 'Reset this tab', 'melipayamak-otp' ) }?`
+		);
+		if ( ! confirmed ) {
+			return;
+		}
 		if ( activeTabId === 'general' ) {
 			setCredentialUpdates( emptyCredentialUpdates() );
 			setClearProfiles( emptyClearProfiles() );
@@ -325,11 +333,21 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						{ __( 'Back to sections', 'melipayamak-otp' ) }
 					</button>
 
+					<nav
+						aria-label={ __( 'Settings sections', 'melipayamak-otp' ) }
+						className="otp-app__breadcrumbs"
+					>
+						<ol>
+							<li>{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }</li>
+							<li aria-current="page">
+								{ TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ?? __( 'Dashboard', 'melipayamak-otp' ) }
+							</li>
+						</ol>
+					</nav>
 					<header className="otp-app__page-header">
-						<p className="otp-app__eyebrow">
-							{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
-						</p>
-						<h1>{ __( 'OTP settings', 'melipayamak-otp' ) }</h1>
+						<h1>
+							{ TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ?? __( 'Dashboard', 'melipayamak-otp' ) }
+						</h1>
 						<p>
 							{ __(
 								'Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior.',

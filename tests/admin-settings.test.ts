@@ -7,6 +7,7 @@ import {
 	DEFAULT_SETTINGS,
 	isOtpSettings,
 	validateSettings,
+	resetSettingsTab,
 } from '../src/admin/settings';
 import {
 	createSettingsState,
@@ -141,6 +142,56 @@ describe( 'OTP admin settings draft state', () => {
 		expect( reset.draft.styles ).toEqual( initial.styles );
 		expect( reset.persisted ).toEqual( initial );
 		expect( isSettingsDirty( reset ) ).toBe( true );
+	} );
+
+	it( 'resets relocated settings according to their visible panel ownership', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.general.send_voice_logic = true;
+		initial.general.smart_sms_logic = true;
+		initial.login_register.line_number = '30001234';
+		initial.login_register.fallback_bale_enabled = true;
+		initial.login_register.fallback_voice_enabled = true;
+		initial.login_register.template_id = 'snapp';
+		initial.advanced.custom_fields = [
+			{
+				label: 'Company',
+				key: 'company',
+				type: 'text',
+				required: false,
+				options: [],
+			},
+		];
+		initial.advanced.redirect_page_id = 42;
+		initial.advanced.webhook_enabled = true;
+		initial.advanced.webhook_url = 'https://example.test/hook';
+
+		const general = resetSettingsTab( initial, 'general' );
+		expect( general.provider ).toEqual( DEFAULT_SETTINGS.provider );
+		expect( general.general ).toEqual( initial.general );
+
+		const login = resetSettingsTab( initial, 'login-register' );
+		expect( login.advanced.custom_fields ).toEqual( [] );
+		expect( login.advanced.redirect_page_id ).toBe( 0 );
+		expect( login.advanced.webhook_enabled ).toBe( true );
+		expect( login.login_register.line_number ).toBe( '30001234' );
+		expect( login.login_register.fallback_bale_enabled ).toBe( true );
+
+		const otp = resetSettingsTab( initial, 'otp-settings' );
+		expect( otp.general ).toEqual( DEFAULT_SETTINGS.general );
+		expect( otp.login_register.line_number ).toBe( '' );
+		expect( otp.login_register.fallback_bale_enabled ).toBe( false );
+		expect( otp.advanced.custom_fields ).toEqual( initial.advanced.custom_fields );
+		expect( otp.advanced.webhook_enabled ).toBe( true );
+
+		const styles = resetSettingsTab( initial, 'styles' );
+		expect( styles.styles ).toEqual( DEFAULT_SETTINGS.styles );
+		expect( styles.login_register.template_id ).toBe( 'basic' );
+
+		const advanced = resetSettingsTab( initial, 'advanced' );
+		expect( advanced.advanced.webhook_enabled ).toBe( false );
+		expect( advanced.advanced.webhook_url ).toBe( '' );
+		expect( advanced.advanced.custom_fields ).toEqual( initial.advanced.custom_fields );
+		expect( advanced.advanced.redirect_page_id ).toBe( 42 );
 	} );
 
 	it( 'stages Reset All as a draft change only', () => {

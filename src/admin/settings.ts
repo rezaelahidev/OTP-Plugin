@@ -365,40 +365,37 @@ export function resetSettingsTab(
 
 	switch ( tabId ) {
 		case 'general':
-			next.general = { ...defaults.general };
 			next.credentials = {
 				auth_model: defaults.credentials.auth_model,
-				legacy_webservice: {
-					...next.credentials.legacy_webservice,
-				},
-				console_rest: {
-					...next.credentials.console_rest,
-				},
+				legacy_webservice: { ...next.credentials.legacy_webservice },
+				console_rest: { ...next.credentials.console_rest },
 			};
-			next.otp.sender_mode = defaults.otp.sender_mode;
-			next.otp.sender_line = defaults.otp.sender_line;
-			next.provider = {
-				...defaults.provider,
-				pattern_variables: defaults.provider.pattern_variables.map(
-					( argument ) => ( {
-						parts: argument.parts.map( ( part ) => ( {
-							...part,
-						} ) ),
-					} )
-				),
-			};
-			next.otp.smart_backup_lines = [
-				...defaults.otp.smart_backup_lines,
-			];
+			next.provider = cloneSettings( defaults ).provider;
 			break;
 		case 'login-register':
-			next.login_register = { ...defaults.login_register };
+			next.login_register = {
+				...next.login_register,
+				verification_mode: defaults.login_register.verification_mode,
+				registration_enabled: defaults.login_register.registration_enabled,
+				login_path_enabled: defaults.login_register.login_path_enabled,
+				login_path: defaults.login_register.login_path,
+				default_role: defaults.login_register.default_role,
+				max_failed_attempts: defaults.login_register.max_failed_attempts,
+				lockout_minutes: defaults.login_register.lockout_minutes,
+			};
+			next.advanced.custom_fields = [];
+			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
 		case 'otp-settings':
 			next.otp = cloneSettings( defaults ).otp;
+			next.general = { ...defaults.general };
+			next.login_register.line_number = defaults.login_register.line_number;
+			next.login_register.fallback_bale_enabled = defaults.login_register.fallback_bale_enabled;
+			next.login_register.fallback_voice_enabled = defaults.login_register.fallback_voice_enabled;
 			break;
 		case 'styles':
 			next.styles = { ...defaults.styles };
+			next.login_register.template_id = defaults.login_register.template_id;
 			break;
 		case 'woocommerce':
 			next.woocommerce = { ...defaults.woocommerce };
@@ -407,10 +404,8 @@ export function resetSettingsTab(
 			next.logs = { ...defaults.logs };
 			break;
 		case 'advanced':
-			next.advanced = {
-				...defaults.advanced,
-				custom_fields: [],
-			};
+			next.advanced.webhook_enabled = defaults.advanced.webhook_enabled;
+			next.advanced.webhook_url = defaults.advanced.webhook_url;
 			break;
 		default:
 			break;

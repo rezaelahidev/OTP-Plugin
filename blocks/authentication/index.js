@@ -15,7 +15,6 @@
 	const { InspectorControls, MediaUpload, MediaUploadCheck } = wp.blockEditor;
 	const {
 		PanelBody,
-		Dashicon,
 		SelectControl,
 		TextControl,
 		RangeControl,
@@ -50,19 +49,15 @@
 	];
 
 	/**
-	 * Returns a native WordPress Dashicon for an inspector panel.
+	 * Returns a locally bundled Tabler icon for a Gutenberg inspector section.
 	 *
-	 * @param {string} name Dashicons icon name.
-	 * @return {Object|null} Native WordPress icon element.
+	 * @param {string} name Tabler icon filename without its extension.
+	 * @return {Object} Decorative icon element.
 	 */
 	function panelIcon( name ) {
-		if ( ! Dashicon ) {
-			return null;
-		}
-
-		return el( Dashicon, {
-			icon: name,
-			className: 'otp-auth-block__panel-icon',
+		return el( 'span', {
+			className: 'components-panel__icon',
+			'data-icon': name,
 			'aria-hidden': true,
 		} );
 	}
@@ -115,7 +110,7 @@
 				PanelBody,
 				{
 					title: __( 'Form and registration', 'melipayamak-otp' ),
-					icon: panelIcon( 'admin-settings' ),
+					icon: panelIcon( 'user' ),
 					initialOpen: true,
 				},
 				el( SelectControl, {
@@ -144,7 +139,7 @@
 				PanelBody,
 				{
 					title: __( 'Logo and branding', 'melipayamak-otp' ),
-					icon: panelIcon( 'format-image' ),
+					icon: panelIcon( 'photo' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -208,7 +203,7 @@
 				PanelBody,
 				{
 					title: __( 'Copyright and attribution', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-code' ),
+					icon: panelIcon( 'file-text' ),
 					initialOpen: false,
 				},
 				el( SelectControl, {
@@ -237,7 +232,7 @@
 				PanelBody,
 				{
 					title: __( 'Colors', 'melipayamak-otp' ),
-					icon: panelIcon( 'art' ),
+					icon: panelIcon( 'palette' ),
 					initialOpen: true,
 				},
 				colorControl(
@@ -273,7 +268,7 @@
 				PanelBody,
 				{
 					title: __( 'Layout and shape', 'melipayamak-otp' ),
-					icon: panelIcon( 'screenoptions' ),
+					icon: panelIcon( 'layout-dashboard' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {
@@ -342,7 +337,7 @@
 				PanelBody,
 				{
 					title: __( 'Typography and spacing', 'melipayamak-otp' ),
-					icon: panelIcon( 'editor-paragraph' ),
+					icon: panelIcon( 'typography' ),
 					initialOpen: false,
 				},
 				el( RangeControl, {

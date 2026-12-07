@@ -112,6 +112,46 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( adminApp.locator( '#style-content-width' ) ).toHaveValue( '0' );
 	await expect( adminApp.locator( '#style-border-radius' ) ).toHaveValue( '-1' );
 
+	await adminApp.locator( '#otp-tab-login-register' ).click();
+	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
+	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
+	await expect(
+		loginPanel.getByRole( 'button', { name: 'Add custom field' } )
+	).toBeVisible();
+	await loginPanel.getByRole( 'button', { name: 'Add custom field' } ).click();
+	await expect( loginPanel.locator( '#custom-field-0-label' ) ).toBeVisible();
+
+	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
+	for ( const controlId of [
+		'login-line-number',
+		'send-voice-logic',
+		'smart-sms-logic',
+		'fallback-bale',
+		'fallback-voice',
+	] ) {
+		await expect( otpPanel.locator( `#${ controlId }` ) ).toBeVisible();
+	}
+
+	await adminApp.locator( '#otp-tab-advanced' ).click();
+	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
+	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
+	await expect( advancedPanel.locator( '#redirect-page-id' ) ).toHaveCount( 0 );
+	await expect( advancedPanel.getByRole( 'button', { name: 'Add custom field' } ) ).toHaveCount( 0 );
+
+	await expect(
+		adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
+	).toHaveText( 'Advanced' );
+	await expect(
+		adminApp.locator( '.otp-app__tab .otp-app__icon' )
+	).toHaveCount( tabIds.length );
+
+	const grid = advancedPanel.locator( '.otp-app__panel-content' );
+	await expect( grid ).toHaveCSS( 'display', 'grid' );
+	await page.setViewportSize( { width: 700, height: 900 } );
+	await expect( grid ).toHaveCSS( 'grid-template-columns', /.+/ );
+	await page.setViewportSize( { width: 1280, height: 900 } );
+
 	await adminApp.locator( '#otp-tab-test' ).click();
 	const testPanel = adminApp.locator( '#otp-panel-test' );
 	await expect( testPanel.getByLabel( 'Recipient phone number' ) ).toBeVisible();

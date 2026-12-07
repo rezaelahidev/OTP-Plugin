@@ -25,6 +25,11 @@ final class AdminPageTest extends TestCase {
 		unlink( $temporary_directory );
 		$this->plugin_directory = $temporary_directory . DIRECTORY_SEPARATOR;
 		mkdir( $this->plugin_directory . 'build', 0777, true );
+		mkdir( $this->plugin_directory . 'assets/icons/tabler', 0777, true );
+		file_put_contents(
+			$this->plugin_directory . 'assets/icons/tabler/device-mobile-message.svg',
+			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"></svg>'
+		);
 		file_put_contents( $this->plugin_directory . 'build/index.asset.php', '<?php return array();' );
 		file_put_contents( $this->plugin_directory . 'build/index.js', '' );
 		file_put_contents( $this->plugin_directory . 'build/index.css', '' );
@@ -36,6 +41,10 @@ final class AdminPageTest extends TestCase {
 		}
 
 		rmdir( $this->plugin_directory . 'build' );
+		unlink( $this->plugin_directory . 'assets/icons/tabler/device-mobile-message.svg' );
+		rmdir( $this->plugin_directory . 'assets/icons/tabler' );
+		rmdir( $this->plugin_directory . 'assets/icons' );
+		rmdir( $this->plugin_directory . 'assets' );
 		rmdir( $this->plugin_directory );
 	}
 
@@ -47,6 +56,7 @@ final class AdminPageTest extends TestCase {
 		$this->assertSame( 'manage_options', $GLOBALS['otp_test_menu_pages'][0][2] );
 		$this->assertSame( 'melipayamak-otp', $GLOBALS['otp_test_menu_pages'][0][3] );
 		$this->assertSame( array( $page, 'render' ), $GLOBALS['otp_test_menu_pages'][0][4] );
+		$this->assertStringStartsWith( 'data:image/svg+xml;base64,', $GLOBALS['otp_test_menu_pages'][0][5] );
 	}
 
 	public function test_render_rejects_users_without_manage_options(): void {
