@@ -98,6 +98,7 @@ Dashboard values that the plugin cannot currently retrieve remain visibly unavai
 | Gutenberg: Typography and spacing | `typography.svg` |
 
 The palette asset is shared between the Styles navigation tab and Gutenberg Colors section. All SVGs are local under `assets/icons/tabler/`; the WordPress menu icon is encoded from the local SVG. No icon is used for card headings or action controls.
+
 ## Accessibility and responsive acceptance
 
 - Tablist and panels keep their current IDs, roles, selected state, controls/labelledby relationships, and keyboard navigation.
@@ -105,7 +106,7 @@ The palette asset is shared between the Styles navigation tab and Gutenberg Colo
 - Focus indicators remain visible on dark sidebar and light content surfaces.
 - Notices use `role="status"` for non-urgent updates and `role="alert"` for actionable errors.
 - Test pointer target, keyboard, and native control behavior in a real browser; JSDOM alone is insufficient for hit testing.
-- Verify the PHP admin mount emits `fa-IR`/RTL and `en-US`/LTR metadata; run the responsive Playwright viewport matrix in the default English/LTR admin locale at 1440, 1280, 768, 390, and 360 CSS pixels. Persian translations are verified by the localization quality pipeline..
+- Verify the PHP admin mount emits `fa-IR`/RTL and `en-US`/LTR metadata; run the responsive Playwright viewport matrix in the default English/LTR admin locale at 1440, 1280, 768, 390, and 360 CSS pixels. Persian translations are verified by the localization quality pipeline.
 - No horizontal overflow; mobile navigation/back behavior remains intact.
 
 ## Test plan
