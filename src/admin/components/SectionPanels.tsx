@@ -622,7 +622,7 @@ export function SectionPanels( {
 					/>
 					<p className="otp-app__field-description">
 						{ __(
-							'Legacy WebService credentials are used by the current OTP delivery adapter. The Console REST Auth Token is stored separately for Console REST integrations. Saved values are never returned to the browser, and no connection is attempted here.',
+							'Legacy WebService credentials are used by the current OTP delivery adapter. The Console REST Auth Token is stored separately for Console REST integrations. Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser, and no connection is attempted here.',
 							'melipayamak-otp'
 						) }
 					</p>
