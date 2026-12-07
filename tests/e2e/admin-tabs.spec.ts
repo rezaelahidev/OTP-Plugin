@@ -221,7 +221,7 @@ test( 'pattern variable actions use suitable Tabler icons without hiding labels'
 	await generalPanel
 		.getByRole( 'button', { name: 'Add pattern argument' } )
 		.click();
-	await expect( generalPanel.locator( '.otp-app__pattern-action' ) ).toHaveCount( 15 );
+	await expect( generalPanel.locator( '.otp-app__pattern-action' ) ).toHaveCount( 17 );
 } );
 
 test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', async ( {
