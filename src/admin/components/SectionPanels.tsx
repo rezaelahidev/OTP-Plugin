@@ -479,9 +479,7 @@ export function SectionPanels( {
 						) }
 					</p>
 				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Active lines', 'melipayamak-otp' ) }
-				>
+				<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
 					</p>
@@ -587,9 +585,7 @@ export function SectionPanels( {
 					>
 						{ ( tab ) => {
 							const legacy = (
-								<SettingsCard
-									title={ tab.title }
-								>
+								<SettingsCard title={ tab.title }>
 									<CredentialStatusLine
 										configured={
 											! credentialUpdates
@@ -1291,9 +1287,7 @@ export function SectionPanels( {
 					/>
 				</SettingsCard>
 
-				<SettingsCard
-					title={ __( 'Login path', 'melipayamak-otp' ) }
-				>
+				<SettingsCard title={ __( 'Login path', 'melipayamak-otp' ) }>
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
 						description={ __(
@@ -1794,9 +1788,7 @@ export function SectionPanels( {
 						updateOtp( { smart_backup_lines: lines } );
 					} }
 				/>
-				<SettingsCard
-					title={ __( 'Line number', 'melipayamak-otp' ) }
-				>
+				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }>
 					<TextControl
 						id="login-line-number"
 						label={ __( 'Line number', 'melipayamak-otp' ) }
@@ -2275,10 +2267,7 @@ export function SectionPanels( {
 		),
 		advanced: (
 			<>
-				<SettingsCard
-					title={ __( 'Webhook', 'melipayamak-otp' ) }
-					wide
-				>
+				<SettingsCard title={ __( 'Webhook', 'melipayamak-otp' ) } wide>
 					<ToggleControl
 						checked={ settings.advanced.webhook_enabled }
 						description={ __(
@@ -2325,9 +2314,7 @@ export function SectionPanels( {
 				>
 					<div className="otp-app__panel-heading">
 						<div className="otp-app__panel-title">
-							<h2>
-								{ tab.label }
-							</h2>
+							<h2>{ tab.label }</h2>
 							<p>{ tab.description }</p>
 						</div>
 						<div className="otp-app__panel-actions">
@@ -2379,9 +2366,7 @@ function SenderControls( {
 	onSmartLineChange: ( index: 0 | 1 | 2, value: string ) => void;
 } ) {
 	return (
-		<SettingsCard
-			title={ __( 'Sender settings', 'melipayamak-otp' ) }
-		>
+		<SettingsCard title={ __( 'Sender settings', 'melipayamak-otp' ) }>
 			<SelectControl
 				id={ `${ idPrefix }-sender-mode` }
 				label={ __( 'Sender mode', 'melipayamak-otp' ) }
