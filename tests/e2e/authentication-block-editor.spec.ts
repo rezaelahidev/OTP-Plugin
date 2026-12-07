@@ -145,16 +145,20 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	).toBeVisible();
 
 	for ( const iconName of [ 'user', 'photo', 'file-text' ] ) {
-		await expect(
-			page.locator( `.otp-auth-block__panel-icon[data-icon="${ iconName }"]` )
-		).toBeVisible();
+		const icon = page.locator(
+			`.otp-auth-block__panel-icon[data-icon="${ iconName }"]`
+		);
+		await expect( icon ).toBeVisible();
+		await expect( icon ).toHaveCSS( 'mask-image', new RegExp( `${ iconName }\\.svg` ) );
 	}
 
 	await openStylesAndLayoutPanel( page );
 	for ( const iconName of [ 'palette', 'layout-dashboard', 'typography' ] ) {
-		await expect(
-			page.locator( `.otp-auth-block__panel-icon[data-icon="${ iconName }"]` )
-		).toBeVisible();
+		const icon = page.locator(
+			`.otp-auth-block__panel-icon[data-icon="${ iconName }"]`
+		);
+		await expect( icon ).toBeVisible();
+		await expect( icon ).toHaveCSS( 'mask-image', new RegExp( `${ iconName }\\.svg` ) );
 	}
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
