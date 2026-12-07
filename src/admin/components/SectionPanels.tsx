@@ -33,7 +33,6 @@ import {
 	CredentialProfileActions,
 } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
-import { AdminIcon } from './AdminIcon';
 
 type SectionPanelsProps = {
 	activeTabId: string;
@@ -469,7 +468,6 @@ export function SectionPanels( {
 			<div className="otp-app__card-grid">
 				<SettingsCard
 					title={ __( 'Connection status', 'melipayamak-otp' ) }
-					icon="settings"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Not connected', 'melipayamak-otp' ) }
@@ -483,7 +481,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Active lines', 'melipayamak-otp' ) }
-					icon="send"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -491,7 +488,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'SMS sent today', 'melipayamak-otp' ) }
-					icon="send"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -499,7 +495,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'SMS received today', 'melipayamak-otp' ) }
-					icon="send"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -510,7 +505,6 @@ export function SectionPanels( {
 						'Credits and entitlements',
 						'melipayamak-otp'
 					) }
-					icon="badge-check"
 				>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
@@ -525,7 +519,6 @@ export function SectionPanels( {
 						'MeliPayamak Authentication',
 						'melipayamak-otp'
 					) }
-					icon="settings"
 					wide
 				>
 					<SelectControl
@@ -596,7 +589,6 @@ export function SectionPanels( {
 							const legacy = (
 								<SettingsCard
 									title={ tab.title }
-									icon="key-round"
 								>
 									<CredentialStatusLine
 										configured={
@@ -795,7 +787,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
-					icon="send"
 					wide
 				>
 					{ settings.credentials.auth_model !==
@@ -1054,10 +1045,6 @@ export function SectionPanels( {
 																	)
 																}
 															>
-																<AdminIcon
-																	name="arrow-up"
-																	size={ 14 }
-																/>
 																{ __(
 																	'Move part up',
 																	'melipayamak-otp'
@@ -1081,10 +1068,6 @@ export function SectionPanels( {
 																	)
 																}
 															>
-																<AdminIcon
-																	name="arrow-down"
-																	size={ 14 }
-																/>
 																{ __(
 																	'Move part down',
 																	'melipayamak-otp'
@@ -1102,12 +1085,6 @@ export function SectionPanels( {
 																		)
 																	}
 																>
-																	<AdminIcon
-																		name="trash"
-																		size={
-																			14
-																		}
-																	/>
 																	{ __(
 																		'Remove part',
 																		'melipayamak-otp'
@@ -1130,10 +1107,6 @@ export function SectionPanels( {
 													addPatternPart( index )
 												}
 											>
-												<AdminIcon
-													name="plus"
-													size={ 14 }
-												/>
 												{ __(
 													'Add part to this argument',
 													'melipayamak-otp'
@@ -1150,10 +1123,6 @@ export function SectionPanels( {
 													)
 												}
 											>
-												<AdminIcon
-													name="arrow-up"
-													size={ 14 }
-												/>
 												{ __(
 													'Move argument up',
 													'melipayamak-otp'
@@ -1173,10 +1142,6 @@ export function SectionPanels( {
 													)
 												}
 											>
-												<AdminIcon
-													name="arrow-down"
-													size={ 14 }
-												/>
 												{ __(
 													'Move argument down',
 													'melipayamak-otp'
@@ -1191,10 +1156,6 @@ export function SectionPanels( {
 													)
 												}
 											>
-												<AdminIcon
-													name="trash"
-													size={ 14 }
-												/>
 												{ __(
 													'Remove argument',
 													'melipayamak-otp'
@@ -1210,7 +1171,6 @@ export function SectionPanels( {
 								type="button"
 								onClick={ addPatternVariable }
 							>
-								<AdminIcon name="plus" size={ 14 } />
 								{ __(
 									'Add pattern argument',
 									'melipayamak-otp'
@@ -1239,7 +1199,6 @@ export function SectionPanels( {
 			<>
 				<SettingsCard
 					title={ __( 'Authentication behavior', 'melipayamak-otp' ) }
-					icon="users"
 				>
 					<SelectControl
 						id="verification-mode"
@@ -1294,7 +1253,6 @@ export function SectionPanels( {
 
 				<SettingsCard
 					title={ __( 'Login path', 'melipayamak-otp' ) }
-					icon="arrow-right"
 				>
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
@@ -1332,7 +1290,6 @@ export function SectionPanels( {
 						'Registration and security',
 						'melipayamak-otp'
 					) }
-					icon="shield-check"
 				>
 					<SelectControl
 						description={ __(
@@ -1429,7 +1386,6 @@ export function SectionPanels( {
 
 				<SettingsCard
 					title={ __( 'Custom fields', 'melipayamak-otp' ) }
-					icon="users"
 					wide
 				>
 					<p className="otp-app__field-description">
@@ -1589,10 +1545,6 @@ export function SectionPanels( {
 													}
 													type="button"
 												>
-													<AdminIcon
-														name="trash"
-														size={ 14 }
-													/>
 													{ __(
 														'Remove choice',
 														'melipayamak-otp'
@@ -1628,7 +1580,6 @@ export function SectionPanels( {
 										}
 										type="button"
 									>
-										<AdminIcon name="plus" size={ 14 } />
 										{ __(
 											'Add choice',
 											'melipayamak-otp'
@@ -1649,7 +1600,6 @@ export function SectionPanels( {
 								}
 								type="button"
 							>
-								<AdminIcon name="trash" size={ 14 } />
 								{ __( 'Remove field', 'melipayamak-otp' ) }
 							</button>
 						</fieldset>
@@ -1675,7 +1625,6 @@ export function SectionPanels( {
 						}
 						type="button"
 					>
-						<AdminIcon name="plus" size={ 14 } />
 						{ __( 'Add custom field', 'melipayamak-otp' ) }
 					</button>
 					{ fieldErrors[ 'advanced.custom_fields' ] && (
@@ -1686,7 +1635,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'After-login destination', 'melipayamak-otp' ) }
-					icon="arrow-right"
 				>
 					<SelectControl
 						description={ __(
@@ -1742,7 +1690,6 @@ export function SectionPanels( {
 						'Code timing and security',
 						'melipayamak-otp'
 					) }
-					icon="shield-check"
 				>
 					<div className="otp-app__field-grid">
 						<NumberControl
@@ -1809,7 +1756,6 @@ export function SectionPanels( {
 				/>
 				<SettingsCard
 					title={ __( 'Line number', 'melipayamak-otp' ) }
-					icon="phone"
 				>
 					<TextControl
 						id="login-line-number"
@@ -1822,7 +1768,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Message routing options', 'melipayamak-otp' ) }
-					icon="sliders-horizontal"
 				>
 					<ToggleControl
 						checked={ settings.general.send_voice_logic }
@@ -1851,7 +1796,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
-					icon="send"
 				>
 					<ToggleControl
 						checked={
@@ -1892,7 +1836,6 @@ export function SectionPanels( {
 			<>
 				<SettingsCard
 					title={ __( 'Template and branding', 'melipayamak-otp' ) }
-					icon="palette"
 					wide
 				>
 					<SelectControl
@@ -2000,7 +1943,6 @@ export function SectionPanels( {
 				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Default colors', 'melipayamak-otp' ) }
-					icon="palette"
 				>
 					<p className="otp-app__field-description">
 						{ __(
@@ -2070,7 +2012,6 @@ export function SectionPanels( {
 						'Default layout and typography',
 						'melipayamak-otp'
 					) }
-					icon="type"
 				>
 					<NumberControl
 						id="style-border-radius"
@@ -2166,7 +2107,6 @@ export function SectionPanels( {
 		woocommerce: (
 			<SettingsCard
 				title={ __( 'WooCommerce settings', 'melipayamak-otp' ) }
-				icon="shopping-bag"
 				wide
 			>
 				<p className="otp-app__field-description">
@@ -2221,7 +2161,6 @@ export function SectionPanels( {
 		logs: (
 			<SettingsCard
 				title={ __( 'Operational logging', 'melipayamak-otp' ) }
-				icon="scroll-text"
 				wide
 			>
 				<ToggleControl
@@ -2246,7 +2185,6 @@ export function SectionPanels( {
 		test: (
 			<SettingsCard
 				title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }
-				icon="send"
 				wide
 			>
 				<p className="otp-app__notice">
@@ -2284,7 +2222,6 @@ export function SectionPanels( {
 					onClick={ () => void sendTestCode() }
 					type="button"
 				>
-					<AdminIcon name="send" size={ 15 } />
 					{ testSending
 						? __( 'Sending…', 'melipayamak-otp' )
 						: __( 'Send test code', 'melipayamak-otp' ) }
@@ -2300,7 +2237,6 @@ export function SectionPanels( {
 			<>
 				<SettingsCard
 					title={ __( 'Webhook', 'melipayamak-otp' ) }
-					icon="sliders-horizontal"
 					wide
 				>
 					<ToggleControl
@@ -2350,7 +2286,6 @@ export function SectionPanels( {
 					<div className="otp-app__panel-heading">
 						<div className="otp-app__panel-title">
 							<h2>
-								<AdminIcon name={ tab.icon } size={ 22 } />
 								{ tab.label }
 							</h2>
 							<p>{ tab.description }</p>
@@ -2364,7 +2299,6 @@ export function SectionPanels( {
 								onClick={ onResetTab }
 								type="button"
 							>
-								<AdminIcon name="rotate-ccw" size={ 15 } />
 								{ __( 'Reset this tab', 'melipayamak-otp' ) }
 							</button>
 							<button
@@ -2372,7 +2306,6 @@ export function SectionPanels( {
 								onClick={ onResetAll }
 								type="button"
 							>
-								<AdminIcon name="rotate-ccw" size={ 15 } />
 								{ __( 'Reset all', 'melipayamak-otp' ) }
 							</button>
 						</div>
@@ -2408,7 +2341,6 @@ function SenderControls( {
 	return (
 		<SettingsCard
 			title={ __( 'Sender settings', 'melipayamak-otp' ) }
-			icon="send"
 		>
 			<SelectControl
 				id={ `${ idPrefix }-sender-mode` }
