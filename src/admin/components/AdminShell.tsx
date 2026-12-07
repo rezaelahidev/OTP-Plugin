@@ -66,9 +66,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		resolveActiveTabId( window.location.hash.slice( 1 ) )
 	);
 	const activeTabLabel =
-		TAB_DEFINITIONS.find(
-			( tab ) => tab.id === activeTabId
-		)?.label ?? __( 'Dashboard', 'melipayamak-otp' );
+		TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ??
+		__( 'Dashboard', 'melipayamak-otp' );
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
