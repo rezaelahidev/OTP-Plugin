@@ -127,8 +127,12 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	const blocks = await getEditorBlocks();
 	await expect( blocks ).toHaveCount( 2, { timeout: 10000 } );
 
-	await expect( page.locator( '.components-panel__icon[data-icon]' ) ).toHaveCount( 6 );
-	await expect( page.locator( '.components-button__icon[data-icon]' ) ).toHaveCount( 0 );
+	await expect(
+		page.locator( '.components-panel__icon[data-icon]' )
+	).toHaveCount( 6 );
+	await expect(
+		page.locator( '.components-button__icon[data-icon]' )
+	).toHaveCount( 0 );
 
 	const firstBlock = blocks.nth( 0 );
 	const secondBlock = blocks.nth( 1 );
@@ -150,7 +154,11 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	const settingsSections = [
 		{ title: 'Form and registration', icon: 'user', asset: 'user.svg' },
 		{ title: 'Logo and branding', icon: 'photo', asset: 'photo.svg' },
-		{ title: 'Copyright and attribution', icon: 'rosette-discount-check', asset: 'rosette-discount-check.svg' },
+		{
+			title: 'Copyright and attribution',
+			icon: 'rosette-discount-check',
+			asset: 'rosette-discount-check.svg',
+		},
 	];
 	for ( const section of settingsSections ) {
 		const panelButton = page.getByRole( 'button', {
@@ -172,8 +180,16 @@ test( 'authentication block preview selects its own inspector and remains non-in
 
 	const styleSections = [
 		{ title: 'Colors', icon: 'palette', asset: 'palette.svg' },
-		{ title: 'Layout and shape', icon: 'layout-dashboard', asset: 'layout-dashboard.svg' },
-		{ title: 'Typography and spacing', icon: 'typography', asset: 'typography.svg' },
+		{
+			title: 'Layout and shape',
+			icon: 'layout-dashboard',
+			asset: 'layout-dashboard.svg',
+		},
+		{
+			title: 'Typography and spacing',
+			icon: 'typography',
+			asset: 'typography.svg',
+		},
 	];
 	for ( const section of styleSections ) {
 		const panelButton = page.getByRole( 'button', {
