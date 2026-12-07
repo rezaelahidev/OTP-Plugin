@@ -187,8 +187,6 @@
 	color: var(--otp-sidebar-text);
 }
 
-
-
 #otp-plugin-admin-app .otp-app__save-status,
 #otp-plugin-admin-app .otp-app__save-error {
 	margin: var(--otp-space-2) 0 0;
@@ -318,8 +316,6 @@
 	grid-column: 1 / -1;
 }
 
-
-
 #otp-plugin-admin-app .otp-app__card-header {
 	margin-block-end: var(--otp-space-4);
 }
@@ -337,8 +333,6 @@
 	align-content: start;
 	gap: var(--otp-space-3);
 }
-
-
 
 #otp-plugin-admin-app .otp-app__field-grid {
 	display: grid;
@@ -718,7 +712,6 @@
 	}
 }
 
-
 .otp-app__media-picker-actions {
 	align-items: center;
 	display: flex;
@@ -879,10 +872,6 @@
 	color: #fff;
 }
 
-
-
-
-
 @media (max-width: 1024px) {
 
 	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
@@ -922,5 +911,4 @@
 	border-color: #e4c4c4;
 	color: #9a3434;
 }
-
 
