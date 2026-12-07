@@ -214,8 +214,19 @@ test( 'pattern variable actions use suitable Tabler icons without hiding labels'
 		[ 'Move part down', 'arrow-down' ],
 		[ 'Remove part', 'trash' ],
 	] ) {
-		await expect( actionIcon( label ) ).toHaveAttribute( 'data-icon', icon );
-		await expect( actionIcon( label ) ).toHaveAttribute( 'aria-hidden', 'true' );
+		const icons = actionIcon( label );
+		const iconCount = await icons.count();
+
+		expect( iconCount ).toBeGreaterThan( 0 );
+		for ( let index = 0; index < iconCount; index++ ) {
+			const iconElement = icons.nth( index );
+			await expect( iconElement ).toHaveAttribute( 'data-icon', icon );
+			await expect( iconElement ).toHaveAttribute( 'aria-hidden', 'true' );
+			await expect( iconElement ).toHaveCSS(
+				'mask-image',
+				/data:image\\/svg\\+xml/
+			);
+		}
 	}
 
 	await generalPanel
