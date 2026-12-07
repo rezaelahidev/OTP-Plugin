@@ -25,7 +25,7 @@
 	--otp-space-6: 25px;
 	--otp-space-7: 30px;
 	--otp-radius-card: 3px;
-	--otp-shadow-card: 0 5px 18px rgb(22 34 51 / 4%);
+	--otp-shadow-card: 0 5px 18px rgba(22, 34, 51, 0.04);
 	--otp-font-sans: tahoma, arial, sans-serif;
 	position: fixed;
 	z-index: 9990;
@@ -330,7 +330,7 @@
 	margin: 0;
 	color: var(--otp-neutral-900);
 	font-size: 16px;
-	font-weight: 650;
+	font-weight: 600;
 	line-height: 1.4;
 }
 
@@ -746,15 +746,42 @@
 	opacity: 1;
 }
 
-#otp-plugin-admin-app .otp-app__icon--layout-dashboard { mask-image: url(../icons/tabler/layout-dashboard.svg); -webkit-mask-image: url(../icons/tabler/layout-dashboard.svg); }
-#otp-plugin-admin-app .otp-app__icon--settings { mask-image: url(../icons/tabler/settings.svg); -webkit-mask-image: url(../icons/tabler/settings.svg); }
-#otp-plugin-admin-app .otp-app__icon--users { mask-image: url(../icons/tabler/users.svg); -webkit-mask-image: url(../icons/tabler/users.svg); }
-#otp-plugin-admin-app .otp-app__icon--shield-check { mask-image: url(../icons/tabler/shield-check.svg); -webkit-mask-image: url(../icons/tabler/shield-check.svg); }
-#otp-plugin-admin-app .otp-app__icon--palette { mask-image: url(../icons/tabler/palette.svg); -webkit-mask-image: url(../icons/tabler/palette.svg); }
-#otp-plugin-admin-app .otp-app__icon--shopping-bag { mask-image: url(../icons/tabler/shopping-bag.svg); -webkit-mask-image: url(../icons/tabler/shopping-bag.svg); }
-#otp-plugin-admin-app .otp-app__icon--file-text { mask-image: url(../icons/tabler/file-text.svg); -webkit-mask-image: url(../icons/tabler/file-text.svg); }
-#otp-plugin-admin-app .otp-app__icon--send { mask-image: url(../icons/tabler/send.svg); -webkit-mask-image: url(../icons/tabler/send.svg); }
-#otp-plugin-admin-app .otp-app__icon--adjustments-horizontal { mask-image: url(../icons/tabler/adjustments-horizontal.svg); -webkit-mask-image: url(../icons/tabler/adjustments-horizontal.svg); }
+#otp-plugin-admin-app .otp-app__icon--layout-dashboard {
+	mask-image: url(../icons/tabler/layout-dashboard.svg);
+	-webkit-mask-image: url(../icons/tabler/layout-dashboard.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--settings {
+	mask-image: url(../icons/tabler/settings.svg);
+	-webkit-mask-image: url(../icons/tabler/settings.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--users {
+	mask-image: url(../icons/tabler/users.svg);
+	-webkit-mask-image: url(../icons/tabler/users.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--shield-check {
+	mask-image: url(../icons/tabler/shield-check.svg);
+	-webkit-mask-image: url(../icons/tabler/shield-check.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--palette {
+	mask-image: url(../icons/tabler/palette.svg);
+	-webkit-mask-image: url(../icons/tabler/palette.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--shopping-bag {
+	mask-image: url(../icons/tabler/shopping-bag.svg);
+	-webkit-mask-image: url(../icons/tabler/shopping-bag.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--file-text {
+	mask-image: url(../icons/tabler/file-text.svg);
+	-webkit-mask-image: url(../icons/tabler/file-text.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--send {
+	mask-image: url(../icons/tabler/send.svg);
+	-webkit-mask-image: url(../icons/tabler/send.svg);
+}
+#otp-plugin-admin-app .otp-app__icon--adjustments-horizontal {
+	mask-image: url(../icons/tabler/adjustments-horizontal.svg);
+	-webkit-mask-image: url(../icons/tabler/adjustments-horizontal.svg);
+}
 
 #otp-plugin-admin-app .otp-app__breadcrumbs {
 	max-width: 1240px;

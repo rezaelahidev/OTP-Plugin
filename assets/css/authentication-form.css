@@ -412,9 +412,27 @@
 	-webkit-mask-size: contain;
 }
 
-.components-panel__icon[data-icon="user"] { mask-image: url(../icons/tabler/user.svg); -webkit-mask-image: url(../icons/tabler/user.svg); }
-.components-panel__icon[data-icon="photo"] { mask-image: url(../icons/tabler/photo.svg); -webkit-mask-image: url(../icons/tabler/photo.svg); }
-.components-panel__icon[data-icon="file-text"] { mask-image: url(../icons/tabler/file-text.svg); -webkit-mask-image: url(../icons/tabler/file-text.svg); }
-.components-panel__icon[data-icon="palette"] { mask-image: url(../icons/tabler/palette.svg); -webkit-mask-image: url(../icons/tabler/palette.svg); }
-.components-panel__icon[data-icon="layout-dashboard"] { mask-image: url(../icons/tabler/layout-dashboard.svg); -webkit-mask-image: url(../icons/tabler/layout-dashboard.svg); }
-.components-panel__icon[data-icon="typography"] { mask-image: url(../icons/tabler/typography.svg); -webkit-mask-image: url(../icons/tabler/typography.svg); }
+.components-panel__icon[data-icon="user"] {
+	mask-image: url(../icons/tabler/user.svg);
+	-webkit-mask-image: url(../icons/tabler/user.svg);
+}
+.components-panel__icon[data-icon="photo"] {
+	mask-image: url(../icons/tabler/photo.svg);
+	-webkit-mask-image: url(../icons/tabler/photo.svg);
+}
+.components-panel__icon[data-icon="file-text"] {
+	mask-image: url(../icons/tabler/file-text.svg);
+	-webkit-mask-image: url(../icons/tabler/file-text.svg);
+}
+.components-panel__icon[data-icon="palette"] {
+	mask-image: url(../icons/tabler/palette.svg);
+	-webkit-mask-image: url(../icons/tabler/palette.svg);
+}
+.components-panel__icon[data-icon="layout-dashboard"] {
+	mask-image: url(../icons/tabler/layout-dashboard.svg);
+	-webkit-mask-image: url(../icons/tabler/layout-dashboard.svg);
+}
+.components-panel__icon[data-icon="typography"] {
+	mask-image: url(../icons/tabler/typography.svg);
+	-webkit-mask-image: url(../icons/tabler/typography.svg);
+}
