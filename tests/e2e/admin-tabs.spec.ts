@@ -114,6 +114,8 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( panel.locator( 'h2' ) ).toBeVisible();
 		await expect( panel.locator( 'h2 [data-icon]' ) ).toHaveCount( 0 );
+		await expect( panel.locator( '.otp-app__card-title [data-icon]' ) ).toHaveCount( 0 );
+		await expect( panel.locator( 'button [data-icon]' ) ).toHaveCount( 0 );
 		await expect(
 			adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
 		).toHaveText( await tab.innerText() );
