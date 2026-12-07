@@ -33,7 +33,6 @@ import {
 import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
-import { AdminIcon } from './AdminIcon';
 
 type TextDirection = 'ltr' | 'rtl';
 
@@ -318,14 +317,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						ref={ backButtonRef }
 						type="button"
 					>
-						<AdminIcon
-							name={
-								direction === 'rtl'
-									? 'arrow-right'
-									: 'arrow-left'
-							}
-							size={ 16 }
-						/>
 						{ __( 'Back to sections', 'melipayamak-otp' ) }
 					</button>
 
@@ -410,7 +401,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 									isDestructive
 									onClick={ resetAll }
 								>
-									<AdminIcon name="rotate-ccw" size={ 15 } />
 									{ __( 'Reset all', 'melipayamak-otp' ) }
 								</Button>
 							</div>
