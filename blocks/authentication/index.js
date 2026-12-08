@@ -33,7 +33,10 @@
 		},
 		{ label: __( 'Snapp-inspired', 'melipayamak-otp' ), value: 'snapp' },
 		{ label: __( 'Tapsi-inspired', 'melipayamak-otp' ), value: 'tapsi' },
-		{ label: __( 'Occasion-based (Yalda)', 'melipayamak-otp' ), value: 'occasion' },
+		{
+			label: __( 'Occasion-based (Yalda)', 'melipayamak-otp' ),
+			value: 'occasion',
+		},
 	];
 	const visibilityOptions = [
 		{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
