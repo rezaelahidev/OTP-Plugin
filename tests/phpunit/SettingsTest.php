@@ -139,6 +139,17 @@ final class SettingsTest extends TestCase {
 		);
 	}
 
+	public function test_unknown_schema_version_is_left_untouched(): void {
+		$future = Settings::defaults();
+		$future['schema_version'] = 3;
+		$future['otp']['sender_mode'] = 'smart';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $future;
+
+		Settings::maybe_upgrade();
+
+		$this->assertSame( $future, $GLOBALS['otp_test_options']['melipayamak_otp_settings'] );
+	}
+
 	public function test_permission_requires_manage_options_and_a_rest_nonce(): void {
 		$settings = new Settings();
 		$request  = new WP_REST_Request(
