@@ -152,6 +152,19 @@ final class MeliPayamakVoiceOtpTransportTest extends TestCase {
 		$this->assertSame( '654321', $voice->code );
 	}
 
+	public function test_gateway_preserves_ambiguous_voice_transport_failure_as_indeterminate(): void {
+		$gateway = new MeliPayamakOtpDeliveryGateway(
+			$this->voice_configuration(),
+			new MeliPayamakUnusedSmsTransportFixture(),
+			new MeliPayamakRecipientFormatter(),
+			null,
+			new MeliPayamakVoiceFailureTransportFixture()
+		);
+		$result = $gateway->deliver( '+989121234567', '654321' );
+		$this->assertTrue( $result->is_indeterminate() );
+		$this->assertSame( 'melipayamak_transport_failed', $result->reason_code() );
+	}
+
 	private function voice_configuration(): MeliPayamakProviderConfiguration {
 		$settings = Settings::defaults();
 		$settings['credentials'] = array(
@@ -205,5 +218,11 @@ final class MeliPayamakUnusedSmsTransportFixture implements MeliPayamakOtpTransp
 		array $ordered_variables
 	) {
 		return new WP_Error( 'unexpected_sms_operation', 'Unexpected SMS operation.' );
+	}
+}
+
+final class MeliPayamakVoiceFailureTransportFixture implements MeliPayamakVoiceOtpTransport {
+	public function send_voice_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
+		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
 	}
 }
