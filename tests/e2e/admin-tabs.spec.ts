@@ -309,10 +309,11 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 		name: 'Reset this tab',
 	} );
 	await resetTabTrigger.click();
+	await page.mouse.move( 0, 0 );
 	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger/ );
 	await expect( resetTabTrigger ).toHaveCSS(
 		'color',
-		'rgb(138, 36, 36)'
+		'rgb(167, 50, 50)'
 	);
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 
@@ -344,7 +345,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	);
 	await expect( confirmButton ).toHaveCSS(
 		'color',
-		'rgb(138, 36, 36)'
+		'rgb(167, 50, 50)'
 	);
 
 	await cancelButton.click();
