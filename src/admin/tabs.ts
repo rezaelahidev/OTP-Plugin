@@ -50,12 +50,8 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 			{
 				heading: __( 'General checklist', 'melipayamak-otp' ),
 				items: [
-					__(
-						'MeliPayamak requirements to send SMS',
-						'melipayamak-otp'
-					),
-					__( 'MeliPayamak SendVoiceLogic', 'melipayamak-otp' ),
-					__( 'MeliPayamak SmartSMSLogic', 'melipayamak-otp' ),
+					__( 'MeliPayamak Authentication', 'melipayamak-otp' ),
+					__( 'OTP delivery provider', 'melipayamak-otp' ),
 				],
 			},
 		],
@@ -114,10 +110,8 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 					__( 'OTP length', 'melipayamak-otp' ),
 					__( 'OTP expiration time', 'melipayamak-otp' ),
 					__( 'Resend delay', 'melipayamak-otp' ),
-					__(
-						'Send from: specific line, service, shared line, smart backup lines, or voice',
-						'melipayamak-otp'
-					),
+					__( 'Sender mode', 'melipayamak-otp' ),
+					__( 'Sender line', 'melipayamak-otp' ),
 				],
 			},
 		],

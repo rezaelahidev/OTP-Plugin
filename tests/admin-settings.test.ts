@@ -43,7 +43,7 @@ describe( 'OTP admin settings draft state', () => {
 
 	it( 'deep-clones and validates provider delivery settings', () => {
 		const settings = cloneSettings( DEFAULT_SETTINGS );
-		settings.provider.delivery_method = 'pattern';
+		settings.otp.sender_mode = 'service';
 		settings.provider.pattern_body_id = 12345;
 		settings.provider.pattern_variables = [
 			{ parts: [ { type: 'text', value: 'Store' } ] },
@@ -146,9 +146,7 @@ describe( 'OTP admin settings draft state', () => {
 
 	it( 'resets relocated settings according to their visible panel ownership', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
-		initial.general.send_voice_logic = true;
-		initial.general.smart_sms_logic = true;
-		initial.login_register.line_number = '30001234';
+		initial.otp.sender_line = '30001234';
 		initial.login_register.fallback_bale_enabled = true;
 		initial.login_register.fallback_voice_enabled = true;
 		initial.login_register.template_id = 'snapp';
@@ -167,18 +165,16 @@ describe( 'OTP admin settings draft state', () => {
 
 		const general = resetSettingsTab( initial, 'general' );
 		expect( general.provider ).toEqual( DEFAULT_SETTINGS.provider );
-		expect( general.general ).toEqual( initial.general );
 
 		const login = resetSettingsTab( initial, 'login-register' );
 		expect( login.advanced.custom_fields ).toEqual( [] );
 		expect( login.advanced.redirect_page_id ).toBe( 0 );
 		expect( login.advanced.webhook_enabled ).toBe( true );
-		expect( login.login_register.line_number ).toBe( '30001234' );
+		expect( login.otp.sender_line ).toBe( '30001234' );
 		expect( login.login_register.fallback_bale_enabled ).toBe( true );
 
 		const otp = resetSettingsTab( initial, 'otp-settings' );
-		expect( otp.general ).toEqual( DEFAULT_SETTINGS.general );
-		expect( otp.login_register.line_number ).toBe( '' );
+		expect( otp.otp.sender_line ).toBe( '' );
 		expect( otp.login_register.fallback_bale_enabled ).toBe( false );
 		expect( otp.advanced.custom_fields ).toEqual( initial.advanced.custom_fields );
 		expect( otp.advanced.webhook_enabled ).toBe( true );
@@ -196,7 +192,7 @@ describe( 'OTP admin settings draft state', () => {
 
 	it( 'stages Reset All as a draft change only', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
-		initial.general.smart_sms_logic = true;
+		initial.otp.sender_mode = 'smart';
 		const state = createSettingsState( initial );
 		const reset = settingsReducer( state, { type: 'reset-all' } );
 
@@ -264,7 +260,7 @@ describe( 'OTP admin settings draft state', () => {
 	it( 'disables saving while clean or saving, and confirms only after success', () => {
 		const clean = createSettingsState();
 		const draft = cloneSettings( clean.draft );
-		draft.general.send_voice_logic = true;
+		draft.otp.sender_mode = 'specific';
 		const edited = settingsReducer( clean, { type: 'update', draft } );
 		const saving = settingsReducer( edited, { type: 'save-start' } );
 
@@ -282,7 +278,7 @@ describe( 'OTP admin settings draft state', () => {
 		expect( isSaveDisabled( saved ) ).toBe( true );
 
 		const changedAgain = cloneSettings( saved.draft );
-		changedAgain.general.smart_sms_logic = true;
+		changedAgain.otp.sender_mode = 'smart';
 		const editedAfterSave = settingsReducer( saved, {
 			type: 'update',
 			draft: changedAgain,
@@ -318,14 +314,14 @@ describe( 'OTP admin settings draft state', () => {
 	it( 'keeps changes made during a request after accepting the server response', () => {
 		const initial = createSettingsState();
 		const submitted = cloneSettings( initial.draft );
-		submitted.general.send_voice_logic = true;
+		submitted.otp.sender_mode = 'specific';
 		const edited = settingsReducer( initial, {
 			type: 'update',
 			draft: submitted,
 		} );
 		const saving = settingsReducer( edited, { type: 'save-start' } );
 		const laterDraft = cloneSettings( submitted );
-		laterDraft.general.smart_sms_logic = true;
+		laterDraft.otp.sender_mode = 'smart';
 		const editedWhileSaving = settingsReducer( saving, {
 			type: 'update',
 			draft: laterDraft,
@@ -351,7 +347,7 @@ describe( 'OTP admin settings draft state', () => {
 		const submitted = cloneSettings( initial );
 		const editedDraft = cloneSettings( initial );
 		editedDraft.credentials.auth_model = 'unconfigured';
-		editedDraft.general.smart_sms_logic = true;
+		editedDraft.otp.sender_mode = 'smart';
 		const savingState = {
 			...state,
 			draft: editedDraft,
@@ -366,7 +362,7 @@ describe( 'OTP admin settings draft state', () => {
 			normalized,
 		} );
 
-		expect( saved.draft.general.smart_sms_logic ).toBe( true );
+		expect( saved.draft.otp.sender_mode ).toBe( 'smart' );
 		expect( saved.draft.credentials.auth_model ).toBe( 'unconfigured' );
 		expect(
 			saved.draft.credentials.legacy_webservice.username_configured
@@ -376,7 +372,7 @@ describe( 'OTP admin settings draft state', () => {
 	test( 'automatically validates relative paths and rejects domain-like fixed text', () => {
 		const settings = cloneSettings( DEFAULT_SETTINGS );
 		settings.provider.pattern_body_id = 123;
-		settings.provider.delivery_method = 'pattern';
+		settings.otp.sender_mode = 'service';
 		settings.provider.pattern_variables = [
 			{ parts: [ { type: 'text', value: 'account/profile?ref=123' } ] },
 			{ parts: [ { type: 'otp', value: '' } ] },

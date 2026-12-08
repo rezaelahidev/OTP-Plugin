@@ -177,6 +177,7 @@ final class Plugin {
 		 * The provider transport uses fixed HTTPS REST endpoints and keeps TLS
 		 * verification enabled.
 		 */
+		Settings::maybe_upgrade();
 		$stored_settings         = get_option( 'melipayamak_otp_settings', array() );
 		$provider_configuration = MeliPayamakProviderConfiguration::from_settings(
 			is_array( $stored_settings ) ? $stored_settings : array()

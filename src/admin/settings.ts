@@ -14,7 +14,6 @@ export type AuthModel =
 	| 'legacy_webservice'
 	| 'console_rest_auth_token';
 
-export type OtpDeliveryMethod = 'unconfigured' | 'direct_otp' | 'pattern';
 export type PatternMethodVariant =
 	| 'base_number'
 	| 'base_number2'
@@ -116,11 +115,7 @@ export interface ClearCredentialProfiles {
 }
 
 export interface OtpSettings {
-	schema_version: 1;
-	general: {
-		send_voice_logic: boolean;
-		smart_sms_logic: boolean;
-	};
+	schema_version: 2;
 	credentials: {
 		auth_model: AuthModel;
 		legacy_webservice: {
@@ -132,7 +127,6 @@ export interface OtpSettings {
 		};
 	};
 	provider: {
-		delivery_method: OtpDeliveryMethod;
 		pattern_body_id: number;
 		pattern_variant: PatternMethodVariant;
 		pattern_variables: PatternVariableSetting[];
@@ -141,7 +135,6 @@ export interface OtpSettings {
 		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi';
 		verification_mode: 'otp' | 'password' | 'both';
 		registration_enabled: boolean;
-		line_number: string;
 		login_path_enabled: boolean;
 		login_path: string;
 		default_role: string;
@@ -215,11 +208,7 @@ declare global {
 }
 
 export const DEFAULT_SETTINGS: OtpSettings = {
-	schema_version: 1,
-	general: {
-		send_voice_logic: false,
-		smart_sms_logic: false,
-	},
+	schema_version: 2,
 	credentials: {
 		auth_model: 'unconfigured',
 		legacy_webservice: {
@@ -231,7 +220,6 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		},
 	},
 	provider: {
-		delivery_method: 'unconfigured',
 		pattern_body_id: 0,
 		pattern_variant: 'base_number2',
 		pattern_variables: [ { parts: [ { type: 'otp', value: '' } ] } ],
@@ -240,7 +228,6 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		template_id: 'basic',
 		verification_mode: 'otp',
 		registration_enabled: true,
-		line_number: '',
 		login_path_enabled: false,
 		login_path: '',
 		default_role: 'subscriber',
@@ -292,7 +279,6 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 export function cloneSettings( settings: OtpSettings ): OtpSettings {
 	return {
 		...settings,
-		general: { ...settings.general },
 		credentials: {
 			...settings.credentials,
 			legacy_webservice: {
@@ -394,9 +380,6 @@ export function resetSettingsTab(
 			break;
 		case 'otp-settings':
 			next.otp = cloneSettings( defaults ).otp;
-			next.general = { ...defaults.general };
-			next.login_register.line_number =
-				defaults.login_register.line_number;
 			next.login_register.fallback_bale_enabled =
 				defaults.login_register.fallback_bale_enabled;
 			next.login_register.fallback_voice_enabled =
@@ -444,10 +427,7 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		typeof candidate === 'number' && Number.isFinite( candidate );
 
 	return (
-		settings.schema_version === 1 &&
-		isRecord( settings.general ) &&
-		isBoolean( settings.general.send_voice_logic ) &&
-		isBoolean( settings.general.smart_sms_logic ) &&
+		settings.schema_version === 2 &&
 		isRecord( settings.credentials ) &&
 		typeof settings.credentials.auth_model === 'string' &&
 		[
@@ -465,10 +445,6 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isRecord( settings.credentials.console_rest ) &&
 		isBoolean( settings.credentials.console_rest.auth_token_configured ) &&
 		isRecord( settings.provider ) &&
-		typeof settings.provider.delivery_method === 'string' &&
-		[ 'unconfigured', 'direct_otp', 'pattern' ].includes(
-			settings.provider.delivery_method
-		) &&
 		isNumber( settings.provider.pattern_body_id ) &&
 		Number.isInteger( settings.provider.pattern_body_id ) &&
 		settings.provider.pattern_body_id >= 0 &&
@@ -521,7 +497,6 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 			settings.login_register.verification_mode
 		) &&
 		isBoolean( settings.login_register.registration_enabled ) &&
-		isString( settings.login_register.line_number ) &&
 		isBoolean( settings.login_register.login_path_enabled ) &&
 		isString( settings.login_register.login_path ) &&
 		isString( settings.login_register.default_role ) &&
@@ -604,7 +579,7 @@ export function validateSettings(
 		2147483647
 	);
 	if (
-		settings.provider.delivery_method === 'pattern' &&
+		settings.otp.sender_mode === 'service' &&
 		settings.provider.pattern_body_id < 1
 	) {
 		errors[ 'provider.pattern_body_id' ] = __(

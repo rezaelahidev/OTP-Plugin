@@ -70,8 +70,8 @@ msgid "قدرت‌گرفته از ملی پیامک"
 msgstr "قدرت‌گرفته از ملی پیامک"
 
 #: includes/Admin/Settings.php:374
-msgid "Schema version must be 1."
-msgstr "نسخه طرح‌واره باید ۱ باشد."
+msgid "Schema version must be 2."
+msgstr "نسخه طرح‌واره باید ۲ باشد."
 
 #: includes/Admin/Settings.php:486
 msgid "Choose an allowed authentication model."

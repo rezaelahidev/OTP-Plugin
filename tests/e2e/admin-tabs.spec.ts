@@ -123,14 +123,14 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
 	for ( const controlId of [
-		'login-line-number',
-		'send-voice-logic',
-		'smart-sms-logic',
+		'otp-sender-mode',
 		'fallback-bale',
 		'fallback-voice',
 	] ) {
 		await expect( otpPanel.locator( `#${ controlId }` ) ).toBeVisible();
 	}
+	await otpPanel.locator( '#otp-sender-mode' ).selectOption( 'specific' );
+	await expect( otpPanel.locator( '#otp-sender-line' ) ).toBeVisible();
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
@@ -166,55 +166,29 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	).toBeVisible();
 } );
 
-test( 'OTP delivery method and pattern body ID align in columns with sentence-list guidance', async ( {
+test( 'unified sender mode reveals the approved-pattern provider configuration', async ( {
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 	await adminApp.locator( '#otp-tab-general' ).click();
+
 	const providerCard = adminApp
 		.locator( '#otp-panel-general .otp-app__card' )
 		.filter( { hasText: 'OTP delivery provider' } );
-
-	await providerCard.locator( '#provider-delivery-method' ).selectOption( 'pattern' );
-	const methodGrid = providerCard.locator( '.otp-app__provider-method-grid' );
-	await expect( methodGrid.locator( '#provider-delivery-method' ) ).toBeVisible();
-	await expect( methodGrid.locator( '#provider-pattern-body-id' ) ).toBeVisible();
-	await expect( methodGrid ).toHaveCSS( 'display', 'grid' );
-
-	const columnCount = await methodGrid.evaluate(
-		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
-	);
-	expect( columnCount ).toBe( 2 );
-
-	const methodFieldWidth = await methodGrid
-		.locator( '#provider-delivery-method' )
-		.locator( 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " otp-app__field ")]' )
-		.evaluate( ( element ) => element.getBoundingClientRect().width );
-	const bodyIdFieldWidth = await methodGrid
-		.locator( '#provider-pattern-body-id' )
-		.locator( 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " otp-app__field ")]' )
-		.evaluate( ( element ) => element.getBoundingClientRect().width );
-	expect(
-		Math.abs( methodFieldWidth - bodyIdFieldWidth )
-	).toBeLessThanOrEqual( 1 );
-
-	const guidance = providerCard.locator( '.otp-app__description-list' );
-	await expect( guidance.first().locator( 'li' ) ).toHaveCount( 2 );
-	await expect( guidance.last().locator( 'li' ) ).toHaveCount( 2 );
-
-	await page.setViewportSize( { width: 700, height: 900 } );
-	const mobileColumnCount = await methodGrid.evaluate(
-		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
-	);
-	expect( mobileColumnCount ).toBe( 1 );
+	await expect( providerCard.locator( '#provider-pattern-body-id' ) ).toBeVisible();
+	await expect( providerCard.locator( '#provider-delivery-method' ) ).toHaveCount( 0 );
+	await expect( providerCard.locator( '.otp-app__description-list' ).last().locator( 'li' ) ).toHaveCount( 2 );
 } );
 
 test( 'pattern arguments and registration custom fields share the repeatable field template', async ( {
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 	await adminApp.locator( '#otp-tab-general' ).click();
-	await adminApp.locator( '#provider-delivery-method' ).selectOption( 'pattern' );
 
 	const patternArgument = adminApp.locator(
 		'#otp-panel-general fieldset.otp-app__repeatable'
@@ -244,9 +218,10 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 } ) => {
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	const voiceToggle = adminApp.locator( '#send-voice-logic' );
-	await adminApp.locator( 'label[for="send-voice-logic"]' ).click();
-	await expect( voiceToggle ).toBeChecked();
+	const senderMode = adminApp.locator( '#otp-sender-mode' );
+	await senderMode.selectOption( 'specific' );
+	await adminApp.locator( '#otp-sender-line' ).fill( '50004001' );
+	await expect( senderMode ).toHaveValue( 'specific' );
 
 	let successfulRequests = 0;
 	await page.route(
@@ -299,8 +274,8 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 	).toBeVisible();
 	await expect( saveButton ).toBeDisabled();
 
-	await adminApp.locator( 'label[for="send-voice-logic"]' ).click();
-	await expect( voiceToggle ).not.toBeChecked();
+	await senderMode.selectOption( 'unconfigured' );
+	await expect( senderMode ).toHaveValue( 'unconfigured' );
 	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toHaveCount( 0 );
 	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
 	await page.route(
@@ -324,7 +299,7 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 			.locator( '.otp-app__save-notice' )
 			.filter( { hasText: 'Simulated persistence failure.' } )
 	).toBeVisible();
-	await expect( voiceToggle ).not.toBeChecked();
+	await expect( senderMode ).toHaveValue( 'unconfigured' );
 	await expect( saveButton ).toBeEnabled();
 } );
 
@@ -334,12 +309,9 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
 
-	const voiceToggle = adminApp.locator( '#send-voice-logic' );
-	const smartSmsToggle = adminApp.locator( '#smart-sms-logic' );
-	await adminApp.locator( 'label[for="send-voice-logic"]' ).click();
-	await adminApp.locator( 'label[for="smart-sms-logic"]' ).click();
-	await expect( voiceToggle ).toBeChecked();
-	await expect( smartSmsToggle ).toBeChecked();
+	const senderMode = adminApp.locator( '#otp-sender-mode' );
+	await senderMode.selectOption( 'smart' );
+	await expect( senderMode ).toHaveValue( 'smart' );
 
 	// Establish a persisted non-default state without writing to the wp-env database.
 	await page.route(
@@ -390,13 +362,12 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	);
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 
-	await expect( voiceToggle ).not.toBeChecked();
-	await expect( smartSmsToggle ).not.toBeChecked();
+	await expect( senderMode ).toHaveValue( 'unconfigured' );
 	await expect( saveButton ).toBeEnabled();
 	expect( saveRequests ).toHaveLength( 0 );
 
-	await adminApp.locator( 'label[for="smart-sms-logic"]' ).click();
-	await expect( smartSmsToggle ).toBeChecked();
+	await senderMode.selectOption( 'voice' );
+	await expect( senderMode ).toHaveValue( 'voice' );
 
 	const resetAllTrigger = adminApp.getByRole( 'button', {
 		name: 'Reset all',
@@ -423,13 +394,12 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 
 	await cancelButton.click();
 	await expect( dialog ).toHaveCount( 0 );
-	await expect( smartSmsToggle ).toBeChecked();
+	await expect( senderMode ).toHaveValue( 'voice' );
 
 	await resetAllTrigger.click();
 	await dialog.getByRole( 'button', { name: 'Reset all' } ).click();
 	await expect( dialog ).toHaveCount( 0 );
-	await expect( voiceToggle ).not.toBeChecked();
-	await expect( smartSmsToggle ).not.toBeChecked();
+	await expect( senderMode ).toHaveValue( 'unconfigured' );
 	await expect( saveButton ).toBeEnabled();
 	expect( saveRequests ).toHaveLength( 0 );
 } );

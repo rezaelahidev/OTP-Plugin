@@ -72,7 +72,7 @@ msgid "قدرت‌گرفته از ملی پیامک"
 msgstr ""
 
 #: includes/Admin/Settings.php:374
-msgid "Schema version must be 1."
+msgid "Schema version must be 2."
 msgstr ""
 
 #: includes/Admin/Settings.php:486

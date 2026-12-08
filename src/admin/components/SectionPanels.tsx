@@ -207,9 +207,9 @@ export function SectionPanels( {
 		settings.credentials.auth_model === 'legacy_webservice' &&
 		settings.credentials.legacy_webservice.username_configured &&
 		settings.credentials.legacy_webservice.password_configured &&
-		( ( settings.provider.delivery_method === 'direct_otp' &&
+		( ( settings.otp.sender_mode === 'specific' &&
 			Boolean( settings.otp.sender_line.trim() ) ) ||
-			( settings.provider.delivery_method === 'pattern' &&
+			( settings.otp.sender_mode === 'service' &&
 				hasValidPatternTestConfiguration ) );
 	const selectedRole = currentRoleIsAvailable
 		? settings.login_register.default_role
@@ -219,13 +219,6 @@ export function SectionPanels( {
 		selectedPage = String( settings.advanced.redirect_page_id );
 	} else if ( settings.advanced.redirect_page_id === 0 ) {
 		selectedPage = '0';
-	}
-
-	function updateGeneral( changes: Partial< OtpSettings[ 'general' ] > ) {
-		onChange( {
-			...settings,
-			general: { ...settings.general, ...changes },
-		} );
 	}
 
 	function updateLogin(
@@ -820,67 +813,29 @@ export function SectionPanels( {
 							/>
 						</div>
 					) }
-					<div className="otp-app__field-grid otp-app__provider-method-grid">
-						<SelectControl
-							id="provider-delivery-method"
+
+					{ settings.otp.sender_mode === 'service' && (
+						<NumberControl
+							id="provider-pattern-body-id"
 							label={ __(
-								'OTP delivery method',
+								'Approved pattern body ID',
 								'melipayamak-otp'
 							) }
-							value={ settings.provider.delivery_method }
-							options={ [
-								{
-									value: 'unconfigured',
-									label: __(
-										'Not configured',
-										'melipayamak-otp'
-									),
-								},
-								{
-									value: 'direct_otp',
-									label: __(
-										'Direct OTP WebService method',
-										'melipayamak-otp'
-									),
-								},
-								{
-									value: 'pattern',
-									label: __(
-										'Approved pattern',
-										'melipayamak-otp'
-									),
-								},
-							] }
-							onChange={ ( deliveryMethod ) =>
+							min={ 1 }
+							max={ 2147483647 }
+							value={ settings.provider.pattern_body_id }
+							error={ getFieldError(
+								fieldErrors,
+								'provider.pattern_body_id'
+							) }
+							onChange={ ( patternBodyId ) =>
 								updateProvider( {
-									delivery_method:
-										deliveryMethod as OtpSettings[ 'provider' ][ 'delivery_method' ],
+									pattern_body_id: patternBodyId,
 								} )
 							}
 						/>
-						{ settings.provider.delivery_method === 'pattern' && (
-							<NumberControl
-								id="provider-pattern-body-id"
-								label={ __(
-									'Approved pattern body ID',
-									'melipayamak-otp'
-								) }
-								min={ 1 }
-								max={ 2147483647 }
-								value={ settings.provider.pattern_body_id }
-								error={ getFieldError(
-									fieldErrors,
-									'provider.pattern_body_id'
-								) }
-								onChange={ ( patternBodyId ) =>
-									updateProvider( {
-										pattern_body_id: patternBodyId,
-									} )
-								}
-							/>
-						) }
-					</div>
-					{ settings.provider.delivery_method === 'direct_otp' && (
+					) }
+					{ settings.otp.sender_mode === 'specific' && (
 						<div className="otp-app__notice">
 							<ProviderDescriptionList
 								description={ __(
@@ -890,7 +845,7 @@ export function SectionPanels( {
 							/>
 						</div>
 					) }
-					{ settings.provider.delivery_method === 'pattern' && (
+					{ settings.otp.sender_mode === 'service' && (
 						<>
 							<ProviderDescriptionList
 								description={ __(
@@ -1782,44 +1737,6 @@ export function SectionPanels( {
 						updateOtp( { smart_backup_lines: lines } );
 					} }
 				/>
-				<SettingsCard title={ __( 'Line number', 'melipayamak-otp' ) }>
-					<TextControl
-						id="login-line-number"
-						label={ __( 'Line number', 'melipayamak-otp' ) }
-						value={ settings.login_register.line_number }
-						onChange={ ( lineNumber ) =>
-							updateLogin( { line_number: lineNumber } )
-						}
-					/>
-				</SettingsCard>
-				<SettingsCard
-					title={ __( 'Message routing options', 'melipayamak-otp' ) }
-				>
-					<ToggleControl
-						checked={ settings.general.send_voice_logic }
-						description={ __(
-							'Stored for future configuration only; it does not send voice messages.',
-							'melipayamak-otp'
-						) }
-						id="send-voice-logic"
-						label={ __( 'SendVoiceLogic', 'melipayamak-otp' ) }
-						onChange={ ( checked ) =>
-							updateGeneral( { send_voice_logic: checked } )
-						}
-					/>
-					<ToggleControl
-						checked={ settings.general.smart_sms_logic }
-						description={ __(
-							'Stored for future configuration only; provider behavior is not active.',
-							'melipayamak-otp'
-						) }
-						id="smart-sms-logic"
-						label={ __( 'SmartSMSLogic', 'melipayamak-otp' ) }
-						onChange={ ( checked ) =>
-							updateGeneral( { smart_sms_logic: checked } )
-						}
-					/>
-				</SettingsCard>
 				<SettingsCard
 					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
 				>
