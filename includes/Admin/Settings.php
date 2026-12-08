@@ -76,8 +76,10 @@ final class Settings {
 	/**
 	 * Migrates the version 1 settings contract to the unified sender contract.
 	 *
-	 * The previously active provider.delivery_method takes precedence over
-	 * otp.sender_mode. Otherwise a valid sender mode is preserved. A non-empty
+	 * The previously active provider.delivery_method determines the migrated
+	 * sender mode: direct_otp becomes specific and pattern becomes service.
+	 * Missing, unconfigured, or unsupported provider methods fail closed to
+	 * unconfigured; version 1 otp.sender_mode was UI-only. A non-empty
 	 * otp.sender_line takes precedence over login_register.line_number.
 	 * Legacy SmartSMSLogic and SendVoiceLogic flags are discarded because they
 	 * never selected a production delivery operation.
