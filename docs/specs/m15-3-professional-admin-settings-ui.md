@@ -42,7 +42,7 @@ Presentation ownership is independent from storage ownership. Preserve every exi
 - WooCommerce Compatibility and Logs: their existing respective settings.
 - Dashboard and Test: no reset action.
 
-A panel reset must ask for confirmation, update only the in-memory draft, and remain unsaved until the normal Save action succeeds. Reset All retains its existing behavior.
+Reset This Tab applies immediately without a confirmation modal, restores only the active tab's owned settings in the in-memory draft, and remains unsaved until the normal Save action succeeds. Reset All uses the WordPress-native confirmation modal documented in M15.4; confirming it stages the reset and never saves automatically.
 
 ## Tabler assets
 
@@ -56,8 +56,8 @@ A panel reset must ask for confirmation, update only the in-memory draft, and re
 2. All six Gutenberg inspector section headers use their corresponding local Tabler icon.
 3. The WordPress admin menu uses the bundled local SVG as a base64 data URI, with a Dashicon fallback only if the asset is missing.
 4. Every tab's controls appear under the approved visible ownership map, without changing their storage keys.
-5. Current-panel reset affects the visible panel's complete settings ownership, preserves unrelated values and saved credential status, and remains staged until Save.
-6. Reset All remains staged until Save.
+5. Reset This Tab applies immediately to the active panel's complete settings ownership, preserves unrelated values and saved credential status, and remains staged until Save.
+6. Reset All requires the M15.4 WordPress-native confirmation modal and remains staged until Save.
 7. Content panels use the shared responsive grid, with full-width complex editors and a single-column mobile layout.
 8. Breadcrumb and page title follow the active tab.
 9. RTL/LTR, keyboard navigation, focus visibility, translation, and reduced-motion behavior remain intact.
