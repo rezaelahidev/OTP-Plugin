@@ -328,8 +328,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$settings = $this->valid_direct_settings();
 		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method' => 'pattern',
-			'pattern_body_id' => 321,
+						'pattern_body_id' => 321,
 			'pattern_variables' => array(
 				array(
 					'parts' => array(
@@ -369,8 +368,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$settings = $this->valid_direct_settings();
 		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method' => 'pattern',
-			'pattern_body_id' => 321,
+						'pattern_body_id' => 321,
 			'pattern_variables' => array(
 				array( 'parts' => array( array( 'type' => 'text', 'value' => 'https://example.com/path', 'is_link' => true ) ) ),
 				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
