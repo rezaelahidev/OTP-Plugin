@@ -1377,6 +1377,54 @@ export function SectionPanels( {
 					</div>
 				</SettingsCard>
 				<SettingsCard
+					title={ __( 'After-login destination', 'melipayamak-otp' ) }
+				>
+					<SelectControl
+						description={ __(
+							'Only local page choices supplied by WordPress are listed. No external page destinations are accepted.',
+							'melipayamak-otp'
+						) }
+						id="redirect-page-id"
+						label={ __( 'Redirect page', 'melipayamak-otp' ) }
+						options={ [
+							...( settings.advanced.redirect_page_id &&
+							! selectedPageIsAvailable
+								? [
+										{
+											value: '',
+											label: __(
+												'Saved page is not in the local page list.',
+												'melipayamak-otp'
+											),
+										},
+								  ]
+								: [] ),
+							{
+								value: '0',
+								label: __(
+									'No destination',
+									'melipayamak-otp'
+								),
+							},
+							...pageOptions,
+						] }
+						value={ selectedPage }
+						onChange={ ( redirectPageId ) =>
+							updateAdvanced( {
+								redirect_page_id: Number( redirectPageId ),
+							} )
+						}
+					/>
+					{ pageOptions.length === 0 && (
+						<p className="otp-app__field-description" role="status">
+							{ __(
+								'Local page choices are unavailable until the server supplies page options.',
+								'melipayamak-otp'
+							) }
+						</p>
+					) }
+				</SettingsCard>
+				<SettingsCard
 					title={ __( 'Custom fields', 'melipayamak-otp' ) }
 					wide
 				>
@@ -1622,54 +1670,6 @@ export function SectionPanels( {
 					{ fieldErrors[ 'advanced.custom_fields' ] && (
 						<p className="otp-app__field-error" role="alert">
 							{ fieldErrors[ 'advanced.custom_fields' ] }
-						</p>
-					) }
-				</SettingsCard>
-				<SettingsCard
-					title={ __( 'After-login destination', 'melipayamak-otp' ) }
-				>
-					<SelectControl
-						description={ __(
-							'Only local page choices supplied by WordPress are listed. No external page destinations are accepted.',
-							'melipayamak-otp'
-						) }
-						id="redirect-page-id"
-						label={ __( 'Redirect page', 'melipayamak-otp' ) }
-						options={ [
-							...( settings.advanced.redirect_page_id &&
-							! selectedPageIsAvailable
-								? [
-										{
-											value: '',
-											label: __(
-												'Saved page is not in the local page list.',
-												'melipayamak-otp'
-											),
-										},
-								  ]
-								: [] ),
-							{
-								value: '0',
-								label: __(
-									'No destination',
-									'melipayamak-otp'
-								),
-							},
-							...pageOptions,
-						] }
-						value={ selectedPage }
-						onChange={ ( redirectPageId ) =>
-							updateAdvanced( {
-								redirect_page_id: Number( redirectPageId ),
-							} )
-						}
-					/>
-					{ pageOptions.length === 0 && (
-						<p className="otp-app__field-description" role="status">
-							{ __(
-								'Local page choices are unavailable until the server supplies page options.',
-								'melipayamak-otp'
-							) }
 						</p>
 					) }
 				</SettingsCard>
