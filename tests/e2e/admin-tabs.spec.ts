@@ -188,11 +188,11 @@ test( 'OTP delivery method and pattern body ID align in columns with sentence-li
 
 	const methodFieldWidth = await methodGrid
 		.locator( '#provider-delivery-method' )
-		.locator( 'xpath=ancestor::div[contains(@class, "otp-app__field")]' )
+		.locator( 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " otp-app__field ")]' )
 		.evaluate( ( element ) => element.getBoundingClientRect().width );
 	const bodyIdFieldWidth = await methodGrid
 		.locator( '#provider-pattern-body-id' )
-		.locator( 'xpath=ancestor::div[contains(@class, "otp-app__field")]' )
+		.locator( 'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " otp-app__field ")]' )
 		.evaluate( ( element ) => element.getBoundingClientRect().width );
 	expect(
 		Math.abs( methodFieldWidth - bodyIdFieldWidth )
