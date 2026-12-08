@@ -186,8 +186,16 @@ test( 'OTP delivery method and pattern body ID align in columns with sentence-li
 	);
 	expect( columnCount ).toBe( 2 );
 
+	const methodWidth = await methodGrid.locator( '#provider-delivery-method' ).evaluate(
+		( element ) => element.getBoundingClientRect().width
+	);
+	const bodyIdWidth = await methodGrid.locator( '#provider-pattern-body-id' ).evaluate(
+		( element ) => element.getBoundingClientRect().width
+	);
+	expect( Math.abs( methodWidth - bodyIdWidth ) ).toBeLessThanOrEqual( 1 );
+
 	const guidance = providerCard.locator( '.otp-app__description-list' );
-	await expect( guidance.first().locator( 'li' ) ).toHaveCount( 3 );
+	await expect( guidance.first().locator( 'li' ) ).toHaveCount( 2 );
 	await expect( guidance.last().locator( 'li' ) ).toHaveCount( 2 );
 
 	await page.setViewportSize( { width: 700, height: 900 } );
