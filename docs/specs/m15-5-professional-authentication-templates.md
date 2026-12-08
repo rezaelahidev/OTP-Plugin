@@ -107,7 +107,7 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 | ID | Requirement | Validation evidence |
 |---|---|---|
 | FR-001 | Keep every template on the shared renderer and unchanged authentication contract. | `AuthenticationFormRendererTest`, existing authentication browser/E2E suites |
-| FR-002 | Add `occasion` to server/admin/block template selection while retaining Basic as default/fallback. | `SettingsTest`, `AuthenticationFormRendererTest`, admin TypeScript validation, Styles and block selectors |
+| FR-002 | Add `occasion` to server/admin/block template selection while retaining Basic as default/fallback. | `SettingsTest`, `AuthenticationFormRendererTest`, `blocks/authentication/block.json` enum regression test, admin TypeScript validation, Styles and block selectors |
 | FR-003 | Render Yalda as the initial Occasion-based theme with decorative, non-interactive shapes. | Occasion renderer assertions and Yalda decoration browser test |
 | FR-004 | Prefer administrator-selected Media Library logo and use bundled SVG fallback otherwise. | Renderer tests for default/custom logo and existing logo visibility/embed tests |
 | FR-005 | Preserve global style defaults and per-instance overrides. | Existing authentication embed controller and customization regression suites |
@@ -141,6 +141,7 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 - [x] Added PHPUnit and browser coverage for occasion rendering, template validation, bundled logo fallback, decorative isolation, shared loading/step feedback, and reduced motion.
 - [x] Updated the Persian PO/POT and script catalogs, including the compiled MO catalog.
 - [x] Added browser coverage for decorative pointer isolation, reduced-motion behavior, and shared panel/loading feedback animation.
+- [x] Fixed the Gutenberg `template` attribute enum to accept `occasion`; added PHPUnit regression coverage for the block metadata contract after a reported HTTP 400 in the editor preview.
 - [ ] Complete broader RTL/LTR, responsive, state-transition, and real WordPress E2E verification through CI.
 - [ ] Independent Code Reviewer review and PR learning comment.
 
