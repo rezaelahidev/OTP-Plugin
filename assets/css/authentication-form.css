@@ -606,6 +606,25 @@
 		transform 180ms ease;
 }
 
+.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit {
+	cursor: progress;
+	opacity: 0.7;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+}
+
+.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit::after {
+	width: 0.9rem;
+	height: 0.9rem;
+	border: 2px solid currentcolor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	content: "";
+	animation: mp-otp-auth-spin 700ms linear infinite;
+}
+
 .mp-otp-auth--template-occasion .mp-otp-auth__submit:hover:not(:disabled) {
 	filter: brightness(1.04);
 	box-shadow: 0 9px 20px rgb(180 35 69 / 23%);
@@ -705,25 +724,6 @@
 		opacity: 1;
 		transform: translateY(0);
 	}
-}
-
-.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit {
-	cursor: progress;
-	opacity: 0.7;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.6rem;
-}
-
-.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit::after {
-	width: 0.9rem;
-	height: 0.9rem;
-	border: 2px solid currentcolor;
-	border-inline-end-color: transparent;
-	border-radius: 50%;
-	content: "";
-	animation: mp-otp-auth-spin 700ms linear infinite;
 }
 
 @keyframes mp-otp-auth-spin {
