@@ -192,6 +192,7 @@ describe( 'OTP admin settings draft state', () => {
 
 	it( 'stages Reset All as a draft change only', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.otp.sender_mode = 'smart';
 		const state = createSettingsState( initial );
 		const reset = settingsReducer( state, { type: 'reset-all' } );
 
