@@ -1072,7 +1072,7 @@ export function SectionPanels( {
 															{ argument.parts
 																.length > 1 && (
 																<button
-																	className="button otp-app__field-action otp-app__field-action--danger"
+																	className="button otp-app__field-action otp-app__button--danger"
 																	type="button"
 																	onClick={ () =>
 																		removePatternPart(
@@ -1518,7 +1518,7 @@ export function SectionPanels( {
 													} }
 												/>
 												<button
-													className="button"
+													className="button otp-app__button--danger"
 													onClick={ () =>
 														updateCustomField(
 															index,
@@ -2269,7 +2269,7 @@ export function SectionPanels( {
 					<div className="otp-app__panel-heading">
 						<div className="otp-app__panel-actions">
 							<button
-								className="button button-secondary"
+								className="button otp-app__button--danger"
 								disabled={
 									tab.id === 'dashboard' || tab.id === 'test'
 								}
