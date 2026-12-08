@@ -97,6 +97,6 @@ final class AuthenticationFormModel {
 			? $attributes['template']
 			: ( isset( $login['template_id'] ) && is_string( $login['template_id'] ) ? $login['template_id'] : 'basic' );
 
-		return in_array( $template, array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ? $template : 'basic';
+		return in_array( $template, array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ), true ) ? $template : 'basic';
 	}
 }
