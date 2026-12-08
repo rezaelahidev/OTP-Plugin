@@ -189,10 +189,21 @@ final class MeliPayamakUnusedSmsTransportFixture implements MeliPayamakOtpTransp
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
 		return new WP_Error( 'unexpected_sms_operation', 'Unexpected SMS operation.' );
 	}
-	public function send_smart_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text, string $from, string $from_support_one, string $from_support_two ) {
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
 		return new WP_Error( 'unexpected_sms_operation', 'Unexpected SMS operation.' );
 	}
-	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
+	public function send_pattern(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		array $ordered_variables
+	) {
 		return new WP_Error( 'unexpected_sms_operation', 'Unexpected SMS operation.' );
 	}
 }
