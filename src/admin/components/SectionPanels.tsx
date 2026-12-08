@@ -1435,9 +1435,13 @@ export function SectionPanels( {
 					{ settings.advanced.custom_fields.map( ( field, index ) => (
 						<RepeatableFieldset
 							key={ index }
-							title={
-								__( 'Custom field', 'melipayamak-otp' ) + ' ' + ( index + 1 )
-							}
+							title={ sprintf(
+								/* translators: %1$d is the one-based position of this registration custom field. */ __(
+									'Custom field %1$d',
+									'melipayamak-otp'
+								),
+								index + 1
+							) }
 						>
 							<div className="otp-app__field-grid">
 								<TextControl
