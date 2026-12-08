@@ -80,6 +80,12 @@ final class MeliPayamakVoiceOtpTransportTest extends TestCase {
 		$this->assertStringNotContainsString( '<from>', $this->request_args['body'] );
 	}
 
+	public function test_voice_configuration_fails_closed_without_legacy_credentials(): void {
+		$settings = Settings::defaults();
+		$settings['otp']['sender_mode'] = 'voice';
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
 	public function test_voice_xml_escapes_values(): void {
 		( new MeliPayamakSoapVoiceOtpTransport() )->send_voice_otp(
 			$this->voice_configuration(),
