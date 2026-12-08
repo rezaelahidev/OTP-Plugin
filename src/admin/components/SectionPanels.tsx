@@ -2294,9 +2294,9 @@ function SenderControls( {
 							error={ errorFor(
 								`otp.smart_backup_lines.${ index }`
 							) }
-							id={
-								`${ idPrefix }-smart-backup-line-${ index + 1 }`
-							}
+							id={ `${ idPrefix }-smart-backup-line-${
+								index + 1
+							}` }
 							key={ index }
 							label={ backupLineLabels[ index ] ?? '' }
 							value={ line }
