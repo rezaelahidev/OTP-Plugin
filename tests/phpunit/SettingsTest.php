@@ -97,6 +97,7 @@ final class SettingsTest extends TestCase {
 			'send_voice_logic' => true,
 			'smart_sms_logic'  => true,
 		);
+		$legacy['otp']['sender_mode'] = 'voice';
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
 
 		Settings::maybe_upgrade();
