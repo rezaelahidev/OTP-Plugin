@@ -108,7 +108,7 @@ final class Settings {
 			? $settings['login_register']
 			: array();
 
-				$allowed_modes = array( 'unconfigured', 'specific', 'service', 'smart', 'voice' );
+		$allowed_modes = array( 'unconfigured', 'specific', 'service', 'smart', 'voice' );
 		$mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] ) &&
 			in_array( $otp['sender_mode'], $allowed_modes, true )
 			? $otp['sender_mode']
@@ -448,7 +448,6 @@ final class Settings {
 			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 2.', 'melipayamak-otp' ) );
 		}
 
-
 		$login_register = $this->validate_group(
 			$settings['login_register'],
 			array(
@@ -481,7 +480,7 @@ final class Settings {
 		}
 
 		$available_custom_fields = isset( $settings['advanced']['custom_fields'] ) && is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
-				$provider = $this->validate_provider_settings(
+		$provider = $this->validate_provider_settings(
 			$settings['provider'],
 			$available_custom_fields,
 			$otp['sender_mode']
