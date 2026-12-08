@@ -501,9 +501,6 @@ msgstr "وابستگی‌های Composer نصب نشده‌اند. دستور co
 msgid "ثانیه"
 msgstr "ثانیه"
 
-#: assets/js/authentication-form.js:418
-msgid "انجام درخواست ممکن نشد."
-msgstr "انجام درخواست ممکن نشد."
 
 #: blocks/authentication/index.js:29
 #: blocks/authentication/index.js:39
