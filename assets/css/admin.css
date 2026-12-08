@@ -971,7 +971,6 @@
 }
 
 /* One destructive treatment for reset, remove, delete, and clear actions. */
-#otp-plugin-admin-app .button.otp-app__button--danger,
 .components-modal__content .button.otp-app__button--danger {
 	min-height: 40px;
 	border: 1px solid var(--otp-danger-200);
@@ -981,27 +980,53 @@
 	color: var(--otp-danger-800);
 }
 
-#otp-plugin-admin-app .button.otp-app__button--danger:hover:not(:disabled),
-.components-modal__content .button.otp-app__button--danger:hover:not(:disabled) {
-	border-color: var(--otp-danger-300);
-	background: var(--otp-danger-100);
-	color: var(--otp-danger-900);
-}
-
-#otp-plugin-admin-app .button.otp-app__button--danger:focus-visible,
 .components-modal__content .button.otp-app__button--danger:focus-visible {
 	outline: 2px solid var(--otp-danger-400);
 	outline-offset: 2px;
 	box-shadow: none;
 }
 
-#otp-plugin-admin-app .button.otp-app__button--danger:disabled,
 .components-modal__content .button.otp-app__button--danger:disabled {
 	border-color: var(--otp-neutral-200);
 	background: var(--otp-neutral-50);
 	color: var(--otp-neutral-400);
 	cursor: not-allowed;
 	opacity: 0.75;
+}
+
+.components-modal__content .button.otp-app__button--danger:hover:not(:disabled) {
+	border-color: var(--otp-danger-300);
+	background: var(--otp-danger-100);
+	color: var(--otp-danger-900);
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger {
+	min-height: 40px;
+	border: 1px solid var(--otp-danger-200);
+	border-radius: 50px;
+	padding-inline: 15px;
+	background: var(--otp-danger-50);
+	color: var(--otp-danger-800);
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger:focus-visible {
+	outline: 2px solid var(--otp-danger-400);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger:disabled {
+	border-color: var(--otp-neutral-200);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-400);
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger:hover:not(:disabled) {
+	border-color: var(--otp-danger-300);
+	background: var(--otp-danger-100);
+	color: var(--otp-danger-900);
 }
 
 /* M15.4 — reset confirmation modal iconography and actions. */
