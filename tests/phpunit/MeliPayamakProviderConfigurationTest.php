@@ -102,7 +102,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
-	public function test_unimplemented_sender_modes_fail_closed_without_provider_transport(): void {
+	public function test_unconfigured_sender_mode_fails_closed_without_provider_transport(): void {
 		foreach ( array( 'unconfigured' ) as $sender_mode ) {
 			$settings = $this->valid_direct_settings();
 			$settings['otp']['sender_mode'] = $sender_mode;
