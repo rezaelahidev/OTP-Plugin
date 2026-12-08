@@ -2288,7 +2288,7 @@ function SenderControls( {
 					onChange={ onLineChange }
 				/>
 			) }
-			{ senderMode === 'smart' &&
+			{ senderMode === 'smart' ? (
 				smartBackupLines.map( ( line, index ) => (
 					<TextControl
 						error={ errorFor(
@@ -2303,7 +2303,8 @@ function SenderControls( {
 						}
 					/>
 				) )
-			}
+			) : null }
+
 			{ senderMode === 'unconfigured' && (
 				<p className="otp-app__field-description">
 					{ __(
