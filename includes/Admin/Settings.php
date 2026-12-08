@@ -98,12 +98,19 @@ final class Settings {
 			return;
 		}
 
-		$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] ) ? $settings['otp'] : array();
-		$provider = isset( $settings['provider'] ) && is_array( $settings['provider'] ) ? $settings['provider'] : array();
-		$login_register = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
+		$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] )
+			? $settings['otp']
+			: array();
+		$provider = isset( $settings['provider'] ) && is_array( $settings['provider'] )
+			? $settings['provider']
+			: array();
+		$login_register = isset( $settings['login_register'] ) && is_array( $settings['login_register'] )
+			? $settings['login_register']
+			: array();
 
+				$allowed_modes = array( 'unconfigured', 'specific', 'service', 'smart', 'voice' );
 		$mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] ) &&
-			in_array( $otp['sender_mode'], array( 'unconfigured', 'specific', 'service', 'smart', 'voice' ), true )
+			in_array( $otp['sender_mode'], $allowed_modes, true )
 			? $otp['sender_mode']
 			: 'unconfigured';
 
@@ -120,7 +127,11 @@ final class Settings {
 		$sender_line = isset( $otp['sender_line'] ) && is_string( $otp['sender_line'] )
 			? $otp['sender_line']
 			: '';
-		if ( '' === trim( $sender_line ) && isset( $login_register['line_number'] ) && is_string( $login_register['line_number'] ) ) {
+		if (
+			'' === trim( $sender_line ) &&
+			isset( $login_register['line_number'] ) &&
+			is_string( $login_register['line_number'] )
+		) {
 			$sender_line = $login_register['line_number'];
 		}
 
@@ -437,7 +448,7 @@ final class Settings {
 			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 2.', 'melipayamak-otp' ) );
 		}
 
-		
+
 		$login_register = $this->validate_group(
 			$settings['login_register'],
 			array(
@@ -470,7 +481,11 @@ final class Settings {
 		}
 
 		$available_custom_fields = isset( $settings['advanced']['custom_fields'] ) && is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
-		$provider = $this->validate_provider_settings( $settings['provider'], $available_custom_fields, $otp['sender_mode'] );
+				$provider = $this->validate_provider_settings(
+			$settings['provider'],
+			$available_custom_fields,
+			$otp['sender_mode']
+		);
 		if ( is_wp_error( $provider ) ) {
 			return $provider;
 		}
@@ -811,7 +826,11 @@ final class Settings {
 	 * @param mixed $settings Submitted provider settings.
 	 * @return array|WP_Error Normalized provider settings or a field error.
 	 */
-	private function validate_provider_settings( $settings, array $available_custom_fields = array(), $sender_mode = 'unconfigured' ) {
+	private function validate_provider_settings(
+		$settings,
+		array $available_custom_fields = array(),
+		$sender_mode = 'unconfigured'
+	) {
 		$provider = $this->validate_group(
 			$settings,
 			array( 'pattern_body_id', 'pattern_variant', 'pattern_variables' ),
