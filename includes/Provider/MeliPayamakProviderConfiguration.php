@@ -73,7 +73,9 @@ final class MeliPayamakProviderConfiguration {
 		$sender_mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] )
 			? $otp['sender_mode']
 			: 'unconfigured';
-		$mode = 'specific' === $sender_mode ? 'direct_otp' : ( 'service' === $sender_mode ? 'pattern' : 'unconfigured' );
+		$mode = 'specific' === $sender_mode
+			? 'direct_otp'
+			: ( 'service' === $sender_mode ? 'pattern' : 'unconfigured' );
 
 		if ( ! in_array( $sender_mode, array( 'specific', 'service' ), true ) ) {
 			return null;
