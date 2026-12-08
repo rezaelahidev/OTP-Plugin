@@ -120,6 +120,42 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		);
 	}
 
+	public function test_smart_sms_provider_rejection_is_normalized_without_exposing_response(): void {
+		$this->response_body = '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
+
+		$result = $transport->send_smart_sms( $configuration, '09121234567', '654321', '50004001', '', '' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_insufficient_credit', $result->get_error_code() );
+		$this->assertStringNotContainsString( 'test-api-key', $result->get_error_message() );
+		$this->assertStringNotContainsString( 'Insufficient credit', $result->get_error_message() );
+	}
+
+	public function test_smart_sms_malformed_response_is_rejected_as_indeterminate(): void {
+		$this->response_body = 'not-json';
+		$transport            = new MeliPayamakRestOtpTransport();
+		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
+
+		$result = $transport->send_smart_sms( $configuration, '09121234567', '654321', '50004001', '', '' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_response_invalid', $result->get_error_code() );
+	}
+
+	public function test_smart_sms_transport_failure_is_normalized_without_provider_details(): void {
+		$this->http_error = true;
+		$transport        = new MeliPayamakRestOtpTransport();
+		$configuration    = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
+
+		$result = $transport->send_smart_sms( $configuration, '09121234567', '654321', '50004001', '', '' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'melipayamak_transport_failed', $result->get_error_code() );
+		$this->assertStringNotContainsString( 'Simulated network failure', $result->get_error_message() );
+	}
+
 	public function test_pattern_uses_rest_operation_and_semicolon_serializes_variable_order(): void {
 		$transport     = new MeliPayamakRestOtpTransport();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
