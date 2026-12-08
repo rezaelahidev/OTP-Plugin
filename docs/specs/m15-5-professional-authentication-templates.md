@@ -19,7 +19,7 @@ Repository inspection confirms:
 - `AuthenticationFormModel::template_id()` currently allowlists `basic`, `digikala`, `snapp`, and `tapsi`; unsupported values fall back to `basic`.
 - `login_register.template_id` is the global template setting and Basic is the persisted default.
 - The Styles admin panel exposes the four current template choices.
-- The frontend supports custom logo selection through a Media Library attachment ID. When no attachment image is rendered, the renderer currently falls back to the text/brand-mark treatment.
+- The frontend supports custom logo selection through a Media Library attachment ID. When no attachment image is rendered, the renderer now falls back to the bundled SVG.
 - Per-instance presentation overrides and global inheritance are implemented in the shared renderer and documented in `authentication-embeds.md`.
 - Login/register tabs and OTP/password state are managed by the existing frontend controller; this task must not replace that controller or duplicate authentication logic.
 
@@ -120,8 +120,11 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 - [x] Added scoped Yalda decorative markup and CSS with reduced-motion handling.
 - [x] Replaced the text brand-mark fallback with the bundled SVG while retaining Media Library logo precedence.
 - [x] Added initial PHPUnit and browser coverage for occasion rendering, template validation, bundled logo fallback, decorative isolation, and reduced motion.
-- [ ] Complete remaining browser/E2E coverage and run CI.
+- [x] Added browser coverage for decorative pointer isolation and reduced-motion behavior.
+- [ ] Complete broader RTL/LTR, responsive, state-transition, and real WordPress E2E verification through CI.
 - [ ] Independent Code Reviewer review and PR learning comment.
+
+Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests locally; validation is being delegated to GitHub Actions CI.
 
 ## 9. Delivery and approval gates
 
