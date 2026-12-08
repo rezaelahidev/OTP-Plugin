@@ -24,6 +24,7 @@ final class MeliPayamakProviderConfiguration {
 	 * @param int    $body_id Approved pattern body ID.
 	 * @param array  $variables Ordered pattern variables.
 	 * @param array  $custom_fields Allowlisted registration custom-field keys.
+	 * @param array  $smart_senders Primary and fallback SmartSMS sender lines.
 	 */
 	private function __construct(
 		private string $mode,
@@ -32,7 +33,8 @@ final class MeliPayamakProviderConfiguration {
 		private string $sender,
 		private int $body_id,
 		private array $variables,
-		private array $custom_fields
+		private array $custom_fields,
+		private array $smart_senders = array()
 	) {}
 
 	/**
@@ -75,9 +77,9 @@ final class MeliPayamakProviderConfiguration {
 			: 'unconfigured';
 		$mode = 'specific' === $sender_mode
 			? 'direct_otp'
-			: ( 'service' === $sender_mode ? 'pattern' : 'unconfigured' );
+			: ( 'service' === $sender_mode ? 'pattern' : ( 'smart' === $sender_mode ? 'smart' : 'unconfigured' ) );
 
-		if ( ! in_array( $sender_mode, array( 'specific', 'service' ), true ) ) {
+		if ( ! in_array( $sender_mode, array( 'specific', 'service', 'smart' ), true ) ) {
 			return null;
 		}
 
@@ -98,6 +100,39 @@ final class MeliPayamakProviderConfiguration {
 			strlen( $password ) > 4096
 		) {
 			return null;
+		}
+
+		if ( 'smart' === $mode ) {
+			$smart_senders = isset( $otp['smart_backup_lines'] ) && is_array( $otp['smart_backup_lines'] )
+				? $otp['smart_backup_lines']
+				: array();
+
+			if ( ! array_is_list( $smart_senders ) || 3 !== count( $smart_senders ) ) {
+				return null;
+			}
+
+			$normalized_senders = array();
+			foreach ( $smart_senders as $index => $smart_sender ) {
+				if ( ! is_string( $smart_sender ) || strlen( trim( $smart_sender ) ) > 32 ) {
+					return null;
+				}
+				$normalized_senders[] = trim( $smart_sender );
+			}
+
+			if ( '' === $normalized_senders[0] ) {
+				return null;
+			}
+
+			return new self(
+				$mode,
+				$username,
+				$password,
+				'',
+				0,
+				array(),
+				array(),
+				$normalized_senders
+			);
 		}
 
 		if ( 'direct_otp' === $mode ) {
@@ -223,6 +258,15 @@ final class MeliPayamakProviderConfiguration {
 	 */
 	public function sender(): string {
 		return $this->sender;
+	}
+
+	/**
+	 * Returns the primary and fallback SmartSMS sender lines.
+	 *
+	 * @return array SmartSMS sender lines in provider request order.
+	 */
+	public function smart_senders(): array {
+		return $this->smart_senders;
 	}
 
 	/**
