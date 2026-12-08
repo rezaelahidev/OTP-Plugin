@@ -255,7 +255,7 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 	await expect( saveButton ).toBeEnabled();
 } );
 
-test( 'reset modals cancel safely and stage defaults without saving', async ( {
+test( 'reset this tab immediately and confirm reset all without saving', async ( {
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
@@ -286,7 +286,6 @@ test( 'reset modals cancel safely and stage defaults without saving', async ( {
 			} );
 		}
 	);
-
 	const saveButton = adminApp.locator( '.otp-app__save-button' );
 	await saveButton.click();
 	await expect( saveButton ).toBeDisabled();
@@ -305,30 +304,12 @@ test( 'reset modals cancel safely and stage defaults without saving', async ( {
 		}
 	} );
 
+	// Reset This Tab is an immediate, draft-only action; it must not open a modal.
 	const resetTabTrigger = adminApp.getByRole( 'button', {
 		name: 'Reset this tab',
 	} );
-	const dialog = page.getByRole( 'dialog' );
-
 	await resetTabTrigger.click();
-	await expect( dialog ).toBeVisible();
-	await expect( dialog ).toContainText( 'OTP Settings' );
-	await expect(
-		dialog.locator( '.otp-app__reset-modal-icon--refresh' )
-	).toBeVisible();
-	await dialog.getByRole( 'button', { name: 'Cancel' } ).click();
-	await expect( dialog ).toHaveCount( 0 );
-	await expect( resetTabTrigger ).toBeFocused();
-	await expect( voiceToggle ).toBeChecked();
-
-	await resetTabTrigger.click();
-	await page.keyboard.press( 'Escape' );
-	await expect( dialog ).toHaveCount( 0 );
-	await expect( voiceToggle ).toBeChecked();
-
-	await resetTabTrigger.click();
-	await dialog.getByRole( 'button', { name: 'Reset this tab' } ).click();
-	await expect( dialog ).toHaveCount( 0 );
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 	await expect( voiceToggle ).not.toBeChecked();
 	await expect( smartSmsToggle ).not.toBeChecked();
 	await expect( saveButton ).toBeEnabled();
@@ -340,12 +321,28 @@ test( 'reset modals cancel safely and stage defaults without saving', async ( {
 	const resetAllTrigger = adminApp.getByRole( 'button', {
 		name: 'Reset all',
 	} );
+	const dialog = page.getByRole( 'dialog' );
 	await resetAllTrigger.click();
 	await expect( dialog ).toBeVisible();
 	await expect(
 		dialog.locator( '.otp-app__reset-modal-icon--refresh-alert' )
 	).toBeVisible();
-	await dialog.getByRole( 'button', { name: 'Cancel' } ).click();
+
+	const cancelButton = dialog.getByRole( 'button', { name: 'Cancel' } );
+	const confirmButton = dialog.getByRole( 'button', { name: 'Reset all' } );
+	await expect( cancelButton ).toHaveClass( /otp-app__button--neutral/ );
+	await expect( confirmButton ).toHaveClass( /otp-app__button--danger/ );
+	await expect( cancelButton ).toHaveCSS(
+		'color',
+		'rgb(94, 97, 104)'
+	);
+	await expect( confirmButton ).toHaveCSS(
+		'color',
+		'rgb(196, 65, 65)'
+	);
+
+	await cancelButton.click();
+	await expect( dialog ).toHaveCount( 0 );
 	await expect( smartSmsToggle ).toBeChecked();
 
 	await resetAllTrigger.click();
