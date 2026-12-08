@@ -364,6 +364,78 @@
 	font-weight: 600;
 }
 
+/* M15.4 — structured pattern-editor field actions. */
+#otp-plugin-admin-app .otp-app__field-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--otp-space-2);
+	margin-block: var(--otp-space-3) var(--otp-space-2);
+	padding-block-start: var(--otp-space-2);
+	border-block-start: 1px solid var(--otp-neutral-200);
+}
+
+#otp-plugin-admin-app .otp-app__field-action {
+	display: inline-flex;
+	min-height: 34px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--otp-neutral-300);
+	border-radius: var(--otp-radius-card);
+	padding: 5px var(--otp-space-3);
+	background: var(--otp-neutral-0);
+	color: var(--otp-neutral-700);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out, color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+}
+
+#otp-plugin-admin-app .otp-app__field-action:hover:not(:disabled) {
+	border-color: var(--otp-brand-600);
+	background: var(--otp-brand-50);
+	color: var(--otp-neutral-900);
+}
+
+#otp-plugin-admin-app .otp-app__field-action:focus-visible {
+	outline: 2px solid var(--otp-brand-600);
+	outline-offset: 2px;
+}
+
+#otp-plugin-admin-app .otp-app__field-action:disabled {
+	border-color: var(--otp-neutral-200);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-400);
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+#otp-plugin-admin-app .otp-app__field-action--primary {
+	border-color: var(--otp-brand-600);
+	background: var(--otp-brand-600);
+	color: var(--otp-neutral-0);
+}
+
+#otp-plugin-admin-app .otp-app__field-action--primary:hover:not(:disabled) {
+	border-color: var(--otp-brand-500);
+	background: var(--otp-brand-500);
+	color: var(--otp-neutral-900);
+}
+
+#otp-plugin-admin-app .otp-app__field-action--danger {
+	border-color: #e4c4c4;
+	background: #fffafa;
+	color: var(--otp-danger-700);
+}
+
+#otp-plugin-admin-app .otp-app__field-action--danger:hover:not(:disabled) {
+	border-color: var(--otp-danger-600);
+	background: #fcf0f1;
+	color: var(--otp-danger-800);
+}
+
 #otp-plugin-admin-app .otp-app__field-description {
 	margin: 0 0 var(--otp-space-2);
 	color: var(--otp-neutral-500);
