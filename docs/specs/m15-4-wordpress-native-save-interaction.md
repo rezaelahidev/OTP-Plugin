@@ -15,7 +15,7 @@ Make settings persistence and reset interactions reliable, accessible, and visua
 - `settingsState.ts` tracks persisted settings, draft settings, save lifecycle, field errors, and reset reducer actions.
 - `SectionNavigation.tsx` renders the current Save settings action and lifecycle status.
 - Save currently uses `window.fetch` with the localized REST URL and `X-WP-Nonce`; it accepts a successful response only when the response body passes `isOtpSettings`.
-- Both Reset All and Reset This Tab currently use browser-native `window.confirm()`.
+- Reset All currently uses a WordPress-native modal; Reset This Tab is an immediate draft-only action.
 - Reset operations currently stage changes in the reducer; they do not themselves issue the settings REST request.
 - Credential updates and profile-clearing state are separate from the settings draft and must be treated as part of dirty tracking and reset behavior.
 - The current local Tabler asset inventory does not include `refresh.svg` or `refresh-alert.svg`; if those icons are used, add the official outline SVGs locally and record provenance/license in the existing Tabler inventory.
@@ -35,15 +35,9 @@ Make settings persistence and reset interactions reliable, accessible, and visua
 8. Use WordPress-native accessible notices/snackbar APIs if they meet the verified requirements. Do not introduce React-Toastify or another dependency without evidence that native APIs are insufficient and explicit user approval.
 9. Preserve keyboard operation, focus behavior, screen-reader announcements, translations, and RTL/LTR presentation.
 
-### Reset confirmation modals
+### Reset interactions
 
-Replace browser-native confirmation dialogs for the two settings reset actions with `Modal` from the existing `@wordpress/components` dependency.
-
-#### Reset This Tab
-
-- Title and copy identify the active tab by its localized label.
-- Explain that only this tab's values will be restored to defaults and staged as unsaved changes.
-- Use the locally bundled Tabler outline `refresh` icon.
+Reset This Tab is intentionally immediate and does not require confirmation. It restores only the active tab's values to defaults, stages the changes in the draft, and never saves automatically.
 
 #### Reset All Settings
 
@@ -53,9 +47,10 @@ Replace browser-native confirmation dialogs for the two settings reset actions w
 
 #### Shared modal behavior
 
-- Modal opening is read-only: it must not alter settings or credentials.
+- Reset All modal opening is read-only: it must not alter settings or credentials.
 - Cancel, close, Escape, and supported backdrop dismissal leave the draft and credential state unchanged.
 - Confirm closes the modal and dispatches the existing reset action; it does not call the REST save endpoint.
+- Modal Cancel uses the neutral design tokens; the destructive Reset All action reuses the established danger-button treatment from the latest OTP-Plugin admin CSS.
 - Reset All must preserve the existing saved-credential metadata/safety semantics while clearing pending credential updates only as currently intended by the reducer behavior. Verify this explicitly with tests.
 - Use clear Cancel and destructive Confirm actions, accessible names, and WordPress-managed focus trapping/restoration.
 - Keep visible text labels; icons are supportive and must not replace action text.
@@ -83,11 +78,11 @@ Replace browser-native confirmation dialogs for the two settings reset actions w
 - Success is never announced before server-confirmed persistence.
 - Failure retains the full draft and pending credential edits.
 - Success/error notices are accessible and dismissible where appropriate.
-- Both reset actions use WordPress-native modals and the specified local Tabler icons.
+- Reset This Tab applies immediately without a confirmation modal; Reset All uses a WordPress-native modal with the local Tabler `refresh-alert` icon.
 - Opening/cancelling/dismissing either modal does not mutate settings or credentials.
 - Confirming a reset only stages changes; no REST request occurs until explicit Save settings.
 - Reset All preserves saved credential safety semantics.
-- Tests cover clean/dirty, success, failure, malformed response, network error, duplicate clicks, pending state, notices, both modals, cancel/confirm/Escape, focus restoration, and staged-not-persisted behavior.
+- Tests cover clean/dirty, success, failure, malformed response, network error, duplicate clicks, pending state, notices, immediate Reset This Tab, Reset All modal cancel/confirm/Escape, focus restoration, and staged-not-persisted behavior.
 - JavaScript/CSS lint, type-check, build, Jest, localization, PHP/PHPCS, PHPUnit, and WordPress E2E checks pass; PHP 8.3 and 8.4 CI jobs are green.
 - No checks are skipped or weakened.
 
@@ -114,9 +109,9 @@ Implementation and test results will be appended here as work is completed. No p
 - Added dismissible WordPress `Notice` feedback for confirmed success, REST failure, malformed success responses, validation failure, and network failure.
 - Kept the PHP save endpoint unchanged after verifying its `manage_options` capability check, `wp_rest` nonce verification, server-side validation, option write, read-back persistence check, and redacted public response.
 - Snapshot credential update/clear payloads before submission and clear them after success only when the corresponding client state has not changed during the request.
-- Replaced both `window.confirm()` reset flows with WordPress `Modal` dialogs. Modal open/cancel/Escape do not mutate draft state; confirmation dispatches the existing draft-only reset actions.
+- Replaced the Reset All browser confirmation with a WordPress `Modal`; Reset This Tab now applies immediately without confirmation. Reset All modal open/cancel/Escape do not mutate draft state; confirmation dispatches the existing draft-only reset action.
 - Added official Tabler outline `refresh.svg` and `refresh-alert.svg` assets, CSS masks, and entries in the existing Tabler license inventory.
-- Updated the Persian PO/POT, generated JavaScript translation JSON, and compiled MO catalog for the new Reset This Tab description.
+- Updated localization catalogs for the Reset All modal copy; the removed Reset This Tab confirmation copy is no longer extracted.
 - Added Playwright coverage for duplicate save clicks, server failure draft retention, both reset modals, cancel/Escape/focus behavior, icon identity, and proving reset confirmation does not send the save request.
 
 ### Validation status
@@ -135,3 +130,11 @@ Implementation and test results will be appended here as work is completed. No p
 - WordPress integration and E2E on PHP 8.4 — passed.
 - Playwright WordPress E2E ran with one worker because the tests share a single wp-env database and administrator account; serial execution avoids cross-test session and state races.
 - No local test command was run in the current authoring environment; the successful GitHub Actions run is the recorded verification evidence.
+
+
+### Follow-up refinement — 2026-12-08
+
+- Reset This Tab is an immediate action with no confirmation modal; it remains draft-only and does not call the REST endpoint.
+- Reset All retains its confirmation modal and Tabler `refresh-alert` icon.
+- Reset All modal actions now use the established OTP-Plugin danger-button treatment and neutral tokens for Cancel, including token-based hover/focus colors.
+- E2E coverage asserts immediate tab reset, modal-only Reset All, draft-only behavior, and the semantic danger/neutral action styling.
