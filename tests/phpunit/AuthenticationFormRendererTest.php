@@ -106,6 +106,17 @@ final class AuthenticationFormRendererTest extends TestCase {
 		}
 	}
 
+	public function test_gutenberg_block_schema_accepts_the_occasion_template(): void {
+		$schema_path = dirname( __DIR__, 2 ) . '/blocks/authentication/block.json';
+		$schema      = json_decode( (string) file_get_contents( $schema_path ), true );
+
+		$this->assertIsArray( $schema );
+		$this->assertArrayHasKey( 'attributes', $schema );
+		$this->assertArrayHasKey( 'template', $schema['attributes'] );
+		$this->assertContains( 'occasion', $schema['attributes']['template']['enum'] );
+		$this->assertSame( '', $schema['attributes']['template']['default'] );
+	}
+
 	public function test_authentication_template_uses_persian_for_all_builtin_visible_copy(): void {
 		$settings = Settings::defaults();
 		$settings['advanced']['custom_fields'] = array(
