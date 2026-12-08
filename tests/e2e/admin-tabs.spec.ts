@@ -332,13 +332,14 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	const confirmButton = dialog.getByRole( 'button', { name: 'Reset all' } );
 	await expect( cancelButton ).toHaveClass( /otp-app__button--neutral/ );
 	await expect( confirmButton ).toHaveClass( /otp-app__button--danger/ );
+	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger/ );
 	await expect( cancelButton ).toHaveCSS(
 		'color',
 		'rgb(94, 97, 104)'
 	);
 	await expect( confirmButton ).toHaveCSS(
 		'color',
-		'rgb(196, 65, 65)'
+		'rgb(138, 36, 36)'
 	);
 
 	await cancelButton.click();
