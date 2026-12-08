@@ -823,7 +823,10 @@ export function SectionPanels( {
 					<div className="otp-app__field-grid otp-app__provider-method-grid">
 						<SelectControl
 							id="provider-delivery-method"
-							label={ __( 'OTP delivery method', 'melipayamak-otp' ) }
+							label={ __(
+								'OTP delivery method',
+								'melipayamak-otp'
+							) }
 							value={ settings.provider.delivery_method }
 							options={ [
 								{
