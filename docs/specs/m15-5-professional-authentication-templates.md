@@ -1,6 +1,6 @@
 # M15.5 — Professional Authentication Templates, Occasion Theme & Motion
 
-**Status:** Approved scope; implementation specification prepared  
+**Status:** Implementation in progress — user-approved  
 **Issue:** [#55](https://github.com/rezaelahidev/OTP-Plugin/issues/55)  
 **Milestone:** M15 — MeliPayamak Provider & UX Refinements  
 **Branch:** `feat/m15-5-professional-authentication-templates`
@@ -111,10 +111,22 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 - No provider, OTP delivery, account, WooCommerce, or unrelated admin changes.
 - No direct commits to `main`/ `master`; no changes to the external agents repository.
 
-## 8. Delivery and approval gates
+## 8. Implementation progress
+
+- [x] User approved the task-specific specification and Yalda addition.
+- [x] Added `occasion` to the PHP renderer model and server-side settings allowlist.
+- [x] Added `occasion` to the TypeScript settings contract and admin validation.
+- [x] Added Occasion-based to the site-wide Styles selector and Gutenberg block template selector.
+- [x] Added scoped Yalda decorative markup and CSS with reduced-motion handling.
+- [x] Replaced the text brand-mark fallback with the bundled SVG while retaining Media Library logo precedence.
+- [x] Added initial PHPUnit and browser coverage for occasion rendering, template validation, bundled logo fallback, decorative isolation, and reduced motion.
+- [ ] Complete remaining browser/E2E coverage and run CI.
+- [ ] Independent Code Reviewer review and PR learning comment.
+
+## 9. Delivery and approval gates
 
 - Dedicated branch and one PR linked to issue #55.
 - Conventional Commits.
 - Update product specifications and tests alongside implementation.
 - Record verified decisions, regressions, failed approaches, fixes, and CI evidence in a top-level PR learning comment.
-- User approval of the task strategy and added Yalda requirement is recorded in the conversation. This task specification is submitted for final review before source implementation begins.
+- User approval of the task strategy and added Yalda requirement is recorded in the conversation. Source implementation began only after explicit user approval of this specification.
