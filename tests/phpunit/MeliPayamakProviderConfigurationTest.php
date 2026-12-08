@@ -118,6 +118,10 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 
+		$settings['otp']['smart_backup_lines'] = array( str_repeat( '1', 33 ), '', '' );
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+
+		$settings['otp']['smart_backup_lines'] = array( '50004001', '50004002', '50004003' );
 		$settings['otp']['smart_backup_lines'][0] = '50004001';
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
 
