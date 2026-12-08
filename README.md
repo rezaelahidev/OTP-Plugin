@@ -9,13 +9,14 @@ See the [admin settings specification](docs/specs/admin-settings-panel.md), [uni
 ## MeliPayamak OTP delivery
 
 1. Configure the **Legacy WebService** username and password/API credential in the General settings section. The Console REST Auth Token profile is separate and is not used by this adapter.
-2. In OTP delivery settings, select either **Direct OTP** or **Approved pattern**.
+2. In OTP delivery settings, select **Direct OTP**, **Approved pattern**, or **SmartSMS**.
 3. Direct OTP uses the provider's fixed OTP message and requires a configured sender line.
 4. Approved pattern requires a provider-approved body ID and ordered argument groups. Each group can contain multiple ordered parts that concatenate into one argument. At least one OTP part is required; all OTP parts use the same generated code. The implementation uses the REST `BaseServiceNumber` operation with semicolon-delimited argument groups; fixed text cannot contain semicolons, and each completed argument is capped at 100 bytes.
-5. Save the settings. Use the Test tab to send a generated test code to a mobile number you control. This action sends a real SMS and may incur provider charges; it is protected by administrator capability and a WordPress REST nonce and has a per-administrator cooldown.
-6. Once configured, the existing login/register OTP forms use the same provider gateway automatically. A failed provider send invalidates the corresponding challenge.
+5. SmartSMS sends the generated code as the message text. Configure the primary sender line and, when available, two fallback sender lines in their separate fields. SmartSMS uses the provider's form-encoded REST `Smartsms/Send` operation.
+6. Save the settings. Use the Test tab to send a generated test code to a mobile number you control. This action sends a real SMS and may incur provider charges; it is protected by administrator capability and a WordPress REST nonce and has a per-administrator cooldown. The test uses the selected sender mode.
+7. Once configured, the existing login/register OTP forms use the same provider gateway automatically. A failed provider send invalidates the corresponding challenge.
 
-Both operations use fixed HTTPS REST endpoints, JSON request bodies (`Content-Type: application/json; charset=utf-8`), and TLS verification enabled. A response is accepted only when the JSON object contains `RetStatus: 1` and a valid `Value`; a provider receipt means accepted by the provider, not delivered to the handset. The adapter does not fall back to the provider's HTTP SOAP endpoints. The direct operation accepts an integer OTP, so generated codes do not begin with zero. Provider acceptance (`recId`) is not a handset delivery receipt.
+Direct OTP and approved pattern use fixed HTTPS REST endpoints with JSON request bodies (`Content-Type: application/json; charset=utf-8`). SmartSMS uses the fixed HTTPS REST `Smartsms/Send` endpoint with an `application/x-www-form-urlencoded` request body, matching the official PHP REST SDK. TLS verification is enabled for every operation. A response is accepted only when the JSON object contains `RetStatus: 1` and a valid numeric `Value`; a provider receipt means accepted by the provider, not delivered to the handset. The adapter does not fall back to SOAP or plaintext HTTP. The direct operation accepts an integer OTP, so generated codes do not begin with zero. Provider acceptance (`recId`) is not a handset delivery receipt.
 
 ## Provider delivery outcome contract
 
