@@ -435,6 +435,22 @@
 	font-size: 13px;
 }
 
+#otp-plugin-admin-app .otp-app__description-list {
+	margin: 0 0 var(--otp-space-3);
+	padding-inline-start: 1.25rem;
+	color: var(--otp-neutral-500);
+	font-size: 13px;
+}
+
+#otp-plugin-admin-app .otp-app__description-list li + li {
+	margin-block-start: var(--otp-space-1);
+}
+
+#otp-plugin-admin-app .otp-app__notice .otp-app__description-list {
+	margin: 0;
+	color: inherit;
+}
+
 #otp-plugin-admin-app .otp-app__input,
 #otp-plugin-admin-app .otp-app__select {
 	display: block;

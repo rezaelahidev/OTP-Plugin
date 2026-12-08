@@ -166,6 +166,37 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	).toBeVisible();
 } );
 
+test( 'OTP delivery method and pattern body ID align in columns with sentence-list guidance', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-general' ).click();
+	const providerCard = adminApp.locator( '#otp-panel-general .otp-app__card' ).filter( {
+		has: adminApp.getByRole( 'heading', { name: 'OTP delivery provider' } ),
+	} );
+
+	await providerCard.locator( '#provider-delivery-method' ).selectOption( 'pattern' );
+	const methodGrid = providerCard.locator( '.otp-app__provider-method-grid' );
+	await expect( methodGrid.locator( '#provider-delivery-method' ) ).toBeVisible();
+	await expect( methodGrid.locator( '#provider-pattern-body-id' ) ).toBeVisible();
+	await expect( methodGrid ).toHaveCSS( 'display', 'grid' );
+
+	const columnCount = await methodGrid.evaluate(
+		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
+	);
+	expect( columnCount ).toBe( 2 );
+
+	const guidance = providerCard.locator( '.otp-app__description-list' );
+	await expect( guidance.first().locator( 'li' ) ).toHaveCount( 3 );
+	await expect( guidance.last().locator( 'li' ) ).toHaveCount( 2 );
+
+	await page.setViewportSize( { width: 700, height: 900 } );
+	const mobileColumnCount = await methodGrid.evaluate(
+		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
+	);
+	expect( mobileColumnCount ).toBe( 1 );
+} );
+
 test( 'pattern arguments and registration custom fields share the repeatable field template', async ( {
 	page,
 } ) => {

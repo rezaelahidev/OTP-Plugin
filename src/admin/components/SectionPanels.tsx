@@ -35,6 +35,29 @@ import {
 } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
 
+type ProviderDescriptionListProps = {
+	description: string;
+	className?: string;
+};
+
+function ProviderDescriptionList( {
+	description,
+	className = '',
+}: ProviderDescriptionListProps ) {
+	const items = description
+		.split( /(?<=\.)\s+/ )
+		.map( ( item ) => item.trim() )
+		.filter( Boolean );
+
+	return (
+		<ul className={ `otp-app__description-list ${ className }`.trim() }>
+			{ items.map( ( item, index ) => (
+				<li key={ index }>{ item }</li>
+			) ) }
+		</ul>
+	);
+}
+
 type SectionPanelsProps = {
 	activeTabId: string;
 	settings: OtpSettings;
@@ -788,57 +811,51 @@ export function SectionPanels( {
 				>
 					{ settings.credentials.auth_model !==
 						'legacy_webservice' && (
-						<p className="otp-app__notice" role="status">
-							{ __(
-								'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.',
-								'melipayamak-otp'
-							) }
-						</p>
+						<div className="otp-app__notice" role="status">
+							<ProviderDescriptionList
+								description={ __(
+									'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.',
+									'melipayamak-otp'
+								) }
+							/>
+						</div>
 					) }
-					<SelectControl
-						id="provider-delivery-method"
-						label={ __( 'OTP delivery method', 'melipayamak-otp' ) }
-						value={ settings.provider.delivery_method }
-						options={ [
-							{
-								value: 'unconfigured',
-								label: __(
-									'Not configured',
-									'melipayamak-otp'
-								),
-							},
-							{
-								value: 'direct_otp',
-								label: __(
-									'Direct OTP WebService method',
-									'melipayamak-otp'
-								),
-							},
-							{
-								value: 'pattern',
-								label: __(
-									'Approved pattern',
-									'melipayamak-otp'
-								),
-							},
-						] }
-						onChange={ ( deliveryMethod ) =>
-							updateProvider( {
-								delivery_method:
-									deliveryMethod as OtpSettings[ 'provider' ][ 'delivery_method' ],
-							} )
-						}
-					/>
-					{ settings.provider.delivery_method === 'direct_otp' && (
-						<p className="otp-app__notice">
-							{ __(
-								'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there.',
-								'melipayamak-otp'
-							) }
-						</p>
-					) }
-					{ settings.provider.delivery_method === 'pattern' && (
-						<>
+					<div className="otp-app__field-grid otp-app__provider-method-grid">
+						<SelectControl
+							id="provider-delivery-method"
+							label={ __( 'OTP delivery method', 'melipayamak-otp' ) }
+							value={ settings.provider.delivery_method }
+							options={ [
+								{
+									value: 'unconfigured',
+									label: __(
+										'Not configured',
+										'melipayamak-otp'
+									),
+								},
+								{
+									value: 'direct_otp',
+									label: __(
+										'Direct OTP WebService method',
+										'melipayamak-otp'
+									),
+								},
+								{
+									value: 'pattern',
+									label: __(
+										'Approved pattern',
+										'melipayamak-otp'
+									),
+								},
+							] }
+							onChange={ ( deliveryMethod ) =>
+								updateProvider( {
+									delivery_method:
+										deliveryMethod as OtpSettings[ 'provider' ][ 'delivery_method' ],
+								} )
+							}
+						/>
+						{ settings.provider.delivery_method === 'pattern' && (
 							<NumberControl
 								id="provider-pattern-body-id"
 								label={ __(
@@ -858,12 +875,26 @@ export function SectionPanels( {
 									} )
 								}
 							/>
-							<p className="otp-app__field-description">
-								{ __(
+						) }
+					</div>
+					{ settings.provider.delivery_method === 'direct_otp' && (
+						<div className="otp-app__notice">
+							<ProviderDescriptionList
+								description={ __(
+									'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there.',
+									'melipayamak-otp'
+								) }
+							/>
+						</div>
+					) }
+					{ settings.provider.delivery_method === 'pattern' && (
+						<>
+							<ProviderDescriptionList
+								description={ __(
 									'Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable.',
 									'melipayamak-otp'
 								) }
-							</p>
+							/>
 							{ settings.provider.pattern_variables.map(
 								( argument, index ) => (
 									<RepeatableFieldset
@@ -876,12 +907,12 @@ export function SectionPanels( {
 											index + 1
 										) }
 									>
-										<p className="otp-app__field-description">
-											{ __(
+										<ProviderDescriptionList
+											description={ __(
 												'Parts are concatenated in order and sent as one pattern value.',
 												'melipayamak-otp'
 											) }
-										</p>
+										/>
 										{ argument.parts.map(
 											( part, partIndex ) => {
 												const label =
@@ -983,15 +1014,15 @@ export function SectionPanels( {
 													);
 												} else {
 													control = (
-														<p className="otp-app__field-description">
-															{ sprintf(
+														<ProviderDescriptionList
+															description={ sprintf(
 																/* translators: %s is the selected dynamic pattern variable type. */ __(
 																	'%s is resolved from WordPress when the OTP is sent.',
 																	'melipayamak-otp'
 																),
 																label
 															) }
-														</p>
+														/>
 													);
 												}
 												return (
@@ -1178,12 +1209,12 @@ export function SectionPanels( {
 									{ patternVariablesError }
 								</p>
 							) }
-							<p className="otp-app__field-description">
-								{ __(
+							<ProviderDescriptionList
+								description={ __(
 									'Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons.',
 									'melipayamak-otp'
 								) }
-							</p>
+							/>
 						</>
 					) }
 				</SettingsCard>
