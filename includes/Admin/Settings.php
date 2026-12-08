@@ -614,7 +614,7 @@ final class Settings {
 		if ( '' === $login_register['template_id'] ) {
 			$login_register['template_id'] = 'basic';
 		}
-		if ( ! in_array( $login_register['template_id'], array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ) {
+		if ( ! in_array( $login_register['template_id'], array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ), true ) ) {
 			return $this->invalid_setting( 'login_register.template_id', __( 'Choose one of the available authentication templates.', 'melipayamak-otp' ) );
 		}
 
