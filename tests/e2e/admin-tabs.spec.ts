@@ -38,7 +38,10 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
 	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
 	await Promise.all( [
-		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ) ),
+		page.waitForURL(
+			( url ) => url.pathname.includes( '/wp-admin/' ),
+			{ waitUntil: 'domcontentloaded' }
+		),
 		page.locator( '#wp-submit' ).click(),
 	] );
 
@@ -350,6 +353,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	const senderMode = adminApp.locator( '#otp-sender-mode' );
 	await senderMode.selectOption( 'smart' );
 	await expect( senderMode ).toHaveValue( 'smart' );
+	await adminApp.locator( '#otp-smart-backup-line-1' ).fill( '50004001' );
 
 	// Establish a persisted non-default state without writing to the wp-env database.
 	await page.route(
