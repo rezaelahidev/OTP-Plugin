@@ -338,8 +338,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		! bootstrapAvailable || state.lifecycle === 'saving' || ! dirty;
 	const resetDescription = getResetDescription();
 	const resetConfirmLabel = __( 'Reset all', 'melipayamak-otp' );
-	const resetIconClass =
-		'otp-app__reset-modal-icon otp-app__reset-modal-icon--refresh-alert';
 
 	return (
 		<div
@@ -448,7 +446,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					isDismissible
 				>
 					<div className="otp-app__reset-modal-content">
-						<span aria-hidden="true" className={ resetIconClass } />
 						<p className="otp-app__reset-modal-text">
 							{ resetDescription }
 						</p>
