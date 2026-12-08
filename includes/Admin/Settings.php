@@ -90,9 +90,10 @@ final class Settings {
 			return;
 		}
 
-		$version = isset( $settings['schema_version'] ) && is_int( $settings['schema_version'] )
-			? $settings['schema_version']
-			: 1;
+		if ( ! isset( $settings['schema_version'] ) || ! is_int( $settings['schema_version'] ) ) {
+			return;
+		}
+		$version = $settings['schema_version'];
 		if ( 2 <= $version || 1 !== $version ) {
 			return;
 		}
@@ -106,11 +107,13 @@ final class Settings {
 			? $otp['sender_mode']
 			: 'unconfigured';
 
-		if ( isset( $provider['delivery_method'] ) ) {
+		if ( array_key_exists( 'delivery_method', $provider ) ) {
 			if ( 'direct_otp' === $provider['delivery_method'] ) {
 				$mode = 'specific';
 			} elseif ( 'pattern' === $provider['delivery_method'] ) {
 				$mode = 'service';
+			} elseif ( 'unconfigured' !== $provider['delivery_method'] ) {
+				$mode = 'unconfigured';
 			}
 		}
 
@@ -803,7 +806,7 @@ final class Settings {
 	}
 
 	/**
-	 * Validates the MeliPayamak delivery mode and approved-pattern configuration.
+	 * Validates the MeliPayamak approved-pattern configuration.
 	 *
 	 * @param mixed $settings Submitted provider settings.
 	 * @return array|WP_Error Normalized provider settings or a field error.
