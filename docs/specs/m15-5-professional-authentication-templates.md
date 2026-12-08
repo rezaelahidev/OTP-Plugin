@@ -102,6 +102,24 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 - Run the repository's applicable CI checks and repair failures until all required checks pass. Do not claim checks that were not run.
 - Independent Code Reviewer must inspect the complete diff, security/accessibility boundaries, compatibility, and test evidence before PR completion.
 
+## 6.1 Requirement traceability
+
+| ID | Requirement | Validation evidence |
+|---|---|---|
+| FR-001 | Keep every template on the shared renderer and unchanged authentication contract. | `AuthenticationFormRendererTest`, existing authentication browser/E2E suites |
+| FR-002 | Add `occasion` to server/admin/block template selection while retaining Basic as default/fallback. | `SettingsTest`, `AuthenticationFormRendererTest`, admin TypeScript validation, Styles and block selectors |
+| FR-003 | Render Yalda as the initial Occasion-based theme with decorative, non-interactive shapes. | Occasion renderer assertions and Yalda decoration browser test |
+| FR-004 | Prefer administrator-selected Media Library logo and use bundled SVG fallback otherwise. | Renderer tests for default/custom logo and existing logo visibility/embed tests |
+| FR-005 | Preserve global style defaults and per-instance overrides. | Existing authentication embed controller and customization regression suites |
+| NFR-001 | Respect reduced motion, keyboard interaction, focus visibility, and assistive-technology semantics. | Authentication customization browser tests and existing keyboard/status tests |
+| NFR-002 | Preserve responsive behavior and RTL/LTR rendering. | Existing authentication browser and WordPress E2E suites |
+| NFR-003 | Provide Persian localization for the new template selector. | POT/PO/MO consistency and script translation JSON audit |
+| AC-001 | Basic remains the persisted default and invalid template fallback. | Settings default assertion and existing invalid-template fallback test |
+| AC-002 | Occasion is accepted, persisted, and rendered with Yalda decoration. | Settings and renderer PHPUnit coverage |
+| AC-003 | Bundled SVG fallback is rendered without replacing a valid custom logo. | Renderer and embed PHPUnit coverage |
+| AC-004 | Decorative layers cannot intercept interaction and are disabled under reduced motion. | Playwright computed-style and control-visibility assertions |
+| AC-005 | Shared panel transitions and pending feedback are non-blocking and reduced-motion safe. | Playwright shared-template animation/loading test plus existing pending-state tests |
+
 ## 7. Non-goals
 
 - No new authentication renderer or authentication behavior.
@@ -120,7 +138,8 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 - [x] Added scoped Yalda decorative markup and CSS with reduced-motion handling.
 - [x] Added shared step/message entrance motion and a non-blocking loading spinner across templates; reduced-motion users do not receive animated movement.
 - [x] Replaced the text brand-mark fallback with the bundled SVG while retaining Media Library logo precedence.
-- [x] Added initial PHPUnit and browser coverage for occasion rendering, template validation, bundled logo fallback, decorative isolation, and reduced motion.
+- [x] Added PHPUnit and browser coverage for occasion rendering, template validation, bundled logo fallback, decorative isolation, shared loading/step feedback, and reduced motion.
+- [x] Updated the Persian PO/POT and script catalogs, including the compiled MO catalog.
 - [x] Added browser coverage for decorative pointer isolation, reduced-motion behavior, and shared panel/loading feedback animation.
 - [ ] Complete broader RTL/LTR, responsive, state-transition, and real WordPress E2E verification through CI.
 - [ ] Independent Code Reviewer review and PR learning comment.
