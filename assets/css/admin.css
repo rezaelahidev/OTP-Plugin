@@ -17,6 +17,11 @@
 	--otp-sidebar-text: #c3c4c7;
 	--otp-sidebar-text-strong: #f0f0f1;
 	--otp-sidebar-hover: #2f2f2f;
+	--otp-danger-50: #fff5f5;
+	--otp-danger-100: #ffe3e3;
+	--otp-danger-200: #ffc9c9;
+	--otp-danger-300: #ffa8a8;
+	--otp-danger-400: #ff8787;
 	--otp-danger-500: #ff5e5e;
 	--otp-danger-600: #e25050;
 	--otp-danger-700: #c44141;
@@ -318,7 +323,7 @@
 	grid-column: 1 / -1;
 }
 
-#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card--wide,
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card--wide,
 #otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
 	grid-column: 1 / -1;
 }
@@ -422,18 +427,6 @@
 	border-color: var(--otp-brand-500);
 	background: var(--otp-brand-500);
 	color: var(--otp-neutral-900);
-}
-
-#otp-plugin-admin-app .otp-app__field-action--danger {
-	border-color: #e4c4c4;
-	background: #fffafa;
-	color: var(--otp-danger-700);
-}
-
-#otp-plugin-admin-app .otp-app__field-action--danger:hover:not(:disabled) {
-	border-color: var(--otp-danger-600);
-	background: #fcf0f1;
-	color: var(--otp-danger-800);
 }
 
 #otp-plugin-admin-app .otp-app__field-description {
@@ -925,17 +918,6 @@
 	background: #f7f9fc;
 }
 
-#otp-plugin-admin-app .otp-app__panel-actions .button:last-child {
-	border-color: #e4c4c4;
-	color: var(--otp-danger-700);
-}
-
-#otp-plugin-admin-app .otp-app__panel-actions .button:last-child:hover {
-	border-color: var(--otp-danger-900);
-	background: #fcf0f1;
-	color: var(--otp-danger-900);
-}
-
 #otp-plugin-admin-app .button.button-primary {
 	min-height: 46px;
 	border-color: #6ac847;
@@ -967,7 +949,7 @@
 		gap: var(--otp-space-4);
 	}
 
-	#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card,
+	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card,
 	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
 		grid-column: 1 / -1;
 	}
@@ -986,6 +968,40 @@
 	border-color: #e5a323;
 	background: #e5a323;
 	color: #30343b;
+}
+
+/* One destructive treatment for reset, remove, delete, and clear actions. */
+#otp-plugin-admin-app .otp-app__button--danger,
+.components-modal__content .otp-app__button--danger {
+	min-height: 40px;
+	border: 1px solid var(--otp-danger-200);
+	border-radius: 50px;
+	padding-inline: 15px;
+	background: var(--otp-danger-50);
+	color: var(--otp-danger-800);
+}
+
+#otp-plugin-admin-app .otp-app__button--danger:hover:not(:disabled),
+.components-modal__content .otp-app__button--danger:hover:not(:disabled) {
+	border-color: var(--otp-danger-300);
+	background: var(--otp-danger-100);
+	color: var(--otp-danger-900);
+}
+
+#otp-plugin-admin-app .otp-app__button--danger:focus-visible,
+.components-modal__content .otp-app__button--danger:focus-visible {
+	outline: 2px solid var(--otp-danger-400);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+#otp-plugin-admin-app .otp-app__button--danger:disabled,
+.components-modal__content .otp-app__button--danger:disabled {
+	border-color: var(--otp-neutral-200);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-400);
+	cursor: not-allowed;
+	opacity: 0.75;
 }
 
 /* M15.4 — reset confirmation modal iconography and actions. */
@@ -1047,29 +1063,6 @@
 	border-color: var(--otp-neutral-400);
 	background: var(--otp-neutral-50);
 	color: var(--otp-neutral-900);
-}
-
-.components-modal__content .otp-app__modal-actions .otp-app__button--danger {
-	min-height: 46px;
-	border: 1px solid #e4c4c4;
-	border-radius: 50px;
-	padding-inline: 28px;
-	background: var(--otp-neutral-0);
-	color: var(--otp-danger-700);
-}
-
-.components-modal__content .otp-app__modal-actions .otp-app__button--danger:hover {
-	border-color: var(--otp-danger-600);
-	background: var(--otp-neutral-50);
-	color: var(--otp-danger-800);
-}
-
-#otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
-	border-color: #e4c4c4;
-	color: var(--otp-danger-700);
-	min-height: 46px;
-	border-radius: 50px;
-	padding-inline: 28px;
 }
 
 
