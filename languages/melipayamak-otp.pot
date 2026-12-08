@@ -533,6 +533,12 @@ msgstr ""
 msgid "Tapsi-inspired"
 msgstr ""
 
+#: src/admin/components/SectionPanels.tsx
+#: blocks/authentication/index.js
+#: build/index.js:1
+msgid "Occasion-based (Yalda)"
+msgstr
+
 #: blocks/authentication/index.js:40
 msgid "Show"
 msgstr ""
