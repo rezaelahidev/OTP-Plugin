@@ -146,7 +146,7 @@ describe( 'OTP admin settings draft state', () => {
 
 	it( 'resets relocated settings according to their visible panel ownership', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
-initial.otp.sender_line = '30001234';
+		initial.otp.sender_line = '30001234';
 		initial.login_register.fallback_bale_enabled = true;
 		initial.login_register.fallback_voice_enabled = true;
 		initial.login_register.template_id = 'snapp';
@@ -259,7 +259,7 @@ initial.otp.sender_line = '30001234';
 	it( 'disables saving while clean or saving, and confirms only after success', () => {
 		const clean = createSettingsState();
 		const draft = cloneSettings( clean.draft );
-draft.otp.sender_mode = 'specific';
+		draft.otp.sender_mode = 'specific';
 		const edited = settingsReducer( clean, { type: 'update', draft } );
 		const saving = settingsReducer( edited, { type: 'save-start' } );
 
@@ -277,7 +277,7 @@ draft.otp.sender_mode = 'specific';
 		expect( isSaveDisabled( saved ) ).toBe( true );
 
 		const changedAgain = cloneSettings( saved.draft );
-changedAgain.otp.sender_mode = 'smart';
+		changedAgain.otp.sender_mode = 'smart';
 		const editedAfterSave = settingsReducer( saved, {
 			type: 'update',
 			draft: changedAgain,
@@ -313,14 +313,14 @@ changedAgain.otp.sender_mode = 'smart';
 	it( 'keeps changes made during a request after accepting the server response', () => {
 		const initial = createSettingsState();
 		const submitted = cloneSettings( initial.draft );
-submitted.otp.sender_mode = 'specific';
+		submitted.otp.sender_mode = 'specific';
 		const edited = settingsReducer( initial, {
 			type: 'update',
 			draft: submitted,
 		} );
 		const saving = settingsReducer( edited, { type: 'save-start' } );
 		const laterDraft = cloneSettings( submitted );
-laterDraft.otp.sender_mode = 'smart';
+		laterDraft.otp.sender_mode = 'smart';
 		const editedWhileSaving = settingsReducer( saving, {
 			type: 'update',
 			draft: laterDraft,
@@ -346,7 +346,7 @@ laterDraft.otp.sender_mode = 'smart';
 		const submitted = cloneSettings( initial );
 		const editedDraft = cloneSettings( initial );
 		editedDraft.credentials.auth_model = 'unconfigured';
-editedDraft.otp.sender_mode = 'smart';
+		editedDraft.otp.sender_mode = 'smart';
 		const savingState = {
 			...state,
 			draft: editedDraft,
@@ -361,7 +361,7 @@ editedDraft.otp.sender_mode = 'smart';
 			normalized,
 		} );
 
-		expect( saved.draft.otp.sender_mode ).toBe( true );
+		expect( saved.draft.otp.sender_mode ).toBe( 'smart' );
 		expect( saved.draft.credentials.auth_model ).toBe( 'unconfigured' );
 		expect(
 			saved.draft.credentials.legacy_webservice.username_configured
