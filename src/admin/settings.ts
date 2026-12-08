@@ -132,7 +132,7 @@ export interface OtpSettings {
 		pattern_variables: PatternVariableSetting[];
 	};
 	login_register: {
-		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi';
+		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi' | 'occasion';
 		verification_mode: 'otp' | 'password' | 'both';
 		registration_enabled: boolean;
 		login_path_enabled: boolean;
@@ -489,7 +489,7 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		) &&
 		isRecord( settings.login_register ) &&
 		isString( settings.login_register.template_id ) &&
-		[ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
+		[ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ].includes(
 			settings.login_register.template_id
 		) &&
 		typeof settings.login_register.verification_mode === 'string' &&
@@ -680,7 +680,7 @@ export function validateSettings(
 	}
 
 	if (
-		! [ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
+		! [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ].includes(
 			settings.login_register.template_id
 		)
 	) {
