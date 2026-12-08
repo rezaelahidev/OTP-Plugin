@@ -82,7 +82,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 						$this->configuration->custom_fields()
 					);
 			}
-			$variables[] = $this->variable_resolver->sanitize_argument( implode( '', $parts ) );
+			$variables[] = $this->variable_resolver->sanitize_argument( implode( ' ', $parts ) );
 		}
 
 		return $this->normalize_transport_result(
