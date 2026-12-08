@@ -82,7 +82,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 	public function test_supported_templates_use_the_same_shared_authentication_markup(): void {
 		$settings = Settings::defaults();
 
-		foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi' ) as $template_id ) {
+		foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ) as $template_id ) {
 			$settings['login_register']['template_id'] = $template_id;
 			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
