@@ -73,6 +73,36 @@ test( 'Yalda occasion decoration is non-interactive and honors reduced motion', 
 	await expect( page.getByRole( 'button', { name: 'Continue' } ) ).toBeVisible();
 } );
 
+test( 'shared templates animate revealed steps and pending submission feedback', async ( {
+	page,
+} ) => {
+	await page.setContent( `
+		<div class="mp-otp-auth mp-otp-auth--template-basic">
+			<section class="mp-otp-auth__panel"><p>Login panel</p></section>
+			<form class="mp-otp-auth__form" aria-busy="true">
+				<button class="mp-otp-auth__submit" type="submit">Continue</button>
+			</form>
+		</div>
+	` );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+
+	const feedback = await page.locator( '.mp-otp-auth' ).evaluate( ( root ) => {
+		const panel = root.querySelector( '.mp-otp-auth__panel' );
+		const button = root.querySelector( '.mp-otp-auth__submit' );
+		return {
+			panelAnimation: panel ? getComputedStyle( panel ).animationName : '',
+			spinnerAnimation: button
+				? getComputedStyle( button, '::after' ).animationName
+				: '',
+		};
+	} );
+
+	expect( feedback ).toEqual( {
+		panelAnimation: 'mp-otp-auth-enter',
+		spinnerAnimation: 'mp-otp-auth-spin',
+	} );
+} );
+
 test( 'applies every resolved presentation CSS value to the frontend form', async ( {
 	page,
 } ) => {
