@@ -1658,9 +1658,6 @@ msgid "Configuration is stored only. No OTP delivery or other runtime behavior i
 msgstr "پیکربندی فقط ذخیره می‌شود. ارسال رمز یک‌بارمصرف یا هیچ رفتار اجرایی دیگری فعال نیست."
 
 #: build/index.js:1
-msgid "The settings in this tab will be restored to defaults. Your changes will remain unsaved until you choose Save settings."
-msgstr "تنظیمات این زبانه به مقادیر پیش‌فرض بازنشانی می‌شوند. تغییرات تا زمان انتخاب «ذخیره تنظیمات» ذخیره نخواهند شد."
-
 #: build/index.js:1
 msgid "Cancel"
 msgstr "لغو"
