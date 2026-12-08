@@ -243,8 +243,8 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 				'password' => 'test-api-key',
 			),
 		);
+		$settings['otp']['sender_mode'] = 'pattern' === $delivery_method ? 'service' : 'specific';
 		$settings['provider'] = array(
-			'delivery_method'   => $delivery_method,
 			'pattern_body_id'   => 'pattern' === $delivery_method ? 123 : 0,
 			'pattern_variant'   => 'base_number',
 			'pattern_variables' => array(
