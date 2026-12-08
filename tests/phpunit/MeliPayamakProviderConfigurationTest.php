@@ -42,8 +42,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 	public function test_pattern_configuration_does_not_require_a_sender_line(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['otp']['sender_line'] = '';
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method'   => 'pattern',
 			'pattern_body_id'   => 123,
 			'pattern_variant'   => 'base_number',
 			'pattern_variables' => array(
@@ -59,8 +59,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 	public function test_pattern_configuration_requires_an_otp_placeholder_and_allows_repeats(): void {
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method'    => 'pattern',
 			'pattern_body_id'    => 123,
 			'pattern_variant'    => 'base_number',
 			'pattern_variables'  => array(
@@ -89,8 +89,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 	public function test_pattern_configuration_rejects_semicolons_in_fixed_values(): void {
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method'   => 'pattern',
 			'pattern_body_id'   => 123,
 			'pattern_variant'   => 'base_number4',
 			'pattern_variables' => array(
@@ -137,8 +137,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		update_user_meta( $user_id, 'first_name', 'Ada' );
 
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method'   => 'pattern',
 			'pattern_body_id'   => 123,
 			'pattern_variant'   => 'base_number2',
 			'pattern_variables' => array(
@@ -186,8 +186,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 	public function test_gateway_keeps_user_variables_empty_without_a_verified_account(): void {
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method'   => 'pattern',
 			'pattern_body_id'   => 456,
 			'pattern_variables' => array(
 				array( 'type' => 'user_display_name', 'value' => '' ),
@@ -229,8 +229,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 	public function test_configuration_rejects_unregistered_custom_user_meta_keys(): void {
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method'   => 'pattern',
 			'pattern_body_id'   => 123,
 			'pattern_variables' => array(
 				array( 'type' => 'user_custom_field', 'value' => 'private_token' ),
@@ -297,8 +297,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 	public function test_gateway_substitutes_generated_otp_without_reordering_pattern_variables(): void {
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-			'delivery_method'   => 'pattern',
 			'pattern_body_id'   => 123,
 			'pattern_variant'   => 'base_number',
 			'pattern_variables' => array(
@@ -326,6 +326,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 	public function test_gateway_concatenates_ordered_parts_into_one_argument_and_reuses_the_same_otp(): void {
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
 			'delivery_method' => 'pattern',
 			'pattern_body_id' => 321,
@@ -366,6 +367,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 
 	public function test_configuration_rejects_absolute_urls_in_fixed_text_parts(): void {
 		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
 			'delivery_method' => 'pattern',
 			'pattern_body_id' => 321,
@@ -386,9 +388,9 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		);
 		foreach ( $valid_values as $value ) {
 			$settings = $this->valid_direct_settings();
-			$settings['provider'] = array(
-				'delivery_method'   => 'pattern',
-				'pattern_body_id'   => 321,
+			$settings['otp']['sender_mode'] = 'service';
+		$settings['provider'] = array(
+					'pattern_body_id'   => 321,
 				'pattern_variables' => array(
 					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
 					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
@@ -411,9 +413,9 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		);
 		foreach ( $invalid_values as $value ) {
 			$settings = $this->valid_direct_settings();
-			$settings['provider'] = array(
-				'delivery_method'   => 'pattern',
-				'pattern_body_id'   => 321,
+			$settings['otp']['sender_mode'] = 'service';
+		$settings['provider'] = array(
+					'pattern_body_id'   => 321,
 				'pattern_variables' => array(
 					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
 					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
@@ -432,8 +434,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 					'password' => 'fixture-api-key',
 				),
 			),
-			'otp' => array( 'sender_line' => '50004001' ),
-			'provider' => array( 'delivery_method' => 'direct_otp' ),
+			'otp' => array( 'sender_mode' => 'specific', 'sender_line' => '50004001' ),
+			'provider' => array(),
 		);
 	}
 }
