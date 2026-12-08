@@ -70,6 +70,71 @@ final class Settings {
 	 */
 	public function activate(): void {
 		add_option( self::OPTION_NAME, self::persisted_defaults(), '', false );
+		self::maybe_upgrade();
+	}
+
+	/**
+	 * Migrates the version 1 settings contract to the unified sender contract.
+	 *
+	 * The previously active provider.delivery_method takes precedence over
+	 * otp.sender_mode. Otherwise a valid sender mode is preserved. A non-empty
+	 * otp.sender_line takes precedence over login_register.line_number.
+	 * Legacy SmartSMSLogic and SendVoiceLogic flags are discarded because they
+	 * never selected a production delivery operation.
+	 *
+	 * The schema version makes this migration idempotent.
+	 */
+	public static function maybe_upgrade(): void {
+		$settings = get_option( self::OPTION_NAME, null );
+		if ( ! is_array( $settings ) ) {
+			return;
+		}
+
+		$version = isset( $settings['schema_version'] ) && is_int( $settings['schema_version'] )
+			? $settings['schema_version']
+			: 1;
+		if ( 2 <= $version || 1 !== $version ) {
+			return;
+		}
+
+		$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] ) ? $settings['otp'] : array();
+		$provider = isset( $settings['provider'] ) && is_array( $settings['provider'] ) ? $settings['provider'] : array();
+		$login_register = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
+
+		$mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] ) &&
+			in_array( $otp['sender_mode'], array( 'unconfigured', 'specific', 'service', 'smart', 'voice' ), true )
+			? $otp['sender_mode']
+			: 'unconfigured';
+
+		if ( isset( $provider['delivery_method'] ) ) {
+			if ( 'direct_otp' === $provider['delivery_method'] ) {
+				$mode = 'specific';
+			} elseif ( 'pattern' === $provider['delivery_method'] ) {
+				$mode = 'service';
+			}
+		}
+
+		$sender_line = isset( $otp['sender_line'] ) && is_string( $otp['sender_line'] )
+			? $otp['sender_line']
+			: '';
+		if ( '' === trim( $sender_line ) && isset( $login_register['line_number'] ) && is_string( $login_register['line_number'] ) ) {
+			$sender_line = $login_register['line_number'];
+		}
+
+		$otp['sender_mode'] = $mode;
+		$otp['sender_line'] = $sender_line;
+		$settings['otp'] = $otp;
+
+		if ( isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ) {
+			unset( $settings['login_register']['line_number'] );
+		}
+		if ( isset( $settings['provider'] ) && is_array( $settings['provider'] ) ) {
+			unset( $settings['provider']['delivery_method'] );
+		}
+		unset( $settings['general'] );
+		$settings['schema_version'] = 2;
+
+		update_option( self::OPTION_NAME, $settings, false );
 	}
 
 	/**
@@ -254,6 +319,7 @@ final class Settings {
 	 * @return array Persisted settings, or documented defaults if no option exists.
 	 */
 	public static function get_settings(): array {
+		self::maybe_upgrade();
 		$settings = get_option( self::OPTION_NAME, self::persisted_defaults() );
 		$public   = self::public_settings( is_array( $settings ) ? $settings : self::defaults() );
 
@@ -269,22 +335,17 @@ final class Settings {
 	}
 
 	/**
-	 * Returns the schema version 1 defaults.
+	 * Returns the schema version 2 defaults.
 	 *
 	 * @return array Default settings.
 	 */
 	public static function defaults(): array {
 		return array(
-			'schema_version' => 1,
-			'general'        => array(
-				'send_voice_logic' => false,
-				'smart_sms_logic'  => false,
-			),
+			'schema_version' => 2,
 			'login_register' => array(
 				'template_id'            => 'basic',
 				'verification_mode'      => 'otp',
 				'registration_enabled'   => true,
-				'line_number'            => '',
 				'login_path_enabled'     => false,
 				'login_path'             => '',
 				'default_role'           => self::default_role(),
@@ -294,7 +355,6 @@ final class Settings {
 				'fallback_voice_enabled' => false,
 			),
 			'provider'       => array(
-				'delivery_method'   => 'unconfigured',
 				'pattern_body_id'   => 0,
 				'pattern_variant'   => 'base_number2',
 				'pattern_variables' => array(
@@ -362,7 +422,7 @@ final class Settings {
 	private function validate_settings( array $settings ) {
 		$error = $this->require_keys(
 			$settings,
-			array( 'schema_version', 'general', 'login_register', 'otp', 'provider', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
+			array( 'schema_version', 'login_register', 'otp', 'provider', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
 			'settings'
 		);
 
@@ -370,27 +430,17 @@ final class Settings {
 			return $error;
 		}
 
-		if ( 1 !== ( isset( $settings['schema_version'] ) ? $settings['schema_version'] : null ) ) {
-			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 1.', 'melipayamak-otp' ) );
+		if ( 2 !== ( isset( $settings['schema_version'] ) ? $settings['schema_version'] : null ) ) {
+			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 2.', 'melipayamak-otp' ) );
 		}
 
-		$general = $this->validate_group(
-			$settings['general'],
-			array( 'send_voice_logic', 'smart_sms_logic' ),
-			'general'
-		);
-
-		if ( is_wp_error( $general ) ) {
-			return $general;
-		}
-
+		
 		$login_register = $this->validate_group(
 			$settings['login_register'],
 			array(
 				'template_id',
 				'verification_mode',
 				'registration_enabled',
-				'line_number',
 				'login_path_enabled',
 				'login_path',
 				'default_role',
@@ -417,7 +467,7 @@ final class Settings {
 		}
 
 		$available_custom_fields = isset( $settings['advanced']['custom_fields'] ) && is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
-		$provider = $this->validate_provider_settings( $settings['provider'], $available_custom_fields );
+		$provider = $this->validate_provider_settings( $settings['provider'], $available_custom_fields, $otp['sender_mode'] );
 		if ( is_wp_error( $provider ) ) {
 			return $provider;
 		}
@@ -516,8 +566,6 @@ final class Settings {
 		}
 
 		$boolean_fields = array(
-			'general.send_voice_logic',
-			'general.smart_sms_logic',
 			'login_register.login_path_enabled',
 			'login_register.registration_enabled',
 			'login_register.fallback_bale_enabled',
@@ -552,11 +600,6 @@ final class Settings {
 		}
 		if ( ! in_array( $login_register['template_id'], array( 'basic', 'digikala', 'snapp', 'tapsi' ), true ) ) {
 			return $this->invalid_setting( 'login_register.template_id', __( 'Choose one of the available authentication templates.', 'melipayamak-otp' ) );
-		}
-
-		$login_register['line_number'] = $this->bounded_text( $login_register['line_number'], 'login_register.line_number', 32 );
-		if ( is_wp_error( $login_register['line_number'] ) ) {
-			return $login_register['line_number'];
 		}
 
 		$login_register['login_path'] = $this->bounded_text( $login_register['login_path'], 'login_register.login_path', 200 );
@@ -605,7 +648,7 @@ final class Settings {
 			return $otp['sender_line'];
 		}
 
-		if ( 'direct_otp' === $provider['delivery_method'] && '' === trim( $otp['sender_line'] ) ) {
+		if ( 'specific' === $otp['sender_mode'] && '' === trim( $otp['sender_line'] ) ) {
 			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for direct OTP delivery.', 'melipayamak-otp' ) );
 		}
 
@@ -694,16 +737,11 @@ final class Settings {
 		}
 
 		return array(
-			'schema_version' => 1,
-			'general'        => array(
-				'send_voice_logic' => $general['send_voice_logic'],
-				'smart_sms_logic'  => $general['smart_sms_logic'],
-			),
+			'schema_version' => 2,
 			'login_register' => array(
 				'template_id'            => $login_register['template_id'],
 				'verification_mode'      => $login_register['verification_mode'],
 				'registration_enabled'   => $login_register['registration_enabled'],
-				'line_number'            => $login_register['line_number'],
 				'login_path_enabled'     => $login_register['login_path_enabled'],
 				'login_path'             => $login_register['login_path'],
 				'default_role'           => $login_register['default_role'],
@@ -770,18 +808,14 @@ final class Settings {
 	 * @param mixed $settings Submitted provider settings.
 	 * @return array|WP_Error Normalized provider settings or a field error.
 	 */
-	private function validate_provider_settings( $settings, array $available_custom_fields = array() ) {
+	private function validate_provider_settings( $settings, array $available_custom_fields = array(), $sender_mode = 'unconfigured' ) {
 		$provider = $this->validate_group(
 			$settings,
-			array( 'delivery_method', 'pattern_body_id', 'pattern_variant', 'pattern_variables' ),
+			array( 'pattern_body_id', 'pattern_variant', 'pattern_variables' ),
 			'provider'
 		);
 		if ( is_wp_error( $provider ) ) {
 			return $provider;
-		}
-
-		if ( ! is_string( $provider['delivery_method'] ) || ! in_array( $provider['delivery_method'], array( 'unconfigured', 'direct_otp', 'pattern' ), true ) ) {
-			return $this->invalid_setting( 'provider.delivery_method', __( 'Choose a supported OTP delivery method.', 'melipayamak-otp' ) );
 		}
 
 		if ( ! is_int( $provider['pattern_body_id'] ) || $provider['pattern_body_id'] < 0 || $provider['pattern_body_id'] > 2147483647 ) {
@@ -862,12 +896,11 @@ final class Settings {
 		if ( $otp_count < 1 ) {
 			return $this->invalid_setting( 'provider.pattern_variables', __( 'An approved pattern must contain at least one OTP placeholder.', 'melipayamak-otp' ) );
 		}
-		if ( 'pattern' === $provider['delivery_method'] && $provider['pattern_body_id'] < 1 ) {
+		if ( 'service' === $sender_mode && $provider['pattern_body_id'] < 1 ) {
 			return $this->invalid_setting( 'provider.pattern_body_id', __( 'Enter the approved pattern body ID before selecting pattern delivery.', 'melipayamak-otp' ) );
 		}
 
 		return array(
-			'delivery_method'   => $provider['delivery_method'],
 			'pattern_body_id'   => $provider['pattern_body_id'],
 			'pattern_variant'   => 'base_number2',
 			'pattern_variables' => $normalized_variables,
