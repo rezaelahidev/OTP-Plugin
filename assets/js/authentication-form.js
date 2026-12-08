@@ -415,10 +415,7 @@
 					this.view.showFieldError( field );
 					const fallbackMessage = t(
 						'request_error',
-						wp.i18n.__(
-							'انجام درخواست ممکن نشد.',
-							'melipayamak-otp'
-						)
+						'انجام درخواست ممکن نشد.'
 					);
 					this.view.showMessage(
 						error instanceof Error
