@@ -19,7 +19,7 @@ use WP_Error;
 final class MeliPayamakSoapVoiceOtpTransport implements MeliPayamakVoiceOtpTransport {
 
 	private const ENDPOINT   = 'https://api.payamak-panel.com/post/Voice.asmx';
-	private const NAMESPACE  = 'http://tempuri.org/';
+	private const SOAP_NAMESPACE  = 'http://tempuri.org/';
 	private const TIMEOUT    = 15;
 	private const MAX_LENGTH = 16384;
 
@@ -45,7 +45,7 @@ final class MeliPayamakSoapVoiceOtpTransport implements MeliPayamakVoiceOtpTrans
 				'headers'             => array(
 					'Accept'       => 'text/xml',
 					'Content-Type' => 'text/xml; charset=utf-8',
-					'SOAPAction'   => '"' . self::NAMESPACE . 'SendVoiceOtp"',
+					'SOAPAction'   => '"' . self::SOAP_NAMESPACE . 'SendVoiceOtp"',
 				),
 				'body' => $body,
 			)
@@ -114,7 +114,7 @@ final class MeliPayamakSoapVoiceOtpTransport implements MeliPayamakVoiceOtpTrans
 			. '<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
 			. 'xmlns:xsd="http://www.w3.org/2001/XMLSchema" '
 			. 'xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">'
-			. '<soap:Body><SendVoiceOtp xmlns="' . self::NAMESPACE . '">'
+			. '<soap:Body><SendVoiceOtp xmlns="' . self::SOAP_NAMESPACE . '">'
 			. '<username>' . $escape( $username ) . '</username>'
 			. '<password>' . $escape( $password ) . '</password>'
 			. '<to>' . $escape( $destination ) . '</to>'
