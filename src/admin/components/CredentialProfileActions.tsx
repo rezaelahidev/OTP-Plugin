@@ -60,7 +60,7 @@ export function CredentialProfileActions( {
 				</p>
 			) }
 			<button
-				className={ `button ${ stagedClear ? "button-secondary" : "otp-app__button--danger" }` }
+				className={ stagedClear ? 'button button-secondary' : 'button otp-app__button--danger' }
 				disabled={ saving || ! saveAllowed }
 				onClick={ () =>
 					stagedClear ? onCancel( profile ) : onClear( profile )
