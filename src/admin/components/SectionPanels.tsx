@@ -829,10 +829,10 @@ export function SectionPanels( {
 								'provider.pattern_body_id'
 							) }
 							onChange={ ( patternBodyId ) =>
-							updateProvider( {
-								pattern_body_id: patternBodyId,
-							} )
-						}
+								updateProvider( {
+									pattern_body_id: patternBodyId,
+								} )
+							}
 						/>
 					) }
 					{ settings.otp.sender_mode === 'specific' && (
