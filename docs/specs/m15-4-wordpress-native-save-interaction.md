@@ -138,3 +138,10 @@ Implementation and test results will be appended here as work is completed. No p
 - Reset All retains its confirmation modal and Tabler `refresh-alert` icon.
 - Reset All modal actions now use the established OTP-Plugin danger-button treatment and neutral tokens for Cancel, including token-based hover/focus colors.
 - E2E coverage asserts immediate tab reset, modal-only Reset All, draft-only behavior, and the semantic danger/neutral action styling.
+
+### Follow-up refinement — 2026-12-08 (pattern field actions)
+
+- Pattern editor action groups now use consistent flex wrapping, token-based spacing, and a subtle separator from the associated field content.
+- Add-part actions use the brand primary treatment; reorder actions use neutral styling; remove-part actions use the danger treatment.
+- Disabled controls have a muted, non-interactive appearance, and keyboard focus remains clearly visible.
+- The action styling is scoped to the admin app and does not change pattern data, ordering rules, or provider behavior.
