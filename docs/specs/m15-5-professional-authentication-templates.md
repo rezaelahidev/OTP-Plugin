@@ -118,9 +118,10 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 - [x] Added `occasion` to the TypeScript settings contract and admin validation.
 - [x] Added Occasion-based to the site-wide Styles selector and Gutenberg block template selector.
 - [x] Added scoped Yalda decorative markup and CSS with reduced-motion handling.
+- [x] Added shared step/message entrance motion and a non-blocking loading spinner across templates; reduced-motion users do not receive animated movement.
 - [x] Replaced the text brand-mark fallback with the bundled SVG while retaining Media Library logo precedence.
 - [x] Added initial PHPUnit and browser coverage for occasion rendering, template validation, bundled logo fallback, decorative isolation, and reduced motion.
-- [x] Added browser coverage for decorative pointer isolation and reduced-motion behavior.
+- [x] Added browser coverage for decorative pointer isolation, reduced-motion behavior, and shared panel/loading feedback animation.
 - [ ] Complete broader RTL/LTR, responsive, state-transition, and real WordPress E2E verification through CI.
 - [ ] Independent Code Reviewer review and PR learning comment.
 
