@@ -1144,7 +1144,7 @@ export function SectionPanels( {
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__button--danger"
 												type="button"
 												onClick={ () =>
 													removePatternVariable(
@@ -1580,7 +1580,7 @@ export function SectionPanels( {
 								</div>
 							) }
 							<button
-								className="button"
+								className="button otp-app__button--danger"
 								onClick={ () =>
 									updateAdvanced( {
 										custom_fields:
