@@ -815,26 +815,26 @@ export function SectionPanels( {
 					) }
 
 					{ settings.otp.sender_mode === 'service' && (
-							<NumberControl
-								id="provider-pattern-body-id"
-								label={ __(
-									'Approved pattern body ID',
-									'melipayamak-otp'
-								) }
-								min={ 1 }
-								max={ 2147483647 }
-								value={ settings.provider.pattern_body_id }
-								error={ getFieldError(
-									fieldErrors,
-									'provider.pattern_body_id'
-								) }
-								onChange={ ( patternBodyId ) =>
-									updateProvider( {
-										pattern_body_id: patternBodyId,
-									} )
-								}
-							/>
-						) }
+						<NumberControl
+							id="provider-pattern-body-id"
+							label={ __(
+								'Approved pattern body ID',
+								'melipayamak-otp'
+							) }
+							min={ 1 }
+							max={ 2147483647 }
+							value={ settings.provider.pattern_body_id }
+							error={ getFieldError(
+								fieldErrors,
+								'provider.pattern_body_id'
+							) }
+							onChange={ ( patternBodyId ) =>
+							updateProvider( {
+								pattern_body_id: patternBodyId,
+							} )
+						}
+						/>
+					) }
 					{ settings.otp.sender_mode === 'specific' && (
 						<div className="otp-app__notice">
 							<ProviderDescriptionList
