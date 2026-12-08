@@ -531,6 +531,12 @@ msgstr "با الهام از اسنپ"
 msgid "Tapsi-inspired"
 msgstr "با الهام از تپسی"
 
+#: src/admin/components/SectionPanels.tsx
+#: blocks/authentication/index.js
+#: build/index.js:1
+msgid "Occasion-based (Yalda)"
+msgstr "مناسبتی (یلدا)"
+
 #: blocks/authentication/index.js:40
 msgid "Show"
 msgstr "نمایش"
