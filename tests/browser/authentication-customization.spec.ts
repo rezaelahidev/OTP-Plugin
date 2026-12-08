@@ -36,6 +36,43 @@ const customizedForm = `
 	</div>
 `;
 
+test( 'Yalda occasion decoration is non-interactive and honors reduced motion', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setContent( `
+		<div class="mp-otp-auth mp-otp-auth--template-occasion">
+			<div class="mp-otp-auth__occasion-art" aria-hidden="true">
+				<span class="mp-otp-auth__occasion-pomegranate"></span>
+				<span class="mp-otp-auth__occasion-orb"></span>
+				<span class="mp-otp-auth__occasion-star"></span>
+			</div>
+			<form class="mp-otp-auth__form"><input aria-label="Phone"><button class="mp-otp-auth__submit">Continue</button></form>
+		</div>
+	` );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+
+	const decoration = await page.locator( '.mp-otp-auth__occasion-art' ).evaluate( ( element ) => {
+		const root = element.closest( '.mp-otp-auth' );
+		const shape = element.querySelector( '.mp-otp-auth__occasion-pomegranate' );
+		return {
+			pointerEvents: getComputedStyle( element ).pointerEvents,
+			ariaHidden: element.getAttribute( 'aria-hidden' ),
+			animationName: shape ? getComputedStyle( shape ).animationName : '',
+			rootPosition: root ? getComputedStyle( root ).position : '',
+		};
+	} );
+
+	expect( decoration ).toEqual( {
+		pointerEvents: 'none',
+		ariaHidden: 'true',
+		animationName: 'none',
+		rootPosition: 'relative',
+	} );
+	await expect( page.getByLabel( 'Phone' ) ).toBeVisible();
+	await expect( page.getByRole( 'button', { name: 'Continue' } ) ).toBeVisible();
+} );
+
 test( 'applies every resolved presentation CSS value to the frontend form', async ( {
 	page,
 } ) => {
