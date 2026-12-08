@@ -814,8 +814,7 @@ export function SectionPanels( {
 						</div>
 					) }
 
-
-						{ settings.otp.sender_mode === 'service' && (
+					{ settings.otp.sender_mode === 'service' && (
 							<NumberControl
 								id="provider-pattern-body-id"
 								label={ __(
