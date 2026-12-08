@@ -397,6 +397,18 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'credential_updates.console_rest.auth_token', $error->get_error_data()['field'] );
 	}
 
+	public function test_invalid_sender_mode_is_rejected_server_side(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['otp']['sender_mode'] = 'unsupported-mode';
+
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'otp.sender_mode', $error->get_error_data()['field'] );
+	}
+
 	public function test_provider_delivery_configuration_is_validated_and_persisted(): void {
 		$settings = new Settings();
 		$settings->activate();
