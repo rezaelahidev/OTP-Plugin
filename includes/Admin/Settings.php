@@ -108,11 +108,8 @@ final class Settings {
 			? $settings['login_register']
 			: array();
 
-		$allowed_modes = array( 'unconfigured', 'specific', 'service', 'smart', 'voice' );
-		$mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] ) &&
-			in_array( $otp['sender_mode'], $allowed_modes, true )
-			? $otp['sender_mode']
-			: 'unconfigured';
+		// Version 1 sender_mode was not consumed by the runtime; never activate it.
+		$mode = 'unconfigured';
 
 		if ( array_key_exists( 'delivery_method', $provider ) ) {
 			if ( 'direct_otp' === $provider['delivery_method'] ) {
