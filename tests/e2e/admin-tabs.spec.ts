@@ -394,7 +394,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 
 	await cancelButton.click();
 	await expect( dialog ).toHaveCount( 0 );
-	await expect( smartSmsToggle ).toBeChecked();
+	await expect( senderMode ).toHaveValue( 'voice' );
 
 	await resetAllTrigger.click();
 	await dialog.getByRole( 'button', { name: 'Reset all' } ).click();
