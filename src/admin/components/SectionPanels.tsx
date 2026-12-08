@@ -138,9 +138,9 @@ const patternVariableTypeOptions = [
 	},
 ];
 const backupLineLabels = [
+	__( 'Sender line', 'melipayamak-otp' ),
 	__( 'Backup line 1', 'melipayamak-otp' ),
 	__( 'Backup line 2', 'melipayamak-otp' ),
-	__( 'Backup line 3', 'melipayamak-otp' ),
 ];
 
 export function SectionPanels( {
@@ -210,7 +210,9 @@ export function SectionPanels( {
 		( ( settings.otp.sender_mode === 'specific' &&
 			Boolean( settings.otp.sender_line.trim() ) ) ||
 			( settings.otp.sender_mode === 'service' &&
-				hasValidPatternTestConfiguration ) );
+				hasValidPatternTestConfiguration ) ||
+			( settings.otp.sender_mode === 'smart' &&
+				Boolean( settings.otp.smart_backup_lines[ 0 ].trim() ) ) );
 	const selectedRole = currentRoleIsAvailable
 		? settings.login_register.default_role
 		: '';
@@ -2286,9 +2288,8 @@ function SenderControls( {
 					onChange={ onLineChange }
 				/>
 			) }
-			{ senderMode === 'smart' && (
-				<div className="otp-app__field-grid">
-					{ smartBackupLines.map( ( line, index ) => (
+			{ senderMode === 'smart'
+				? smartBackupLines.map( ( line, index ) => (
 						<TextControl
 							error={ errorFor(
 								`otp.smart_backup_lines.${ index }`
@@ -2303,9 +2304,9 @@ function SenderControls( {
 								onSmartLineChange( index as 0 | 1 | 2, value )
 							}
 						/>
-					) ) }
-				</div>
-			) }
+				  ) )
+				: null }
+
 			{ senderMode === 'unconfigured' && (
 				<p className="otp-app__field-description">
 					{ __(

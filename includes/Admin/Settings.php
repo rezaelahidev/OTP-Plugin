@@ -684,6 +684,10 @@ final class Settings {
 			}
 		}
 
+		if ( 'smart' === $otp['sender_mode'] && '' === trim( $otp['smart_backup_lines'][0] ) ) {
+			return $this->invalid_setting( 'otp.smart_backup_lines.0', __( 'This setting is required.', 'melipayamak-otp' ) );
+		}
+
 		if ( ! is_int( $styles['logo_attachment_id'] ) || $styles['logo_attachment_id'] < 0 ) {
 			return $this->invalid_setting( 'styles.logo_attachment_id', __( 'Choose a valid image from the media library.', 'melipayamak-otp' ) );
 		}

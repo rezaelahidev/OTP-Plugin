@@ -74,6 +74,19 @@ describe( 'OTP admin settings draft state', () => {
 		] );
 	} );
 
+	it( 'requires the primary sender line when Smart delivery is selected', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.otp.sender_mode = 'smart';
+		expect( validateSettings( settings ) ).toHaveProperty( [
+			'otp.smart_backup_lines.0',
+		] );
+
+		settings.otp.smart_backup_lines[ 0 ] = '50004001';
+		expect( validateSettings( settings ) ).not.toHaveProperty( [
+			'otp.smart_backup_lines.0',
+		] );
+	} );
+
 	it( 'accepts repeated dynamic WordPress variables and configured custom fields', () => {
 		const settings = cloneSettings( DEFAULT_SETTINGS );
 		settings.advanced.custom_fields = [

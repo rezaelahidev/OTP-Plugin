@@ -27,6 +27,26 @@ interface MeliPayamakOtpTransport {
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code );
 
 	/**
+	 * Send through the provider's SmartSMS operation.
+	 *
+	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
+	 * @param string                           $destination Provider-compatible recipient.
+	 * @param string                           $text Generated OTP content.
+	 * @param string                           $from Primary sender line.
+	 * @param string                           $from_support_one First fallback sender line.
+	 * @param string                           $from_support_two Second fallback sender line.
+	 * @return true|MeliPayamakTransportResult|WP_Error Delivery result.
+	 */
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	);
+
+	/**
 	 * Send through an approved provider pattern.
 	 *
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.

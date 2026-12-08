@@ -103,12 +103,56 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 	}
 
 	public function test_unimplemented_sender_modes_fail_closed_without_provider_transport(): void {
-		foreach ( array( 'unconfigured', 'smart', 'voice' ) as $sender_mode ) {
+		foreach ( array( 'unconfigured', 'voice' ) as $sender_mode ) {
 			$settings = $this->valid_direct_settings();
 			$settings['otp']['sender_mode'] = $sender_mode;
 
 			$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 		}
+	}
+
+	public function test_smart_configuration_requires_a_primary_sender_and_preserves_fallback_order(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'smart';
+		$settings['otp']['smart_backup_lines'] = array( '', '50004002', '50004003' );
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+
+		$settings['otp']['smart_backup_lines'] = array( str_repeat( '1', 33 ), '', '' );
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+
+		$settings['otp']['smart_backup_lines'] = array( '50004001', '50004002', '50004003' );
+		$settings['otp']['smart_backup_lines'][0] = '50004001';
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$this->assertSame( 'smart', $configuration->mode() );
+		$this->assertSame( array( '50004001', '50004002', '50004003' ), $configuration->smart_senders() );
+	}
+
+	public function test_gateway_routes_smart_mode_with_the_generated_code_and_ordered_sender_lines(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'smart';
+		$settings['otp']['smart_backup_lines'] = array( '50004001', '50004002', '50004003' );
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway   = new MeliPayamakOtpDeliveryGateway(
+			$configuration,
+			$transport,
+			new MeliPayamakRecipientFormatter()
+		);
+
+		$result = $gateway->deliver( '+989121234567', '654321', true );
+
+		$this->assertTrue( $result->is_accepted() );
+		$this->assertSame( 'smart', $transport->method );
+		$this->assertSame( '09121234567', $transport->destination );
+		$this->assertSame(
+			array( '654321', '50004001', '50004002', '50004003' ),
+			$transport->variables
+		);
 	}
 
 	public function test_gateway_routes_direct_otp_with_the_configured_sender_and_generated_code(): void {
@@ -462,6 +506,21 @@ final class MeliPayamakProviderTransportFixture implements MeliPayamakOtpTranspo
 		return true;
 	}
 
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
+		$this->method        = 'smart';
+		$this->destination   = $destination;
+		$this->variables     = array( $text, $from, $from_support_one, $from_support_two );
+		$this->configuration = $configuration;
+		return true;
+	}
+
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
 		$this->method        = 'pattern';
 		$this->destination   = $destination;
@@ -479,6 +538,17 @@ final class MeliPayamakReceiptTransportFixture implements MeliPayamakOtpTranspor
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
 		return new MeliPayamakTransportResult( '5084123456789012345' );
 	}
+
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
+		return new MeliPayamakTransportResult( '5084123456789012345' );
+	}
 }
 
 
@@ -488,6 +558,17 @@ final class MeliPayamakIndeterminateTransportFixture implements MeliPayamakOtpTr
 	}
 
 	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
+		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
+	}
+
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
 		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
 	}
 }

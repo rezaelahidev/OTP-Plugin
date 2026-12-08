@@ -38,7 +38,10 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
 	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
 	await Promise.all( [
-		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ) ),
+		page.waitForURL(
+			( url ) => url.pathname.includes( '/wp-admin/' ),
+			{ waitUntil: 'domcontentloaded' }
+		),
 		page.locator( '#wp-submit' ).click(),
 	] );
 
@@ -131,6 +134,44 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	}
 	await otpPanel.locator( '#otp-sender-mode' ).selectOption( 'specific' );
 	await expect( otpPanel.locator( '#otp-sender-line' ) ).toBeVisible();
+
+	await otpPanel.locator( '#otp-sender-mode' ).selectOption( 'smart' );
+	const smartLineIds = [
+		'#otp-smart-backup-line-1',
+		'#otp-smart-backup-line-2',
+		'#otp-smart-backup-line-3',
+	];
+	for ( const selector of smartLineIds ) {
+		await expect( otpPanel.locator( selector ) ).toBeVisible();
+	}
+
+	for ( const viewport of [
+		{ width: 1280, height: 900 },
+		{ width: 900, height: 900 },
+		{ width: 390, height: 844 },
+	] ) {
+		await page.setViewportSize( viewport );
+		const fieldRects = await Promise.all(
+			smartLineIds.map( ( selector ) =>
+				otpPanel.locator( selector ).evaluate( ( input ) => {
+					const field = input.closest( '.otp-app__field' );
+					const rect = field?.getBoundingClientRect();
+					return rect
+						? { x: rect.x, y: rect.y, width: rect.width }
+						: null;
+				} )
+			)
+		);
+		expect( fieldRects.every( Boolean ) ).toBe( true );
+		const rows = fieldRects as Array< { x: number; y: number; width: number } >;
+		expect( rows[ 0 ].x ).toBeCloseTo( rows[ 1 ].x, 0 );
+		expect( rows[ 1 ].x ).toBeCloseTo( rows[ 2 ].x, 0 );
+		expect( rows[ 0 ].width ).toBeCloseTo( rows[ 1 ].width, 0 );
+		expect( rows[ 1 ].width ).toBeCloseTo( rows[ 2 ].width, 0 );
+		expect( rows[ 0 ].y ).toBeLessThan( rows[ 1 ].y );
+		expect( rows[ 1 ].y ).toBeLessThan( rows[ 2 ].y );
+	}
+	await page.setViewportSize( { width: 1280, height: 900 } );
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
@@ -312,6 +353,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	const senderMode = adminApp.locator( '#otp-sender-mode' );
 	await senderMode.selectOption( 'smart' );
 	await expect( senderMode ).toHaveValue( 'smart' );
+	await adminApp.locator( '#otp-smart-backup-line-1' ).fill( '50004001' );
 
 	// Establish a persisted non-default state without writing to the wp-env database.
 	await page.route(

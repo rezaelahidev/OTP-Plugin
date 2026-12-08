@@ -51,11 +51,33 @@ A new registration has no WordPress user until OTP verification completes. For r
 
 Official source of truth: https://docs.melipayamak.com/webservice-rest/rest-shared-number/rest-base-service-number?lang=fa
 
+
+### SmartSMS
+
+Smart mode uses the provider's REST SmartSMS operation rather than SOAP. The official MeliPayamak PHP REST SDK constructs the endpoint as `https://rest.payamak-panel.com/api/Smartsms/Send` and submits a form-encoded POST with these exact fields:
+
+- `username`, `password`
+- `to`: normalized recipient
+- `text`: generated OTP content
+- `from`: primary sender line
+- `fromSupportOne`, `fromSupportTwo`: optional configured fallback sender lines
+
+The plugin maps the three existing `otp.smart_backup_lines` values to `from`, `fromSupportOne`, and `fromSupportTwo`, respectively. The primary sender is required; the two fallback values may remain empty. No dynamic sender-line enumeration is attempted. The ASMX `SendSmartSMS` SOAP operation is a separate supported interface and is not mixed with this REST request.
+
+The REST wrapper returns the raw provider response and does not itself document a Smart-specific response parser. The adapter therefore applies the established REST response envelope used by this plugin (`RetStatus` and `Value`): only `RetStatus = 1` with a numeric `Value` is accepted. Smart-specific undocumented error codes are not mapped; failures return a generic provider rejection. This response assumption must be revisited if MeliPayamak publishes an operation-specific response schema that differs from the shared REST envelope.
+
+The three Smart sender controls are independent full-width fields at every viewport. Their order is primary, fallback one, fallback two. The test tab uses the currently selected delivery mode, so a Smart test request exercises SmartSMS rather than silently switching to Direct OTP.
+
+Official implementation references:
+- https://github.com/Melipayamak/melipayamak-php/blob/master/src/SmsRest.php
+- https://github.com/Melipayamak/melipayamak-php/blob/master/src/SmsSoap.php
+- https://github.com/Melipayamak/melipayamak-Lua/blob/master/RestClientAsync.lua
+
 ## Transport boundary and rollout
 
-`MeliPayamakOtpTransport` is injectable and defines separate direct and pattern operations. Both operations must use fixed provider endpoints, HTTPS, TLS peer and hostname verification, bounded timeouts, JSON request bodies (`application/json; charset=utf-8`), and response normalization. A successful response must be a JSON object containing `RetStatus: 1` and a non-empty numeric `Value`; missing fields, malformed JSON, or any other `RetStatus` must fail closed. For `BaseServiceNumber`, the documented record ID must contain more than 15 digits. Do not accept raw numeric response bodies, `ReturnValue`-only envelopes, or a receipt-shaped `Value` without `RetStatus`. Credentials and OTP values must never be logged. The documented provider `Value` receipt ID is persisted in the existing challenge row's `provider_receipt_id` column as internal metadata; it is not exposed in REST responses or logs and does not prove handset delivery. A delivery timeout must not trigger an automatic retry because the provider may already have accepted the message.
+`MeliPayamakOtpTransport` is injectable and defines separate direct, pattern, and Smart operations. All operations use fixed HTTPS endpoints, TLS peer and hostname verification, bounded timeouts, and response normalization. Direct and pattern use JSON request bodies; SmartSMS uses the official REST wrapper's form-encoded request body. A successful response must be a JSON object containing `RetStatus: 1` and a non-empty numeric `Value`; missing fields, malformed JSON, or any other `RetStatus` must fail closed. For `BaseServiceNumber`, the documented record ID must contain more than 15 digits. Do not accept raw numeric response bodies, `ReturnValue`-only envelopes, or a receipt-shaped `Value` without `RetStatus`. Credentials and OTP values must never be logged. The documented provider `Value` receipt ID is persisted in the existing challenge row's `provider_receipt_id` column as internal metadata; it is not exposed in REST responses or logs and does not prove handset delivery. A delivery timeout must not trigger an automatic retry because the provider may already have accepted the message.
 
-The two official REST reference pages define the production endpoints and request fields for `SendOTP` and `BaseServiceNumber`. The adapter uses only these fixed HTTPS REST endpoints and never falls back to SOAP or plaintext HTTP.
+The official REST reference pages define `SendOTP` and `BaseServiceNumber`; the official PHP REST SDK defines the SmartSMS REST operation and its form fields. The adapter uses only these fixed HTTPS REST endpoints and never falls back to SOAP or plaintext HTTP.
 
 Do not copy the insecure TLS options shown in some provider documentation examples. Keep TLS peer and hostname verification enabled. Never blindly retry a send operation: a timeout can occur after the provider has accepted the message.
 

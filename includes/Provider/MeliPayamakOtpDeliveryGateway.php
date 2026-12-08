@@ -54,13 +54,28 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 			return OtpDeliveryResult::rejected( $destination->get_error_code() );
 		}
 
-		// Direct OTP mode is always used for test deliveries, regardless of the configured mode.
-		if ( 'direct_otp' === $this->configuration->mode() || $is_test ) {
+		// Test deliveries use the same configured provider mode as real authentication.
+		if ( 'direct_otp' === $this->configuration->mode() ) {
 			return $this->normalize_transport_result(
 				$this->transport->send_direct_otp(
 					$this->configuration,
 					$destination,
 					$code
+				)
+			);
+		}
+
+		if ( 'smart' === $this->configuration->mode() ) {
+			$senders = $this->configuration->smart_senders();
+
+			return $this->normalize_transport_result(
+				$this->transport->send_smart_sms(
+					$this->configuration,
+					$destination,
+					$code,
+					$senders[0],
+					$senders[1],
+					$senders[2]
 				)
 			);
 		}

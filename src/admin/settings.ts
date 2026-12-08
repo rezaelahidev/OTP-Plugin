@@ -587,6 +587,15 @@ export function validateSettings(
 			'melipayamak-otp'
 		);
 	}
+	if (
+		settings.otp.sender_mode === 'smart' &&
+		! settings.otp.smart_backup_lines[ 0 ].trim()
+	) {
+		errors[ 'otp.smart_backup_lines.0' ] = __(
+			'This setting is required.',
+			'melipayamak-otp'
+		);
+	}
 	const allParts = settings.provider.pattern_variables.flatMap(
 		( argument ) => argument.parts
 	);

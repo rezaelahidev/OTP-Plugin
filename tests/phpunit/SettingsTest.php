@@ -497,6 +497,17 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'otp.sender_line', $error->get_error_data()['field'] );
 
 		$submitted = Settings::defaults();
+		$submitted['otp']['sender_mode'] = 'smart';
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'otp.smart_backup_lines.0', $error->get_error_data()['field'] );
+
+		$submitted['otp']['smart_backup_lines'] = array( '50004001', '', '' );
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertSame( 'smart', $result['otp']['sender_mode'] );
+		$this->assertSame( array( '50004001', '', '' ), $result['otp']['smart_backup_lines'] );
+
+		$submitted = Settings::defaults();
 		$submitted['otp']['sender_mode'] = 'service';
 		$submitted['provider']['pattern_body_id'] = 12345;
 		$submitted['provider']['pattern_variables'] = array(
