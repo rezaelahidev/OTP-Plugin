@@ -478,6 +478,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						<div className="otp-app__modal-actions">
 							<Button
 								variant="secondary"
+								className="button"
 								onClick={ () => setResetIntent( null ) }
 							>
 								{ __( 'Cancel', 'melipayamak-otp' ) }
@@ -485,6 +486,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							<Button
 								variant="primary"
 								isDestructive
+								className="button"
 								onClick={ confirmReset }
 							>
 								{ resetConfirmLabel }

@@ -1,32 +1,39 @@
+:root {
+		--otp-brand-50: #f3fbf4;
+		--otp-brand-100: #ecf7e8;
+		--otp-brand-500: #6ac847;
+		--otp-brand-600: #5ebe56;
+		--otp-neutral-0: #fff;
+		--otp-neutral-50: #f7f9fc;
+		--otp-neutral-75: #f5f8fc;
+		--otp-neutral-200: #eaeff5;
+		--otp-neutral-300: #d1d4de;
+		--otp-neutral-400: #949494;
+		--otp-neutral-500: #85878d;
+		--otp-neutral-700: #5e6168;
+		--otp-neutral-900: #474b53;
+		--otp-sidebar-bg: #1e1e1e;
+		--otp-sidebar-border: #3c434a;
+		--otp-sidebar-text: #c3c4c7;
+		--otp-sidebar-text-strong: #f0f0f1;
+		--otp-sidebar-hover: #2f2f2f;
+		--otp-danger-500: #ff5e5e;
+		--otp-danger-600: #e25050;
+		--otp-danger-700: #c44141;
+		--otp-danger-800: #a73232;
+		--otp-danger-900: #8a2424;
+		--otp-space-1: 4px;
+		--otp-space-2: 8px;
+		--otp-space-3: 12px;
+		--otp-space-4: 15px;
+		--otp-space-5: 20px;
+		--otp-space-6: 25px;
+		--otp-space-7: 30px;
+		--otp-radius-card: 3px;
+		--otp-shadow-card: 0 5px 18px rgba(22, 34, 51, 0.04);
+}
+
 #otp-plugin-admin-app {
-	--otp-brand-50: #f3fbf4;
-	--otp-brand-100: #ecf7e8;
-	--otp-brand-500: #6ac847;
-	--otp-brand-600: #5ebe56;
-	--otp-neutral-0: #fff;
-	--otp-neutral-50: #f7f9fc;
-	--otp-neutral-75: #f5f8fc;
-	--otp-neutral-200: #eaeff5;
-	--otp-neutral-300: #d1d4de;
-	--otp-neutral-400: #949494;
-	--otp-neutral-500: #85878d;
-	--otp-neutral-700: #5e6168;
-	--otp-neutral-900: #474b53;
-	--otp-sidebar-bg: #1e1e1e;
-	--otp-sidebar-border: #3c434a;
-	--otp-sidebar-text: #c3c4c7;
-	--otp-sidebar-text-strong: #f0f0f1;
-	--otp-sidebar-hover: #2f2f2f;
-	--otp-space-1: 4px;
-	--otp-space-2: 8px;
-	--otp-space-3: 12px;
-	--otp-space-4: 15px;
-	--otp-space-5: 20px;
-	--otp-space-6: 25px;
-	--otp-space-7: 30px;
-	--otp-radius-card: 3px;
-	--otp-shadow-card: 0 5px 18px rgba(22, 34, 51, 0.04);
-	--otp-font-sans: tahoma, arial, sans-serif;
 	position: fixed;
 	z-index: 9990;
 	inset-block: var(--wp-admin--admin-bar--height, 32px) 0;
@@ -211,7 +218,7 @@
 
 #otp-plugin-admin-app .otp-app__save-error,
 #otp-plugin-admin-app .otp-app__error-notice {
-	color: #b32d2e;
+	color: var(--otp-danger-500);
 }
 
 #otp-plugin-admin-app .otp-app__main {
@@ -385,7 +392,7 @@
 
 #otp-plugin-admin-app .otp-app__input[aria-invalid="true"],
 #otp-plugin-admin-app .otp-app__select[aria-invalid="true"] {
-	border-color: #b32d2e;
+	border-color: var(--otp-danger-500);
 }
 
 #otp-plugin-admin-app .otp-app__textarea {
@@ -410,7 +417,7 @@
 
 #otp-plugin-admin-app .otp-app__field-error {
 	margin: var(--otp-space-1) 0 0;
-	color: #b32d2e;
+	color: var(--otp-danger-500);
 	font-size: 13px;
 }
 
@@ -523,7 +530,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__error-notice {
-	border-inline-start: 3px solid #b32d2e;
+	border-inline-start: 3px solid var(--otp-danger-500);
 	padding: var(--otp-space-3) var(--otp-space-4);
 	background: #fcf0f1;
 }
@@ -832,6 +839,7 @@
 	min-height: 40px;
 	border-radius: 3px;
 	padding-inline: 15px;
+	line-height: normal;
 }
 
 #otp-plugin-admin-app .button:focus-visible {
@@ -847,13 +855,13 @@
 
 #otp-plugin-admin-app .otp-app__panel-actions .button:last-child {
 	border-color: #e4c4c4;
-	color: #9a3434;
+	color: var(--otp-danger-700);
 }
 
 #otp-plugin-admin-app .otp-app__panel-actions .button:last-child:hover {
-	border-color: #b32d2e;
+	border-color: var(--otp-danger-900);
 	background: #fcf0f1;
-	color: #8a2424;
+	color: var(--otp-danger-900);
 }
 
 #otp-plugin-admin-app .button.button-primary {
@@ -910,7 +918,7 @@
 
 #otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
 	border-color: #e4c4c4;
-	color: #9a3434;
+	color: var(--otp-danger-700);
 	min-height: 46px;
 	border-radius: 50px;
 	padding-inline: 28px;
@@ -949,7 +957,7 @@
 }
 
 .components-modal__content .otp-app__reset-modal-icon--refresh-alert {
-	color: #b32d2e;
+	color: var(--otp-danger-500);
 	mask-image: url(../icons/tabler/refresh-alert.svg);
 	-webkit-mask-image: url(../icons/tabler/refresh-alert.svg);
 }
@@ -965,4 +973,12 @@
 #otp-plugin-admin-app .otp-app__save-notice {
 	max-width: 1240px;
 	margin: 0 auto var(--otp-space-4);
+}
+
+.components-modal__screen-overlay {
+	font-family: var(--otp-font-sans);
+}
+
+.components-modal__header .components-modal__header-heading {
+	font-family: var(--otp-font-sans);
 }
