@@ -124,6 +124,21 @@ final class SettingsTest extends TestCase {
 		);
 	}
 
+	public function test_unsupported_legacy_provider_method_fails_closed(): void {
+		$legacy = Settings::defaults();
+		$legacy['schema_version'] = 1;
+		$legacy['provider']['delivery_method'] = 'unknown-method';
+		$legacy['otp']['sender_mode'] = 'specific';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+
+		Settings::maybe_upgrade();
+
+		$this->assertSame(
+			'unconfigured',
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['otp']['sender_mode']
+		);
+	}
+
 	public function test_permission_requires_manage_options_and_a_rest_nonce(): void {
 		$settings = new Settings();
 		$request  = new WP_REST_Request(
