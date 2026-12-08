@@ -145,3 +145,11 @@ Implementation and test results will be appended here as work is completed. No p
 - Add-part actions use the brand primary treatment; reorder actions use neutral styling; remove-part actions use the danger treatment.
 - Disabled controls have a muted, non-interactive appearance, and keyboard focus remains clearly visible.
 - The action styling is scoped to the admin app and does not change pattern data, ordering rules, or provider behavior.
+
+### Follow-up refinement — 2026-12-08 (shared destructive actions)
+
+- Reset, remove, delete, and credential-clear actions use the shared `otp-app__button--danger` class rather than component-specific danger modifiers or positional selectors.
+- The shared class defines the same danger surface, border, text, hover, keyboard-focus, and disabled states across admin panels, field action groups, and WordPress modals. Component layout may still control spacing and placement.
+- The danger palette now exposes the complete 50–900 shade scale as CSS custom properties; destructive controls consume those tokens instead of hard-coded red values.
+- Removed the positional last-button destructive selector so unrelated trailing actions cannot accidentally inherit destructive styling.
+- E2E coverage verifies Reset This Tab and Reset All use the same semantic class and confirms the shared danger text color.
