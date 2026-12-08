@@ -352,18 +352,6 @@
 	gap: var(--otp-space-4);
 }
 
-#otp-plugin-admin-app .otp-app__provider-method-grid > .otp-app__field {
-	width: 100%;
-	min-width: 0;
-}
-
-#otp-plugin-admin-app .otp-app__provider-method-grid .otp-app__select,
-#otp-plugin-admin-app .otp-app__provider-method-grid .otp-app__number-control,
-#otp-plugin-admin-app .otp-app__provider-method-grid .otp-app__number-control .otp-app__input {
-	width: 100%;
-	max-width: none;
-}
-
 #otp-plugin-admin-app .otp-app__field {
 	min-width: 0;
 	margin-block-end: var(--otp-space-4);
@@ -1130,4 +1118,34 @@
 
 .components-modal__header .components-modal__header-heading {
 	font-family: var(--otp-font-sans);
+}
+
+/* Keep provider controls aligned after the shared field and input rules. */
+#otp-plugin-admin-app .otp-app__provider-method-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#otp-plugin-admin-app .otp-app__provider-method-grid > .otp-app__field {
+	width: 100%;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__provider-method-grid .otp-app__select,
+#otp-plugin-admin-app .otp-app__provider-method-grid .otp-app__number-control {
+	width: 100%;
+	max-width: none;
+}
+
+#otp-plugin-admin-app .otp-app__provider-method-grid .otp-app__number-control .otp-app__input {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	flex: 1 1 0;
+}
+
+@media (max-width: 782px) {
+
+	#otp-plugin-admin-app .otp-app__provider-method-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
