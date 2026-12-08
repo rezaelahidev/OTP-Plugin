@@ -52,7 +52,7 @@ Replace the nine static checklist panels with a complete, accessible settings in
 | Provider | Store the two approved MeliPayamak credential profiles only; make no connection or API request. Keep legacy WebService and Console REST/Auth Token credentials distinct as defined in the approved addendum. |
 | Test tab | Show a test-message form but do not allow sending or make network/API calls. |
 | Defaults | OTP length 6; expiry 300 seconds; resend delay 60 seconds; failed attempts 5; temporary lockout 15 minutes. |
-| Authentication templates | Basic, Digikala-inspired, Snapp-inspired, and Tapsi-inspired; selected in the Styles tab and used as the site-wide frontend template. |
+| Authentication templates | Basic, Digikala-inspired, Snapp-inspired, Tapsi-inspired, and Occasion-based (initial Yalda theme); selected in the Styles tab and used as the site-wide frontend template. Basic remains the default. |
 | Custom fields | Label, machine key, type (text, email, phone, select, checkbox), required toggle, and option entries for select fields. Stored only. |
 | Local tests | Do not run tests locally. CI runs Jest and PHPUnit along with lint, type-check, build, and PHPCS. |
 
