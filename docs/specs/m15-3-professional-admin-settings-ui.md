@@ -32,6 +32,13 @@ Improve the WordPress admin settings experience while retaining the existing sid
 
 Presentation ownership is independent from storage ownership. Preserve every existing key, value, default, type, validation rule, API payload shape, and server-side contract. No database migration or settings schema version change is allowed.
 
+## OTP delivery provider card presentation
+
+- Keep the delivery method selector and approved pattern body ID in the same responsive two-column field grid when Pattern is selected; the body ID is hidden for other delivery methods.
+- Collapse the paired controls to one column at the existing mobile breakpoint.
+- Render provider guidance as semantic unordered lists, splitting translated description copy into individual items at sentence-ending periods.
+- Preserve the existing delivery-method choices, pattern body ID storage path, defaults, validation, and provider runtime contract.
+
 ## Reset ownership
 
 - General: authentication profile and provider configuration; preserve saved credential-configured flags.
