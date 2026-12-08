@@ -636,6 +636,18 @@ final class SettingsTest extends TestCase {
 	/**
 	 * Site-wide presentation values share the block and shortcode renderer contract.
 	 */
+	public function test_occasion_template_is_accepted_and_persisted_without_changing_basic_default(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$this->assertSame( 'basic', Settings::defaults()['login_register']['template_id'] );
+
+		$submitted = Settings::defaults();
+		$submitted['login_register']['template_id'] = 'occasion';
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'occasion', $result['login_register']['template_id'] );
+	}
+
 	public function test_sitewide_presentation_styles_are_validated_and_persisted(): void {
 		$settings = new Settings();
 		$settings->activate();
