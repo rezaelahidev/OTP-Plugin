@@ -396,8 +396,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		foreach ( $valid_values as $value ) {
 			$settings = $this->valid_direct_settings();
 			$settings['otp']['sender_mode'] = 'service';
-		$settings['provider'] = array(
-					'pattern_body_id'   => 321,
+			$settings['provider'] = array(
+				'pattern_body_id'   => 321,
 				'pattern_variables' => array(
 					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
 					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
@@ -421,8 +421,8 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		foreach ( $invalid_values as $value ) {
 			$settings = $this->valid_direct_settings();
 			$settings['otp']['sender_mode'] = 'service';
-		$settings['provider'] = array(
-					'pattern_body_id'   => 321,
+			$settings['provider'] = array(
+				'pattern_body_id'   => 321,
 				'pattern_variables' => array(
 					array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
 					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
