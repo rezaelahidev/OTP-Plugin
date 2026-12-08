@@ -633,9 +633,6 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'Copyright Example', $result['styles']['copyright_text'] );
 	}
 
-	/**
-	 * Site-wide presentation values share the block and shortcode renderer contract.
-	 */
 	public function test_occasion_template_is_accepted_and_persisted_without_changing_basic_default(): void {
 		$settings = new Settings();
 		$settings->activate();
@@ -648,6 +645,9 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'occasion', $result['login_register']['template_id'] );
 	}
 
+	/**
+	 * Site-wide presentation values share the block and shortcode renderer contract.
+	 */
 	public function test_sitewide_presentation_styles_are_validated_and_persisted(): void {
 		$settings = new Settings();
 		$settings->activate();
