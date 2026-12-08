@@ -113,7 +113,10 @@ final class MeliPayamakProviderConfiguration {
 
 			$normalized_senders = array();
 			foreach ( $smart_senders as $index => $smart_sender ) {
-				if ( ! is_string( $smart_sender ) || strlen( trim( $smart_sender ) ) > 32 ) {
+				if (
+					! is_string( $smart_sender ) ||
+					strlen( trim( $smart_sender ) ) > 32
+				) {
 					return null;
 				}
 				$normalized_senders[] = trim( $smart_sender );
