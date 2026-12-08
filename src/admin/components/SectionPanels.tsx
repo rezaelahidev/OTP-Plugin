@@ -1027,7 +1027,7 @@ export function SectionPanels( {
 														{ control }
 														<div className="otp-app__field-actions">
 															<button
-																className="button"
+																className="button otp-app__field-action"
 																type="button"
 																disabled={
 																	partIndex ===
@@ -1047,7 +1047,7 @@ export function SectionPanels( {
 																) }
 															</button>
 															<button
-																className="button"
+																className="button otp-app__field-action"
 																type="button"
 																disabled={
 																	partIndex ===
@@ -1072,7 +1072,7 @@ export function SectionPanels( {
 															{ argument.parts
 																.length > 1 && (
 																<button
-																	className="button"
+																	className="button otp-app__field-action otp-app__field-action--danger"
 																	type="button"
 																	onClick={ () =>
 																		removePatternPart(
@@ -1094,7 +1094,7 @@ export function SectionPanels( {
 										) }
 										<div className="otp-app__field-actions">
 											<button
-												className="button"
+												className="button otp-app__field-action otp-app__field-action--primary"
 												type="button"
 												disabled={
 													argument.parts.length >= 10
@@ -1109,7 +1109,7 @@ export function SectionPanels( {
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__field-action"
 												type="button"
 												disabled={ index === 0 }
 												onClick={ () =>
@@ -1125,7 +1125,7 @@ export function SectionPanels( {
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__field-action"
 												type="button"
 												disabled={
 													index ===
