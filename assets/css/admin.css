@@ -274,7 +274,7 @@
 	color: var(--otp-neutral-500);
 }
 
-#otp-plugin-admin-app .otp-app__page-header>p:last-child {
+#otp-plugin-admin-app .otp-app__page-header > p:last-child {
 	margin: 0;
 	color: var(--otp-neutral-500);
 	font-size: 15px;
@@ -310,16 +310,16 @@
 	gap: var(--otp-space-5);
 }
 
-#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card {
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
 	grid-column: span 6;
 }
 
-#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card:only-child {
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card:only-child {
 	grid-column: 1 / -1;
 }
 
 #otp-plugin-admin-app .otp-app__panel-content>.otp-app__card--wide,
-#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card-grid {
+#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
 	grid-column: 1 / -1;
 }
 
@@ -352,7 +352,7 @@
 	margin-block-end: var(--otp-space-4);
 }
 
-#otp-plugin-admin-app .otp-app__card-body>.otp-app__field {
+#otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
 	margin-block-end: 0;
 }
 
@@ -393,12 +393,6 @@
 	transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out, color 150ms ease-in-out, box-shadow 150ms ease-in-out;
 }
 
-#otp-plugin-admin-app .otp-app__field-action:hover:not(:disabled) {
-	border-color: var(--otp-brand-600);
-	background: var(--otp-brand-50);
-	color: var(--otp-neutral-900);
-}
-
 #otp-plugin-admin-app .otp-app__field-action:focus-visible {
 	outline: 2px solid var(--otp-brand-600);
 	outline-offset: 2px;
@@ -410,6 +404,12 @@
 	color: var(--otp-neutral-400);
 	cursor: not-allowed;
 	opacity: 0.75;
+}
+
+#otp-plugin-admin-app .otp-app__field-action:hover:not(:disabled) {
+	border-color: var(--otp-brand-600);
+	background: var(--otp-brand-50);
+	color: var(--otp-neutral-900);
 }
 
 #otp-plugin-admin-app .otp-app__field-action--primary {
@@ -568,21 +568,21 @@
 	transition: inset-inline-start 0.2s ease;
 }
 
-#otp-plugin-admin-app .otp-app__switch input:checked+.otp-app__switch-track {
+#otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track {
 	border-color: var(--otp-brand-600);
 	background: var(--otp-brand-600);
 }
 
-#otp-plugin-admin-app .otp-app__switch input:checked+.otp-app__switch-track::before {
+#otp-plugin-admin-app .otp-app__switch input:checked + .otp-app__switch-track::before {
 	inset-inline-start: 18px;
 }
 
-#otp-plugin-admin-app .otp-app__switch input:focus-visible+.otp-app__switch-track {
+#otp-plugin-admin-app .otp-app__switch input:focus-visible + .otp-app__switch-track {
 	outline: 3px solid #2271b1;
 	outline-offset: 2px;
 }
 
-#otp-plugin-admin-app .otp-app__switch input:disabled+.otp-app__switch-track {
+#otp-plugin-admin-app .otp-app__switch input:disabled + .otp-app__switch-track {
 	opacity: 0.55;
 }
 
@@ -814,7 +814,7 @@
 	opacity: 0.82;
 }
 
-#otp-plugin-admin-app .otp-app__tab[aria-selected="true"]>.otp-app__icon {
+#otp-plugin-admin-app .otp-app__tab[aria-selected="true"] > .otp-app__icon {
 	color: var(--otp-brand-500);
 	opacity: 1;
 }
@@ -880,7 +880,7 @@
 	list-style: none;
 }
 
-#otp-plugin-admin-app .otp-app__breadcrumbs li+li::before {
+#otp-plugin-admin-app .otp-app__breadcrumbs li + li::before {
 	margin-inline-end: 8px;
 	color: var(--otp-neutral-300);
 	content: "/";
@@ -955,7 +955,7 @@
 
 @media (max-width: 1024px) {
 
-	#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card {
+	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card {
 		grid-column: 1 / -1;
 	}
 }
@@ -968,7 +968,7 @@
 	}
 
 	#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card,
-	#otp-plugin-admin-app .otp-app__panel-content>.otp-app__card-grid {
+	#otp-plugin-admin-app .otp-app__panel-content > .otp-app__card-grid {
 		grid-column: 1 / -1;
 	}
 }
@@ -987,15 +987,6 @@
 	background: #e5a323;
 	color: #30343b;
 }
-
-#otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
-	border-color: #e4c4c4;
-	color: var(--otp-danger-700);
-	min-height: 46px;
-	border-radius: 50px;
-	padding-inline: 28px;
-}
-
 
 /* M15.4 — reset confirmation modal iconography and actions. */
 .components-modal__content .otp-app__reset-modal-content {
@@ -1042,7 +1033,7 @@
 	margin-block-start: 8px;
 }
 
-/* Modal actions reuse the plugin's danger treatment and neutral design tokens. */
+/* Modal actions reuse the plugin's shared danger and neutral tokens. */
 .components-modal__content .otp-app__modal-actions .otp-app__button--neutral {
 	min-height: 46px;
 	border: 1px solid var(--otp-neutral-300);
@@ -1072,6 +1063,15 @@
 	background: var(--otp-neutral-50);
 	color: var(--otp-danger-800);
 }
+
+#otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
+	border-color: #e4c4c4;
+	color: var(--otp-danger-700);
+	min-height: 46px;
+	border-radius: 50px;
+	padding-inline: 28px;
+}
+
 
 #otp-plugin-admin-app .otp-app__save-notice {
 	max-width: 1240px;
