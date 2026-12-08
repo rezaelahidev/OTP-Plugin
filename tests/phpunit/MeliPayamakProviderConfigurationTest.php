@@ -102,6 +102,15 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
+	public function test_unimplemented_sender_modes_fail_closed_without_provider_transport(): void {
+		foreach ( array( 'unconfigured', 'smart', 'voice' ) as $sender_mode ) {
+			$settings = $this->valid_direct_settings();
+			$settings['otp']['sender_mode'] = $sender_mode;
+
+			$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+		}
+	}
+
 	public function test_gateway_routes_direct_otp_with_the_configured_sender_and_generated_code(): void {
 		$settings = $this->valid_direct_settings();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
@@ -328,7 +337,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$settings = $this->valid_direct_settings();
 		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-						'pattern_body_id' => 321,
+			'pattern_body_id' => 321,
 			'pattern_variables' => array(
 				array(
 					'parts' => array(
@@ -368,7 +377,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$settings = $this->valid_direct_settings();
 		$settings['otp']['sender_mode'] = 'service';
 		$settings['provider'] = array(
-						'pattern_body_id' => 321,
+			'pattern_body_id' => 321,
 			'pattern_variables' => array(
 				array( 'parts' => array( array( 'type' => 'text', 'value' => 'https://example.com/path', 'is_link' => true ) ) ),
 				array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
