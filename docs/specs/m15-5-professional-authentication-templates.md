@@ -1,0 +1,120 @@
+# M15.5 — Professional Authentication Templates, Occasion Theme & Motion
+
+**Status:** Approved scope; implementation specification prepared  
+**Issue:** [#55](https://github.com/rezaelahidev/OTP-Plugin/issues/55)  
+**Milestone:** M15 — MeliPayamak Provider & UX Refinements  
+**Branch:** `feat/m15-5-professional-authentication-templates`
+
+## 1. Goal
+
+Improve the existing shared login/register frontend experience with professional interaction feedback, configurable MeliPayamak branding, and a fifth customizable Occasion-based template whose initial/default occasion is Yalda.
+
+The work is presentation-only. Authentication policy, provider delivery, challenge lifecycle, REST contracts, and user-account behavior must remain unchanged.
+
+## 2. Verified baseline
+
+Repository inspection confirms:
+
+- `AuthenticationFormRenderer` is the shared renderer for shortcode/block frontend instances.
+- `AuthenticationFormModel::template_id()` currently allowlists `basic`, `digikala`, `snapp`, and `tapsi`; unsupported values fall back to `basic`.
+- `login_register.template_id` is the global template setting and Basic is the persisted default.
+- The Styles admin panel exposes the four current template choices.
+- The frontend supports custom logo selection through a Media Library attachment ID. When no attachment image is rendered, the renderer currently falls back to the text/brand-mark treatment.
+- Per-instance presentation overrides and global inheritance are implemented in the shared renderer and documented in `authentication-embeds.md`.
+- Login/register tabs and OTP/password state are managed by the existing frontend controller; this task must not replace that controller or duplicate authentication logic.
+
+## 3. Functional specification
+
+### 3.1 Template selection and rendering
+
+- Retain the four existing template identifiers and their current appearance/behavior.
+- Add the fifth identifier `occasion` (display label: **Occasion-based**) to the admin template selector and all server-side allowlists.
+- Keep `basic` as the default and safe fallback. Existing saved settings must not be migrated or silently changed.
+- Render the occasion design through the existing shared renderer and scoped template class `.mp-otp-auth--template-occasion`.
+- The initial/default occasion theme is **Yalda**. The first release does not add a separate occasion catalogue or other holiday presets.
+- Make the Yalda visual treatment customizable through the existing Styles settings and per-instance style overrides. Preserve existing option keys, defaults, and override precedence.
+- Keep the implementation structured so future occasion presets can be added without another renderer or authentication-flow fork; do not build speculative future presets in this issue.
+
+### 3.2 Yalda visual direction
+
+- Create a modern, polished Yalda-inspired treatment appropriate for Iranian users.
+- Use restrained pomegranate/red, warm cream, and complementary deep-night accents, while preserving readable text and control contrast.
+- Add beautiful modern decorative shapes/motifs (for example abstract pomegranate/seeds, geometric ornaments, and soft curved forms) as presentation-only elements.
+- Animate decorative shapes subtly and purposefully. They must remain behind/around the form and must not cover inputs, labels, buttons, focus rings, error/success feedback, or touch targets.
+- Use CSS and existing assets where practical; do not add a motion library or remote asset dependency.
+- Keep all template CSS scoped under the authentication root and avoid style leakage into the other four templates.
+
+### 3.3 Branding
+
+- Replace the fallback `.mp-otp-auth__brand-mark` text treatment with the bundled `assets/img/logo.svg` image.
+- Continue to prefer a valid administrator-selected Media Library logo.
+- If the attachment is absent, invalid, or cannot render, fall back to the bundled SVG.
+- Preserve logo visibility, attachment-ID persistence, copyright visibility/text, global settings, and per-instance override behavior.
+- Do not add arbitrary frontend logo URLs or end-user upload behavior.
+
+### 3.4 Motion and interaction feedback
+
+- Add subtle transitions for input focus/validation, login/register tab changes, password-step visibility, OTP-step visibility, loading/submission feedback, and success/error messages.
+- Keep the existing authentication controller and its data attributes/contracts. Add presentation hooks only where required.
+- Do not delay or block form submission, verification, resend, or error reporting for animation.
+- Honor `prefers-reduced-motion: reduce` by removing non-essential movement and reducing transition/animation durations to effectively zero.
+- Preserve visible focus, keyboard navigation, live-region announcements, and logical RTL/LTR direction.
+
+### 3.5 Responsive and localized behavior
+
+- Support RTL and LTR without relying on physical left/right positioning for core layout.
+- Keep the design usable at narrow mobile widths and standard tablet/desktop widths.
+- Ensure Persian source strings and translations remain consistent with existing localization conventions.
+- Decorative elements are hidden from assistive technology and do not create focusable content.
+
+## 4. Data and compatibility contract
+
+- Existing persisted setting `login_register.template_id` remains the only template selector; `occasion` is added to its allowed enum.
+- Basic remains the default in PHP defaults, admin defaults, and invalid-value fallback.
+- No database schema version bump or migration is expected.
+- Existing style keys and shortcode/block override attributes remain unchanged.
+- The Occasion-based template inherits the same global/per-instance style precedence as the other templates.
+- No authentication behavior, provider API behavior, REST request shape, shortcode contract, block contract, or user metadata contract changes.
+
+## 5. Affected boundaries
+
+Expected files (final list may change only with evidence from implementation):
+
+- `includes/Frontend/AuthenticationFormModel.php` — allowlist the new template identifier.
+- `includes/Frontend/AuthenticationFormRenderer.php` — bundled SVG fallback and occasion template markup/decorative hooks, if required.
+- `includes/Admin/Settings.php` — server-side template validation allowlist.
+- `src/admin/settings.ts` — TypeScript settings union/default contract.
+- `src/admin/components/SectionPanels.tsx` — Styles template option.
+- `assets/css/authentication-form.css` — shared motion and scoped Yalda/occasion presentation.
+- `assets/js/authentication-form.js` — transition hooks only if CSS cannot safely cover the existing state changes.
+- Relevant PHPUnit, Jest, browser, and WordPress Playwright tests.
+- `docs/specs/authentication-templates.md` and `docs/specs/authentication-embeds.md` — supported template, Yalda theme, fallback, and inheritance contracts.
+- This task specification and the PR learning comment.
+
+No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/melipayamak-ui-kit`.
+
+## 6. Test and review requirements
+
+- PHPUnit: all five template identifiers, Basic default/fallback, invalid template rejection, default bundled SVG, custom Media Library logo, missing/invalid logo fallback, and hidden logo behavior.
+- Admin/UI tests: Occasion-based selector option and persisted `occasion` value; Basic remains selected by default.
+- Browser tests: Yalda template class/markup, decorative elements do not intercept interaction, tab and step transitions, pending/loading feedback, success/error state, RTL/LTR, responsive viewports, and reduced-motion behavior.
+- Regression tests: existing four templates, shortcode/block instances, style inheritance/overrides, OTP/password flows, and registration behavior.
+- Run the repository's applicable CI checks and repair failures until all required checks pass. Do not claim checks that were not run.
+- Independent Code Reviewer must inspect the complete diff, security/accessibility boundaries, compatibility, and test evidence before PR completion.
+
+## 7. Non-goals
+
+- No new authentication renderer or authentication behavior.
+- No additional occasion presets beyond the initial Yalda theme.
+- No third-party animation framework or remote imagery.
+- No arbitrary logo URL/upload feature.
+- No provider, OTP delivery, account, WooCommerce, or unrelated admin changes.
+- No direct commits to `main`/ `master`; no changes to the external agents repository.
+
+## 8. Delivery and approval gates
+
+- Dedicated branch and one PR linked to issue #55.
+- Conventional Commits.
+- Update product specifications and tests alongside implementation.
+- Record verified decisions, regressions, failed approaches, fixes, and CI evidence in a top-level PR learning comment.
+- User approval of the task strategy and added Yalda requirement is recorded in the conversation. This task specification is submitted for final review before source implementation begins.
