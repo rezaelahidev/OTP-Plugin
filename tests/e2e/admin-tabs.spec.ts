@@ -171,9 +171,9 @@ test( 'OTP delivery method and pattern body ID align in columns with sentence-li
 } ) => {
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
-	const providerCard = adminApp.locator( '#otp-panel-general .otp-app__card' ).filter( {
-		has: adminApp.getByRole( 'heading', { name: 'OTP delivery provider' } ),
-	} );
+	const providerCard = adminApp
+		.locator( '#otp-panel-general .otp-app__card' )
+		.filter( { hasText: 'OTP delivery provider' } );
 
 	await providerCard.locator( '#provider-delivery-method' ).selectOption( 'pattern' );
 	const methodGrid = providerCard.locator( '.otp-app__provider-method-grid' );
