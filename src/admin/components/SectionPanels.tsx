@@ -2288,24 +2288,22 @@ function SenderControls( {
 					onChange={ onLineChange }
 				/>
 			) }
-			{ senderMode === 'smart' && (
-				{ smartBackupLines.map( ( line, index ) => (
+			{ senderMode === 'smart' &&
+				smartBackupLines.map( ( line, index ) => (
 					<TextControl
-							error={ errorFor(
-								`otp.smart_backup_lines.${ index }`
-							) }
-							id={ `${ idPrefix }-smart-backup-line-${
-								index + 1
-							}` }
-							key={ index }
-							label={ backupLineLabels[ index ] ?? '' }
-							value={ line }
-							onChange={ ( value ) =>
-								onSmartLineChange( index as 0 | 1 | 2, value )
-							}
-						/>
-					) ) }
-			) }
+						error={ errorFor(
+							`otp.smart_backup_lines.${ index }`
+						) }
+						id={ `${ idPrefix }-smart-backup-line-${ index + 1 }` }
+						key={ index }
+						label={ backupLineLabels[ index ] ?? '' }
+						value={ line }
+						onChange={ ( value ) =>
+							onSmartLineChange( index as 0 | 1 | 2, value )
+						}
+					/>
+				) )
+			}
 			{ senderMode === 'unconfigured' && (
 				<p className="otp-app__field-description">
 					{ __(
