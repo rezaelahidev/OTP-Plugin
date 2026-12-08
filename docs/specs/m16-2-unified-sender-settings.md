@@ -42,7 +42,7 @@ The migration runs before runtime provider bootstrap and before admin settings a
 
 1. If the previous `provider.delivery_method` was `direct_otp`, set `otp.sender_mode=specific`.
 2. If it was `pattern`, set `otp.sender_mode=service`.
-3. If the previous provider method was `unconfigured` or absent, preserve a valid existing `otp.sender_mode`; otherwise use `unconfigured`. An unsupported non-empty provider method fails closed to `unconfigured`.
+3. If the previous provider method was `unconfigured`, absent, or unsupported, use `unconfigured`. The version 1 `otp.sender_mode` was not consumed by the production runtime and is never promoted into an active delivery mode.
 4. Preserve a non-empty `otp.sender_line`. If it is empty, copy the string value from `login_register.line_number`. This preserves leading zeroes.
 5. Remove `login_register.line_number`, `provider.delivery_method`, and the obsolete `general` flags/group.
 6. Set `schema_version=2`.
