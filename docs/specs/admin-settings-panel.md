@@ -314,3 +314,8 @@ The M15.3 presentation layer keeps the existing nine-tab navigation and the same
 Presentation ownership is independent from storage ownership. Existing keys such as general.send_voice_logic, general.smart_sms_logic, login_register.line_number, login_register.fallback_bale_enabled, login_register.fallback_voice_enabled, advanced.custom_fields, advanced.redirect_page_id, and login_register.template_id are not renamed or migrated.
 
 Current-panel reset follows visible ownership, not the underlying storage namespace. Reset is staged in the draft and is persisted only after Save. General reset preserves saved credential-configured flags while resetting the active authentication profile and provider configuration. Advanced reset affects only webhook settings.
+
+
+## M16.2 — Unified OTP sender settings (schema v2)
+
+The M16.2 addendum supersedes the version 1 sender-selection fields and migration assumptions in this historical settings specification. The only sender strategy selector is now `otp.sender_mode`; the canonical sender line is `otp.sender_line`. The current persisted contract, migration precedence, runtime mapping, and test coverage are documented in [M16.2 unified sender settings](./m16-2-unified-sender-settings.md).
