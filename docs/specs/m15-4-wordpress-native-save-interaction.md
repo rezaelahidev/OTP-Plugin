@@ -153,3 +153,11 @@ Implementation and test results will be appended here as work is completed. No p
 - The danger palette now exposes the complete 50–900 shade scale as CSS custom properties; destructive controls consume those tokens instead of hard-coded red values.
 - Removed the positional last-button destructive selector so unrelated trailing actions cannot accidentally inherit destructive styling.
 - E2E coverage verifies Reset This Tab and Reset All use the same semantic class and confirms the shared danger text color.
+
+
+### Follow-up refinement — shared repeatable editor template
+
+- Pattern arguments and registration custom fields now use the same reusable `RepeatableFieldset` component, which renders the shared semantic `fieldset.otp-app__repeatable` structure and legend treatment.
+- Pattern argument contents retain their existing ordered part controls, add/reorder/remove actions, validation, and provider serialization. Custom-field values, keys, types, and registration behavior are unchanged.
+- The shared component centralizes presentation and semantics only; it does not change settings keys, defaults, validation contracts, API payloads, or server behavior.
+- Added WordPress E2E coverage to assert that both editors render the same repeatable fieldset structure and corresponding numbered legends.
