@@ -47,6 +47,66 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( $existing, $GLOBALS['otp_test_options']['melipayamak_otp_settings'] );
 	}
 
+	public function test_schema_v1_migration_prefers_effective_provider_method_and_canonical_sender_line(): void {
+		$legacy = Settings::defaults();
+		$legacy['schema_version'] = 1;
+		$legacy['general'] = array(
+			'send_voice_logic' => true,
+			'smart_sms_logic'  => true,
+		);
+		$legacy['provider']['delivery_method'] = 'direct_otp';
+		$legacy['otp']['sender_mode'] = 'service';
+		$legacy['otp']['sender_line'] = '50004001';
+		$legacy['login_register']['line_number'] = '30001234';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+
+		Settings::maybe_upgrade();
+		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+
+		$this->assertSame( 2, $migrated['schema_version'] );
+		$this->assertSame( 'specific', $migrated['otp']['sender_mode'] );
+		$this->assertSame( '50004001', $migrated['otp']['sender_line'] );
+		$this->assertArrayNotHasKey( 'general', $migrated );
+		$this->assertArrayNotHasKey( 'line_number', $migrated['login_register'] );
+		$this->assertArrayNotHasKey( 'delivery_method', $migrated['provider'] );
+
+		Settings::maybe_upgrade();
+		$this->assertSame( $migrated, $GLOBALS['otp_test_options']['melipayamak_otp_settings'] );
+	}
+
+	public function test_schema_v1_migration_maps_pattern_and_falls_back_to_legacy_sender_line(): void {
+		$legacy = Settings::defaults();
+		$legacy['schema_version'] = 1;
+		$legacy['provider']['delivery_method'] = 'pattern';
+		$legacy['otp']['sender_mode'] = 'specific';
+		$legacy['otp']['sender_line'] = '';
+		$legacy['login_register']['line_number'] = '30001234';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+
+		Settings::maybe_upgrade();
+		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+
+		$this->assertSame( 'service', $migrated['otp']['sender_mode'] );
+		$this->assertSame( '30001234', $migrated['otp']['sender_line'] );
+	}
+
+	public function test_legacy_logic_flags_do_not_select_a_sender_mode(): void {
+		$legacy = Settings::defaults();
+		$legacy['schema_version'] = 1;
+		$legacy['general'] = array(
+			'send_voice_logic' => true,
+			'smart_sms_logic'  => true,
+		);
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+
+		Settings::maybe_upgrade();
+
+		$this->assertSame(
+			'unconfigured',
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings']['otp']['sender_mode']
+		);
+	}
+
 	public function test_permission_requires_manage_options_and_a_rest_nonce(): void {
 		$settings = new Settings();
 		$request  = new WP_REST_Request(
@@ -136,7 +196,7 @@ final class SettingsTest extends TestCase {
 		$settings = new Settings();
 		$settings->activate();
 		$submitted                         = Settings::defaults();
-		$submitted['login_register']['line_number'] = '001234567';
+		$submitted['otp']['sender_line'] = '001234567';
 
 		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
 
@@ -144,7 +204,7 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'unconfigured', $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['auth_model'] );
 		$this->assertSame( array( 'username' => '', 'password' => '' ), $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['legacy_webservice'] );
 		$this->assertSame( array( 'auth_token' => '' ), $GLOBALS['otp_test_options']['melipayamak_otp_settings']['credentials']['console_rest'] );
-		$this->assertSame( '001234567', $result['login_register']['line_number'] );
+		$this->assertSame( '001234567', $result['otp']['sender_line'] );
 	}
 
 	public function test_credential_values_are_persisted_but_redacted_from_public_settings(): void {
@@ -342,14 +402,14 @@ final class SettingsTest extends TestCase {
 		$settings->activate();
 
 		$submitted = Settings::defaults();
-		$submitted['provider']['delivery_method'] = 'direct_otp';
+		$submitted['otp']['sender_mode'] = 'specific';
 		$submitted['otp']['sender_line'] = '50004001';
 		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
 
-		$this->assertSame( 'direct_otp', $result['provider']['delivery_method'] );
+		$this->assertSame( 'specific', $result['otp']['sender_mode'] );
 		$this->assertSame( '50004001', $result['otp']['sender_line'] );
 
-		$submitted['provider']['delivery_method'] = 'pattern';
+		$submitted['otp']['sender_mode'] = 'service';
 		$submitted['provider']['pattern_body_id'] = 12345;
 		$submitted['provider']['pattern_variant'] = 'base_number2';
 		$submitted['provider']['pattern_variables'] = array(
@@ -359,7 +419,7 @@ final class SettingsTest extends TestCase {
 		$submitted['otp']['sender_line'] = '';
 		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
 
-		$this->assertSame( 'pattern', $result['provider']['delivery_method'] );
+		$this->assertSame( 'service', $result['otp']['sender_mode'] );
 		$this->assertSame( 12345, $result['provider']['pattern_body_id'] );
 		$this->assertSame( 'base_number2', $result['provider']['pattern_variant'] );
 		$this->assertSame(
@@ -376,13 +436,13 @@ final class SettingsTest extends TestCase {
 		$settings->activate();
 
 		$submitted = Settings::defaults();
-		$submitted['provider']['delivery_method'] = 'direct_otp';
+		$submitted['otp']['sender_mode'] = 'specific';
 		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
 		$this->assertInstanceOf( WP_Error::class, $error );
 		$this->assertSame( 'otp.sender_line', $error->get_error_data()['field'] );
 
 		$submitted = Settings::defaults();
-		$submitted['provider']['delivery_method'] = 'pattern';
+		$submitted['otp']['sender_mode'] = 'service';
 		$submitted['provider']['pattern_body_id'] = 12345;
 		$submitted['provider']['pattern_variables'] = array(
 			array( 'type' => 'text', 'value' => 'Only text' ),
@@ -397,7 +457,7 @@ final class SettingsTest extends TestCase {
 		$settings->activate();
 
 		$submitted = Settings::defaults();
-		$submitted['provider']['delivery_method'] = 'pattern';
+		$submitted['otp']['sender_mode'] = 'service';
 		$submitted['provider']['pattern_body_id'] = 12345;
 		$submitted['provider']['pattern_variant'] = 'base_number4';
 		$submitted['provider']['pattern_variables'] = array(
@@ -415,7 +475,7 @@ final class SettingsTest extends TestCase {
 		$settings = new Settings();
 		$settings->activate();
 		$submitted = Settings::defaults();
-		$submitted['provider']['delivery_method'] = 'pattern';
+		$submitted['otp']['sender_mode'] = 'service';
 		$submitted['provider']['pattern_body_id'] = 12345;
 		$submitted['provider']['pattern_variables'] = array(
 			array(
@@ -455,7 +515,7 @@ final class SettingsTest extends TestCase {
 		);
 		foreach ( $valid_values as $value ) {
 			$submitted = Settings::defaults();
-			$submitted['provider']['delivery_method'] = 'pattern';
+			$submitted['otp']['sender_mode'] = 'service';
 			$submitted['provider']['pattern_body_id'] = 12345;
 			$submitted['provider']['pattern_variables'] = array(
 				array( 'parts' => array( array( 'type' => 'text', 'value' => $value, 'is_link' => true ) ) ),
@@ -476,7 +536,7 @@ final class SettingsTest extends TestCase {
 		);
 		foreach ( $invalid_values as $value ) {
 			$submitted = Settings::defaults();
-			$submitted['provider']['delivery_method'] = 'pattern';
+			$submitted['otp']['sender_mode'] = 'service';
 			$submitted['provider']['pattern_body_id'] = 12345;
 			$submitted['provider']['pattern_variables'] = array(
 				array( 'parts' => array( array( 'type' => 'text', 'value' => $value ) ) ),
