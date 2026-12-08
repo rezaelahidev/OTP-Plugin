@@ -332,7 +332,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			'pattern_variables' => array(
 				array(
 					'parts' => array(
-						array( 'type' => 'text', 'value' => 'Hello ' ),
+						array( 'type' => 'text', 'value' => 'Hello' ),
 						array( 'type' => 'user_login', 'value' => '' ),
 					),
 				),
@@ -359,7 +359,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$gateway = new MeliPayamakOtpDeliveryGateway( $configuration, $transport, new MeliPayamakRecipientFormatter() );
 		$result = $gateway->deliver( '+989121234567', '654321', false, $user_id );
 		$this->assertTrue( $result->is_accepted() );
-		$this->assertSame( array( 'Hello composed_fixture', '/account/?tab=profile654321654321' ), $transport->variables );
+		$this->assertSame( array( 'Hello composed_fixture', '/account/?tab=profile 654321 654321' ), $transport->variables );
 		require_once ABSPATH . 'wp-admin/includes/user.php';
 		wp_delete_user( $user_id );
 	}
