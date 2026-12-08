@@ -284,17 +284,19 @@ export function SettingsCard( {
 	);
 }
 
-
 type RepeatableFieldsetProps = {
 	title: ReactNode;
 	children: ReactNode;
 };
 
-/** Shared semantic wrapper for repeatable settings editors. */
-export function RepeatableFieldset( {
-	title,
-	children,
-}: RepeatableFieldsetProps ) {
+/**
+ * Shared semantic wrapper for repeatable settings editors.
+ *
+ * @param props Component properties.
+ */
+export function RepeatableFieldset( props: RepeatableFieldsetProps ) {
+	const { title, children } = props;
+
 	return (
 		<fieldset className="otp-app__repeatable">
 			<legend>{ title }</legend>
