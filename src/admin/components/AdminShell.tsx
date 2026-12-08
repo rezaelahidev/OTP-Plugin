@@ -40,19 +40,12 @@ type AdminShellProps = {
 	direction: TextDirection;
 };
 
-type ResetIntent = 'tab' | 'all' | null;
+type ResetIntent = 'all' | null;
 type SaveNotice = { status: 'success' | 'error'; message: string };
 
-function getResetDescription( intent: ResetIntent ): string {
-	if ( intent === 'all' ) {
-		return __(
-			'Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.',
-			'melipayamak-otp'
-		);
-	}
-
+function getResetDescription(): string {
 	return __(
-		'The settings in this tab will be restored to defaults. Your changes will remain unsaved until you choose Save settings.',
+		'Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.',
 		'melipayamak-otp'
 	);
 }
@@ -329,11 +322,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function confirmReset(): void {
-		if ( resetIntent === 'all' ) {
-			resetAll();
-		} else if ( resetIntent === 'tab' ) {
-			resetActiveTab();
-		}
+		resetAll();
 		setResetIntent( null );
 	}
 
@@ -342,18 +331,15 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function openResetActiveTab(): void {
-		setResetIntent( 'tab' );
+		resetActiveTab();
 	}
 
 	const saveDisabled =
 		! bootstrapAvailable || state.lifecycle === 'saving' || ! dirty;
-	const resetDescription = getResetDescription( resetIntent );
-	const resetConfirmLabel =
-		resetIntent === 'all'
-			? __( 'Reset all', 'melipayamak-otp' )
-			: __( 'Reset this tab', 'melipayamak-otp' );
-	const resetIconName = resetIntent === 'all' ? 'refresh-alert' : 'refresh';
-	const resetIconClass = `otp-app__reset-modal-icon otp-app__reset-modal-icon--${ resetIconName }`;
+	const resetDescription = getResetDescription();
+	const resetConfirmLabel = __( 'Reset all', 'melipayamak-otp' );
+	const resetIconClass =
+		'otp-app__reset-modal-icon otp-app__reset-modal-icon--refresh-alert';
 
 	return (
 		<div
@@ -457,36 +443,26 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			</div>
 			{ resetIntent && (
 				<Modal
-					title={
-						resetIntent === 'all'
-							? __( 'Reset all', 'melipayamak-otp' )
-							: __( 'Reset this tab', 'melipayamak-otp' )
-					}
+					title={ __( 'Reset all', 'melipayamak-otp' ) }
 					onRequestClose={ () => setResetIntent( null ) }
 					isDismissible
 				>
 					<div className="otp-app__reset-modal-content">
 						<span aria-hidden="true" className={ resetIconClass } />
-						{ resetIntent === 'tab' && (
-							<p className="otp-app__reset-modal-tab">
-								<strong>{ activeTabLabel }</strong>
-							</p>
-						) }
 						<p className="otp-app__reset-modal-text">
 							{ resetDescription }
 						</p>
 						<div className="otp-app__modal-actions">
 							<Button
 								variant="secondary"
-								className="button"
+								className="button otp-app__button--neutral"
 								onClick={ () => setResetIntent( null ) }
 							>
 								{ __( 'Cancel', 'melipayamak-otp' ) }
 							</Button>
 							<Button
-								variant="primary"
-								isDestructive
-								className="button"
+								variant="secondary"
+								className="button otp-app__button--danger"
 								onClick={ confirmReset }
 							>
 								{ resetConfirmLabel }
