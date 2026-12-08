@@ -19,7 +19,7 @@ use WP_Error;
 final class MeliPayamakSoapVoiceOtpTransport implements MeliPayamakVoiceOtpTransport {
 
 	private const ENDPOINT   = 'https://api.payamak-panel.com/post/Voice.asmx';
-	private const SOAP_NAMESPACE  = 'http://tempuri.org/';
+	private const SOAP_NAMESPACE = 'http://tempuri.org/';
 	private const TIMEOUT    = 15;
 	private const MAX_LENGTH = 16384;
 
