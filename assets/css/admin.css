@@ -970,6 +970,37 @@
 	margin-block-start: 8px;
 }
 
+/* Modal actions reuse the plugin's danger treatment and neutral design tokens. */
+.components-modal__content .otp-app__modal-actions .otp-app__button--neutral {
+	min-height: 46px;
+	border: 1px solid var(--otp-neutral-300);
+	border-radius: 50px;
+	padding-inline: 28px;
+	background: var(--otp-neutral-0);
+	color: var(--otp-neutral-700);
+}
+
+.components-modal__content .otp-app__modal-actions .otp-app__button--neutral:hover {
+	border-color: var(--otp-neutral-400);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-900);
+}
+
+.components-modal__content .otp-app__modal-actions .otp-app__button--danger {
+	min-height: 46px;
+	border: 1px solid #e4c4c4;
+	border-radius: 50px;
+	padding-inline: 28px;
+	background: var(--otp-neutral-0);
+	color: var(--otp-danger-700);
+}
+
+.components-modal__content .otp-app__modal-actions .otp-app__button--danger:hover {
+	border-color: var(--otp-danger-600);
+	background: var(--otp-neutral-50);
+	color: var(--otp-danger-800);
+}
+
 #otp-plugin-admin-app .otp-app__save-notice {
 	max-width: 1240px;
 	margin: 0 auto var(--otp-space-4);
