@@ -42,6 +42,104 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	}
 
 	/**
+	 * Send generated OTP content through the provider's SmartSMS REST operation.
+	 *
+	 * The official MeliPayamak PHP REST client uses POST form fields at
+	 * /api/Smartsms/Send. Keep this request separate from the JSON SendOTP and
+	 * BaseServiceNumber operations.
+	 *
+	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
+	 * @param string                           $destination National-format recipient.
+	 * @param string                           $text Generated OTP content.
+	 * @param string                           $from Primary sender line.
+	 * @param string                           $from_support_one First fallback sender line.
+	 * @param string                           $from_support_two Second fallback sender line.
+	 * @return MeliPayamakTransportResult|WP_Error Delivery result.
+	 */
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
+		$body = http_build_query(
+			array(
+				'username'        => $configuration->username(),
+				'password'        => $configuration->password(),
+				'to'              => $destination,
+				'text'            => $text,
+				'from'            => $from,
+				'fromSupportOne'  => $from_support_one,
+				'fromSupportTwo'  => $from_support_two,
+			),
+			'',
+			'&',
+			PHP_QUERY_RFC3986
+		);
+
+		$response = wp_remote_post(
+			'https://rest.payamak-panel.com/api/Smartsms/Send',
+			array(
+				'timeout'             => self::TIMEOUT,
+				'redirection'         => 0,
+				'blocking'            => true,
+				'sslverify'           => true,
+				'reject_unsafe_urls'  => true,
+				'limit_response_size' => 16384,
+				'headers'             => array(
+					'Accept'       => 'application/json',
+					'Content-Type' => 'application/x-www-form-urlencoded; charset=utf-8',
+				),
+				'body'                => $body,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $this->delivery_error( 'transport_failed' );
+		}
+
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return $this->delivery_error( 'http_failed' );
+		}
+
+		$raw_payload = trim( (string) wp_remote_retrieve_body( $response ) );
+		$payload     = json_decode( $raw_payload, true, 512, JSON_BIGINT_AS_STRING );
+
+		if (
+			! is_array( $payload ) ||
+			! array_key_exists( 'Value', $payload ) ||
+			! array_key_exists( 'RetStatus', $payload )
+		) {
+			return $this->delivery_error( 'response_invalid' );
+		}
+
+		$ret_status = $payload['RetStatus'];
+		if (
+			! is_int( $ret_status ) &&
+			( ! is_string( $ret_status ) || 1 !== preg_match( '/^[0-9]+$/D', $ret_status ) )
+		) {
+			return $this->delivery_error( 'response_invalid' );
+		}
+
+		$value   = $payload['Value'];
+		$receipt = is_string( $value ) || is_int( $value )
+			? trim( (string) $value )
+			: '';
+
+		if ( 1 !== (int) $ret_status ) {
+			return $this->delivery_error( 'provider_rejected', 'SendSmartSMS', $receipt );
+		}
+
+		if ( 1 !== preg_match( '/^[0-9]+$/D', $receipt ) ) {
+			return $this->delivery_error( 'response_invalid' );
+		}
+
+		return new MeliPayamakTransportResult( $receipt );
+	}
+
+	/**
 	 * Send an approved pattern using the REST operation's ordered, semicolon-delimited text value.
 	 *
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
@@ -163,7 +261,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 		$common = array( '0', '2', '7', '10', '11', '12', '18', '19', '-108', '-109', '-110', '-111', '-112' );
 		$method = 'SendOTP' === $operation
 			? array( '3', '4', '5', '6', '9', '14', '15', '16', '17', '-100' )
-			: array( '-10', '-6', '-5', '-4', '-3', '-2', '-1', '6' );
+			: ( 'BaseServiceNumber' === $operation ? array( '-10', '-6', '-5', '-4', '-3', '-2', '-1', '6' ) : array() );
 
 		return in_array( $code, array_merge( $common, $method ), true );
 	}
