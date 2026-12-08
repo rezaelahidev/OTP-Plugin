@@ -179,7 +179,7 @@ test( 'unified sender mode reveals the approved-pattern provider configuration',
 		.filter( { hasText: 'OTP delivery provider' } );
 	await expect( providerCard.locator( '#provider-pattern-body-id' ) ).toBeVisible();
 	await expect( providerCard.locator( '#provider-delivery-method' ) ).toHaveCount( 0 );
-	await expect( providerCard.locator( '.otp-app__description-list' ).last().locator( 'li' ) ).toHaveCount( 2 );
+	await expect( providerCard.locator( '.otp-app__description-list' ).last().locator( 'li' ) ).toHaveCount( 3 );
 } );
 
 test( 'pattern arguments and registration custom fields share the repeatable field template', async ( {
