@@ -166,6 +166,36 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	).toBeVisible();
 } );
 
+test( 'pattern arguments and registration custom fields share the repeatable field template', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-general' ).click();
+	await adminApp.locator( '#provider-delivery-method' ).selectOption( 'pattern' );
+
+	const patternArgument = adminApp.locator(
+		'#otp-panel-general fieldset.otp-app__repeatable'
+	);
+	await expect( patternArgument ).toHaveCount( 1 );
+	await expect( patternArgument.locator( 'legend' ) ).toHaveText(
+		'Pattern argument 1'
+	);
+
+	await adminApp.locator( '#otp-tab-login-register' ).click();
+	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
+	await loginPanel.getByRole( 'button', { name: 'Add custom field' } ).click();
+
+	const customField = loginPanel.locator(
+		'fieldset.otp-app__repeatable'
+	);
+	await expect( customField ).toHaveCount( 1 );
+	await expect( customField.locator( 'legend' ) ).toHaveText(
+		'Custom field 1'
+	);
+	await expect( patternArgument ).toHaveClass( /otp-app__repeatable/ );
+	await expect( customField ).toHaveClass( /otp-app__repeatable/ );
+} );
+
 test( 'save prevents duplicate requests and retains the draft after failure', async ( {
 	page,
 } ) => {
