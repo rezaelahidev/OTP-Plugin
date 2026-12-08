@@ -539,7 +539,14 @@ final class MeliPayamakReceiptTransportFixture implements MeliPayamakOtpTranspor
 		return new MeliPayamakTransportResult( '5084123456789012345' );
 	}
 
-	public function send_smart_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text, string $from, string $from_support_one, string $from_support_two ) {
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
 		return new MeliPayamakTransportResult( '5084123456789012345' );
 	}
 }
@@ -554,7 +561,14 @@ final class MeliPayamakIndeterminateTransportFixture implements MeliPayamakOtpTr
 		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
 	}
 
-	public function send_smart_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text, string $from, string $from_support_one, string $from_support_two ) {
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
 		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
 	}
 }
