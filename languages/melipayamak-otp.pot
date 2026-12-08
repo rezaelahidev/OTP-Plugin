@@ -537,7 +537,7 @@ msgstr ""
 #: blocks/authentication/index.js
 #: build/index.js:1
 msgid "Occasion-based (Yalda)"
-msgstr
+msgstr ""
 
 #: blocks/authentication/index.js:40
 msgid "Show"
