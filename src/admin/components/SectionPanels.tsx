@@ -138,9 +138,9 @@ const patternVariableTypeOptions = [
 	},
 ];
 const backupLineLabels = [
+	__( 'Sender line', 'melipayamak-otp' ),
 	__( 'Backup line 1', 'melipayamak-otp' ),
 	__( 'Backup line 2', 'melipayamak-otp' ),
-	__( 'Backup line 3', 'melipayamak-otp' ),
 ];
 
 export function SectionPanels( {
