@@ -20,6 +20,8 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 	private MeliPayamakPatternVariableResolver $variable_resolver;
 
+	private MeliPayamakVoiceOtpTransport $voice_transport;
+
 	/**
 	 * Creates the provider delivery gateway.
 	 *
@@ -32,11 +34,15 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		private MeliPayamakProviderConfiguration $configuration,
 		private MeliPayamakOtpTransport $transport,
 		private MeliPayamakRecipientFormatter $recipient_formatter,
-		?MeliPayamakPatternVariableResolver $variable_resolver = null
+		?MeliPayamakPatternVariableResolver $variable_resolver = null,
+		?MeliPayamakVoiceOtpTransport $voice_transport = null
 	) {
 		$this->variable_resolver = $variable_resolver instanceof MeliPayamakPatternVariableResolver
 			? $variable_resolver
 			: new MeliPayamakPatternVariableResolver();
+		$this->voice_transport = $voice_transport instanceof MeliPayamakVoiceOtpTransport
+			? $voice_transport
+			: new MeliPayamakSoapVoiceOtpTransport();
 	}
 
 	/**
@@ -55,6 +61,17 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		}
 
 		// Test deliveries use the same configured provider mode as real authentication.
+		// Voice OTP is a separate SOAP operation and does not use a sender line.
+		if ( 'voice' === $this->configuration->mode() ) {
+			return $this->normalize_transport_result(
+				$this->voice_transport->send_voice_otp(
+					$this->configuration,
+					$destination,
+					$code
+				)
+			);
+		}
+
 		if ( 'direct_otp' === $this->configuration->mode() ) {
 			return $this->normalize_transport_result(
 				$this->transport->send_direct_otp(
