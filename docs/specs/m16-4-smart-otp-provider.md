@@ -39,11 +39,11 @@ This is a compatibility assumption based on the shared MeliPayamak REST response
 
 The existing `otp.smart_backup_lines` tuple is retained for compatibility and maps by index:
 
-1. Primary sender (`from`), required.
-2. First fallback (`fromSupportOne`), optional.
-3. Second fallback (`fromSupportTwo`), optional.
+1. Primary sender (`from`), required by the plugin.
+2. First fallback (`fromSupportOne`), passed as configured.
+3. Second fallback (`fromSupportTwo`), passed as configured.
 
-All values are trimmed and limited to 32 bytes. Credentials are taken only from the private Legacy WebService profile. The Console REST Auth Token profile is not interchangeable with these credentials.
+All values are trimmed and limited to 32 bytes. The SDK requires both fallback arguments in the method call, but the reviewed official source does not state whether empty fallback strings are accepted by the service. The plugin preserves the existing settings shape and sends an empty string when either fallback is left blank; acceptance of blank fallback values remains a provider-contract assumption that should be confirmed before treating the fallback fields as optional. Credentials are taken only from the private Legacy WebService profile. The Console REST Auth Token profile is not interchangeable with these credentials.
 
 ## Delivery and test behavior
 
