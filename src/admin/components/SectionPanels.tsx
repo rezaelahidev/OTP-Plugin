@@ -1815,6 +1815,10 @@ export function SectionPanels( {
 									'melipayamak-otp'
 								),
 							},
+							{
+								value: 'occasion',
+								label: __( 'Occasion-based (Yalda)', 'melipayamak-otp' ),
+							},
 						] }
 						onChange={ ( templateId ) =>
 							updateLogin( {
