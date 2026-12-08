@@ -446,10 +446,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					isDismissible
 				>
 					<div className="otp-app__reset-modal-content">
-						<span
-							aria-hidden="true"
-							className="otp-app__reset-modal-icon otp-app__reset-modal-icon--refresh-alert"
-						/>
 						<p className="otp-app__reset-modal-text">
 							{ resetDescription }
 						</p>
