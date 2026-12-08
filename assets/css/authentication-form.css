@@ -656,3 +656,59 @@
 		transform: none;
 	}
 }
+
+
+/* Shared, non-blocking interaction feedback across every authentication template. */
+.mp-otp-auth:not(.mp-otp-auth--template-occasion) .mp-otp-auth__panel:not([hidden]),
+.mp-otp-auth:not(.mp-otp-auth--template-occasion) [data-password-step]:not([hidden]),
+.mp-otp-auth:not(.mp-otp-auth--template-occasion) [data-otp-step]:not([hidden]),
+.mp-otp-auth:not(.mp-otp-auth--template-occasion) .mp-otp-auth__message:not(:empty) {
+	animation: mp-otp-auth-enter 200ms ease both;
+}
+
+.mp-otp-auth__tab:hover:not(:disabled) {
+	transform: translateY(-1px);
+}
+
+.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .6rem;
+}
+
+.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit::after {
+	width: .9rem;
+	height: .9rem;
+	border: 2px solid currentColor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	content: "";
+	animation: mp-otp-auth-spin 700ms linear infinite;
+}
+
+@keyframes mp-otp-auth-enter {
+	from {
+		opacity: 0;
+		transform: translateY(5px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes mp-otp-auth-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mp-otp-auth__tab:hover:not(:disabled) {
+		transform: none;
+	}
+	.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit::after {
+		animation: none;
+	}
+}
