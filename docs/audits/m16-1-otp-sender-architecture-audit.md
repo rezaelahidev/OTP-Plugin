@@ -50,6 +50,8 @@ Current sender-mode values in `SectionPanels.tsx`:
 
 The UI stores these values, but the provider configuration class does not read `otp.sender_mode` or `otp.smart_backup_lines`. The current smart UI therefore does not cause SmartSMS delivery.
 
+The three Smart line controls are currently wrapped in `.otp-app__field-grid`, so they can share a horizontal grid row. This does not meet the M16 requirement: each Smart input must occupy its own independent full-width row at desktop, tablet and mobile, with its own label, help/validation text and accessible association.
+
 ### Production delivery and authentication path
 
 | Boundary | Exact source | Current responsibility |
