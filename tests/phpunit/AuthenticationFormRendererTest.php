@@ -91,6 +91,12 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 			$this->assertStringContainsString( 'mp-otp-auth--template-' . $template_id, $html );
 			$this->assertStringContainsString( 'data-template-id="' . $template_id . '"', $html );
+			if ( 'occasion' === $template_id ) {
+				$this->assertStringContainsString( 'mp-otp-auth__occasion-art', $html );
+				$this->assertStringContainsString( 'mp-otp-auth__occasion-pomegranate', $html );
+			} else {
+				$this->assertStringNotContainsString( 'mp-otp-auth__occasion-art', $html );
+			}
 			$this->assertStringContainsString( 'شماره تلفن همراه', $html );
 			$this->assertStringContainsString( 'ادامه', $html );
 			$this->assertStringContainsString( 'data-rest-base="https://example.test/wp-json/melipayamak-otp/v1"', $html );
