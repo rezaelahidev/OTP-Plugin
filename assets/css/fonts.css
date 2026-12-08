@@ -30,10 +30,6 @@
 	font-display: swap;
 }
 
-#otp-plugin-admin-app[lang^="fa"] {
+:root {
 	--otp-font-sans: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
-}
-
-.mp-otp-auth {
-	font-family: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
 }

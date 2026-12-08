@@ -1,8 +1,9 @@
 /**
  * External dependencies
  */
-import { __ } from '@wordpress/i18n';
+import { Button, Modal, Notice } from '@wordpress/components';
 import { useEffect, useReducer, useRef, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
@@ -39,6 +40,16 @@ type AdminShellProps = {
 	direction: TextDirection;
 };
 
+type ResetIntent = 'all' | null;
+type SaveNotice = { status: 'success' | 'error'; message: string };
+
+function getResetDescription(): string {
+	return __(
+		'Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.',
+		'melipayamak-otp'
+	);
+}
+
 export function AdminShell( { direction }: AdminShellProps ) {
 	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
 	const bootstrapAvailable = Boolean(
@@ -69,6 +80,9 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		TAB_DEFINITIONS.find( ( tab ) => tab.id === activeTabId )?.label ??
 		__( 'Dashboard', 'melipayamak-otp' );
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
+	const [ resetIntent, setResetIntent ] = useState< ResetIntent >( null );
+	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );
+	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
 	const credentialsDirty = hasCredentialChanges(
@@ -107,6 +121,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	}
 
 	function markDraftEdited(): void {
+		setSaveNotice( null );
 		dispatch( { type: 'update', draft: cloneSettings( state.draft ) } );
 	}
 
@@ -189,7 +204,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			! bootstrap ||
 			! bootstrapAvailable ||
 			! dirty ||
-			state.lifecycle === 'saving'
+			state.lifecycle === 'saving' ||
+			saveInFlightRef.current
 		) {
 			return;
 		}
@@ -200,6 +216,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 				type: 'validation-error',
 				fieldErrors: validationErrors,
 			} );
+			setSaveNotice( {
+				status: 'error',
+				message: __( 'Settings were not saved.', 'melipayamak-otp' ),
+			} );
 			return;
 		}
 
@@ -209,6 +229,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			credential_updates: credentialUpdates,
 			clear_profiles: clearProfiles,
 		};
+		saveInFlightRef.current = true;
+		setSaveNotice( null );
 		dispatch( { type: 'save-start' } );
 
 		try {
@@ -237,17 +259,17 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					message: details.message,
 					fieldErrors: details.fieldErrors,
 				} );
+				setSaveNotice( { status: 'error', message: details.message } );
 				return;
 			}
 
 			if ( ! isOtpSettings( responseData ) ) {
-				dispatch( {
-					type: 'save-error',
-					message: __(
-						'The server returned an invalid settings response. Your draft is still available.',
-						'melipayamak-otp'
-					),
-				} );
+				const message = __(
+					'The server returned an invalid settings response. Your draft is still available.',
+					'melipayamak-otp'
+				);
+				dispatch( { type: 'save-error', message } );
+				setSaveNotice( { status: 'error', message } );
 				return;
 			}
 
@@ -256,45 +278,42 @@ export function AdminShell( { direction }: AdminShellProps ) {
 				submitted,
 				normalized: responseData,
 			} );
-			setCredentialUpdates( emptyCredentialUpdates() );
-			setClearProfiles( emptyClearProfiles() );
-		} catch {
-			dispatch( {
-				type: 'save-error',
-				message: __(
-					'The settings could not be saved because the request failed. Your draft is still available.',
-					'melipayamak-otp'
-				),
+			setCredentialUpdates( ( current ) =>
+				JSON.stringify( current ) ===
+				JSON.stringify( credentialUpdates )
+					? emptyCredentialUpdates()
+					: current
+			);
+			setClearProfiles( ( current ) =>
+				JSON.stringify( current ) === JSON.stringify( clearProfiles )
+					? emptyClearProfiles()
+					: current
+			);
+			setSaveNotice( {
+				status: 'success',
+				message: __( 'Settings saved.', 'melipayamak-otp' ),
 			} );
+		} catch {
+			const message = __(
+				'The settings could not be saved because the request failed. Your draft is still available.',
+				'melipayamak-otp'
+			);
+			dispatch( { type: 'save-error', message } );
+			setSaveNotice( { status: 'error', message } );
+		} finally {
+			saveInFlightRef.current = false;
 		}
 	}
 
 	function resetAll(): void {
-		// eslint-disable-next-line no-alert -- Reset All must be confirmed before staging defaults.
-		const confirmed = window.confirm(
-			__(
-				'Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.',
-				'melipayamak-otp'
-			)
-		);
-		if ( confirmed ) {
-			setCredentialUpdates( emptyCredentialUpdates() );
-			setClearProfiles( emptyClearProfiles() );
-			dispatch( { type: 'reset-all' } );
-		}
+		setSaveNotice( null );
+		setCredentialUpdates( emptyCredentialUpdates() );
+		setClearProfiles( emptyClearProfiles() );
+		dispatch( { type: 'reset-all' } );
 	}
 
 	function resetActiveTab(): void {
-		// eslint-disable-next-line no-alert -- Resetting a panel stages defaults and requires explicit confirmation.
-		const confirmed = window.confirm(
-			`${ activeTabLabel }: ${ __(
-				'Reset this tab',
-				'melipayamak-otp'
-			) }?`
-		);
-		if ( ! confirmed ) {
-			return;
-		}
+		setSaveNotice( null );
 		if ( activeTabId === 'general' ) {
 			setCredentialUpdates( emptyCredentialUpdates() );
 			setClearProfiles( emptyClearProfiles() );
@@ -302,8 +321,23 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		dispatch( { type: 'reset-tab', tabId: activeTabId } );
 	}
 
+	function confirmReset(): void {
+		resetAll();
+		setResetIntent( null );
+	}
+
+	function openResetAll(): void {
+		setResetIntent( 'all' );
+	}
+
+	function openResetActiveTab(): void {
+		resetActiveTab();
+	}
+
 	const saveDisabled =
 		! bootstrapAvailable || state.lifecycle === 'saving' || ! dirty;
+	const resetDescription = getResetDescription();
+	const resetConfirmLabel = __( 'Reset all', 'melipayamak-otp' );
 
 	return (
 		<div
@@ -317,7 +351,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					activeTabId={ activeTabId }
 					bootstrapAvailable={ bootstrapAvailable }
 					dirty={ dirty }
-					error={ state.error }
 					lifecycle={ state.lifecycle }
 					mobilePanelVisible={ mobilePanelVisible }
 					onActivate={ activateTab }
@@ -366,6 +399,17 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						</div>
 					) }
 
+					{ saveNotice && (
+						<Notice
+							className="otp-app__save-notice"
+							status={ saveNotice.status }
+							isDismissible
+							onRemove={ () => setSaveNotice( null ) }
+						>
+							{ saveNotice.message }
+						</Notice>
+					) }
+
 					<SectionPanels
 						activeTabId={ activeTabId }
 						fieldErrors={ state.fieldErrors }
@@ -386,14 +430,48 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						onConsoleAuthTokenChange={ updateConsoleAuthToken }
 						onClearProfile={ clearProfile }
 						onCancelClearProfile={ cancelClearProfile }
-						onChange={ ( draft ) =>
-							dispatch( { type: 'update', draft } )
-						}
-						onResetAll={ resetAll }
-						onResetTab={ resetActiveTab }
+						onChange={ ( draft ) => {
+							setSaveNotice( null );
+							dispatch( { type: 'update', draft } );
+						} }
+						onResetAll={ openResetAll }
+						onResetTab={ openResetActiveTab }
 					/>
 				</main>
 			</div>
+			{ resetIntent && (
+				<Modal
+					title={ __( 'Reset all', 'melipayamak-otp' ) }
+					onRequestClose={ () => setResetIntent( null ) }
+					isDismissible
+				>
+					<div className="otp-app__reset-modal-content">
+						<span
+							aria-hidden="true"
+							className="otp-app__reset-modal-icon otp-app__reset-modal-icon--refresh-alert"
+						/>
+						<p className="otp-app__reset-modal-text">
+							{ resetDescription }
+						</p>
+						<div className="otp-app__modal-actions">
+							<Button
+								variant="secondary"
+								className="button otp-app__button--neutral"
+								onClick={ () => setResetIntent( null ) }
+							>
+								{ __( 'Cancel', 'melipayamak-otp' ) }
+							</Button>
+							<Button
+								variant="secondary"
+								className="button otp-app__button--danger"
+								onClick={ confirmReset }
+							>
+								{ resetConfirmLabel }
+							</Button>
+						</div>
+					</div>
+				</Modal>
+			) }
 		</div>
 	);
 }

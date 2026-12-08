@@ -1,4 +1,4 @@
-#otp-plugin-admin-app {
+:root {
 	--otp-brand-50: #f3fbf4;
 	--otp-brand-100: #ecf7e8;
 	--otp-brand-500: #6ac847;
@@ -17,6 +17,16 @@
 	--otp-sidebar-text: #c3c4c7;
 	--otp-sidebar-text-strong: #f0f0f1;
 	--otp-sidebar-hover: #2f2f2f;
+	--otp-danger-50: #fff5f5;
+	--otp-danger-100: #ffe3e3;
+	--otp-danger-200: #ffc9c9;
+	--otp-danger-300: #ffa8a8;
+	--otp-danger-400: #ff8787;
+	--otp-danger-500: #ff5e5e;
+	--otp-danger-600: #e25050;
+	--otp-danger-700: #c44141;
+	--otp-danger-800: #a73232;
+	--otp-danger-900: #8a2424;
 	--otp-space-1: 4px;
 	--otp-space-2: 8px;
 	--otp-space-3: 12px;
@@ -26,7 +36,9 @@
 	--otp-space-7: 30px;
 	--otp-radius-card: 3px;
 	--otp-shadow-card: 0 5px 18px rgba(22, 34, 51, 0.04);
-	--otp-font-sans: tahoma, arial, sans-serif;
+}
+
+#otp-plugin-admin-app {
 	position: fixed;
 	z-index: 9990;
 	inset-block: var(--wp-admin--admin-bar--height, 32px) 0;
@@ -211,7 +223,7 @@
 
 #otp-plugin-admin-app .otp-app__save-error,
 #otp-plugin-admin-app .otp-app__error-notice {
-	color: #b32d2e;
+	color: var(--otp-danger-500);
 }
 
 #otp-plugin-admin-app .otp-app__main {
@@ -357,6 +369,66 @@
 	font-weight: 600;
 }
 
+/* M15.4 — structured pattern-editor field actions. */
+#otp-plugin-admin-app .otp-app__field-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--otp-space-2);
+	margin-block: var(--otp-space-3) var(--otp-space-2);
+	padding-block-start: var(--otp-space-2);
+	border-block-start: 1px solid var(--otp-neutral-200);
+}
+
+#otp-plugin-admin-app .otp-app__field-action {
+	display: inline-flex;
+	min-height: 34px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--otp-neutral-300);
+	border-radius: var(--otp-radius-card);
+	padding: 5px var(--otp-space-3);
+	background: var(--otp-neutral-0);
+	color: var(--otp-neutral-700);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out, color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+}
+
+#otp-plugin-admin-app .otp-app__field-action:focus-visible {
+	outline: 2px solid var(--otp-brand-600);
+	outline-offset: 2px;
+}
+
+#otp-plugin-admin-app .otp-app__field-action:disabled {
+	border-color: var(--otp-neutral-200);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-400);
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+#otp-plugin-admin-app .otp-app__field-action:hover:not(:disabled) {
+	border-color: var(--otp-brand-600);
+	background: var(--otp-brand-50);
+	color: var(--otp-neutral-900);
+}
+
+#otp-plugin-admin-app .otp-app__field-action--primary {
+	border-color: var(--otp-brand-600);
+	background: var(--otp-brand-600);
+	color: var(--otp-neutral-0);
+}
+
+#otp-plugin-admin-app .otp-app__field-action--primary:hover:not(:disabled) {
+	border-color: var(--otp-brand-500);
+	background: var(--otp-brand-500);
+	color: var(--otp-neutral-900);
+}
+
 #otp-plugin-admin-app .otp-app__field-description {
 	margin: 0 0 var(--otp-space-2);
 	color: var(--otp-neutral-500);
@@ -385,7 +457,7 @@
 
 #otp-plugin-admin-app .otp-app__input[aria-invalid="true"],
 #otp-plugin-admin-app .otp-app__select[aria-invalid="true"] {
-	border-color: #b32d2e;
+	border-color: var(--otp-danger-500);
 }
 
 #otp-plugin-admin-app .otp-app__textarea {
@@ -410,7 +482,7 @@
 
 #otp-plugin-admin-app .otp-app__field-error {
 	margin: var(--otp-space-1) 0 0;
-	color: #b32d2e;
+	color: var(--otp-danger-500);
 	font-size: 13px;
 }
 
@@ -523,7 +595,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__error-notice {
-	border-inline-start: 3px solid #b32d2e;
+	border-inline-start: 3px solid var(--otp-danger-500);
 	padding: var(--otp-space-3) var(--otp-space-4);
 	background: #fcf0f1;
 }
@@ -832,6 +904,7 @@
 	min-height: 40px;
 	border-radius: 3px;
 	padding-inline: 15px;
+	line-height: normal;
 }
 
 #otp-plugin-admin-app .button:focus-visible {
@@ -843,17 +916,6 @@
 #otp-plugin-admin-app .button:not(.button-primary):hover {
 	border-color: #d1dce8;
 	background: #f7f9fc;
-}
-
-#otp-plugin-admin-app .otp-app__panel-actions .button:last-child {
-	border-color: #e4c4c4;
-	color: #9a3434;
-}
-
-#otp-plugin-admin-app .otp-app__panel-actions .button:last-child:hover {
-	border-color: #b32d2e;
-	background: #fcf0f1;
-	color: #8a2424;
 }
 
 #otp-plugin-admin-app .button.button-primary {
@@ -908,10 +970,136 @@
 	color: #30343b;
 }
 
-#otp-plugin-admin-app .otp-app__panel-actions .otp-app__button--danger {
-	border-color: #e4c4c4;
-	color: #9a3434;
-	min-height: 46px;
+/* One destructive treatment for reset, remove, delete, and clear actions. */
+.components-modal__content .button.otp-app__button--danger {
+	min-height: 40px;
+	border: 1px solid var(--otp-danger-200);
+	border-radius: 50px;
+	padding-inline: 15px;
+	background: var(--otp-danger-50);
+	color: var(--otp-danger-800);
+}
+
+.components-modal__content .button.otp-app__button--danger:focus-visible {
+	outline: 2px solid var(--otp-danger-400);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.components-modal__content .button.otp-app__button--danger:disabled {
+	border-color: var(--otp-neutral-200);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-400);
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+.components-modal__content .button.otp-app__button--danger:hover:not(:disabled) {
+	border-color: var(--otp-danger-300);
+	background: var(--otp-danger-100);
+	color: var(--otp-danger-900);
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger {
+	min-height: 40px;
+	border: 1px solid var(--otp-danger-200);
+	border-radius: 50px;
+	padding-inline: 15px;
+	background: var(--otp-danger-50);
+	color: var(--otp-danger-800);
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger:focus-visible {
+	outline: 2px solid var(--otp-danger-400);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger:disabled {
+	border-color: var(--otp-neutral-200);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-400);
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+#otp-plugin-admin-app .button.otp-app__button--danger:hover:not(:disabled) {
+	border-color: var(--otp-danger-300);
+	background: var(--otp-danger-100);
+	color: var(--otp-danger-900);
+}
+
+/* M15.4 — reset confirmation modal iconography and actions. */
+.components-modal__content .otp-app__reset-modal-content {
+	display: grid;
+	gap: 16px;
+	max-width: 520px;
+}
+
+.components-modal__content .otp-app__reset-modal-text {
+	margin: 0;
+	line-height: 1.65;
+}
+
+.components-modal__content .otp-app__reset-modal-icon {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+}
+
+.components-modal__content .otp-app__reset-modal-icon--refresh {
+	color: #2271b1;
+	mask-image: url(../icons/tabler/refresh.svg);
+	-webkit-mask-image: url(../icons/tabler/refresh.svg);
+}
+
+.components-modal__content .otp-app__reset-modal-icon--refresh-alert {
+	color: var(--otp-danger-500);
+	mask-image: url(../icons/tabler/refresh-alert.svg);
+	-webkit-mask-image: url(../icons/tabler/refresh-alert.svg);
+}
+
+.components-modal__content .otp-app__modal-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-block-start: 8px;
+}
+
+/* Modal actions reuse the plugin's shared danger and neutral tokens. */
+.components-modal__content .otp-app__modal-actions .otp-app__button--neutral {
+	min-height: 40px;
+	border: 1px solid var(--otp-neutral-300);
 	border-radius: 50px;
 	padding-inline: 28px;
+	background: var(--otp-neutral-0);
+	color: var(--otp-neutral-700);
+}
+
+.components-modal__content .otp-app__modal-actions .otp-app__button--neutral:hover {
+	border-color: var(--otp-neutral-400);
+	background: var(--otp-neutral-50);
+	color: var(--otp-neutral-900);
+}
+
+
+#otp-plugin-admin-app .otp-app__save-notice {
+	max-width: 1240px;
+	margin: 0 auto var(--otp-space-4);
+}
+
+.components-modal__screen-overlay {
+	font-family: var(--otp-font-sans);
+}
+
+.components-modal__header .components-modal__header-heading {
+	font-family: var(--otp-font-sans);
 }

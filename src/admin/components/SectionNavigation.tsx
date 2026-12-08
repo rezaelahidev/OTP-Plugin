@@ -1,3 +1,4 @@
+import { Button } from '@wordpress/components';
 import { useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { KeyboardEvent } from 'react';
@@ -9,7 +10,6 @@ type SectionNavigationProps = {
 	mobilePanelVisible: boolean;
 	bootstrapAvailable: boolean;
 	dirty: boolean;
-	error: string;
 	lifecycle: SaveLifecycle;
 	saveDisabled: boolean;
 	onActivate: ( tabId: string ) => void;
@@ -21,7 +21,6 @@ export function SectionNavigation( {
 	mobilePanelVisible,
 	bootstrapAvailable,
 	dirty,
-	error,
 	lifecycle,
 	saveDisabled,
 	onActivate,
@@ -56,12 +55,12 @@ export function SectionNavigation( {
 	let saveStatus: string;
 	if ( lifecycle === 'saving' ) {
 		saveStatus = __( 'Saving settings…', 'melipayamak-otp' );
-	} else if ( lifecycle === 'saved' ) {
-		saveStatus = __( 'Settings saved.', 'melipayamak-otp' );
 	} else if ( lifecycle === 'error' ) {
 		saveStatus = __( 'Settings were not saved.', 'melipayamak-otp' );
 	} else if ( dirty ) {
 		saveStatus = __( 'You have unsaved changes.', 'melipayamak-otp' );
+	} else if ( lifecycle === 'saved' ) {
+		saveStatus = __( 'Settings saved.', 'melipayamak-otp' );
 	} else {
 		saveStatus = __( 'No unsaved changes.', 'melipayamak-otp' );
 	}
@@ -69,7 +68,7 @@ export function SectionNavigation( {
 	let saveButtonLabel: string = __( 'Save settings', 'melipayamak-otp' );
 	if ( lifecycle === 'saving' ) {
 		saveButtonLabel = __( 'Saving…', 'melipayamak-otp' );
-	} else if ( lifecycle === 'saved' ) {
+	} else if ( lifecycle === 'saved' && ! dirty ) {
 		saveButtonLabel = __( 'Saved', 'melipayamak-otp' );
 	}
 
@@ -122,14 +121,16 @@ export function SectionNavigation( {
 			</nav>
 
 			<footer className="otp-app__sidebar-footer">
-				<button
+				<Button
 					className="button button-primary otp-app__save-button"
+					variant="primary"
+					isBusy={ lifecycle === 'saving' }
 					disabled={ saveDisabled }
 					onClick={ onSave }
 					type="button"
 				>
 					{ saveButtonLabel }
-				</button>
+				</Button>
 				<p
 					className={ `otp-app__save-status ${
 						lifecycle === 'saving' ? 'is-saving' : ''
@@ -141,11 +142,6 @@ export function SectionNavigation( {
 						? __( 'Settings are unavailable.', 'melipayamak-otp' )
 						: saveStatus }
 				</p>
-				{ error && (
-					<p className="otp-app__save-error" role="alert">
-						{ error }
-					</p>
-				) }
 			</footer>
 		</aside>
 	);

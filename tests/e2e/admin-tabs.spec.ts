@@ -166,6 +166,201 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	).toBeVisible();
 } );
 
+test( 'save prevents duplicate requests and retains the draft after failure', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	const voiceToggle = adminApp.locator( '#send-voice-logic' );
+	await adminApp.locator( 'label[for="send-voice-logic"]' ).click();
+	await expect( voiceToggle ).toBeChecked();
+
+	let successfulRequests = 0;
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/settings',
+		async ( route ) => {
+			successfulRequests += 1;
+			await new Promise( ( resolve ) => setTimeout( resolve, 300 ) );
+			const payload = route.request().postDataJSON() as Record<
+				string,
+				unknown
+			>;
+			const normalized = { ...payload };
+			delete normalized.credential_updates;
+			delete normalized.clear_profiles;
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( normalized ),
+			} );
+		}
+	);
+
+	const saveButton = adminApp.locator( '.otp-app__save-button' );
+	await page.evaluate( () => {
+		const button = document.querySelector(
+			'.otp-app__save-button'
+		) as HTMLButtonElement | null;
+		button?.dispatchEvent(
+			new MouseEvent( 'click', {
+				bubbles: true,
+				cancelable: true,
+				view: window,
+			} )
+		);
+		button?.dispatchEvent(
+			new MouseEvent( 'click', {
+				bubbles: true,
+				cancelable: true,
+				view: window,
+			} )
+		);
+	} );
+
+	await expect( saveButton ).toBeDisabled();
+	await expect.poll( () => successfulRequests ).toBe( 1 );
+	await expect(
+		adminApp
+			.locator( '.otp-app__save-notice' )
+			.filter( { hasText: 'Settings saved.' } )
+	).toBeVisible();
+	await expect( saveButton ).toBeDisabled();
+
+	await adminApp.locator( 'label[for="send-voice-logic"]' ).click();
+	await expect( voiceToggle ).not.toBeChecked();
+	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toHaveCount( 0 );
+	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/settings',
+		async ( route ) => {
+			await route.fulfill( {
+				status: 500,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					code: 'otp_settings_save_failed',
+					message: 'Simulated persistence failure.',
+					data: { status: 500 },
+				} ),
+			} );
+		}
+	);
+
+	await saveButton.click();
+	await expect(
+		adminApp
+			.locator( '.otp-app__save-notice' )
+			.filter( { hasText: 'Simulated persistence failure.' } )
+	).toBeVisible();
+	await expect( voiceToggle ).not.toBeChecked();
+	await expect( saveButton ).toBeEnabled();
+} );
+
+test( 'reset this tab immediately and confirm reset all without saving', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+
+	const voiceToggle = adminApp.locator( '#send-voice-logic' );
+	const smartSmsToggle = adminApp.locator( '#smart-sms-logic' );
+	await adminApp.locator( 'label[for="send-voice-logic"]' ).click();
+	await adminApp.locator( 'label[for="smart-sms-logic"]' ).click();
+	await expect( voiceToggle ).toBeChecked();
+	await expect( smartSmsToggle ).toBeChecked();
+
+	// Establish a persisted non-default state without writing to the wp-env database.
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/settings',
+		async ( route ) => {
+			const payload = route.request().postDataJSON() as Record<
+				string,
+				unknown
+			>;
+			const normalized = { ...payload };
+			delete normalized.credential_updates;
+			delete normalized.clear_profiles;
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( normalized ),
+			} );
+		}
+	);
+	const saveButton = adminApp.locator( '.otp-app__save-button' );
+	await saveButton.click();
+	await expect( saveButton ).toBeDisabled();
+	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toBeVisible();
+	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
+
+	const saveRequests: string[] = [];
+	page.on( 'request', ( request ) => {
+		if (
+			request.method() === 'POST' &&
+			new URL( request.url() ).pathname.endsWith(
+				'/wp-json/melipayamak-otp/v1/settings'
+			)
+		) {
+			saveRequests.push( request.url() );
+		}
+	} );
+
+	// Reset This Tab is an immediate, draft-only action; it must not open a modal.
+	const resetTabTrigger = adminApp.getByRole( 'button', {
+		name: 'Reset this tab',
+	} );
+	await resetTabTrigger.click();
+	await page.mouse.move( 0, 0 );
+	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger/ );
+	await expect( resetTabTrigger ).toHaveCSS(
+		'color',
+		'rgb(167, 50, 50)'
+	);
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+
+	await expect( voiceToggle ).not.toBeChecked();
+	await expect( smartSmsToggle ).not.toBeChecked();
+	await expect( saveButton ).toBeEnabled();
+	expect( saveRequests ).toHaveLength( 0 );
+
+	await adminApp.locator( 'label[for="smart-sms-logic"]' ).click();
+	await expect( smartSmsToggle ).toBeChecked();
+
+	const resetAllTrigger = adminApp.getByRole( 'button', {
+		name: 'Reset all',
+	} );
+	const dialog = page.getByRole( 'dialog' );
+	await resetAllTrigger.click();
+	await expect( dialog ).toBeVisible();
+	await expect(
+		dialog.locator( '.otp-app__reset-modal-icon--refresh-alert' )
+	).toBeVisible();
+
+	const cancelButton = dialog.getByRole( 'button', { name: 'Cancel' } );
+	const confirmButton = dialog.getByRole( 'button', { name: 'Reset all' } );
+	await expect( cancelButton ).toHaveClass( /otp-app__button--neutral/ );
+	await expect( confirmButton ).toHaveClass( /otp-app__button--danger/ );
+	await expect( cancelButton ).toHaveCSS(
+		'color',
+		'rgb(94, 97, 104)'
+	);
+	await expect( confirmButton ).toHaveCSS(
+		'color',
+		'rgb(167, 50, 50)'
+	);
+
+	await cancelButton.click();
+	await expect( dialog ).toHaveCount( 0 );
+	await expect( smartSmsToggle ).toBeChecked();
+
+	await resetAllTrigger.click();
+	await dialog.getByRole( 'button', { name: 'Reset all' } ).click();
+	await expect( dialog ).toHaveCount( 0 );
+	await expect( voiceToggle ).not.toBeChecked();
+	await expect( smartSmsToggle ).not.toBeChecked();
+	await expect( saveButton ).toBeEnabled();
+	expect( saveRequests ).toHaveLength( 0 );
+} );
+
 test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', async ( {
 	page,
 } ) => {

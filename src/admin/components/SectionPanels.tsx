@@ -1027,7 +1027,7 @@ export function SectionPanels( {
 														{ control }
 														<div className="otp-app__field-actions">
 															<button
-																className="button"
+																className="button otp-app__field-action"
 																type="button"
 																disabled={
 																	partIndex ===
@@ -1047,7 +1047,7 @@ export function SectionPanels( {
 																) }
 															</button>
 															<button
-																className="button"
+																className="button otp-app__field-action"
 																type="button"
 																disabled={
 																	partIndex ===
@@ -1072,7 +1072,7 @@ export function SectionPanels( {
 															{ argument.parts
 																.length > 1 && (
 																<button
-																	className="button"
+																	className="button otp-app__field-action otp-app__button--danger"
 																	type="button"
 																	onClick={ () =>
 																		removePatternPart(
@@ -1094,7 +1094,7 @@ export function SectionPanels( {
 										) }
 										<div className="otp-app__field-actions">
 											<button
-												className="button"
+												className="button otp-app__field-action otp-app__field-action--primary"
 												type="button"
 												disabled={
 													argument.parts.length >= 10
@@ -1109,7 +1109,7 @@ export function SectionPanels( {
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__field-action"
 												type="button"
 												disabled={ index === 0 }
 												onClick={ () =>
@@ -1125,7 +1125,7 @@ export function SectionPanels( {
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__field-action"
 												type="button"
 												disabled={
 													index ===
@@ -1144,7 +1144,7 @@ export function SectionPanels( {
 												) }
 											</button>
 											<button
-												className="button"
+												className="button otp-app__button--danger"
 												type="button"
 												onClick={ () =>
 													removePatternVariable(
@@ -1377,6 +1377,54 @@ export function SectionPanels( {
 					</div>
 				</SettingsCard>
 				<SettingsCard
+					title={ __( 'After-login destination', 'melipayamak-otp' ) }
+				>
+					<SelectControl
+						description={ __(
+							'Only local page choices supplied by WordPress are listed. No external page destinations are accepted.',
+							'melipayamak-otp'
+						) }
+						id="redirect-page-id"
+						label={ __( 'Redirect page', 'melipayamak-otp' ) }
+						options={ [
+							...( settings.advanced.redirect_page_id &&
+							! selectedPageIsAvailable
+								? [
+										{
+											value: '',
+											label: __(
+												'Saved page is not in the local page list.',
+												'melipayamak-otp'
+											),
+										},
+								  ]
+								: [] ),
+							{
+								value: '0',
+								label: __(
+									'No destination',
+									'melipayamak-otp'
+								),
+							},
+							...pageOptions,
+						] }
+						value={ selectedPage }
+						onChange={ ( redirectPageId ) =>
+							updateAdvanced( {
+								redirect_page_id: Number( redirectPageId ),
+							} )
+						}
+					/>
+					{ pageOptions.length === 0 && (
+						<p className="otp-app__field-description" role="status">
+							{ __(
+								'Local page choices are unavailable until the server supplies page options.',
+								'melipayamak-otp'
+							) }
+						</p>
+					) }
+				</SettingsCard>
+				<SettingsCard
 					title={ __( 'Custom fields', 'melipayamak-otp' ) }
 					wide
 				>
@@ -1518,7 +1566,7 @@ export function SectionPanels( {
 													} }
 												/>
 												<button
-													className="button"
+													className="button otp-app__button--danger"
 													onClick={ () =>
 														updateCustomField(
 															index,
@@ -1580,7 +1628,7 @@ export function SectionPanels( {
 								</div>
 							) }
 							<button
-								className="button"
+								className="button otp-app__button--danger"
 								onClick={ () =>
 									updateAdvanced( {
 										custom_fields:
@@ -1622,54 +1670,6 @@ export function SectionPanels( {
 					{ fieldErrors[ 'advanced.custom_fields' ] && (
 						<p className="otp-app__field-error" role="alert">
 							{ fieldErrors[ 'advanced.custom_fields' ] }
-						</p>
-					) }
-				</SettingsCard>
-				<SettingsCard
-					title={ __( 'After-login destination', 'melipayamak-otp' ) }
-				>
-					<SelectControl
-						description={ __(
-							'Only local page choices supplied by WordPress are listed. No external page destinations are accepted.',
-							'melipayamak-otp'
-						) }
-						id="redirect-page-id"
-						label={ __( 'Redirect page', 'melipayamak-otp' ) }
-						options={ [
-							...( settings.advanced.redirect_page_id &&
-							! selectedPageIsAvailable
-								? [
-										{
-											value: '',
-											label: __(
-												'Saved page is not in the local page list.',
-												'melipayamak-otp'
-											),
-										},
-								  ]
-								: [] ),
-							{
-								value: '0',
-								label: __(
-									'No destination',
-									'melipayamak-otp'
-								),
-							},
-							...pageOptions,
-						] }
-						value={ selectedPage }
-						onChange={ ( redirectPageId ) =>
-							updateAdvanced( {
-								redirect_page_id: Number( redirectPageId ),
-							} )
-						}
-					/>
-					{ pageOptions.length === 0 && (
-						<p className="otp-app__field-description" role="status">
-							{ __(
-								'Local page choices are unavailable until the server supplies page options.',
-								'melipayamak-otp'
-							) }
 						</p>
 					) }
 				</SettingsCard>
@@ -2269,7 +2269,7 @@ export function SectionPanels( {
 					<div className="otp-app__panel-heading">
 						<div className="otp-app__panel-actions">
 							<button
-								className="button button-secondary"
+								className="button otp-app__button--danger"
 								disabled={
 									tab.id === 'dashboard' || tab.id === 'test'
 								}

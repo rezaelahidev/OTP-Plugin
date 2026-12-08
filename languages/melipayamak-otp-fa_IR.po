@@ -1658,6 +1658,10 @@ msgid "Configuration is stored only. No OTP delivery or other runtime behavior i
 msgstr "پیکربندی فقط ذخیره می‌شود. ارسال رمز یک‌بارمصرف یا هیچ رفتار اجرایی دیگری فعال نیست."
 
 #: build/index.js:1
+#: build/index.js:1
+msgid "Cancel"
+msgstr "لغو"
+
 msgid "Reset this tab"
 msgstr "بازنشانی این زبانه"
 
