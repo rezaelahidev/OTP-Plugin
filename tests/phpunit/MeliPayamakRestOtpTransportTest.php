@@ -81,6 +81,45 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$this->assertSame( 0, $this->request_args['redirection'] );
 	}
 
+	public function test_smart_sms_uses_official_form_encoded_rest_operation_and_sender_order(): void {
+		$transport     = new MeliPayamakRestOtpTransport();
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
+
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$result = $transport->send_smart_sms(
+			$configuration,
+			'09121234567',
+			'654321',
+			'50004001',
+			'50004002',
+			'50004003'
+		);
+
+		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
+		$this->assertSame( '1234567890123456', $result->receipt_id() );
+		$this->assertSame( 'https://rest.payamak-panel.com/api/Smartsms/Send', $this->request_url );
+		$this->assertTrue( $this->request_args['sslverify'] );
+		$this->assertSame( 0, $this->request_args['redirection'] );
+		$this->assertSame(
+			'application/x-www-form-urlencoded; charset=utf-8',
+			$this->request_args['headers']['Content-Type']
+		);
+
+		parse_str( $this->request_args['body'], $body );
+		$this->assertSame(
+			array(
+				'username'       => 'test-user',
+				'password'       => 'test-api-key',
+				'to'             => '09121234567',
+				'text'           => '654321',
+				'from'           => '50004001',
+				'fromSupportOne' => '50004002',
+				'fromSupportTwo' => '50004003',
+			),
+			$body
+		);
+	}
+
 	public function test_pattern_uses_rest_operation_and_semicolon_serializes_variable_order(): void {
 		$transport     = new MeliPayamakRestOtpTransport();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
@@ -243,7 +282,10 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 				'password' => 'test-api-key',
 			),
 		);
-		$settings['otp']['sender_mode'] = 'pattern' === $delivery_method ? 'service' : 'specific';
+		$settings['otp']['sender_mode'] = 'pattern' === $delivery_method
+			? 'service'
+			: ( 'smart' === $delivery_method ? 'smart' : 'specific' );
+		$settings['otp']['smart_backup_lines'] = array( '50004001', '50004002', '50004003' );
 		$settings['provider'] = array(
 			'pattern_body_id'   => 'pattern' === $delivery_method ? 123 : 0,
 			'pattern_variant'   => 'base_number',
