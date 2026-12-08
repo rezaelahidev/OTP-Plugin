@@ -71,6 +71,7 @@
 	cursor: pointer;
 	font: inherit;
 	padding: 0.65rem 1rem;
+	transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .mp-otp-auth__tab.is-active {
@@ -103,6 +104,7 @@
 	color: inherit;
 	font: inherit;
 	padding: 0.55rem 0.75rem;
+	transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .mp-otp-auth__field input[type="checkbox"] {
@@ -127,6 +129,7 @@
 	font: inherit;
 	font-weight: 600;
 	padding: 0.65rem 1rem;
+	transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .mp-otp-auth__submit:disabled {
@@ -364,11 +367,6 @@
 	text-decoration: none;
 }
 
-.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit {
-	cursor: progress;
-	opacity: 0.7;
-}
-
 .mp-otp-auth__panel[hidden],
 .mp-otp-auth [hidden] {
 	display: none !important;
@@ -449,7 +447,8 @@
 }
 
 
-/* Occasion-based Yalda theme: decorative art stays behind interactive content. */
+/* Yalda occasion theme: decorative elements stay behind the form. */
+
 .mp-otp-auth--template-occasion {
 	--mp-otp-radius: 1.35rem;
 	--mp-otp-accent: #b42345;
@@ -513,7 +512,7 @@
 
 .mp-otp-auth__occasion-pomegranate::after {
 	inset-inline-start: 55%;
-	transform: rotate(38deg) scale(.72);
+	transform: rotate(38deg) scale(0.72);
 }
 
 .mp-otp-auth__occasion-orb {
@@ -524,7 +523,13 @@
 	aspect-ratio: 1;
 	border: 1px solid rgb(191 137 74 / 24%);
 	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 82%), rgb(220 166 100 / 13%) 62%, transparent 70%);
+	background:
+		radial-gradient(
+			circle at 35% 30%,
+			rgb(255 255 255 / 82%),
+			rgb(220 166 100 / 13%) 62%,
+			transparent 70%
+		);
 	animation: mp-otp-yalda-float 10s ease-in-out infinite reverse;
 }
 
@@ -535,7 +540,16 @@
 	width: 1.2rem;
 	aspect-ratio: 1;
 	background: rgb(191 137 74 / 50%);
-	clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 36%);
+	clip-path: polygon(
+		50% 0,
+		61% 36%,
+		100% 50%,
+		61% 62%,
+		50% 100%,
+		39% 62%,
+		0 50%,
+		39% 36%
+	);
 	animation: mp-otp-yalda-twinkle 4.5s ease-in-out infinite;
 }
 
@@ -545,7 +559,7 @@
 
 .mp-otp-auth--template-occasion .mp-otp-auth__panel {
 	border: 1px solid rgb(234 215 210 / 82%);
-	border-radius: calc(var(--mp-otp-radius) - .25rem);
+	border-radius: calc(var(--mp-otp-radius) - 0.25rem);
 	background: rgb(255 255 255 / 88%);
 	box-shadow: 0 12px 32px rgb(89 36 51 / 7%);
 	padding: clamp(1rem, 3vw, 1.6rem);
@@ -556,7 +570,10 @@
 .mp-otp-auth--template-occasion .mp-otp-auth__field select {
 	background: #fffdfb;
 	border-color: #e6d3d0;
-	transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+	transition:
+		border-color 180ms ease,
+		box-shadow 180ms ease,
+		background-color 180ms ease;
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__field input:focus,
@@ -568,7 +585,11 @@
 .mp-otp-auth--template-occasion .mp-otp-auth__tab {
 	border-color: #e6d3d0;
 	background: rgb(255 255 255 / 66%);
-	transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+	transition:
+		color 180ms ease,
+		background-color 180ms ease,
+		border-color 180ms ease,
+		transform 180ms ease;
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__tab[aria-selected="true"] {
@@ -579,7 +600,10 @@
 .mp-otp-auth--template-occasion .mp-otp-auth__submit {
 	background: linear-gradient(110deg, #a91f42, #c83d54);
 	box-shadow: 0 7px 16px rgb(180 35 69 / 18%);
-	transition: box-shadow 180ms ease, filter 180ms ease, transform 180ms ease;
+	transition:
+		box-shadow 180ms ease,
+		filter 180ms ease,
+		transform 180ms ease;
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__submit:hover:not(:disabled) {
@@ -595,17 +619,12 @@
 	animation: mp-otp-yalda-enter 260ms ease both;
 }
 
-.mp-otp-auth__field input:not([type="checkbox"]),
-.mp-otp-auth__field select,
-.mp-otp-auth__submit {
-	transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-}
-
 @keyframes mp-otp-yalda-enter {
 	from {
 		opacity: 0;
 		transform: translateY(7px);
 	}
+
 	to {
 		opacity: 1;
 		transform: translateY(0);
@@ -613,21 +632,25 @@
 }
 
 @keyframes mp-otp-yalda-float {
-	0%, 100% {
+	0%,
+	100% {
 		transform: translate3d(0, 0, 0) rotate(-4deg);
 	}
+
 	50% {
 		transform: translate3d(0, -9px, 0) rotate(3deg);
 	}
 }
 
 @keyframes mp-otp-yalda-twinkle {
-	0%, 100% {
-		opacity: .42;
-		transform: scale(.82) rotate(0);
+	0%,
+	100% {
+		opacity: 0.42;
+		transform: scale(0.82) rotate(0);
 	}
+
 	50% {
-		opacity: .95;
+		opacity: 0.95;
 		transform: scale(1.08) rotate(24deg);
 	}
 }
@@ -636,6 +659,7 @@
 	.mp-otp-auth--template-occasion {
 		padding: 1rem;
 	}
+
 	.mp-otp-auth__occasion-pomegranate {
 		inset-block-start: -4.5rem;
 		inset-inline-end: -4rem;
@@ -652,13 +676,14 @@
 	.mp-otp-auth--template-occasion [data-otp-step]:not([hidden]) {
 		animation: none !important;
 	}
+
 	.mp-otp-auth--template-occasion .mp-otp-auth__submit:hover:not(:disabled) {
 		transform: none;
 	}
 }
 
+/* Shared interaction feedback across all authentication templates. */
 
-/* Shared, non-blocking interaction feedback across every authentication template. */
 .mp-otp-auth:not(.mp-otp-auth--template-occasion) .mp-otp-auth__panel:not([hidden]),
 .mp-otp-auth:not(.mp-otp-auth--template-occasion) [data-password-step]:not([hidden]),
 .mp-otp-auth:not(.mp-otp-auth--template-occasion) [data-otp-step]:not([hidden]),
@@ -670,32 +695,35 @@
 	transform: translateY(-1px);
 }
 
-.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: .6rem;
-}
-
-.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit::after {
-	width: .9rem;
-	height: .9rem;
-	border: 2px solid currentColor;
-	border-inline-end-color: transparent;
-	border-radius: 50%;
-	content: "";
-	animation: mp-otp-auth-spin 700ms linear infinite;
-}
-
 @keyframes mp-otp-auth-enter {
 	from {
 		opacity: 0;
 		transform: translateY(5px);
 	}
+
 	to {
 		opacity: 1;
 		transform: translateY(0);
 	}
+}
+
+.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit {
+	cursor: progress;
+	opacity: 0.7;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+}
+
+.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit::after {
+	width: 0.9rem;
+	height: 0.9rem;
+	border: 2px solid currentcolor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	content: "";
+	animation: mp-otp-auth-spin 700ms linear infinite;
 }
 
 @keyframes mp-otp-auth-spin {
@@ -708,6 +736,7 @@
 	.mp-otp-auth__tab:hover:not(:disabled) {
 		transform: none;
 	}
+
 	.mp-otp-auth [aria-busy="true"] .mp-otp-auth__submit::after {
 		animation: none;
 	}
