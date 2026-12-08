@@ -23,6 +23,7 @@ import type {
 import { MediaPickerControl } from './MediaPickerControl';
 import {
 	NumberControl,
+	RepeatableFieldset,
 	SelectControl,
 	SettingsCard,
 	TextControl,
@@ -865,19 +866,16 @@ export function SectionPanels( {
 							</p>
 							{ settings.provider.pattern_variables.map(
 								( argument, index ) => (
-									<div
-										className="otp-app__card"
+									<RepeatableFieldset
 										key={ index }
+										title={ sprintf(
+											/* translators: %1$d is the one-based position of this argument in the approved pattern. */ __(
+												'Pattern argument %1$d',
+												'melipayamak-otp'
+											),
+											index + 1
+										) }
 									>
-										<p className="otp-app__field-label">
-											{ sprintf(
-												/* translators: %1$d is the one-based position of this argument in the approved pattern. */ __(
-													'Pattern argument %1$d',
-													'melipayamak-otp'
-												),
-												index + 1
-											) }
-										</p>
 										<p className="otp-app__field-description">
 											{ __(
 												'Parts are concatenated in order and sent as one pattern value.',
@@ -1158,7 +1156,7 @@ export function SectionPanels( {
 												) }
 											</button>
 										</div>
-									</div>
+									</RepeatableFieldset>
 								)
 							) }
 							<button
@@ -1435,11 +1433,12 @@ export function SectionPanels( {
 						) }
 					</p>
 					{ settings.advanced.custom_fields.map( ( field, index ) => (
-						<fieldset className="otp-app__repeatable" key={ index }>
-							<legend>
-								{ __( 'Custom field', 'melipayamak-otp' ) }{ ' ' }
-								{ index + 1 }
-							</legend>
+						<RepeatableFieldset
+							key={ index }
+							title={
+								__( 'Custom field', 'melipayamak-otp' ) + ' ' + ( index + 1 )
+							}
+						>
 							<div className="otp-app__field-grid">
 								<TextControl
 									error={ getFieldError(
@@ -1642,7 +1641,7 @@ export function SectionPanels( {
 							>
 								{ __( 'Remove field', 'melipayamak-otp' ) }
 							</button>
-						</fieldset>
+						</RepeatableFieldset>
 					) ) }
 					<button
 						className="button"
