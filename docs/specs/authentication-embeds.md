@@ -14,7 +14,7 @@
 
 For the Gutenberg block, empty color/alignment attributes and numeric `0` sentinels for `spacing` and `font_size` mean “inherit”. The editor still displays the documented default value in the controls while the underlying attribute remains unset/inherited. Resetting either control stores the inheritance sentinel. Explicit values use the same supported ranges as the shortcode. Content width is rendered as a responsive width capped at the available container width.
 
-The plugin administration panel remains authoritative for authentication and security policy. Embed attributes cannot enable registration when the site has disabled it, change verification policy, alter the default role, modify custom registration fields, adjust OTP lifetime/resend/rate limits, change REST endpoints, or access provider credentials.
+The plugin administration panel remains authoritative for authentication and security policy. The Occasion-based template uses the same style customization and per-instance override precedence as the other templates; its initial occasion is Yalda, while Basic remains the site-wide default. Embed attributes cannot enable registration when the site has disabled it, change verification policy, alter the default role, modify custom registration fields, adjust OTP lifetime/resend/rate limits, change REST endpoints, or access provider credentials.
 
 The embed customization may override template selection, branding visibility and text, a per-instance logo, colors, radius, width, spacing, font size, and alignment. It may also hide registration for one instance, but it cannot enable registration when the site has disabled it.
 
@@ -34,7 +34,7 @@ The plugin's admin **Styles** tab owns the presentation defaults consumed by the
 
 An empty site-wide color inherits the selected template's color. Border radius `-1` and content width `0` inherit template defaults. Supported site-wide ranges are radius 0–40 px, width 280–1000 px (or 0 for template width), spacing 8–48 px, and font size 12–24 px. Colors must be empty or valid three-/six-digit hexadecimal values. Alignment is left, center, or right. Per-instance values take precedence without mutating these site-wide defaults.
 
-The old `styles.variation` value is retained in the settings DTO and storage for backward compatibility only. It is not shown in the admin UI and has no effect on frontend output. The template selector is the only supported site-wide template control.
+The old `styles.variation` value is retained in the settings DTO and storage for backward compatibility only. The bundled `assets/img/logo.svg` is the fallback brand image when no administrator-selected Media Library logo is available. It is not shown in the admin UI and has no effect on frontend output. The template selector is the only supported site-wide template control.
 
 ## Gutenberg React editor
 
@@ -42,7 +42,7 @@ The block editor is implemented as a WordPress React component using `wp.element
 
 ### Settings tab
 
-- Template: inherit, Basic, Digikala-inspired, Snapp-inspired, or Tapsi-inspired.
+- Template: inherit, Basic, Digikala-inspired, Snapp-inspired, Tapsi-inspired, or Occasion-based (initial Yalda theme).
 - Registration form: inherit, show (only when globally enabled), or hide for this instance.
 - Logo visibility: inherit, show, or hide.
 - Optional instance-specific logo selected from the Media Library.
