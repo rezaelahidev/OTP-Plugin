@@ -676,6 +676,11 @@
 					phoneDigits !== this.autoSubmittedPhone &&
 					! this.model.challengeId &&
 					this.model.method === 'otp' &&
+					!(
+						this.model.mode === 'both' &&
+						this.view.passwordField &&
+						! this.view.passwordField.hidden
+					) &&
 					this.form.checkValidity()
 				) {
 					this.autoSubmittedPhone = phoneDigits;
