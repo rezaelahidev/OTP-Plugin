@@ -941,3 +941,23 @@
 		transform: none;
 	}
 }
+
+
+/* Keep shared phone and floating-label behavior above template-specific form rules. */
+.mp-otp-auth .mp-otp-auth__form [data-phone-step] > input[name="phone"] {
+	direction: ltr;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.12em;
+	text-align: center;
+}
+
+.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
+	border-color: var(--mp-otp-border);
+}
+
+.mp-otp-auth .mp-otp-auth__field--floating-label:focus-within > label,
+.mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:not(:placeholder-shown)) > label,
+.mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:valid) > label {
+	top: -0.4rem;
+	transform: none;
+}
