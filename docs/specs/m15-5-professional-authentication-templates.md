@@ -184,11 +184,13 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 - [x] Updated `authentication-embeds.md` so the documented shortcode template allowlist includes `occasion`, with a complete shortcode example.
 - [x] Replaced hard-coded Occasion input, panel, tab, and primary-action colors with shared customization variables so instance overrides can affect the theme.
 - [x] Added PHPUnit parity coverage asserting the complete documented customization surface for both block and shortcode rendering with `occasion`.
+- [x] Added real WordPress frontend E2E fixture coverage for Occasion shortcode colors, width, radius, spacing, typography, alignment, registration visibility, logo visibility, and copyright text; added computed-style assertions for field borders and primary action color.
 - [x] Added Gutenberg Playwright coverage selecting Occasion and verifying the instance form-width override remains in the server-rendered preview.
 - [ ] Complete the full real-WordPress shortcode/editor customization matrix and responsive visual verification in CI.
 - [x] Added screenshot-driven shared phone-entry and OTP-verification UX requirements for all five templates.
 - [x] Implemented the shared two-step phone/OTP flow in the shared renderer/controller: configurable segmented cells, Persian/Arabic digit normalization, paste, keyboard navigation, destination display, change-number reset, separate server-driven expiry and resend countdowns, full-width actions, and terms notice.
-- [x] Added browser coverage for OTP paste/change-number and a five-template shared-flow matrix; added PHPUnit coverage for configured OTP length and shared markup.
+- [x] Added browser coverage for OTP paste/change-number, keyboard navigation/deletion, password-mode registration switching, and a five-template shared-flow matrix; added PHPUnit coverage for configured OTP length and shared markup.
+- [x] Preserved registration correction behavior by revealing only server-rejected custom fields during OTP verification without discarding the active challenge or entered code.
 - [x] Added five-template browser coverage for phone entry, accepted challenge state, segmented code cells, change-number action, and server-driven expiry display.
 - [x] Added browser coverage for full-code Persian numeral paste, challenge reset on phone change, and the next request using the changed phone.
 - [ ] Verify the shared phone/OTP interaction matrix across all five templates in CI, including keyboard navigation, resend cooldown, loading/error/success, and reduced-motion behavior.
