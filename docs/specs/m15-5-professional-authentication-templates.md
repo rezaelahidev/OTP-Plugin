@@ -44,6 +44,22 @@ Repository inspection confirms:
 - Use CSS and existing assets where practical; do not add a motion library or remote asset dependency.
 - Keep all template CSS scoped under the authentication root and avoid style leakage into the other four templates.
 
+### 3.2.1 Shab-e Yalda visual direction refinement
+
+The Occasion template must read immediately as a contemporary Shab-e Yalda experience rather than a generic red/cream theme. Use a restrained, coherent selection of recognizable motifs such as pomegranate/seeds, watermelon, candlelight, poetry/book details, stars, winter-night sky, and Iranian geometric ornament. Avoid a literal festival poster or excessive decoration. Keep motifs CSS/local-asset based where practical, scoped to Occasion, behind the form, non-interactive, aria-hidden, RTL/LTR-safe, responsive, contrast-safe, and reduced-motion compliant.
+
+### 3.2.2 Digikala UX refinement
+
+Improve the existing Digikala template's visual hierarchy, form layout, spacing, responsive behavior, and meaningful interaction feedback using the supplied live reference as inspiration: https://otino.shokrino.ir/user-panel/?template-otino=digikala. This is a UX reference, not a pixel-perfect cloning target. Do not copy its proprietary source, assets, branding, or text. Preserve MeliPayamak identity, accessibility, Persian/RTL behavior, shared renderer, and all existing customization contracts. Keep Digikala-specific changes scoped so they do not leak into other templates.
+
+The reference URL could not be inspected through the available web retrieval environment during this specification update. Treat detailed visual comparison as pending until the reference can be viewed in a browser; do not infer unobserved layout or interaction details.
+
+### 3.2.3 Complete Occasion customization parity
+
+Every documented presentation customization must work with `template=occasion` through both Gutenberg block attributes and shortcode attributes. The supported surface is: template selection; registration visibility subject to the global policy; logo visibility and instance logo; copyright visibility and text; background, text, accent, and border colors; border radius; content width; spacing; font size; and alignment.
+
+Preserve explicit instance override > site-wide setting > template/plugin default precedence, all documented inheritance sentinels and Gutenberg reset behavior, and independent styling across multiple instances. Verify editor/server-side preview and actual frontend rendering. Occasion must not ignore, overwrite, or visually bypass a supported customization. Do not allow embed attributes to change authentication/security policy.
+
 ### 3.3 Branding
 
 - Replace the fallback `.mp-otp-auth__brand-mark` text treatment with the bundled `assets/img/logo.svg` image.
@@ -119,6 +135,9 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 | AC-003 | Bundled SVG fallback is rendered without replacing a valid custom logo. | Renderer and embed PHPUnit coverage |
 | AC-004 | Decorative layers cannot intercept interaction and are disabled under reduced motion. | Playwright computed-style and control-visibility assertions |
 | AC-005 | Shared panel transitions and pending feedback are non-blocking and reduced-motion safe. | Playwright shared-template animation/loading test plus existing pending-state tests |
+| FR-006 | Occasion has recognizable Shab-e Yalda motifs and remains accessible/responsive/reduced-motion safe. | Yalda browser assertions, RTL/LTR and responsive checks |
+| FR-007 | Every documented presentation customization works for Occasion through both block and shortcode, including inheritance and explicit overrides. | PHPUnit shortcode/rendering matrix; block metadata/attribute and Playwright editor-preview/frontend matrix; multi-instance regression |
+| FR-008 | Digikala receives scoped UX improvements inspired by the supplied live reference without copying its proprietary implementation. | Digikala browser snapshots/interactions, responsive checks, and CSS isolation regression |
 
 ## 7. Non-goals
 
@@ -146,6 +165,11 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 - [ ] Independent Code Reviewer review and PR learning comment.
 
 Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests locally; validation is being delegated to GitHub Actions CI.
+
+- [x] Expanded issue #55 and PR #77 with user-approved Shab-e Yalda visual direction, complete Occasion customization parity, and Digikala UX-reference requirements.
+- [x] Updated `authentication-embeds.md` so the documented shortcode template allowlist includes `occasion`, with a complete shortcode example.
+- [ ] Verify every supported block/shortcode customization against Occasion and add missing regression coverage.
+- [ ] Inspect the supplied Digikala live reference in a browser and record observed UX findings before implementing reference-inspired changes.
 
 ## 9. Delivery and approval gates
 
