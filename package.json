@@ -25,7 +25,9 @@
     "env:start": "npm run wp-env -- start",
     "env:stop": "npm run wp-env -- stop",
     "env:reset": "npm run wp-env -- reset development",
-    "test:wp-env": "node tests/scripts/run-wp-env-tests.mjs"
+    "test:wp-env": "node tests/scripts/run-wp-env-tests.mjs",
+    "lint:js:legacy": "wp-scripts lint-js assets/js/authentication-form.js blocks/authentication/index.js src/admin/components/MediaPickerControl.tsx",
+    "lint:all": "npm run lint:js:legacy && npm run lint:js && npm run lint:css && npm run typecheck"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
