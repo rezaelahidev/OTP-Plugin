@@ -6,7 +6,7 @@ const pageSlug = 'otp-auth-e2e';
 const pageContent =
 	'[melipayamak_otp_auth] ' +
 	'[melipayamak_otp_auth template="snapp" content_width="620" accent_color="#1769aa"] ' +
-	'[melipayamak_otp_auth template="occasion" background_color="#112233" text_color="#eeeeee" accent_color="#cc3344" border_color="#445566" border_radius="18" content_width="640" spacing="24" font_size="18" alignment="right"]';
+	'[melipayamak_otp_auth template="occasion" registration_visibility="hide" logo_visibility="hide" copyright_visibility="show" copyright_text="Occasion E2E" background_color="#112233" text_color="#eeeeee" accent_color="#cc3344" border_color="#445566" border_radius="18" content_width="640" spacing="24" font_size="18" alignment="right"]';
 const blockPageContent =
 	'<!-- wp:melipayamak-otp/authentication {"content_width":640} /-->\n' +
 	'<!-- wp:melipayamak-otp/authentication {"content_width":720} /-->';
