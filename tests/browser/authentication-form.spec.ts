@@ -173,6 +173,35 @@ test( 'shares the phone and otp interaction flow across every template', async (
 	}
 } );
 
+test( 'supports keyboard navigation and deletion between OTP digit cells', async ( { page } ) => {
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'keyboard-challenge',
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} )
+	);
+
+	await loadAuthenticationPage( page, createMarkup( { dir: 'rtl' } ) );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'ارسال کد' } ).click();
+
+	const digits = page.locator( '[data-otp-digit]' );
+	await expect( digits.nth( 0 ) ).toBeFocused();
+	await digits.nth( 0 ).fill( '1' );
+	await expect( digits.nth( 1 ) ).toBeFocused();
+	await page.keyboard.press( 'ArrowLeft' );
+	await expect( digits.nth( 0 ) ).toBeFocused();
+	await page.keyboard.press( 'Backspace' );
+	await expect( digits.nth( 0 ) ).toHaveValue( '' );
+	await expect( page.locator( '[data-otp-code]' ) ).toHaveValue( '' );
+} );
+
 test( 'supports full-code paste and changing the destination phone number', async ( { page } ) => {
 	let requests: Array< Record< string, unknown > > = [];
 	await page.route( '**/auth/otp/request', async ( route ) => {
