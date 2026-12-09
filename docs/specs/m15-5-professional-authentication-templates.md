@@ -222,3 +222,10 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 - [x] Added automatic OTP verification when the configured code length is complete, including complete-code paste.
 - [x] Added browser regression coverage for automatic phone and complete-code submission, including Persian numeral normalization.
 - [ ] Verify current-head CI and complete independent review.
+
+
+## 3.2.6 Pomegranate illustration refinement
+
+- The pomegranate must read as a recognizable real pomegranate rather than a generic red decorative fruit.
+- Use an irregular rounded fruit body with natural shoulders, a distinct crown/calyx, subtle skin highlights and shadow, plus a cut-open section with individually visible ruby arils and pale inner membrane.
+- Keep the illustration original, lightweight inline SVG, responsive, decorative/aria-hidden, and compatible with reduced-motion behavior.
