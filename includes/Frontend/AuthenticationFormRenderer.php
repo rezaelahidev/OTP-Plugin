@@ -97,12 +97,40 @@ final class AuthenticationFormRenderer {
 		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
 			<?php if ( 'occasion' === $template_id ) : ?>
 				<div class="mp-otp-auth__occasion-art" aria-hidden="true">
-					<span class="mp-otp-auth__occasion-pomegranate"></span>
-					<span class="mp-otp-auth__occasion-orb"></span>
-					<span class="mp-otp-auth__occasion-star"></span>
-					<span class="mp-otp-auth__occasion-watermelon"></span>
-					<span class="mp-otp-auth__occasion-candle"></span>
-					<span class="mp-otp-auth__occasion-poetry"></span>
+					<svg class="mp-otp-auth__yalda-scene" viewBox="0 0 640 220" preserveAspectRatio="xMidYMin slice" focusable="false">
+						<rect width="640" height="220" fill="#073744" />
+						<path d="M0 0H640V34C520 56 410 42 310 55S105 58 0 35Z" fill="#0b4850" />
+						<g fill="#14866f" stroke="#55b99a" stroke-width="2">
+							<path class="yalda-leaf" d="M32 0C92 5 118 36 126 78 75 79 42 49 32 0Z" />
+							<path class="yalda-leaf" d="M140 0C192 8 220 35 222 73 175 70 147 43 140 0Z" />
+							<path class="yalda-leaf" d="M510 0C454 7 430 35 425 74 474 75 500 44 510 0Z" />
+							<path class="yalda-leaf" d="M610 0C556 6 530 34 526 73 574 72 601 43 610 0Z" />
+						</g>
+						<g fill="none" stroke="#8bd0b0" stroke-width="2" opacity=".8">
+							<path d="M36 5 112 69M145 5 210 66M505 5 438 68M606 5 538 66" />
+						</g>
+						<g class="yalda-star" fill="#f7c66d">
+							<path d="m300 36 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" />
+							<path d="m560 96 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" />
+							<circle cx="360" cy="85" r="3" />
+							<circle cx="90" cy="102" r="2.5" />
+						</g>
+						<g class="yalda-pomegranate">
+							<path d="M90 140 104 119 117 132 131 117 144 140C160 166 144 205 117 207 89 208 74 168 90 140Z" fill="#c51e45" stroke="#f45c69" stroke-width="4" />
+							<path d="M98 146C105 132 132 132 139 147 151 174 133 194 117 194 99 193 84 171 98 146Z" fill="#f47a78" />
+							<g fill="#8f1237" stroke="#ffd0a6" stroke-width="1">
+								<circle cx="105" cy="151" r="4" /><circle cx="119" cy="147" r="4" /><circle cx="132" cy="155" r="4" />
+								<circle cx="101" cy="166" r="4" /><circle cx="116" cy="164" r="4" /><circle cx="132" cy="171" r="4" />
+								<circle cx="109" cy="181" r="4" /><circle cx="124" cy="184" r="4" />
+							</g>
+						</g>
+						<g class="yalda-watermelon">
+							<path d="M400 175 520 106 602 175Q506 236 400 175Z" fill="#177b57" />
+							<path d="M408 168 520 112 594 169Q507 219 408 168Z" fill="#f2e6bd" />
+							<path d="M418 163 520 119 583 164Q505 207 418 163Z" fill="#ed5260" />
+							<g fill="#173c36"><ellipse cx="474" cy="160" rx="3" ry="6" transform="rotate(32 474 160)" /><ellipse cx="510" cy="145" rx="3" ry="6" transform="rotate(32 510 145)" /><ellipse cx="543" cy="151" rx="3" ry="6" transform="rotate(32 543 151)" /><ellipse cx="520" cy="176" rx="3" ry="6" transform="rotate(32 520 176)" /></g>
+						</g>
+					</svg>
 				</div>
 			<?php endif; ?>
 			<?php if ( $show_logo ) : ?>
