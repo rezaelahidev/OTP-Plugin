@@ -290,7 +290,7 @@ test( 'announces authentication errors assertively without exposing account stat
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
+	await page.getByRole( 'button', { name: 'ارسال کد' } ).click();
 	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
 		await page.locator( '[data-otp-digit]' ).nth( index ).fill( digit );
 	}
@@ -322,7 +322,7 @@ test( 'resend control becomes available after the countdown and requests a fresh
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
+	await page.getByRole( 'button', { name: 'ارسال کد' } ).click();
 	const resend = page.getByRole( 'button', { name: 'ارسال مجدد رمز' } );
 	await expect( resend ).toBeVisible();
 	await expect( resend ).toBeEnabled();
@@ -357,11 +357,11 @@ test( 'keeps the form busy while an authentication request is pending', async ( 
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	const submission = page.getByRole( 'button', { name: 'ادامه' } ).click();
+	const submission = page.getByRole( 'button', { name: 'ارسال کد' } ).click();
 	await requestStarted;
 	const form = page.locator( '[data-otp-auth-form]' );
 	await expect( form ).toHaveAttribute( 'aria-busy', 'true' );
-	await expect( page.getByRole( 'button', { name: 'ادامه' } ) ).toBeDisabled();
+	await expect( page.getByRole( 'button', { name: 'ارسال کد' } ) ).toBeDisabled();
 	releaseRequest?.();
 	await submission;
 	await expect( form ).toHaveAttribute( 'aria-busy', 'false' );
@@ -436,7 +436,7 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
 	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
 	await page.getByLabel( 'گذرواژه' ).fill( 'a-long-password-value' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
+	await page.getByRole( 'button', { name: 'ورود' } ).click();
 	await expect.poll( () => passwordPayload ).toBeDefined();
 
 	expect( passwordPayload ).toEqual( {
