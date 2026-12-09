@@ -573,7 +573,7 @@
 
 .mp-otp-auth--template-occasion .mp-otp-auth__panel {
 	border: 1px solid color-mix(in srgb, var(--mp-otp-border) 82%, transparent);
-	border-radius: calc(var(--mp-otp-radius) - 0.25rem);
+	border-radius: max(0px, calc(var(--mp-otp-radius) - 0.25rem));
 	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 88%, transparent);
 	box-shadow: 0 12px 32px rgb(89 36 51 / 7%);
 	padding: clamp(1rem, 3vw, 1.6rem);
