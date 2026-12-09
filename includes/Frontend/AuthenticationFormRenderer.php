@@ -383,7 +383,7 @@ final class AuthenticationFormRenderer {
 					<?php endfor; ?>
 				</div>
 				<input type="hidden" name="code" value="" data-otp-code />
-				<p class="mp-otp-auth__expiry" data-auth-expiry aria-live="polite"></p>
+				<p class="mp-otp-auth__expiry" data-auth-expiry></p>
 				<p class="mp-otp-auth__sent-to"><?php esc_html_e( 'کد تأیید به شماره', 'melipayamak-otp' ); ?> <bdi data-auth-phone-display></bdi> <?php esc_html_e( 'ارسال شد.', 'melipayamak-otp' ); ?></p>
 				<button type="button" class="mp-otp-auth__change-phone" data-auth-change-phone><?php esc_html_e( 'تغییر شماره', 'melipayamak-otp' ); ?></button>
 			</div>
