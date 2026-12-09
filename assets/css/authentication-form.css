@@ -943,7 +943,7 @@
 }
 
 
-/* Keep shared phone and floating-label behavior above template-specific form rules. */
+/* Shared phone and floating-label behavior. */
 .mp-otp-auth .mp-otp-auth__form [data-phone-step] > input[name="phone"] {
 	direction: ltr;
 	font-variant-numeric: tabular-nums;
