@@ -151,6 +151,7 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 | FR-007 | Every documented presentation customization works for Occasion through both block and shortcode, including inheritance and explicit overrides. | PHPUnit shortcode/rendering matrix; block metadata/attribute and Playwright editor-preview/frontend matrix; multi-instance regression |
 | FR-008 | Digikala receives scoped UX improvements inspired by the supplied live reference without copying its proprietary implementation. | Digikala browser snapshots/interactions, responsive checks, and CSS isolation regression |
 | FR-009 | Phone-entry and OTP-verification UX/behavior is consistent across all five templates, using shared state/controller behavior. | Cross-template Playwright matrix for phone entry, OTP entry/paste/navigation, change-number, countdown/resend, submit/loading/error/success, RTL/LTR, and reduced motion |
+| FR-010 | Segmented OTP digit count and expiry/resend countdowns are driven by the configured challenge response, never screenshot-specific values. | Renderer PHPUnit asserts configured 4–8 digit count; browser tests assert paste, numeral normalization, and `expires_in`/`resend_after` display |
 
 ## 7. Non-goals
 
@@ -181,10 +182,14 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 
 - [x] Expanded issue #55 and PR #77 with user-approved Shab-e Yalda visual direction, complete Occasion customization parity, and Digikala UX-reference requirements.
 - [x] Updated `authentication-embeds.md` so the documented shortcode template allowlist includes `occasion`, with a complete shortcode example.
+- [x] Replaced hard-coded Occasion input, panel, tab, and primary-action colors with shared customization variables so instance overrides can affect the theme.
 - [ ] Verify every supported block/shortcode customization against Occasion and add missing regression coverage.
 - [x] Added screenshot-driven shared phone-entry and OTP-verification UX requirements for all five templates.
+- [x] Implemented the shared two-step phone/OTP flow in the shared renderer/controller: configurable segmented cells, Persian/Arabic digit normalization, paste, keyboard navigation, destination display, change-number reset, separate server-driven expiry and resend countdowns, full-width actions, and terms notice.
+- [x] Added browser coverage for OTP paste/change-number and a five-template shared-flow matrix; added PHPUnit coverage for configured OTP length and shared markup.
 - [ ] Verify the shared phone/OTP interaction matrix across all five templates in CI.
-- [ ] Inspect the supplied Digikala live reference in a browser and record observed UX findings before implementing reference-inspired changes.
+- [x] Added scoped Digikala form spacing, input sizing, action hierarchy, and status feedback refinements without changing shared authentication logic.
+- [ ] Inspect the supplied Digikala live reference in a browser and record observed UX findings before implementing further reference-inspired changes (the provided URL is currently inaccessible to the available browser retrieval tools).
 
 ## 9. Delivery and approval gates
 
