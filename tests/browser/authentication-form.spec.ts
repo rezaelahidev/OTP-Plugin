@@ -5,6 +5,10 @@ const authenticationScript = path.resolve(
 	process.cwd(),
 	'assets/js/authentication-form.js'
 );
+const authenticationStyles = path.resolve(
+	process.cwd(),
+	'assets/css/authentication-form.css'
+);
 
 function renderForm(
 	purpose: 'login' | 'registration',
@@ -109,9 +113,20 @@ async function loadAuthenticationPage(
 		};
 	} );
 	await page.goto( 'http://127.0.0.1/' );
+	await page.addStyleTag( { path: authenticationStyles } );
 	await page.addScriptTag( { path: authenticationScript } );
 }
 
+
+test( 'centers and spaces the phone number consistently in every template', async ( { page } ) => {
+	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
+		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
+		const phone = page.getByLabel( 'شماره تلفن همراه' );
+		await expect( phone ).toHaveCSS( 'text-align', 'center' );
+		await expect( phone ).toHaveCSS( 'letter-spacing', '1.92px' );
+		await expect( phone ).toHaveCSS( 'direction', 'ltr' );
+	}
+} );
 
 test( 'automatically requests an OTP at eleven Persian or Latin phone digits', async ( { page } ) => {
 	let requestCount = 0;
@@ -175,6 +190,45 @@ test( 'automatically verifies when the configured OTP is complete', async ( { pa
 	expect( verificationPayload ).toMatchObject( {
 		phone: '09123456789',
 		challenge_id: 'auto-verify-challenge',
+		code: '123456',
+	} );
+} );
+
+
+test( 'automatically verifies a complete OTP pasted into the digit cells', async ( { page } ) => {
+	let verificationPayload: Record< string, unknown > | undefined;
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'pasted-auto-verify',
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} )
+	);
+	await page.route( '**/auth/otp/verify', async ( route ) => {
+		verificationPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( { verified: true } ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+	await page.locator( '[data-otp-digit]' ).first().evaluate( ( input ) => {
+		const transfer = new DataTransfer();
+		transfer.setData( 'text/plain', '۱۲۳۴۵۶' );
+		input.dispatchEvent( new ClipboardEvent( 'paste', { bubbles: true, clipboardData: transfer } ) );
+	} );
+	await expect.poll( () => verificationPayload ).toBeDefined();
+	expect( verificationPayload ).toMatchObject( {
+		challenge_id: 'pasted-auto-verify',
 		code: '123456',
 	} );
 } );
@@ -373,7 +427,7 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		.getByLabel( 'شماره تلفن همراه' )
 		.fill( '09123456789' );
 	await page.getByLabel( 'Display name' ).fill( 'Example User' );
-	await page.getByRole( 'button', { name: 'ایجاد حساب کاربری' } ).click();
+	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
 	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
 		await page.locator( '[data-auth-panel="registration"] [data-otp-digit]' ).nth( index ).fill( digit );
 	}
