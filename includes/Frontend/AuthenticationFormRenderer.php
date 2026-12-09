@@ -369,7 +369,7 @@ final class AuthenticationFormRenderer {
 			<?php endif; ?>
 			<div class="mp-otp-auth__field mp-otp-auth__otp-field" data-otp-step data-code-length="<?php echo esc_attr( (string) $otp_length ); ?>" hidden>
 				<label id="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'کد تأیید', 'melipayamak-otp' ); ?></label>
-				<div class="mp-otp-auth__otp-inputs" role="group" aria-labelledby="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>" dir="ltr" data-otp-inputs>
+				<div class="mp-otp-auth__otp-inputs" role="group" aria-labelledby="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>" dir="ltr" data-otp-inputs style="--mp-otp-code-length: <?php echo esc_attr( (string) $otp_length ); ?>">
 					<?php for ( $digit = 0; $digit < $otp_length; $digit++ ) : ?>
 						<input class="mp-otp-auth__otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="<?php echo 0 === $digit ? 'one-time-code' : 'off'; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'رقم %d از %d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length ) ); ?>" data-otp-digit />
 					<?php endfor; ?>
