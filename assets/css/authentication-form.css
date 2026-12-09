@@ -125,13 +125,13 @@
 .mp-otp-auth__submit {
 	width: 100%;
 	min-height: 3.25rem;
-	font-size: 1.1em;
 	border: 0;
 	border-radius: var(--mp-otp-radius);
 	background: var(--mp-otp-accent);
 	color: #fff;
 	cursor: pointer;
 	font: inherit;
+	font-size: 1.1em;
 	font-weight: 600;
 	padding: 0.65rem 1rem;
 	transition:
@@ -381,11 +381,6 @@
 	transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
-	filter: brightness(1.04);
-	transform: translateY(-1px);
-}
-
 .mp-otp-auth--template-digikala .mp-otp-auth__form {
 	gap: clamp(1rem, 2.5vw, 1.4rem);
 }
@@ -399,12 +394,6 @@
 	min-height: 3.2rem;
 	border-color: var(--mp-otp-border);
 	background: #fff;
-}
-
-.mp-otp-auth--template-digikala .mp-otp-auth__message:not(:empty) {
-	padding: 0.8rem 1rem;
-	border-radius: 0.55rem;
-	background: color-mix(in srgb, var(--mp-otp-accent) 8%, transparent);
 }
 
 /* Snapp-inspired: friendly centered layout with a fresh green palette. */
@@ -998,4 +987,20 @@
 	}
 }
 
+.mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
+	filter: brightness(1.04);
+	transform: translateY(-1px);
+}
 
+.mp-otp-auth--template-digikala .mp-otp-auth__message:not(:empty) {
+	padding: 0.8rem 1rem;
+	border-radius: 0.55rem;
+	background: color-mix(in srgb, var(--mp-otp-accent) 8%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
+		transform: none;
+	}
+}
