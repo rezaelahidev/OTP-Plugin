@@ -66,6 +66,8 @@ The phone-entry and OTP-verification screenshots supplied by the user on 2026-12
 
 **Phone-entry state:** display a clear Persian login/register heading and mobile-number instruction; a prominent full-width phone input with visible focus treatment; a full-width primary send-code action; and readable terms/acceptance text below the action.
 
+**Text-entry presentation:** show the associated label inside an empty phone, password, or text/email/phone registration input. On focus or once a value is present, move the label above the input boundary and retain it there. Keep phone content right-aligned with LTR digit direction in RTL layouts. Keep explicit label associations and visible focus treatment. Do not apply floating labels to OTP verification cells, select menus, or checkboxes.
+
 **OTP-verification state:** display a clear verification instruction and code-sent feedback; accessible individually focusable digit cells; the destination phone number and a change-number action; a visible countdown and correct resend/expiry affordances; and a prominent full-width confirmation action with disabled/loading/success/error feedback. OTP cell count, expiry, and resend timing must be derived from the actual configured challenge/provider runtime—not hard-coded to screenshot values.
 
 **OTP interaction requirements:** support complete-code paste, numeric entry, predictable keyboard navigation/backspace, focus management, and screen-reader labels/status announcements. RTL visual order must not reverse the logical code value sent to verification. Changing the number returns to the phone-entry state using the existing flow and must not accidentally reuse an invalid challenge.
@@ -208,19 +210,22 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 
 ## 3.2.5 Smart submission and phone input presentation
 
-- Center the phone number text and apply readable letter spacing consistently across all five templates, using a stable LTR digit direction while preserving the surrounding RTL layout.
+- Right-align phone number text consistently across all five templates and use a stable LTR digit direction while preserving the surrounding RTL layout.
 - In OTP mode, automatically request a code as soon as the normalized phone value contains exactly 11 digits. Normalize Persian and Arabic numerals for length detection without changing the existing request payload or server-side validation.
 - Keep the manual primary action available. Prevent duplicate requests while a request is pending and do not auto-trigger OTP when the combined OTP/password login mode is presenting its password choice.
 - In the verification state, automatically submit when all configured OTP digit cells are filled, including when a complete code is pasted. Keep manual confirmation available and prevent duplicate verification requests.
 - Preserve challenge, expiry/resend, custom-field validation, registration, password-mode, and server-side security behavior.
+- Use the associated label as an in-field prompt for empty phone, password, and text/email/phone custom inputs; float it on focus and while non-empty. Keep OTP verification labels and digit cells outside this behavior.
 
 
 ## 8.1.1 Smart submission progress
 
-- [x] Added centered, letter-spaced phone-number styling across all templates.
+- [x] Added right-aligned phone-number styling with stable LTR digits across all templates.
 - [x] Added automatic OTP request on exactly 11 normalized phone digits, with a combined-mode password-choice guard and shared busy-state protection.
 - [x] Added automatic OTP verification when the configured code length is complete, including complete-code paste.
 - [x] Added browser regression coverage for automatic phone and complete-code submission, including Persian numeral normalization.
+- [x] Added shared floating labels for phone/password/text-like custom fields; kept OTP labels and controls separate.
+- [x] Added browser and renderer regression assertions for right-aligned phone values and floating labels across templates and text-field states.
 - [ ] Verify current-head CI and complete independent review.
 
 
