@@ -728,7 +728,7 @@
 }
 
 .mp-otp-auth--template-occasion
-	.mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth__field input:not([type="checkbox"]),
 .mp-otp-auth--template-occasion .mp-otp-auth__field select {
 	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 94%, #fff);
 	border-color: var(--mp-otp-border);
@@ -801,10 +801,12 @@
 }
 
 @keyframes mp-otp-yalda-enter {
+
 	from {
 		opacity: 0;
 		transform: translateY(7px);
 	}
+
 
 	to {
 		opacity: 1;
@@ -813,10 +815,12 @@
 }
 
 @keyframes mp-otp-yalda-float {
+
 	0%,
 	100% {
 		transform: translate3d(0, 0, 0) rotate(-4deg);
 	}
+
 
 	50% {
 		transform: translate3d(0, -9px, 0) rotate(3deg);
@@ -824,11 +828,13 @@
 }
 
 @keyframes mp-otp-yalda-twinkle {
+
 	0%,
 	100% {
 		opacity: 0.42;
 		transform: scale(0.82) rotate(0);
 	}
+
 
 	50% {
 		opacity: 0.95;
@@ -837,6 +843,7 @@
 }
 
 @media (max-width: 32rem) {
+
 	.mp-otp-auth--template-occasion {
 		padding: 1rem;
 	}
@@ -848,6 +855,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.mp-otp-auth__occasion-pomegranate,
 	.mp-otp-auth__occasion-orb,
 	.mp-otp-auth__occasion-star,
@@ -866,13 +874,13 @@
 /* Shared interaction feedback across all authentication templates. */
 
 .mp-otp-auth:not(.mp-otp-auth--template-occasion)
-	.mp-otp-auth__panel:not([hidden]),
+.mp-otp-auth__panel:not([hidden]),
 .mp-otp-auth:not(.mp-otp-auth--template-occasion)
-	[data-password-step]:not([hidden]),
+[data-password-step]:not([hidden]),
 .mp-otp-auth:not(.mp-otp-auth--template-occasion)
-	[data-otp-step]:not([hidden]),
+[data-otp-step]:not([hidden]),
 .mp-otp-auth:not(.mp-otp-auth--template-occasion)
-	.mp-otp-auth__message:not(:empty) {
+.mp-otp-auth__message:not(:empty) {
 	animation: mp-otp-auth-enter 200ms ease both;
 }
 
@@ -881,6 +889,7 @@
 }
 
 @keyframes mp-otp-auth-enter {
+
 	from {
 		opacity: 0;
 		transform: translateY(5px);
@@ -893,12 +902,14 @@
 }
 
 @keyframes mp-otp-auth-spin {
+
 	to {
 		transform: rotate(360deg);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.mp-otp-auth__tab:hover:not(:disabled) {
 		transform: none;
 	}
@@ -964,6 +975,7 @@
 }
 
 @media (max-width: 32rem) {
+
 	.mp-otp-auth__occasion-watermelon {
 		inset-block-end: -0.5rem;
 		inset-inline-end: -0.5rem;
@@ -977,6 +989,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.mp-otp-auth__occasion-watermelon,
 	.mp-otp-auth__occasion-candle,
 	.mp-otp-auth__occasion-poetry {
@@ -985,34 +998,3 @@
 }
 
 
-.mp-otp-auth__expiry {
-	margin: 0;
-	color: var(--mp-otp-muted);
-	font-size: 0.95em;
-	font-variant-numeric: tabular-nums;
-	text-align: center;
-}
-
-.mp-otp-auth__expiry:empty {
-	display: none;
-}
-
-
-/* Consistent, high-contrast status surfaces for phone and OTP states. */
-.mp-otp-auth__message.is-success:not(:empty) {
-	padding: 0.9rem 1.1rem;
-	border: 1px solid #b9dfc5;
-	border-radius: 0.9rem;
-	background: #d7efdf;
-	color: #14532d;
-	line-height: 1.7;
-}
-
-.mp-otp-auth__message.is-error:not(:empty) {
-	padding: 0.9rem 1.1rem;
-	border: 1px solid #fecaca;
-	border-radius: 0.9rem;
-	background: #fef2f2;
-	color: #991b1b;
-	line-height: 1.7;
-}
