@@ -100,6 +100,9 @@ final class AuthenticationFormRenderer {
 					<span class="mp-otp-auth__occasion-pomegranate"></span>
 					<span class="mp-otp-auth__occasion-orb"></span>
 					<span class="mp-otp-auth__occasion-star"></span>
+					<span class="mp-otp-auth__occasion-watermelon"></span>
+					<span class="mp-otp-auth__occasion-candle"></span>
+					<span class="mp-otp-auth__occasion-poetry"></span>
 				</div>
 			<?php endif; ?>
 			<?php if ( $show_logo ) : ?>
