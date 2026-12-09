@@ -355,6 +355,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$settings = Settings::defaults();
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+			array( 'label' => 'Email address', 'key' => 'contact_email', 'type' => 'email', 'required' => false, 'options' => array() ),
+			array( 'label' => 'Alternate phone', 'key' => 'alternate_phone', 'type' => 'phone', 'required' => false, 'options' => array() ),
 		);
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
@@ -371,6 +373,15 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'type="submit"', $ltr );
 		$this->assertStringContainsString( 'aria-labelledby="mp-otp-login-heading-', $ltr );
 		$this->assertStringContainsString( 'for="mp-otp-phone-login-', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-phone-step', $ltr );
+		$this->assertStringContainsString( 'name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" "', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-custom-field="display_name"', $ltr );
+		$this->assertStringContainsString( 'name="display_name" type="text" placeholder=" "', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-custom-field="contact_email"', $ltr );
+		$this->assertStringContainsString( 'name="contact_email" type="email" placeholder=" "', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-custom-field="alternate_phone"', $ltr );
+		$this->assertStringContainsString( 'name="alternate_phone" type="tel" inputmode="tel" placeholder=" "', $ltr );
+		$this->assertDoesNotMatchRegularExpression( '/<input[^>]*data-otp-digit[^>]*placeholder=/s', $ltr );
 	}
 
 	public function test_both_verification_mode_has_no_method_selector_and_uses_progressive_password_input(): void {

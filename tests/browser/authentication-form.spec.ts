@@ -17,17 +17,17 @@ function renderForm(
 ): string {
 	const registrationFields =
 		purpose === 'registration' && customFields
-			? '<div data-custom-field="display_name"><label for="otp-display-name">Display name</label><input id="otp-display-name" name="display_name" required></div>'
+			? '<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-custom-field="display_name"><label for="otp-display-name">Display name</label><input id="otp-display-name" name="display_name" placeholder=" " required></div>'
 			: '';
 	const password =
 		mode === 'password' || mode === 'both'
-			? '<div data-password-step ' +
+			? '<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-password-step ' +
 			  ( purpose === 'login' && mode === 'both' ? 'hidden' : '' ) +
 			  '><label for="otp-password-' +
 			  purpose +
 			  '">گذرواژه</label><input id="otp-password-' +
 			  purpose +
-			  '" name="password" type="password" ' +
+			  '" name="password" type="password" placeholder=" " ' +
 			  ( mode === 'password' ? 'required' : '' ) +
 			  '></div>'
 			: '';
@@ -42,15 +42,15 @@ function renderForm(
 		'" data-mode="' +
 		mode +
 		'">' +
-		'<div data-phone-step><label for="otp-phone-' +
+		'<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step><label for="otp-phone-' +
 		purpose +
 		'">شماره تلفن همراه</label><input id="otp-phone-' +
 		purpose +
-		'" name="phone" required></div>' +
+		'" name="phone" placeholder=" " required></div>' +
 		'<input type="hidden" name="challenge_id" value="">' +
 		password +
 		registrationFields +
-		'<div data-otp-step data-code-length="6" hidden><label id="otp-code-label-' +
+		'<div class="mp-otp-auth__field mp-otp-auth__otp-field" data-otp-step data-code-length="6" hidden><label id="otp-code-label-' +
 		purpose +
 		'">کد تأیید</label><div role="group" aria-labelledby="otp-code-label-' +
 		purpose +
@@ -118,16 +118,53 @@ async function loadAuthenticationPage(
 }
 
 
-test( 'centers and spaces the phone number consistently in every template', async ( { page } ) => {
+test( 'right-aligns phone numbers with stable LTR digit direction in every template', async ( { page } ) => {
 	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
 		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
 		const phone = page.getByLabel( 'شماره تلفن همراه' );
-		await expect( phone ).toHaveCSS( 'text-align', 'center' );
-		const letterSpacing = await phone.evaluate( ( input ) =>
-			parseFloat( window.getComputedStyle( input ).letterSpacing )
-		);
-		expect( letterSpacing ).toBeGreaterThan( 0 );
+		await expect( phone ).toHaveCSS( 'text-align', 'right' );
 		await expect( phone ).toHaveCSS( 'direction', 'ltr' );
+	}
+} );
+
+test( 'floats labels on focus or value for text fields but not OTP digits', async ( { page } ) => {
+	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
+		await loadAuthenticationPage(
+			page,
+			createMarkup( { customFields: true, template } )
+		);
+		await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
+
+		const phoneField = page.locator( '[data-auth-panel="registration"] [data-phone-step]' );
+		const phoneLabel = phoneField.locator( ':scope > label' );
+		const phoneInput = phoneField.locator( 'input[name="phone"]' );
+		const phoneLabelBeforeFocus = await phoneLabel.boundingBox();
+		const phoneInputBox = await phoneInput.boundingBox();
+		if ( ! phoneLabelBeforeFocus || ! phoneInputBox ) {
+			throw new Error( 'Phone field geometry could not be measured.' );
+		}
+		expect( phoneLabelBeforeFocus.y ).toBeGreaterThan( phoneInputBox.y );
+
+		await phoneInput.focus();
+		const focusedPhoneLabel = await phoneLabel.boundingBox();
+		if ( ! focusedPhoneLabel ) {
+			throw new Error( 'Focused phone label geometry could not be measured.' );
+		}
+		expect( focusedPhoneLabel.y ).toBeLessThan( phoneInputBox.y );
+
+		const customInput = page.getByLabel( 'Display name' );
+		await customInput.fill( 'Example User' );
+		await customInput.blur();
+		const customLabel = page.locator( '[data-custom-field="display_name"] > label' );
+		const customLabelBox = await customLabel.boundingBox();
+		const customInputBox = await customInput.boundingBox();
+		if ( ! customLabelBox || ! customInputBox ) {
+			throw new Error( 'Custom field geometry could not be measured.' );
+		}
+		expect( customLabelBox.y ).toBeLessThan( customInputBox.y );
+
+		const otpLabel = page.locator( '[data-otp-step] > label' );
+		await expect( otpLabel ).not.toHaveCSS( 'position', 'absolute' );
 	}
 } );
 
