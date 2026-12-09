@@ -673,8 +673,12 @@
 			this.view.otpDigits.forEach( ( digit, index ) => {
 				digit.addEventListener( 'input', () => {
 					const normalized = digit.value
-						.replace( /[۰-۹]/g, ( value ) => String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( value ) ) )
-						.replace( /[٠-٩]/g, ( value ) => String( '٠١٢٣٤٥٦٧٨٩'.indexOf( value ) ) )
+						.replace( /[۰-۹]/g, ( value ) =>
+							String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( value ) )
+						)
+						.replace( /[٠-٩]/g, ( value ) =>
+							String( '٠١٢٣٤٥٦٧٨٩'.indexOf( value ) )
+						)
 						.replace( /\D/g, '' );
 					if ( normalized.length > 1 ) {
 						this.view.distributeOtpCode( normalized );
