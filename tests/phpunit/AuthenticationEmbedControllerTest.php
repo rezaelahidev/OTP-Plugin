@@ -92,6 +92,56 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertStringNotContainsString( '<script>', $html );
 	}
 
+	public function test_occasion_customizations_are_applied_through_both_block_and_shortcode(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['template_id'] = 'basic';
+		$settings['styles']['logo_enabled'] = false;
+		$settings['styles']['copyright_enabled'] = false;
+		$settings['styles']['background_color'] = '#f0f0f0';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$GLOBALS['otp_test_image_attachments'][73] = true;
+
+		$controller = new AuthenticationEmbedController(
+			new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ),
+			dirname( __DIR__, 2 )
+		);
+		$controller->register_block();
+		$controller->register_shortcode();
+		$attributes = array(
+			'template'             => 'occasion',
+			'logo_visibility'      => 'show',
+			'logo_id'              => 73,
+			'copyright_visibility' => 'show',
+			'copyright_text'       => 'Occasion attribution',
+			'background_color'     => '#112233',
+			'text_color'           => '#eeeeee',
+			'accent_color'         => '#cc3344',
+			'border_color'         => '#445566',
+			'border_radius'        => 18,
+			'content_width'        => 640,
+			'spacing'              => 24,
+			'font_size'            => 18,
+			'alignment'            => 'right',
+		);
+		$block_html = call_user_func( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'], $attributes );
+		$shortcode_html = call_user_func( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'], $attributes );
+
+		foreach ( array( $block_html, $shortcode_html ) as $html ) {
+			$this->assertStringContainsString( 'data-template-id="occasion"', $html );
+			$this->assertStringContainsString( 'mp-otp-auth--align-right', $html );
+			$this->assertStringContainsString( '--mp-otp-bg:#112233', $html );
+			$this->assertStringContainsString( '--mp-otp-text:#eeeeee', $html );
+			$this->assertStringContainsString( '--mp-otp-accent:#cc3344', $html );
+			$this->assertStringContainsString( '--mp-otp-border:#445566', $html );
+			$this->assertStringContainsString( '--mp-otp-radius:18px', $html );
+			$this->assertStringContainsString( '--mp-otp-width:640px', $html );
+			$this->assertStringContainsString( '--mp-otp-spacing:24px', $html );
+			$this->assertStringContainsString( '--mp-otp-font-size:18px', $html );
+			$this->assertStringContainsString( 'src="https://example.test/media/73.png"', $html );
+			$this->assertStringContainsString( 'Occasion attribution', $html );
+		}
+	}
+
 	public function test_block_and_shortcode_share_renderer_with_presentation_only_overrides(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['template_id'] = 'basic';
