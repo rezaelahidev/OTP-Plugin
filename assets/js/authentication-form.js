@@ -554,6 +554,25 @@
 			window.location.reload();
 		}
 
+		async autoRequestOtp() {
+			if ( this.form.getAttribute( 'aria-busy' ) === 'true' ) {
+				return;
+			}
+			this.view.setBusy( true );
+			this.view.showMessage( '', false, false );
+			try {
+				await this.requestOtp();
+			} catch ( error ) {
+				this.autoSubmittedPhone = '';
+				this.view.showMessage(
+					error instanceof Error ? error.message : '',
+					true
+				);
+			} finally {
+				this.view.setBusy( false );
+			}
+		}
+
 		autoSubmitCompleteOtp() {
 			if (
 				this.model.challengeId &&
@@ -681,10 +700,15 @@
 						this.view.passwordField &&
 						! this.view.passwordField.hidden
 					) &&
-					this.form.checkValidity()
+					this.view.phoneInput.checkValidity() &&
+					!(
+						this.view.passwordInput &&
+						this.view.passwordInput.required &&
+						! this.view.passwordInput.value
+					)
 				) {
 					this.autoSubmittedPhone = phoneDigits;
-					this.form.requestSubmit();
+					this.autoRequestOtp();
 				}
 			} );
 
