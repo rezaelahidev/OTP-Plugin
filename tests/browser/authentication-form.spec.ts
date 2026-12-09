@@ -75,7 +75,9 @@ function createMarkup(
 	const template = options.template || 'basic';
 	const tabs = customFields
 		? '<div role="tablist"><button type="button" role="tab" data-auth-tab data-auth-purpose="login" aria-selected="true">ورود</button><button type="button" role="tab" data-auth-tab data-auth-purpose="registration" aria-selected="false">ایجاد حساب کاربری</button></div>'
-		: '';
+		: mode === 'password'
+			? '<button type="button" data-auth-register-trigger>تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید</button>'
+			: '';
 	return (
 		'<div id="otp-auth" class="mp-otp-auth mp-otp-auth--template-' + template + '" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
 		tabs +
@@ -480,6 +482,14 @@ test( 'does not render account tabs when no custom registration fields are confi
 	await expect( page.locator( '[data-auth-tab]' ) ).toHaveCount( 0 );
 	await expect( page.locator( '[data-auth-panel]' ) ).toHaveCount( 1 );
 	await expect( page.locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
+} );
+
+test( 'keeps phone entry enabled when switching to registration in password mode', async ( { page } ) => {
+	await loadAuthenticationPage( page, createMarkup( { mode: 'password' } ) );
+	await page.getByRole( 'button', { name: 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید' } ).click();
+	await expect( page.getByLabel( 'شماره تلفن همراه' ) ).toBeEnabled();
+	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
+	await expect( page.locator( '[data-otp-step]' ) ).toBeHidden();
 } );
 
 test( 'combined OTP/password mode progressively reveals password without a method selector', async ( {
