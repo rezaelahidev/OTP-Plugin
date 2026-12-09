@@ -1844,3 +1844,63 @@ msgstr "ورود و ثبت‌نام ملی پیامک"
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "برای ورود / ثبت نام شماره موبایل خود را وارد کنید"
+msgstr "برای ورود / ثبت نام شماره موبایل خود را وارد کنید"
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "کد تأیید"
+msgstr "کد تأیید"
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "رقم %d از %d کد تأیید"
+msgstr "رقم %d از %d کد تأیید"
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "کد تأیید به شماره"
+msgstr "کد تأیید به شماره"
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال شد."
+msgstr "ارسال شد."
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "تغییر شماره"
+msgstr "تغییر شماره"
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال کد"
+msgstr "ارسال کد"
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "با ورود یا ثبت‌نام در این وب‌سایت، شما به‌طور خودکار تمام قوانین و مقررات استفاده از سایت را می‌پذیرید."
+msgstr "با ورود یا ثبت‌نام در این وب‌سایت، شما به‌طور خودکار تمام قوانین و مقررات استفاده از سایت را می‌پذیرید."
+
+
+#: assets/js/authentication-form.js
+msgid "تأیید"
+msgstr "تأیید"
+
+
+#: assets/js/authentication-form.js
+msgid "لطفاً کد تأیید را کامل وارد کنید."
+msgstr "لطفاً کد تأیید را کامل وارد کنید."
+
+
+#: assets/js/authentication-form.js
+msgid "ثانیه مانده تا پایان اعتبار این کد."
+msgstr "ثانیه مانده تا پایان اعتبار این کد."
+
+
+#: assets/js/authentication-form.js
+msgid "اعتبار این کد به پایان رسیده است."
+msgstr "اعتبار این کد به پایان رسیده است."
