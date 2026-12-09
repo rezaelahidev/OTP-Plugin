@@ -380,7 +380,8 @@ final class AuthenticationFormRenderer {
 			</div>
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
-			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'ایجاد حساب کاربری', 'melipayamak-otp' ) : esc_html__( 'ادامه', 'melipayamak-otp' ); ?></button>
+			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'ایجاد حساب کاربری', 'melipayamak-otp' ) : esc_html__( 'ارسال کد', 'melipayamak-otp' ); ?></button>
+			<p class="mp-otp-auth__terms"><?php esc_html_e( 'با ورود یا ثبت‌نام در این وب‌سایت، شما به‌طور خودکار تمام قوانین و مقررات استفاده از سایت را می‌پذیرید.', 'melipayamak-otp' ); ?></p>
 			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'ارسال مجدد رمز', 'melipayamak-otp' ); ?></button>
 		</form>
 		<?php
