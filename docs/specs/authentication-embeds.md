@@ -75,6 +75,18 @@ Visual verification checklist (WordPress block editor):
 - [ ] All icons render at the native inspector size, inherit the editor text color, and are decorative to assistive technology.
 - [ ] No icon assets are fetched remotely and the inspector has no missing-icon or JavaScript console errors.
 
+## Shared phone-entry and OTP-verification interaction contract
+
+The same shared renderer/controller powers every template. Template styles may change presentation, but must not fork the authentication state machine.
+
+- Phone-entry state contains the phone input, primary send-code action, and terms notice.
+- After an accepted OTP request, the phone-entry controls and registration-only fields are hidden and disabled (their values remain available for the registration payload); the verification state displays the destination phone and a change-number action.
+- OTP digits are rendered as individually focusable inputs. Their count is read from the validated site OTP length (4–8); the server remains authoritative for verification. The inputs support complete-code paste, Persian/Arabic numeral normalization to ASCII digits, and predictable keyboard navigation. The canonical `name="code"` value is synchronized for the existing REST payload.
+- The challenge expiry countdown uses the response `expires_in`; the resend cooldown uses `resend_after`. These are separate timers. The UI must not infer timing from a visual reference or hard-code a countdown.
+- Changing the destination clears the active challenge and both timers, restores phone-entry fields, and focuses the phone input. Resending requests a new challenge while retaining the current verification state until the server accepts the new challenge.
+- The OTP value is always sent through the existing `/auth/otp/verify` payload. No authentication policy, challenge lifetime, rate limit, or provider behavior is configurable through block/shortcode attributes.
+
+Regression tests cover the same behavior across Basic, Digikala, Snapp, Tapsi, and Occasion/Yalda; tests use mocked REST responses and never send SMS.
 ## Advanced shortcode attributes
 
 All attributes are optional. If omitted, the saved site-wide value or template default is used.
