@@ -30,7 +30,7 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm ci
       - name: Lint M11 frontend assets
-        run: npx wp-scripts lint-js assets/js/authentication-form.js blocks/authentication/index.js src/admin/components/MediaPickerControl.tsx
+        run: npm run lint:js:legacy
       - name: Lint repository-wide JavaScript
         run: npm run lint:js
       - name: Lint CSS
