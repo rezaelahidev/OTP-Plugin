@@ -123,7 +123,9 @@
 }
 
 .mp-otp-auth__submit {
-	min-height: 2.8rem;
+	width: 100%;
+	min-height: 3.25rem;
+	font-size: 1.1em;
 	border: 0;
 	border-radius: var(--mp-otp-radius);
 	background: var(--mp-otp-accent);
@@ -221,6 +223,134 @@
 	background: #fff;
 }
 
+
+/* Shared phone and segmented-code experience across every visual template. */
+.mp-otp-auth__otp-inputs {
+	display: grid;
+	grid-template-columns: repeat(var(--mp-otp-code-length, 6), minmax(0, 1fr));
+	gap: clamp(0.35rem, 1.5vw, 0.75rem);
+	width: min(100%, 25rem);
+	margin-inline: auto;
+	direction: ltr;
+}
+
+.mp-otp-auth__otp-digit {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: clamp(3rem, 10vw, 4.25rem);
+	padding: 0.35rem;
+	border: 1px solid var(--mp-otp-border);
+	border-radius: max(0.45rem, calc(var(--mp-otp-radius) * 0.7));
+	background: #fff;
+	color: var(--mp-otp-text);
+	font: inherit;
+	font-size: clamp(1.15rem, 3vw, 1.5rem);
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.mp-otp-auth__otp-digit:focus {
+	border-color: var(--mp-otp-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mp-otp-accent) 16%, transparent);
+	outline: none;
+}
+
+.mp-otp-auth [data-otp-code] {
+	display: none !important;
+}
+
+.mp-otp-auth__sent-to {
+	margin: 0.75rem 0 0;
+	color: var(--mp-otp-muted);
+	text-align: center;
+}
+
+.mp-otp-auth__change-phone {
+	width: auto;
+	min-height: 2.25rem;
+	margin-inline-start: auto;
+	padding: 0.35rem 0.65rem;
+	border: 0;
+	border-radius: 0.4rem;
+	background: transparent;
+	color: var(--mp-otp-accent);
+	cursor: pointer;
+	font: inherit;
+	font-weight: 600;
+}
+
+.mp-otp-auth__terms {
+	margin: 0.25rem 0 0;
+	color: var(--mp-otp-muted);
+	font-size: 0.9em;
+	line-height: 1.9;
+	text-align: center;
+}
+
+.mp-otp-auth__form [data-phone-step] > input {
+	min-height: 3.25rem;
+	font-size: 1.1em;
+}
+
+.mp-otp-auth__otp-field {
+	gap: 0.9rem;
+}
+
+.mp-otp-auth__otp-field > label {
+	font-size: 1.05em;
+}
+
+.mp-otp-auth__expiry {
+	margin: 0;
+	color: var(--mp-otp-muted);
+	font-size: 0.95em;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.mp-otp-auth__expiry:empty {
+	display: none;
+}
+
+.mp-otp-auth__message.is-success:not(:empty) {
+	padding: 0.9rem 1.1rem;
+	border: 1px solid #b9dfc5;
+	border-radius: 0.9rem;
+	background: #d7efdf;
+	color: #14532d;
+	line-height: 1.7;
+}
+
+.mp-otp-auth__message.is-error:not(:empty) {
+	padding: 0.9rem 1.1rem;
+	border: 1px solid #fecaca;
+	border-radius: 0.9rem;
+	background: #fef2f2;
+	color: #991b1b;
+	line-height: 1.7;
+}
+
+@media (max-width: 24rem) {
+
+	.mp-otp-auth__otp-inputs {
+		gap: 0.3rem;
+	}
+
+	.mp-otp-auth__otp-digit {
+		min-height: 2.75rem;
+		padding-inline: 0.15rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mp-otp-auth__otp-digit {
+		transition: none;
+	}
+}
+
 /* Digikala-inspired: crisp commerce layout and warm red action color. */
 .mp-otp-auth--template-digikala {
 	--mp-otp-radius: 0.35rem;
@@ -228,7 +358,7 @@
 	background: var(--mp-otp-bg, #fff);
 	border: 1px solid var(--mp-otp-border, #e8e8e8);
 	border-radius: var(--mp-otp-radius, 0.35rem);
-	box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
+	box-shadow: 0 12px 34px rgb(15 23 42 / 7%);
 	padding: clamp(1rem, 3vw, 1.8rem);
 }
 
@@ -244,7 +374,36 @@
 }
 
 .mp-otp-auth--template-digikala .mp-otp-auth__submit {
-	box-shadow: 0 3px 0 #b71f19;
+	min-height: 3.4rem;
+	box-shadow: 0 3px 0 color-mix(in srgb, var(--mp-otp-accent) 72%, #000);
+	font-weight: 700;
+	transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
+	filter: brightness(1.04);
+	transform: translateY(-1px);
+}
+
+.mp-otp-auth--template-digikala .mp-otp-auth__form {
+	gap: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+.mp-otp-auth--template-digikala .mp-otp-auth__field label {
+	font-size: 1.02em;
+}
+
+.mp-otp-auth--template-digikala .mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth--template-digikala .mp-otp-auth__field select {
+	min-height: 3.2rem;
+	border-color: var(--mp-otp-border);
+	background: #fff;
+}
+
+.mp-otp-auth--template-digikala .mp-otp-auth__message:not(:empty) {
+	padding: 0.8rem 1rem;
+	border-radius: 0.55rem;
+	background: color-mix(in srgb, var(--mp-otp-accent) 8%, transparent);
 }
 
 /* Snapp-inspired: friendly centered layout with a fresh green palette. */
@@ -365,6 +524,18 @@
 	padding: 0.5rem 0;
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
+}
+
+.mp-otp-auth__resend {
+	width: auto;
+	min-height: 2.25rem;
+	padding: 0.35rem 0.65rem;
+	border-radius: 0.4rem;
+	text-decoration: none;
+}
+
+.mp-otp-auth__resend:not(:disabled) {
+	color: var(--mp-otp-accent);
 }
 
 .mp-otp-auth__resend:disabled {
@@ -495,17 +666,8 @@
 	aspect-ratio: 1;
 	border: 1px solid rgb(180 35 69 / 15%);
 	border-radius: 42% 58% 55% 45% / 44% 42% 58% 56%;
-	background:
-		radial-gradient(
-			circle at 35% 32%,
-			rgb(255 255 255 / 62%) 0 3%,
-			transparent 4%
-		),
-		radial-gradient(
-			circle at 62% 66%,
-			rgb(255 221 185 / 52%) 0 2%,
-			transparent 3%
-		),
+	background: radial-gradient(circle at 35% 32%, rgb(255 255 255 / 62%) 0 3%, transparent 4%),
+		radial-gradient(circle at 62% 66%, rgb(255 221 185 / 52%) 0 2%, transparent 3%),
 		linear-gradient(145deg, rgb(196 48 78 / 18%), rgb(133 24 55 / 7%));
 	box-shadow: inset 0 0 35px rgb(180 35 69 / 8%);
 	animation: mp-otp-yalda-float 8s ease-in-out infinite;
@@ -537,13 +699,7 @@
 	aspect-ratio: 1;
 	border: 1px solid rgb(191 137 74 / 24%);
 	border-radius: 50%;
-	background:
-		radial-gradient(
-			circle at 35% 30%,
-			rgb(255 255 255 / 82%),
-			rgb(220 166 100 / 13%) 62%,
-			transparent 70%
-		);
+	background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 82%), rgb(220 166 100 / 13%) 62%, transparent 70%);
 	animation: mp-otp-yalda-float 10s ease-in-out infinite reverse;
 }
 
@@ -554,16 +710,7 @@
 	width: 1.2rem;
 	aspect-ratio: 1;
 	background: rgb(191 137 74 / 50%);
-	clip-path: polygon(
-		50% 0,
-		61% 36%,
-		100% 50%,
-		61% 62%,
-		50% 100%,
-		39% 62%,
-		0 50%,
-		39% 36%
-	);
+	clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 36%);
 	animation: mp-otp-yalda-twinkle 4.5s ease-in-out infinite;
 }
 
@@ -583,7 +730,7 @@
 .mp-otp-auth--template-occasion
 	.mp-otp-auth__field input:not([type="checkbox"]),
 .mp-otp-auth--template-occasion .mp-otp-auth__field select {
-	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 94%, white);
+	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 94%, #fff);
 	border-color: var(--mp-otp-border);
 	transition:
 		border-color 180ms ease,
@@ -593,7 +740,7 @@
 
 .mp-otp-auth--template-occasion .mp-otp-auth__field input:focus,
 .mp-otp-auth--template-occasion .mp-otp-auth__field select:focus {
-	background: #fff;
+	background: var(--mp-otp-bg, #fff);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mp-otp-accent) 16%, transparent);
 }
 
@@ -762,164 +909,6 @@
 }
 
 
-/* Shared phone and segmented-code experience across every visual template. */
-.mp-otp-auth__otp-inputs {
-	display: grid;
-	grid-template-columns: repeat(var(--mp-otp-code-length, 6), minmax(0, 1fr));
-	gap: clamp(0.35rem, 1.5vw, 0.75rem);
-	width: min(100%, 25rem);
-	margin-inline: auto;
-	direction: ltr;
-}
-
-.mp-otp-auth__otp-digit {
-	box-sizing: border-box;
-	width: 100%;
-	min-width: 0;
-	min-height: clamp(3rem, 10vw, 4.25rem);
-	padding: 0.35rem;
-	border: 1px solid var(--mp-otp-border);
-	border-radius: max(0.45rem, calc(var(--mp-otp-radius) * 0.7));
-	background: #fff;
-	color: var(--mp-otp-text);
-	font: inherit;
-	font-size: clamp(1.15rem, 3vw, 1.5rem);
-	font-variant-numeric: tabular-nums;
-	text-align: center;
-	transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.mp-otp-auth__otp-digit:focus {
-	border-color: var(--mp-otp-accent);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mp-otp-accent) 16%, transparent);
-	outline: none;
-}
-
-.mp-otp-auth [data-otp-code] {
-	display: none !important;
-}
-
-.mp-otp-auth__sent-to {
-	margin: 0.75rem 0 0;
-	color: var(--mp-otp-muted);
-	text-align: center;
-}
-
-.mp-otp-auth__change-phone,
-.mp-otp-auth__resend {
-	width: auto;
-	min-height: 2.25rem;
-	padding: 0.35rem 0.65rem;
-	border: 0;
-	border-radius: 0.4rem;
-	background: transparent;
-	color: var(--mp-otp-accent);
-	cursor: pointer;
-	font: inherit;
-	font-weight: 600;
-}
-
-.mp-otp-auth__change-phone {
-	margin-inline-start: auto;
-}
-
-.mp-otp-auth__resend {
-	justify-self: center;
-	color: var(--mp-otp-muted);
-}
-
-.mp-otp-auth__resend:not(:disabled) {
-	color: var(--mp-otp-accent);
-}
-
-.mp-otp-auth__terms {
-	margin: 0.25rem 0 0;
-	color: var(--mp-otp-muted);
-	font-size: 0.9em;
-	line-height: 1.9;
-	text-align: center;
-}
-
-.mp-otp-auth__submit {
-	width: 100%;
-	min-height: 3.25rem;
-	font-size: 1.1em;
-}
-
-.mp-otp-auth__form [data-phone-step] > input {
-	min-height: 3.25rem;
-	font-size: 1.1em;
-}
-
-.mp-otp-auth__otp-field {
-	gap: 0.9rem;
-}
-
-.mp-otp-auth__otp-field > label {
-	font-size: 1.05em;
-}
-
-.mp-otp-auth--template-digikala {
-	--mp-otp-radius: 0.65rem;
-	box-shadow: 0 12px 34px rgb(15 23 42 / 7%);
-}
-
-.mp-otp-auth--template-digikala .mp-otp-auth__form {
-	gap: clamp(1rem, 2.5vw, 1.4rem);
-}
-
-.mp-otp-auth--template-digikala .mp-otp-auth__field label {
-	font-size: 1.02em;
-}
-
-.mp-otp-auth--template-digikala .mp-otp-auth__field input:not([type="checkbox"]),
-.mp-otp-auth--template-digikala .mp-otp-auth__field select {
-	min-height: 3.2rem;
-	border-color: var(--mp-otp-border);
-	background: #fff;
-}
-
-.mp-otp-auth--template-digikala .mp-otp-auth__submit {
-	min-height: 3.4rem;
-	box-shadow: 0 3px 0 color-mix(in srgb, var(--mp-otp-accent) 72%, #000);
-	font-weight: 700;
-	transition: filter 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-.mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
-	filter: brightness(1.04);
-	transform: translateY(-1px);
-}
-
-.mp-otp-auth--template-digikala .mp-otp-auth__message:not(:empty) {
-	padding: 0.8rem 1rem;
-	border-radius: 0.55rem;
-	background: color-mix(in srgb, var(--mp-otp-accent) 8%, transparent);
-}
-
-@media (max-width: 24rem) {
-	.mp-otp-auth__otp-inputs {
-		gap: 0.3rem;
-	}
-
-	.mp-otp-auth__otp-digit {
-		min-height: 2.75rem;
-		padding-inline: 0.15rem;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.mp-otp-auth__otp-digit,
-	.mp-otp-auth--template-digikala .mp-otp-auth__submit {
-		transition: none;
-	}
-
-	.mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
-		transform: none;
-	}
-}
-
-
 .mp-otp-auth__occasion-watermelon {
 	position: absolute;
 	inset-block-end: 1.5rem;
@@ -969,11 +958,7 @@
 	height: 2.8rem;
 	border: 1px solid rgb(191 137 74 / 40%);
 	border-radius: 0.25rem 0.65rem 0.25rem 0.25rem;
-	background: repeating-linear-gradient(
-		to bottom,
-		rgb(255 246 220 / 88%) 0 0.35rem,
-		rgb(191 137 74 / 30%) 0.36rem 0.4rem
-	);
+	background: repeating-linear-gradient(to bottom, rgb(255 246 220 / 88%) 0 0.35rem, rgb(191 137 74 / 30%) 0.36rem 0.4rem);
 	box-shadow: 0 6px 16px rgb(89 36 51 / 8%);
 	transform: rotate(7deg);
 }
