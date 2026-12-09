@@ -250,6 +250,7 @@
 			const secondsLabel = wp.i18n.__( 'ثانیه مانده تا پایان اعتبار این کد.', 'melipayamak-otp' );
 			const expiredLabel = wp.i18n.__( 'اعتبار این کد به پایان رسیده است.', 'melipayamak-otp' );
 			const update = () => {
+				this.expiryMessage.setAttribute( 'aria-live', remaining > 0 ? 'off' : 'polite' );
 				this.expiryMessage.textContent = remaining > 0
 					? this.formatCountdownNumber( remaining ) + ' ' + secondsLabel
 					: expiredLabel;
