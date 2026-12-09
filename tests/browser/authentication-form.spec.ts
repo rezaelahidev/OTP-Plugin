@@ -238,6 +238,7 @@ test( 'shares the phone and otp interaction flow across every template', async (
 		await expect( page.locator( '[data-auth-change-phone]' ) ).toBeVisible();
 		await expect( page.locator( '[data-auth-expiry]' ) ).toContainText( '300' );
 	}
+	expect( requestCount ).toBe( 5 );
 } );
 
 test( 'supports keyboard navigation and deletion between OTP digit cells', async ( { page } ) => {
@@ -420,8 +421,6 @@ test( 'announces authentication errors assertively without exposing account stat
 	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
 		await page.locator( '[data-otp-digit]' ).nth( index ).fill( digit );
 	}
-	await page.getByRole( 'button', { name: 'تأیید' } ).click();
-
 	const message = page.locator( '[data-auth-message]' );
 	await expect( message ).toHaveAttribute( 'role', 'alert' );
 	await expect( message ).toHaveAttribute( 'aria-live', 'assertive' );
