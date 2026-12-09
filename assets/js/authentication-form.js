@@ -79,6 +79,10 @@
 			this.phoneInput = form.querySelector( '[name="phone"]' );
 			this.codeStep = form.querySelector( '[data-otp-step]' );
 			this.codeInput = form.querySelector( '[name="code"]' );
+			this.otpDigits = Array.from( form.querySelectorAll( '[data-otp-digit]' ) );
+			this.phoneStep = Array.from( form.querySelectorAll( '[data-phone-step], [data-password-step], [data-custom-field]' ) );
+			this.phoneDisplay = form.querySelector( '[data-auth-phone-display]' );
+			this.changePhone = form.querySelector( '[data-auth-change-phone]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
 			this.resendTimer = null;
 		}
@@ -142,10 +146,19 @@
 				this.codeStep.hidden = ! visible;
 			}
 			if ( this.codeInput ) {
-				this.codeInput.required = visible;
+				this.codeInput.required = false;
 				if ( ! visible ) {
 					this.codeInput.value = '';
 				}
+			}
+			this.phoneStep.forEach( ( field ) => {
+				field.hidden = visible;
+			} );
+			if ( this.resend ) {
+				this.resend.hidden = ! visible;
+			}
+			if ( ! visible ) {
+				this.clearOtpDigits();
 			}
 			if ( this.submit ) {
 				let submitText = t(
@@ -165,8 +178,37 @@
 				}
 				this.submit.textContent = submitText;
 			}
-			if ( this.resend ) {
-				this.resend.hidden = ! visible;
+		}
+
+		clearOtpDigits() {
+			this.otpDigits.forEach( ( digit ) => {
+				digit.value = '';
+			} );
+			if ( this.codeInput ) {
+				this.codeInput.value = '';
+			}
+		}
+
+		syncOtpCode() {
+			const code = this.otpDigits.map( ( digit ) => digit.value ).join( '' );
+			if ( this.codeInput ) {
+				this.codeInput.value = code;
+			}
+			return code;
+		}
+
+		distributeOtpCode( value ) {
+			const digits = String( value || '' )
+				.replace( /[۰-۹]/g, ( digit ) => String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( digit ) ) )
+				.replace( /[٠-٩]/g, ( digit ) => String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) ) )
+				.replace( /\\D/g, '' )
+				.slice( 0, this.otpDigits.length );
+			this.otpDigits.forEach( ( input, index ) => {
+				input.value = digits[ index ] || '';
+			} );
+			this.syncOtpCode();
+			if ( digits.length === this.otpDigits.length && this.otpDigits.length ) {
+				this.otpDigits[ this.otpDigits.length - 1 ].focus();
 			}
 		}
 
@@ -319,9 +361,14 @@
 				purpose: this.model.purpose,
 			} );
 			this.model.challengeId = result.challenge_id;
+			if ( this.view.phoneDisplay ) {
+				this.view.phoneDisplay.textContent = this.model.phone;
+			}
 			this.view.showOtpStep( true );
 			this.view.startResendCountdown( result.resend_after );
-			if ( this.view.codeInput ) {
+			if ( this.view.otpDigits.length ) {
+				this.view.otpDigits[ 0 ].focus();
+			} else if ( this.view.codeInput ) {
 				this.view.codeInput.focus();
 			}
 			this.view.showMessage(
@@ -402,6 +449,12 @@
 			this.form.addEventListener( 'submit', async ( event ) => {
 				event.preventDefault();
 				this.view.clearErrors();
+				if ( this.model.challengeId && this.view.otpDigits.length && this.view.syncOtpCode().length !== this.view.otpDigits.length ) {
+					this.view.showMessage( t( 'otp_incomplete', wp.i18n.__( 'لطفاً کد تأیید را کامل وارد کنید.', 'melipayamak-otp' ) ), true );
+					const firstEmpty = this.view.otpDigits.find( ( digit ) => ! digit.value );
+					if ( firstEmpty ) firstEmpty.focus();
+					return;
+				}
 				if ( ! this.form.checkValidity() ) {
 					this.form.reportValidity();
 					return;
@@ -467,6 +520,52 @@
 						}
 					} )
 				);
+
+			if ( this.view.changePhone ) {
+				this.view.changePhone.addEventListener( 'click', () => {
+					this.view.resetForPhoneChange();
+					this.view.phoneInput.focus();
+				} );
+			}
+
+			this.view.otpDigits.forEach( ( digit, index ) => {
+				digit.addEventListener( 'input', () => {
+					const normalized = digit.value
+						.replace( /[۰-۹]/g, ( value ) => String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( value ) ) )
+						.replace( /[٠-٩]/g, ( value ) => String( '٠١٢٣٤٥٦٧٨٩'.indexOf( value ) ) )
+						.replace( /\\D/g, '' );
+					if ( normalized.length > 1 ) {
+						this.view.distributeOtpCode( normalized );
+						return;
+					}
+					digit.value = normalized.slice( 0, 1 );
+					this.view.syncOtpCode();
+					if ( digit.value && this.view.otpDigits[ index + 1 ] ) {
+						this.view.otpDigits[ index + 1 ].focus();
+					}
+				} );
+				digit.addEventListener( 'keydown', ( event ) => {
+					if ( event.key === 'Backspace' && ! digit.value && this.view.otpDigits[ index - 1 ] ) {
+						event.preventDefault();
+						this.view.otpDigits[ index - 1 ].value = '';
+						this.view.syncOtpCode();
+						this.view.otpDigits[ index - 1 ].focus();
+					} else if ( event.key === 'ArrowLeft' && this.view.otpDigits[ index - 1 ] ) {
+						event.preventDefault();
+						this.view.otpDigits[ index - 1 ].focus();
+					} else if ( event.key === 'ArrowRight' && this.view.otpDigits[ index + 1 ] ) {
+						event.preventDefault();
+						this.view.otpDigits[ index + 1 ].focus();
+					}
+				} );
+				digit.addEventListener( 'paste', ( event ) => {
+					const pasted = event.clipboardData && event.clipboardData.getData( 'text' );
+					if ( pasted ) {
+						event.preventDefault();
+						this.view.distributeOtpCode( pasted );
+					}
+				} );
+			} );
 
 			if ( this.view.resend ) {
 				this.view.resend.addEventListener( 'click', async () => {
