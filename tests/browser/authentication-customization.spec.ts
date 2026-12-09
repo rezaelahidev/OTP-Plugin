@@ -115,7 +115,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		( element ) => {
 			const root = getComputedStyle( element );
 			const form = element.querySelector( '.mp-otp-auth__form' );
-			const input = element.querySelector( 'input' );
+			const input = element.querySelector( '.mp-otp-auth__field input' );
 			const button = element.querySelector( 'button' );
 
 			return {
