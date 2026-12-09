@@ -341,7 +341,9 @@
 		resetForPhoneChange() {
 			this.model.challengeId = '';
 			window.clearInterval( this.expiryTimer );
+			window.clearInterval( this.resendTimer );
 			this.expiryTimer = null;
+			this.resendTimer = null;
 			if ( this.expiryMessage ) this.expiryMessage.textContent = '';
 			this.showOtpStep( false );
 			this.showMessage( '', false, false );
