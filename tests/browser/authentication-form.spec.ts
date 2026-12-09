@@ -120,6 +120,7 @@ test( 'requests an OTP and reveals the verification step', async ( {
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'browser-challenge',
+				expires_in: 300,
 				resend_after: 30,
 			} ),
 		} );
@@ -151,6 +152,7 @@ test( 'supports full-code paste and changing the destination phone number', asyn
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'paste-challenge-' + requests.length,
+				expires_in: 300,
 				resend_after: 0,
 			} ),
 		} );
@@ -219,6 +221,7 @@ test( 'sends registration fields and maps server errors to the matching field', 
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'registration-challenge',
+				expires_in: 300,
 				resend_after: 30,
 			} ),
 		} )
@@ -274,6 +277,7 @@ test( 'announces authentication errors assertively without exposing account stat
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'expired-challenge',
+				expires_in: 300,
 				resend_after: 0,
 			} ),
 		} )
@@ -315,6 +319,7 @@ test( 'resend control becomes available after the countdown and requests a fresh
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'challenge-' + requestCount,
+				expires_in: 300,
 				resend_after: 0,
 			} ),
 		} );
@@ -350,6 +355,7 @@ test( 'keeps the form busy while an authentication request is pending', async ( 
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'busy-challenge',
+				expires_in: 300,
 				resend_after: 0,
 			} ),
 		} );
