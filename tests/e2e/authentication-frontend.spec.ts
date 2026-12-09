@@ -74,6 +74,14 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 			fontSize: styles.getPropertyValue( '--mp-otp-font-size' ).trim(),
 		};
 	} );
+	const occasionFieldBorder = await occasionForm.locator( '[name="phone"]' ).evaluate(
+		( element ) => getComputedStyle( element ).borderTopColor
+	);
+	const occasionActionBackground = await occasionForm.locator( '.mp-otp-auth__submit' ).evaluate(
+		( element ) => getComputedStyle( element ).backgroundColor
+	);
+	expect( occasionFieldBorder ).toBe( 'rgb(68, 85, 102)' );
+	expect( occasionActionBackground ).toBe( 'rgb(204, 51, 68)' );
 	expect( occasionStyles ).toEqual( {
 		background: '#112233',
 		text: '#eeeeee',
