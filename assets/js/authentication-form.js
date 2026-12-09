@@ -18,6 +18,17 @@
 			return this.form.querySelector( '[name="phone"]' ).value.trim();
 		}
 
+		get phoneDigits() {
+			return this.phone
+				.replace( /[۰-۹]/g, ( digit ) =>
+					String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( digit ) )
+				)
+				.replace( /[٠-٩]/g, ( digit ) =>
+					String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) )
+				)
+				.replace( /\\D/g, '' );
+		}
+
 		get password() {
 			const input = this.form.querySelector( '[name="password"]' );
 			return input ? input.value : '';
@@ -432,6 +443,7 @@
 			this.model = new AuthenticationFormModel( form );
 			this.view = new AuthenticationFormView( root, form );
 			this.lastPhone = this.model.phone;
+			this.autoSubmittedPhone = '';
 			this.bind();
 		}
 
@@ -542,6 +554,19 @@
 			window.location.reload();
 		}
 
+		autoSubmitCompleteOtp() {
+			if (
+				this.model.challengeId &&
+				this.view.codeStep &&
+				! this.view.codeStep.hidden &&
+				this.view.otpDigits.length &&
+				this.view.syncOtpCode().length === this.view.otpDigits.length &&
+				this.form.getAttribute( 'aria-busy' ) !== 'true'
+			) {
+				this.form.requestSubmit();
+			}
+		}
+
 		async submit() {
 			if (
 				this.model.purpose === 'login' &&
@@ -572,6 +597,9 @@
 		bind() {
 			this.form.addEventListener( 'submit', async ( event ) => {
 				event.preventDefault();
+				if ( this.form.getAttribute( 'aria-busy' ) === 'true' ) {
+					return;
+				}
 				this.view.clearErrors();
 				if (
 					this.model.challengeId &&
@@ -637,6 +665,22 @@
 				}
 				this.lastPhone = phone;
 				this.view.showPasswordIfAppropriate();
+
+				const phoneDigits = this.model.phoneDigits;
+				if ( phoneDigits.length !== 11 ) {
+					this.autoSubmittedPhone = '';
+					return;
+				}
+
+				if (
+					phoneDigits !== this.autoSubmittedPhone &&
+					! this.model.challengeId &&
+					this.model.method === 'otp' &&
+					this.form.checkValidity()
+				) {
+					this.autoSubmittedPhone = phoneDigits;
+					this.form.requestSubmit();
+				}
 			} );
 
 			if ( this.view.passwordInput ) {
@@ -690,6 +734,7 @@
 					if ( digit.value && this.view.otpDigits[ index + 1 ] ) {
 						this.view.otpDigits[ index + 1 ].focus();
 					}
+					this.autoSubmitCompleteOtp();
 				} );
 				digit.addEventListener( 'keydown', ( event ) => {
 					if (
@@ -722,6 +767,7 @@
 					if ( pasted ) {
 						event.preventDefault();
 						this.view.distributeOtpCode( pasted );
+						this.autoSubmitCompleteOtp();
 					}
 				} );
 			} );
