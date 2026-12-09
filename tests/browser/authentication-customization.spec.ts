@@ -28,7 +28,7 @@ const customizedForm = `
 		<form class="mp-otp-auth__form">
 			<div class="mp-otp-auth__field">
 				<label for="customized-phone">Phone</label>
-				<input id="customized-phone" type="tel">
+				<input id="customized-phone" name="phone" type="tel" placeholder=" ">
 			</div>
 			<button class="mp-otp-auth__submit" type="submit">Continue</button>
 		</form>
