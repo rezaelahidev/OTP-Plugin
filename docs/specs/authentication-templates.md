@@ -39,3 +39,9 @@ The form root follows the active WordPress locale direction. Values whose readin
 This is presentation-only. It does not normalize, rewrite, localize, or otherwise change phone values, passwords, email addresses, OTP values, REST payloads, or server-side validation.
 
 M12.3 regression coverage includes the original four shared-renderer template variants, shortcode/block renderer parity, LTR/RTL root direction, keyboard tab navigation, accessible status/error announcements, responsive CSS, and a browser test that injects Persian script-translation values and exercises the RTL authentication flow. M15.5 extends template coverage to the Occasion/Yalda variant, bundled SVG fallback, reduced-motion handling, and decorative interaction safety. Automated tests use synthetic values and mocked REST responses; they do not send SMS or contact a provider.
+
+## Shared two-step authentication presentation (M15.5)
+
+All available visual templates (Basic, Digikala, Snapp, Tapsi, and Occasion/Yalda) render the same phone-entry and OTP-verification flow. The phone state presents a mobile-number instruction, full-width input and send-code action, and terms notice. The OTP state presents code-sent feedback, individually focusable digit cells, the destination number, change-number action, expiry countdown, resend cooldown, and a full-width verify action.
+
+The OTP cell count follows the validated 4–8 digit site setting. Expiry and resend countdowns use the accepted challenge response's `expires_in` and `resend_after` values respectively. Digit cells normalize Persian/Arabic numerals, support complete-code paste and keyboard navigation, and synchronize to the existing canonical `code` field. Changing the number clears the challenge and timers and returns focus to phone entry. These behaviors are shared and cannot vary by template. All states preserve existing OTP/password modes, registration policy, REST payloads, and server-side security controls.
