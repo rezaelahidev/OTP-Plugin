@@ -134,8 +134,8 @@
 				const passwordLogin = this.model.mode === 'password' ||
 					( this.model.mode === 'both' && this.passwordInput && this.passwordInput.value !== '' );
 				this.submit.textContent = passwordLogin
-					? t( 'login', wp.i18n.__( 'ورود', 'melipayamak-otp' ) )
-					: t( 'send_code', wp.i18n.__( 'ارسال کد', 'melipayamak-otp' ) );
+					? wp.i18n.__( 'ورود', 'melipayamak-otp' )
+					: wp.i18n.__( 'ارسال کد', 'melipayamak-otp' );
 			}
 			if ( this.passwordInput ) {
 				this.passwordInput.required =
@@ -183,15 +183,9 @@
 				this.clearOtpDigits();
 			}
 			if ( this.submit ) {
-				let submitText = t(
-					'continue',
-					wp.i18n.__( 'ارسال کد', 'melipayamak-otp' )
-				);
+				let submitText = wp.i18n.__( 'ارسال کد', 'melipayamak-otp' );
 				if ( visible ) {
-					submitText = t(
-						'verify_code',
-						wp.i18n.__( 'تأیید', 'melipayamak-otp' )
-					);
+					submitText = wp.i18n.__( 'تأیید', 'melipayamak-otp' );
 				} else if ( this.model.purpose === 'registration' ) {
 					submitText = t(
 						'create_account',
