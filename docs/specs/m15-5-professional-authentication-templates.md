@@ -204,3 +204,20 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 - Update product specifications and tests alongside implementation.
 - Record verified decisions, regressions, failed approaches, fixes, and CI evidence in a top-level PR learning comment.
 - User approval of the task strategy and added Yalda requirement is recorded in the conversation. Source implementation began only after explicit user approval of this specification.
+
+
+## 3.2.5 Smart submission and phone input presentation
+
+- Center the phone number text and apply readable letter spacing consistently across all five templates, using a stable LTR digit direction while preserving the surrounding RTL layout.
+- In OTP mode, automatically request a code as soon as the normalized phone value contains exactly 11 digits. Normalize Persian and Arabic numerals for length detection without changing the existing request payload or server-side validation.
+- Keep the manual primary action available. Prevent duplicate requests while a request is pending and do not auto-trigger OTP when the combined OTP/password login mode is presenting its password choice.
+- In the verification state, automatically submit when all configured OTP digit cells are filled, including when a complete code is pasted. Keep manual confirmation available and prevent duplicate verification requests.
+- Preserve challenge, expiry/resend, custom-field validation, registration, password-mode, and server-side security behavior.
+
+
+## 8.1.1 Smart submission progress
+
+- [x] Added centered, letter-spaced phone-number styling across all templates.
+- [x] Added automatic OTP request on exactly 11 normalized phone digits, with a combined-mode password-choice guard and shared busy-state protection.
+- [x] Added automatic OTP verification when the configured code length is complete, including complete-code paste.
+- [ ] Add/adjust browser regression coverage and verify current-head CI.
