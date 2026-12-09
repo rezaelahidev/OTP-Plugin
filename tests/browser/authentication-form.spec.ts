@@ -54,7 +54,7 @@ function renderForm(
 		purpose +
 		'">کد تأیید</label><div role="group" aria-labelledby="otp-code-label-' +
 		purpose +
-		'" data-otp-inputs>' +
+		'" dir="ltr" data-otp-inputs>' +
 		Array.from({ length: 6 }, ( _, index ) => '<input data-otp-digit aria-label="رقم ' + ( index + 1 ) + ' از 6 کد تأیید" maxlength="1">').join('') +
 		'</div><input type="hidden" name="code" data-otp-code><p data-auth-expiry></p><p><bdi data-auth-phone-display></bdi></p><button type="button" data-auth-change-phone>تغییر شماره</button></div>' +
 		'<div data-auth-message role="status" aria-live="polite" tabindex="-1"></div>' +
@@ -226,7 +226,9 @@ test( 'automatically verifies when the configured OTP is complete', async ( { pa
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+	await expect(
+		page.locator( '[data-auth-panel="registration"] [data-otp-step]' )
+	).toBeVisible();
 	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
 		await page.locator( '[data-otp-digit]' ).nth( index ).fill( digit );
 	}
