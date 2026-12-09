@@ -85,6 +85,8 @@
 			this.changePhone = form.querySelector( '[data-auth-change-phone]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
 			this.resendTimer = null;
+			this.expiryTimer = null;
+			this.expiryMessage = form.querySelector( '[data-auth-expiry]' );
 		}
 
 		setBusy( busy ) {
@@ -235,6 +237,30 @@
 			} ).format( value );
 		}
 
+		startExpiryCountdown( seconds ) {
+			if ( ! this.expiryMessage ) {
+				return;
+			}
+			window.clearInterval( this.expiryTimer );
+			let remaining = Math.max( 0, Number( seconds ) || 0 );
+			const secondsLabel = wp.i18n.__( 'ثانیه مانده تا پایان اعتبار این کد.', 'melipayamak-otp' );
+			const expiredLabel = wp.i18n.__( 'اعتبار این کد به پایان رسیده است.', 'melipayamak-otp' );
+			const update = () => {
+				this.expiryMessage.textContent = remaining > 0
+					? this.formatCountdownNumber( remaining ) + ' ' + secondsLabel
+					: expiredLabel;
+				if ( remaining <= 0 ) {
+					window.clearInterval( this.expiryTimer );
+					this.expiryTimer = null;
+				}
+				remaining -= 1;
+			};
+			update();
+			if ( remaining >= 0 ) {
+				this.expiryTimer = window.setInterval( update, 1000 );
+			}
+		}
+
 		startResendCountdown( seconds ) {
 			if ( ! this.resend ) {
 				return;
@@ -314,6 +340,9 @@
 
 		resetForPhoneChange() {
 			this.model.challengeId = '';
+			window.clearInterval( this.expiryTimer );
+			this.expiryTimer = null;
+			if ( this.expiryMessage ) this.expiryMessage.textContent = '';
 			this.showOtpStep( false );
 			this.showMessage( '', false, false );
 			this.clearErrors();
@@ -385,6 +414,7 @@
 				this.view.showOtpStep( true );
 			}
 			this.view.startResendCountdown( result.resend_after );
+			this.view.startExpiryCountdown( result.expires_in );
 			if ( this.view.otpDigits.length ) {
 				this.view.otpDigits[ 0 ].focus();
 			} else if ( this.view.codeInput ) {
