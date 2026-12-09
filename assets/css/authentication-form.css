@@ -1011,3 +1011,23 @@
 .mp-otp-auth__expiry:empty {
 	display: none;
 }
+
+
+/* Consistent, high-contrast status surfaces for phone and OTP states. */
+.mp-otp-auth__message.is-success:not(:empty) {
+	padding: 0.9rem 1.1rem;
+	border: 1px solid #b9dfc5;
+	border-radius: 0.9rem;
+	background: #d7efdf;
+	color: #14532d;
+	line-height: 1.7;
+}
+
+.mp-otp-auth__message.is-error:not(:empty) {
+	padding: 0.9rem 1.1rem;
+	border: 1px solid #fecaca;
+	border-radius: 0.9rem;
+	background: #fef2f2;
+	color: #991b1b;
+	line-height: 1.7;
+}
