@@ -70,7 +70,6 @@ test( 'formats the resend countdown with the active Persian locale without chang
 	await page.goto( 'http://127.0.0.1/' );
 	await page.addScriptTag( { path: authenticationScript } );
 	await page.getByLabel( 'Phone' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'Continue' } ).click();
 
 	const resend = page.locator( '[data-auth-resend]' );
 	await expect( resend ).toBeVisible();
