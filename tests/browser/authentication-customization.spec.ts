@@ -43,9 +43,10 @@ test( 'Yalda occasion decoration is non-interactive and honors reduced motion', 
 	await page.setContent( `
 		<div class="mp-otp-auth mp-otp-auth--template-occasion">
 			<div class="mp-otp-auth__occasion-art" aria-hidden="true">
-				<span class="mp-otp-auth__occasion-pomegranate"></span>
-				<span class="mp-otp-auth__occasion-orb"></span>
-				<span class="mp-otp-auth__occasion-star"></span>
+				<svg class="mp-otp-auth__yalda-scene" viewBox="0 0 640 220" focusable="false">
+					<path class="yalda-leaf" d="M32 0C92 5 118 36 126 78 75 79 42 49 32 0Z" />
+					<path class="yalda-star" d="m300 36 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" />
+				</svg>
 			</div>
 			<form class="mp-otp-auth__form"><input aria-label="Phone"><button class="mp-otp-auth__submit">Continue</button></form>
 		</div>
@@ -54,7 +55,7 @@ test( 'Yalda occasion decoration is non-interactive and honors reduced motion', 
 
 	const decoration = await page.locator( '.mp-otp-auth__occasion-art' ).evaluate( ( element ) => {
 		const root = element.closest( '.mp-otp-auth' );
-		const shape = element.querySelector( '.mp-otp-auth__occasion-pomegranate' );
+		const shape = element.querySelector( '.yalda-leaf' );
 		return {
 			pointerEvents: getComputedStyle( element ).pointerEvents,
 			ariaHidden: element.getAttribute( 'aria-hidden' ),
