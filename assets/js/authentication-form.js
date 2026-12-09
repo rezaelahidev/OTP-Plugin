@@ -739,6 +739,7 @@
 
 			if ( this.view.changePhone ) {
 				this.view.changePhone.addEventListener( 'click', () => {
+					this.autoSubmittedPhone = '';
 					this.view.resetForPhoneChange();
 					this.view.phoneInput.focus();
 				} );
