@@ -141,6 +141,45 @@ test( 'requests an OTP and reveals the verification step', async ( {
 	} );
 } );
 
+test( 'supports full-code paste and changing the destination phone number', async ( { page } ) => {
+	let requests: Array< Record< string, unknown > > = [];
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requests.push( route.request().postDataJSON() );
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'paste-challenge-' + requests.length,
+				resend_after: 0,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup( { dir: 'rtl' } ) );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await page.getByRole( 'button', { name: 'ارسال کد' } ).click();
+
+	await page.locator( '[data-otp-digit]' ).first().evaluate( ( input ) => {
+		const transfer = new DataTransfer();
+		transfer.setData( 'text/plain', '۱۲۳۴۵۶' );
+		input.dispatchEvent( new ClipboardEvent( 'paste', { bubbles: true, clipboardData: transfer } ) );
+	} );
+	await expect( page.locator( '[data-otp-code]' ) ).toHaveValue( '123456' );
+	await expect( page.locator( '[data-auth-phone-display]' ) ).toHaveText( '09123456789' );
+	await expect( page.locator( '[data-otp-inputs]' ) ).toHaveAttribute( 'dir', 'ltr' );
+
+	await page.getByRole( 'button', { name: 'تغییر شماره' } ).click();
+	await expect( page.locator( '[data-otp-step]' ) ).toBeHidden();
+	await expect( page.getByLabel( 'شماره تلفن همراه' ) ).toBeEnabled();
+	await expect( page.locator( '[name="challenge_id"]' ) ).toHaveValue( '' );
+
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09111111111' );
+	await page.getByRole( 'button', { name: 'ارسال کد' } ).click();
+	expect( requests ).toHaveLength( 2 );
+	expect( requests[ 1 ] ).toMatchObject( { phone: '09111111111', purpose: 'login' } );
+} );
+
 test( 'switches between separate login and registration forms when custom fields exist', async ( {
 	page,
 } ) => {
