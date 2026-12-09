@@ -153,6 +153,15 @@
 			}
 			this.phoneStep.forEach( ( field ) => {
 				field.hidden = visible;
+				field.querySelectorAll( 'input, select, textarea' ).forEach( ( input ) => {
+					if ( visible ) {
+						input.disabled = input.dataset.authWasDisabled === 'true';
+						delete input.dataset.authWasDisabled;
+					} else {
+						input.dataset.authWasDisabled = input.disabled ? 'true' : 'false';
+						input.disabled = true;
+					}
+				} );
 			} );
 			if ( this.resend ) {
 				this.resend.hidden = ! visible;
@@ -201,7 +210,7 @@
 			const digits = String( value || '' )
 				.replace( /[۰-۹]/g, ( digit ) => String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( digit ) ) )
 				.replace( /[٠-٩]/g, ( digit ) => String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) ) )
-				.replace( /\\D/g, '' )
+				.replace( /\D/g, '' )
 				.slice( 0, this.otpDigits.length );
 			this.otpDigits.forEach( ( input, index ) => {
 				input.value = digits[ index ] || '';
@@ -533,7 +542,7 @@
 					const normalized = digit.value
 						.replace( /[۰-۹]/g, ( value ) => String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( value ) ) )
 						.replace( /[٠-٩]/g, ( value ) => String( '٠١٢٣٤٥٦٧٨٩'.indexOf( value ) ) )
-						.replace( /\\D/g, '' );
+						.replace( /\D/g, '' );
 					if ( normalized.length > 1 ) {
 						this.view.distributeOtpCode( normalized );
 						return;
