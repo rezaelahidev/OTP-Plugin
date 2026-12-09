@@ -327,6 +327,10 @@
 			if ( ! input ) {
 				return;
 			}
+			// Reveal only a field rejected by server-side registration validation.
+			// Keep the active challenge and entered OTP intact for correction.
+			wrapper.hidden = false;
+			input.disabled = false;
 			const error = document.createElement( 'p' );
 			error.className = 'mp-otp-auth__field-error';
 			error.dataset.fieldError = 'true';
