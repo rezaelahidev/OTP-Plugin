@@ -581,8 +581,6 @@
 					if ( this.view.resend.disabled ) {
 						return;
 					}
-					this.model.challengeId = '';
-					this.view.showOtpStep( false );
 					this.view.setBusy( true );
 					try {
 						await this.requestOtp();
