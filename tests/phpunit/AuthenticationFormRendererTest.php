@@ -98,7 +98,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 				$this->assertStringNotContainsString( 'mp-otp-auth__occasion-art', $html );
 			}
 			$this->assertStringContainsString( 'شماره تلفن همراه', $html );
-			$this->assertStringContainsString( 'ادامه', $html );
+			$this->assertStringContainsString( 'ارسال کد', $html );
 			$this->assertStringContainsString( 'data-rest-base="https://example.test/wp-json/melipayamak-otp/v1"', $html );
 			$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
 			$this->assertStringContainsString( 'ملی پیامک', $html );
@@ -146,7 +146,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'ورود', $html );
 		$this->assertStringContainsString( 'ایجاد حساب کاربری', $html );
 		$this->assertStringContainsString( 'شماره تلفن همراه', $html );
-		$this->assertStringContainsString( 'رمز یک‌بارمصرف', $html );
+		$this->assertStringContainsString( 'کد تأیید', $html );
 		$this->assertStringContainsString( 'ادامه', $html );
 		$this->assertStringContainsString( 'ارسال مجدد رمز', $html );
 		$this->assertStringNotContainsString( 'Phone number', $html );
