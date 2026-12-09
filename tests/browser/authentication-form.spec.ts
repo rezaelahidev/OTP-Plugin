@@ -38,22 +38,24 @@ function renderForm(
 		'" data-mode="' +
 		mode +
 		'">' +
-		'<label for="otp-phone-' +
+		'<div data-phone-step><label for="otp-phone-' +
 		purpose +
 		'">شماره تلفن همراه</label><input id="otp-phone-' +
 		purpose +
-		'" name="phone" required>' +
+		'" name="phone" required></div>' +
 		'<input type="hidden" name="challenge_id" value="">' +
 		password +
 		registrationFields +
-		'<div data-otp-step hidden><label for="otp-code-' +
+		'<div data-otp-step data-code-length="6" hidden><label id="otp-code-label-' +
 		purpose +
-		'">رمز یک‌بارمصرف</label><input id="otp-code-' +
+		'">کد تأیید</label><div role="group" aria-labelledby="otp-code-label-' +
 		purpose +
-		'" name="code"></div>' +
+		'" data-otp-inputs>' +
+		Array.from({ length: 6 }, ( _, index ) => '<input data-otp-digit aria-label="رقم ' + ( index + 1 ) + ' از 6 کد تأیید" maxlength="1">').join('') +
+		'</div><input type="hidden" name="code" data-otp-code><p><bdi data-auth-phone-display></bdi></p><button type="button" data-auth-change-phone>تغییر شماره</button></div>' +
 		'<div data-auth-message role="status" aria-live="polite" tabindex="-1"></div>' +
 		'<button type="submit" class="mp-otp-auth__submit">' +
-		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ادامه' ) +
+		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ارسال کد' ) +
 		'</button><button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
 		'</form></section>'
 	);
@@ -125,10 +127,11 @@ test( 'requests an OTP and reveals the verification step', async ( {
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
+	await page.getByRole( 'button', { name: 'ارسال کد' } ).click();
 
 	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
-	await expect( page.getByLabel( 'رمز یک‌بارمصرف' ) ).toBeVisible();
+	await expect( page.getByRole( 'group', { name: 'کد تأیید' } ) ).toBeVisible();
+	await expect( page.locator( '[data-otp-digit]' ) ).toHaveCount( 6 );
 	await expect( page.locator( '[data-auth-message]' ) ).toContainText(
 		'رمز یک‌بارمصرف ارسال‌شده'
 	);
@@ -204,11 +207,10 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		.fill( '09123456789' );
 	await page.getByLabel( 'Display name' ).fill( 'Example User' );
 	await page.getByRole( 'button', { name: 'ایجاد حساب کاربری' } ).click();
-	await page
-		.locator( '[data-auth-panel="registration"]' )
-		.getByLabel( 'رمز یک‌بارمصرف' )
-		.fill( '123456' );
-	await page.getByRole( 'button', { name: 'تأیید رمز یک‌بارمصرف' } ).click();
+	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
+		await page.locator( '[data-auth-panel="registration"] [data-otp-digit]' ).nth( index ).fill( digit );
+	}
+	await page.getByRole( 'button', { name: 'تأیید' } ).click();
 
 	await expect( page.getByLabel( 'Display name' ) ).toHaveAttribute(
 		'aria-invalid',
@@ -250,8 +252,10 @@ test( 'announces authentication errors assertively without exposing account stat
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
 	await page.getByRole( 'button', { name: 'ادامه' } ).click();
-	await page.getByLabel( 'رمز یک‌بارمصرف' ).fill( '123456' );
-	await page.getByRole( 'button', { name: 'تأیید رمز یک‌بارمصرف' } ).click();
+	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
+		await page.locator( '[data-otp-digit]' ).nth( index ).fill( digit );
+	}
+	await page.getByRole( 'button', { name: 'تأیید' } ).click();
 
 	const message = page.locator( '[data-auth-message]' );
 	await expect( message ).toHaveAttribute( 'role', 'alert' );
