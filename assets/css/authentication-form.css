@@ -295,6 +295,13 @@
 	font-size: 1.1em;
 }
 
+.mp-otp-auth__form [data-phone-step] input[name="phone"] {
+	direction: ltr;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.12em;
+	text-align: center;
+}
+
 .mp-otp-auth__otp-field {
 	gap: 0.9rem;
 }
@@ -622,7 +629,36 @@
 }
 
 
-/* Yalda occasion theme: decorative elements stay behind the form. */
+/* Shab-e Yalda night scene: original fruit and botanical illustration. */
+
+.mp-otp-auth__occasion-art {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: 0;
+	z-index: 0;
+	height: clamp(9rem, 27vw, 12rem);
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.mp-otp-auth__yalda-scene {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.mp-otp-auth__yalda-scene .yalda-leaf {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: mp-otp-yalda-leaf-sway 9s ease-in-out infinite alternate;
+}
+
+.mp-otp-auth__yalda-scene .yalda-star {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: mp-otp-yalda-twinkle 4.5s ease-in-out infinite;
+}
 
 .mp-otp-auth--template-occasion {
 	--mp-otp-radius: 1.35rem;
@@ -633,6 +669,7 @@
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
+	padding-block-start: clamp(10rem, 29vw, 13rem);
 	background:
 		radial-gradient(ellipse at 92% 8%, rgb(183 35 69 / 9%), transparent 36%),
 		radial-gradient(ellipse at 4% 92%, rgb(217 154 76 / 13%), transparent 34%),
@@ -640,77 +677,13 @@
 	border: 1px solid var(--mp-otp-border);
 	border-radius: var(--mp-otp-radius);
 	box-shadow: 0 18px 55px rgb(89 36 51 / 10%);
-	padding: clamp(1.25rem, 4vw, 2.5rem);
+	padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+	padding-block-end: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 .mp-otp-auth--template-occasion > :not(.mp-otp-auth__occasion-art) {
 	position: relative;
 	z-index: 1;
-}
-
-.mp-otp-auth__occasion-art {
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	overflow: hidden;
-	pointer-events: none;
-}
-
-.mp-otp-auth__occasion-pomegranate {
-	position: absolute;
-	inset-block-start: -3.4rem;
-	inset-inline-end: -2.4rem;
-	width: clamp(8rem, 24vw, 13rem);
-	aspect-ratio: 1;
-	border: 1px solid rgb(180 35 69 / 15%);
-	border-radius: 42% 58% 55% 45% / 44% 42% 58% 56%;
-	background:
-		radial-gradient(circle at 35% 32%, rgb(255 255 255 / 62%) 0 3%, transparent 4%),
-		radial-gradient(circle at 62% 66%, rgb(255 221 185 / 52%) 0 2%, transparent 3%),
-		linear-gradient(145deg, rgb(196 48 78 / 18%), rgb(133 24 55 / 7%));
-	box-shadow: inset 0 0 35px rgb(180 35 69 / 8%);
-	animation: mp-otp-yalda-float 8s ease-in-out infinite;
-}
-
-.mp-otp-auth__occasion-pomegranate::before,
-.mp-otp-auth__occasion-pomegranate::after {
-	position: absolute;
-	inset-block-start: 10%;
-	inset-inline-start: 45%;
-	width: 1.2rem;
-	height: 1.8rem;
-	border: 1px solid rgb(180 35 69 / 20%);
-	border-radius: 100% 0 100% 0;
-	content: "";
-	transform: rotate(-28deg);
-}
-
-.mp-otp-auth__occasion-pomegranate::after {
-	inset-inline-start: 55%;
-	transform: rotate(38deg) scale(0.72);
-}
-
-.mp-otp-auth__occasion-orb {
-	position: absolute;
-	inset-block-end: -3rem;
-	inset-inline-start: -2.5rem;
-	width: clamp(7rem, 20vw, 11rem);
-	aspect-ratio: 1;
-	border: 1px solid rgb(191 137 74 / 24%);
-	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 82%), rgb(220 166 100 / 13%) 62%, transparent 70%);
-	animation: mp-otp-yalda-float 10s ease-in-out infinite reverse;
-}
-
-.mp-otp-auth__occasion-star {
-	position: absolute;
-	inset-block-start: 24%;
-	inset-inline-start: 9%;
-	width: 1.2rem;
-	aspect-ratio: 1;
-	background: rgb(191 137 74 / 50%);
-	clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 36%);
-	animation: mp-otp-yalda-twinkle 4.5s ease-in-out infinite;
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__brand {
@@ -812,6 +785,17 @@
 	}
 }
 
+@keyframes mp-otp-yalda-leaf-sway {
+
+	from {
+		transform: rotate(-2deg);
+	}
+
+	to {
+		transform: rotate(2deg);
+	}
+}
+
 @keyframes mp-otp-yalda-float {
 
 	0%,
@@ -845,17 +829,19 @@
 		padding: 1rem;
 	}
 
-	.mp-otp-auth__occasion-pomegranate {
-		inset-block-start: -4.5rem;
-		inset-inline-end: -4rem;
+	.mp-otp-auth--template-occasion {
+		padding-block-start: 9.5rem;
+	}
+
+	.mp-otp-auth__occasion-art {
+		height: 9rem;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.mp-otp-auth__occasion-pomegranate,
-	.mp-otp-auth__occasion-orb,
-	.mp-otp-auth__occasion-star,
+	.mp-otp-auth__yalda-scene .yalda-leaf,
+	.mp-otp-auth__yalda-scene .yalda-star,
 	.mp-otp-auth--template-occasion .mp-otp-auth__message:not(:empty),
 	.mp-otp-auth--template-occasion .mp-otp-auth__panel:not([hidden]),
 	.mp-otp-auth--template-occasion [data-password-step]:not([hidden]),
@@ -973,11 +959,7 @@
 
 @media (max-width: 32rem) {
 
-	.mp-otp-auth__occasion-watermelon {
-		inset-block-end: -0.5rem;
-		inset-inline-end: -0.5rem;
-		opacity: 0.55;
-	}
+	
 
 	.mp-otp-auth__occasion-poetry {
 		inset-inline-start: -0.25rem;
