@@ -81,7 +81,7 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 
 ```text
 [melipayamak_otp_auth
-  template="snapp"
+  template="occasion"
   registration_visibility="hide"
   logo_visibility="show"
   logo_id="123"
@@ -101,7 +101,7 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 
 | Attribute | Accepted values | Purpose |
 |---|---|---|
-| `template` | `basic`, `digikala`, `snapp`, `tapsi` | Override the site-wide template |
+| `template` | `basic`, `digikala`, `snapp`, `tapsi`, `occasion` | Override the site-wide template |
 | `registration_visibility` | `show`, `hide` | Hide registration for this instance; `show` respects the site-wide enable/disable policy |
 | `logo_visibility` | `show`, `hide` | Override site logo visibility; omit to inherit |
 | `logo_id` | Positive attachment ID | Use an instance-specific image logo |
