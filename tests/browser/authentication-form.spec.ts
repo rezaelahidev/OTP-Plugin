@@ -133,6 +133,7 @@ test( 'requests an OTP and reveals the verification step', async ( {
 	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
 	await expect( page.getByRole( 'group', { name: 'کد تأیید' } ) ).toBeVisible();
 	await expect( page.locator( '[data-otp-digit]' ) ).toHaveCount( 6 );
+	await expect( page.locator( '[data-auth-expiry]' ) ).toContainText( '300' );
 	await expect( page.locator( '[data-auth-message]' ) ).toContainText(
 		'رمز یک‌بارمصرف ارسال‌شده'
 	);
