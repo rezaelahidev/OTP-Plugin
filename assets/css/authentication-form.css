@@ -796,18 +796,6 @@
 	}
 }
 
-@keyframes mp-otp-yalda-float {
-
-	0%,
-	100% {
-		transform: translate3d(0, 0, 0) rotate(-4deg);
-	}
-
-	50% {
-		transform: translate3d(0, -9px, 0) rotate(3deg);
-	}
-}
-
 @keyframes mp-otp-yalda-twinkle {
 
 	0%,
@@ -903,78 +891,6 @@
 }
 
 
-.mp-otp-auth__occasion-watermelon {
-	position: absolute;
-	inset-block-end: 1.5rem;
-	inset-inline-end: 1.5rem;
-	width: clamp(4.5rem, 11vw, 6.5rem);
-	aspect-ratio: 1.15;
-	border: 0.35rem solid #247a55;
-	border-block-end-width: 0.65rem;
-	border-radius: 50% 50% 42% 42%;
-	background:
-		radial-gradient(ellipse at 30% 42%, #172f27 0 2%, transparent 3%),
-		radial-gradient(ellipse at 64% 30%, #172f27 0 2%, transparent 3%),
-		radial-gradient(ellipse at 57% 66%, #172f27 0 2%, transparent 3%),
-		linear-gradient(145deg, #f8d9d4 0 17%, #e94e63 18% 82%, #f8d9d4 83%);
-	box-shadow: 0 8px 22px rgb(23 47 39 / 10%);
-	transform: rotate(-12deg);
-}
-
-.mp-otp-auth__occasion-candle {
-	position: absolute;
-	inset-block-start: 2rem;
-	inset-inline-start: 2rem;
-	width: 1rem;
-	height: 3.2rem;
-	border-radius: 0.3rem;
-	background: linear-gradient(90deg, #d7b982, #fff1ce 45%, #c9a56d);
-	box-shadow: 0 0 1.5rem rgb(242 177 84 / 20%);
-}
-
-.mp-otp-auth__occasion-candle::before {
-	position: absolute;
-	inset-block-start: -0.8rem;
-	inset-inline-start: 0.25rem;
-	width: 0.5rem;
-	height: 0.9rem;
-	border-radius: 70% 30% 60% 40%;
-	background: #e9a34b;
-	box-shadow: 0 0 1rem rgb(233 163 75 / 65%);
-	content: "";
-}
-
-.mp-otp-auth__occasion-poetry {
-	position: absolute;
-	inset-block-end: 1.5rem;
-	inset-inline-start: 1.25rem;
-	width: 3.8rem;
-	height: 2.8rem;
-	border: 1px solid rgb(191 137 74 / 40%);
-	border-radius: 0.25rem 0.65rem 0.25rem 0.25rem;
-	background: repeating-linear-gradient(to bottom, rgb(255 246 220 / 88%) 0 0.35rem, rgb(191 137 74 / 30%) 0.36rem 0.4rem);
-	box-shadow: 0 6px 16px rgb(89 36 51 / 8%);
-	transform: rotate(7deg);
-}
-
-@media (max-width: 32rem) {
-
-	
-
-	.mp-otp-auth__occasion-poetry {
-		inset-inline-start: -0.25rem;
-		opacity: 0.55;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	.mp-otp-auth__occasion-watermelon,
-	.mp-otp-auth__occasion-candle,
-	.mp-otp-auth__occasion-poetry {
-		animation: none !important;
-	}
-}
 
 .mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
 	filter: brightness(1.04);
