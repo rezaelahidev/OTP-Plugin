@@ -61,6 +61,9 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	await expect( occasionForm ).toHaveAttribute( 'data-template-id', 'occasion' );
 	await expect( occasionForm.locator( '.mp-otp-auth__occasion-art' ) ).toBeVisible();
 	await expect( occasionForm ).toHaveClass( /mp-otp-auth--align-right/ );
+	await expect( occasionForm.locator( '.mp-otp-auth__brand' ) ).toHaveCount( 0 );
+	await expect( occasionForm.locator( '[data-auth-tab]' ) ).toHaveCount( 0 );
+	await expect( occasionForm.locator( '.mp-otp-auth__copyright' ) ).toHaveText( 'Occasion E2E' );
 	const occasionStyles = await occasionForm.evaluate( ( element ) => {
 		const styles = getComputedStyle( element );
 		return {
