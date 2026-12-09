@@ -61,6 +61,7 @@ test( 'formats the resend countdown with the active Persian locale without chang
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'localized-countdown',
+				expires_in: 300,
 				resend_after: 30,
 			} ),
 		} );
