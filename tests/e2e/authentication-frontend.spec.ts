@@ -43,7 +43,7 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	).toBeTruthy();
 
 	const forms = page.locator( '.mp-otp-auth' );
-	await expect( forms ).toHaveCount( 2 );
+	await expect( forms ).toHaveCount( 3 );
 	await expect( forms.nth( 0 ).locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
 	await expect( forms.nth( 0 ).locator( 'input[type="tel"]' ) ).toBeVisible();
 
@@ -55,6 +55,35 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 		( element ) => getComputedStyle( element ).getPropertyValue( '--mp-otp-width' ).trim()
 	);
 	expect( customizedWidth ).toBe( '620px' );
+
+
+	const occasionForm = forms.nth( 2 );
+	await expect( occasionForm ).toHaveAttribute( 'data-template-id', 'occasion' );
+	await expect( occasionForm.locator( '.mp-otp-auth__occasion-art' ) ).toBeVisible();
+	await expect( occasionForm ).toHaveClass( /mp-otp-auth--align-right/ );
+	const occasionStyles = await occasionForm.evaluate( ( element ) => {
+		const styles = getComputedStyle( element );
+		return {
+			background: styles.getPropertyValue( '--mp-otp-bg' ).trim(),
+			text: styles.getPropertyValue( '--mp-otp-text' ).trim(),
+			accent: styles.getPropertyValue( '--mp-otp-accent' ).trim(),
+			border: styles.getPropertyValue( '--mp-otp-border' ).trim(),
+			radius: styles.getPropertyValue( '--mp-otp-radius' ).trim(),
+			width: styles.getPropertyValue( '--mp-otp-width' ).trim(),
+			spacing: styles.getPropertyValue( '--mp-otp-spacing' ).trim(),
+			fontSize: styles.getPropertyValue( '--mp-otp-font-size' ).trim(),
+		};
+	} );
+	expect( occasionStyles ).toEqual( {
+		background: '#112233',
+		text: '#eeeeee',
+		accent: '#cc3344',
+		border: '#445566',
+		radius: '18px',
+		width: '640px',
+		spacing: '24px',
+		fontSize: '18px',
+	} );
 
 	const authenticationStylesheetLoaded = await page.evaluate( () =>
 		Array.from( document.styleSheets ).some( ( stylesheet ) =>
