@@ -116,13 +116,22 @@ final class AuthenticationFormRenderer {
 							<circle cx="90" cy="102" r="2.5" />
 						</g>
 						<g class="yalda-pomegranate">
-							<path d="M90 140 104 119 117 132 131 117 144 140C160 166 144 205 117 207 89 208 74 168 90 140Z" fill="#c51e45" stroke="#f45c69" stroke-width="4" />
-							<path d="M98 146C105 132 132 132 139 147 151 174 133 194 117 194 99 193 84 171 98 146Z" fill="#f47a78" />
-							<g fill="#8f1237" stroke="#ffd0a6" stroke-width="1">
-								<circle cx="105" cy="151" r="4" /><circle cx="119" cy="147" r="4" /><circle cx="132" cy="155" r="4" />
-								<circle cx="101" cy="166" r="4" /><circle cx="116" cy="164" r="4" /><circle cx="132" cy="171" r="4" />
-								<circle cx="109" cy="181" r="4" /><circle cx="124" cy="184" r="4" />
+							<!-- Whole fruit: uneven shoulders, leathery red skin, and a distinct crown. -->
+							<path d="M77 150C73 133 84 116 101 112C108 108 111 101 116 96C119 105 122 108 127 111C133 105 137 99 141 94C143 105 146 111 153 116C168 125 174 143 169 161C165 181 151 199 130 207C124 210 116 210 109 207C89 200 78 179 77 150Z" fill="#a90f32" stroke="#e84b59" stroke-width="3.5" />
+							<path d="M83 146C83 130 94 119 108 119C99 133 98 150 102 168C106 186 118 199 132 204C122 210 110 205 100 197C89 186 82 166 83 146Z" fill="#d52c48" opacity=".8" />
+							<path d="M105 115C115 119 132 118 148 115C143 122 137 126 126 127C116 127 109 123 105 115Z" fill="#641027" />
+							<path d="M116 101 119 83 126 105 141 88 138 111 156 105 145 121 126 116 108 123 98 112Z" fill="#7e1730" stroke="#e84b59" stroke-width="2" stroke-linejoin="round" />
+							<path d="M98 133C102 124 110 121 116 122" fill="none" stroke="#ff9a8b" stroke-width="3" stroke-linecap="round" opacity=".7" />
+							<path d="M91 158C93 177 101 190 113 196" fill="none" stroke="#f36a70" stroke-width="2" stroke-linecap="round" opacity=".45" />
+							<!-- Cut-open section in front, with individually visible ruby arils. -->
+							<path d="M125 166C136 151 157 151 169 165C181 179 172 201 154 208C138 213 121 199 121 183C121 176 122 170 125 166Z" fill="#f6c6a9" stroke="#f18a7e" stroke-width="3" />
+							<path d="M131 169C140 158 156 158 166 168C176 179 168 196 154 202C140 207 127 194 127 182C127 177 128 172 131 169Z" fill="#9f1737" />
+							<g fill="#ed5266" stroke="#ffb0a0" stroke-width="1">
+								<path d="m135 174 5-5 5 5-5 7Z" /><path d="m149 170 5-4 5 5-5 7Z" /><path d="m161 176 4-3 4 5-5 6Z" />
+								<path d="m132 185 5-6 5 6-5 7Z" /><path d="m145 184 5-6 5 6-5 7Z" /><path d="m158 188 5-6 5 6-5 7Z" />
+								<path d="m139 197 5-5 5 5-5 6Z" /><path d="m152 199 5-5 5 5-5 5Z" />
 							</g>
+							<path d="M133 171 137 168M148 167 151 165M160 175 163 173" stroke="#ffe0bd" stroke-width="1.5" stroke-linecap="round" opacity=".9" />
 						</g>
 						<g class="yalda-watermelon">
 							<path d="M400 175 520 106 602 175Q506 236 400 175Z" fill="#177b57" />
