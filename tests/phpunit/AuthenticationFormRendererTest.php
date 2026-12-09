@@ -106,6 +106,21 @@ final class AuthenticationFormRendererTest extends TestCase {
 		}
 	}
 
+	public function test_segmented_otp_fields_follow_the_configured_code_length_and_expose_phone_change(): void {
+		$settings = Settings::defaults();
+		$settings['otp']['length'] = 8;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'data-code-length="8"', $html );
+		$this->assertSame( 8, substr_count( $html, 'data-otp-digit' ) );
+		$this->assertStringContainsString( 'name="code" value="" data-otp-code', $html );
+		$this->assertStringContainsString( 'data-auth-phone-display', $html );
+		$this->assertStringContainsString( 'data-auth-change-phone', $html );
+		$this->assertStringContainsString( 'data-phone-step', $html );
+	}
+
 	public function test_gutenberg_block_schema_accepts_the_occasion_template(): void {
 		$schema_path = dirname( __DIR__, 2 ) . '/blocks/authentication/block.json';
 		$schema      = json_decode( (string) file_get_contents( $schema_path ), true );
