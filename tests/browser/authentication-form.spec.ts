@@ -193,7 +193,8 @@ test( 'automatically requests an OTP at eleven Persian or Latin phone digits', a
 	await loadAuthenticationPage( page, createMarkup() );
 	const phone = page.getByLabel( 'شماره تلفن همراه' );
 	await phone.fill( '۰۹۱۲۳۴۵۶۷۸۹' );
-	await expect( page.locator( '[data-auth-panel="registration"] [data-otp-step]' ) ).toBeVisible();
+	await expect( page.locator( '[data-auth-panel="login"] [data-otp-step]' )
+ ).toBeVisible();
 	await expect.poll( () => requestCount ).toBe( 1 );
 	expect( requestPayload ).toEqual( {
 		phone: '۰۹۱۲۳۴۵۶۷۸۹',
@@ -227,7 +228,8 @@ test( 'automatically verifies when the configured OTP is complete', async ( { pa
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
 	await expect(
-		page.locator( '[data-auth-panel="registration"] [data-otp-step]' )
+		page.locator( '[data-auth-panel="login"] [data-otp-step]' )
+
 	).toBeVisible();
 	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
 		await page.locator( '[data-otp-digit]' ).nth( index ).fill( digit );
@@ -403,7 +405,7 @@ test( 'supports full-code paste and changing the destination phone number', asyn
 	await expect( page.locator( '[name="challenge_id"]' ) ).toHaveValue( '' );
 
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09111111111' );
-	expect( requests ).toHaveLength( 2 );
+	await expect.poll( () => requests ).toHaveLength( 2 );
 	expect( requests[ 1 ] ).toMatchObject( { phone: '09111111111', purpose: 'login' } );
 } );
 
@@ -473,7 +475,9 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		.getByLabel( 'شماره تلفن همراه' )
 		.fill( '09123456789' );
 	await page.getByLabel( 'Display name' ).fill( 'Example User' );
-	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+	await expect(
+		page.locator( '[data-auth-panel="registration"] [data-otp-step]' )
+	).toBeVisible();
 	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
 		await page.locator( '[data-auth-panel="registration"] [data-otp-digit]' ).nth( index ).fill( digit );
 	}
