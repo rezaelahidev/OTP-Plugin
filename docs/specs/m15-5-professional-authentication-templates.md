@@ -46,7 +46,7 @@ Repository inspection confirms:
 
 ### 3.2.1 Shab-e Yalda visual direction refinement
 
-The Occasion template must read immediately as a contemporary Shab-e Yalda experience rather than a generic red/cream theme. Use a restrained, coherent selection of recognizable motifs such as pomegranate/seeds, watermelon, candlelight, poetry/book details, stars, winter-night sky, and Iranian geometric ornament. Avoid a literal festival poster or excessive decoration. Keep motifs CSS/local-asset based where practical, scoped to Occasion, behind the form, non-interactive, aria-hidden, RTL/LTR-safe, responsive, contrast-safe, and reduced-motion compliant.
+The Occasion template must read immediately as a contemporary Shab-e Yalda experience rather than a generic red/cream theme. Use a restrained, coherent selection of recognizable motifs such as pomegranate/seeds, watermelon, candlelight, poetry/book details, stars, winter-night sky, and Iranian geometric ornament. The selected visual reference emphasizes a deep midnight-blue/teal sky, botanical green leaves, a clearly illustrated open pomegranate with visible seeds, a watermelon wedge, and small warm-gold stars. Translate those broad visual cues into an original, compact vector scene; do not reproduce the source artwork. Avoid a literal festival poster or excessive decoration. Keep motifs CSS/local-asset based where practical, scoped to Occasion, behind the form, non-interactive, aria-hidden, RTL/LTR-safe, responsive, contrast-safe, and reduced-motion compliant.
 
 ### 3.2.2 Digikala UX refinement
 
@@ -220,4 +220,5 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 - [x] Added centered, letter-spaced phone-number styling across all templates.
 - [x] Added automatic OTP request on exactly 11 normalized phone digits, with a combined-mode password-choice guard and shared busy-state protection.
 - [x] Added automatic OTP verification when the configured code length is complete, including complete-code paste.
-- [ ] Add/adjust browser regression coverage and verify current-head CI.
+- [x] Added browser regression coverage for automatic phone and complete-code submission, including Persian numeral normalization.
+- [ ] Verify current-head CI and complete independent review.
