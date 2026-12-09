@@ -380,7 +380,9 @@
 			if ( this.view.phoneDisplay ) {
 				this.view.phoneDisplay.textContent = this.model.phone;
 			}
-			this.view.showOtpStep( true );
+			if ( this.view.codeStep && this.view.codeStep.hidden ) {
+				this.view.showOtpStep( true );
+			}
 			this.view.startResendCountdown( result.resend_after );
 			if ( this.view.otpDigits.length ) {
 				this.view.otpDigits[ 0 ].focus();
