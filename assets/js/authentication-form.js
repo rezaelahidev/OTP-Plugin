@@ -696,6 +696,7 @@
 					! this.model.challengeId &&
 					this.model.method === 'otp' &&
 					! (
+						this.model.purpose === 'login' &&
 						this.model.mode === 'both' &&
 						this.view.passwordField &&
 						! this.view.passwordField.hidden
