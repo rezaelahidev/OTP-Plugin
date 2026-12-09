@@ -862,9 +862,6 @@
 
 	.mp-otp-auth--template-occasion {
 		padding: 1rem;
-	}
-
-	.mp-otp-auth--template-occasion {
 		padding-block-start: 9.5rem;
 	}
 
@@ -936,8 +933,6 @@
 		animation: none;
 	}
 }
-
-
 
 .mp-otp-auth--template-digikala .mp-otp-auth__submit:hover:not(:disabled) {
 	filter: brightness(1.04);
