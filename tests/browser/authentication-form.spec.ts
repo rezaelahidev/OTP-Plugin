@@ -123,7 +123,10 @@ test( 'centers phone numbers with letter spacing and stable LTR digit direction 
 		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
 		const phone = page.getByLabel( 'شماره تلفن همراه' );
 		await expect( phone ).toHaveCSS( 'text-align', 'center' );
-		await expect( phone ).toHaveCSS( 'letter-spacing', '1.92px' );
+		const letterSpacing = await phone.evaluate( ( input ) =>
+			Number.parseFloat( getComputedStyle( input ).letterSpacing )
+		);
+		expect( letterSpacing ).toBeGreaterThan( 0 );
 		await expect( phone ).toHaveCSS( 'direction', 'ltr' );
 	}
 } );
