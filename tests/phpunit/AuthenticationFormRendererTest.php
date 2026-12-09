@@ -118,6 +118,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'name="code" value="" data-otp-code', $html );
 		$this->assertStringContainsString( 'data-auth-phone-display', $html );
 		$this->assertStringContainsString( 'data-auth-change-phone', $html );
+		$this->assertStringContainsString( 'data-auth-expiry', $html );
+		$this->assertStringContainsString( 'mp-otp-auth__terms', $html );
 		$this->assertStringContainsString( 'data-phone-step', $html );
 	}
 
