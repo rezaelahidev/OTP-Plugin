@@ -52,6 +52,7 @@ final class AuthenticationFormRenderer {
 		$mode        = $model->verification_mode();
 		$template_id = $model->template_id( $attributes );
 		$enabled     = $model->registration_enabled();
+		$otp_length  = isset( $settings['otp']['length'] ) ? max( 4, min( 8, (int) $settings['otp']['length'] ) ) : 6;
 		if ( 'hide' === ( isset( $attributes['registration_visibility'] ) ? $attributes['registration_visibility'] : '' ) ) {
 			$enabled = false;
 		}
@@ -117,14 +118,14 @@ final class AuthenticationFormRenderer {
 				</div>
 				<div class="mp-otp-auth__forms">
 					<section class="mp-otp-auth__panel" id="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" role="tabpanel" data-auth-panel="login" aria-labelledby="<?php echo esc_attr( $login_heading_id ); ?>">
-						<?php echo $this->render_form( 'login', array(), $mode, true, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo $this->render_form( 'login', array(), $mode, true, $instance_id, $otp_length ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</section>
 					<section class="mp-otp-auth__panel" id="<?php echo esc_attr( $instance_id . '-registration-panel' ); ?>" role="tabpanel" data-auth-panel="registration" aria-labelledby="<?php echo esc_attr( $registration_heading_id ); ?>" hidden>
-						<?php echo $this->render_form( 'registration', $fields, $mode, true, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo $this->render_form( 'registration', $fields, $mode, true, $instance_id, $otp_length ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</section>
 				</div>
 			<?php else : ?>
-				<?php echo $this->render_form( 'login', array(), $mode, $enabled, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo $this->render_form( 'login', array(), $mode, $enabled, $instance_id, $otp_length ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php if ( $enabled && 'password' === $mode ) : ?>
 					<button type="button" class="mp-otp-auth__register-link" data-auth-register-trigger><?php esc_html_e( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ); ?></button>
 				<?php endif; ?>
@@ -340,7 +341,7 @@ final class AuthenticationFormRenderer {
 	 * @param string $instance_id Unique root identifier.
 	 * @return string
 	 */
-	private function render_form( string $purpose, array $fields, string $mode, bool $registration_enabled, string $instance_id ): string {
+	private function render_form( string $purpose, array $fields, string $mode, bool $registration_enabled, string $instance_id, int $otp_length ): string {
 		$is_registration = 'registration' === $purpose;
 		$password_needed = 'password' === $mode;
 		$show_password   = in_array( $mode, array( 'password', 'both' ), true );
@@ -348,8 +349,8 @@ final class AuthenticationFormRenderer {
 		ob_start();
 		?>
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
-			<div class="mp-otp-auth__field">
-				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'شماره تلفن همراه', 'melipayamak-otp' ); ?></label>
+			<div class="mp-otp-auth__field" data-phone-step>
+				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'برای ورود / ثبت نام شماره موبایل خود را وارد کنید', 'melipayamak-otp' ); ?></label>
 				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />
 			</div>
 			<?php if ( $is_registration ) : ?>
@@ -366,9 +367,16 @@ final class AuthenticationFormRenderer {
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
-			<div class="mp-otp-auth__field" data-otp-step hidden>
-				<label for="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'رمز یک‌بارمصرف', 'melipayamak-otp' ); ?></label>
-				<input id="<?php echo esc_attr( 'mp-otp-code-' . $purpose . '-' . $instance_id ); ?>" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
+			<div class="mp-otp-auth__field mp-otp-auth__otp-field" data-otp-step data-code-length="<?php echo esc_attr( (string) $otp_length ); ?>" hidden>
+				<label id="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'کد تأیید', 'melipayamak-otp' ); ?></label>
+				<div class="mp-otp-auth__otp-inputs" role="group" aria-labelledby="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>" dir="ltr" data-otp-inputs>
+					<?php for ( $digit = 0; $digit < $otp_length; $digit++ ) : ?>
+						<input class="mp-otp-auth__otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="<?php echo 0 === $digit ? 'one-time-code' : 'off'; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'رقم %d از %d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length ) ); ?>" data-otp-digit />
+					<?php endfor; ?>
+				</div>
+				<input type="hidden" name="code" value="" data-otp-code />
+				<p class="mp-otp-auth__sent-to"><?php esc_html_e( 'کد تأیید به شماره', 'melipayamak-otp' ); ?> <bdi data-auth-phone-display></bdi> <?php esc_html_e( 'ارسال شد.', 'melipayamak-otp' ); ?></p>
+				<button type="button" class="mp-otp-auth__change-phone" data-auth-change-phone><?php esc_html_e( 'تغییر شماره', 'melipayamak-otp' ); ?></button>
 			</div>
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
