@@ -183,11 +183,15 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 - [x] Expanded issue #55 and PR #77 with user-approved Shab-e Yalda visual direction, complete Occasion customization parity, and Digikala UX-reference requirements.
 - [x] Updated `authentication-embeds.md` so the documented shortcode template allowlist includes `occasion`, with a complete shortcode example.
 - [x] Replaced hard-coded Occasion input, panel, tab, and primary-action colors with shared customization variables so instance overrides can affect the theme.
-- [ ] Verify every supported block/shortcode customization against Occasion and add missing regression coverage.
+- [x] Added PHPUnit parity coverage asserting the complete documented customization surface for both block and shortcode rendering with `occasion`.
+- [x] Added Gutenberg Playwright coverage selecting Occasion and verifying the instance form-width override remains in the server-rendered preview.
+- [ ] Complete the full real-WordPress shortcode/editor customization matrix and responsive visual verification in CI.
 - [x] Added screenshot-driven shared phone-entry and OTP-verification UX requirements for all five templates.
 - [x] Implemented the shared two-step phone/OTP flow in the shared renderer/controller: configurable segmented cells, Persian/Arabic digit normalization, paste, keyboard navigation, destination display, change-number reset, separate server-driven expiry and resend countdowns, full-width actions, and terms notice.
 - [x] Added browser coverage for OTP paste/change-number and a five-template shared-flow matrix; added PHPUnit coverage for configured OTP length and shared markup.
-- [ ] Verify the shared phone/OTP interaction matrix across all five templates in CI.
+- [x] Added five-template browser coverage for phone entry, accepted challenge state, segmented code cells, change-number action, and server-driven expiry display.
+- [x] Added browser coverage for full-code Persian numeral paste, challenge reset on phone change, and the next request using the changed phone.
+- [ ] Verify the shared phone/OTP interaction matrix across all five templates in CI, including keyboard navigation, resend cooldown, loading/error/success, and reduced-motion behavior.
 - [x] Added scoped Digikala form spacing, input sizing, action hierarchy, and status feedback refinements without changing shared authentication logic.
 - [ ] Inspect the supplied Digikala live reference in a browser and record observed UX findings before implementing further reference-inspired changes (the provided URL is currently inaccessible to the available browser retrieval tools).
 
