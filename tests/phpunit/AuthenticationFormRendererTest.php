@@ -93,10 +93,10 @@ final class AuthenticationFormRendererTest extends TestCase {
 			$this->assertStringContainsString( 'data-template-id="' . $template_id . '"', $html );
 			if ( 'occasion' === $template_id ) {
 				$this->assertStringContainsString( 'mp-otp-auth__occasion-art', $html );
-				$this->assertStringContainsString( 'mp-otp-auth__occasion-pomegranate', $html );
-				$this->assertStringContainsString( 'mp-otp-auth__occasion-watermelon', $html );
-				$this->assertStringContainsString( 'mp-otp-auth__occasion-candle', $html );
-				$this->assertStringContainsString( 'mp-otp-auth__occasion-poetry', $html );
+				$this->assertStringContainsString( 'yalda-pomegranate', $html );
+				$this->assertStringContainsString( 'yalda-watermelon', $html );
+				$this->assertStringContainsString( 'yalda-leaf', $html );
+				$this->assertStringContainsString( 'yalda-star', $html );
 			} else {
 				$this->assertStringNotContainsString( 'mp-otp-auth__occasion-art', $html );
 			}
