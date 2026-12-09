@@ -998,3 +998,16 @@
 		animation: none !important;
 	}
 }
+
+
+.mp-otp-auth__expiry {
+	margin: 0;
+	color: var(--mp-otp-muted);
+	font-size: 0.95em;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.mp-otp-auth__expiry:empty {
+	display: none;
+}
