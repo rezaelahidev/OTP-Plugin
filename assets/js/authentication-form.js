@@ -130,6 +130,13 @@
 					  ( this.model.mode === 'both' &&
 							this.phoneInput.value.trim().length >= 7 );
 			this.passwordField.hidden = ! shouldShow;
+			if ( this.submit && this.model.purpose === 'login' ) {
+				const passwordLogin = this.model.mode === 'password' ||
+					( this.model.mode === 'both' && this.passwordInput && this.passwordInput.value !== '' );
+				this.submit.textContent = passwordLogin
+					? t( 'login', wp.i18n.__( 'ورود', 'melipayamak-otp' ) )
+					: t( 'send_code', wp.i18n.__( 'ارسال کد', 'melipayamak-otp' ) );
+			}
 			if ( this.passwordInput ) {
 				this.passwordInput.required =
 					this.model.purpose === 'registration'
@@ -517,6 +524,7 @@
 
 			if ( this.view.passwordInput ) {
 				this.view.passwordInput.addEventListener( 'input', () => {
+					this.view.showPasswordIfAppropriate();
 					if ( this.model.challengeId ) {
 						this.view.resetForPhoneChange();
 					}
