@@ -7,6 +7,7 @@
 	--mp-otp-radius: 0.75rem;
 	--mp-otp-spacing: 1rem;
 	--mp-otp-font-size: 1rem;
+	--mp-otp-field-bg: #fff;
 	color: var(--mp-otp-text);
 	background: var(--mp-otp-bg, transparent);
 	border-radius: var(--mp-otp-radius);
@@ -90,6 +91,31 @@
 	min-width: 0;
 }
 
+.mp-otp-auth__field--floating-label {
+	--mp-otp-input-height: 2.75rem;
+	position: relative;
+	gap: 0;
+}
+
+.mp-otp-auth__field--floating-label > label {
+	position: absolute;
+	z-index: 1;
+	top: calc(var(--mp-otp-input-height) / 2);
+	inset-inline-start: 0.75rem;
+	max-width: calc(100% - 1.5rem);
+	padding-inline: 0.25rem;
+	background: var(--mp-otp-field-bg);
+	color: var(--mp-otp-muted);
+	font-size: 0.9em;
+	line-height: 1.2;
+	cursor: text;
+	transform: translateY(-50%);
+	transition:
+		top 160ms ease,
+		color 160ms ease,
+		font-size 160ms ease;
+}
+
 .mp-otp-auth__field label {
 	font-weight: 600;
 }
@@ -100,7 +126,7 @@
 	min-height: 2.75rem;
 	border: 1px solid var(--mp-otp-border);
 	border-radius: var(--mp-otp-radius);
-	background: #fff;
+	background: var(--mp-otp-field-bg);
 	color: inherit;
 	font: inherit;
 	padding: 0.55rem 0.75rem;
@@ -290,6 +316,10 @@
 	text-align: center;
 }
 
+.mp-otp-auth__form [data-phone-step].mp-otp-auth__field--floating-label {
+	--mp-otp-input-height: 3.25rem;
+}
+
 .mp-otp-auth__form [data-phone-step] > input {
 	min-height: 3.25rem;
 	font-size: 1.1em;
@@ -298,8 +328,13 @@
 .mp-otp-auth__form [data-phone-step] input[name="phone"] {
 	direction: ltr;
 	font-variant-numeric: tabular-nums;
-	letter-spacing: 0.12em;
-	text-align: center;
+	text-align: right;
+}
+
+.mp-otp-auth__field--floating-label input[type="tel"] {
+	direction: ltr;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
 }
 
 .mp-otp-auth__otp-field {
@@ -396,11 +431,26 @@
 	font-size: 1.02em;
 }
 
+.mp-otp-auth__field--floating-label:has(> input:focus) > label,
+.mp-otp-auth__field--floating-label:has(> input:not(:placeholder-shown)) > label {
+	top: 0;
+	color: var(--mp-otp-accent);
+	font-size: 0.78em;
+}
+
+.mp-otp-auth__field--floating-label:has(> input:focus) > input {
+	border-color: var(--mp-otp-accent);
+}
+
 .mp-otp-auth--template-digikala .mp-otp-auth__field input:not([type="checkbox"]),
 .mp-otp-auth--template-digikala .mp-otp-auth__field select {
 	min-height: 3.2rem;
 	border-color: var(--mp-otp-border);
-	background: #fff;
+	background: var(--mp-otp-field-bg);
+}
+
+.mp-otp-auth--template-digikala .mp-otp-auth__field--floating-label {
+	--mp-otp-input-height: 3.2rem;
 }
 
 /* Snapp-inspired: friendly centered layout with a fresh green palette. */
@@ -432,6 +482,7 @@
 /* Tapsi-inspired: high-contrast night palette with a warm amber accent. */
 .mp-otp-auth--template-tapsi {
 	--mp-otp-radius: 0.8rem;
+	--mp-otp-field-bg: #17202d;
 	--mp-otp-border: #394253;
 	--mp-otp-text: #f4f6fa;
 	--mp-otp-muted: #b6c0ce;
@@ -452,7 +503,7 @@
 
 .mp-otp-auth--template-tapsi .mp-otp-auth__field input:not([type="checkbox"]),
 .mp-otp-auth--template-tapsi .mp-otp-auth__field select {
-	background: #17202d;
+	background: var(--mp-otp-field-bg);
 	border-color: #566276;
 	color: #f4f6fa;
 }
@@ -638,7 +689,6 @@
 	z-index: 0;
 	height: clamp(9rem, 27vw, 12rem);
 	overflow: hidden;
-	border-radius: inherit;
 	pointer-events: none;
 }
 
@@ -662,18 +712,15 @@
 
 .mp-otp-auth--template-occasion {
 	--mp-otp-radius: 1.35rem;
-	--mp-otp-accent: #b42345;
+	--mp-otp-accent: #ed5260;
 	--mp-otp-border: #ead7d2;
 	--mp-otp-text: #38252d;
 	--mp-otp-muted: #765d66;
+	--mp-otp-field-bg: color-mix(in srgb, var(--mp-otp-bg, #fff) 94%, #fff);
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	padding-block-start: clamp(10rem, 29vw, 13rem);
-	background:
-		radial-gradient(ellipse at 92% 8%, rgb(183 35 69 / 9%), transparent 36%),
-		radial-gradient(ellipse at 4% 92%, rgb(217 154 76 / 13%), transparent 34%),
-		var(--mp-otp-bg, #fff8f1);
+	padding-block-start: clamp(10rem, 29vw, 14rem);
 	border: 1px solid var(--mp-otp-border);
 	border-radius: var(--mp-otp-radius);
 	box-shadow: 0 18px 55px rgb(89 36 51 / 10%);
@@ -702,7 +749,7 @@
 .mp-otp-auth--template-occasion
 .mp-otp-auth__field input:not([type="checkbox"]),
 .mp-otp-auth--template-occasion .mp-otp-auth__field select {
-	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 94%, #fff);
+	background: var(--mp-otp-field-bg);
 	border-color: var(--mp-otp-border);
 	transition:
 		border-color 180ms ease,
@@ -732,7 +779,7 @@
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__submit {
-	background: var(--mp-otp-accent);
+	background: #ed5260;
 	box-shadow: 0 7px 16px color-mix(in srgb, var(--mp-otp-accent) 22%, transparent);
 	transition:
 		box-shadow 180ms ease,

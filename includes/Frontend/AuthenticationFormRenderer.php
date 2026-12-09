@@ -394,9 +394,9 @@ final class AuthenticationFormRenderer {
 		ob_start();
 		?>
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
-			<div class="mp-otp-auth__field" data-phone-step>
+			<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step>
 				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'برای ورود / ثبت نام شماره موبایل خود را وارد کنید', 'melipayamak-otp' ); ?></label>
-				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />
+				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required maxlength="32" />
 			</div>
 			<?php if ( $is_registration ) : ?>
 				<?php foreach ( $fields as $field ) : ?>
@@ -404,9 +404,9 @@ final class AuthenticationFormRenderer {
 				<?php endforeach; ?>
 			<?php endif; ?>
 			<?php if ( $show_password ) : ?>
-				<div class="mp-otp-auth__field" data-password-step <?php echo ! $is_registration && 'both' === $mode ? 'hidden' : ''; ?>>
+				<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-password-step <?php echo ! $is_registration && 'both' === $mode ? 'hidden' : ''; ?>>
 					<label for="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'گذرواژه', 'melipayamak-otp' ); ?></label>
-					<input id="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>" name="password" type="password" autocomplete="<?php echo $is_registration ? 'new-password' : 'current-password'; ?>" <?php echo $is_registration ? 'minlength="12"' : ''; ?> maxlength="4096" <?php echo $password_needed ? 'required' : ''; ?> />
+					<input id="<?php echo esc_attr( 'mp-otp-password-' . $purpose . '-' . $instance_id ); ?>" name="password" type="password" autocomplete="<?php echo $is_registration ? 'new-password' : 'current-password'; ?>" placeholder=" " <?php echo $is_registration ? 'minlength="12"' : ''; ?> maxlength="4096" <?php echo $password_needed ? 'required' : ''; ?> />
 					<?php if ( ! $is_registration && 'both' === $mode ) : ?>
 						<p class="mp-otp-auth__hint"><?php esc_html_e( 'برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود.', 'melipayamak-otp' ); ?></p>
 					<?php endif; ?>
@@ -443,13 +443,14 @@ final class AuthenticationFormRenderer {
 	 */
 	private function render_custom_field( array $field, string $instance_id ): string {
 		$key      = (string) $field['key'];
-		$type     = (string) $field['type'];
-		$required = ! empty( $field['required'] );
-		$id       = 'mp-otp-field-' . $key . '-' . $instance_id;
+		$type           = (string) $field['type'];
+		$required       = ! empty( $field['required'] );
+		$id             = 'mp-otp-field-' . $key . '-' . $instance_id;
+		$floating_label = in_array( $type, array( 'text', 'email', 'phone' ), true );
 
 		ob_start();
 		?>
-		<div class="mp-otp-auth__field" data-custom-field="<?php echo esc_attr( $key ); ?>" data-field-type="<?php echo esc_attr( $type ); ?>">
+		<div class="mp-otp-auth__field<?php echo $floating_label ? ' mp-otp-auth__field--floating-label' : ''; ?>" data-custom-field="<?php echo esc_attr( $key ); ?>" data-field-type="<?php echo esc_attr( $type ); ?>">
 			<label for="<?php echo esc_attr( $id ); ?>">
 				<?php echo esc_html( $field['label'] ); ?>
 				<?php if ( $required ) : ?>
@@ -466,7 +467,7 @@ final class AuthenticationFormRenderer {
 			<?php elseif ( 'checkbox' === $type ) : ?>
 				<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" type="checkbox" value="1" <?php echo $required ? 'required' : ''; ?> />
 			<?php else : ?>
-				<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" type="<?php echo 'email' === $type ? 'email' : ( 'phone' === $type ? 'tel' : 'text' ); ?>" <?php echo 'phone' === $type ? 'inputmode="tel"' : ''; ?> maxlength="<?php echo 'email' === $type ? '254' : '500'; ?>" <?php echo $required ? 'required' : ''; ?> />
+				<input id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>" type="<?php echo 'email' === $type ? 'email' : ( 'phone' === $type ? 'tel' : 'text' ); ?>" <?php echo 'phone' === $type ? 'inputmode="tel"' : ''; ?> placeholder=" " maxlength="<?php echo 'email' === $type ? '254' : '500'; ?>" <?php echo $required ? 'required' : ''; ?> />
 			<?php endif; ?>
 		</div>
 		<?php
