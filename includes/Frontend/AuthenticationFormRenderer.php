@@ -316,8 +316,13 @@ final class AuthenticationFormRenderer {
 			'melipayamakOtpAuth',
 			array(
 				'continue'             => __( 'ادامه', 'melipayamak-otp' ),
+				'send_code'            => __( 'ارسال کد', 'melipayamak-otp' ),
+				'login'                => __( 'ورود', 'melipayamak-otp' ),
 				'create_account'       => __( 'ایجاد حساب کاربری', 'melipayamak-otp' ),
-				'verify_code'          => __( 'تأیید رمز یک‌بارمصرف', 'melipayamak-otp' ),
+				'verify_code'          => __( 'تأیید', 'melipayamak-otp' ),
+				'otp_incomplete'       => __( 'لطفاً کد تأیید را کامل وارد کنید.', 'melipayamak-otp' ),
+				'code_expires_in'      => __( 'ثانیه مانده تا پایان اعتبار این کد.', 'melipayamak-otp' ),
+				'code_expired'         => __( 'اعتبار این کد به پایان رسیده است.', 'melipayamak-otp' ),
 				'otp_prompt'           => __( 'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.', 'melipayamak-otp' ),
 				'login_success'        => __( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' ),
 				'registration_success' => __( 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.', 'melipayamak-otp' ),
@@ -378,6 +383,7 @@ final class AuthenticationFormRenderer {
 					<?php endfor; ?>
 				</div>
 				<input type="hidden" name="code" value="" data-otp-code />
+				<p class="mp-otp-auth__expiry" data-auth-expiry aria-live="polite"></p>
 				<p class="mp-otp-auth__sent-to"><?php esc_html_e( 'کد تأیید به شماره', 'melipayamak-otp' ); ?> <bdi data-auth-phone-display></bdi> <?php esc_html_e( 'ارسال شد.', 'melipayamak-otp' ); ?></p>
 				<button type="button" class="mp-otp-auth__change-phone" data-auth-change-phone><?php esc_html_e( 'تغییر شماره', 'melipayamak-otp' ); ?></button>
 			</div>
