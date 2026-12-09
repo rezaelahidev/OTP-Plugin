@@ -26,7 +26,7 @@
 				.replace( /[٠-٩]/g, ( digit ) =>
 					String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) )
 				)
-				.replace( /\\D/g, '' );
+				.replace( /\D/g, '' );
 		}
 
 		get password() {
