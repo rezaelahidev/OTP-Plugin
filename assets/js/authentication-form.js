@@ -196,28 +196,29 @@
 				field
 					.querySelectorAll( 'input, select, textarea' )
 					.forEach( ( input ) => {
-					if ( visible ) {
-						if (
-							! Object.prototype.hasOwnProperty.call(
-								input.dataset,
-								'authWasDisabled'
-							)
+						if ( visible ) {
+							if (
+								! Object.prototype.hasOwnProperty.call(
+									input.dataset,
+									'authWasDisabled'
+								)
 							) {
-							input.dataset.authWasDisabled = input.disabled
-								? 'true'
-								: 'false';
-						}
-						input.disabled = true;
-					} else if (
+								input.dataset.authWasDisabled = input.disabled
+									? 'true'
+									: 'false';
+							}
+							input.disabled = true;
+						} else if (
 							Object.prototype.hasOwnProperty.call(
 								input.dataset,
 								'authWasDisabled'
 							)
 						) {
-						input.disabled = input.dataset.authWasDisabled === 'true';
-						delete input.dataset.authWasDisabled;
-					}
-				} );
+							input.disabled =
+								input.dataset.authWasDisabled === 'true';
+							delete input.dataset.authWasDisabled;
+						}
+					} );
 			} );
 			if ( this.resend ) {
 				this.resend.hidden = ! visible;
