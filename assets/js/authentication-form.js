@@ -349,6 +349,9 @@
 
 		resetForPhoneChange() {
 			this.model.challengeId = '';
+			if ( this.passwordInput ) {
+				this.passwordInput.value = '';
+			}
 			window.clearInterval( this.expiryTimer );
 			window.clearInterval( this.resendTimer );
 			this.expiryTimer = null;
