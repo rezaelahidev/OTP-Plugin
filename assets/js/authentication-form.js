@@ -152,7 +152,13 @@
 				}
 			}
 			this.phoneStep.forEach( ( field ) => {
-				field.hidden = visible;
+				if ( visible ) {
+					field.dataset.authWasHidden = field.hidden ? 'true' : 'false';
+					field.hidden = true;
+				} else {
+					field.hidden = field.dataset.authWasHidden === 'true';
+					delete field.dataset.authWasHidden;
+				}
 				field.querySelectorAll( 'input, select, textarea' ).forEach( ( input ) => {
 					if ( visible ) {
 						input.disabled = input.dataset.authWasDisabled === 'true';
@@ -310,6 +316,7 @@
 			this.showOtpStep( false );
 			this.showMessage( '', false, false );
 			this.clearErrors();
+			this.showPasswordIfAppropriate();
 		}
 	}
 
