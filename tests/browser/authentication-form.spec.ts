@@ -118,11 +118,12 @@ async function loadAuthenticationPage(
 }
 
 
-test( 'right-aligns phone numbers with stable LTR digit direction in every template', async ( { page } ) => {
+test( 'centers phone numbers with letter spacing and stable LTR digit direction in every template', async ( { page } ) => {
 	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
 		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
 		const phone = page.getByLabel( 'شماره تلفن همراه' );
-		await expect( phone ).toHaveCSS( 'text-align', 'right' );
+		await expect( phone ).toHaveCSS( 'text-align', 'center' );
+		await expect( phone ).toHaveCSS( 'letter-spacing', '1.92px' );
 		await expect( phone ).toHaveCSS( 'direction', 'ltr' );
 	}
 } );
@@ -189,7 +190,7 @@ test( 'automatically requests an OTP at eleven Persian or Latin phone digits', a
 	await loadAuthenticationPage( page, createMarkup() );
 	const phone = page.getByLabel( 'شماره تلفن همراه' );
 	await phone.fill( '۰۹۱۲۳۴۵۶۷۸۹' );
-	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+	await expect( page.locator( '[data-auth-panel="registration"] [data-otp-step]' ) ).toBeVisible();
 	await expect.poll( () => requestCount ).toBe( 1 );
 	expect( requestPayload ).toEqual( {
 		phone: '۰۹۱۲۳۴۵۶۷۸۹',
