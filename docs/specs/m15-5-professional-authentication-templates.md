@@ -60,6 +60,18 @@ Every documented presentation customization must work with `template=occasion` t
 
 Preserve explicit instance override > site-wide setting > template/plugin default precedence, all documented inheritance sentinels and Gutenberg reset behavior, and independent styling across multiple instances. Verify editor/server-side preview and actual frontend rendering. Occasion must not ignore, overwrite, or visually bypass a supported customization. Do not allow embed attributes to change authentication/security policy.
 
+### 3.2.4 Shared phone-entry and OTP-verification UX across all templates
+
+The phone-entry and OTP-verification screenshots supplied by the user on 2026-12-09 are the shared UX/behavior reference. This requirement applies to all five templates: Basic, Digikala, Snapp, Tapsi, and Occasion/Yalda. Template styling may differ, but form hierarchy, state transitions, and interaction behavior must remain consistent through the shared renderer/controller.
+
+**Phone-entry state:** display a clear Persian login/register heading and mobile-number instruction; a prominent full-width phone input with visible focus treatment; a full-width primary send-code action; and readable terms/acceptance text below the action.
+
+**OTP-verification state:** display a clear verification instruction and code-sent feedback; accessible individually focusable digit cells; the destination phone number and a change-number action; a visible countdown and correct resend/expiry affordances; and a prominent full-width confirmation action with disabled/loading/success/error feedback. OTP cell count, expiry, and resend timing must be derived from the actual configured challenge/provider runtime—not hard-coded to screenshot values.
+
+**OTP interaction requirements:** support complete-code paste, numeric entry, predictable keyboard navigation/backspace, focus management, and screen-reader labels/status announcements. RTL visual order must not reverse the logical code value sent to verification. Changing the number returns to the phone-entry state using the existing flow and must not accidentally reuse an invalid challenge.
+
+**Cross-template invariants:** all five templates use the same authentication state machine/controller and shared semantic hooks/components. No template may omit or change phone/OTP behavior, terms, resend, expiry, validation, or status feedback. Preserve all existing OTP/password modes, registration policy, provider behavior, server-side validation, and challenge contracts. Add consistent, non-blocking transitions and respect reduced motion, keyboard-only interaction, assistive technology, responsive layouts, Persian localization, and RTL/LTR.
+
 ### 3.3 Branding
 
 - Replace the fallback `.mp-otp-auth__brand-mark` text treatment with the bundled `assets/img/logo.svg` image.
@@ -138,6 +150,7 @@ No changes are permitted in `rezaelahidev/melipayamak-agents` or `rezaelahidev/m
 | FR-006 | Occasion has recognizable Shab-e Yalda motifs and remains accessible/responsive/reduced-motion safe. | Yalda browser assertions, RTL/LTR and responsive checks |
 | FR-007 | Every documented presentation customization works for Occasion through both block and shortcode, including inheritance and explicit overrides. | PHPUnit shortcode/rendering matrix; block metadata/attribute and Playwright editor-preview/frontend matrix; multi-instance regression |
 | FR-008 | Digikala receives scoped UX improvements inspired by the supplied live reference without copying its proprietary implementation. | Digikala browser snapshots/interactions, responsive checks, and CSS isolation regression |
+| FR-009 | Phone-entry and OTP-verification UX/behavior is consistent across all five templates, using shared state/controller behavior. | Cross-template Playwright matrix for phone entry, OTP entry/paste/navigation, change-number, countdown/resend, submit/loading/error/success, RTL/LTR, and reduced motion |
 
 ## 7. Non-goals
 
@@ -169,6 +182,8 @@ Repository policy in `docs/specs/admin-settings-panel.md` says not to run tests 
 - [x] Expanded issue #55 and PR #77 with user-approved Shab-e Yalda visual direction, complete Occasion customization parity, and Digikala UX-reference requirements.
 - [x] Updated `authentication-embeds.md` so the documented shortcode template allowlist includes `occasion`, with a complete shortcode example.
 - [ ] Verify every supported block/shortcode customization against Occasion and add missing regression coverage.
+- [x] Added screenshot-driven shared phone-entry and OTP-verification UX requirements for all five templates.
+- [ ] Verify the shared phone/OTP interaction matrix across all five templates in CI.
 - [ ] Inspect the supplied Digikala live reference in a browser and record observed UX findings before implementing reference-inspired changes.
 
 ## 9. Delivery and approval gates
