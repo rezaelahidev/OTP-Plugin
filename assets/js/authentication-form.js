@@ -79,9 +79,17 @@
 			this.phoneInput = form.querySelector( '[name="phone"]' );
 			this.codeStep = form.querySelector( '[data-otp-step]' );
 			this.codeInput = form.querySelector( '[name="code"]' );
-			this.otpDigits = Array.from( form.querySelectorAll( '[data-otp-digit]' ) );
-			this.phoneStep = Array.from( form.querySelectorAll( '[data-phone-step], [data-password-step], [data-custom-field]' ) );
-			this.phoneDisplay = form.querySelector( '[data-auth-phone-display]' );
+			this.otpDigits = Array.from(
+				form.querySelectorAll( '[data-otp-digit]' )
+			);
+			this.phoneStep = Array.from(
+				form.querySelectorAll(
+					'[data-phone-step], [data-password-step], [data-custom-field]'
+				)
+			);
+			this.phoneDisplay = form.querySelector(
+				'[data-auth-phone-display]'
+			);
 			this.changePhone = form.querySelector( '[data-auth-change-phone]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
 			this.resendTimer = null;
@@ -133,8 +141,11 @@
 							this.phoneInput.value.trim().length >= 7 );
 			this.passwordField.hidden = ! shouldShow;
 			if ( this.submit && this.model.purpose === 'login' ) {
-				const passwordLogin = this.model.mode === 'password' ||
-					( this.model.mode === 'both' && this.passwordInput && this.passwordInput.value !== '' );
+				const passwordLogin =
+					this.model.mode === 'password' ||
+					( this.model.mode === 'both' &&
+						this.passwordInput &&
+						this.passwordInput.value !== '' );
 				this.submit.textContent = passwordLogin
 					? wp.i18n.__( 'ورود', 'melipayamak-otp' )
 					: wp.i18n.__( 'ارسال کد', 'melipayamak-otp' );
@@ -162,21 +173,47 @@
 			}
 			this.phoneStep.forEach( ( field ) => {
 				if ( visible ) {
-					if ( ! Object.prototype.hasOwnProperty.call( field.dataset, 'authWasHidden' ) ) {
-						field.dataset.authWasHidden = field.hidden ? 'true' : 'false';
+					if (
+						! Object.prototype.hasOwnProperty.call(
+							field.dataset,
+							'authWasHidden'
+						)
+					) {
+						field.dataset.authWasHidden = field.hidden
+							? 'true'
+							: 'false';
 					}
 					field.hidden = true;
-				} else if ( Object.prototype.hasOwnProperty.call( field.dataset, 'authWasHidden' ) ) {
+				} else if (
+					Object.prototype.hasOwnProperty.call(
+						field.dataset,
+						'authWasHidden'
+					)
+				) {
 					field.hidden = field.dataset.authWasHidden === 'true';
 					delete field.dataset.authWasHidden;
 				}
-				field.querySelectorAll( 'input, select, textarea' ).forEach( ( input ) => {
+				field
+					.querySelectorAll( 'input, select, textarea' )
+					.forEach( ( input ) => {
 					if ( visible ) {
-						if ( ! Object.prototype.hasOwnProperty.call( input.dataset, 'authWasDisabled' ) ) {
-							input.dataset.authWasDisabled = input.disabled ? 'true' : 'false';
+						if (
+							! Object.prototype.hasOwnProperty.call(
+								input.dataset,
+								'authWasDisabled'
+							)
+							) {
+							input.dataset.authWasDisabled = input.disabled
+								? 'true'
+								: 'false';
 						}
 						input.disabled = true;
-					} else if ( Object.prototype.hasOwnProperty.call( input.dataset, 'authWasDisabled' ) ) {
+					} else if (
+							Object.prototype.hasOwnProperty.call(
+								input.dataset,
+								'authWasDisabled'
+							)
+						) {
 						input.disabled = input.dataset.authWasDisabled === 'true';
 						delete input.dataset.authWasDisabled;
 					}
@@ -212,7 +249,9 @@
 		}
 
 		syncOtpCode() {
-			const code = this.otpDigits.map( ( digit ) => digit.value ).join( '' );
+			const code = this.otpDigits
+				.map( ( digit ) => digit.value )
+				.join( '' );
 			if ( this.codeInput ) {
 				this.codeInput.value = code;
 			}
@@ -221,15 +260,22 @@
 
 		distributeOtpCode( value ) {
 			const digits = String( value || '' )
-				.replace( /[۰-۹]/g, ( digit ) => String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( digit ) ) )
-				.replace( /[٠-٩]/g, ( digit ) => String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) ) )
+				.replace( /[۰-۹]/g, ( digit ) =>
+					String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( digit ) )
+				)
+				.replace( /[٠-٩]/g, ( digit ) =>
+					String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) )
+				)
 				.replace( /\D/g, '' )
 				.slice( 0, this.otpDigits.length );
 			this.otpDigits.forEach( ( input, index ) => {
 				input.value = digits[ index ] || '';
 			} );
 			this.syncOtpCode();
-			if ( digits.length === this.otpDigits.length && this.otpDigits.length ) {
+			if (
+				digits.length === this.otpDigits.length &&
+				this.otpDigits.length
+			) {
 				this.otpDigits[ this.otpDigits.length - 1 ].focus();
 			}
 		}
@@ -247,13 +293,25 @@
 			}
 			window.clearInterval( this.expiryTimer );
 			let remaining = Math.max( 0, Number( seconds ) || 0 );
-			const secondsLabel = wp.i18n.__( 'ثانیه مانده تا پایان اعتبار این کد.', 'melipayamak-otp' );
-			const expiredLabel = wp.i18n.__( 'اعتبار این کد به پایان رسیده است.', 'melipayamak-otp' );
+			const secondsLabel = wp.i18n.__(
+				'ثانیه مانده تا پایان اعتبار این کد.',
+				'melipayamak-otp'
+			);
+			const expiredLabel = wp.i18n.__(
+				'اعتبار این کد به پایان رسیده است.',
+				'melipayamak-otp'
+			);
 			const update = () => {
-				this.expiryMessage.setAttribute( 'aria-live', remaining > 0 ? 'off' : 'polite' );
-				this.expiryMessage.textContent = remaining > 0
-					? this.formatCountdownNumber( remaining ) + ' ' + secondsLabel
-					: expiredLabel;
+				this.expiryMessage.setAttribute(
+					'aria-live',
+					remaining > 0 ? 'off' : 'polite'
+				);
+				this.expiryMessage.textContent =
+					remaining > 0
+						? this.formatCountdownNumber( remaining ) +
+						  ' ' +
+						  secondsLabel
+						: expiredLabel;
 				if ( remaining <= 0 ) {
 					window.clearInterval( this.expiryTimer );
 					this.expiryTimer = null;
@@ -356,7 +414,9 @@
 			window.clearInterval( this.resendTimer );
 			this.expiryTimer = null;
 			this.resendTimer = null;
-			if ( this.expiryMessage ) this.expiryMessage.textContent = '';
+			if ( this.expiryMessage ) {
+				this.expiryMessage.textContent = '';
+			}
 			this.showOtpStep( false );
 			this.showMessage( '', false, false );
 			this.clearErrors();
@@ -512,10 +572,28 @@
 			this.form.addEventListener( 'submit', async ( event ) => {
 				event.preventDefault();
 				this.view.clearErrors();
-				if ( this.model.challengeId && this.view.otpDigits.length && this.view.syncOtpCode().length !== this.view.otpDigits.length ) {
-					this.view.showMessage( t( 'otp_incomplete', wp.i18n.__( 'لطفاً کد تأیید را کامل وارد کنید.', 'melipayamak-otp' ) ), true );
-					const firstEmpty = this.view.otpDigits.find( ( digit ) => ! digit.value );
-					if ( firstEmpty ) firstEmpty.focus();
+				if (
+					this.model.challengeId &&
+					this.view.otpDigits.length &&
+					this.view.syncOtpCode().length !==
+						this.view.otpDigits.length
+				) {
+					this.view.showMessage(
+						t(
+							'otp_incomplete',
+							wp.i18n.__(
+								'لطفاً کد تأیید را کامل وارد کنید.',
+								'melipayamak-otp'
+							)
+						),
+						true
+					);
+					const firstEmpty = this.view.otpDigits.find(
+						( digit ) => ! digit.value
+					);
+					if ( firstEmpty ) {
+						firstEmpty.focus();
+					}
 					return;
 				}
 				if ( ! this.form.checkValidity() ) {
@@ -609,21 +687,33 @@
 					}
 				} );
 				digit.addEventListener( 'keydown', ( event ) => {
-					if ( event.key === 'Backspace' && ! digit.value && this.view.otpDigits[ index - 1 ] ) {
+					if (
+						event.key === 'Backspace' &&
+						! digit.value &&
+						this.view.otpDigits[ index - 1 ]
+					) {
 						event.preventDefault();
 						this.view.otpDigits[ index - 1 ].value = '';
 						this.view.syncOtpCode();
 						this.view.otpDigits[ index - 1 ].focus();
-					} else if ( event.key === 'ArrowLeft' && this.view.otpDigits[ index - 1 ] ) {
+					} else if (
+						event.key === 'ArrowLeft' &&
+						this.view.otpDigits[ index - 1 ]
+					) {
 						event.preventDefault();
 						this.view.otpDigits[ index - 1 ].focus();
-					} else if ( event.key === 'ArrowRight' && this.view.otpDigits[ index + 1 ] ) {
+					} else if (
+						event.key === 'ArrowRight' &&
+						this.view.otpDigits[ index + 1 ]
+					) {
 						event.preventDefault();
 						this.view.otpDigits[ index + 1 ].focus();
 					}
 				} );
 				digit.addEventListener( 'paste', ( event ) => {
-					const pasted = event.clipboardData && event.clipboardData.getData( 'text' );
+					const pasted =
+						event.clipboardData &&
+						event.clipboardData.getData( 'text' );
 					if ( pasted ) {
 						event.preventDefault();
 						this.view.distributeOtpCode( pasted );
