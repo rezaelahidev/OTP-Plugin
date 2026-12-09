@@ -66,16 +66,18 @@ function createMarkup(
 		customFields?: boolean;
 		mode?: 'otp' | 'password' | 'both';
 		dir?: 'ltr' | 'rtl';
+		template?: 'basic' | 'digikala' | 'snapp' | 'tapsi' | 'occasion';
 	} = {}
 ): string {
 	const customFields = Boolean( options.customFields );
 	const mode = options.mode || 'otp';
 	const dir = options.dir || 'ltr';
+	const template = options.template || 'basic';
 	const tabs = customFields
 		? '<div role="tablist"><button type="button" role="tab" data-auth-tab data-auth-purpose="login" aria-selected="true">ورود</button><button type="button" role="tab" data-auth-tab data-auth-purpose="registration" aria-selected="false">ایجاد حساب کاربری</button></div>'
 		: '';
 	return (
-		'<div id="otp-auth" class="mp-otp-auth" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
+		'<div id="otp-auth" class="mp-otp-auth mp-otp-auth--template-' + template + '" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
 		tabs +
 		renderForm( 'login', mode, customFields ) +
 		( customFields
@@ -141,6 +143,34 @@ test( 'requests an OTP and reveals the verification step', async ( {
 		phone: '09123456789',
 		purpose: 'login',
 	} );
+} );
+
+test( 'shares the phone and otp interaction flow across every template', async ( { page } ) => {
+	let requestCount = 0;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requestCount += 1;
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'template-challenge-' + requestCount,
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} );
+	} );
+
+	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
+		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
+		await expect( page.locator( '.mp-otp-auth' ) ).toHaveClass( new RegExp( 'mp-otp-auth--template-' + template ) );
+		await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+		await page.getByRole( 'button', { name: 'ارسال کد' } ).click();
+		await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+		await expect( page.locator( '[data-otp-digit]' ) ).toHaveCount( 6 );
+		await expect( page.locator( '[data-auth-change-phone]' ) ).toBeVisible();
+		await expect( page.locator( '[data-auth-expiry]' ) ).toContainText( '300' );
+	}
 } );
 
 test( 'supports full-code paste and changing the destination phone number', async ( { page } ) => {
