@@ -572,9 +572,9 @@
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__panel {
-	border: 1px solid rgb(234 215 210 / 82%);
+	border: 1px solid color-mix(in srgb, var(--mp-otp-border) 82%, transparent);
 	border-radius: calc(var(--mp-otp-radius) - 0.25rem);
-	background: rgb(255 255 255 / 88%);
+	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 88%, transparent);
 	box-shadow: 0 12px 32px rgb(89 36 51 / 7%);
 	padding: clamp(1rem, 3vw, 1.6rem);
 	backdrop-filter: blur(8px);
@@ -583,8 +583,8 @@
 .mp-otp-auth--template-occasion
 	.mp-otp-auth__field input:not([type="checkbox"]),
 .mp-otp-auth--template-occasion .mp-otp-auth__field select {
-	background: #fffdfb;
-	border-color: #e6d3d0;
+	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 94%, white);
+	border-color: var(--mp-otp-border);
 	transition:
 		border-color 180ms ease,
 		box-shadow 180ms ease,
@@ -594,12 +594,12 @@
 .mp-otp-auth--template-occasion .mp-otp-auth__field input:focus,
 .mp-otp-auth--template-occasion .mp-otp-auth__field select:focus {
 	background: #fff;
-	box-shadow: 0 0 0 3px rgb(180 35 69 / 12%);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--mp-otp-accent) 16%, transparent);
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__tab {
-	border-color: #e6d3d0;
-	background: rgb(255 255 255 / 66%);
+	border-color: var(--mp-otp-border);
+	background: color-mix(in srgb, var(--mp-otp-bg, #fff) 66%, transparent);
 	transition:
 		color 180ms ease,
 		background-color 180ms ease,
@@ -608,13 +608,13 @@
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__tab[aria-selected="true"] {
-	background: #fff;
-	box-shadow: 0 4px 14px rgb(89 36 51 / 8%);
+	background: var(--mp-otp-bg, #fff);
+	box-shadow: 0 4px 14px color-mix(in srgb, var(--mp-otp-text) 8%, transparent);
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__submit {
-	background: linear-gradient(110deg, #a91f42, #c83d54);
-	box-shadow: 0 7px 16px rgb(180 35 69 / 18%);
+	background: var(--mp-otp-accent);
+	box-shadow: 0 7px 16px color-mix(in srgb, var(--mp-otp-accent) 22%, transparent);
 	transition:
 		box-shadow 180ms ease,
 		filter 180ms ease,
@@ -642,7 +642,7 @@
 
 .mp-otp-auth--template-occasion .mp-otp-auth__submit:hover:not(:disabled) {
 	filter: brightness(1.04);
-	box-shadow: 0 9px 20px rgb(180 35 69 / 23%);
+	box-shadow: 0 9px 20px color-mix(in srgb, var(--mp-otp-accent) 28%, transparent);
 	transform: translateY(-1px);
 }
 
