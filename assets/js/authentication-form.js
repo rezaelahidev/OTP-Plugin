@@ -172,12 +172,12 @@
 			if ( this.submit ) {
 				let submitText = t(
 					'continue',
-					wp.i18n.__( 'ادامه', 'melipayamak-otp' )
+					wp.i18n.__( 'ارسال کد', 'melipayamak-otp' )
 				);
 				if ( visible ) {
 					submitText = t(
 						'verify_code',
-						wp.i18n.__( 'تأیید رمز یک‌بارمصرف', 'melipayamak-otp' )
+						wp.i18n.__( 'تأیید', 'melipayamak-otp' )
 					);
 				} else if ( this.model.purpose === 'registration' ) {
 					submitText = t(
