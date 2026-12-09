@@ -779,7 +779,7 @@
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__submit {
-	background: #ed5260;
+	background: var(--mp-otp-accent);
 	box-shadow: 0 7px 16px color-mix(in srgb, var(--mp-otp-accent) 22%, transparent);
 	transition:
 		box-shadow 180ms ease,
