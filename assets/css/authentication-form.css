@@ -325,16 +325,12 @@
 	font-size: 1.1em;
 }
 
-.mp-otp-auth__form [data-phone-step] input[name="phone"] {
+.mp-otp-auth .mp-otp-auth__form [data-phone-step] input[name="phone"],
+.mp-otp-auth .mp-otp-auth__field--floating-label input[type="tel"] {
 	direction: ltr;
 	font-variant-numeric: tabular-nums;
-	text-align: right;
-}
-
-.mp-otp-auth__field--floating-label input[type="tel"] {
-	direction: ltr;
-	font-variant-numeric: tabular-nums;
-	text-align: right;
+	letter-spacing: 0.12em;
+	text-align: center;
 }
 
 .mp-otp-auth__otp-field {
@@ -431,14 +427,15 @@
 	font-size: 1.02em;
 }
 
-.mp-otp-auth__field--floating-label:has(> input:focus) > label,
-.mp-otp-auth__field--floating-label:has(> input:not(:placeholder-shown)) > label {
+.mp-otp-auth__field--floating-label:focus-within > label,
+.mp-otp-auth__field--floating-label:has(> input:not(:placeholder-shown)) > label,
+.mp-otp-auth__field--floating-label:has(> input:valid) > label {
 	top: 0;
 	color: var(--mp-otp-accent);
 	font-size: 0.78em;
 }
 
-.mp-otp-auth__field--floating-label:has(> input:focus) > input {
+.mp-otp-auth__field--floating-label:focus-within > input {
 	border-color: var(--mp-otp-accent);
 }
 
@@ -746,8 +743,7 @@
 	backdrop-filter: blur(8px);
 }
 
-.mp-otp-auth--template-occasion
-.mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth--template-occasion .mp-otp-auth__field input:not([type="checkbox"]),
 .mp-otp-auth--template-occasion .mp-otp-auth__field select {
 	background: var(--mp-otp-field-bg);
 	border-color: var(--mp-otp-border);
