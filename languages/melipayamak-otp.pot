@@ -1973,6 +1973,7 @@ msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. ل�
 msgstr ""
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Logo alignment"
 msgstr ""
@@ -1988,31 +1989,37 @@ msgid "Leave empty to use the WordPress site title. A block or shortcode can ove
 msgstr ""
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Site-name position"
 msgstr ""
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Before logo"
 msgstr ""
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "After logo"
 msgstr ""
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Above logo"
 msgstr ""
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Below logo"
 msgstr ""
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Terms and conditions page"
 msgstr ""
