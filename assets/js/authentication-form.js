@@ -475,8 +475,12 @@
 				);
 			}
 			if ( ! response.ok ) {
+				const requestError = t(
+					'request_error',
+					wp.i18n.__( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' )
+				);
 				const messages = {
-					otp_rate_limited: t( 'otp_rate_limited', '' ),
+					otp_rate_limited: t( 'otp_rate_limited', requestError ),
 					otp_challenge_unavailable: t(
 						'otp_challenge_unavailable',
 						''
@@ -509,11 +513,16 @@
 						'registration_field_invalid',
 						''
 					),
-					authentication_failed: t( 'authentication_failed', '' ),
+					authentication_failed: t( 'authentication_failed', requestError ),
 				};
 				let message = messages[ result.code ] || '';
-				if ( ! message && response.status === 429 ) {
-					message = t( 'otp_rate_limited', t( 'request_error', '' ) );
+				if ( ! message && response.status === 410 ) {
+					message = t(
+						'code_expired',
+						wp.i18n.__( 'اعتبار این کد به پایان رسیده است.', 'melipayamak-otp' )
+					);
+				} else if ( ! message && response.status === 429 ) {
+					message = t( 'otp_rate_limited', requestError );
 				} else if ( ! message && response.status >= 500 ) {
 					message = t(
 						'authentication_service_unavailable',
@@ -527,7 +536,7 @@
 				} else if ( ! message ) {
 					message = t(
 						'authentication_failed',
-						t( 'request_error', '' )
+						requestError
 					);
 				}
 				const failure = new Error( message );
