@@ -348,9 +348,7 @@ export function LogsPanel() {
 												'melipayamak-otp'
 											) }
 										>
-											{ formatLogDate(
-												record.created_at
-											) }
+											{ formatLogDate( record.created_at, bootstrap?.timezone ?? 'UTC', bootstrap?.locale ) }
 										</td>
 										<td
 											data-label={ __(
@@ -613,7 +611,7 @@ export function LogsPanel() {
 						<dt>{ __( 'Record ID', 'melipayamak-otp' ) }</dt>
 						<dd>{ String( selectedRecord.id ) }</dd>
 						<dt>{ __( 'Date and time', 'melipayamak-otp' ) }</dt>
-						<dd>{ formatLogDate( selectedRecord.created_at ) }</dd>
+						<dd>{ formatLogDate( selectedRecord.created_at, bootstrap?.timezone ?? 'UTC', bootstrap?.locale ) }</dd>
 						<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt>
 						<dd>{ getSeverityLabel( selectedRecord.severity ) }</dd>
 						<dt>{ __( 'Category', 'melipayamak-otp' ) }</dt>
