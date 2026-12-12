@@ -14,6 +14,8 @@ import {
 import {
 	formatJalaliDate,
 	getJalaliCalendarMonth,
+	getJalaliCalendarNavigation,
+	getJalaliCalendarMonthStart,
 	getJalaliWeekdayLabels,
 	shiftJalaliCalendarMonth,
 } from '../src/admin/components/jalaliCalendar';
@@ -78,6 +80,12 @@ describe( 'operational logs viewer helpers', () => {
 			expect(
 				shiftJalaliCalendarMonth( '2026-03-21', -1 )
 			).toBe( '2026-02-20' );
+			const navigation = getJalaliCalendarNavigation( '2026-03-21' );
+			expect( navigation.year ).toBe( 1405 );
+			expect( navigation.month ).toBe( 1 );
+			expect( navigation.months ).toHaveLength( 12 );
+			expect( navigation.years ).toContain( 1405 );
+			expect( getJalaliCalendarMonthStart( 1405, 7 ) ).toBe( '2026-09-23' );
 		}
 	);
 
