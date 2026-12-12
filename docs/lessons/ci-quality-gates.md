@@ -77,3 +77,9 @@ For each task, add a short PR comment with:
 
 - When browser fixtures contain both login and registration panels, scope repeated labels/controls to the intended panel to avoid Playwright strict-mode failures.
 - If a presentation rule must override theme input styles, use a sufficiently specific descendant selector that matches both direct and wrapped field markup, while keeping the per-instance CSS variable as the source of truth.
+
+### Authentication input borders: test the exact winning cascade
+
+- When a browser regression reports the user-agent gray input border (`rgb(163, 166, 169)`) instead of a per-instance CSS custom property, do not assume the variable is missing: inspect the computed border and ensure the plugin rule wins against theme/global input styles.
+- Keep the override scoped to `.mp-otp-auth` and derive its value from `--mp-otp-border`; a high-specificity, scoped rule with an explicit border declaration protects all templates and shortcode/block instances without hard-coding one customer's color.
+- Re-run the complete frontend browser suite after changing the cascade. A green PHPUnit/E2E integration job does not replace the standalone authentication browser regression suite.
