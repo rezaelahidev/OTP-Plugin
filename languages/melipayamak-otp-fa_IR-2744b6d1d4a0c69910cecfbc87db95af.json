@@ -168,6 +168,27 @@
       ],
       "Leave empty to inherit the site-wide name.": [
         "برای استفاده از نام پیش‌فرض سایت خالی بگذارید."
+      ],
+      "Logo alignment": [
+        "تراز لوگو"
+      ],
+      "Site-name position": [
+        "موقعیت نام سایت"
+      ],
+      "Before logo": [
+        "قبل از لوگو"
+      ],
+      "After logo": [
+        "بعد از لوگو"
+      ],
+      "Above logo": [
+        "بالای لوگو"
+      ],
+      "Below logo": [
+        "پایین لوگو"
+      ],
+      "Terms and conditions page": [
+        "صفحه قوانین و مقررات"
       ]
     }
   }
