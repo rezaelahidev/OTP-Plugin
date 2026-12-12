@@ -60,7 +60,7 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Severity select: All, Info, Warning, Error.
    - Category select: All plus categories from the fixed taxonomy.
    - Event select: All plus the fixed event identifiers, grouped or labelled by category where useful.
-   - Date range: use an actual calendar picker for each field. Read the WordPress **site locale** (`get_locale()`) separately from the current administrator's user locale: `fa_*` site locales display a Jalali/Solar Hijri calendar with Persian month/day navigation; other locales display a Gregorian calendar picker. Both selections are normalized to Gregorian ISO `YYYY-MM-DD` before sending them to the backend; the REST contract, UTC filtering, and 31-day range validation remain unchanged. The current administrator's user locale continues to control timestamp presentation.
+   - Date range: use an actual calendar picker for each field. Read the WordPress **site locale** (`get_locale()`) separately from the current administrator's user locale: `fa_*` site locales display a Jalali/Solar Hijri calendar with Persian month/day navigation, direct month and year selectors, and previous/next month controls; other locales display a Gregorian calendar picker. The Jalali year selector exposes a navigable 21-year window centered on the currently displayed year, while the month selector exposes all twelve Persian month names. Both selections are normalized to Gregorian ISO `YYYY-MM-DD` before sending them to the backend; the REST contract, UTC filtering, and 31-day range validation remain unchanged. The current administrator's user locale continues to control timestamp presentation.
    - Apply and Reset filters actions.
    - No keyword input.
 
@@ -178,3 +178,10 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 - The browser's native `input[type=date]` is not a reliable Jalali-calendar control across browsers/locales. Use an explicitly labelled text input for Jalali `YYYY/MM/DD` entry, accept Persian, Arabic-Indic and Latin numerals, validate the date against the Persian calendar, then convert it to Gregorian ISO before building the REST query. Use a text input mode so mobile keyboards retain the `/` separator. Do not change backend date parsing or UTC storage.
 - Use `Intl.DateTimeFormat` with the Persian calendar for conversion rather than adding an unmaintained date-picker dependency. Validate by round-tripping the calculated Gregorian date back to the requested Jalali year/month/day; this rejects invalid month lengths and leap-day values.
 - Keep the detail dialog's definition list semantic, but group each `dt`/`dd` pair in a card-like wrapper. Use a responsive two-column grid, full-width rows for long event/reason values, logical text alignment, and a single-column mobile layout. Keep numeric identifiers LTR and tabular for readability in RTL.
+
+
+### M17.3 follow-up — direct Jalali month/year navigation
+- A calendar that only exposes previous/next arrows is inefficient for selecting dates outside the immediately adjacent months. Provide independent, accessible month and year selectors in the Jalali calendar header while retaining arrow navigation for one-month movement.
+- Derive selector values and month labels from the same ICU-backed Persian calendar helpers used to build the day grid. Changing either selector must preserve the other selected dimension and rebuild the grid from the first Gregorian day of the selected Jalali month.
+- Keep the year selector to a bounded 21-year window centered on the currently displayed Jalali year; this avoids an unwieldy native select while allowing practical historical/future navigation. Keep the Gregorian ISO value boundary unchanged.
+- Cover the month/year option data, year-boundary conversion, and both selector interactions in unit and Playwright tests. Assert the resulting ISO date sent to the REST API, not only the visible Jalali label.
