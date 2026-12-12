@@ -1878,6 +1878,7 @@ msgid "تغییر شماره"
 msgstr "تغییر شماره"
 
 
+#: assets/js/authentication-form.js
 #: includes/Frontend/AuthenticationFormRenderer.php
 msgid "ارسال کد"
 msgstr "ارسال کد"
