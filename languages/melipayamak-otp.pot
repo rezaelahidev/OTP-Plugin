@@ -2216,3 +2216,20 @@ msgstr ""
 #: build/index.js:1
 msgid "Enter valid Jalali dates in YYYY/MM/DD format for both fields."
 msgstr ""
+
+
+#: src/admin/components/LogsPanel.tsx
+msgid "From date (Gregorian)"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "To date (Gregorian)"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Previous month"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Next month"
+msgstr ""
