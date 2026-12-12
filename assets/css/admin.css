@@ -1373,6 +1373,29 @@
 	unicode-bidi: plaintext;
 }
 
+.components-modal__content .otp-app__log-severity {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	border: 1px solid currentcolor;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.components-modal__content .otp-app__log-severity--info {
+	color: #2563eb;
+}
+
+.components-modal__content .otp-app__log-severity--warning {
+	color: #a16207;
+}
+
+.components-modal__content .otp-app__log-severity--error {
+	color: #b91c1c;
+}
+
 #otp-plugin-admin-app .otp-app__logs-dialog-actions {
 	justify-content: flex-end;
 	margin-top: 20px;
