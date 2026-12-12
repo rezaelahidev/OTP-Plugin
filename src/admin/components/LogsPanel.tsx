@@ -576,7 +576,8 @@ export function LogsPanel() {
 					<input
 						dir="ltr"
 						id="otp-logs-filter-date-from"
-						inputMode="numeric"
+						type="text"
+						inputMode="text"
 						placeholder="۱۴۰۵/۰۱/۰۱"
 						autoComplete="off"
 						value={ dateInputs.date_from }
@@ -593,7 +594,8 @@ export function LogsPanel() {
 					<input
 						dir="ltr"
 						id="otp-logs-filter-date-to"
-						inputMode="numeric"
+						type="text"
+						inputMode="text"
 						placeholder="۱۴۰۵/۰۱/۳۱"
 						autoComplete="off"
 						value={ dateInputs.date_to }
