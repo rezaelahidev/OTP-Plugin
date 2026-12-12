@@ -155,11 +155,11 @@ export function JalaliDatePicker( {
 					style={
 						calendarPosition
 							? {
-								top: calendarPosition.top,
-								left: calendarPosition.left,
-								width: calendarPosition.width,
-							}
-							  : undefined
+									top: calendarPosition.top,
+									left: calendarPosition.left,
+									width: calendarPosition.width,
+							  }
+							: undefined
 					}
 				>
 					<div className="otp-app__jalali-calendar-header">
