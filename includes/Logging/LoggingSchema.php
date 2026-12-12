@@ -135,15 +135,14 @@ final class LoggingSchema {
 	public function deactivate(): void {
 		if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
 			wp_clear_scheduled_hook( self::CLEANUP_HOOK );
+			wp_clear_scheduled_hook( self::CLEANUP_CONTINUE_HOOK );
 		}
 	}
 
-	/** Checks whether any operational history remains. */
 	/** Checks whether any operational history remains in the current site table. */
 	private function has_records(): bool {
 		global $wpdb;
 		$table = $this->get_table_name();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- The table name is derived from the trusted wpdb prefix and fixed suffix.
 		$count = $wpdb->get_var( "SELECT id FROM {$table} LIMIT 1" );
 		return null !== $count;
