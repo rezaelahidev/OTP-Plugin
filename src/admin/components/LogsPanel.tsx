@@ -202,6 +202,7 @@ export function LogsPanel() {
 	const [ clearing, setClearing ] = useState( false );
 	const [ error, setError ] = useState( '' );
 	const [ success, setSuccess ] = useState( '' );
+	const [ staleNotice, setStaleNotice ] = useState( '' );
 	const [ filterError, setFilterError ] = useState( '' );
 	const [ selectedRecord, setSelectedRecord ] = useState< LogRecord | null >( null );
 	const [ clearDialogOpen, setClearDialogOpen ] = useState( false );
@@ -213,6 +214,7 @@ export function LogsPanel() {
 		setLoading( true );
 		setError( '' );
 		setSuccess( '' );
+		setStaleNotice( '' );
 		setLoadingMore( false );
 		setRecords( [] );
 		setHasMore( false );
@@ -271,6 +273,7 @@ export function LogsPanel() {
 		}
 		setFilterError( '' );
 		setSuccess( '' );
+		setStaleNotice( '' );
 		setAppliedFilters( { ...filters } );
 	}
 
@@ -278,6 +281,7 @@ export function LogsPanel() {
 		setFilters( EMPTY_FILTERS );
 		setFilterError( '' );
 		setSuccess( '' );
+		setStaleNotice( '' );
 		setAppliedFilters( EMPTY_FILTERS );
 	}
 
@@ -288,6 +292,7 @@ export function LogsPanel() {
 		const sequence = requestSequence.current;
 		setLoadingMore( true );
 		setError( '' );
+		setStaleNotice( '' );
 		try {
 			const response = await fetch( buildLogsUrl( bootstrap.logsUrl, appliedFilters, nextCursor ), {
 				method: 'GET',
@@ -312,7 +317,10 @@ export function LogsPanel() {
 			}
 		} catch ( requestError ) {
 			if ( requestSequence.current === sequence ) {
-				setError( requestError instanceof Error ? requestError.message : getRequestError( 500 ) );
+				setError( getSafeErrorMessage( requestError ) );
+				if ( records.length > 0 ) {
+					setStaleNotice( __( 'Previously loaded records remain visible. Some older records may be missing until you retry.', 'melipayamak-otp' ) );
+				}
 			}
 		} finally {
 			if ( requestSequence.current === sequence ) {
@@ -327,6 +335,7 @@ export function LogsPanel() {
 		}
 		setClearing( true );
 		setError( '' );
+		setStaleNotice( '' );
 		try {
 			const response = await fetch( bootstrap.logsUrl, {
 				method: 'DELETE',
@@ -373,6 +382,7 @@ export function LogsPanel() {
 			</div>
 
 			{ success && <div className="otp-app__success-notice" role="status">{ success }</div> }
+			{ staleNotice && <div className="otp-app__notice" role="status">{ staleNotice }</div> }
 
 			<div className="otp-app__logs-filters" role="group" aria-label={ __( 'Log filters', 'melipayamak-otp' ) }>
 				<label>
