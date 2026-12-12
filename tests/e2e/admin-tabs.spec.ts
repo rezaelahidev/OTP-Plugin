@@ -607,10 +607,13 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	} );
 	await expect( fromCalendar ).toBeVisible();
 	await expect( fromCalendar ).toHaveCSS( 'direction', 'rtl' );
-	await fromCalendar.getByLabel( 'Month' ).selectOption( '12' );
-	await fromCalendar.getByLabel( 'Year' ).selectOption( '1404' );
-	await expect( fromCalendar.getByLabel( 'Month' ) ).toHaveValue( '12' );
-	await expect( fromCalendar.getByLabel( 'Year' ) ).toHaveValue( '1404' );
+	const calendarSelectors = fromCalendar.locator(
+		'.otp-app__jalali-calendar-selectors select'
+	);
+	await calendarSelectors.nth( 0 ).selectOption( '12' );
+	await calendarSelectors.nth( 1 ).selectOption( '1404' );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );
+	await expect( calendarSelectors.nth( 1 ) ).toHaveValue( '1404' );
 	const fromDay = fromCalendar
 		.locator( '.otp-app__jalali-calendar-day' )
 		.first();
