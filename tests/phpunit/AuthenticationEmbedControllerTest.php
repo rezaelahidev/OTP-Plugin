@@ -42,6 +42,10 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertArrayHasKey( 'registration_visibility', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'logo_visibility', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'copyright_text', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'logo_alignment', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'site_name', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'site_name_position', $block_metadata['attributes'] );
+		$this->assertArrayHasKey( 'terms_page_id', $block_metadata['attributes'] );
 		$editor_script = file_get_contents( $plugin_directory . 'blocks/authentication/index.js' );
 		$this->assertIsString( $editor_script );
 		$this->assertStringContainsString( 'function AuthenticationBlockEdit', $editor_script );
