@@ -194,3 +194,4 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 ### Jalali date-picker popover positioning
 - The admin main panel is a scroll container. An absolutely positioned calendar can be visually present but remain underneath the main panel's hit-testing layer, making its day buttons impossible to click in browser tests.
 - Position the open calendar with viewport coordinates from the trigger's `getBoundingClientRect()`, use `position: fixed`, and recompute on captured document scroll and window resize. Remove the position when the popover closes. Keep the date value as a Gregorian ISO string.
+- Browser coverage opens the native year select and asserts its value is unchanged before selecting a different year; this protects against click-to-open accidentally committing the highlighted option.
