@@ -247,6 +247,7 @@
 					label: __( 'Instance site name', 'melipayamak-otp' ),
 					help: __( 'Leave empty to inherit the site-wide name.', 'melipayamak-otp' ),
 					value: attributes.site_name || '',
+					maxLength: 100,
 					onChange: ( value ) => set( 'site_name', value ),
 				} ),
 				el( SelectControl, {
