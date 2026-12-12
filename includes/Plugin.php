@@ -139,17 +139,23 @@ final class Plugin {
 	 */
 	private $privacy_safe_logger;
 
-	/** Operational log schema lifecycle.
+	/**
+	 * Operational log schema lifecycle.
+	 *
 	 * @var LoggingSchema
 	 */
 	private $logging_schema;
 
-	/** Structured operational log repository.
+	/**
+	 * Structured operational log repository.
+	 *
 	 * @var LoggingRepository
 	 */
 	private $logging_repository;
 
-	/** Administrator-only log REST controller.
+	/**
+	 * Administrator-only log REST controller.
+	 *
 	 * @var LogsController
 	 */
 	private $logs_controller;
