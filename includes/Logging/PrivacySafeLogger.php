@@ -28,6 +28,11 @@ final class PrivacySafeLogger {
 
 	private $repository;
 
+	/**
+	 * Creates the logger.
+	 *
+	 * @param LoggingRepository|null $repository Optional structured log repository.
+	 */
 	public function __construct( ?LoggingRepository $repository = null ) {
 		$this->repository = $repository;
 	}
