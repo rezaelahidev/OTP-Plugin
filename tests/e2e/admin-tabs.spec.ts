@@ -578,11 +578,20 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
 	expect( requests[ requests.length - 1 ]?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
 
+	await logsPanel.getByLabel( 'From date (Jalali)' ).fill( '۱۴۰۵/۰۱/۰۱' );
+	await logsPanel.getByLabel( 'To date (Jalali)' ).fill( '۱۴۰۵/۰۱/۳۱' );
+	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 3 );
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_from' ) ).toBe( '2026-03-21' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_to' ) ).toBe( '2026-04-20' );
+
 	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
 	const details = page.getByRole( 'dialog' );
 	await expect( details ).toBeVisible();
 	await expect( details.getByText( 'delivery_rejected' ) ).toHaveCount( 0 );
 	await expect( details.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
+	await expect( details.locator( '.otp-app__logs-detail' ).first() ).toHaveCSS( 'display', 'grid' );
+	await expect( details.locator( '.otp-app__logs-details' ) ).toHaveCSS( 'grid-template-columns', '1fr' );
 	await page.keyboard.press( 'Escape' );
 	await expect( details ).toHaveCount( 0 );
 
