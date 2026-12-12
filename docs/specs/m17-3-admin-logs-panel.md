@@ -1,6 +1,6 @@
 # M17.3 — Professional WordPress Admin Logs Panel
 
-**Status:** Approved implementation specification  
+**Status:** Implementation in PR #84 — final validation pending  
 **Issue:** [#80](https://github.com/rezaelahidev/OTP-Plugin/issues/80)  
 **Milestone:** M17 — Operational Logging & Admin Log Viewer  
 **Depends on:** [M17.1 architecture](./m17-1-operational-logging-architecture.md), [M17.2 backend](./m17-2-structured-logging-backend.md), [admin settings panel](./admin-settings-panel.md), [M15.3 admin UI/UX](./m15-3-professional-admin-settings-ui.md), and [security quality gates](./security-quality-gates.md).
@@ -68,7 +68,7 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Responsive semantic table on wide screens and readable stacked rows/cards on narrow screens.
    - Primary columns: timestamp, severity, category/event, and a concise safe summary.
    - Summary is composed only from translated labels for fixed event, component, reason, status, and bounded aggregate values. Never interpolate arbitrary values.
-   - Format UTC timestamps in the WordPress site's configured timezone for display. The date-filter contract remains UTC and must be labelled clearly so users are not misled.
+   - Format UTC timestamps using the WordPress site's configured timezone and current admin-user locale. The date-filter contract remains UTC and must be labelled clearly so users are not misled.
    - Severity is conveyed with text and accessible styling, not color alone.
 
 4. **Record inspection**
@@ -118,7 +118,7 @@ These are intentional constraints from the approved M17.1 data/privacy architect
 
 ## 7. Implementation boundaries
 
-- Frontend and documentation/tests only, except a minimal bootstrap URL exposure if the current admin bootstrap does not provide a REST base/route URL. Do not change the backend route semantics.
+- Frontend and documentation/tests only, except minimal admin bootstrap metadata for the existing REST route URL, WordPress timezone, and current admin-user locale. Do not change backend route semantics.
 - Do not modify the logging schema, repository, event allowlist, retention, capacity, or REST DTO.
 - Do not change authentication, provider, migration, or other settings behavior.
 - Do not remove the existing PHP `error_log()` compatibility sink.
@@ -137,12 +137,12 @@ These are intentional constraints from the approved M17.1 data/privacy architect
 - No keyword search or per-entry delete controls/routes are exposed.
 
 ### WordPress/Playwright E2E
-- Logs tab loads persisted records from the real WordPress REST endpoint.
+- Logs tab loads persisted records from the real WordPress REST endpoint; mocked responses are limited to isolated UI-state and pagination tests.
 - Capability/nonce protection remains enforced by the existing backend.
 - Filtering and cursor pagination work with seeded records.
 - Detail inspection and clear-all confirmation work with safe feedback.
 - Logging disabled/enabled state is explained accurately and the existing preference saves normally.
-- RTL/LTR, narrow viewport, keyboard navigation, and reduced-motion behavior are checked.
+- RTL/LTR, narrow viewport, keyboard/Escape navigation, and reduced-motion behavior are checked.
 - Tests use synthetic records only and never send SMS or call a provider.
 
 ### Quality gates
@@ -150,7 +150,7 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 
 ## 9. Acceptance criteria
 
-- The Logs tab is a real viewer backed by M17.2 persisted records; no mock data, PHP error-log scraping, or fabricated metrics.
+- The production Logs tab is backed by M17.2 persisted records; no mock data, PHP error-log scraping, or fabricated metrics are used in the UI.
 - Supported server-side filters and cursor pagination work correctly.
 - Safe row summaries and detail inspection never expose data outside the fixed DTO.
 - Clear-all requires confirmation and reports only server-confirmed outcomes.
@@ -158,3 +158,17 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 - All request states, accessibility, RTL/LTR, responsiveness, and Persian localization are complete.
 - No M17.1/M17.2 privacy, storage, API, or lifecycle contract is expanded.
 - All required automated checks pass on the final PR head.
+
+
+## 10. Implementation lessons and regression prevention
+
+- Keep pure log DTO, formatting, filtering, and request helpers in `logsUtils.ts`. Importing the full WordPress Components package into Jest tests can trigger WordPress private-API lock errors; unit tests should target the pure helper module instead of importing the rendered panel.
+- Avoid introducing `@wordpress/date` into isolated helper tests in this project. Supply the WordPress timezone and current admin-user locale through the existing bootstrap metadata, then format UTC values with `Intl.DateTimeFormat`. For fixed-offset WordPress timezones, shift the UTC instant by the explicit offset before formatting; IANA timezone identifiers can be passed directly.
+- WordPress JavaScript translations have a separate compiled JSON script catalog in addition to the PO/MO catalogs. A msgid already present in the PO because PHP uses it is not automatically present in the compiled JavaScript catalog. Ensure every compiled-script string has its Persian translation in the JSON catalog and verify it with the localization asset checker.
+- Seed a real, privacy-safe record through the repository for the WordPress REST E2E test, then clear it in the runner's `finally` cleanup. Keep synthetic test data free of personal identifiers and provider calls.
+- Scope Playwright text assertions to the visible table or dialog. Filter `<option>` elements can contain the same event/reason labels as visible rows and cause strict-mode locator ambiguity.
+- Keep API failures generic: do not display raw REST error messages, exception text, or database details. Retain already-loaded rows after a pagination failure and explicitly tell the administrator that the displayed set may be incomplete.
+- Keep date filters in UTC while formatting displayed timestamps in the configured WordPress timezone and admin-user locale.
+- Respect the existing API boundary: do not add keyword search or per-entry deletion unless a separately approved backend contract supports them. The viewer's destructive action remains the existing high-water-safe clear-all operation.
+- Keep the Logs panel lazy-mounted only while its tab is active so hidden tabs do not issue background requests. Maintain explicit `htmlFor`/control IDs and avoid nested ternaries for the panel's loading/empty/data states.
+- Run the repository's WordPress-specific JS formatter/linter and CSS stylelint before final review. When selector-order rules conflict with existing admin styles, use a zero-specificity `:where(...)` wrapper for new scoped selectors rather than increasing selector specificity.
