@@ -169,6 +169,30 @@ if ( ! function_exists( 'rest_url' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_bloginfo' ) ) {
+	function get_bloginfo( string $show = 'name' ): string {
+		return 'name' === $show ? 'Example Site' : '';
+	}
+}
+
+if ( ! function_exists( 'get_permalink' ) ) {
+	function get_permalink( int $post_id ): string {
+		return 'https://example.test/terms/?page_id=' . $post_id;
+	}
+}
+
+if ( ! function_exists( 'get_post_type' ) ) {
+	function get_post_type( int $post_id ): string {
+		return 'page';
+	}
+}
+
+if ( ! function_exists( 'get_post_status' ) ) {
+	function get_post_status( int $post_id ): string {
+		return 'publish';
+	}
+}
+
 if ( ! function_exists( 'is_ssl' ) ) {
 	function is_ssl(): bool {
 		return ! empty( $GLOBALS['otp_test_is_ssl'] );
@@ -200,6 +224,16 @@ if ( ! function_exists( 'sanitize_text_field' ) ) {
 	 ]+/', ' ', $value );
 
 		return trim( $value );
+	}
+}
+
+if ( ! function_exists( 'wp_html_excerpt' ) ) {
+	function wp_html_excerpt( string $text, int $length, $more = null ): string {
+		$text = sanitize_text_field( $text );
+		if ( function_exists( 'mb_substr' ) ) {
+			return mb_substr( $text, 0, $length ) . ( mb_strlen( $text ) > $length ? (string) $more : '' );
+		}
+		return substr( $text, 0, $length ) . ( strlen( $text ) > $length ? (string) $more : '' );
 	}
 }
 

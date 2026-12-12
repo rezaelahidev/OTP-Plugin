@@ -236,6 +236,7 @@ msgid "Unknown setting key."
 msgstr "کلید تنظیمات ناشناخته است."
 
 #: includes/Admin/Settings.php:1207
+#: build/index.js:1
 msgid "This setting is required."
 msgstr "این تنظیم الزامی است."
 
@@ -371,6 +372,7 @@ msgid "انتخاب نوع حساب کاربری"
 msgstr "انتخاب نوع حساب کاربری"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:108
+#: assets/js/authentication-form.js:161
 msgid "ورود"
 msgstr "ورود"
 
@@ -497,7 +499,13 @@ msgstr "سرویس‌دهنده پیامک نتوانست پیام تأیید ر
 msgid "Composer dependencies are missing. Run composer install in the plugin directory."
 msgstr "وابستگی‌های Composer نصب نشده‌اند. دستور composer install را در پوشه افزونه اجرا کنید."
 
+#: assets/js/authentication-form.js:194
+msgid "ثانیه"
+msgstr "ثانیه"
 
+#: assets/js/authentication-form.js:418
+msgid "انجام درخواست ممکن نشد."
+msgstr "انجام درخواست ممکن نشد."
 
 #: blocks/authentication/index.js:29
 #: blocks/authentication/index.js:39
@@ -1652,10 +1660,10 @@ msgid "Configuration is stored only. No OTP delivery or other runtime behavior i
 msgstr "پیکربندی فقط ذخیره می‌شود. ارسال رمز یک‌بارمصرف یا هیچ رفتار اجرایی دیگری فعال نیست."
 
 #: build/index.js:1
-#: build/index.js:1
 msgid "Cancel"
 msgstr "لغو"
 
+#: build/index.js:1
 msgid "Reset this tab"
 msgstr "بازنشانی این زبانه"
 
@@ -1828,10 +1836,209 @@ msgctxt "block title"
 msgid "ورود و ثبت‌نام ملی پیامک"
 msgstr "ورود و ثبت‌نام ملی پیامک"
 
+
 #: blocks/authentication/block.json
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid " سایت خواهد بود."
+msgstr " سایت خواهد بود."
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Above logo"
+msgstr "بالای لوگو"
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "After logo"
+msgstr "بعد از لوگو"
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Before logo"
+msgstr "قبل از لوگو"
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Below logo"
+msgstr "پایین لوگو"
+
+#: includes/Admin/Settings.php:1
+msgid "Choose a valid site-name position."
+msgstr "موقعیت معتبری برای نام سایت انتخاب کنید."
+
+#: includes/Admin/Settings.php:1
+msgid "Choose left, center, or right logo alignment."
+msgstr "یکی از گزینه‌های چپ، وسط یا راست را برای تراز لوگو انتخاب کنید."
+
+#: build/index.js:1
+msgid "Do not link to a page"
+msgstr "بدون پیوند به صفحه"
+
+#: blocks/authentication/index.js:1
+msgid "Instance site name"
+msgstr "نام سایت برای این نمونه"
+
+#: blocks/authentication/index.js:1
+msgid "Leave empty to inherit the site-wide name."
+msgstr "برای استفاده از نام پیش‌فرض سایت خالی بگذارید."
+
+#: build/index.js:1
+msgid "Leave empty to use the WordPress site title. A block or shortcode can override this text."
+msgstr "برای استفاده از عنوان سایت وردپرس خالی بگذارید. بلوک یا کد کوتاه می‌تواند این متن را بازنویسی کند."
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Logo alignment"
+msgstr "تراز لوگو"
+
+#: src/admin/components/SectionPanels.tsx
+#: blocks/authentication/index.js
+#: build/index.js:1
+msgid "Occasion-based (Yalda)"
+msgstr "مناسبتی (یلدا)"
+
+#: includes/Logging/LogsController.php
+msgid "One or more log filters are invalid."
+msgstr "یک یا چند فیلتر گزارش نامعتبر است."
+
+#: includes/Logging/LogsController.php
+msgid "Operational logs are temporarily unavailable."
+msgstr "گزارش‌های عملیاتی موقتاً در دسترس نیستند."
+
+#: includes/Logging/LogsController.php
+msgid "Operational logs could not be cleared. Please try again."
+msgstr "گزارش‌های عملیاتی پاک نشدند. لطفاً دوباره تلاش کنید."
+
+#: build/index.js:1
+msgid "Site name beside the logo"
+msgstr "نام سایت در کنار لوگو"
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Site-name position"
+msgstr "موقعیت نام سایت"
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Terms and conditions page"
+msgstr "صفحه قوانین و مقررات"
+
+#: includes/Logging/LogsController.php
+msgid "You are not allowed to manage operational logs."
+msgstr "شما اجازه مدیریت گزارش‌های عملیاتی را ندارید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
+msgstr "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
+msgstr "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال شد."
+msgstr "ارسال شد."
+
+#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال کد"
+msgstr "ارسال کد"
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید."
+msgstr "اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید."
+
+#: assets/js/authentication-form.js
+msgid "اعتبار این کد به پایان رسیده است."
+msgstr "اعتبار این کد به پایان رسیده است."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید."
+msgstr "برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید."
+msgstr "پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید."
+
+#: assets/js/authentication-form.js
+msgid "تأیید"
+msgstr "تأیید"
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "تغییر شماره"
+msgstr "تغییر شماره"
+
+#: assets/js/authentication-form.js
+msgid "ثانیه مانده تا پایان اعتبار این کد."
+msgstr "ثانیه مانده تا پایان اعتبار این کد."
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "ثبت نام به منزله پذیرش "
+msgstr "ثبت نام به منزله پذیرش "
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ثبت نام به منزله پذیرش قوانین و مقررات سایت خواهد بود."
+msgstr "ثبت نام به منزله پذیرش قوانین و مقررات سایت خواهد بود."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید."
+msgstr "ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
+msgstr "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
+msgstr "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "رقم %d از %d کد تأیید"
+msgstr "رقم %d از %d کد تأیید"
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
+msgstr "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
+msgstr "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "شماره موبایل"
+msgstr "شماره موبایل"
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "قوانین و مقررات"
+msgstr "قوانین و مقررات"
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "کد تأیید به شماره"
+msgstr "کد تأیید به شماره"
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "کد تأیید"
+msgstr "کد تأیید"
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد."
+msgstr "گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد."
+
+#: assets/js/authentication-form.js
+msgid "لطفاً کد تأیید را کامل وارد کنید."
+msgstr "لطفاً کد تأیید را کامل وارد کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید."
+msgstr "مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید."
+msgstr "یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید."
 
 #: includes/Provider/MeliPayamakSoapVoiceOtpTransport.php
 msgid "The voice verification provider could not confirm the request."
@@ -1840,3 +2047,4 @@ msgstr "سرویس‌دهنده صوتی نتوانست درخواست را تأ
 #: includes/Frontend/AuthenticationFormRenderer.php
 msgid "Seconds"
 msgstr "ثانیه"
+

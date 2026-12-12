@@ -52,7 +52,7 @@ Replace the nine static checklist panels with a complete, accessible settings in
 | Provider | Store the two approved MeliPayamak credential profiles only; make no connection or API request. Keep legacy WebService and Console REST/Auth Token credentials distinct as defined in the approved addendum. |
 | Test tab | Show a test-message form but do not allow sending or make network/API calls. |
 | Defaults | OTP length 6; expiry 300 seconds; resend delay 60 seconds; failed attempts 5; temporary lockout 15 minutes. |
-| Authentication templates | Basic, Digikala-inspired, Snapp-inspired, and Tapsi-inspired; selected in the Styles tab and used as the site-wide frontend template. |
+| Authentication templates | Basic, Digikala-inspired, Snapp-inspired, Tapsi-inspired, and Occasion-based (initial Yalda theme); selected in the Styles tab and used as the site-wide frontend template. Basic remains the default. |
 | Custom fields | Label, machine key, type (text, email, phone, select, checkbox), required toggle, and option entries for select fields. Stored only. |
 | Local tests | Do not run tests locally. CI runs Jest and PHPUnit along with lint, type-check, build, and PHPCS. |
 
@@ -319,3 +319,14 @@ Current-panel reset follows visible ownership, not the underlying storage namesp
 ## M16.2 — Unified OTP sender settings (schema v2)
 
 The M16.2 addendum supersedes the version 1 sender-selection fields and migration assumptions in this historical settings specification. The only sender strategy selector is now `otp.sender_mode`; the canonical sender line is `otp.sender_line`. The current persisted contract, migration precedence, runtime mapping, and test coverage are documented in [M16.2 unified sender settings](./m16-2-unified-sender-settings.md).
+
+## M15.5 — Authentication branding and terms settings
+
+The Styles panel owns the site-wide defaults for authentication logo alignment, site-name override and position, and the terms-and-conditions destination.
+
+- Logo alignment defaults to center and supports left, center, and right.
+- An empty site-name override uses the current WordPress site title. A non-empty value replaces it.
+- Site-name position supports before, after, above, and below the logo.
+- The terms destination selector uses local WordPress pages. No selection leaves the terms text unlinked.
+- Gutenberg block and shortcode instances may override logo alignment, site name, site-name position, and terms page without changing site-wide defaults.
+- All new values are persisted under the existing `styles` settings group; no separate settings store or schema migration is introduced.

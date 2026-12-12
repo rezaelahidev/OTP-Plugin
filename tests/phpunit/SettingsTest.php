@@ -633,6 +633,18 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'Copyright Example', $result['styles']['copyright_text'] );
 	}
 
+	public function test_occasion_template_is_accepted_and_persisted_without_changing_basic_default(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$this->assertSame( 'basic', Settings::defaults()['login_register']['template_id'] );
+
+		$submitted = Settings::defaults();
+		$submitted['login_register']['template_id'] = 'occasion';
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertSame( 'occasion', $result['login_register']['template_id'] );
+	}
+
 	/**
 	 * Site-wide presentation values share the block and shortcode renderer contract.
 	 */
@@ -734,6 +746,10 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 16, $public['styles']['spacing'] );
 		$this->assertSame( 16, $public['styles']['font_size'] );
 		$this->assertSame( 'center', $public['styles']['alignment'] );
+		$this->assertSame( 'center', $public['styles']['logo_alignment'] );
+		$this->assertSame( '', $public['styles']['site_name'] );
+		$this->assertSame( 'after', $public['styles']['site_name_position'] );
+		$this->assertSame( 0, $public['styles']['terms_page_id'] );
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
 	}
 

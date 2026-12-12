@@ -18,6 +18,17 @@
 			return this.form.querySelector( '[name="phone"]' ).value.trim();
 		}
 
+		get phoneDigits() {
+			return this.phone
+				.replace( /[۰-۹]/g, ( digit ) =>
+					String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( digit ) )
+				)
+				.replace( /[٠-٩]/g, ( digit ) =>
+					String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) )
+				)
+				.replace( /\D/g, '' );
+		}
+
 		get password() {
 			const input = this.form.querySelector( '[name="password"]' );
 			return input ? input.value : '';
@@ -79,8 +90,22 @@
 			this.phoneInput = form.querySelector( '[name="phone"]' );
 			this.codeStep = form.querySelector( '[data-otp-step]' );
 			this.codeInput = form.querySelector( '[name="code"]' );
+			this.otpDigits = Array.from(
+				form.querySelectorAll( '[data-otp-digit]' )
+			);
+			this.phoneStep = Array.from(
+				form.querySelectorAll(
+					'[data-phone-step], [data-password-step], [data-custom-field]'
+				)
+			);
+			this.phoneDisplay = form.querySelector(
+				'[data-auth-phone-display]'
+			);
+			this.changePhone = form.querySelector( '[data-auth-change-phone]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
 			this.resendTimer = null;
+			this.expiryTimer = null;
+			this.expiryMessage = form.querySelector( '[data-auth-expiry]' );
 		}
 
 		setBusy( busy ) {
@@ -126,6 +151,16 @@
 					  ( this.model.mode === 'both' &&
 							this.phoneInput.value.trim().length >= 7 );
 			this.passwordField.hidden = ! shouldShow;
+			if ( this.submit && this.model.purpose === 'login' ) {
+				const passwordLogin =
+					this.model.mode === 'password' ||
+					( this.model.mode === 'both' &&
+						this.passwordInput &&
+						this.passwordInput.value !== '' );
+				this.submit.textContent = passwordLogin
+					? wp.i18n.__( 'ورود', 'melipayamak-otp' )
+					: wp.i18n.__( 'ارسال کد', 'melipayamak-otp' );
+			}
 			if ( this.passwordInput ) {
 				this.passwordInput.required =
 					this.model.purpose === 'registration'
@@ -142,21 +177,70 @@
 				this.codeStep.hidden = ! visible;
 			}
 			if ( this.codeInput ) {
-				this.codeInput.required = visible;
+				this.codeInput.required = false;
 				if ( ! visible ) {
 					this.codeInput.value = '';
 				}
 			}
-			if ( this.submit ) {
-				let submitText = t(
-					'continue',
-					wp.i18n.__( 'ادامه', 'melipayamak-otp' )
-				);
+			this.phoneStep.forEach( ( field ) => {
 				if ( visible ) {
-					submitText = t(
-						'verify_code',
-						wp.i18n.__( 'تأیید رمز یک‌بارمصرف', 'melipayamak-otp' )
-					);
+					if (
+						! Object.prototype.hasOwnProperty.call(
+							field.dataset,
+							'authWasHidden'
+						)
+					) {
+						field.dataset.authWasHidden = field.hidden
+							? 'true'
+							: 'false';
+					}
+					field.hidden = true;
+				} else if (
+					Object.prototype.hasOwnProperty.call(
+						field.dataset,
+						'authWasHidden'
+					)
+				) {
+					field.hidden = field.dataset.authWasHidden === 'true';
+					delete field.dataset.authWasHidden;
+				}
+				field
+					.querySelectorAll( 'input, select, textarea' )
+					.forEach( ( input ) => {
+						if ( visible ) {
+							if (
+								! Object.prototype.hasOwnProperty.call(
+									input.dataset,
+									'authWasDisabled'
+								)
+							) {
+								input.dataset.authWasDisabled = input.disabled
+									? 'true'
+									: 'false';
+							}
+							input.disabled = true;
+						} else if (
+							Object.prototype.hasOwnProperty.call(
+								input.dataset,
+								'authWasDisabled'
+							)
+						) {
+							input.disabled =
+								input.dataset.authWasDisabled === 'true';
+							delete input.dataset.authWasDisabled;
+						}
+					} );
+			} );
+			if ( this.resend ) {
+				this.resend.hidden = ! visible;
+			}
+			if ( ! visible ) {
+				this.clearOtpDigits();
+			}
+			if ( this.submit ) {
+				let submitText = wp.i18n.__( 'ارسال کد', 'melipayamak-otp' );
+				if ( visible ) {
+					submitText = wp.i18n.__( 'تأیید', 'melipayamak-otp' );
 				} else if ( this.model.purpose === 'registration' ) {
 					submitText = t(
 						'create_account',
@@ -165,8 +249,46 @@
 				}
 				this.submit.textContent = submitText;
 			}
-			if ( this.resend ) {
-				this.resend.hidden = ! visible;
+		}
+
+		clearOtpDigits() {
+			this.otpDigits.forEach( ( digit ) => {
+				digit.value = '';
+			} );
+			if ( this.codeInput ) {
+				this.codeInput.value = '';
+			}
+		}
+
+		syncOtpCode() {
+			const code = this.otpDigits
+				.map( ( digit ) => digit.value )
+				.join( '' );
+			if ( this.codeInput ) {
+				this.codeInput.value = code;
+			}
+			return code;
+		}
+
+		distributeOtpCode( value ) {
+			const digits = String( value || '' )
+				.replace( /[۰-۹]/g, ( digit ) =>
+					String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( digit ) )
+				)
+				.replace( /[٠-٩]/g, ( digit ) =>
+					String( '٠١٢٣٤٥٦٧٨٩'.indexOf( digit ) )
+				)
+				.replace( /\D/g, '' )
+				.slice( 0, this.otpDigits.length );
+			this.otpDigits.forEach( ( input, index ) => {
+				input.value = digits[ index ] || '';
+			} );
+			this.syncOtpCode();
+			if (
+				digits.length === this.otpDigits.length &&
+				this.otpDigits.length
+			) {
+				this.otpDigits[ this.otpDigits.length - 1 ].focus();
 			}
 		}
 
@@ -175,6 +297,43 @@
 			return new Intl.NumberFormat( locale, {
 				useGrouping: false,
 			} ).format( value );
+		}
+
+		startExpiryCountdown( seconds ) {
+			if ( ! this.expiryMessage ) {
+				return;
+			}
+			window.clearInterval( this.expiryTimer );
+			let remaining = Math.max( 0, Number( seconds ) || 0 );
+			const secondsLabel = wp.i18n.__(
+				'ثانیه مانده تا پایان اعتبار این کد.',
+				'melipayamak-otp'
+			);
+			const expiredLabel = wp.i18n.__(
+				'اعتبار این کد به پایان رسیده است.',
+				'melipayamak-otp'
+			);
+			const update = () => {
+				this.expiryMessage.setAttribute(
+					'aria-live',
+					remaining > 0 ? 'off' : 'polite'
+				);
+				this.expiryMessage.textContent =
+					remaining > 0
+						? this.formatCountdownNumber( remaining ) +
+						  ' ' +
+						  secondsLabel
+						: expiredLabel;
+				if ( remaining <= 0 ) {
+					window.clearInterval( this.expiryTimer );
+					this.expiryTimer = null;
+				}
+				remaining -= 1;
+			};
+			update();
+			if ( remaining >= 0 ) {
+				this.expiryTimer = window.setInterval( update, 1000 );
+			}
 		}
 
 		startResendCountdown( seconds ) {
@@ -191,7 +350,7 @@
 				'resend_in',
 				wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
 			);
-			const secondsLabel = t( 'seconds', 'Seconds' );
+			const secondsLabel = wp.i18n.__( 'ثانیه', 'melipayamak-otp' );
 			const update = () => {
 				this.resend.disabled = remaining > 0;
 				const formattedRemaining =
@@ -238,6 +397,10 @@
 			if ( ! input ) {
 				return;
 			}
+			// Reveal only a field rejected by server-side registration validation.
+			// Keep the active challenge and entered OTP intact for correction.
+			wrapper.hidden = false;
+			input.disabled = false;
 			const error = document.createElement( 'p' );
 			error.className = 'mp-otp-auth__field-error';
 			error.dataset.fieldError = 'true';
@@ -256,9 +419,20 @@
 
 		resetForPhoneChange() {
 			this.model.challengeId = '';
+			if ( this.passwordInput ) {
+				this.passwordInput.value = '';
+			}
+			window.clearInterval( this.expiryTimer );
+			window.clearInterval( this.resendTimer );
+			this.expiryTimer = null;
+			this.resendTimer = null;
+			if ( this.expiryMessage ) {
+				this.expiryMessage.textContent = '';
+			}
 			this.showOtpStep( false );
 			this.showMessage( '', false, false );
 			this.clearErrors();
+			this.showPasswordIfAppropriate();
 		}
 	}
 
@@ -269,43 +443,109 @@
 			this.model = new AuthenticationFormModel( form );
 			this.view = new AuthenticationFormView( root, form );
 			this.lastPhone = this.model.phone;
+			this.autoSubmittedPhone = '';
 			this.bind();
 		}
 
 		async request( endpoint, payload ) {
-			const response = await fetch(
-				this.root.dataset.restBase + '/auth/' + endpoint,
-				{
-					method: 'POST',
-					credentials: 'same-origin',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify( payload ),
-				}
-			);
-			let result = {};
+			let response;
 			try {
-				result = await response.json();
+				response = await fetch(
+					this.root.dataset.restBase + '/auth/' + endpoint,
+					{
+						method: 'POST',
+						credentials: 'same-origin',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify( payload ),
+					}
+				);
 			} catch ( error ) {
 				throw new Error(
-					t(
-						'request_error',
-						wp.i18n.__(
-							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
-							'melipayamak-otp'
-						)
-					)
+					t( 'network_error', t( 'request_error', '' ) )
+				);
+			}
+
+			let result = {};
+			try {
+				const parsed = await response.json();
+				result = parsed && typeof parsed === 'object' ? parsed : {};
+			} catch ( error ) {
+				throw new Error(
+					t( 'invalid_server_response', t( 'request_error', '' ) )
 				);
 			}
 			if ( ! response.ok ) {
-				const failure = new Error(
-					t(
-						'request_error',
-						wp.i18n.__(
-							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
-							'melipayamak-otp'
-						)
+				const requestError = t(
+					'request_error',
+					wp.i18n.__(
+						'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+						'melipayamak-otp'
 					)
 				);
+				const messages = {
+					otp_rate_limited: t( 'otp_rate_limited', requestError ),
+					otp_challenge_unavailable: t(
+						'otp_challenge_unavailable',
+						''
+					),
+					otp_delivery_unavailable: t(
+						'otp_delivery_unavailable',
+						''
+					),
+					registration_password_required: t(
+						'registration_password_required',
+						''
+					),
+					registration_password_invalid: t(
+						'registration_password_invalid',
+						''
+					),
+					registration_role_unavailable: t(
+						'registration_role_unavailable',
+						''
+					),
+					registration_fields_invalid: t(
+						'registration_fields_invalid',
+						''
+					),
+					registration_field_unknown: t(
+						'registration_field_unknown',
+						''
+					),
+					registration_field_invalid: t(
+						'registration_field_invalid',
+						''
+					),
+					authentication_failed: t(
+						'authentication_failed',
+						requestError
+					),
+				};
+				let message = messages[ result.code ] || '';
+				if ( ! message && response.status === 410 ) {
+					message = t(
+						'code_expired',
+						wp.i18n.__(
+							'اعتبار این کد به پایان رسیده است.',
+							'melipayamak-otp'
+						)
+					);
+				} else if ( ! message && response.status === 429 ) {
+					message = t( 'otp_rate_limited', requestError );
+				} else if ( ! message && response.status >= 500 ) {
+					message = t(
+						'authentication_service_unavailable',
+						t( 'request_error', '' )
+					);
+				} else if ( ! message && result.data && result.data.field ) {
+					message = t(
+						'registration_fields_invalid',
+						t( 'request_error', '' )
+					);
+				} else if ( ! message ) {
+					message = t( 'authentication_failed', requestError );
+				}
+				const failure = new Error( message );
 				failure.field =
 					result.data && result.data.field ? result.data.field : '';
 				throw failure;
@@ -319,9 +559,17 @@
 				purpose: this.model.purpose,
 			} );
 			this.model.challengeId = result.challenge_id;
-			this.view.showOtpStep( true );
+			if ( this.view.phoneDisplay ) {
+				this.view.phoneDisplay.textContent = this.model.phone;
+			}
+			if ( this.view.codeStep && this.view.codeStep.hidden ) {
+				this.view.showOtpStep( true );
+			}
 			this.view.startResendCountdown( result.resend_after );
-			if ( this.view.codeInput ) {
+			this.view.startExpiryCountdown( result.expires_in );
+			if ( this.view.otpDigits.length ) {
+				this.view.otpDigits[ 0 ].focus();
+			} else if ( this.view.codeInput ) {
 				this.view.codeInput.focus();
 			}
 			this.view.showMessage(
@@ -371,6 +619,38 @@
 			window.location.reload();
 		}
 
+		async autoRequestOtp() {
+			if ( this.form.getAttribute( 'aria-busy' ) === 'true' ) {
+				return;
+			}
+			this.view.setBusy( true );
+			this.view.showMessage( '', false, false );
+			try {
+				await this.requestOtp();
+			} catch ( error ) {
+				this.autoSubmittedPhone = '';
+				this.view.showMessage(
+					error instanceof Error ? error.message : '',
+					true
+				);
+			} finally {
+				this.view.setBusy( false );
+			}
+		}
+
+		autoSubmitCompleteOtp() {
+			if (
+				this.model.challengeId &&
+				this.view.codeStep &&
+				! this.view.codeStep.hidden &&
+				this.view.otpDigits.length &&
+				this.view.syncOtpCode().length === this.view.otpDigits.length &&
+				this.form.getAttribute( 'aria-busy' ) !== 'true'
+			) {
+				this.form.requestSubmit();
+			}
+		}
+
 		async submit() {
 			if (
 				this.model.purpose === 'login' &&
@@ -401,7 +681,34 @@
 		bind() {
 			this.form.addEventListener( 'submit', async ( event ) => {
 				event.preventDefault();
+				if ( this.form.getAttribute( 'aria-busy' ) === 'true' ) {
+					return;
+				}
 				this.view.clearErrors();
+				if (
+					this.model.challengeId &&
+					this.view.otpDigits.length &&
+					this.view.syncOtpCode().length !==
+						this.view.otpDigits.length
+				) {
+					this.view.showMessage(
+						t(
+							'otp_incomplete',
+							wp.i18n.__(
+								'لطفاً کد تأیید را کامل وارد کنید.',
+								'melipayamak-otp'
+							)
+						),
+						true
+					);
+					const firstEmpty = this.view.otpDigits.find(
+						( digit ) => ! digit.value
+					);
+					if ( firstEmpty ) {
+						firstEmpty.focus();
+					}
+					return;
+				}
 				if ( ! this.form.checkValidity() ) {
 					this.form.reportValidity();
 					return;
@@ -415,7 +722,10 @@
 					this.view.showFieldError( field );
 					const fallbackMessage = t(
 						'request_error',
-						'انجام درخواست ممکن نشد.'
+						wp.i18n.__(
+							'انجام درخواست ممکن نشد.',
+							'melipayamak-otp'
+						)
 					);
 					this.view.showMessage(
 						error instanceof Error
@@ -439,10 +749,38 @@
 				}
 				this.lastPhone = phone;
 				this.view.showPasswordIfAppropriate();
+
+				const phoneDigits = this.model.phoneDigits;
+				if ( phoneDigits.length !== 11 ) {
+					this.autoSubmittedPhone = '';
+					return;
+				}
+
+				if (
+					phoneDigits !== this.autoSubmittedPhone &&
+					! this.model.challengeId &&
+					this.model.method === 'otp' &&
+					! (
+						this.model.purpose === 'login' &&
+						this.model.mode === 'both' &&
+						this.view.passwordField &&
+						! this.view.passwordField.hidden
+					) &&
+					this.view.phoneInput.checkValidity() &&
+					! (
+						this.view.passwordInput &&
+						this.view.passwordInput.required &&
+						! this.view.passwordInput.value
+					)
+				) {
+					this.autoSubmittedPhone = phoneDigits;
+					this.autoRequestOtp();
+				}
 			} );
 
 			if ( this.view.passwordInput ) {
 				this.view.passwordInput.addEventListener( 'input', () => {
+					this.view.showPasswordIfAppropriate();
 					if ( this.model.challengeId ) {
 						this.view.resetForPhoneChange();
 					}
@@ -465,13 +803,76 @@
 					} )
 				);
 
+			if ( this.view.changePhone ) {
+				this.view.changePhone.addEventListener( 'click', () => {
+					this.autoSubmittedPhone = '';
+					this.view.resetForPhoneChange();
+					this.view.phoneInput.focus();
+				} );
+			}
+
+			this.view.otpDigits.forEach( ( digit, index ) => {
+				digit.addEventListener( 'input', () => {
+					const normalized = digit.value
+						.replace( /[۰-۹]/g, ( value ) =>
+							String( '۰۱۲۳۴۵۶۷۸۹'.indexOf( value ) )
+						)
+						.replace( /[٠-٩]/g, ( value ) =>
+							String( '٠١٢٣٤٥٦٧٨٩'.indexOf( value ) )
+						)
+						.replace( /\D/g, '' );
+					if ( normalized.length > 1 ) {
+						this.view.distributeOtpCode( normalized );
+						return;
+					}
+					digit.value = normalized.slice( 0, 1 );
+					this.view.syncOtpCode();
+					if ( digit.value && this.view.otpDigits[ index + 1 ] ) {
+						this.view.otpDigits[ index + 1 ].focus();
+					}
+					this.autoSubmitCompleteOtp();
+				} );
+				digit.addEventListener( 'keydown', ( event ) => {
+					if (
+						event.key === 'Backspace' &&
+						! digit.value &&
+						this.view.otpDigits[ index - 1 ]
+					) {
+						event.preventDefault();
+						this.view.otpDigits[ index - 1 ].value = '';
+						this.view.syncOtpCode();
+						this.view.otpDigits[ index - 1 ].focus();
+					} else if (
+						event.key === 'ArrowLeft' &&
+						this.view.otpDigits[ index - 1 ]
+					) {
+						event.preventDefault();
+						this.view.otpDigits[ index - 1 ].focus();
+					} else if (
+						event.key === 'ArrowRight' &&
+						this.view.otpDigits[ index + 1 ]
+					) {
+						event.preventDefault();
+						this.view.otpDigits[ index + 1 ].focus();
+					}
+				} );
+				digit.addEventListener( 'paste', ( event ) => {
+					const pasted =
+						event.clipboardData &&
+						event.clipboardData.getData( 'text' );
+					if ( pasted ) {
+						event.preventDefault();
+						this.view.distributeOtpCode( pasted );
+						this.autoSubmitCompleteOtp();
+					}
+				} );
+			} );
+
 			if ( this.view.resend ) {
 				this.view.resend.addEventListener( 'click', async () => {
 					if ( this.view.resend.disabled ) {
 						return;
 					}
-					this.model.challengeId = '';
-					this.view.showOtpStep( false );
 					this.view.setBusy( true );
 					try {
 						await this.requestOtp();

@@ -8,7 +8,7 @@ M11.7 exposes the existing authentication policy and M11.6 presentation choices 
 
 - Verification method: OTP only, password only, or OTP/password choice. The authentication service continues to enforce this policy on every request.
 - Registration enabled: controls whether new accounts may be created. Disabling registration does not disable login for verified existing accounts.
-- Authentication template: Basic, Digikala-inspired, Snapp-inspired, or Tapsi-inspired. Basic is the default and invalid identifiers are rejected.
+- Authentication template: Basic, Digikala-inspired, Snapp-inspired, Tapsi-inspired, or Occasion-based (initial Yalda theme). Basic remains the default and invalid identifiers are rejected.
 - Existing safe default role, login-path, lockout, and fallback controls remain available. No unsupported login-path rewrite, provider delivery, or Bale integration is activated by storing those settings.
 
 ## Advanced registration fields

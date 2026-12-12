@@ -5,6 +5,10 @@ const authenticationScript = path.resolve(
 	process.cwd(),
 	'assets/js/authentication-form.js'
 );
+const authenticationStyles = path.resolve(
+	process.cwd(),
+	'assets/css/authentication-form.css'
+);
 
 function renderForm(
 	purpose: 'login' | 'registration',
@@ -13,17 +17,17 @@ function renderForm(
 ): string {
 	const registrationFields =
 		purpose === 'registration' && customFields
-			? '<div data-custom-field="display_name"><label for="otp-display-name">Display name</label><input id="otp-display-name" name="display_name" required></div>'
+			? '<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-custom-field="display_name"><label for="otp-display-name">Display name</label><input id="otp-display-name" name="display_name" placeholder=" " required></div>'
 			: '';
 	const password =
 		mode === 'password' || mode === 'both'
-			? '<div data-password-step ' +
+			? '<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-password-step ' +
 			  ( purpose === 'login' && mode === 'both' ? 'hidden' : '' ) +
 			  '><label for="otp-password-' +
 			  purpose +
 			  '">گذرواژه</label><input id="otp-password-' +
 			  purpose +
-			  '" name="password" type="password" ' +
+			  '" name="password" type="password" placeholder=" " ' +
 			  ( mode === 'password' ? 'required' : '' ) +
 			  '></div>'
 			: '';
@@ -33,27 +37,29 @@ function renderForm(
 		purpose +
 		'" ' +
 		( purpose === 'registration' ? 'hidden' : '' ) +
-		'><form method="post" data-otp-auth-form data-purpose="' +
+		'><form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="' +
 		purpose +
 		'" data-mode="' +
 		mode +
 		'">' +
-		'<label for="otp-phone-' +
+		'<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step><label for="otp-phone-' +
 		purpose +
 		'">شماره تلفن همراه</label><input id="otp-phone-' +
 		purpose +
-		'" name="phone" required>' +
+		'" name="phone" type="tel" placeholder=" " required></div>' +
 		'<input type="hidden" name="challenge_id" value="">' +
 		password +
 		registrationFields +
-		'<div data-otp-step hidden><label for="otp-code-' +
+		'<div class="mp-otp-auth__field mp-otp-auth__otp-field" data-otp-step data-code-length="6" hidden><label id="otp-code-label-' +
 		purpose +
-		'">رمز یک‌بارمصرف</label><input id="otp-code-' +
+		'">کد تأیید</label><div role="group" aria-labelledby="otp-code-label-' +
 		purpose +
-		'" name="code"></div>' +
-		'<div data-auth-message role="status" aria-live="polite" tabindex="-1"></div>' +
+		'" dir="ltr" data-otp-inputs>' +
+		Array.from({ length: 6 }, ( _, index ) => '<input data-otp-digit aria-label="رقم ' + ( index + 1 ) + ' از 6 کد تأیید" maxlength="1">').join('') +
+		'</div><input type="hidden" name="code" data-otp-code><p data-auth-expiry></p><p><bdi data-auth-phone-display></bdi></p><button type="button" data-auth-change-phone>تغییر شماره</button></div>' +
+		'<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>' +
 		'<button type="submit" class="mp-otp-auth__submit">' +
-		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ادامه' ) +
+		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ارسال کد' ) +
 		'</button><button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
 		'</form></section>'
 	);
@@ -64,16 +70,20 @@ function createMarkup(
 		customFields?: boolean;
 		mode?: 'otp' | 'password' | 'both';
 		dir?: 'ltr' | 'rtl';
+		template?: 'basic' | 'digikala' | 'snapp' | 'tapsi' | 'occasion';
 	} = {}
 ): string {
 	const customFields = Boolean( options.customFields );
 	const mode = options.mode || 'otp';
 	const dir = options.dir || 'ltr';
+	const template = options.template || 'basic';
 	const tabs = customFields
 		? '<div role="tablist"><button type="button" role="tab" data-auth-tab data-auth-purpose="login" aria-selected="true">ورود</button><button type="button" role="tab" data-auth-tab data-auth-purpose="registration" aria-selected="false">ایجاد حساب کاربری</button></div>'
-		: '';
+		: mode === 'password'
+			? '<button type="button" data-auth-register-trigger>تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید</button>'
+			: '';
 	return (
-		'<div id="otp-auth" class="mp-otp-auth" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
+		'<div id="otp-auth" class="mp-otp-auth mp-otp-auth--template-' + template + '" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
 		tabs +
 		renderForm( 'login', mode, customFields ) +
 		( customFields
@@ -103,8 +113,177 @@ async function loadAuthenticationPage(
 		};
 	} );
 	await page.goto( 'http://127.0.0.1/' );
+	await page.addStyleTag( { path: authenticationStyles } );
 	await page.addScriptTag( { path: authenticationScript } );
 }
+
+
+test( 'centers phone numbers with letter spacing and stable LTR digit direction in every template', async ( { page } ) => {
+	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
+		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
+		const phone = page.getByLabel( 'شماره تلفن همراه' );
+		await expect( phone ).toHaveCSS( 'text-align', 'center' );
+		const letterSpacing = await phone.evaluate( ( input ) =>
+			Number.parseFloat( getComputedStyle( input ).letterSpacing )
+		);
+		expect( letterSpacing ).toBeGreaterThan( 0 );
+		await expect( phone ).toHaveCSS( 'direction', 'ltr' );
+	}
+} );
+
+test( 'floats labels on focus or value for text fields but not OTP digits', async ( { page } ) => {
+	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
+		await loadAuthenticationPage(
+			page,
+			createMarkup( { customFields: true, template } )
+		);
+		await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
+
+		const phoneField = page.locator( '[data-auth-panel="registration"] [data-phone-step]' );
+		const phoneLabel = phoneField.locator( ':scope > label' );
+		const phoneInput = phoneField.locator( 'input[name="phone"]' );
+		const phoneLabelBeforeFocus = await phoneLabel.boundingBox();
+		const phoneInputBox = await phoneInput.boundingBox();
+		if ( ! phoneLabelBeforeFocus || ! phoneInputBox ) {
+			throw new Error( 'Phone field geometry could not be measured.' );
+		}
+		expect( phoneLabelBeforeFocus.y ).toBeGreaterThan( phoneInputBox.y );
+
+		await phoneInput.focus();
+		await expect( phoneLabel ).toHaveCSS( 'top', '-6.4px' );
+		const focusedPhoneLabel = await phoneLabel.boundingBox();
+		if ( ! focusedPhoneLabel ) {
+			throw new Error( 'Focused phone label geometry could not be measured.' );
+		}
+		expect( focusedPhoneLabel.y ).toBeLessThan( phoneInputBox.y );
+
+		const customInput = page.getByLabel( 'Display name' );
+		await customInput.fill( 'Example User' );
+		await customInput.blur();
+		const customLabel = page.locator( '[data-custom-field="display_name"] > label' );
+		await expect( customLabel ).toHaveCSS( 'top', '-6.4px' );
+		const customLabelBox = await customLabel.boundingBox();
+		const customInputBox = await customInput.boundingBox();
+		if ( ! customLabelBox || ! customInputBox ) {
+			throw new Error( 'Custom field geometry could not be measured.' );
+		}
+		expect( customLabelBox.y ).toBeLessThan( customInputBox.y );
+
+		const otpLabel = page.locator(
+			'[data-auth-panel="registration"] [data-otp-step] > label'
+		);
+		await expect( otpLabel ).not.toHaveCSS( 'position', 'absolute' );
+	}
+} );
+
+test( 'automatically requests an OTP at eleven Persian or Latin phone digits', async ( { page } ) => {
+	let requestCount = 0;
+	let requestPayload: Record< string, unknown > | undefined;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requestCount += 1;
+		requestPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'auto-phone-challenge',
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup() );
+	const phone = page.getByLabel( 'شماره تلفن همراه' );
+	await phone.fill( '۰۹۱۲۳۴۵۶۷۸۹' );
+	await expect( page.locator( '[data-auth-panel="login"] [data-otp-step]' )
+ ).toBeVisible();
+	await expect.poll( () => requestCount ).toBe( 1 );
+	expect( requestPayload ).toEqual( {
+		phone: '۰۹۱۲۳۴۵۶۷۸۹',
+		purpose: 'login',
+	} );
+} );
+
+test( 'automatically verifies when the configured OTP is complete', async ( { page } ) => {
+	let verificationPayload: Record< string, unknown > | undefined;
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'auto-verify-challenge',
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} )
+	);
+	await page.route( '**/auth/otp/verify', async ( route ) => {
+		verificationPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( { verified: true } ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await expect(
+		page.locator( '[data-auth-panel="login"] [data-otp-step]' )
+
+	).toBeVisible();
+	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
+		await page.locator( '[data-otp-digit]' ).nth( index ).fill( digit );
+	}
+	await expect.poll( () => verificationPayload ).toBeDefined();
+	expect( verificationPayload ).toMatchObject( {
+		phone: '09123456789',
+		challenge_id: 'auto-verify-challenge',
+		code: '123456',
+	} );
+} );
+
+
+test( 'automatically verifies a complete OTP pasted into the digit cells', async ( { page } ) => {
+	let verificationPayload: Record< string, unknown > | undefined;
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'pasted-auto-verify',
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} )
+	);
+	await page.route( '**/auth/otp/verify', async ( route ) => {
+		verificationPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( { verified: true } ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+	await page.locator( '[data-otp-digit]' ).first().evaluate( ( input ) => {
+		const transfer = new DataTransfer();
+		transfer.setData( 'text/plain', '۱۲۳۴۵۶' );
+		input.dispatchEvent( new ClipboardEvent( 'paste', { bubbles: true, clipboardData: transfer } ) );
+	} );
+	await expect.poll( () => verificationPayload ).toBeDefined();
+	expect( verificationPayload ).toMatchObject( {
+		challenge_id: 'pasted-auto-verify',
+		code: '123456',
+	} );
+} );
 
 test( 'requests an OTP and reveals the verification step', async ( {
 	page,
@@ -118,6 +297,7 @@ test( 'requests an OTP and reveals the verification step', async ( {
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'browser-challenge',
+				expires_in: 300,
 				resend_after: 30,
 			} ),
 		} );
@@ -125,10 +305,11 @@ test( 'requests an OTP and reveals the verification step', async ( {
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
 
 	await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
-	await expect( page.getByLabel( 'رمز یک‌بارمصرف' ) ).toBeVisible();
+	await expect( page.getByRole( 'group', { name: 'کد تأیید' } ) ).toBeVisible();
+	await expect( page.locator( '[data-otp-digit]' ) ).toHaveCount( 6 );
+	await expect( page.locator( '[data-auth-expiry]' ) ).toContainText( '300' );
 	await expect( page.locator( '[data-auth-message]' ) ).toContainText(
 		'رمز یک‌بارمصرف ارسال‌شده'
 	);
@@ -136,6 +317,100 @@ test( 'requests an OTP and reveals the verification step', async ( {
 		phone: '09123456789',
 		purpose: 'login',
 	} );
+} );
+
+test( 'shares the phone and otp interaction flow across every template', async ( { page } ) => {
+	let requestCount = 0;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requestCount += 1;
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'template-challenge-' + requestCount,
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} );
+	} );
+
+	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
+		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
+		await expect( page.locator( '.mp-otp-auth' ) ).toHaveClass( new RegExp( 'mp-otp-auth--template-' + template ) );
+		await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+		await expect( page.locator( '[data-otp-step]' ) ).toBeVisible();
+		await expect( page.locator( '[data-otp-digit]' ) ).toHaveCount( 6 );
+		await expect( page.locator( '[data-auth-change-phone]' ) ).toBeVisible();
+		await expect( page.locator( '[data-auth-expiry]' ) ).toContainText( '300' );
+	}
+	expect( requestCount ).toBe( 5 );
+} );
+
+test( 'supports keyboard navigation and deletion between OTP digit cells', async ( { page } ) => {
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'keyboard-challenge',
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} )
+	);
+
+	await loadAuthenticationPage( page, createMarkup( { dir: 'rtl' } ) );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+
+	const digits = page.locator( '[data-otp-digit]' );
+	await expect( digits.nth( 0 ) ).toBeFocused();
+	await digits.nth( 0 ).fill( '1' );
+	await expect( digits.nth( 1 ) ).toBeFocused();
+	await page.keyboard.press( 'ArrowLeft' );
+	await expect( digits.nth( 0 ) ).toBeFocused();
+	await page.keyboard.press( 'Backspace' );
+	await expect( digits.nth( 0 ) ).toHaveValue( '' );
+	await expect( page.locator( '[data-otp-code]' ) ).toHaveValue( '' );
+} );
+
+test( 'supports full-code paste and changing the destination phone number', async ( { page } ) => {
+	let requests: Array< Record< string, unknown > > = [];
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requests.push( route.request().postDataJSON() );
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'paste-challenge-' + requests.length,
+				expires_in: 300,
+				resend_after: 0,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup( { dir: 'rtl' } ) );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+
+	await page.locator( '[data-otp-digit]' ).first().evaluate( ( input ) => {
+		const transfer = new DataTransfer();
+		transfer.setData( 'text/plain', '۱۲۳۴۵' );
+		input.dispatchEvent( new ClipboardEvent( 'paste', { bubbles: true, clipboardData: transfer } ) );
+	} );
+	await expect( page.locator( '[data-otp-code]' ) ).toHaveValue( '12345' );
+	await expect( page.locator( '[data-auth-phone-display]' ) ).toHaveText( '09123456789' );
+	await expect( page.locator( '[data-otp-inputs]' ) ).toHaveAttribute( 'dir', 'ltr' );
+
+	await page.getByRole( 'button', { name: 'تغییر شماره' } ).click();
+	await expect( page.locator( '[data-otp-step]' ) ).toBeHidden();
+	await expect( page.getByLabel( 'شماره تلفن همراه' ) ).toBeEnabled();
+	await expect( page.locator( '[name="challenge_id"]' ) ).toHaveValue( '' );
+
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09111111111' );
+	await expect.poll( () => requests ).toHaveLength( 2 );
+	expect( requests[ 1 ] ).toMatchObject( { phone: '09111111111', purpose: 'login' } );
 } );
 
 test( 'switches between separate login and registration forms when custom fields exist', async ( {
@@ -177,6 +452,7 @@ test( 'sends registration fields and maps server errors to the matching field', 
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'registration-challenge',
+				expires_in: 300,
 				resend_after: 30,
 			} ),
 		} )
@@ -198,17 +474,18 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		createMarkup( { customFields: true, mode: 'both' } )
 	);
 	await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
+	// Complete registration-only fields before the phone step auto-requests OTP.
+	await page.getByLabel( 'Display name' ).fill( 'Example User' );
 	await page
 		.locator( '[data-auth-panel="registration"]' )
 		.getByLabel( 'شماره تلفن همراه' )
 		.fill( '09123456789' );
-	await page.getByLabel( 'Display name' ).fill( 'Example User' );
-	await page.getByRole( 'button', { name: 'ایجاد حساب کاربری' } ).click();
-	await page
-		.locator( '[data-auth-panel="registration"]' )
-		.getByLabel( 'رمز یک‌بارمصرف' )
-		.fill( '123456' );
-	await page.getByRole( 'button', { name: 'تأیید رمز یک‌بارمصرف' } ).click();
+	await expect(
+		page.locator( '[data-auth-panel="registration"] [data-otp-step]' )
+	).toBeVisible();
+	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
+		await page.locator( '[data-auth-panel="registration"] [data-otp-digit]' ).nth( index ).fill( digit );
+	}
 
 	await expect( page.getByLabel( 'Display name' ) ).toHaveAttribute(
 		'aria-invalid',
@@ -233,6 +510,7 @@ test( 'announces authentication errors assertively without exposing account stat
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'expired-challenge',
+				expires_in: 300,
 				resend_after: 0,
 			} ),
 		} )
@@ -249,14 +527,13 @@ test( 'announces authentication errors assertively without exposing account stat
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
-	await page.getByLabel( 'رمز یک‌بارمصرف' ).fill( '123456' );
-	await page.getByRole( 'button', { name: 'تأیید رمز یک‌بارمصرف' } ).click();
-
+	for ( const [ index, digit ] of [ '1', '2', '3', '4', '5', '6' ].entries() ) {
+		await page.locator( '[data-otp-digit]' ).nth( index ).fill( digit );
+	}
 	const message = page.locator( '[data-auth-message]' );
 	await expect( message ).toHaveAttribute( 'role', 'alert' );
 	await expect( message ).toHaveAttribute( 'aria-live', 'assertive' );
-	await expect( message ).toContainText( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.' );
+	await expect( message ).toContainText( 'اعتبار این کد به پایان رسیده است.' );
 	await expect( message ).not.toContainText( 'account exists' );
 } );
 
@@ -272,6 +549,7 @@ test( 'resend control becomes available after the countdown and requests a fresh
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'challenge-' + requestCount,
+				expires_in: 300,
 				resend_after: 0,
 			} ),
 		} );
@@ -279,7 +557,6 @@ test( 'resend control becomes available after the countdown and requests a fresh
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
 	const resend = page.getByRole( 'button', { name: 'ارسال مجدد رمز' } );
 	await expect( resend ).toBeVisible();
 	await expect( resend ).toBeEnabled();
@@ -307,6 +584,7 @@ test( 'keeps the form busy while an authentication request is pending', async ( 
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'busy-challenge',
+				expires_in: 300,
 				resend_after: 0,
 			} ),
 		} );
@@ -314,13 +592,11 @@ test( 'keeps the form busy while an authentication request is pending', async ( 
 
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
-	const submission = page.getByRole( 'button', { name: 'ادامه' } ).click();
 	await requestStarted;
 	const form = page.locator( '[data-otp-auth-form]' );
 	await expect( form ).toHaveAttribute( 'aria-busy', 'true' );
-	await expect( page.getByRole( 'button', { name: 'ادامه' } ) ).toBeDisabled();
+	await expect( page.getByRole( 'button', { name: 'ارسال کد' } ) ).toBeDisabled();
 	releaseRequest?.();
-	await submission;
 	await expect( form ).toHaveAttribute( 'aria-busy', 'false' );
 } );
 
@@ -373,6 +649,14 @@ test( 'does not render account tabs when no custom registration fields are confi
 	await expect( page.locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
 } );
 
+test( 'keeps phone entry enabled when switching to registration in password mode', async ( { page } ) => {
+	await loadAuthenticationPage( page, createMarkup( { mode: 'password' } ) );
+	await page.getByRole( 'button', { name: 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید' } ).click();
+	await expect( page.getByLabel( 'شماره تلفن همراه' ) ).toBeEnabled();
+	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
+	await expect( page.locator( '[data-otp-step]' ) ).toBeHidden();
+} );
+
 test( 'combined OTP/password mode progressively reveals password without a method selector', async ( {
 	page,
 } ) => {
@@ -393,7 +677,7 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
 	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
 	await page.getByLabel( 'گذرواژه' ).fill( 'a-long-password-value' );
-	await page.getByRole( 'button', { name: 'ادامه' } ).click();
+	await page.getByRole( 'button', { name: 'ورود' } ).click();
 	await expect.poll( () => passwordPayload ).toBeDefined();
 
 	expect( passwordPayload ).toEqual( {
@@ -401,3 +685,42 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 		password: 'a-long-password-value',
 	} );
 } );
+
+
+test( 'collapses an empty authentication message and grows only for visible feedback', async ( { page } ) => {
+	await loadAuthenticationPage( page, createMarkup() );
+	const message = page.locator( '[data-auth-message]' );
+	await expect( message ).toHaveCSS( 'min-height', '0px' );
+	await expect( message ).toHaveCSS( 'display', 'none' );
+	await message.evaluate( ( element ) => {
+		element.textContent = 'یک پیام برای کاربر';
+	} );
+	await expect( message ).toHaveCSS( 'display', 'block' );
+	await expect( message ).toContainText( 'یک پیام برای کاربر' );
+} );
+
+test( 'shows a delivery-specific Persian error for a rejected OTP delivery request', async ( { page } ) => {
+	await page.addInitScript( () => {
+		( window as Window & { melipayamakOtpAuth?: Record< string, string > } ).melipayamakOtpAuth = {
+			otp_delivery_unavailable: 'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.',
+			request_error: 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+		};
+	} );
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 503,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				code: 'otp_delivery_unavailable',
+				message: 'Verification delivery is temporarily unavailable.',
+				data: { status: 503 },
+			} ),
+		} )
+	);
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	const message = page.locator( '[data-auth-message]' );
+	await expect( message ).toContainText( 'ارسال پیامک تأیید با مشکل روبه‌رو شد' );
+	await expect( message ).not.toContainText( 'انجام درخواست ممکن نشد' );
+} );
+

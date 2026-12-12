@@ -132,7 +132,7 @@ export interface OtpSettings {
 		pattern_variables: PatternVariableSetting[];
 	};
 	login_register: {
-		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi';
+		template_id: 'basic' | 'digikala' | 'snapp' | 'tapsi' | 'occasion';
 		verification_mode: 'otp' | 'password' | 'both';
 		registration_enabled: boolean;
 		login_path_enabled: boolean;
@@ -165,6 +165,10 @@ export interface OtpSettings {
 		spacing: number;
 		font_size: number;
 		alignment: 'left' | 'center' | 'right';
+		logo_alignment: 'left' | 'center' | 'right';
+		site_name: string;
+		site_name_position: 'before' | 'after' | 'above' | 'below';
+		terms_page_id: number;
 		/** @deprecated Retained for existing saved settings; it has no frontend effect. */
 		variation: 'standard' | 'compact' | 'minimal';
 	};
@@ -258,6 +262,10 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		spacing: 16,
 		font_size: 16,
 		alignment: 'center',
+		logo_alignment: 'center',
+		site_name: '',
+		site_name_position: 'after',
+		terms_page_id: 0,
 		variation: 'standard',
 	},
 	woocommerce: {
@@ -489,7 +497,7 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		) &&
 		isRecord( settings.login_register ) &&
 		isString( settings.login_register.template_id ) &&
-		[ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
+		[ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ].includes(
 			settings.login_register.template_id
 		) &&
 		typeof settings.login_register.verification_mode === 'string' &&
@@ -680,7 +688,7 @@ export function validateSettings(
 	}
 
 	if (
-		! [ 'basic', 'digikala', 'snapp', 'tapsi' ].includes(
+		! [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ].includes(
 			settings.login_register.template_id
 		)
 	) {

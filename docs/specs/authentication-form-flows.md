@@ -27,6 +27,8 @@ The supported custom field types are text, email, phone, select, and checkbox. F
 
 The renderer uses explicit labels, semantic sections, keyboard-operable buttons, native form controls, visible focus indicators, live status feedback, and focus movement to the next required step. The root direction follows WordPress RTL state. Styles are scoped to .mp-otp-auth and use logical layout properties for RTL/LTR compatibility.
 
+Phone, password, and text/email/phone registration inputs keep their explicit associated labels and present them as floating labels: the label appears inside an empty field and moves above the field on focus or when a value is present. Phone content is right-aligned while its digit direction remains LTR in RTL layouts. Verification uses a separate accessible group of OTP digit controls and does not use this floating-label treatment.
+
 ## Delivery and rollout boundary
 
 The current production composition root still uses UnavailableOtpDeliveryGateway. Rendering a form does not enable message delivery and does not make a provider request. OTP requests will return the backend's delivery-unavailable response until a delivery adapter is separately authorized and configured.

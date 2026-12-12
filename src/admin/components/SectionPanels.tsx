@@ -1815,6 +1815,13 @@ export function SectionPanels( {
 									'melipayamak-otp'
 								),
 							},
+							{
+								value: 'occasion',
+								label: __(
+									'Occasion-based (Yalda)',
+									'melipayamak-otp'
+								),
+							},
 						] }
 						onChange={ ( templateId ) =>
 							updateLogin( {
@@ -1849,6 +1856,99 @@ export function SectionPanels( {
 						onChange={ ( logoAttachmentId ) =>
 							updateStyles( {
 								logo_attachment_id: logoAttachmentId,
+							} )
+						}
+					/>
+					<SelectControl
+						id="logo-alignment"
+						label={ __( 'Logo alignment', 'melipayamak-otp' ) }
+						value={ settings.styles.logo_alignment }
+						options={ [
+							{
+								value: 'left',
+								label: __( 'Left', 'melipayamak-otp' ),
+							},
+							{
+								value: 'center',
+								label: __( 'Center', 'melipayamak-otp' ),
+							},
+							{
+								value: 'right',
+								label: __( 'Right', 'melipayamak-otp' ),
+							},
+						] }
+						onChange={ ( logoAlignment ) =>
+							updateStyles( {
+								logo_alignment:
+									logoAlignment as OtpSettings[ 'styles' ][ 'logo_alignment' ],
+							} )
+						}
+					/>
+					<TextControl
+						id="site-name"
+						label={ __(
+							'Site name beside the logo',
+							'melipayamak-otp'
+						) }
+						value={ settings.styles.site_name }
+						maxLength={ 100 }
+						description={ __(
+							'Leave empty to use the WordPress site title. A block or shortcode can override this text.',
+							'melipayamak-otp'
+						) }
+						onChange={ ( siteName ) =>
+							updateStyles( { site_name: siteName } )
+						}
+					/>
+					<SelectControl
+						id="site-name-position"
+						label={ __( 'Site-name position', 'melipayamak-otp' ) }
+						value={ settings.styles.site_name_position }
+						options={ [
+							{
+								value: 'before',
+								label: __( 'Before logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'after',
+								label: __( 'After logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'above',
+								label: __( 'Above logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'below',
+								label: __( 'Below logo', 'melipayamak-otp' ),
+							},
+						] }
+						onChange={ ( siteNamePosition ) =>
+							updateStyles( {
+								site_name_position:
+									siteNamePosition as OtpSettings[ 'styles' ][ 'site_name_position' ],
+							} )
+						}
+					/>
+					<SelectControl
+						id="terms-page"
+						label={ __(
+							'Terms and conditions page',
+							'melipayamak-otp'
+						) }
+						value={ String( settings.styles.terms_page_id ) }
+						options={ [
+							{
+								value: '0',
+								label: __(
+									'Do not link to a page',
+									'melipayamak-otp'
+								),
+							},
+							...pageOptions,
+						] }
+						onChange={ ( pageId ) =>
+							updateStyles( {
+								terms_page_id: Number( pageId ) || 0,
 							} )
 						}
 					/>

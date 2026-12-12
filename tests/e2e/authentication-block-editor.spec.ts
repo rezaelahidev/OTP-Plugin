@@ -162,6 +162,20 @@ test( 'authentication block preview selects its own inspector and remains non-in
 	}
 	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
 
+	// Occasion/Yalda must keep the block's instance-level layout overrides in the SSR preview.
+	await page.getByRole( 'tab', { name: 'Settings' } ).click();
+	await page.getByLabel( 'Template' ).selectOption( 'occasion' );
+	const occasionPreview = firstPreview.locator( '.mp-otp-auth--template-occasion' );
+	await expect( occasionPreview ).toHaveAttribute( 'data-template-id', 'occasion' );
+	await expect( occasionPreview.locator( '.mp-otp-auth__occasion-art' ) ).toBeVisible();
+
+	await openStylesAndLayoutPanel( page );
+	await expect( page.getByRole( 'spinbutton', { name: 'Form width' } ) ).toHaveValue( '640' );
+	const occasionWidth = await occasionPreview.evaluate(
+		( element ) => getComputedStyle( element ).getPropertyValue( '--mp-otp-width' ).trim()
+	);
+	expect( occasionWidth ).toBe( '640px' );
+
 	// Focusing a block wrapper from the keyboard also transfers block selection.
 	await firstBlock.focus();
 	await expect( firstBlock ).toHaveClass( /is-selected/ );

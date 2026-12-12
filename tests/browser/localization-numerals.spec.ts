@@ -61,6 +61,7 @@ test( 'formats the resend countdown with the active Persian locale without chang
 			body: JSON.stringify( {
 				accepted: true,
 				challenge_id: 'localized-countdown',
+				expires_in: 300,
 				resend_after: 30,
 			} ),
 		} );
@@ -69,7 +70,6 @@ test( 'formats the resend countdown with the active Persian locale without chang
 	await page.goto( 'http://127.0.0.1/' );
 	await page.addScriptTag( { path: authenticationScript } );
 	await page.getByLabel( 'Phone' ).fill( '09123456789' );
-	await page.getByRole( 'button', { name: 'Continue' } ).click();
 
 	const resend = page.locator( '[data-auth-resend]' );
 	await expect( resend ).toBeVisible();
