@@ -2231,3 +2231,11 @@ msgstr "ماه قبل"
 #: src/admin/components/JalaliDatePicker.tsx
 msgid "Next month"
 msgstr "ماه بعد"
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Month"
+msgstr "ماه"
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Year"
+msgstr "سال"
