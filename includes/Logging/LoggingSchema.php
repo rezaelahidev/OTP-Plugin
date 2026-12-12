@@ -49,7 +49,7 @@ final class LoggingSchema {
 			created_at datetime NOT NULL,
 			severity varchar(10) NOT NULL,
 			category varchar(32) NOT NULL,
-			event varchar(100) NOT NULL,
+			`event` varchar(100) NOT NULL,
 			component varchar(32) DEFAULT NULL,
 			reason varchar(64) DEFAULT NULL,
 			status_code smallint(5) unsigned DEFAULT NULL,
@@ -60,7 +60,7 @@ final class LoggingSchema {
 			KEY created_at (created_at),
 			KEY severity_id (severity,id),
 			KEY category_id (category,id),
-			KEY event_id (event,id)
+			KEY event_id (`event`,id)
 		) {$charset_collate};";
 		dbDelta( $sql );
 
