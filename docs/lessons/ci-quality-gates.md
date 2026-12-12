@@ -21,7 +21,7 @@ This document records recurring failure patterns and the checks required before 
 
 - The CI `lint:css` script checks `assets/css/admin.css`, `assets/css/authentication-form.css`, and `assets/fonts.css`.
 - Watch for `no-descending-specificity`: when a base selector appears after a more specific state/template selector, move the base rule earlier or refactor the selector without changing intended cascade behavior.
-- Watch for `no-duplicate-selectors`: when later overrides are required, consolidate declarations into one selector block or use a deliberately distinct, justified selector.
+- Watch for `no-duplicate-selectors`: when later overrides are required, consolidate declarations into one selector block or use a deliberately distinct, justified selector. Do not solve selector-order warnings by creating a second copy of an existing base selector later in the file; move the new declaration into the original base rule. For example, put the field transition in the first `.mp-otp-auth__field` rule and merge the important input-border declaration into the existing input rule.
 - Review all selectors reported in one lint run together. Fixing only the first reported line may expose further ordering/duplication failures on the next run.
 - Preserve intentional theme-resistant `!important` rules and RTL/LTR behavior while restructuring selectors. Do not weaken visual overrides simply to satisfy lint.
 
@@ -38,7 +38,7 @@ This document records recurring failure patterns and the checks required before 
 ## Recent M15.5 examples
 
 - Prettier failures occurred in `assets/js/authentication-form.js` and `blocks/authentication/index.js`. Format both files using the repository's configured Prettier rules before rerunning CI.
-- Stylelint found selector-order and duplicate-selector failures in `assets/css/authentication-form.css`, including the site-name base rule, empty-message state, repeated phone-input override, and select-field override. Recheck the entire stylesheet after selector refactoring.
+- Stylelint first found selector-order and duplicate-selector failures in `assets/css/authentication-form.css`, including the site-name base rule, empty-message state, repeated phone-input override, and select-field override. The follow-up lint then exposed two additional duplicate selectors created during refactoring (`.mp-otp-auth__field` and the input border rule). Recheck the entire stylesheet after selector refactoring, and merge declarations into the original base rule rather than appending another copy.
 - Localization validation found `ورود` in the frontend JavaScript POT references but absent from the source-associated catalog after `make-json` regenerated it. The canonical PO entry had only the PHP reference; adding the JavaScript reference is the durable fix.
 - CI jobs may pass independently: do not report the PR as green while even one required job (for example localization or CSS lint) remains failed or pending.
 
