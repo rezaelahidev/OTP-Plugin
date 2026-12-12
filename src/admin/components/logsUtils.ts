@@ -212,6 +212,83 @@ export function formatLogDate(
 	}
 }
 
+/**
+ * Converts a user-entered Jalali date to the Gregorian ISO date expected by
+ * the logs REST API. Intl's Persian calendar keeps leap-year rules aligned
+ * with the browser's ICU data without shipping a second calendar library.
+ *
+ * Accepted input: YYYY/MM/DD, YYYY-MM-DD, or YYYY.MM.DD. Persian and
+ * Arabic-Indic digits are normalized before parsing.
+ */
+export function jalaliDateToIso( value: string ): string | null {
+	const normalized = value
+		.replace( /[۰-۹]/g, ( digit ) =>
+			String( digit.charCodeAt( 0 ) - 1776 )
+		)
+		.replace( /[٠-٩]/g, ( digit ) =>
+			String( digit.charCodeAt( 0 ) - 1632 )
+		)
+		.trim();
+	const match = normalized.match( /^(\\d{4})[\\/.-](\\d{1,2})[\\/.-](\\d{1,2})$/ );
+	if ( ! match ) {
+		return null;
+	}
+
+	const target = {
+		year: Number( match[ 1 ] ),
+		month: Number( match[ 2 ] ),
+		day: Number( match[ 3 ] ),
+	};
+	if (
+		target.year < 1200 ||
+		target.year > 1600 ||
+		target.month < 1 ||
+		target.month > 12 ||
+		target.day < 1 ||
+		target.day > 31
+	) {
+		return null;
+	}
+
+	const formatter = new Intl.DateTimeFormat(
+		'en-US-u-ca-persian-nu-latn',
+		{
+			calendar: 'persian',
+			numberingSystem: 'latn',
+			year: 'numeric',
+			month: 'numeric',
+			day: 'numeric',
+			timeZone: 'UTC',
+		}
+	);
+
+	// Farvardin 1 always falls in late March in Gregorian year Jalali + 621.
+	// Search that narrow boundary window and require an exact calendar match.
+	for ( let dayOffset = 18; dayOffset <= 26; dayOffset++ ) {
+		const candidate = new Date(
+			Date.UTC( target.year + 621, 2, dayOffset )
+		);
+		const parts = formatter.formatToParts( candidate );
+		const actual = Object.fromEntries(
+			parts
+				.filter( ( part ) =>
+					[ 'year', 'month', 'day' ].includes( part.type )
+				)
+				.map( ( part ) => [ part.type, Number( part.value ) ] )
+		) as { year?: number; month?: number; day?: number };
+
+		if (
+			actual.year === target.year &&
+			actual.month === target.month &&
+			actual.day === target.day
+		) {
+			return candidate.toISOString().slice( 0, 10 );
+		}
+	}
+
+	return null;
+}
+
 export function isValidDateRange( filters: LogFilters ): boolean {
 	if ( ! filters.date_from && ! filters.date_to ) {
 		return true;
