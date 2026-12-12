@@ -550,6 +550,22 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await page.setViewportSize( { width: 390, height: 844 } );
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await adminApp.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
+	expect(
+		await logsPanel.evaluate( ( element ) => getComputedStyle( element ).direction )
+	).toBe( 'rtl' );
+	expect(
+		await logsPanel
+			.locator( '.otp-app__logs-table' )
+			.evaluate( ( element ) => getComputedStyle( element ).display )
+	).toBe( 'block' );
+	const reducedMotionDuration = await logsPanel
+		.locator( '.otp-app__logs-table' )
+		.evaluate( ( element ) => getComputedStyle( element ).animationDuration );
+	expect( Number.parseFloat( reducedMotionDuration ) ).toBeGreaterThan( 0 );
+	expect( Number.parseFloat( reducedMotionDuration ) ).toBeLessThan( 0.001 );
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'OTP delivery failed' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
