@@ -110,6 +110,10 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 	await page.setViewportSize( { width: 1280, height: 900 } );
 	await page.setContent( customizedForm );
 	await page.addStyleTag( { path: authenticationStylesheet } );
+	// The fixture is inserted before its stylesheet, so allow the declared border transition to settle.
+	await expect
+		.poll( () => page.locator( '#customized-phone' ).evaluate( ( input ) => getComputedStyle( input ).borderTopColor ) )
+		.toBe( 'rgb(215, 220, 226)' );
 
 	const presentation = await page.locator( '#customized-auth' ).evaluate(
 		( element ) => {
@@ -135,45 +139,6 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 			};
 		}
 	);
-
-	const borderDiagnostics = await page.locator( '#customized-phone' ).evaluate( ( input ) => {
-		const matchedRules: Array<{
-			selector: string;
-			border: string;
-			borderTopColor: string;
-			important: string;
-		}> = [];
-		const visitRules = ( rules: CSSRuleList ) => {
-			for ( const rule of Array.from( rules ) ) {
-				if ( rule instanceof CSSStyleRule ) {
-					if ( input.matches( rule.selectorText ) ) {
-						matchedRules.push( {
-							selector: rule.selectorText,
-							border: rule.style.getPropertyValue( 'border' ),
-							borderTopColor: rule.style.getPropertyValue( 'border-top-color' ),
-							important: rule.style.getPropertyPriority( 'border-top-color' ),
-						} );
-					}
-				} else if ( 'cssRules' in rule ) {
-					visitRules( ( rule as CSSGroupingRule ).cssRules );
-				}
-			}
-		};
-		for ( const sheet of Array.from( document.styleSheets ) ) {
-			try {
-				visitRules( sheet.cssRules );
-			} catch {
-				// Ignore stylesheets that the browser does not allow this test to inspect.
-			}
-		}
-		return {
-			rootClasses: input.closest( '.mp-otp-auth' )?.className,
-			configuredBorder: getComputedStyle( input.closest( '.mp-otp-auth' ) as HTMLElement ).getPropertyValue( '--mp-otp-border' ),
-			computedBorder: getComputedStyle( input ).borderTopColor,
-			matchedRules,
-		};
-	} );
-	console.log( 'Authentication input border diagnostics:', JSON.stringify( borderDiagnostics ) );
 
 	const { marginInlineStart, marginInlineEnd, ...presentationValues } = presentation;
 
