@@ -603,7 +603,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( fromCalendar ).toBeVisible();
 	const fromDay = fromCalendar.locator( '.otp-app__jalali-calendar-day' ).first();
 	const selectedIsoDate = await fromDay.getAttribute( 'data-date' );
-	expect( selectedIsoDate ).toMatch( /^\\d{4}-\\d{2}-\\d{2}$/ );
+	expect( selectedIsoDate ).toMatch( /^\d{4}-\d{2}-\d{2}$/ );
 	await fromDay.click();
 
 	const toDateTrigger = logsPanel.getByRole( 'button', { name: 'To date (Jalali)' } );
