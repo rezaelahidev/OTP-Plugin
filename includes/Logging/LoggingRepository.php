@@ -10,12 +10,24 @@ namespace Melipayamak\Otp\Logging;
 
 use WP_Error;
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
 /**
  * Database repository for the current site's privacy-safe operational logs.
  */
 final class LoggingRepository {
+	/**
+	 * WordPress database connection.
+	 *
+	 * @var object
+	 */
 	private $database;
 
+	/**
+	 * Creates the repository.
+	 *
+	 * @param object|null $database Optional wpdb-compatible connection for tests.
+	 */
 	public function __construct( $database = null ) {
 		if ( null === $database ) {
 			global $wpdb;
@@ -27,6 +39,7 @@ final class LoggingRepository {
 		$this->database = $database;
 	}
 
+	/** Returns the active site's operational log table. */
 	public function get_table_name(): string {
 		return $this->database->prefix . LoggingSchema::TABLE_SUFFIX;
 	}
@@ -140,6 +153,7 @@ final class LoggingRepository {
 
 	/** Indicates whether the site is still above its configured row cap. */
 	public function is_over_limit( int $maximum = 10000 ): bool {
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The table name is derived from the trusted wpdb prefix and fixed suffix.
 		$count = (int) $this->database->get_var( 'SELECT COUNT(*) FROM ' . $this->get_table_name() );
 		return $count > $maximum;
 	}
@@ -182,3 +196,5 @@ final class LoggingRepository {
 		}
 	}
 }
+
+// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
