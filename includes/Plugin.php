@@ -250,7 +250,7 @@ final class Plugin {
 	 * Registers the plugin hooks.
 	 */
 	public function register(): void {
-		add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
+		add_action( 'init', array( $this, 'load_text_domain' ) );
 		$this->admin_page->register();
 		$this->assets->register();
 		$this->settings->register();
