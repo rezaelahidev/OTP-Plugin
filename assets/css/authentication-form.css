@@ -658,7 +658,6 @@
 }
 
 
-
 .mp-otp-auth--template-digikala .mp-otp-auth__message:not(:empty) {
 	padding: 0.8rem 1rem;
 	border-radius: 0.55rem;
@@ -1025,8 +1024,6 @@
 	letter-spacing: 0.12em !important;
 	text-align: center !important;
 }
-
-
 
 
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:focus) > label,
