@@ -249,7 +249,7 @@
 	line-height: 1.5;
 }
 
-.mp-otp-auth__logo {
+.mp-otp-auth__brand img {
 	display: block;
 	max-width: min(100%, 12rem);
 	height: auto;
