@@ -17,7 +17,7 @@ export type LogRecord = {
 	batch: number | null;
 };
 
-type LogsResponse = {
+export type LogsResponse = {
 	items: LogRecord[];
 	has_more: boolean;
 	next_cursor: number | null;
@@ -31,7 +31,7 @@ export type LogFilters = {
 	date_to: string;
 };
 
-const EMPTY_FILTERS: LogFilters = {
+export const EMPTY_FILTERS: LogFilters = {
 	severity: '',
 	category: '',
 	event: '',
@@ -39,14 +39,14 @@ const EMPTY_FILTERS: LogFilters = {
 	date_to: '',
 };
 
-const CATEGORY_LABELS: Record< string, string > = {
+export const CATEGORY_LABELS: Record< string, string > = {
 	authentication: __( 'Authentication', 'melipayamak-otp' ),
 	delivery: __( 'Delivery', 'melipayamak-otp' ),
 	identity: __( 'Identity', 'melipayamak-otp' ),
 	migration: __( 'Migration', 'melipayamak-otp' ),
 };
 
-const EVENT_LABELS: Record< string, string > = {
+export const EVENT_LABELS: Record< string, string > = {
 	'authentication.request_blocked': __(
 		'Authentication request blocked',
 		'melipayamak-otp'
@@ -85,7 +85,7 @@ const EVENT_LABELS: Record< string, string > = {
 	),
 };
 
-const COMPONENT_LABELS: Record< string, string > = {
+export const COMPONENT_LABELS: Record< string, string > = {
 	otp: __( 'OTP', 'melipayamak-otp' ),
 	password: __( 'Password', 'melipayamak-otp' ),
 	authentication: __( 'Authentication', 'melipayamak-otp' ),
@@ -93,7 +93,7 @@ const COMPONENT_LABELS: Record< string, string > = {
 	migration: __( 'Migration', 'melipayamak-otp' ),
 };
 
-const STATUS_LABELS: Record< string, string > = {
+export const STATUS_LABELS: Record< string, string > = {
 	finalizing: __( 'Finalizing', 'melipayamak-otp' ),
 	needs_review: __( 'Needs review', 'melipayamak-otp' ),
 	completed: __( 'Completed', 'melipayamak-otp' ),
@@ -255,7 +255,7 @@ export function buildLogsUrl(
 	return url.toString();
 }
 
-function getSafeErrorMessage( error: unknown ): string {
+export function getSafeErrorMessage( error: unknown ): string {
 	if ( ! ( error instanceof Error ) ) {
 		return getRequestError( 500 );
 	}
@@ -274,7 +274,7 @@ function getSafeErrorMessage( error: unknown ): string {
 		: getRequestError( 500 );
 }
 
-function getRequestError( status: number ): string {
+export function getRequestError( status: number ): string {
 	if ( status === 401 || status === 403 ) {
 		return __(
 			'Your administrator session or security nonce has expired. Refresh this page and try again.',
