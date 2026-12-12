@@ -175,6 +175,7 @@
 .mp-otp-auth__field-error {
 	min-height: 0;
 	margin: 0;
+	transition: opacity 160ms ease, transform 160ms ease;
 	color: var(--mp-otp-muted);
 }
 
@@ -228,6 +229,12 @@
 	justify-content: right;
 }
 
+.mp-otp-auth__site-name {
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.5;
+}
+
 .mp-otp-auth__brand[data-site-name-position="above"],
 .mp-otp-auth__brand[data-site-name-position="below"] {
 	flex-direction: column;
@@ -255,11 +262,6 @@
 	order: 1;
 }
 
-.mp-otp-auth__site-name {
-	font-size: 1.05rem;
-	font-weight: 700;
-	line-height: 1.5;
-}
 
 .mp-otp-auth__brand img {
 	display: block;
@@ -654,8 +656,7 @@
 	display: none !important;
 }
 
-.mp-otp-auth__field,
-.mp-otp-auth__message {
+.mp-otp-auth__field {
 	transition: opacity 160ms ease, transform 160ms ease;
 }
 
@@ -800,6 +801,10 @@
 	box-shadow: 0 12px 32px rgb(89 36 51 / 7%);
 	padding: clamp(1rem, 3vw, 1.6rem);
 	backdrop-filter: blur(8px);
+}
+
+.mp-otp-auth .mp-otp-auth__field select {
+	border-color: var(--mp-otp-border) !important;
 }
 
 .mp-otp-auth--template-occasion .mp-otp-auth__field input:not([type="checkbox"]),
@@ -1003,13 +1008,6 @@
 
 
 /* Shared phone and floating-label behavior. */
-.mp-otp-auth [data-phone-step] > input[name="phone"] {
-	direction: ltr;
-	font-variant-numeric: tabular-nums;
-	letter-spacing: 0.12em;
-	text-align: center;
-}
-
 .mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
 	border-color: var(--mp-otp-border);
 }
@@ -1023,16 +1021,16 @@
 
 
 /* Keep embedded form presentation stable against theme-level form styles. */
-.mp-otp-auth [data-phone-step] > input[name="phone"] {
+.mp-otp-auth .mp-otp-auth__form [data-phone-step] > input[name="phone"] {
 	direction: ltr !important;
 	letter-spacing: 0.12em !important;
 	text-align: center !important;
 }
 
-.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]),
-.mp-otp-auth .mp-otp-auth__field select {
+.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
 	border-color: var(--mp-otp-border) !important;
 }
+
 
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:focus) > label,
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:not(:placeholder-shown)) > label {
