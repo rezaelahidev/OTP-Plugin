@@ -2205,3 +2205,14 @@ msgstr ""
 #: src/admin/components/LogsPanel.tsx
 msgid "Previously loaded records remain visible. Some older records may be missing until you retry."
 msgstr ""
+#: build/index.js:1
+msgid "From date (Jalali)"
+msgstr ""
+
+#: build/index.js:1
+msgid "To date (Jalali)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter valid Jalali dates in YYYY/MM/DD format for both fields."
+msgstr ""
