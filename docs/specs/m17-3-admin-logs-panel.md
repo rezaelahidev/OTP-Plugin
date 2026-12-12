@@ -190,3 +190,7 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 - Format the Jalali year with `Intl.NumberFormat('fa-IR', { useGrouping: false })`. The default number formatter may insert a locale-specific thousands separator into a four-digit calendar year, which is not wanted in a year selector.
 - Style the month/year controls as date-picker-specific custom selects rather than relying on WordPress/browser native select appearance. Keep the chevron, focus ring, spacing, and sizing scoped to the calendar header; use logical inline padding/positioning so the controls remain correct in RTL and LTR.
 - Add browser assertions for the exact Persian year text (without comma/group separator), custom select appearance, border radius, and both selected values. Keep the Gregorian ISO conversion and month/year navigation behavior covered.
+
+### Jalali date-picker popover positioning
+- The admin main panel is a scroll container. An absolutely positioned calendar can be visually present but remain underneath the main panel's hit-testing layer, making its day buttons impossible to click in browser tests.
+- Position the open calendar with viewport coordinates from the trigger's `getBoundingClientRect()`, use `position: fixed`, and recompute on captured document scroll and window resize. Remove the position when the popover closes. Keep the date value as a Gregorian ISO string.

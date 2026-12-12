@@ -22,6 +22,12 @@ type JalaliDatePickerProps = {
 	onChange: ( value: string ) => void;
 };
 
+type CalendarPosition = {
+	top: number;
+	left: number;
+	width: number;
+};
+
 /**
  * Renders an accessible Jalali calendar picker with Gregorian ISO values.
  *
@@ -39,6 +45,8 @@ export function JalaliDatePicker( {
 }: JalaliDatePickerProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ viewDate, setViewDate ] = useState( value || getLocalTodayIso() );
+	const [ calendarPosition, setCalendarPosition ] =
+		useState< CalendarPosition | null >( null );
 	// Keep the native select option order stable while the user changes years.
 	// Re-centering this list after every selection can make the browser's open
 	// select popup retain an old option index and appear to change the value.
@@ -53,9 +61,29 @@ export function JalaliDatePicker( {
 
 	useEffect( () => {
 		if ( ! isOpen ) {
+			setCalendarPosition( null );
 			return;
 		}
 
+		const updateCalendarPosition = () => {
+			const trigger = triggerRef.current?.getBoundingClientRect();
+			if ( ! trigger ) {
+				return;
+			}
+
+			const width = Math.min( 320, window.innerWidth - 48 );
+			const left = Math.max(
+				24,
+				Math.min( trigger.right - width, window.innerWidth - width - 24 )
+			);
+			setCalendarPosition( {
+				top: trigger.bottom + 6,
+				left,
+				width,
+			} );
+		};
+
+		updateCalendarPosition();
 		previousMonthRef.current?.focus();
 		const handleKeyDown = ( event: KeyboardEvent ) => {
 			if ( event.key === 'Escape' ) {
@@ -64,8 +92,14 @@ export function JalaliDatePicker( {
 			}
 		};
 		document.addEventListener( 'keydown', handleKeyDown );
+		document.addEventListener( 'scroll', updateCalendarPosition, true );
+		window.addEventListener( 'resize', updateCalendarPosition );
 
-		return () => document.removeEventListener( 'keydown', handleKeyDown );
+		return () => {
+			document.removeEventListener( 'keydown', handleKeyDown );
+			document.removeEventListener( 'scroll', updateCalendarPosition, true );
+			window.removeEventListener( 'resize', updateCalendarPosition );
+		};
 	}, [ isOpen ] );
 
 	function toggleCalendar() {
@@ -111,6 +145,15 @@ export function JalaliDatePicker( {
 					className="otp-app__jalali-calendar"
 					role="dialog"
 					aria-label={ label }
+					style={
+						calendarPosition
+							? {
+									top: calendarPosition.top,
+									left: calendarPosition.left,
+									width: calendarPosition.width,
+								}
+							: undefined
+					}
 				>
 					<div className="otp-app__jalali-calendar-header">
 						<button
