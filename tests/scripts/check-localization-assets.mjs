@@ -83,7 +83,7 @@ const scriptCatalogs = [
 const scriptMessages = new Map();
 for ( const { source } of scriptCatalogs ) {
 	read( source );
-	const expectedHash = createHash( 'md5' ).update( read( source ) ).digest( 'hex' );
+	const expectedHash = createHash( 'md5' ).update( source ).digest( 'hex' );
 	const file = 'languages/melipayamak-otp-fa_IR-' + expectedHash + '.json';
 	const data = JSON.parse( read( file ) );
 	if (
