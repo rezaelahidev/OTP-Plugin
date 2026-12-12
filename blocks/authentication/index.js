@@ -98,7 +98,7 @@
 						'p',
 						{ className: 'components-base-control__help' },
 						help
-					)
+				  )
 				: null
 		);
 	}
