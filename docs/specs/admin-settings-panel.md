@@ -319,3 +319,14 @@ Current-panel reset follows visible ownership, not the underlying storage namesp
 ## M16.2 — Unified OTP sender settings (schema v2)
 
 The M16.2 addendum supersedes the version 1 sender-selection fields and migration assumptions in this historical settings specification. The only sender strategy selector is now `otp.sender_mode`; the canonical sender line is `otp.sender_line`. The current persisted contract, migration precedence, runtime mapping, and test coverage are documented in [M16.2 unified sender settings](./m16-2-unified-sender-settings.md).
+
+## M15.5 — Authentication branding and terms settings
+
+The Styles panel owns the site-wide defaults for authentication logo alignment, site-name override and position, and the terms-and-conditions destination.
+
+- Logo alignment defaults to center and supports left, center, and right.
+- An empty site-name override uses the current WordPress site title. A non-empty value replaces it.
+- Site-name position supports before, after, above, and below the logo.
+- The terms destination selector uses local WordPress pages. No selection leaves the terms text unlinked.
+- Gutenberg block and shortcode instances may override logo alignment, site name, site-name position, and terms page without changing site-wide defaults.
+- All new values are persisted under the existing `styles` settings group; no separate settings store or schema migration is introduced.
