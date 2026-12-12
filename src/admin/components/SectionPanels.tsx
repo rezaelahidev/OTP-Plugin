@@ -1883,17 +1883,31 @@ export function SectionPanels( {
 							'Leave empty to use the WordPress site title. A block or shortcode can override this text.',
 							'melipayamak-otp'
 						) }
-						onChange={ ( siteName ) => updateStyles( { site_name: siteName } ) }
+						onChange={ ( siteName ) =>
+							updateStyles( { site_name: siteName } )
+						}
 					/>
 					<SelectControl
 						id="site-name-position"
 						label={ __( 'Site-name position', 'melipayamak-otp' ) }
 						value={ settings.styles.site_name_position }
 						options={ [
-							{ value: 'before', label: __( 'Before logo', 'melipayamak-otp' ) },
-							{ value: 'after', label: __( 'After logo', 'melipayamak-otp' ) },
-							{ value: 'above', label: __( 'Above logo', 'melipayamak-otp' ) },
-							{ value: 'below', label: __( 'Below logo', 'melipayamak-otp' ) },
+							{
+								value: 'before',
+								label: __( 'Before logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'after',
+								label: __( 'After logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'above',
+								label: __( 'Above logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'below',
+								label: __( 'Below logo', 'melipayamak-otp' ),
+							},
 						] }
 						onChange={ ( siteNamePosition ) =>
 							updateStyles( {
@@ -1910,7 +1924,9 @@ export function SectionPanels( {
 							...pageOptions,
 						] }
 						onChange={ ( pageId ) =>
-							updateStyles( { terms_page_id: Number( pageId ) || 0 } )
+							updateStyles( {
+								terms_page_id: Number( pageId ) || 0,
+							} )
 						}
 					/>
 					<ToggleControl
