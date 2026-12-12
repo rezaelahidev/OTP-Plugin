@@ -46,6 +46,7 @@ async function overrideWordPressSiteLocale(
 				/"siteLocale":"[^"]+"/,
 				`"siteLocale":"${ locale }"`
 			);
+			expect( localizedHtml ).toContain( `"siteLocale":"${ locale }"` );
 			await route.fulfill( { response, body: localizedHtml } );
 		}
 	);
@@ -601,6 +602,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await fromDateTrigger.click();
 	const fromCalendar = logsPanel.getByRole( 'dialog', { name: 'From date (Jalali)' } );
 	await expect( fromCalendar ).toBeVisible();
+	await expect( fromCalendar ).toHaveCSS( 'direction', 'rtl' );
 	const fromDay = fromCalendar.locator( '.otp-app__jalali-calendar-day' ).first();
 	const selectedIsoDate = await fromDay.getAttribute( 'data-date' );
 	expect( selectedIsoDate ).toMatch( /^\d{4}-\d{2}-\d{2}$/ );
@@ -662,6 +664,7 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
 
 	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
+	await expect( logsPanel.locator( 'input[type="date"]' ).first() ).toHaveAttribute( 'lang', 'en-US' );
 	await expect(
 		logsPanel.locator( '.otp-app__jalali-date-picker' )
 	).toHaveCount( 0 );
