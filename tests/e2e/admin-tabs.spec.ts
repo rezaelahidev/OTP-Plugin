@@ -560,7 +560,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await logsPanel.getByLabel( 'Severity' ).selectOption( 'error' );
 	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
-	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
+	expect( requests[ requests.length - 1 ]?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
 
 	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
 	const details = page.getByRole( 'dialog' );
@@ -580,6 +580,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
-	expect( requests.at( -1 )?.method ).toBe( 'DELETE' );
-	expect( requests.at( -1 )?.nonce ).toBeTruthy();
+	expect( requests[ requests.length - 1 ]?.method ).toBe( 'DELETE' );
+	expect( requests[ requests.length - 1 ]?.nonce ).toBeTruthy();
 } );
