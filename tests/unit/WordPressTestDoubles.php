@@ -227,6 +227,16 @@ if ( ! function_exists( 'sanitize_text_field' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_html_excerpt' ) ) {
+	function wp_html_excerpt( string $text, int $length, string $more = null ): string {
+		$text = sanitize_text_field( $text );
+		if ( function_exists( 'mb_substr' ) ) {
+			return mb_substr( $text, 0, $length ) . ( mb_strlen( $text ) > $length ? (string) $more : '' );
+		}
+		return substr( $text, 0, $length ) . ( strlen( $text ) > $length ? (string) $more : '' );
+	}
+}
+
 if ( ! function_exists( 'sanitize_key' ) ) {
 	function sanitize_key( string $key ): string {
 		return strtolower( preg_replace( '/[^a-z0-9_\-]/', '', $key ) );
