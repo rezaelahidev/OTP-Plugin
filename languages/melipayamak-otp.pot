@@ -2201,3 +2201,7 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 msgid "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing."
 msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Previously loaded records remain visible. Some older records may be missing until you retry."
+msgstr ""
