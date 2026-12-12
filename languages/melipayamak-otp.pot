@@ -2038,3 +2038,28 @@ msgstr ""
 #: blocks/authentication/index.js:1
 msgid "Leave empty to inherit the site-wide name."
 msgstr ""
+
+
+#: includes/Admin/Settings.php:1
+msgid "Choose left, center, or right logo alignment."
+msgstr ""
+
+
+#: includes/Admin/Settings.php:1
+msgid "Choose a valid site-name position."
+msgstr ""
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "ثبت نام به منزله پذیرش "
+msgstr ""
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "قوانین و مقررات"
+msgstr ""
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid " سایت خواهد بود."
+msgstr ""
