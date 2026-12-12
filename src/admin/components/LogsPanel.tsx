@@ -125,17 +125,42 @@ export function LogsPanel() {
 	}
 
 	function applyFilters() {
-		const dateFrom = dateInputs.date_from ? jalaliDateToIso( dateInputs.date_from ) : '';
-		const dateTo = dateInputs.date_to ? jalaliDateToIso( dateInputs.date_to ) : '';
-		if ( ( dateInputs.date_from && ! dateFrom ) || ( dateInputs.date_to && ! dateTo ) || Boolean( dateFrom ) !== Boolean( dateTo ) ) {
-			setFilterError( __( 'Enter valid Jalali dates in YYYY/MM/DD format for both fields.', 'melipayamak-otp' ) );
+		const dateFrom = dateInputs.date_from
+			? jalaliDateToIso( dateInputs.date_from )
+			: '';
+		const dateTo = dateInputs.date_to
+			? jalaliDateToIso( dateInputs.date_to )
+			: '';
+
+		if (
+			( dateInputs.date_from && ! dateFrom ) ||
+			( dateInputs.date_to && ! dateTo ) ||
+			Boolean( dateFrom ) !== Boolean( dateTo )
+		) {
+			setFilterError(
+				__(
+					'Enter valid Jalali dates in YYYY/MM/DD format for both fields.',
+					'melipayamak-otp'
+				)
+			);
 			return;
 		}
-		const nextFilters = { ...filters, date_from: dateFrom, date_to: dateTo };
+
+		const nextFilters = {
+			...filters,
+			date_from: dateFrom,
+			date_to: dateTo,
+		};
 		if ( ! isValidDateRange( nextFilters ) ) {
-			setFilterError( __( 'Choose both dates and ensure the range is no longer than 31 days.', 'melipayamak-otp' ) );
+			setFilterError(
+				__(
+					'Choose both dates and ensure the range is no longer than 31 days.',
+					'melipayamak-otp'
+				)
+			);
 			return;
 		}
+
 		setFilterError( '' );
 		setSuccess( '' );
 		setStaleNotice( '' );
@@ -555,7 +580,12 @@ export function LogsPanel() {
 						placeholder="۱۴۰۵/۰۱/۰۱"
 						autoComplete="off"
 						value={ dateInputs.date_from }
-						onChange={ ( event ) => setDateInputs( ( current ) => ( { ...current, date_from: event.target.value } ) ) }
+						onChange={ ( event ) =>
+							setDateInputs( ( current ) => ( {
+								...current,
+								date_from: event.target.value,
+							} ) )
+						}
 					/>
 				</label>
 				<label htmlFor="otp-logs-filter-date-to">
@@ -567,7 +597,12 @@ export function LogsPanel() {
 						placeholder="۱۴۰۵/۰۱/۳۱"
 						autoComplete="off"
 						value={ dateInputs.date_to }
-						onChange={ ( event ) => setDateInputs( ( current ) => ( { ...current, date_to: event.target.value } ) ) }
+						onChange={ ( event ) =>
+							setDateInputs( ( current ) => ( {
+								...current,
+								date_to: event.target.value,
+							} ) )
+						}
 					/>
 				</label>
 				<div className="otp-app__logs-filter-actions">
@@ -616,15 +651,27 @@ export function LogsPanel() {
 					<dl className="otp-app__logs-details">
 						<div className="otp-app__logs-detail">
 							<dt>{ __( 'Record ID', 'melipayamak-otp' ) }</dt>
-							<dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">#{ String( selectedRecord.id ) }</dd>
+							<dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">
+								#{ String( selectedRecord.id ) }
+							</dd>
 						</div>
 						<div className="otp-app__logs-detail">
 							<dt>{ __( 'Date and time', 'melipayamak-otp' ) }</dt>
-							<dd className="otp-app__logs-detail-value">{ formatLogDate( selectedRecord.created_at, bootstrap?.timezone ?? 'UTC', bootstrap?.locale ) }</dd>
+							<dd className="otp-app__logs-detail-value">{ formatLogDate(
+								selectedRecord.created_at,
+								bootstrap?.timezone ?? 'UTC',
+								bootstrap?.locale
+							) }</dd>
 						</div>
 						<div className="otp-app__logs-detail">
 							<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt>
-							<dd className="otp-app__logs-detail-value"><span className={ 'otp-app__log-severity otp-app__log-severity--' + selectedRecord.severity }>{ getSeverityLabel( selectedRecord.severity ) }</span></dd>
+							<dd className="otp-app__logs-detail-value">
+								<span
+									className={ `otp-app__log-severity otp-app__log-severity--${ selectedRecord.severity }` }
+								>
+									{ getSeverityLabel( selectedRecord.severity ) }
+								</span>
+							</dd>
 						</div>
 						<div className="otp-app__logs-detail">
 							<dt>{ __( 'Category', 'melipayamak-otp' ) }</dt>
@@ -634,10 +681,31 @@ export function LogsPanel() {
 							<dt>{ __( 'Event', 'melipayamak-otp' ) }</dt>
 							<dd className="otp-app__logs-detail-value">{ EVENT_LABELS[ selectedRecord.event ] || selectedRecord.event }</dd>
 						</div>
-						{ selectedRecord.component && <div className="otp-app__logs-detail"><dt>{ __( 'Component', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value">{ COMPONENT_LABELS[ selectedRecord.component ] || selectedRecord.component }</dd></div> }
-						{ selectedRecord.reason && <div className="otp-app__logs-detail otp-app__logs-detail--wide"><dt>{ __( 'Reason', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value">{ REASON_LABELS[ selectedRecord.reason ] || selectedRecord.reason }</dd></div> }
+						{ selectedRecord.component && (
+							<div className="otp-app__logs-detail">
+								<dt>{ __( 'Component', 'melipayamak-otp' ) }</dt>
+								<dd className="otp-app__logs-detail-value">
+									{ COMPONENT_LABELS[ selectedRecord.component ] || selectedRecord.component }
+								</dd>
+							</div>
+						) }
+						{ selectedRecord.reason && (
+							<div className="otp-app__logs-detail otp-app__logs-detail--wide">
+								<dt>{ __( 'Reason', 'melipayamak-otp' ) }</dt>
+								<dd className="otp-app__logs-detail-value">
+									{ REASON_LABELS[ selectedRecord.reason ] || selectedRecord.reason }
+								</dd>
+							</div>
+						) }
 						{ selectedRecord.status_code !== null && <div className="otp-app__logs-detail"><dt>{ __( 'Status code', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">{ String( selectedRecord.status_code ) }</dd></div> }
-						{ selectedRecord.status_label && <div className="otp-app__logs-detail"><dt>{ __( 'Status', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value">{ STATUS_LABELS[ selectedRecord.status_label ] || selectedRecord.status_label }</dd></div> }
+						{ selectedRecord.status_label && (
+							<div className="otp-app__logs-detail">
+								<dt>{ __( 'Status', 'melipayamak-otp' ) }</dt>
+								<dd className="otp-app__logs-detail-value">
+									{ STATUS_LABELS[ selectedRecord.status_label ] || selectedRecord.status_label }
+								</dd>
+							</div>
+						) }
 						{ selectedRecord.count !== null && <div className="otp-app__logs-detail"><dt>{ __( 'Count', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">{ String( selectedRecord.count ) }</dd></div> }
 						{ selectedRecord.batch !== null && <div className="otp-app__logs-detail"><dt>{ __( 'Batch', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">{ String( selectedRecord.batch ) }</dd></div> }
 					</dl>
