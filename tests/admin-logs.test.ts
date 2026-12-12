@@ -71,8 +71,12 @@ describe( 'operational logs viewer helpers', () => {
 		expect( farvardin.dates[ 31 ] ).toBeNull();
 		expect( formatJalaliDate( '2026-03-21' ) ).toContain( '۱۴۰۵' );
 		expect( getJalaliWeekdayLabels() ).toHaveLength( 7 );
-		expect( shiftJalaliCalendarMonth( '2026-03-21', 1 ) ).toBe( '2026-04-21' );
-		expect( shiftJalaliCalendarMonth( '2026-03-21', -1 ) ).toBe( '2026-02-20' );
+		expect(
+			shiftJalaliCalendarMonth( '2026-03-21', 1 )
+		).toBe( '2026-04-21' );
+		expect(
+			shiftJalaliCalendarMonth( '2026-03-21', -1 )
+		).toBe( '2026-02-20' );
 	} );
 
 	it( 'serializes only the supported server filters and cursor parameters', () => {
