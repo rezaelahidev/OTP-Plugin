@@ -1184,9 +1184,9 @@
 }
 
 :where(
-	#otp-plugin-admin-app .otp-app__logs-toolbar-copy p,
-	#otp-plugin-admin-app .otp-app__logs-empty p,
-	#otp-plugin-admin-app .otp-app__logs-pagination p
+#otp-plugin-admin-app .otp-app__logs-toolbar-copy p,
+#otp-plugin-admin-app .otp-app__logs-empty p,
+#otp-plugin-admin-app .otp-app__logs-pagination p
 ) {
 	margin: 0;
 	color: var(--otp-color-text-secondary, #64748b);
@@ -1215,8 +1215,8 @@
 }
 
 :where(
-	#otp-plugin-admin-app .otp-app__logs-filters select,
-	#otp-plugin-admin-app .otp-app__logs-filters input
+#otp-plugin-admin-app .otp-app__logs-filters select,
+#otp-plugin-admin-app .otp-app__logs-filters input
 ) {
 	box-sizing: border-box;
 	width: 100%;
