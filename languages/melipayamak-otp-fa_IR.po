@@ -1971,6 +1971,7 @@ msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. ل�
 msgstr "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Logo alignment"
 msgstr "تراز لوگو"
@@ -1986,31 +1987,37 @@ msgid "Leave empty to use the WordPress site title. A block or shortcode can ove
 msgstr "برای استفاده از عنوان سایت وردپرس خالی بگذارید. بلوک یا کد کوتاه می‌تواند این متن را بازنویسی کند."
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Site-name position"
 msgstr "موقعیت نام سایت"
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Before logo"
 msgstr "قبل از لوگو"
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "After logo"
 msgstr "بعد از لوگو"
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Above logo"
 msgstr "بالای لوگو"
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Below logo"
 msgstr "پایین لوگو"
 
 
+#: blocks/authentication/index.js:1
 #: build/index.js:1
 msgid "Terms and conditions page"
 msgstr "صفحه قوانین و مقررات"
