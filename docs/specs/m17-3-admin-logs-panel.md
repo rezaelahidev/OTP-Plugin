@@ -60,7 +60,7 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Severity select: All, Info, Warning, Error.
    - Category select: All plus categories from the fixed taxonomy.
    - Event select: All plus the fixed event identifiers, grouped or labelled by category where useful.
-   - Date range: From and To controls, submitted together and validated against the API's 31-day UTC limit.
+   - Date range: From and To accept Jalali dates in `YYYY/MM/DD` format (including Persian and Arabic-Indic digits), submitted together and validated against the API's 31-day limit. Convert the selected Jalali calendar dates to Gregorian ISO `YYYY-MM-DD` before sending them to the backend; the REST contract and database filtering remain UTC/Gregorian.
    - Apply and Reset filters actions.
    - No keyword input.
 
@@ -168,7 +168,13 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 - Seed a real, privacy-safe record through the repository for the WordPress REST E2E test, then clear it in the runner's `finally` cleanup. Keep synthetic test data free of personal identifiers and provider calls.
 - Scope Playwright text assertions to the visible table or dialog. Filter `<option>` elements can contain the same event/reason labels as visible rows and cause strict-mode locator ambiguity.
 - Keep API failures generic: do not display raw REST error messages, exception text, or database details. Retain already-loaded rows after a pagination failure and explicitly tell the administrator that the displayed set may be incomplete.
-- Keep date filters in UTC while formatting displayed timestamps in the configured WordPress timezone and admin-user locale.
+- Present date-filter entry in the Jalali calendar for Persian administrators, accepting both Persian/Arabic-Indic and Latin digits. Convert Jalali dates to Gregorian ISO dates client-side before API submission; preserve the existing UTC/Gregorian REST contract and 31-day range validation. Displayed log timestamps continue to use the configured WordPress timezone and admin-user locale.
 - Respect the existing API boundary: do not add keyword search or per-entry deletion unless a separately approved backend contract supports them. The viewer's destructive action remains the existing high-water-safe clear-all operation.
 - Keep the Logs panel lazy-mounted only while its tab is active so hidden tabs do not issue background requests. Maintain explicit `htmlFor`/control IDs and avoid nested ternaries for the panel's loading/empty/data states.
 - Run the repository's WordPress-specific JS formatter/linter and CSS stylelint before final review. When selector-order rules conflict with existing admin styles, use a zero-specificity `:where(...)` wrapper for new scoped selectors rather than increasing selector specificity.
+
+
+### M17.3 follow-up — Jalali date entry and detail dialog
+- The browser's native `input[type=date]` is not a reliable Jalali-calendar control across browsers/locales. Use an explicitly labelled text input for Jalali `YYYY/MM/DD` entry, accept Persian, Arabic-Indic and Latin numerals, validate the date against the Persian calendar, then convert it to Gregorian ISO before building the REST query. Do not change backend date parsing or UTC storage.
+- Use `Intl.DateTimeFormat` with the Persian calendar for conversion rather than adding an unmaintained date-picker dependency. Validate by round-tripping the calculated Gregorian date back to the requested Jalali year/month/day; this rejects invalid month lengths and leap-day values.
+- Keep the detail dialog's definition list semantic, but group each `dt`/`dd` pair in a card-like wrapper. Use a responsive two-column grid, full-width rows for long event/reason values, logical text alignment, and a single-column mobile layout. Keep numeric identifiers LTR and tabular for readability in RTL.
