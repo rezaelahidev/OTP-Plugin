@@ -16,11 +16,13 @@ final class LoggingSchema {
 	public const OPTION_NAME = 'melipayamak_otp_logs_schema_version';
 	public const TABLE_SUFFIX = 'melipayamak_otp_logs';
 	public const CLEANUP_HOOK = 'melipayamak_otp_logs_cleanup';
+	public const CLEANUP_CONTINUE_HOOK = 'melipayamak_otp_logs_cleanup_continue';
 
 	/** Registers per-site schema and cleanup hooks. */
 	public function register(): void {
 		add_action( 'plugins_loaded', array( $this, 'maybe_upgrade' ) );
 		add_action( self::CLEANUP_HOOK, array( $this, 'run_cleanup' ) );
+		add_action( self::CLEANUP_CONTINUE_HOOK, array( $this, 'run_cleanup' ) );
 	}
 
 	/** Creates or upgrades the active site's table. */
@@ -111,14 +113,21 @@ final class LoggingSchema {
 			}
 		} elseif ( function_exists( 'wp_clear_scheduled_hook' ) ) {
 			wp_clear_scheduled_hook( self::CLEANUP_HOOK );
+			wp_clear_scheduled_hook( self::CLEANUP_CONTINUE_HOOK );
 		}
 	}
 
 	/** Runs one bounded retention/capacity cleanup pass. */
 	public function run_cleanup(): void {
 		$repository = new LoggingRepository();
-		$repository->cleanup_expired( gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) ), 500 );
+		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) );
+		$repository->cleanup_expired( $cutoff, 500 );
 		$repository->trim_to_limit( 10000, 500 );
+		if ( $repository->has_cleanup_work( $cutoff, 10000 ) && function_exists( 'wp_schedule_single_event' ) && ! wp_next_scheduled( self::CLEANUP_CONTINUE_HOOK ) ) {
+			wp_schedule_single_event( time() + 60, self::CLEANUP_CONTINUE_HOOK );
+		} elseif ( function_exists( 'wp_clear_scheduled_hook' ) ) {
+			wp_clear_scheduled_hook( self::CLEANUP_CONTINUE_HOOK );
+		}
 		$this->ensure_cleanup_schedule();
 	}
 
