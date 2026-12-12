@@ -73,3 +73,7 @@ For each task, add a short PR comment with:
 - Assert all four input border components explicitly when global/theme input styles can override shorthand declarations; retain the per-instance `--mp-otp-border` variable.
 - When a floating label changes state after typing and blur, wait for its computed target position before measuring geometry; transitions make immediate bounding-box assertions nondeterministic.
 - Registration custom fields must be completed before the 11-digit phone entry auto-submits the OTP request, because verification mode intentionally hides/disables registration-only fields.
+
+
+- When browser fixtures contain both login and registration panels, scope repeated labels/controls to the intended panel to avoid Playwright strict-mode failures.
+- If a presentation rule must override theme input styles, use a sufficiently specific descendant selector that matches both direct and wrapped field markup, while keeping the per-instance CSS variable as the source of truth.
