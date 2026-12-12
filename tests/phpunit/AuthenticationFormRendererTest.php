@@ -411,4 +411,48 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'IRANSansWeb.woff2', $fonts );
 	}
 
+
+	public function test_terms_link_and_site_branding_are_configurable(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['site_name'] = '';
+		$settings['styles']['logo_alignment'] = 'center';
+		$settings['styles']['site_name_position'] = 'after';
+		$settings['styles']['terms_page_id'] = 55;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'mp-otp-auth__brand--align-center', $html );
+		$this->assertStringContainsString( 'data-site-name-position="after"', $html );
+		$this->assertStringContainsString( '<span class="mp-otp-auth__site-name">Example Site</span>', $html );
+		$this->assertStringContainsString( 'href="https://example.test/terms/?page_id=55" target="_blank" rel="noopener noreferrer"', $html );
+		$this->assertStringContainsString( '>قوانین و مقررات</a>', $html );
+
+		$instance = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render(
+			array(
+				'logo_alignment'     => 'right',
+				'site_name'          => 'Instance Brand',
+				'site_name_position' => 'above',
+				'terms_page_id'      => 73,
+			)
+		);
+		$this->assertStringContainsString( 'mp-otp-auth__brand--align-right', $instance );
+		$this->assertStringContainsString( 'data-site-name-position="above"', $instance );
+		$this->assertStringContainsString( '<span class="mp-otp-auth__site-name">Instance Brand</span>', $instance );
+		$this->assertStringContainsString( 'href="https://example.test/terms/?page_id=73" target="_blank" rel="noopener noreferrer"', $instance );
+	}
+
+	public function test_terms_link_is_plain_text_when_no_page_is_selected(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['terms_page_id'] = 0;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringNotContainsString( 'target="_blank"', $html );
+		$this->assertStringContainsString( 'ثبت نام به منزله پذیرش', $html );
+		$this->assertStringContainsString( 'قوانین و مقررات', $html );
+	}
+
+
 }
