@@ -317,6 +317,7 @@ export function jalaliDateToIso( value: string ): string | null {
 		return null;
 	}
 	return result.toISOString().slice( 0, 10 );
+}
 
 export function isValidDateRange( filters: LogFilters ): boolean {
 	if ( ! filters.date_from && ! filters.date_to ) {
