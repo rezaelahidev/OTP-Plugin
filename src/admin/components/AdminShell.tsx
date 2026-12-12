@@ -57,8 +57,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			isOtpSettings( bootstrap.settings ) &&
 			typeof bootstrap.saveUrl === 'string' &&
 			Boolean( bootstrap.saveUrl ) &&
-			typeof bootstrap.logsUrl === 'string' &&
-			Boolean( bootstrap.logsUrl ) &&
 			typeof bootstrap.nonce === 'string' &&
 			Boolean( bootstrap.nonce ) &&
 			typeof bootstrap.credentialsSaveAllowed === 'boolean'
