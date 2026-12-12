@@ -2,7 +2,6 @@
  * External dependencies.
  */
 import { Button, Modal } from '@wordpress/components';
-import { dateI18n } from '@wordpress/date';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
 
@@ -169,9 +168,43 @@ export function getLogSummary( record: LogRecord ): string {
 		: __( 'No additional safe context', 'melipayamak-otp' );
 }
 
-export function formatLogDate( value: string ): string {
-	const utcValue = value.replace( ' ', 'T' ) + 'Z';
-	return dateI18n( 'Y-m-d H:i:s', utcValue );
+export function formatLogDate( value: string, timezone = 'UTC' ): string {
+	const utcValue = value.includes( 'T' ) ? value : `${ value.replace( ' ', 'T' ) }Z`;
+	const date = new Date( utcValue );
+
+	if ( Number.isNaN( date.getTime() ) ) {
+		return value;
+	}
+
+	const formatOptions: Intl.DateTimeFormatOptions = {
+		dateStyle: 'medium',
+		timeStyle: 'short',
+	};
+	const offset = timezone.match( /^([+-])(\d{2}):(\d{2})$/ );
+
+	if ( offset ) {
+		const minutes =
+			( Number( offset[2] ) * 60 + Number( offset[3] ) ) *
+			( offset[1] === '-' ? -1 : 1 );
+		const shiftedDate = new Date( date.getTime() + minutes * 60 * 1000 );
+
+		return new Intl.DateTimeFormat( undefined, {
+			...formatOptions,
+			timeZone: 'UTC',
+		} ).format( shiftedDate );
+	}
+
+	try {
+		return new Intl.DateTimeFormat( undefined, {
+			...formatOptions,
+			timeZone: timezone || 'UTC',
+		} ).format( date );
+	} catch {
+		return new Intl.DateTimeFormat( undefined, {
+			...formatOptions,
+			timeZone: 'UTC',
+		} ).format( date );
+	}
 }
 
 export function isValidDateRange( filters: LogFilters ): boolean {
