@@ -348,7 +348,7 @@ export function LogsPanel() {
 
 			{ success && <div className="otp-app__success-notice" role="status">{ success }</div> }
 
-			<div className="otp-app__logs-filters" aria-label={ __( 'Log filters', 'melipayamak-otp' ) }>
+			<div className="otp-app__logs-filters" role="group" aria-label={ __( 'Log filters', 'melipayamak-otp' ) }>
 				<label>
 					<span>{ __( 'Severity', 'melipayamak-otp' ) }</span>
 					<select value={ filters.severity } onChange={ ( event ) => updateFilter( 'severity', event.target.value ) }>
