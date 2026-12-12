@@ -168,7 +168,11 @@ export function getLogSummary( record: LogRecord ): string {
 		: __( 'No additional safe context', 'melipayamak-otp' );
 }
 
-export function formatLogDate( value: string, timezone = 'UTC' ): string {
+export function formatLogDate(
+	value: string,
+	timezone = 'UTC',
+	locale?: string
+): string {
 	const utcValue = value.includes( 'T' ) ? value : `${ value.replace( ' ', 'T' ) }Z`;
 	const date = new Date( utcValue );
 
@@ -176,6 +180,7 @@ export function formatLogDate( value: string, timezone = 'UTC' ): string {
 		return value;
 	}
 
+	const dateLocale = locale?.replaceAll( '_', '-' );
 	const formatOptions: Intl.DateTimeFormatOptions = {
 		dateStyle: 'medium',
 		timeStyle: 'short',
@@ -188,7 +193,7 @@ export function formatLogDate( value: string, timezone = 'UTC' ): string {
 			( offset[1] === '-' ? -1 : 1 );
 		const shiftedDate = new Date( date.getTime() + minutes * 60 * 1000 );
 
-		return new Intl.DateTimeFormat( undefined, {
+		return new Intl.DateTimeFormat( dateLocale, {
 			...formatOptions,
 			timeZone: 'UTC',
 		} ).format( shiftedDate );
