@@ -227,6 +227,7 @@ final class AuthenticationFormRenderer {
 			: ( function_exists( 'get_bloginfo' ) ? (string) get_bloginfo( 'name' ) : '' );
 		if ( isset( $attributes['site_name'] ) && is_string( $attributes['site_name'] ) && '' !== trim( $attributes['site_name'] ) ) {
 			$site_name = sanitize_text_field( $attributes['site_name'] );
+			$site_name = function_exists( 'mb_substr' ) ? mb_substr( $site_name, 0, 100 ) : substr( $site_name, 0, 100 );
 		}
 
 		$logo_alignment = isset( $attributes['logo_alignment'] ) && is_string( $attributes['logo_alignment'] ) ? $attributes['logo_alignment'] : '';
