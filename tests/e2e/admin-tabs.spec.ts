@@ -593,7 +593,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( details.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( details.locator( '.otp-app__logs-details' ) ).toHaveCSS( 'display', 'grid' );
 	await expect( details.locator( '.otp-app__logs-detail' ).first() ).toHaveCSS( 'display', 'grid' );
-	expect( await details.locator( '.otp-app__logs-details' ).evaluate( ( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length ) ).toBe( 1 );
+	expect(
+		await details
+			.locator( '.otp-app__logs-details' )
+			.evaluate(
+				( element ) =>
+					getComputedStyle( element ).gridTemplateColumns.split( ' ' )
+						.length
+			)
+	).toBe( 1 );
 	await page.keyboard.press( 'Escape' );
 	await expect( details ).toHaveCount( 0 );
 
