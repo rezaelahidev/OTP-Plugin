@@ -1833,6 +1833,10 @@ msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 
+#: includes/Provider/MeliPayamakSoapVoiceOtpTransport.php
+msgid "The voice verification provider could not confirm the request."
+msgstr "سرویس‌دهنده صوتی نتوانست درخواست را تأیید کند."
+
 #: includes/Frontend/AuthenticationFormRenderer.php
 msgid "Seconds"
 msgstr "ثانیه"
