@@ -82,6 +82,18 @@ The phone-entry and OTP-verification screenshots supplied by the user on 2026-12
 - Preserve logo visibility, attachment-ID persistence, copyright visibility/text, global settings, and per-instance override behavior.
 - Do not add arbitrary frontend logo URLs or end-user upload behavior.
 
+### 3.3.1 Approved follow-up — terms link, request errors, and brand layout
+
+- The initially empty `.mp-otp-auth__message` must have natural height and must not reserve vertical space before a message is shown. Visible feedback grows naturally to fit its content.
+- REST request failures must be mapped from the actual WordPress REST error code and HTTP status to a specific, safe, Persian-translatable user message. Delivery failure, rate limiting, challenge creation failure, server outage, malformed response, and network connectivity must not collapse into one generic message. Never expose raw provider credentials, internal exception text, or sensitive account-existence information.
+- The terms sentence remains readable when no page is selected. When a published local page is selected in Styles, link only the `قوانین و مقررات` text to that page and open it in a new tab with `rel="noopener noreferrer"`.
+- Logo-group alignment defaults to center and is configurable site-wide in Styles and per block/shortcode instance.
+- Display the WordPress site title beside the logo by default. An empty site-name override resolves dynamically from `get_bloginfo('name')`; a non-empty administrator override is used otherwise.
+- Site-name position is configurable as before, after, above, or below the logo. The global Styles value is the default; explicit block/shortcode values take precedence.
+- Preserve custom Media Library logo precedence and the bundled SVG fallback. Do not introduce arbitrary image URLs.
+- The terms page selector lists published local pages only. A missing selection leaves the terms text unlinked; invalid or unpublished page IDs fail closed.
+- The new presentation attributes are presentation-only. They must not alter authentication policy or request payloads.
+
 ### 3.4 Motion and interaction feedback
 
 - Add subtle transitions for input focus/validation, login/register tab changes, password-step visibility, OTP-step visibility, loading/submission feedback, and success/error messages.
@@ -111,13 +123,15 @@ The phone-entry and OTP-verification screenshots supplied by the user on 2026-12
 Expected files (final list may change only with evidence from implementation):
 
 - `includes/Frontend/AuthenticationFormModel.php` — allowlist the new template identifier.
-- `includes/Frontend/AuthenticationFormRenderer.php` — bundled SVG fallback and occasion template markup/decorative hooks, if required.
+- `includes/Frontend/AuthenticationFormRenderer.php` — bundled SVG fallback, shared brand layout, terms-page link, and occasion template markup/decorative hooks.
+- `includes/Admin/Settings.php`, `src/admin/settings.ts`, and `src/admin/components/SectionPanels.tsx` — validated global brand and terms settings.
+- `includes/Frontend/AuthenticationEmbedController.php`, `blocks/authentication/block.json`, and `blocks/authentication/index.js` — block/shortcode branding overrides.
 - `includes/Admin/Settings.php` — server-side template validation allowlist.
 - `src/admin/settings.ts` — TypeScript settings union/default contract.
 - `src/admin/components/SectionPanels.tsx` — Styles template option.
 - `assets/css/authentication-form.css` — shared motion and scoped Yalda/occasion presentation.
 - `assets/js/authentication-form.js` — transition hooks only if CSS cannot safely cover the existing state changes.
-- Relevant PHPUnit, Jest, browser, and WordPress Playwright tests.
+- Relevant PHPUnit, Jest, browser, and WordPress Playwright tests, including request-error mapping, empty-message sizing, terms-page safety, and global/per-instance branding precedence.
 - `docs/specs/authentication-templates.md` and `docs/specs/authentication-embeds.md` — supported template, Yalda theme, fallback, and inheritance contracts.
 - This task specification and the PR learning comment.
 
