@@ -1223,12 +1223,6 @@
 	cursor: pointer;
 }
 
-#otp-plugin-admin-app .otp-app__jalali-date-trigger:focus-visible,
-#otp-plugin-admin-app .otp-app__jalali-calendar button:focus-visible {
-	outline: 2px solid var(--otp-color-accent, #2563eb);
-	outline-offset: 2px;
-}
-
 .otp-app__jalali-date-icon {
 	margin-inline-start: 10px;
 	color: var(--otp-color-text-secondary, #64748b);
@@ -1318,6 +1312,12 @@
 	background: var(--otp-color-accent, #2563eb);
 	color: #fff;
 	font-weight: 600;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-date-trigger:focus-visible,
+#otp-plugin-admin-app .otp-app__jalali-calendar button:focus-visible {
+	outline: 2px solid var(--otp-color-accent, #2563eb);
+	outline-offset: 2px;
 }
 
 .otp-app__logs-filters {
@@ -1411,6 +1411,29 @@
 	font-size: 12px;
 }
 
+.components-modal__content .otp-app__log-severity {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	border: 1px solid currentcolor;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.components-modal__content .otp-app__log-severity--info {
+	color: #2563eb;
+}
+
+.components-modal__content .otp-app__log-severity--warning {
+	color: #a16207;
+}
+
+.components-modal__content .otp-app__log-severity--error {
+	color: #b91c1c;
+}
+
 #otp-plugin-admin-app .otp-app__log-severity {
 	display: inline-flex;
 	align-items: center;
@@ -1499,29 +1522,6 @@
 	direction: ltr;
 	text-align: start;
 	unicode-bidi: plaintext;
-}
-
-.components-modal__content .otp-app__log-severity {
-	display: inline-flex;
-	align-items: center;
-	padding: 4px 8px;
-	border: 1px solid currentcolor;
-	border-radius: 999px;
-	font-size: 12px;
-	font-weight: 600;
-	white-space: nowrap;
-}
-
-.components-modal__content .otp-app__log-severity--info {
-	color: #2563eb;
-}
-
-.components-modal__content .otp-app__log-severity--warning {
-	color: #a16207;
-}
-
-.components-modal__content .otp-app__log-severity--error {
-	color: #b91c1c;
 }
 
 #otp-plugin-admin-app .otp-app__logs-dialog-actions {
@@ -1615,8 +1615,7 @@
 	color: #245c37;
 }
 
-
-/* Direct Jalali month/year controls keep long-range calendar navigation efficient. */
+/* Jalali month/year controls. */
 #otp-plugin-admin-app .otp-app__jalali-calendar-selectors {
 	display: flex;
 	align-items: center;
@@ -1693,6 +1692,7 @@
 }
 
 @media (max-width: 360px) {
+
 	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors {
 		gap: 5px;
 	}
