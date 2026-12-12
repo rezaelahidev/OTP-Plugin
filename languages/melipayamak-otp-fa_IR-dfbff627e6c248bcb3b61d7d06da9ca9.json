@@ -1173,6 +1173,15 @@
       ],
       "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.": [
         "ثبت گزارش غیرفعال است. رویداد عملیاتی جدیدی ثبت نمی‌شود؛ رکوردهای قبلی تا پایان دوره نگهداری یا پاک‌سازی دستی در دسترس می‌مانند."
+      ],
+      "From date (Jalali)": [
+        "تاریخ شروع (شمسی)"
+      ],
+      "To date (Jalali)": [
+        "تاریخ پایان (شمسی)"
+      ],
+      "Enter valid Jalali dates in YYYY/MM/DD format for both fields.": [
+        "برای هر دو فیلد، تاریخ شمسی معتبر را با قالب YYYY/MM/DD وارد کنید."
       ]
     }
   }
