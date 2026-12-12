@@ -1039,10 +1039,16 @@
 	transform: none !important;
 }
 
-/* Preserve custom borders over theme styles. */
-.mp-otp-auth.mp-otp-auth.mp-otp-auth .mp-otp-auth__field > input:not([type="checkbox"]),
-.mp-otp-auth.mp-otp-auth.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
+/* Preserve per-instance input borders over theme and browser form styles. */
+.mp-otp-auth.mp-otp-auth.mp-otp-auth.mp-otp-auth--template-basic .mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth.mp-otp-auth.mp-otp-auth.mp-otp-auth--template-digikala .mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth.mp-otp-auth.mp-otp-auth.mp-otp-auth--template-snapp .mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth.mp-otp-auth.mp-otp-auth.mp-otp-auth--template-tapsi .mp-otp-auth__field input:not([type="checkbox"]),
+.mp-otp-auth.mp-otp-auth.mp-otp-auth.mp-otp-auth--template-occasion .mp-otp-auth__field input:not([type="checkbox"]) {
 	border: 1px solid var(--mp-otp-border, #d7dce2) !important;
-	border-color: var(--mp-otp-border, #d7dce2) !important;
+	border-top-color: var(--mp-otp-border, #d7dce2) !important;
+	border-right-color: var(--mp-otp-border, #d7dce2) !important;
+	border-bottom-color: var(--mp-otp-border, #d7dce2) !important;
+	border-left-color: var(--mp-otp-border, #d7dce2) !important;
 }
 
