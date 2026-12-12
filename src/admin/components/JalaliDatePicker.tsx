@@ -74,7 +74,10 @@ export function JalaliDatePicker( {
 			const width = Math.min( 320, window.innerWidth - 48 );
 			const left = Math.max(
 				24,
-				Math.min( trigger.right - width, window.innerWidth - width - 24 )
+				Math.min(
+					trigger.right - width,
+					window.innerWidth - width - 24
+				)
 			);
 			setCalendarPosition( {
 				top: trigger.bottom + 6,
@@ -92,7 +95,11 @@ export function JalaliDatePicker( {
 			}
 		};
 		document.addEventListener( 'keydown', handleKeyDown );
-		document.addEventListener( 'scroll', updateCalendarPosition, true );
+		document.addEventListener(
+			'scroll',
+			updateCalendarPosition,
+			true
+		);
 		window.addEventListener( 'resize', updateCalendarPosition );
 
 		return () => {
@@ -148,10 +155,10 @@ export function JalaliDatePicker( {
 					style={
 						calendarPosition
 							? {
-									top: calendarPosition.top,
-									left: calendarPosition.left,
-									width: calendarPosition.width,
-								}
+							  top: calendarPosition.top,
+							  left: calendarPosition.left,
+							  width: calendarPosition.width,
+							}
 							: undefined
 					}
 				>
