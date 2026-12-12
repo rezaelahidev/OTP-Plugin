@@ -2,7 +2,7 @@
  * Jalali calendar date picker used when the WordPress site locale is Persian.
  */
 
-import { useRef, useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
 	formatJalaliDate,
@@ -31,8 +31,15 @@ export function JalaliDatePicker( {
 		value || getLocalTodayIso()
 	);
 	const triggerRef = useRef< HTMLButtonElement >( null );
+	const previousMonthRef = useRef< HTMLButtonElement >( null );
 	const calendar = getJalaliCalendarMonth( viewDate );
 	const weekdays = getJalaliWeekdayLabels();
+
+	useEffect( () => {
+		if ( isOpen ) {
+			previousMonthRef.current?.focus();
+		}
+	}, [ isOpen ] );
 
 	function toggleCalendar() {
 		if ( ! isOpen ) {
@@ -47,7 +54,7 @@ export function JalaliDatePicker( {
 	}
 
 	return (
-		<div className="otp-app__jalali-date-picker">
+		<div className="otp-app__jalali-date-picker" dir="rtl">
 			<label htmlFor={ id }>{ label }</label>
 			<button
 				ref={ triggerRef }
@@ -58,6 +65,11 @@ export function JalaliDatePicker( {
 				aria-expanded={ isOpen }
 				aria-label={ label }
 				onClick={ toggleCalendar }
+				onKeyDown={ ( event ) => {
+					if ( event.key === 'Escape' && isOpen ) {
+						closeCalendar();
+					}
+				} }
 			>
 				<span>{ value ? formatJalaliDate( value ) : '—' }</span>
 				<span aria-hidden="true" className="otp-app__jalali-date-icon">
@@ -78,6 +90,7 @@ export function JalaliDatePicker( {
 					<div className="otp-app__jalali-calendar-header">
 						<button
 							type="button"
+							ref={ previousMonthRef }
 							aria-label={ __( 'Previous month', 'melipayamak-otp' ) }
 							onClick={ () =>
 								setViewDate(
