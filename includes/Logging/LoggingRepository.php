@@ -1,0 +1,160 @@
+<?php
+/**
+ * Stores and queries fixed-schema operational log records.
+ *
+ * @package MelipayamakOTP
+ */
+declare(strict_types=1);
+
+namespace Melipayamak\Otp\Logging;
+
+/**
+ * Database repository for the current site's privacy-safe operational logs.
+ */
+final class LoggingRepository {
+	private $database;
+
+	public function __construct( $database = null ) {
+		if ( null === $database ) {
+			global $wpdb;
+			$database = $wpdb;
+		}
+		if ( ! is_object( $database ) ) {
+			throw new \InvalidArgumentException( 'A WordPress database connection is required.' );
+		}
+		$this->database = $database;
+	}
+
+	public function get_table_name(): string {
+		return $this->database->prefix . LoggingSchema::TABLE_SUFFIX;
+	}
+
+	/** Persists only the fixed record DTO supplied by the logger. */
+	public function insert( array $record ): bool {
+		$data = array(
+			'created_at' => $record['created_at'],
+			'severity' => $record['severity'],
+			'category' => $record['category'],
+			'event' => $record['event'],
+			'component' => $record['component'],
+			'reason' => $record['reason'],
+			'status_code' => $record['status_code'],
+			'status_label' => $record['status_label'],
+			'count' => $record['count'],
+			'batch' => $record['batch'],
+		);
+		$formats = array( '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%d', '%d' );
+		return false !== $this->database->insert( $this->get_table_name(), $data, $formats );
+	}
+
+	/** Returns a bounded newest-first cursor page. */
+	public function query( array $filters = array() ): array {
+		$where = array( '1=1' );
+		$args = array();
+		if ( isset( $filters['before_id'] ) ) {
+			$where[] = 'id < %d';
+			$args[] = $filters['before_id'];
+		}
+		foreach ( array( 'severity', 'category', 'event' ) as $field ) {
+			if ( isset( $filters[ $field ] ) && '' !== $filters[ $field ] ) {
+				$where[] = $field . ' = %s';
+				$args[] = $filters[ $field ];
+			}
+		}
+		if ( isset( $filters['date_from'] ) ) {
+			$where[] = 'created_at >= %s';
+			$args[] = $filters['date_from'] . ' 00:00:00';
+		}
+		if ( isset( $filters['date_to'] ) ) {
+			$where[] = 'created_at < %s';
+			$args[] = gmdate( 'Y-m-d H:i:s', strtotime( $filters['date_to'] . ' +1 day UTC' ) );
+		}
+		$limit = isset( $filters['page_size'] ) ? max( 1, min( 100, (int) $filters['page_size'] ) ) : 25;
+		$args[] = $limit + 1;
+		$sql = 'SELECT id, created_at, severity, category, event, component, reason, status_code, status_label, count, batch FROM ' .
+			$this->get_table_name() . ' WHERE ' . implode( ' AND ', $where ) . ' ORDER BY id DESC LIMIT %d';
+		$query = $this->database->prepare( $sql, $args );
+		$rows = $this->database->get_results( $query, ARRAY_A );
+		if ( ! is_array( $rows ) ) {
+			return array( 'items' => array(), 'has_more' => false, 'next_cursor' => null );
+		}
+		$has_more = count( $rows ) > $limit;
+		if ( $has_more ) {
+			array_pop( $rows );
+		}
+		foreach ( $rows as &$row ) {
+			$row['id'] = (int) $row['id'];
+			foreach ( array( 'status_code', 'count', 'batch' ) as $number ) {
+				$row[ $number ] = null === $row[ $number ] ? null : (int) $row[ $number ];
+			}
+		}
+		unset( $row );
+		return array(
+			'items' => $rows,
+			'has_more' => $has_more,
+			'next_cursor' => $has_more && ! empty( $rows ) ? (int) end( $rows )['id'] : null,
+		);
+	}
+
+	/** Deletes at most the requested number of expired records. */
+	public function cleanup_expired( string $cutoff, int $batch_size = 500 ): int {
+		$batch_size = max( 1, min( 500, $batch_size ) );
+		$sql = $this->database->prepare(
+			'DELETE FROM ' . $this->get_table_name() . ' WHERE created_at < %s ORDER BY id ASC LIMIT %d',
+			$cutoff,
+			$batch_size
+		);
+		$result = $this->database->query( $sql );
+		return false === $result ? 0 : (int) $result;
+	}
+
+	/** Removes oldest rows in a bounded batch when the site cap is exceeded. */
+	public function trim_to_limit( int $maximum = 10000, int $batch_size = 500 ): int {
+		$maximum = max( 1, $maximum );
+		$batch_size = max( 1, min( 500, $batch_size ) );
+		$table = $this->get_table_name();
+		$count = (int) $this->database->get_var( "SELECT COUNT(*) FROM {$table}" );
+		$excess = $count - $maximum;
+		if ( $excess <= 0 ) {
+			return 0;
+		}
+		$limit = min( $batch_size, $excess );
+		$result = $this->database->query(
+			$this->database->prepare( "DELETE FROM {$table} ORDER BY id ASC LIMIT %d", $limit )
+		);
+		return false === $result ? 0 : (int) $result;
+	}
+
+	/** Captures a high-water mark and clears only rows that existed at start. */
+	public function clear_all(): array {
+		$lock_name = 'melipayamak_otp_logs_clear_lock';
+		$token = wp_generate_password( 32, false, false );
+		$lock = get_option( $lock_name, false );
+		if ( is_array( $lock ) && isset( $lock['created_at'] ) && (int) $lock['created_at'] < time() - 300 ) {
+			delete_option( $lock_name );
+		}
+		if ( ! add_option( $lock_name, array( 'token' => $token, 'created_at' => time() ), '', false ) ) {
+			return array( 'success' => false, 'cleared' => 0, 'error' => 'clear_in_progress' );
+		}
+		$cleared = 0;
+		try {
+			$table = $this->get_table_name();
+			$high_water = (int) $this->database->get_var( "SELECT COALESCE(MAX(id), 0) FROM {$table}" );
+			do {
+				$result = $this->database->query(
+					$this->database->prepare( "DELETE FROM {$table} WHERE id <= %d ORDER BY id ASC LIMIT 500", $high_water )
+				);
+				if ( false === $result ) {
+					return array( 'success' => false, 'cleared' => $cleared, 'error' => 'clear_failed' );
+				}
+				$cleared += (int) $result;
+			} while ( 500 === (int) $result );
+			return array( 'success' => true, 'cleared' => $cleared );
+		} finally {
+			$current = get_option( $lock_name, false );
+			if ( is_array( $current ) && isset( $current['token'] ) && hash_equals( $token, (string) $current['token'] ) ) {
+				delete_option( $lock_name );
+			}
+		}
+	}
+}
