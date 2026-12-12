@@ -105,14 +105,15 @@
 
 	function AuthenticationBlockEdit( props ) {
 		const attributes = props.attributes;
-		const pages = wp.data.useSelect(
-			( select ) =>
-				select( 'core' ).getEntityRecords( 'postType', 'page', {
-					per_page: 100,
-					status: 'publish',
-				} ),
-			[]
-		) || [];
+		const pages =
+			wp.data.useSelect(
+				( select ) =>
+					select( 'core' ).getEntityRecords( 'postType', 'page', {
+						per_page: 100,
+						status: 'publish',
+					} ),
+				[]
+			) || [];
 		const pageOptions = [
 			{ label: __( 'Use site default', 'melipayamak-otp' ), value: '0' },
 			...( pages || [] ).map( ( page ) => ( {
