@@ -32,12 +32,12 @@ type CalendarPosition = {
 /**
  * Renders an accessible Jalali calendar picker with Gregorian ISO values.
  *
- * @param {Object}   props               - Date picker identity, label, value, and change callback.
- * @param {string}   props.id            - Unique date-picker input ID.
- * @param {string}   props.label         - Accessible field label.
- * @param {string}   props.value         - Selected Gregorian ISO date.
- * @param {Function} props.onChange      - Called with the selected Gregorian ISO date.
- * @param            props.fallbackValue
+ * @param {Object}   props          - Date picker identity, label, value, and change callback.
+ * @param {string}   props.id       - Unique date-picker input ID.
+ * @param {string}   props.label    - Accessible field label.
+ * @param {string}   props.value    - Selected Gregorian ISO date.
+ * @param {string}   props.fallbackValue - Optional date used to choose the initial calendar month.
+ * @param {Function} props.onChange - Called with the selected Gregorian ISO date.
  */
 export function JalaliDatePicker( {
 	id,
