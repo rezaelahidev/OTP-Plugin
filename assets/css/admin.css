@@ -1620,41 +1620,85 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 6px;
+	gap: 8px;
 	min-width: 0;
 	flex: 1 1 auto;
 }
 
 #otp-plugin-admin-app .otp-app__jalali-calendar-selectors label {
+	position: relative;
 	display: block;
 	min-width: 0;
 }
 
-#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
-	box-sizing: border-box;
-	max-width: 142px;
-	min-width: 0;
-	height: 36px;
-	padding: 4px 8px;
-	border: 1px solid var(--otp-color-border, #e2e8f0);
-	border-radius: 6px;
-	background: #fff;
-	color: inherit;
-	font: inherit;
-	font-size: 12px;
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:first-child {
+	flex: 1 1 auto;
 }
 
-#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:last-child select {
-	width: 88px;
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:last-child {
+	flex: 0 0 92px;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label::after {
+	position: absolute;
+	inset-inline-start: 11px;
+	top: 50%;
+	color: var(--otp-color-text-secondary, #64748b);
+	content: "⌄";
+	font-size: 15px;
+	line-height: 1;
+	pointer-events: none;
+	transform: translateY(-60%);
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: 38px;
+	margin: 0;
+	padding: 0 12px 0 30px;
+	border: 1px solid #dbe3ed;
+	border-radius: 9px;
+	background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+	color: #263445;
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select:hover {
+	border-color: #aebdce;
+	background: #fff;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select:focus {
+	border-color: var(--otp-color-accent, #2563eb);
+	outline: 0;
+	box-shadow: 0 0 0 3px rgb(37 99 235 / 13%);
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select option {
+	background: #fff;
+	color: #263445;
 }
 
 @media (max-width: 360px) {
 	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors {
-		gap: 3px;
+		gap: 5px;
+	}
+
+	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:last-child {
+		flex-basis: 82px;
 	}
 
 	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
-		max-width: 112px;
-		padding-inline: 5px;
+		padding-inline: 8px 25px;
 	}
 }
