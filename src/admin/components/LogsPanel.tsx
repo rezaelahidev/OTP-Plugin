@@ -478,6 +478,7 @@ export function LogsPanel() {
 					isDestructive
 					disabled={ loading || loadingMore || clearing }
 					onClick={ () => setClearDialogOpen( true ) }
+					className="button otp-app__button--danger"
 				>
 					{ __( 'Clear all logs', 'melipayamak-otp' ) }
 				</Button>
@@ -793,10 +794,11 @@ export function LogsPanel() {
 							'melipayamak-otp'
 						) }
 					</p>
-					<div className="otp-app__logs-dialog-actions">
+					<div className="otp-app__modal-actions">
 						<Button
 							variant="secondary"
 							disabled={ clearing }
+							className="button otp-app__button--neutral"
 							onClick={ () => setClearDialogOpen( false ) }
 						>
 							{ __( 'Cancel', 'melipayamak-otp' ) }
@@ -806,6 +808,7 @@ export function LogsPanel() {
 							isDestructive
 							isBusy={ clearing }
 							disabled={ clearing }
+							className="button otp-app__button--danger"
 							onClick={ () => void clearAllLogs() }
 						>
 							{ clearing
