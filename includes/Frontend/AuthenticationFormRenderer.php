@@ -227,16 +227,22 @@ final class AuthenticationFormRenderer {
 			: ( function_exists( 'get_bloginfo' ) ? (string) get_bloginfo( 'name' ) : '' );
 		if ( isset( $attributes['site_name'] ) && is_string( $attributes['site_name'] ) && '' !== trim( $attributes['site_name'] ) ) {
 			$site_name = sanitize_text_field( $attributes['site_name'] );
-			$site_name = function_exists( 'mb_substr' ) ? mb_substr( $site_name, 0, 100 ) : substr( $site_name, 0, 100 );
+			$site_name = wp_html_excerpt( $site_name, 100, '' );
 		}
 
 		$logo_alignment = isset( $attributes['logo_alignment'] ) && is_string( $attributes['logo_alignment'] ) ? $attributes['logo_alignment'] : '';
 		if ( ! in_array( $logo_alignment, array( 'left', 'center', 'right' ), true ) ) {
 			$logo_alignment = isset( $styles['logo_alignment'] ) && is_string( $styles['logo_alignment'] ) ? $styles['logo_alignment'] : 'center';
 		}
+		if ( ! in_array( $logo_alignment, array( 'left', 'center', 'right' ), true ) ) {
+			$logo_alignment = 'center';
+		}
 		$site_name_position = isset( $attributes['site_name_position'] ) && is_string( $attributes['site_name_position'] ) ? $attributes['site_name_position'] : '';
 		if ( ! in_array( $site_name_position, array( 'before', 'after', 'above', 'below' ), true ) ) {
 			$site_name_position = isset( $styles['site_name_position'] ) && is_string( $styles['site_name_position'] ) ? $styles['site_name_position'] : 'after';
+		}
+		if ( ! in_array( $site_name_position, array( 'before', 'after', 'above', 'below' ), true ) ) {
+			$site_name_position = 'after';
 		}
 		$terms_page_id = isset( $attributes['terms_page_id'] ) && is_numeric( $attributes['terms_page_id'] ) && (int) $attributes['terms_page_id'] > 0
 			? (int) $attributes['terms_page_id']
