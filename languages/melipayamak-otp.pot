@@ -2233,3 +2233,11 @@ msgstr ""
 #: src/admin/components/JalaliDatePicker.tsx
 msgid "Next month"
 msgstr ""
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Month"
+msgstr ""
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Year"
+msgstr ""
