@@ -135,7 +135,6 @@ try {
 		`wp post update ${ blockFixtureId } --post_content='${ shellSafeBlockPageContent }'`,
 	] );
 
-
 	console.log( '\n[wp-env] Running Playwright against the real WordPress site.' );
 	await run(
 		npxCommand,
