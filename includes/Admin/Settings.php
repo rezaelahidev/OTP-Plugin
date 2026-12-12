@@ -396,6 +396,10 @@ final class Settings {
 				'spacing'             => 16,
 				'font_size'           => 16,
 				'alignment'           => 'center',
+				'logo_alignment'     => 'center',
+				'site_name'          => '',
+				'site_name_position' => 'after',
+				'terms_page_id'      => 0,
 				// Retained for backward compatibility; no longer controls frontend presentation.
 				'variation'          => 'standard',
 			),
@@ -504,6 +508,10 @@ final class Settings {
 				'spacing',
 				'font_size',
 				'alignment',
+				'logo_alignment',
+				'site_name',
+				'site_name_position',
+				'terms_page_id',
 				'variation',
 			),
 			'styles'
@@ -732,6 +740,21 @@ final class Settings {
 			return $this->invalid_setting( 'styles.alignment', __( 'Choose left, center, or right alignment.', 'melipayamak-otp' ) );
 		}
 
+		if ( ! is_string( $styles['logo_alignment'] ) || ! in_array( $styles['logo_alignment'], array( 'left', 'center', 'right' ), true ) ) {
+			return $this->invalid_setting( 'styles.logo_alignment', __( 'Choose left, center, or right logo alignment.', 'melipayamak-otp' ) );
+		}
+		if ( ! is_string( $styles['site_name_position'] ) || ! in_array( $styles['site_name_position'], array( 'before', 'after', 'above', 'below' ), true ) ) {
+			return $this->invalid_setting( 'styles.site_name_position', __( 'Choose a valid site-name position.', 'melipayamak-otp' ) );
+		}
+		$styles['site_name'] = $this->bounded_text( $styles['site_name'], 'styles.site_name', 100 );
+		if ( is_wp_error( $styles['site_name'] ) ) {
+			return $styles['site_name'];
+		}
+		$error = $this->validate_page_id( $styles['terms_page_id'] );
+		if ( is_wp_error( $error ) ) {
+			return $error;
+		}
+
 		// The legacy variation is accepted and preserved, but is no longer rendered.
 		if ( ! in_array( $styles['variation'], array( 'standard', 'compact', 'minimal' ), true ) ) {
 			return $this->invalid_setting( 'styles.variation', __( 'Choose an allowed legacy form style.', 'melipayamak-otp' ) );
@@ -793,6 +816,10 @@ final class Settings {
 				'spacing'             => $styles['spacing'],
 				'font_size'           => $styles['font_size'],
 				'alignment'           => $styles['alignment'],
+				'logo_alignment'     => $styles['logo_alignment'],
+				'site_name'          => $styles['site_name'],
+				'site_name_position' => $styles['site_name_position'],
+				'terms_page_id'      => $styles['terms_page_id'],
 				'variation'          => $styles['variation'],
 			),
 			'woocommerce'    => array(
