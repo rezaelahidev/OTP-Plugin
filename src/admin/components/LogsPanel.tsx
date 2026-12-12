@@ -2,13 +2,13 @@
  * External dependencies.
  */
 import { Button, Modal } from '@wordpress/components';
-import { JalaliDatePicker } from './JalaliDatePicker';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
 
 /**
  * Internal dependencies.
  */
+import { JalaliDatePicker } from './JalaliDatePicker';
 import {
 	buildLogsUrl,
 	CATEGORY_LABELS,
@@ -30,7 +30,9 @@ import {
 
 export function LogsPanel() {
 	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
-	const usesJalaliCalendar = ( bootstrap?.siteLocale || bootstrap?.locale || 'en-US' )
+	const usesJalaliCalendar = (
+		bootstrap?.siteLocale || bootstrap?.locale || 'en-US'
+	)
 		.toLowerCase()
 		.startsWith( 'fa' );
 	const [ filters, setFilters ] = useState< LogFilters >( EMPTY_FILTERS );
@@ -567,7 +569,9 @@ export function LogsPanel() {
 					/>
 				) : (
 					<label htmlFor="otp-logs-filter-date-from">
-						<span>{ __( 'From date (Gregorian)', 'melipayamak-otp' ) }</span>
+						<span>
+							{ __( 'From date (Gregorian)', 'melipayamak-otp' ) }
+						</span>
 						<input
 							dir="ltr"
 							id="otp-logs-filter-date-from"
@@ -597,7 +601,9 @@ export function LogsPanel() {
 					/>
 				) : (
 					<label htmlFor="otp-logs-filter-date-to">
-						<span>{ __( 'To date (Gregorian)', 'melipayamak-otp' ) }</span>
+						<span>
+							{ __( 'To date (Gregorian)', 'melipayamak-otp' ) }
+						</span>
 						<input
 							dir="ltr"
 							id="otp-logs-filter-date-to"
