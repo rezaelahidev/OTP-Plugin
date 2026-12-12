@@ -465,7 +465,8 @@
 
 			let result = {};
 			try {
-				result = await response.json();
+				const parsed = await response.json();
+				result = parsed && typeof parsed === 'object' ? parsed : {};
 			} catch ( error ) {
 				throw new Error(
 					t( 'invalid_server_response', t( 'request_error', '' ) )
