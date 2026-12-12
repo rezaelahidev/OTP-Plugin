@@ -116,10 +116,10 @@
 				)
 			: [];
 		const pageOptions = [
-			{ label: __( 'Use site default', 'melipayamak-otp' ), value: 0 },
+			{ label: __( 'Use site default', 'melipayamak-otp' ), value: '0' },
 			...( pages || [] ).map( ( page ) => ( {
 				label: page.title.rendered,
-				value: page.id,
+				value: String( page.id ),
 			} ) ),
 		];
 		const blockProps = wp.blockEditor.useBlockProps( {
@@ -271,7 +271,7 @@
 				} ),
 				el( SelectControl, {
 					label: __( 'Terms and conditions page', 'melipayamak-otp' ),
-					value: attributes.terms_page_id || 0,
+					value: String( attributes.terms_page_id || 0 ),
 					options: pageOptions,
 					onChange: ( value ) =>
 						set( 'terms_page_id', Number( value ) || 0 ),
