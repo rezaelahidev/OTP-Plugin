@@ -116,6 +116,20 @@ final class LoggingBackendTest extends WP_UnitTestCase {
 		$this->assertSame( 1, (int) $GLOBALS['wpdb']->get_var( 'SELECT COUNT(*) FROM ' . $this->repository->get_table_name() ) );
 	}
 
+	public function test_clear_and_cleanup_share_a_recoverable_management_lock(): void {
+		$lock_name = 'melipayamak_otp_logs_management_lock';
+		add_option( $lock_name, array( 'token' => 'synthetic-lock', 'created_at' => time() ), '', false );
+
+		$this->assertFalse( $this->repository->cleanup( gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) ) ) );
+		$clear = $this->repository->clear_all();
+		$this->assertFalse( $clear['success'] );
+		$this->assertSame( 'clear_in_progress', $clear['error'] );
+
+		delete_option( $lock_name );
+		$this->assertTrue( $this->repository->cleanup( gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) ) ) );
+		$this->assertFalse( get_option( $lock_name, false ) );
+	}
+
 	public function test_clear_operation_is_successful_and_leaves_no_preexisting_rows(): void {
 		$this->insert_record( 'authentication.request_blocked', 'warning', 'authentication' );
 		$this->insert_record( 'authentication.delivery_failed', 'error', 'delivery' );
