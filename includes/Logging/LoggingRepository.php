@@ -143,6 +143,21 @@ final class LoggingRepository {
 		return false === $result ? 0 : (int) $result;
 	}
 
+	/** Runs one retention and capacity pass under the shared management lock. */
+	public function cleanup( string $cutoff, int $maximum = 10000, int $batch_size = 500 ): bool {
+		$token = $this->acquire_management_lock();
+		if ( false === $token ) {
+			return false;
+		}
+		try {
+			$this->cleanup_expired( $cutoff, $batch_size );
+			$this->trim_to_limit( $maximum, $batch_size );
+			return true;
+		} finally {
+			$this->release_management_lock( $token );
+		}
+	}
+
 	/** Indicates whether expired records remain after a bounded cleanup pass. */
 	public function has_expired_before( string $cutoff ): bool {
 		$sql = $this->database->prepare(
@@ -166,13 +181,8 @@ final class LoggingRepository {
 
 	/** Captures a high-water mark and clears only rows that existed at start. */
 	public function clear_all(): array {
-		$lock_name = 'melipayamak_otp_logs_clear_lock';
-		$token = wp_generate_password( 32, false, false );
-		$lock = get_option( $lock_name, false );
-		if ( is_array( $lock ) && isset( $lock['created_at'] ) && (int) $lock['created_at'] < time() - 300 ) {
-			delete_option( $lock_name );
-		}
-		if ( ! add_option( $lock_name, array( 'token' => $token, 'created_at' => time() ), '', false ) ) {
+		$token = $this->acquire_management_lock();
+		if ( false === $token ) {
 			return array( 'success' => false, 'cleared' => 0, 'error' => 'clear_in_progress' );
 		}
 		$cleared = 0;
@@ -195,10 +205,30 @@ final class LoggingRepository {
 			} while ( 500 === (int) $result );
 			return array( 'success' => true, 'cleared' => $cleared );
 		} finally {
-			$current = get_option( $lock_name, false );
-			if ( is_array( $current ) && isset( $current['token'] ) && hash_equals( $token, (string) $current['token'] ) ) {
-				delete_option( $lock_name );
-			}
+			$this->release_management_lock( $token );
+		}
+	}
+
+	/** Acquires the shared clear/cleanup lock, recovering an expired lock. */
+	private function acquire_management_lock() {
+		$lock_name = 'melipayamak_otp_logs_management_lock';
+		$token = wp_generate_password( 32, false, false );
+		$lock = get_option( $lock_name, false );
+		if ( is_array( $lock ) && isset( $lock['created_at'] ) && (int) $lock['created_at'] < time() - 300 ) {
+			delete_option( $lock_name );
+		}
+		if ( ! add_option( $lock_name, array( 'token' => $token, 'created_at' => time() ), '', false ) ) {
+			return false;
+		}
+		return $token;
+	}
+
+	/** Releases the shared lock only when this operation still owns it. */
+	private function release_management_lock( string $token ): void {
+		$lock_name = 'melipayamak_otp_logs_management_lock';
+		$current = get_option( $lock_name, false );
+		if ( is_array( $current ) && isset( $current['token'] ) && hash_equals( $token, (string) $current['token'] ) ) {
+			delete_option( $lock_name );
 		}
 	}
 }
