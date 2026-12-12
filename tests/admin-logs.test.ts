@@ -63,8 +63,9 @@ describe( 'operational logs viewer helpers', () => {
 		expect( jalaliDateToIso( 'not-a-date' ) ).toBeNull();
 	} );
 
-
-	it( 'builds selectable Jalali calendar months and navigates across year boundaries', () => {
+	it(
+		'builds selectable Jalali calendar months and navigates across year boundaries',
+		() => {
 		const farvardin = getJalaliCalendarMonth( '2026-03-21' );
 		expect( farvardin.dates[ 0 ] ).toBe( '2026-03-21' );
 		expect( farvardin.dates[ 30 ] ).toBe( '2026-04-20' );
@@ -77,7 +78,8 @@ describe( 'operational logs viewer helpers', () => {
 		expect(
 			shiftJalaliCalendarMonth( '2026-03-21', -1 )
 		).toBe( '2026-02-20' );
-	} );
+		}
+	);
 
 	it( 'serializes only the supported server filters and cursor parameters', () => {
 		const filters: LogFilters = {
