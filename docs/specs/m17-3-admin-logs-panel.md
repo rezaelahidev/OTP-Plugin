@@ -1,0 +1,160 @@
+# M17.3 — Professional WordPress Admin Logs Panel
+
+**Status:** Approved implementation specification  
+**Issue:** [#80](https://github.com/rezaelahidev/OTP-Plugin/issues/80)  
+**Milestone:** M17 — Operational Logging & Admin Log Viewer  
+**Depends on:** [M17.1 architecture](./m17-1-operational-logging-architecture.md), [M17.2 backend](./m17-2-structured-logging-backend.md), [admin settings panel](./admin-settings-panel.md), [M15.3 admin UI/UX](./m15-3-professional-admin-settings-ui.md), and [security quality gates](./security-quality-gates.md).
+
+## 1. Objective
+
+Replace the Logs tab's preference-only presentation with a complete administrator-facing viewer for the local structured operational records already persisted by M17.2. The UI consumes the existing protected REST API and preserves the existing settings ownership, option key, default, validation, and save lifecycle.
+
+This issue is frontend integration only. It does not expand the logging schema, event taxonomy, REST API, retention policy, or privacy boundary.
+
+## 2. Reviewed API contract and explicit scope reconciliation
+
+The M17.2 implementation exposes:
+
+- `GET /wp-json/melipayamak-otp/v1/logs`
+- `DELETE /wp-json/melipayamak-otp/v1/logs`
+
+Both routes require `manage_options` and a valid `X-WP-Nonce` REST nonce. Requests use same-origin credentials and no-store caching.
+
+### Supported list parameters
+
+| Parameter | Contract |
+|---|---|
+| `severity` | Exact code-owned value: `info`, `warning`, or `error`. |
+| `category` | Exact code-owned category returned by the event taxonomy. |
+| `event` | Exact event identifier from the fixed event taxonomy. |
+| `date_from` / `date_to` | Both required together when either is supplied; strict `YYYY-MM-DD` UTC dates; maximum 31-day difference. |
+| `before_id` | Exclusive positive integer cursor. |
+| `page_size` | Integer 1–100; default 25. |
+
+The response contains `items`, `has_more`, and `next_cursor`. Each item contains only the fixed DTO: `id`, `created_at`, `severity`, `category`, `event`, `component`, `reason`, `status_code`, `status_label`, `count`, and `batch`.
+
+### Explicitly unsupported operations
+
+1. **Keyword search is not implemented.** The API has no search parameter and the fixed record schema has no message/body/free-text field. Do not add client-side search that implies full-history search, and do not add a free-text field or query to the backend in this issue.
+2. **Per-entry deletion is not implemented.** The only destructive endpoint clears records that existed at the start of the operation, using the backend's high-water-ID and bounded-delete behavior. Do not simulate per-entry deletion or call undocumented routes. The UI provides clear-all only.
+3. **No dedicated detail endpoint exists.** A selected row may be inspected using only the safe fields already returned in its list DTO. Do not fetch or expose additional data.
+
+These are intentional constraints from the approved M17.1 data/privacy architecture, not missing frontend features.
+
+## 3. Existing settings compatibility
+
+- Preserve `logs.error_reports_enabled` exactly.
+- Preserve the existing default (`false`), server validation, settings REST payload, draft state, save lifecycle, and reset ownership.
+- Keep the existing opt-in control in the Logs panel and explain that enabling it records privacy-filtered operational events locally; it does not enable remote telemetry.
+- The viewer remains available when logging is disabled so administrators can inspect retained history. Clearly explain that no new events are recorded while the preference is off.
+- Do not add settings keys or a settings schema migration.
+
+## 4. Panel information architecture
+
+1. **Header and opt-in card**
+   - Explain local-only operational logging and the opt-in behavior.
+   - Keep the existing setting toggle and description.
+   - Show a neutral state when logging is disabled; do not imply that disabling logging deletes retained records.
+
+2. **Filter toolbar**
+   - Severity select: All, Info, Warning, Error.
+   - Category select: All plus categories from the fixed taxonomy.
+   - Event select: All plus the fixed event identifiers, grouped or labelled by category where useful.
+   - Date range: From and To controls, submitted together and validated against the API's 31-day UTC limit.
+   - Apply and Reset filters actions.
+   - No keyword input.
+
+3. **Log records**
+   - Responsive semantic table on wide screens and readable stacked rows/cards on narrow screens.
+   - Primary columns: timestamp, severity, category/event, and a concise safe summary.
+   - Summary is composed only from translated labels for fixed event, component, reason, status, and bounded aggregate values. Never interpolate arbitrary values.
+   - Format UTC timestamps in the WordPress site's configured timezone for display. The date-filter contract remains UTC and must be labelled clearly so users are not misled.
+   - Severity is conveyed with text and accessible styling, not color alone.
+
+4. **Record inspection**
+   - Open a keyboard-accessible detail dialog/drawer from a row action.
+   - Display only the selected DTO fields; omit null values and never show database internals.
+   - Provide a clear close action, focus management, Escape handling, and an accessible dialog name/description.
+
+5. **Pagination**
+   - Default to 25 records and request no more than 100.
+   - Use `next_cursor` as `before_id`; never use offset pagination or load all records.
+   - A Load more action appends the next page without discarding already displayed records.
+   - Changing filters resets the cursor and replaces the result set.
+   - Prevent duplicate/in-flight requests and ignore stale responses from superseded filter requests.
+
+6. **Clear all**
+   - Provide a clearly destructive, explicitly labelled action.
+   - Confirmation must explain that all existing structured log records will be cleared, but logging preference and future logging remain unchanged.
+   - Do not optimistically clear the list. Only show success and clear the displayed rows after the server confirms success.
+   - On failure, retain the current rows and show a safe actionable error.
+   - Disable duplicate submissions while the request is in flight.
+
+7. **Request states**
+   - Initial loading and filter-refresh loading.
+   - Empty state for no records and a distinct empty-filter-result explanation.
+   - Error state with retry.
+   - Load-more loading/error state that preserves previously loaded rows.
+   - Stale data must not be presented as a fresh successful response after a failed refresh.
+
+## 5. Design, accessibility, localization
+
+- Follow the MeliPayamak UI Kit and M15.3 panel layout: scoped styles under `#otp-plugin-admin-app`, 12-column responsive grid, balanced cards, consistent controls, and a one-column mobile layout.
+- Reuse the existing admin shell, SettingsCard/control conventions, local Tabler icon policy, and shared notice patterns. Do not add remote icon/font/dependency requests.
+- Maintain WordPress keyboard navigation, visible focus, semantic table/list structure, accessible names, live announcements for loading/results/errors, and modal focus handling.
+- Support RTL and LTR using logical CSS properties; do not hardcode left/right layout assumptions.
+- Support reduced motion; no essential information may depend on animation.
+- All new UI strings must use the `melipayamak-otp` text domain and be included in the POT/Persian translation workflow.
+- Preserve the existing admin shell and tab IDs.
+
+## 6. Security and privacy
+
+- Use only the server-provided `logsUrl`/existing route derived from the WordPress REST base and the bootstrap REST nonce; never hardcode a production host.
+- Use `credentials: 'same-origin'`, `cache: 'no-store'`, and the `X-WP-Nonce` header for both GET and DELETE.
+- Treat all returned strings as untrusted. Render through React text nodes; never use HTML injection.
+- Do not log request/response bodies, filter values, or records to the browser console.
+- Do not add export, remote reporting, arbitrary search, per-entry mutation, or client persistence.
+- A 401/403/nonce failure must not be reported as a successful clear or list operation; give the administrator a refresh/retry path without exposing server internals.
+
+## 7. Implementation boundaries
+
+- Frontend and documentation/tests only, except a minimal bootstrap URL exposure if the current admin bootstrap does not provide a REST base/route URL. Do not change the backend route semantics.
+- Do not modify the logging schema, repository, event allowlist, retention, capacity, or REST DTO.
+- Do not change authentication, provider, migration, or other settings behavior.
+- Do not remove the existing PHP `error_log()` compatibility sink.
+- Keep implementation on a dedicated task branch and submit a PR linked to issue #80. Never commit directly to `main`/ `master`.
+
+## 8. Required automated coverage
+
+### React/unit tests
+- Opt-in toggle retains the existing settings key and normal save/reset behavior.
+- Initial load, loading, empty, filtered-empty, error, and retry states.
+- Severity/category/event/date filters and filter reset.
+- Date-range validation and query serialization.
+- Cursor pagination, append behavior, filter reset, duplicate-request prevention, and stale-response protection.
+- Detail inspection shows only safe DTO fields and is keyboard accessible.
+- Clear confirmation, nonce-protected DELETE, confirmed success, failure preservation, and duplicate-submit prevention.
+- No keyword search or per-entry delete controls/routes are exposed.
+
+### WordPress/Playwright E2E
+- Logs tab loads persisted records from the real WordPress REST endpoint.
+- Capability/nonce protection remains enforced by the existing backend.
+- Filtering and cursor pagination work with seeded records.
+- Detail inspection and clear-all confirmation work with safe feedback.
+- Logging disabled/enabled state is explained accurately and the existing preference saves normally.
+- RTL/LTR, narrow viewport, keyboard navigation, and reduced-motion behavior are checked.
+- Tests use synthetic records only and never send SMS or call a provider.
+
+### Quality gates
+Run the repository's full JavaScript lint/typecheck/build/unit suite, localization quality, PHP lint/PHPCS, PHPUnit, WordPress integration, and Playwright E2E. Resolve all failures on the final PR head and record actionable lessons in this document before completion.
+
+## 9. Acceptance criteria
+
+- The Logs tab is a real viewer backed by M17.2 persisted records; no mock data, PHP error-log scraping, or fabricated metrics.
+- Supported server-side filters and cursor pagination work correctly.
+- Safe row summaries and detail inspection never expose data outside the fixed DTO.
+- Clear-all requires confirmation and reports only server-confirmed outcomes.
+- The existing opt-in preference is unchanged and remains disabled by default.
+- All request states, accessibility, RTL/LTR, responsiveness, and Persian localization are complete.
+- No M17.1/M17.2 privacy, storage, API, or lifecycle contract is expanded.
+- All required automated checks pass on the final PR head.
