@@ -592,7 +592,7 @@ test( 'Logs tab reads and clears a persisted record through real WordPress REST'
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
 
-	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'Invalid verification code' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
 
@@ -700,16 +700,16 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
-	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
 
 	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
 	await expect(
 		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
 	).toBeVisible();
-	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
 
 	await logsPanel.getByRole( 'button', { name: 'Retry' } ).click();
-	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
 	await expect(
 		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
 	).toHaveCount( 0 );
