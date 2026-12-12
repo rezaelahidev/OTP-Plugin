@@ -17,6 +17,7 @@ import {
 	formatLogDate,
 	getLogSummary,
 	getRequestError,
+	REASON_LABELS,
 	getSafeErrorMessage,
 	getSeverityLabel,
 	isValidDateRange,
