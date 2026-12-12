@@ -148,6 +148,9 @@ export function formatJalaliDay( value: string ): string {
 	} ).format( new Date( value + 'T00:00:00.000Z' ) );
 }
 
+/**
+ * Returns Persian weekday labels ordered from Saturday through Friday.
+ */
 export function getJalaliWeekdayLabels(): string[] {
 	const saturday = Date.UTC( 2026, 2, 21 );
 	const formatter = new Intl.DateTimeFormat( 'fa-IR', {
@@ -159,6 +162,9 @@ export function getJalaliWeekdayLabels(): string[] {
 	);
 }
 
+/**
+ * Returns the browser's local current date as a Gregorian ISO date.
+ */
 export function getLocalTodayIso(): string {
 	const today = new Date();
 	return [
