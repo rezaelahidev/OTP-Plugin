@@ -236,6 +236,7 @@ msgid "Unknown setting key."
 msgstr "کلید تنظیمات ناشناخته است."
 
 #: includes/Admin/Settings.php:1207
+#: build/index.js:1
 msgid "This setting is required."
 msgstr "این تنظیم الزامی است."
 
