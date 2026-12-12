@@ -556,7 +556,11 @@ export function LogsPanel() {
 				{ usesJalaliCalendar ? (
 					<JalaliDatePicker
 						id="otp-logs-filter-date-from"
-						label={ __( 'From date', 'melipayamak-otp' ) }
+						label={
+							usesJalaliCalendar
+								? __( 'From date (Jalali)', 'melipayamak-otp' )
+								: __( 'From date (Gregorian)', 'melipayamak-otp' )
+						}
 						value={ dateInputs.date_from }
 						onChange={ ( value ) =>
 							setDateInputs( ( current ) => ( {
@@ -567,11 +571,12 @@ export function LogsPanel() {
 					/>
 				) : (
 					<label htmlFor="otp-logs-filter-date-from">
-						<span>{ __( 'From date', 'melipayamak-otp' ) }</span>
+						<span>{ __( 'From date (Gregorian)', 'melipayamak-otp' ) }</span>
 						<input
 							dir="ltr"
 							id="otp-logs-filter-date-from"
 							type="date"
+							lang={ bootstrap?.siteLocale || "en-US" }
 							value={ dateInputs.date_from }
 							onChange={ ( event ) =>
 								setDateInputs( ( current ) => ( {
@@ -585,7 +590,11 @@ export function LogsPanel() {
 				{ usesJalaliCalendar ? (
 					<JalaliDatePicker
 						id="otp-logs-filter-date-to"
-						label={ __( 'To date', 'melipayamak-otp' ) }
+						label={
+							usesJalaliCalendar
+								? __( 'To date (Jalali)', 'melipayamak-otp' )
+								: __( 'To date (Gregorian)', 'melipayamak-otp' )
+						}
 						value={ dateInputs.date_to }
 						onChange={ ( value ) =>
 							setDateInputs( ( current ) => ( {
@@ -596,11 +605,12 @@ export function LogsPanel() {
 					/>
 				) : (
 					<label htmlFor="otp-logs-filter-date-to">
-						<span>{ __( 'To date', 'melipayamak-otp' ) }</span>
+						<span>{ __( 'To date (Gregorian)', 'melipayamak-otp' ) }</span>
 						<input
 							dir="ltr"
 							id="otp-logs-filter-date-to"
 							type="date"
+							lang={ bootstrap?.siteLocale || "en-US" }
 							value={ dateInputs.date_to }
 							onChange={ ( event ) =>
 								setDateInputs( ( current ) => ( {
