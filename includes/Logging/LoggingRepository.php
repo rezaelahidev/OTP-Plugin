@@ -130,6 +130,7 @@ final class LoggingRepository {
 		$maximum = max( 1, $maximum );
 		$batch_size = max( 1, min( 500, $batch_size ) );
 		$table = $this->get_table_name();
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The table name is derived from the trusted wpdb prefix and fixed suffix.
 		$count = (int) $this->database->get_var( "SELECT COUNT(*) FROM {$table}" );
 		$excess = $count - $maximum;
 		if ( $excess <= 0 ) {
@@ -177,7 +178,12 @@ final class LoggingRepository {
 		$cleared = 0;
 		try {
 			$table = $this->get_table_name();
-			$high_water = (int) $this->database->get_var( "SELECT COALESCE(MAX(id), 0) FROM {$table}" );
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The table name is derived from the trusted wpdb prefix and fixed suffix.
+			$high_water_value = $this->database->get_var( "SELECT COALESCE(MAX(id), 0) FROM {$table}" );
+			if ( null === $high_water_value && ! empty( $this->database->last_error ) ) {
+				return array( 'success' => false, 'cleared' => 0, 'error' => 'clear_failed' );
+			}
+			$high_water = (int) $high_water_value;
 			do {
 				$result = $this->database->query(
 					$this->database->prepare( "DELETE FROM {$table} WHERE id <= %d ORDER BY id ASC LIMIT 500", $high_water )
