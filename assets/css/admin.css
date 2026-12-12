@@ -1658,8 +1658,10 @@
 	min-width: 0;
 	height: 38px;
 	margin: 0;
-	padding: 0 12px 0 30px;
+	padding: 0;
+	padding-inline: 30px 12px;
 	border: 1px solid #dbe3ed;
+	text-align: start;
 	border-radius: 9px;
 	background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
 	color: #263445;
@@ -1699,6 +1701,6 @@
 	}
 
 	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
-		padding-inline: 8px 25px;
+		padding-inline: 25px 8px;
 	}
 }
