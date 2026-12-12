@@ -11,6 +11,12 @@ import {
 	type LogFilters,
 	type LogRecord,
 } from '../src/admin/components/logsUtils';
+import {
+	formatJalaliDate,
+	getJalaliCalendarMonth,
+	getJalaliWeekdayLabels,
+	shiftJalaliCalendarMonth,
+} from '../src/admin/components/jalaliCalendar';
 
 describe( 'operational logs viewer helpers', () => {
 	it( 'validates paired UTC dates and the API maximum range', () => {
@@ -55,6 +61,18 @@ describe( 'operational logs viewer helpers', () => {
 		expect( jalaliDateToIso( '1404/12/30' ) ).toBeNull();
 		expect( jalaliDateToIso( '1405/01/32' ) ).toBeNull();
 		expect( jalaliDateToIso( 'not-a-date' ) ).toBeNull();
+	} );
+
+
+	it( 'builds selectable Jalali calendar months and navigates across year boundaries', () => {
+		const farvardin = getJalaliCalendarMonth( '2026-03-21' );
+		expect( farvardin.dates[ 0 ] ).toBe( '2026-03-21' );
+		expect( farvardin.dates[ 30 ] ).toBe( '2026-04-20' );
+		expect( farvardin.dates[ 31 ] ).toBeNull();
+		expect( formatJalaliDate( '2026-03-21' ) ).toContain( '۱۴۰۵' );
+		expect( getJalaliWeekdayLabels() ).toHaveLength( 7 );
+		expect( shiftJalaliCalendarMonth( '2026-03-21', 1 ) ).toBe( '2026-04-21' );
+		expect( shiftJalaliCalendarMonth( '2026-03-21', -1 ) ).toBe( '2026-02-20' );
 	} );
 
 	it( 'serializes only the supported server filters and cursor parameters', () => {
