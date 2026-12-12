@@ -95,6 +95,7 @@ final class Assets {
 					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
 					'logsUrl'                => rest_url( 'melipayamak-otp/v1/logs' ),
 					'timezone'               => wp_timezone_string(),
+					'locale'                 => str_replace( '_', '-', get_user_locale() ),
 					'nonce'                  => wp_create_nonce( 'wp_rest' ),
 					'credentialsSaveAllowed' => Settings::credentials_may_be_saved_over_current_transport(),
 					'roleOptions'            => Settings::get_allowed_role_options(),
