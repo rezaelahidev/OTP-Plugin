@@ -219,6 +219,8 @@ export function formatLogDate(
  *
  * Accepted input: YYYY/MM/DD, YYYY-MM-DD, or YYYY.MM.DD. Persian and
  * Arabic-Indic digits are normalized before parsing.
+ *
+ * @param value User-entered Jalali date string.
  */
 export function jalaliDateToIso( value: string ): string | null {
 	const normalized = value
@@ -250,17 +252,14 @@ export function jalaliDateToIso( value: string ): string | null {
 		return null;
 	}
 
-	const formatter = new Intl.DateTimeFormat(
-		'en-US-u-ca-persian-nu-latn',
-		{
-			calendar: 'persian',
-			numberingSystem: 'latn',
-			year: 'numeric',
-			month: 'numeric',
-			day: 'numeric',
-			timeZone: 'UTC',
-		}
-	);
+	const formatter = new Intl.DateTimeFormat( 'en-US-u-ca-persian-nu-latn', {
+		calendar: 'persian',
+		numberingSystem: 'latn',
+		year: 'numeric',
+		month: 'numeric',
+		day: 'numeric',
+		timeZone: 'UTC',
+	} );
 
 	// Farvardin 1 always falls in late March in Gregorian year Jalali + 621.
 	// Find the year boundary, then apply the Jalali month's day offset.
@@ -297,8 +296,7 @@ export function jalaliDateToIso( value: string ): string | null {
 			? ( target.month - 1 ) * 31
 			: 186 + ( target.month - 7 ) * 30;
 	const result = new Date(
-		newYear.getTime() +
-			( monthOffset + target.day - 1 ) * 86400000
+		newYear.getTime() + ( monthOffset + target.day - 1 ) * 86400000
 	);
 	const resultParts = formatter.formatToParts( result );
 	const actual = Object.fromEntries(

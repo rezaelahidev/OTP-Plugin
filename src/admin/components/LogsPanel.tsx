@@ -31,12 +31,17 @@ import {
 export function LogsPanel() {
 	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
 	const usesJalaliCalendar = (
-		bootstrap?.siteLocale || bootstrap?.locale || 'en-US'
+		bootstrap?.siteLocale ||
+		bootstrap?.locale ||
+		'en-US'
 	)
 		.toLowerCase()
 		.startsWith( 'fa' );
 	const [ filters, setFilters ] = useState< LogFilters >( EMPTY_FILTERS );
-	const [ dateInputs, setDateInputs ] = useState( { date_from: '', date_to: '' } );
+	const [ dateInputs, setDateInputs ] = useState( {
+		date_from: '',
+		date_to: '',
+	} );
 	const [ appliedFilters, setAppliedFilters ] =
 		useState< LogFilters >( EMPTY_FILTERS );
 	const [ records, setRecords ] = useState< LogRecord[] >( [] );
@@ -363,7 +368,11 @@ export function LogsPanel() {
 												'melipayamak-otp'
 											) }
 										>
-											{ formatLogDate( record.created_at, bootstrap?.timezone ?? 'UTC', bootstrap?.locale ) }
+											{ formatLogDate(
+												record.created_at,
+												bootstrap?.timezone ?? 'UTC',
+												bootstrap?.locale
+											) }
 										</td>
 										<td
 											data-label={ __(
@@ -670,7 +679,9 @@ export function LogsPanel() {
 							</dd>
 						</div>
 						<div className="otp-app__logs-detail">
-							<dt>{ __( 'Date and time', 'melipayamak-otp' ) }</dt>
+							<dt>
+								{ __( 'Date and time', 'melipayamak-otp' ) }
+							</dt>
 							<dd className="otp-app__logs-detail-value">
 								{ formatLogDate(
 									selectedRecord.created_at,
@@ -683,7 +694,9 @@ export function LogsPanel() {
 							<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt>
 							<dd className="otp-app__logs-detail-value">
 								<span
-									className={ `otp-app__log-severity otp-app__log-severity--${ selectedRecord.severity }` }
+									className={
+										`otp-app__log-severity otp-app__log-severity--${ selectedRecord.severity }`
+									}
 								>
 									{ getSeverityLabel( selectedRecord.severity ) }
 								</span>
@@ -707,7 +720,8 @@ export function LogsPanel() {
 							<div className="otp-app__logs-detail">
 								<dt>{ __( 'Component', 'melipayamak-otp' ) }</dt>
 								<dd className="otp-app__logs-detail-value">
-									{ COMPONENT_LABELS[ selectedRecord.component ] || selectedRecord.component }
+									{ COMPONENT_LABELS[ selectedRecord.component ] ||
+										selectedRecord.component }
 								</dd>
 							</div>
 						) }
@@ -715,7 +729,8 @@ export function LogsPanel() {
 							<div className="otp-app__logs-detail otp-app__logs-detail--wide">
 								<dt>{ __( 'Reason', 'melipayamak-otp' ) }</dt>
 								<dd className="otp-app__logs-detail-value">
-									{ REASON_LABELS[ selectedRecord.reason ] || selectedRecord.reason }
+									{ REASON_LABELS[ selectedRecord.reason ] ||
+										selectedRecord.reason }
 								</dd>
 							</div>
 						) }
@@ -731,7 +746,8 @@ export function LogsPanel() {
 							<div className="otp-app__logs-detail">
 								<dt>{ __( 'Status', 'melipayamak-otp' ) }</dt>
 								<dd className="otp-app__logs-detail-value">
-									{ STATUS_LABELS[ selectedRecord.status_label ] || selectedRecord.status_label }
+									{ STATUS_LABELS[ selectedRecord.status_label ] ||
+										selectedRecord.status_label }
 								</dd>
 							</div>
 						) }

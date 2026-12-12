@@ -91,9 +91,7 @@ export function getJalaliCalendarMonthStart(
  *
  * @param value Gregorian ISO date used to identify the Jalali month.
  */
-export function getJalaliCalendarMonth(
-	value: string
-): JalaliCalendarMonth {
+export function getJalaliCalendarMonth( value: string ): JalaliCalendarMonth {
 	const parts = getPersianDateParts( value );
 	const firstDay = getJalaliCalendarMonthStart( parts.year, parts.month );
 	const nextMonth =
@@ -102,19 +100,16 @@ export function getJalaliCalendarMonth(
 			: getJalaliCalendarMonthStart( parts.year, parts.month + 1 );
 	const firstTimestamp = Date.parse( firstDay + 'T00:00:00.000Z' );
 	const nextTimestamp = Date.parse( nextMonth + 'T00:00:00.000Z' );
-	const dayCount = Math.round(
-		( nextTimestamp - firstTimestamp ) / DAY_MS
-	);
-	const weekdayOffset =
-		( new Date( firstTimestamp ).getUTCDay() + 1 ) % 7;
+	const dayCount = Math.round( ( nextTimestamp - firstTimestamp ) / DAY_MS );
+	const weekdayOffset = ( new Date( firstTimestamp ).getUTCDay() + 1 ) % 7;
 	const dates = Array.from( { length: 42 }, ( _, index ) => {
 		const day = index - weekdayOffset;
 		if ( day < 0 || day >= dayCount ) {
 			return null;
 		}
-		return new Date(
-			firstTimestamp + day * DAY_MS
-		).toISOString().slice( 0, 10 );
+		return new Date( firstTimestamp + day * DAY_MS )
+			.toISOString()
+			.slice( 0, 10 );
 	} );
 
 	return {

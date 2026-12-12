@@ -25,7 +25,11 @@ type JalaliDatePickerProps = {
 /**
  * Renders an accessible Jalali calendar picker with Gregorian ISO values.
  *
- * @param props Date picker identity, label, value, and change callback.
+ * @param {JalaliDatePickerProps} props Date picker identity, label, value, and change callback.
+ * @param {string} props.id Unique date-picker input ID.
+ * @param {string} props.label Accessible field label.
+ * @param {string} props.value Selected Gregorian ISO date.
+ * @param {(value: string) => void} props.onChange Called with the selected Gregorian ISO date.
  */
 export function JalaliDatePicker( {
 	id,
@@ -34,9 +38,7 @@ export function JalaliDatePicker( {
 	onChange,
 }: JalaliDatePickerProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
-	const [ viewDate, setViewDate ] = useState(
-		value || getLocalTodayIso()
-	);
+	const [ viewDate, setViewDate ] = useState( value || getLocalTodayIso() );
 	// Keep the native select option order stable while the user changes years.
 	// Re-centering this list after every selection can make the browser's open
 	// select popup retain an old option index and appear to change the value.
@@ -50,9 +52,20 @@ export function JalaliDatePicker( {
 	const weekdays = getJalaliWeekdayLabels();
 
 	useEffect( () => {
-		if ( isOpen ) {
-			previousMonthRef.current?.focus();
+		if ( ! isOpen ) {
+			return;
 		}
+
+		previousMonthRef.current?.focus();
+		const handleKeyDown = ( event: KeyboardEvent ) => {
+			if ( event.key === 'Escape' ) {
+				setIsOpen( false );
+				triggerRef.current?.focus();
+			}
+		};
+		document.addEventListener( 'keydown', handleKeyDown );
+
+		return () => document.removeEventListener( 'keydown', handleKeyDown );
 	}, [ isOpen ] );
 
 	function toggleCalendar() {
@@ -68,15 +81,11 @@ export function JalaliDatePicker( {
 	}
 
 	function changeMonth( month: number ) {
-		setViewDate(
-			getJalaliCalendarMonthStart( navigation.year, month )
-		);
+		setViewDate( getJalaliCalendarMonthStart( navigation.year, month ) );
 	}
 
 	function changeYear( year: number ) {
-		setViewDate(
-			getJalaliCalendarMonthStart( year, navigation.month )
-		);
+		setViewDate( getJalaliCalendarMonthStart( year, navigation.month ) );
 	}
 
 	return (
@@ -91,11 +100,6 @@ export function JalaliDatePicker( {
 				aria-expanded={ isOpen }
 				aria-label={ label }
 				onClick={ toggleCalendar }
-				onKeyDown={ ( event ) => {
-					if ( event.key === 'Escape' && isOpen ) {
-						closeCalendar();
-					}
-				} }
 			>
 				<span>{ value ? formatJalaliDate( value ) : '—' }</span>
 				<span aria-hidden="true" className="otp-app__jalali-date-icon">
@@ -107,11 +111,6 @@ export function JalaliDatePicker( {
 					className="otp-app__jalali-calendar"
 					role="dialog"
 					aria-label={ label }
-					onKeyDown={ ( event ) => {
-						if ( event.key === 'Escape' ) {
-							closeCalendar();
-						}
-					} }
 				>
 					<div className="otp-app__jalali-calendar-header">
 						<button
@@ -130,18 +129,21 @@ export function JalaliDatePicker( {
 							‹
 						</button>
 						<div className="otp-app__jalali-calendar-selectors">
-							<label>
+							<label htmlFor={ id + '-month' }>
 								<span className="screen-reader-text">
 									{ __( 'Month', 'melipayamak-otp' ) }
 								</span>
 								<select
+									id={ id + '-month' }
 									aria-label={ __(
 										'Month',
 										'melipayamak-otp'
 									) }
 									value={ navigation.month }
 									onChange={ ( event ) =>
-										changeMonth( Number( event.target.value ) )
+										changeMonth(
+											Number( event.target.value )
+										)
 									}
 								>
 									{ navigation.months.map( ( month ) => (
@@ -154,25 +156,28 @@ export function JalaliDatePicker( {
 									) ) }
 								</select>
 							</label>
-							<label>
+							<label htmlFor={ id + '-year' }>
 								<span className="screen-reader-text">
 									{ __( 'Year', 'melipayamak-otp' ) }
 								</span>
 								<select
+									id={ id + '-year' }
 									aria-label={ __(
 										'Year',
 										'melipayamak-otp'
 									) }
 									value={ navigation.year }
 									onChange={ ( event ) =>
-										changeYear( Number( event.target.value ) )
+										changeYear(
+											Number( event.target.value )
+										)
 									}
 								>
 									{ yearOptions.map( ( year ) => (
 										<option key={ year } value={ year }>
-											{ new Intl.NumberFormat( 'fa-IR', { useGrouping: false } ).format(
-												year
-											) }
+											{ new Intl.NumberFormat( 'fa-IR', {
+												useGrouping: false,
+											} ).format( year ) }
 										</option>
 									) ) }
 								</select>
@@ -180,10 +185,7 @@ export function JalaliDatePicker( {
 						</div>
 						<button
 							type="button"
-							aria-label={ __(
-								'Next month',
-								'melipayamak-otp'
-							) }
+							aria-label={ __( 'Next month', 'melipayamak-otp' ) }
 							onClick={ () =>
 								setViewDate(
 									shiftJalaliCalendarMonth( viewDate, 1 )
