@@ -583,3 +583,24 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests[ requests.length - 1 ]?.method ).toBe( 'DELETE' );
 	expect( requests[ requests.length - 1 ]?.nonce ).toBeTruthy();
 } );
+
+
+test( 'Logs tab reads and clears a persisted record through real WordPress REST', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+
+	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	await expect( logsPanel.getByText( 'Invalid verification code' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
+
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	const confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
+
+	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
+	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
+} );
