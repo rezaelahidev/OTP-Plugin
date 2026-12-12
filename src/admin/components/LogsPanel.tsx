@@ -608,7 +608,7 @@ export function LogsPanel() {
 							dir="ltr"
 							id="otp-logs-filter-date-to"
 							type="date"
-							lang={ bootstrap?.siteLocale || "en-US" }
+							lang={ bootstrap?.siteLocale || 'en-US' }
 							value={ dateInputs.date_to }
 							onChange={ ( event ) =>
 								setDateInputs( ( current ) => ( {
