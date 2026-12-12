@@ -95,3 +95,10 @@ For each task, add a short PR comment with:
 - A later broad selector such as `.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"])` must not follow a more-specific version of the same selector. Stylelint's `no-descending-specificity` flags this even when the later declaration only sets `border-color`.
 - Before adding a theme override, check whether an existing scoped high-specificity declaration already sets the same property/value from the instance variable. Remove a redundant lower-specificity override rather than duplicating the cascade.
 - Keep one intentional, scoped border rule using `--mp-otp-border` and verify the actual computed browser border in CI.
+
+### CSS transitions in browser fixtures
+
+- When a browser fixture is inserted before its stylesheet, CSS transitions can animate from the browser's initial control style to the plugin's declared style. An immediate `getComputedStyle()` read may therefore capture an intermediate value even when the correct custom property and winning selector are present.
+- For assertions about the final presentation value, use Playwright `expect.poll()` against the computed property and wait for the exact target value. Do not add more specificity, hard-code a color, remove the production transition, or weaken the assertion to work around a timing issue.
+- Keep diagnostic CSSOM logging temporary: use it to establish whether the scoped rule matches and the custom property resolves, then remove it once the root cause is known.
+
