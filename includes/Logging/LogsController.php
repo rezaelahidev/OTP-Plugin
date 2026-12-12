@@ -100,6 +100,9 @@ final class LogsController {
 			}
 			$filters[ $field ] = $value;
 		}
+		if ( isset( $filters['date_from'] ) !== isset( $filters['date_to'] ) ) {
+			return $this->invalid_filter( 'date_range' );
+		}
 		if ( isset( $filters['date_from'], $filters['date_to'] ) ) {
 			$from = new \DateTimeImmutable( $filters['date_from'], new \DateTimeZone( 'UTC' ) );
 			$to = new \DateTimeImmutable( $filters['date_to'], new \DateTimeZone( 'UTC' ) );
