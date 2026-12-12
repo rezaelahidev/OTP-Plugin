@@ -481,3 +481,105 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 		await expect( toggle ).toBeChecked( { checked: initialChecked } );
 	}
 } );
+
+
+test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-all', async ( {
+	page,
+} ) => {
+	const requests: Array<{ method: string; url: URL; nonce: string | undefined }> = [];
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			const request = route.request();
+			const url = new URL( request.url() );
+			requests.push( {
+				method: request.method(),
+				url,
+				nonce: request.headers()[ 'x-wp-nonce' ],
+			} );
+
+			if ( request.method() === 'DELETE' ) {
+				await route.fulfill( {
+					status: 200,
+					contentType: 'application/json',
+					body: JSON.stringify( { success: true, cleared: 2 } ),
+				} );
+				return;
+			}
+
+			const secondPage = url.searchParams.get( 'before_id' ) === '100';
+			const item = secondPage
+				? {
+						id: 99,
+						created_at: '2026-12-11 08:30:00',
+						severity: 'warning',
+						category: 'authentication',
+						event: 'authentication.verification_failed',
+						component: 'otp',
+						reason: 'invalid_code',
+						status_code: null,
+						status_label: null,
+						count: null,
+						batch: null,
+				  }
+				: {
+						id: 101,
+						created_at: '2026-12-12 08:00:00',
+						severity: 'error',
+						category: 'delivery',
+						event: 'authentication.delivery_failed',
+						component: 'otp',
+						reason: 'delivery_rejected',
+						status_code: 503,
+						status_label: null,
+						count: null,
+						batch: null,
+				  };
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [ item ],
+					has_more: ! secondPage,
+					next_cursor: secondPage ? null : 100,
+				} ),
+			} );
+		}
+	);
+
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await expect( logsPanel.getByText( 'OTP delivery failed' ) ).toBeVisible();
+	await expect( logsPanel.getByText( 'Delivery rejected by provider' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
+	await expect( logsPanel.locator( 'input[type="search"]' ) ).toHaveCount( 0 );
+	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
+	expect( requests[ 0 ]?.nonce ).toBeTruthy();
+
+	await logsPanel.getByLabel( 'Severity' ).selectOption( 'error' );
+	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
+	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
+
+	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
+	const details = page.getByRole( 'dialog' );
+	await expect( details ).toBeVisible();
+	await expect( details.getByText( 'delivery_rejected' ) ).toHaveCount( 0 );
+	await expect( details.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+	await expect( details ).toHaveCount( 0 );
+
+	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
+	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBe( '100' );
+
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	const confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
+	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
+	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
+	expect( requests.at( -1 )?.method ).toBe( 'DELETE' );
+	expect( requests.at( -1 )?.nonce ).toBeTruthy();
+} );
