@@ -61,3 +61,5 @@ For each task, add a short PR comment with:
 - commits that fix those causes;
 - final status of every required job;
 - any infrastructure-only failure that prevented validation.
+
+- The dedicated `lint:js:legacy` step runs before repository-wide JavaScript lint and independently checks `assets/js/authentication-form.js`, `blocks/authentication/index.js`, and `src/admin/components/MediaPickerControl.tsx`. Apply the repository's Prettier formatting exactly to these legacy targets; a passing general lint step cannot compensate for a failure in this earlier gate. After fixing reported lines, rerun the full CI workflow because the remaining JS quality, CSS, type-check, build, Jest, and browser steps are otherwise skipped.
