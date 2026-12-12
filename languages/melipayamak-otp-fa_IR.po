@@ -2167,3 +2167,27 @@ msgstr "نشست مدیر یا nonce امنیتی منقضی شده است. صف
 #: src/admin/components/LogsPanel.tsx
 msgid "records"
 msgstr "رکورد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Completed"
+msgstr "تکمیل‌شده"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Finalizing"
+msgstr "در حال نهایی‌سازی"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Needs review"
+msgstr "نیازمند بازبینی"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "OTP"
+msgstr "رمز یک‌بارمصرف"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Password"
+msgstr "گذرواژه"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Registration"
+msgstr "ثبت‌نام"
