@@ -21,6 +21,7 @@ import {
 	getSafeErrorMessage,
 	getSeverityLabel,
 	isValidDateRange,
+	jalaliDateToIso,
 	STATUS_LABELS,
 	type LogFilters,
 	type LogRecord,
@@ -30,6 +31,7 @@ import {
 export function LogsPanel() {
 	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
 	const [ filters, setFilters ] = useState< LogFilters >( EMPTY_FILTERS );
+	const [ dateInputs, setDateInputs ] = useState( { date_from: '', date_to: '' } );
 	const [ appliedFilters, setAppliedFilters ] =
 		useState< LogFilters >( EMPTY_FILTERS );
 	const [ records, setRecords ] = useState< LogRecord[] >( [] );
@@ -123,23 +125,27 @@ export function LogsPanel() {
 	}
 
 	function applyFilters() {
-		if ( ! isValidDateRange( filters ) ) {
-			setFilterError(
-				__(
-					'Choose both dates and ensure the range is no longer than 31 days.',
-					'melipayamak-otp'
-				)
-			);
+		const dateFrom = dateInputs.date_from ? jalaliDateToIso( dateInputs.date_from ) : '';
+		const dateTo = dateInputs.date_to ? jalaliDateToIso( dateInputs.date_to ) : '';
+		if ( ( dateInputs.date_from && ! dateFrom ) || ( dateInputs.date_to && ! dateTo ) || Boolean( dateFrom ) !== Boolean( dateTo ) ) {
+			setFilterError( __( 'Enter valid Jalali dates in YYYY/MM/DD format for both fields.', 'melipayamak-otp' ) );
+			return;
+		}
+		const nextFilters = { ...filters, date_from: dateFrom, date_to: dateTo };
+		if ( ! isValidDateRange( nextFilters ) ) {
+			setFilterError( __( 'Choose both dates and ensure the range is no longer than 31 days.', 'melipayamak-otp' ) );
 			return;
 		}
 		setFilterError( '' );
 		setSuccess( '' );
 		setStaleNotice( '' );
-		setAppliedFilters( { ...filters } );
+		setFilters( nextFilters );
+		setAppliedFilters( nextFilters );
 	}
 
 	function resetFilters() {
 		setFilters( EMPTY_FILTERS );
+		setDateInputs( { date_from: '', date_to: '' } );
 		setFilterError( '' );
 		setSuccess( '' );
 		setStaleNotice( '' );
@@ -541,27 +547,27 @@ export function LogsPanel() {
 					</select>
 				</label>
 				<label htmlFor="otp-logs-filter-date-from">
-					<span>{ __( 'From date (UTC)', 'melipayamak-otp' ) }</span>
+					<span>{ __( 'From date (Jalali)', 'melipayamak-otp' ) }</span>
 					<input
+						dir="ltr"
 						id="otp-logs-filter-date-from"
-						type="date"
-						value={ filters.date_from }
-						max={ filters.date_to || undefined }
-						onChange={ ( event ) =>
-							updateFilter( 'date_from', event.target.value )
-						}
+						inputMode="numeric"
+						placeholder="۱۴۰۵/۰۱/۰۱"
+						autoComplete="off"
+						value={ dateInputs.date_from }
+						onChange={ ( event ) => setDateInputs( ( current ) => ( { ...current, date_from: event.target.value } ) ) }
 					/>
 				</label>
 				<label htmlFor="otp-logs-filter-date-to">
-					<span>{ __( 'To date (UTC)', 'melipayamak-otp' ) }</span>
+					<span>{ __( 'To date (Jalali)', 'melipayamak-otp' ) }</span>
 					<input
+						dir="ltr"
 						id="otp-logs-filter-date-to"
-						type="date"
-						value={ filters.date_to }
-						min={ filters.date_from || undefined }
-						onChange={ ( event ) =>
-							updateFilter( 'date_to', event.target.value )
-						}
+						inputMode="numeric"
+						placeholder="۱۴۰۵/۰۱/۳۱"
+						autoComplete="off"
+						value={ dateInputs.date_to }
+						onChange={ ( event ) => setDateInputs( ( current ) => ( { ...current, date_to: event.target.value } ) ) }
 					/>
 				</label>
 				<div className="otp-app__logs-filter-actions">
