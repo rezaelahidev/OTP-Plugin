@@ -512,11 +512,11 @@ export function LogsPanel() {
 				? __(
 						'No records match the selected filters. Adjust the filters and try again.',
 						'melipayamak-otp'
-					)
+				  )
 				: __(
 						'No operational events have been recorded yet. Enable privacy-safe operational logs to record future events.',
 						'melipayamak-otp'
-					);
+				  );
 
 			return (
 				<div className="otp-app__logs-empty" role="status">
@@ -534,20 +534,29 @@ export function LogsPanel() {
 							<thead>
 								<tr>
 									<th scope="col">
-										{ __( 'Date and time', 'melipayamak-otp' ) }
+										{ __(
+											'Date and time',
+											'melipayamak-otp'
+										) }
 									</th>
 									<th scope="col">
 										{ __( 'Severity', 'melipayamak-otp' ) }
 									</th>
 									<th scope="col">
-										{ __( 'Category / event', 'melipayamak-otp' ) }
+										{ __(
+											'Category / event',
+											'melipayamak-otp'
+										) }
 									</th>
 									<th scope="col">
 										{ __( 'Summary', 'melipayamak-otp' ) }
 									</th>
 									<th scope="col">
 										<span className="screen-reader-text">
-											{ __( 'Actions', 'melipayamak-otp' ) }
+											{ __(
+												'Actions',
+												'melipayamak-otp'
+											) }
 										</span>
 									</th>
 								</tr>
@@ -556,34 +565,65 @@ export function LogsPanel() {
 								{ records.map( ( record ) => (
 									<tr key={ record.id }>
 										<td
-										data-label={ __( 'Date and time', 'melipayamak-otp' ) }
+											data-label={ __(
+												'Date and time',
+												'melipayamak-otp'
+											) }
 										>
-											{ formatLogDate( record.created_at ) }
+											{ formatLogDate(
+												record.created_at
+											) }
 										</td>
-										<td data-label={ __( 'Severity', 'melipayamak-otp' ) }>
+										<td
+											data-label={ __(
+												'Severity',
+												'melipayamak-otp'
+											) }
+										>
 											<span
 												className={ `otp-app__log-severity otp-app__log-severity--${ record.severity }` }
 											>
-												{ getSeverityLabel( record.severity ) }
+												{ getSeverityLabel(
+													record.severity
+												) }
 											</span>
 										</td>
-										<td data-label={ __( 'Category / event', 'melipayamak-otp' ) }>
+										<td
+											data-label={ __(
+												'Category / event',
+												'melipayamak-otp'
+											) }
+										>
 											<strong>
-												{ CATEGORY_LABELS[ record.category ] || record.category }
+												{ CATEGORY_LABELS[
+													record.category
+												] || record.category }
 											</strong>
 											<span>
-												{ EVENT_LABELS[ record.event ] || record.event }
+												{ EVENT_LABELS[
+													record.event
+												] || record.event }
 											</span>
 										</td>
-										<td data-label={ __( 'Summary', 'melipayamak-otp' ) }>
+										<td
+											data-label={ __(
+												'Summary',
+												'melipayamak-otp'
+											) }
+										>
 											{ getLogSummary( record ) }
 										</td>
 										<td className="otp-app__logs-row-action">
 											<Button
 												variant="tertiary"
-												onClick={ () => setSelectedRecord( record ) }
+												onClick={ () =>
+													setSelectedRecord( record )
+												}
 											>
-												{ __( 'View details', 'melipayamak-otp' ) }
+												{ __(
+													'View details',
+													'melipayamak-otp'
+												) }
 											</Button>
 										</td>
 									</tr>
@@ -618,7 +658,6 @@ export function LogsPanel() {
 
 		return null;
 	}
-
 
 	return (
 		<div className="otp-app__logs">
