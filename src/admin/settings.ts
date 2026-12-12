@@ -190,6 +190,7 @@ export interface AdminBootstrap {
 	testUrl: string;
 	logsUrl: string;
 	timezone?: string;
+	siteLocale?: string;
 	locale?: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
