@@ -29,6 +29,9 @@ use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
 use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
 use Melipayamak\Otp\Logging\PrivacySafeLogger;
+use Melipayamak\Otp\Logging\LoggingSchema;
+use Melipayamak\Otp\Logging\LoggingRepository;
+use Melipayamak\Otp\Logging\LogsController;
 use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
 
 /**
@@ -134,7 +137,8 @@ final class Plugin {
 	 *
 	 * @var PrivacySafeLogger
 	 */
-	private $privacy_safe_logger;\n\n\t/** Operational log schema lifecycle.\n\t * @var LoggingSchema\n\t */\n\tprivate $logging_schema;\n\n\t/** Structured operational log repository.\n\t * @var LoggingRepository\n\t */\n\tprivate $logging_repository;\n\n\t/** Administrator-only log REST controller.\n\t * @var LogsController\n\t */\n\tprivate $logs_controller;
+	private $privacy_safe_logger;
+\n\t/** Operational log schema lifecycle.\n\t * @var LoggingSchema\n\t */\n\tprivate $logging_schema;\n\n\t/** Structured operational log repository.\n\t * @var LoggingRepository\n\t */\n\tprivate $logging_repository;\n\n\t/** Administrator-only log REST controller.\n\t * @var LogsController\n\t */\n\tprivate $logs_controller;
 
 	/**
 	 * Administrator-only provider test endpoint.
