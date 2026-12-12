@@ -173,7 +173,9 @@ export function formatLogDate(
 	timezone = 'UTC',
 	locale?: string
 ): string {
-	const utcValue = value.includes( 'T' ) ? value : `${ value.replace( ' ', 'T' ) }Z`;
+	const utcValue = value.includes( 'T' )
+		? value
+		: `${ value.replace( ' ', 'T' ) }Z`;
 	const date = new Date( utcValue );
 
 	if ( Number.isNaN( date.getTime() ) ) {
@@ -189,8 +191,8 @@ export function formatLogDate(
 
 	if ( offset ) {
 		const minutes =
-			( Number( offset[2] ) * 60 + Number( offset[3] ) ) *
-			( offset[1] === '-' ? -1 : 1 );
+			( Number( offset[ 2 ] ) * 60 + Number( offset[ 3 ] ) ) *
+			( offset[ 1 ] === '-' ? -1 : 1 );
 		const shiftedDate = new Date( date.getTime() + minutes * 60 * 1000 );
 
 		return new Intl.DateTimeFormat( dateLocale, {
