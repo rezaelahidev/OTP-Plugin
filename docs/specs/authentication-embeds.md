@@ -26,6 +26,9 @@ The plugin's admin **Styles** tab owns the presentation defaults consumed by the
 |---|---|---|
 | Authentication template | `login_register.template_id` | `template` |
 | Show logo / default logo image | `styles.logo_enabled` / `styles.logo_attachment_id` | `logo_visibility` / `logo_id` |
+| Logo alignment | `styles.logo_alignment` | `logo_alignment` |
+| Site name and its position | `styles.site_name` / `styles.site_name_position` | `site_name` / `site_name_position` |
+| Terms and conditions page | `styles.terms_page_id` | `terms_page_id` |
 | Show copyright / default copyright text | `styles.copyright_enabled` / `styles.copyright_text` | `copyright_visibility` / `copyright_text` |
 | Background, text, accent, and border colors | Matching `styles.*_color` values | Matching color attributes |
 | Border radius and form width | `styles.border_radius` / `styles.content_width` | `border_radius` / `content_width` |
@@ -33,6 +36,8 @@ The plugin's admin **Styles** tab owns the presentation defaults consumed by the
 | Form alignment | `styles.alignment` | `alignment` |
 
 An empty site-wide color inherits the selected template's color. Border radius `-1` and content width `0` inherit template defaults. Supported site-wide ranges are radius 0–40 px, width 280–1000 px (or 0 for template width), spacing 8–48 px, and font size 12–24 px. Colors must be empty or valid three-/six-digit hexadecimal values. Alignment is left, center, or right. Per-instance values take precedence without mutating these site-wide defaults.
+
+Logo alignment defaults to center. When the site-name override is empty, the renderer uses the current WordPress site title (`get_bloginfo('name')`). The default site-name position is after the logo; block and shortcode values override site-wide settings when supplied. Terms-page ID `0` leaves the terms text unlinked; otherwise the renderer links only to a published local page and opens it in a new tab with `noopener noreferrer`.
 
 The old `styles.variation` value is retained in the settings DTO and storage for backward compatibility only. The bundled `assets/img/logo.svg` is the fallback brand image when no administrator-selected Media Library logo is available. It is not shown in the admin UI and has no effect on frontend output. The template selector is the only supported site-wide template control.
 
@@ -118,6 +123,10 @@ All attributes are optional. If omitted, the saved site-wide value or template d
 | `registration_visibility` | `show`, `hide` | Hide registration for this instance; `show` respects the site-wide enable/disable policy |
 | `logo_visibility` | `show`, `hide` | Override site logo visibility; omit to inherit |
 | `logo_id` | Positive attachment ID | Use an instance-specific image logo |
+| `logo_alignment` | `left`, `center`, `right` | Override the logo group's alignment |
+| `site_name` | Plain text, max 100 chars | Override the WordPress site title for this instance |
+| `site_name_position` | `before`, `after`, `above`, `below` | Position the site name relative to the logo |
+| `terms_page_id` | Published local page ID | Link the terms text to a selected page in a new tab |
 | `copyright_visibility` | `show`, `hide` | Override site copyright visibility; omit to inherit |
 | `copyright_text` | Plain text, max 250 chars | Override site copyright text |
 | `background_color` | Hex color, e.g. `#f8fafc` | Form background |
