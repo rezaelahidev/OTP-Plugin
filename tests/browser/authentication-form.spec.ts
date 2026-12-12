@@ -57,7 +57,7 @@ function renderForm(
 		'" dir="ltr" data-otp-inputs>' +
 		Array.from({ length: 6 }, ( _, index ) => '<input data-otp-digit aria-label="رقم ' + ( index + 1 ) + ' از 6 کد تأیید" maxlength="1">').join('') +
 		'</div><input type="hidden" name="code" data-otp-code><p data-auth-expiry></p><p><bdi data-auth-phone-display></bdi></p><button type="button" data-auth-change-phone>تغییر شماره</button></div>' +
-		'<div data-auth-message role="status" aria-live="polite" tabindex="-1"></div>' +
+		'<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>' +
 		'<button type="submit" class="mp-otp-auth__submit">' +
 		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ارسال کد' ) +
 		'</button><button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
