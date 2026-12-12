@@ -73,6 +73,10 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 				'template'             => 'tapsi',
 				'logo_visibility'      => 'show',
 				'logo_id'              => '73',
+				'logo_alignment'       => 'right',
+				'site_name'            => 'Shortcode Site',
+				'site_name_position'   => 'above',
+				'terms_page_id'        => '73',
 				'copyright_visibility' => 'show',
 				'copyright_text'       => 'Shortcode branding',
 				'accent_color'         => '#ff9900',
@@ -85,6 +89,10 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertStringContainsString( 'mp-otp-auth--template-tapsi', $html );
 		$this->assertStringContainsString( 'mp-otp-auth--align-left', $html );
 		$this->assertStringContainsString( 'src="https://example.test/media/73.png"', $html );
+		$this->assertStringContainsString( 'mp-otp-auth__brand--align-right', $html );
+		$this->assertStringContainsString( 'data-site-name-position="above"', $html );
+		$this->assertStringContainsString( 'Shortcode Site', $html );
+		$this->assertStringContainsString( 'target="_blank" rel="noopener noreferrer"', $html );
 		$this->assertStringContainsString( 'Shortcode branding', $html );
 		$this->assertStringContainsString( '--mp-otp-accent:#ff9900', $html );
 		$this->assertStringContainsString( '--mp-otp-width:700px', $html );
