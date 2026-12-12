@@ -1840,3 +1840,20 @@ msgstr ""
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr ""
+
+#: includes/Logging/LogsController.php
+msgid "You are not allowed to manage operational logs."
+msgstr ""
+
+#: includes/Logging/LogsController.php
+msgid "One or more log filters are invalid."
+msgstr ""
+
+#: includes/Logging/LogsController.php
+msgid "Operational logs could not be cleared. Please try again."
+msgstr ""
+
+#: includes/Logging/LogsController.php
+msgid "Operational logs are temporarily unavailable."
+msgstr ""
+

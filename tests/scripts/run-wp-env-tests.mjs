@@ -48,6 +48,27 @@ function run( command, args, options = {} ) {
 const wpEnv = ( args, options ) =>
 	run( npmCommand, [ 'run', 'wp-env', '--', ...args ], options );
 
+const baseUrl =
+	process.env.WP_BASE_URL ??
+	`http://localhost:${ process.env.WP_ENV_PORT ?? '8888' }`;
+
+async function getPublishedPageId( slug ) {
+	const url = new URL( '/wp-json/wp/v2/pages', baseUrl );
+	url.searchParams.set( 'slug', slug );
+
+	const response = await fetch( url );
+	const responseBody = await response.text();
+	if ( ! response.ok ) {
+		throw new Error(
+			`Could not look up the E2E fixture page (${ response.status }): ${ responseBody.slice( 0, 1000 ) }`
+		);
+	}
+
+	const pages = JSON.parse( responseBody );
+	const page = pages.find( ( item ) => item.slug === slug );
+	return page ? String( page.id ) : '';
+}
+
 let environmentMayBeRunning = false;
 let fixtureId = '';
 let blockFixtureId = '';
@@ -61,26 +82,22 @@ try {
 	await wpEnv( [ 'start' ] );
 
 	console.log( '\n[wp-env] Creating the temporary frontend test page.' );
-	const createdPage = await wpEnv(
-		[
-			'run',
-			'cli',
-			'wp',
-			'post',
-			'create',
-			'--post_type=page',
-			'--post_status=publish',
-			`--post_name=${ pageSlug }`,
-			'--post_title=OTP Authentication E2E',
-			'--post_content=otp-auth-e2e-fixture',
-			'--porcelain',
-		],
-		{ capture: true }
-	);
-	fixtureId = createdPage.trim().split( /\s+/ ).at( -1 ) ?? '';
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'post',
+		'create',
+		'--post_type=page',
+		'--post_status=publish',
+		`--post_name=${ pageSlug }`,
+		'--post_title=OTP Authentication E2E',
+		'--post_content=otp-auth-e2e-fixture',
+	] );
+	fixtureId = await getPublishedPageId( pageSlug );
 
 	if ( ! /^\d+$/.test( fixtureId ) ) {
-		throw new Error( `Could not determine the E2E fixture page ID: ${ createdPage }` );
+		throw new Error( `Could not determine the E2E fixture page ID for "${ pageSlug }".` );
 	}
 
 	const shellSafePageContent = pageContent.replaceAll( "'", "'\\''" );
@@ -93,26 +110,22 @@ try {
 	] );
 
 	console.log( '\n[wp-env] Creating the temporary block-editor test page.' );
-	const createdBlockPage = await wpEnv(
-		[
-			'run',
-			'cli',
-			'wp',
-			'post',
-			'create',
-			'--post_type=page',
-			'--post_status=draft',
-			'--post_name=otp-auth-block-editor-e2e',
-			'--post_title=OTP Authentication Block Editor E2E',
-			'--post_content=otp-auth-block-editor-e2e-fixture',
-			'--porcelain',
-		],
-		{ capture: true }
-	);
-	blockFixtureId = createdBlockPage.trim().split( /\s+/ ).at( -1 ) ?? '';
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'post',
+		'create',
+		'--post_type=page',
+		'--post_status=publish',
+		'--post_name=otp-auth-block-editor-e2e',
+		'--post_title=OTP Authentication Block Editor E2E',
+		'--post_content=otp-auth-block-editor-e2e-fixture',
+	] );
+	blockFixtureId = await getPublishedPageId( 'otp-auth-block-editor-e2e' );
 
 	if ( ! /^\d+$/.test( blockFixtureId ) ) {
-		throw new Error( `Could not determine the block editor fixture page ID: ${ createdBlockPage }` );
+		throw new Error( 'Could not determine the block editor fixture page ID for "otp-auth-block-editor-e2e".' );
 	}
 
 	const shellSafeBlockPageContent = blockPageContent.replaceAll( "'", "'\\''" );
@@ -123,10 +136,6 @@ try {
 		'-lc',
 		`wp post update ${ blockFixtureId } --post_content='${ shellSafeBlockPageContent }'`,
 	] );
-
-	const baseUrl =
-		process.env.WP_BASE_URL ??
-		`http://localhost:${ process.env.WP_ENV_PORT ?? '8888' }`;
 
 	console.log( '\n[wp-env] Running Playwright against the real WordPress site.' );
 	await run(
