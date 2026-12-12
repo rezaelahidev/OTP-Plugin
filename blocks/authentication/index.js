@@ -107,13 +107,20 @@
 		const attributes = props.attributes;
 		const pages = wp.data && wp.data.useSelect
 			? wp.data.useSelect(
-					( select ) => select( 'core' ).getEntityRecords( 'postType', 'page', { per_page: 100, status: 'publish' } ),
+					( select ) =>
+						select( 'core' ).getEntityRecords( 'postType', 'page', {
+							per_page: 100,
+							status: 'publish',
+						} ),
 					[]
 				)
 			: [];
 		const pageOptions = [
 			{ label: __( 'Use site default', 'melipayamak-otp' ), value: 0 },
-			...( pages || [] ).map( ( page ) => ( { label: page.title.rendered, value: page.id } ) ),
+			...( pages || [] ).map( ( page ) => ( {
+				label: page.title.rendered,
+				value: page.id,
+			} ) ),
 		];
 		const blockProps = wp.blockEditor.useBlockProps( {
 			className: 'otp-auth-block',
@@ -266,7 +273,8 @@
 					label: __( 'Terms and conditions page', 'melipayamak-otp' ),
 					value: attributes.terms_page_id || 0,
 					options: pageOptions,
-					onChange: ( value ) => set( 'terms_page_id', Number( value ) || 0 ),
+					onChange: ( value ) =>
+						set( 'terms_page_id', Number( value ) || 0 ),
 				} )
 			),
 			el(
