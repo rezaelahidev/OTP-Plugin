@@ -123,6 +123,10 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 			'template'             => 'occasion',
 			'logo_visibility'      => 'show',
 			'logo_id'              => 73,
+			'logo_alignment'       => 'left',
+			'site_name'            => 'Occasion Brand',
+			'site_name_position'   => 'below',
+			'terms_page_id'        => 74,
 			'copyright_visibility' => 'show',
 			'copyright_text'       => 'Occasion attribution',
 			'background_color'     => '#112233',
@@ -140,6 +144,10 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 
 		foreach ( array( $block_html, $shortcode_html ) as $html ) {
 			$this->assertStringContainsString( 'data-template-id="occasion"', $html );
+			$this->assertStringContainsString( 'mp-otp-auth__brand--align-left', $html );
+			$this->assertStringContainsString( 'data-site-name-position="below"', $html );
+			$this->assertStringContainsString( 'Occasion Brand', $html );
+			$this->assertStringContainsString( 'href="https://example.test/terms/?page_id=74" target="_blank" rel="noopener noreferrer"', $html );
 			$this->assertStringContainsString( 'mp-otp-auth--align-right', $html );
 			$this->assertStringContainsString( '--mp-otp-bg:#112233', $html );
 			$this->assertStringContainsString( '--mp-otp-text:#eeeeee', $html );
