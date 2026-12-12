@@ -129,6 +129,26 @@ final class LoggingRepository {
 		return false === $result ? 0 : (int) $result;
 	}
 
+	/** Indicates whether expired records remain after a bounded cleanup pass. */
+	public function has_expired_before( string $cutoff ): bool {
+		$sql = $this->database->prepare(
+			'SELECT id FROM ' . $this->get_table_name() . ' WHERE created_at < %s LIMIT 1',
+			$cutoff
+		);
+		return null !== $this->database->get_var( $sql );
+	}
+
+	/** Indicates whether the site is still above its configured row cap. */
+	public function is_over_limit( int $maximum = 10000 ): bool {
+		$count = (int) $this->database->get_var( 'SELECT COUNT(*) FROM ' . $this->get_table_name() );
+		return $count > $maximum;
+	}
+
+	/** Checks whether another bounded cleanup pass is required. */
+	public function has_cleanup_work( string $cutoff, int $maximum = 10000 ): bool {
+		return $this->has_expired_before( $cutoff ) || $this->is_over_limit( $maximum );
+	}
+
 	/** Captures a high-water mark and clears only rows that existed at start. */
 	public function clear_all(): array {
 		$lock_name = 'melipayamak_otp_logs_clear_lock';
