@@ -1153,3 +1153,553 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/* M17.3 operational logs viewer. */
+#otp-plugin-admin-app .otp-app__logs {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar,
+#otp-plugin-admin-app .otp-app__logs-pagination,
+#otp-plugin-admin-app .otp-app__logs-filter-actions,
+#otp-plugin-admin-app .otp-app__logs-dialog-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar-copy {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar-copy h3,
+#otp-plugin-admin-app .otp-app__logs-empty h4 {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+:where(
+#otp-plugin-admin-app .otp-app__logs-toolbar-copy p,
+#otp-plugin-admin-app .otp-app__logs-empty p,
+#otp-plugin-admin-app .otp-app__logs-pagination p
+) {
+	margin: 0;
+	color: var(--otp-color-text-secondary, #64748b);
+}
+
+#otp-plugin-admin-app .otp-app__jalali-date-picker {
+	position: relative;
+	display: grid;
+	gap: 7px;
+	min-width: 0;
+	font-weight: 500;
+}
+
+.otp-app__jalali-date-picker > label {
+	font-size: 12px;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-date-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	padding: 9px 11px;
+	border: 1px solid var(--otp-color-border, #eaeff5);
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.otp-app__jalali-date-icon {
+	margin-inline-start: 10px;
+	color: var(--otp-color-text-secondary, #64748b);
+	font-size: 18px;
+}
+
+.otp-app__jalali-calendar {
+	position: fixed;
+	z-index: 10000;
+	width: min(320px, calc(100vw - 48px));
+	padding: 12px;
+	border: 1px solid var(--otp-color-border, #e2e8f0);
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgb(15 23 42 / 16%);
+	direction: rtl;
+}
+
+.otp-app__jalali-calendar-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-header button {
+	display: inline-grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border: 1px solid var(--otp-color-border, #e2e8f0);
+	border-radius: 6px;
+	background: #fff;
+	color: inherit;
+	font-size: 20px;
+	cursor: pointer;
+}
+
+.otp-app__jalali-calendar-header strong {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.otp-app__jalali-calendar-weekdays,
+.otp-app__jalali-calendar-days {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 4px;
+	text-align: center;
+}
+
+.otp-app__jalali-calendar-weekdays {
+	margin-bottom: 6px;
+	color: var(--otp-color-text-secondary, #64748b);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.otp-app__jalali-calendar-weekdays span {
+	padding: 5px 0;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-days button {
+	display: grid;
+	place-items: center;
+	min-width: 0;
+	min-height: 34px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-days button:hover {
+	border-color: var(--otp-color-border, #cbd5e1);
+	background: var(--otp-color-surface-subtle, #f8fafc);
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-days button.is-selected {
+	border-color: var(--otp-color-accent, #2563eb);
+	background: var(--otp-color-accent, #2563eb);
+	color: #fff;
+	font-weight: 600;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-date-trigger:focus-visible,
+#otp-plugin-admin-app .otp-app__jalali-calendar button:focus-visible {
+	outline: 2px solid var(--otp-color-accent, #2563eb);
+	outline-offset: 2px;
+}
+
+.otp-app__logs-filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	align-items: end;
+	gap: 14px;
+	padding: 18px;
+	border: 1px solid var(--otp-color-border, #eaeff5);
+	border-radius: 8px;
+	background: var(--otp-color-surface-subtle, #f8fafc);
+}
+
+#otp-plugin-admin-app .otp-app__logs-filters label {
+	display: grid;
+	gap: 7px;
+	min-width: 0;
+	font-weight: 500;
+}
+
+#otp-plugin-admin-app .otp-app__logs-filters label > span {
+	font-size: 12px;
+}
+
+:where(
+#otp-plugin-admin-app .otp-app__logs-filters select,
+#otp-plugin-admin-app .otp-app__logs-filters input
+) {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	padding: 9px 11px;
+	border: 1px solid var(--otp-color-border, #eaeff5);
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+
+#otp-plugin-admin-app .otp-app__logs-filter-actions {
+	justify-content: flex-start;
+	align-self: end;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table-wrap {
+	width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--otp-color-border, #eaeff5);
+	border-radius: 8px;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table {
+	width: 100%;
+	min-width: 760px;
+	border-collapse: collapse;
+	text-align: start;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table th,
+#otp-plugin-admin-app .otp-app__logs-table td {
+	padding: 13px 14px;
+	border-bottom: 1px solid var(--otp-color-border, #eaeff5);
+	text-align: start;
+	vertical-align: middle;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table th {
+	background: var(--otp-color-surface-subtle, #f8fafc);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+:where(#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3)) {
+	min-width: 190px;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3) strong,
+#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3) span {
+	display: block;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3) span {
+	margin-top: 4px;
+	color: var(--otp-color-text-secondary, #64748b);
+	font-size: 12px;
+}
+
+.components-modal__content .otp-app__log-severity {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	border: 1px solid currentcolor;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.components-modal__content .otp-app__log-severity--info {
+	color: #2563eb;
+}
+
+.components-modal__content .otp-app__log-severity--warning {
+	color: #a16207;
+}
+
+.components-modal__content .otp-app__log-severity--error {
+	color: #b91c1c;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	border: 1px solid currentcolor;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity--info {
+	color: #2563eb;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity--warning {
+	color: #a16207;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity--error {
+	color: #b91c1c;
+}
+
+#otp-plugin-admin-app .otp-app__logs-row-action {
+	white-space: nowrap;
+}
+
+#otp-plugin-admin-app .otp-app__logs-pagination {
+	padding-top: 4px;
+}
+
+#otp-plugin-admin-app .otp-app__logs-state,
+#otp-plugin-admin-app .otp-app__logs-empty {
+	padding: 28px 18px;
+	border: 1px dashed var(--otp-color-border, #cbd5e1);
+	border-radius: 8px;
+	text-align: center;
+}
+
+/* Log detail dialog: balanced cards with clear label/value hierarchy. */
+.components-modal__content .otp-app__logs-details {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	width: min(760px, 100%);
+	margin: 0;
+}
+
+.components-modal__content .otp-app__logs-detail {
+	display: grid;
+	align-content: start;
+	gap: 8px;
+	min-width: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--otp-color-border, #e2e8f0);
+	border-radius: 10px;
+	background: var(--otp-color-surface-subtle, #f8fafc);
+}
+
+.components-modal__content .otp-app__logs-detail--wide {
+	grid-column: 1 / -1;
+}
+
+.components-modal__content .otp-app__logs-detail dt {
+	margin: 0;
+	color: var(--otp-color-text-secondary, #64748b);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.5;
+}
+
+.components-modal__content .otp-app__logs-detail-value {
+	min-width: 0;
+	margin: 0;
+	color: var(--otp-color-text-primary, #1e293b);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+
+.components-modal__content .otp-app__logs-detail-value--mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-variant-numeric: tabular-nums;
+	direction: ltr;
+	text-align: start;
+	unicode-bidi: plaintext;
+}
+
+#otp-plugin-admin-app .otp-app__logs-dialog-actions {
+	justify-content: flex-end;
+	margin-top: 20px;
+}
+
+@media (max-width: 782px) {
+
+	.components-modal__content .otp-app__logs-details {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.components-modal__content .otp-app__logs-detail--wide {
+		grid-column: auto;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table,
+	#otp-plugin-admin-app .otp-app__logs-table tbody,
+	#otp-plugin-admin-app .otp-app__logs-table tr,
+	#otp-plugin-admin-app .otp-app__logs-table td {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table {
+		min-width: 0;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		clip-path: inset(50%);
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table tr {
+		padding: 10px 14px;
+		border-bottom: 1px solid var(--otp-color-border, #eaeff5);
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table tbody tr:last-child {
+		border-bottom: 0;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table td {
+		display: grid;
+		grid-template-columns: minmax(100px, 0.35fr) minmax(0, 1fr);
+		gap: 12px;
+		padding: 8px 0;
+		border: 0;
+		overflow-wrap: anywhere;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table td::before {
+		content: attr(data-label);
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--otp-color-text-secondary, #64748b);
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table .otp-app__logs-row-action {
+		display: flex;
+		justify-content: flex-start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	#otp-plugin-admin-app .otp-app__logs *,
+	#otp-plugin-admin-app .otp-app__logs *::before,
+	#otp-plugin-admin-app .otp-app__logs *::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+#otp-plugin-admin-app .otp-app__success-notice {
+	padding: 12px 14px;
+	border: 1px solid #86b89a;
+	border-radius: 6px;
+	background: #f0f8f2;
+	color: #245c37;
+}
+
+/* Jalali month/year controls. */
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label {
+	position: relative;
+	display: block;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:first-child {
+	flex: 1 1 auto;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:last-child {
+	flex: 0 0 92px;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label::after {
+	position: absolute;
+	inset-inline-start: 11px;
+	top: 50%;
+	color: var(--otp-color-text-secondary, #64748b);
+	content: "⌄";
+	font-size: 15px;
+	line-height: 1;
+	pointer-events: none;
+	transform: translateY(-60%);
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: 38px;
+	margin: 0;
+	padding: 0;
+	padding-inline: 30px 12px;
+	border: 1px solid #dbe3ed;
+	text-align: start;
+	border-radius: 9px;
+	background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+	color: #263445;
+	font: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select:hover {
+	border-color: #aebdce;
+	background: #fff;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select:focus {
+	border-color: var(--otp-color-accent, #2563eb);
+	outline: 0;
+	box-shadow: 0 0 0 3px rgb(37 99 235 / 13%);
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select option {
+	background: #fff;
+	color: #263445;
+}
+
+@media (max-width: 360px) {
+
+	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors {
+		gap: 5px;
+	}
+
+	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:last-child {
+		flex-basis: 82px;
+	}
+
+	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
+		padding-inline: 25px 8px;
+	}
+}

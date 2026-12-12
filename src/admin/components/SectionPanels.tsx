@@ -34,6 +34,7 @@ import {
 	CredentialProfileActions,
 } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
+import { LogsPanel } from './LogsPanel';
 
 type ProviderDescriptionListProps = {
 	description: string;
@@ -2201,29 +2202,52 @@ export function SectionPanels( {
 				/>
 			</SettingsCard>
 		),
-		logs: (
-			<SettingsCard
-				title={ __( 'Operational logging', 'melipayamak-otp' ) }
-			>
-				<ToggleControl
-					checked={ settings.logs.error_reports_enabled }
-					description={ __(
-						'Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.',
-						'melipayamak-otp'
-					) }
-					id="error-reports-enabled"
-					label={ __(
-						'Enable privacy-safe operational logs',
-						'melipayamak-otp'
-					) }
-					onChange={ ( errorReportsEnabled ) =>
-						updateLogs( {
-							error_reports_enabled: errorReportsEnabled,
-						} )
-					}
-				/>
-			</SettingsCard>
-		),
+		logs:
+			activeTabId === 'logs' ? (
+				<>
+					<SettingsCard
+						title={ __( 'Operational logging', 'melipayamak-otp' ) }
+					>
+						<ToggleControl
+							checked={ settings.logs.error_reports_enabled }
+							description={ __(
+								'Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.',
+								'melipayamak-otp'
+							) }
+							id="error-reports-enabled"
+							label={ __(
+								'Enable privacy-safe operational logs',
+								'melipayamak-otp'
+							) }
+							onChange={ ( errorReportsEnabled ) =>
+								updateLogs( {
+									error_reports_enabled: errorReportsEnabled,
+								} )
+							}
+						/>
+						<p className="otp-app__field-description" role="status">
+							{ settings.logs.error_reports_enabled
+								? __(
+										'Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.',
+										'melipayamak-otp'
+								  )
+								: __(
+										'Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.',
+										'melipayamak-otp'
+								  ) }
+						</p>
+					</SettingsCard>
+					<SettingsCard
+						title={ __(
+							'Operational log history',
+							'melipayamak-otp'
+						) }
+						wide
+					>
+						<LogsPanel />
+					</SettingsCard>
+				</>
+			) : null,
 		test: (
 			<SettingsCard
 				title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }

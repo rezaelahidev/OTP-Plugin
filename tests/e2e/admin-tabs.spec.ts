@@ -33,6 +33,25 @@ test.beforeEach( async ( { page } ) => {
 	} );
 } );
 
+async function overrideWordPressSiteLocale(
+	page: import( '@playwright/test' ).Page,
+	locale: string
+) {
+	await page.route(
+		'**/wp-admin/admin.php?page=melipayamak-otp',
+		async ( route ) => {
+			const response = await route.fetch();
+			const html = await response.text();
+			const localizedHtml = html.replace(
+				/"siteLocale":"[^"]+"/,
+				`"siteLocale":"${ locale }"`
+			);
+			expect( localizedHtml ).toContain( `"siteLocale":"${ locale }"` );
+			await route.fulfill( { response, body: localizedHtml } );
+		}
+	);
+}
+
 async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
@@ -480,4 +499,387 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 		await switchSurface.click( { position: { x: 22, y: 13 } } );
 		await expect( toggle ).toBeChecked( { checked: initialChecked } );
 	}
+} );
+
+
+test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-all', async ( {
+	page,
+} ) => {
+	await overrideWordPressSiteLocale( page, 'fa-IR' );
+	const requests: Array<{ method: string; url: URL; nonce: string | undefined }> = [];
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			const request = route.request();
+			const url = new URL( request.url() );
+			requests.push( {
+				method: request.method(),
+				url,
+				nonce: request.headers()[ 'x-wp-nonce' ],
+			} );
+
+			if ( request.method() === 'DELETE' ) {
+				await route.fulfill( {
+					status: 200,
+					contentType: 'application/json',
+					body: JSON.stringify( { success: true, cleared: 2 } ),
+				} );
+				return;
+			}
+
+			const secondPage = url.searchParams.get( 'before_id' ) === '100';
+			const item = secondPage
+				? {
+						id: 99,
+						created_at: '2026-12-11 08:30:00',
+						severity: 'warning',
+						category: 'authentication',
+						event: 'authentication.verification_failed',
+						component: 'otp',
+						reason: 'invalid_code',
+						status_code: null,
+						status_label: null,
+						count: null,
+						batch: null,
+				  }
+				: {
+						id: 101,
+						created_at: '2026-12-12 08:00:00',
+						severity: 'error',
+						category: 'delivery',
+						event: 'authentication.delivery_failed',
+						component: 'otp',
+						reason: 'delivery_rejected',
+						status_code: 503,
+						status_label: null,
+						count: null,
+						batch: null,
+				  };
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [ item ],
+					has_more: ! secondPage,
+					next_cursor: secondPage ? null : 100,
+				} ),
+			} );
+		}
+	);
+
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await page.setViewportSize( { width: 390, height: 844 } );
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
+	expect(
+		await logsPanel.evaluate( ( element ) => getComputedStyle( element ).direction )
+	).toBe( 'rtl' );
+	expect(
+		await logsPanel
+			.locator( '.otp-app__logs-table' )
+			.evaluate( ( element ) => getComputedStyle( element ).display )
+	).toBe( 'block' );
+	const reducedMotionDuration = await logsPanel
+		.locator( '.otp-app__logs-table' )
+		.evaluate( ( element ) => getComputedStyle( element ).animationDuration );
+	expect( Number.parseFloat( reducedMotionDuration ) ).toBeGreaterThan( 0 );
+	expect( Number.parseFloat( reducedMotionDuration ) ).toBeLessThan( 0.001 );
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'OTP delivery failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
+	await expect( logsPanel.locator( 'input[type="search"]' ) ).toHaveCount( 0 );
+	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
+	expect( requests[ 0 ]?.nonce ).toBeTruthy();
+
+	await logsPanel.getByLabel( 'Severity' ).selectOption( 'error' );
+	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
+	expect( requests[ requests.length - 1 ]?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
+
+	const fromDateTrigger = logsPanel.getByRole( 'button', {
+		name: 'From date (Jalali)',
+	} );
+	await fromDateTrigger.click();
+	const fromCalendar = logsPanel.getByRole( 'dialog', {
+		name: 'From date (Jalali)',
+	} );
+	await expect( fromCalendar ).toBeVisible();
+	await expect( fromCalendar ).toHaveCSS( 'direction', 'rtl' );
+	const calendarSelectors = fromCalendar.locator(
+		'.otp-app__jalali-calendar-selectors select'
+	);
+	const yearSelect = calendarSelectors.nth( 1 );
+	const initialYear = await yearSelect.inputValue();
+	const initialYearOptions = await yearSelect.locator( 'option' ).evaluateAll(
+		( options ) => options.map( ( option ) => ( option as HTMLOptionElement ).value )
+	);
+	await yearSelect.click();
+	await expect( yearSelect ).toHaveValue( initialYear );
+	await calendarSelectors.nth( 0 ).selectOption( '12' );
+	await yearSelect.selectOption( '1404' );
+	await expect( yearSelect ).toHaveValue( '1404' );
+	await expect(
+		await yearSelect.locator( 'option' ).evaluateAll(
+			( options ) => options.map( ( option ) => ( option as HTMLOptionElement ).value )
+		)
+	).toEqual( initialYearOptions );
+	await yearSelect.click();
+	await expect( yearSelect ).toHaveValue( '1404' );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );
+	await expect(
+		calendarSelectors.nth( 1 ).locator( 'option:checked' )
+	).toHaveText( '۱۴۰۴' );
+	await expect( calendarSelectors.nth( 1 ).locator( 'option:checked' ) ).not.toContainText( /[,٬]/ );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'border-radius', '9px' );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'appearance', 'none' );
+	await expect( calendarSelectors.nth( 1 ) ).toHaveCSS( 'border-radius', '9px' );
+	const fromDay = fromCalendar
+		.locator( '.otp-app__jalali-calendar-day' )
+		.first();
+	const selectedIsoDate = await fromDay.getAttribute( 'data-date' );
+	expect( selectedIsoDate ).toMatch( /^\d{4}-\d{2}-\d{2}$/ );
+	await fromDay.click();
+
+	const toDateTrigger = logsPanel.getByRole( 'button', {
+		name: 'To date (Jalali)',
+	} );
+	await toDateTrigger.click();
+	const toCalendar = logsPanel.getByRole( 'dialog', {
+		name: 'To date (Jalali)',
+	} );
+	await toCalendar
+		.locator( `[data-date="${ selectedIsoDate }"]` )
+		.click();
+
+	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 3 );
+	expect(
+		requests.at( -1 )?.url.searchParams.get( 'date_from' )
+	).toBe( selectedIsoDate );
+	expect(
+		requests.at( -1 )?.url.searchParams.get( 'date_to' )
+	).toBe( selectedIsoDate );
+
+	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
+	const details = page.getByRole( 'dialog' );
+	await expect( details ).toBeVisible();
+	await expect( details.getByText( 'delivery_rejected' ) ).toHaveCount( 0 );
+	await expect( details.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
+	await expect( details.locator( '.otp-app__logs-details' ) ).toHaveCSS( 'display', 'grid' );
+	await expect( details.locator( '.otp-app__logs-detail' ).first() ).toHaveCSS( 'display', 'grid' );
+	await expect( details.locator( '.otp-app__log-severity' ) ).toHaveCSS( 'border-radius', '999px' );
+	expect(
+		await details
+			.locator( '.otp-app__logs-details' )
+			.evaluate(
+				( element ) =>
+					getComputedStyle( element ).gridTemplateColumns.split( ' ' )
+						.length
+			)
+	).toBe( 1 );
+	await page.keyboard.press( 'Escape' );
+	await expect( details ).toHaveCount( 0 );
+
+	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
+	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBe( '100' );
+
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	const confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
+	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
+	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
+	expect( requests[ requests.length - 1 ]?.method ).toBe( 'DELETE' );
+	expect( requests[ requests.length - 1 ]?.nonce ).toBeTruthy();
+} );
+
+
+
+
+test( 'Logs date filters use Gregorian pickers for an English site locale', async ( {
+	page,
+} ) => {
+	await overrideWordPressSiteLocale( page, 'en-US' );
+	const requests: URL[] = [];
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			requests.push( new URL( route.request().url() ) );
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [],
+					has_more: false,
+					next_cursor: null,
+				} ),
+			} );
+		}
+	);
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+
+	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
+	await expect(
+		logsPanel.locator( 'input[type="date"]' ).first()
+	).toHaveAttribute( 'lang', 'en-US' );
+	await expect(
+		logsPanel.locator( '.otp-app__jalali-date-picker' )
+	).toHaveCount( 0 );
+	await expect(
+		logsPanel.getByLabel( 'From date (Gregorian)' )
+	).toBeVisible();
+	await expect(
+		logsPanel.getByLabel( 'To date (Gregorian)' )
+	).toBeVisible();
+
+	await logsPanel
+		.getByLabel( 'From date (Gregorian)' )
+		.fill( '2026-12-01' );
+	await logsPanel
+		.getByLabel( 'To date (Gregorian)' )
+		.fill( '2026-12-12' );
+	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
+	expect( requests.at( -1 )?.searchParams.get( 'date_from' ) ).toBe(
+		'2026-12-01'
+	);
+	expect( requests.at( -1 )?.searchParams.get( 'date_to' ) ).toBe(
+		'2026-12-12'
+	);
+} );
+
+test( 'Logs tab reads and clears a persisted record through real WordPress REST', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Invalid verification code' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
+
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	const confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
+
+	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
+	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
+} );
+
+
+test( 'Logs tab shows a generic error and recovers on retry', async ( {
+	page,
+} ) => {
+	let attempts = 0;
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			attempts += 1;
+			if ( attempts === 1 ) {
+				await route.fulfill( {
+					status: 500,
+					contentType: 'application/json',
+					body: JSON.stringify( {
+						code: 'logs_storage_unavailable',
+						message: 'Sensitive SQL connection details must not reach the browser.',
+						data: { status: 500 },
+					} ),
+				} );
+				return;
+			}
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [],
+					has_more: false,
+					next_cursor: null,
+				} ),
+			} );
+		}
+	);
+
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await expect(
+		logsPanel.getByText( 'Operational logs are temporarily unavailable. Please try again.' )
+	).toBeVisible();
+	await expect(
+		logsPanel.getByText( 'Sensitive SQL connection details must not reach the browser.' )
+	).toHaveCount( 0 );
+
+	await logsPanel.getByRole( 'button', { name: 'Retry' } ).click();
+	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
+	expect( attempts ).toBe( 2 );
+} );
+
+
+test( 'Logs tab preserves loaded rows and labels them stale when pagination fails', async ( {
+	page,
+} ) => {
+	let pageRequests = 0;
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			const url = new URL( route.request().url() );
+			if ( url.searchParams.has( 'before_id' ) ) {
+				await route.fulfill( {
+					status: 500,
+					contentType: 'application/json',
+					body: JSON.stringify( { message: 'Private storage failure.' } ),
+				} );
+				return;
+			}
+			pageRequests += 1;
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [
+						{
+							id: 101,
+							created_at: '2026-12-12 08:00:00',
+							severity: 'warning',
+							category: 'authentication',
+							event: 'authentication.verification_failed',
+							component: 'otp',
+							reason: 'invalid_code',
+							status_code: null,
+							status_label: null,
+							count: null,
+							batch: null,
+						},
+					],
+					has_more: pageRequests === 1,
+					next_cursor: pageRequests === 1 ? 100 : null,
+				} ),
+			} );
+		}
+	);
+
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
+
+	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
+	await expect(
+		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
+	).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
+
+	await logsPanel.getByRole( 'button', { name: 'Retry' } ).click();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
+	await expect(
+		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
+	).toHaveCount( 0 );
+	expect( pageRequests ).toBe( 2 );
 } );

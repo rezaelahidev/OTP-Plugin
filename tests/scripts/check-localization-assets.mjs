@@ -104,11 +104,28 @@ for ( const { source } of scriptCatalogs ) {
 			translations.length === 0 ||
 			translations.some( ( translation ) => typeof translation !== 'string' || translation.trim() === '' )
 		) {
-			fail( 'empty or malformed translation for "' + key + '" in ' + file );
+			fail(
+			'empty or malformed translation for "' +
+				key +
+				'" in ' +
+				file +
+				': ' +
+				JSON.stringify( translations )
+		);
 		}
 		const canonical = po.get( key );
 		if ( canonical === undefined || canonical !== translations[0] ) {
-			fail( 'script translation differs from canonical PO entry "' + key + '" in ' + file );
+			fail(
+				'script translation differs from canonical PO entry "' +
+					key +
+					'" in ' +
+					file +
+					' (JSON: ' +
+					JSON.stringify( translations[0] ) +
+					', PO: ' +
+					JSON.stringify( canonical ) +
+					')'
+			);
 		}
 	}
 }
