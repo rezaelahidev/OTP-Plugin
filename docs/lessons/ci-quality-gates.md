@@ -83,3 +83,9 @@ For each task, add a short PR comment with:
 - When a browser regression reports the user-agent gray input border (`rgb(163, 166, 169)`) instead of a per-instance CSS custom property, do not assume the variable is missing: inspect the computed border and ensure the plugin rule wins against theme/global input styles.
 - Keep the override scoped to `.mp-otp-auth` and derive its value from `--mp-otp-border`; a high-specificity, scoped rule with an explicit border declaration protects all templates and shortcode/block instances without hard-coding one customer's color.
 - Re-run the complete frontend browser suite after changing the cascade. A green PHPUnit/E2E integration job does not replace the standalone authentication browser regression suite.
+
+
+### Localization merge: validate compiled MO structure
+
+- Never hand-build GNU MO descriptor offsets without checking the format: the original and translation descriptor tables are each `8 * entry_count` bytes, so the first string-data offset is `28 + 16 * entry_count` for the standard 7-word header. An offset based on `32 * entry_count` points beyond the actual data layout and makes `msgunfmt` report non-NUL-terminated strings.
+- After any catalog merge, run the complete CI localization chain: `msgfmt --check --check-format`, `msgunfmt`, `msgcmp` between MO/PO, script JSON generation, and asset consistency checks. Do not treat a binary blob upload as proof that the MO is valid.
