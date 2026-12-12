@@ -610,8 +610,23 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const calendarSelectors = fromCalendar.locator(
 		'.otp-app__jalali-calendar-selectors select'
 	);
+	const yearSelect = calendarSelectors.nth( 1 );
+	const initialYear = await yearSelect.inputValue();
+	const initialYearOptions = await yearSelect.locator( 'option' ).evaluateAll(
+		( options ) => options.map( ( option ) => ( option as HTMLOptionElement ).value )
+	);
+	await yearSelect.click();
+	await expect( yearSelect ).toHaveValue( initialYear );
 	await calendarSelectors.nth( 0 ).selectOption( '12' );
-	await calendarSelectors.nth( 1 ).selectOption( '1404' );
+	await yearSelect.selectOption( '1404' );
+	await expect( yearSelect ).toHaveValue( '1404' );
+	await expect(
+		await yearSelect.locator( 'option' ).evaluateAll(
+			( options ) => options.map( ( option ) => ( option as HTMLOptionElement ).value )
+		)
+	).toEqual( initialYearOptions );
+	await yearSelect.click();
+	await expect( yearSelect ).toHaveValue( '1404' );
 	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );
 	await expect( calendarSelectors.nth( 1 ) ).toHaveValue( '1404' );
 	await expect(
