@@ -1,0 +1,52 @@
+# CI Quality-Gate Lessons
+
+This document records recurring failure patterns and the checks required before changing code or declaring a task ready. Apply these rules to every future OTP-Plugin task, not only M15.5.
+
+## Required workflow
+
+1. Read the current workflow YAML and `package.json` scripts before diagnosing a failed check. Treat the exact CI command as the source of truth.
+2. Fetch the latest PR head SHA and its workflow run. Diagnose each failed job from its failing step and complete job log; do not infer a failure from the job name alone.
+3. Fix the underlying source or catalog issue. Do not suppress a lint rule, weaken a test, skip a job, or make unrelated changes merely to obtain a green status.
+4. After each commit, inspect the run attached to that exact head SHA. A previous green run does not validate a newer commit.
+5. Keep iterating until every required job on the current PR head is green. If a job has no runner/steps or its logs are unavailable, record an infrastructure blocker and do not invent a code fix.
+6. Do not run local test suites when the task specification says CI-only. In that case, use CI as the validation authority and state clearly when results are pending.
+
+## JavaScript and formatting
+
+- Run the same Prettier/WordPress scripts used by CI for every changed JavaScript file, including legacy frontend assets and Gutenberg block scripts that may be linted in a separate job.
+- Do not assume `npm run lint:js` covers the entire repository. Check `lint:js:legacy`, `lint:js`, CSS, type-check, build, and browser-test steps individually.
+- A file can pass repository-wide lint while failing a dedicated legacy-asset lint step. Validate each configured target explicitly through CI.
+
+## CSS / Stylelint
+
+- The CI `lint:css` script checks `assets/css/admin.css`, `assets/css/authentication-form.css`, and `assets/fonts.css`.
+- Watch for `no-descending-specificity`: when a base selector appears after a more specific state/template selector, move the base rule earlier or refactor the selector without changing intended cascade behavior.
+- Watch for `no-duplicate-selectors`: when later overrides are required, consolidate declarations into one selector block or use a deliberately distinct, justified selector.
+- Review all selectors reported in one lint run together. Fixing only the first reported line may expose further ordering/duplication failures on the next run.
+- Preserve intentional theme-resistant `!important` rules and RTL/LTR behavior while restructuring selectors. Do not weaken visual overrides simply to satisfy lint.
+
+## WordPress localization
+
+- `languages/melipayamak-otp-fa_IR.po` is the canonical Persian translation catalog. Script JSON catalogs are generated from its entries and source references by `wp i18n make-json`.
+- Every string extracted from a JavaScript source must have that exact JavaScript file in the PO entry's `#:` references. A translation may exist in the PO and a previously generated JSON file yet still disappear when CI regenerates JSON if the JavaScript source reference is missing.
+- When a msgid is shared by PHP and JavaScript, preserve all source references. For example, the `ورود` msgid is used in both `includes/Frontend/AuthenticationFormRenderer.php` and `assets/js/authentication-form.js`; its PO entry must reference both.
+- The script-catalog filename is derived from the MD5 hash of the source path, not the file contents. For `assets/js/authentication-form.js`, the catalog is `languages/melipayamak-otp-fa_IR-c0bdf8b4ddbe26f7114a4ba84ce470eb.json`.
+- Do not hand-edit generated Jed JSON as the primary fix. Correct the canonical PO entry and source references, then run the repository's `i18n:make-json`/ `i18n:check` pipeline so generated catalogs match.
+- Keep the MO catalog synchronized whenever translated msgids/msgstr values change. A reference-only change does not change the translation payload, but the full localization CI still validates PO/MO consistency.
+- A new string extracted from `build/index.js` must also be present in the canonical PO catalog with the build source reference so the generated build Jed catalog remains complete.
+
+## Recent M15.5 examples
+
+- Prettier failures occurred in `assets/js/authentication-form.js` and `blocks/authentication/index.js`. Format both files using the repository's configured Prettier rules before rerunning CI.
+- Stylelint found selector-order and duplicate-selector failures in `assets/css/authentication-form.css`, including the site-name base rule, empty-message state, repeated phone-input override, and select-field override. Recheck the entire stylesheet after selector refactoring.
+- Localization validation found `ورود` in the frontend JavaScript POT references but absent from the source-associated catalog after `make-json` regenerated it. The canonical PO entry had only the PHP reference; adding the JavaScript reference is the durable fix.
+- CI jobs may pass independently: do not report the PR as green while even one required job (for example localization or CSS lint) remains failed or pending.
+
+## Completion record
+
+For each task, add a short PR comment with:
+- current validated head SHA and workflow run URL;
+- each failed check and its root cause;
+- commits that fix those causes;
+- final status of every required job;
+- any infrastructure-only failure that prevented validation.
