@@ -161,6 +161,7 @@ export function LogsPanel() {
 	const [ loadingMore, setLoadingMore ] = useState( false );
 	const [ clearing, setClearing ] = useState( false );
 	const [ error, setError ] = useState( '' );
+	const [ success, setSuccess ] = useState( '' );
 	const [ filterError, setFilterError ] = useState( '' );
 	const [ selectedRecord, setSelectedRecord ] = useState< LogRecord | null >( null );
 	const [ clearDialogOpen, setClearDialogOpen ] = useState( false );
@@ -171,6 +172,8 @@ export function LogsPanel() {
 		const sequence = ++requestSequence.current;
 		setLoading( true );
 		setError( '' );
+		setSuccess( '' );
+		setLoadingMore( false );
 		setRecords( [] );
 		setHasMore( false );
 		setNextCursor( null );
@@ -227,12 +230,14 @@ export function LogsPanel() {
 			return;
 		}
 		setFilterError( '' );
+		setSuccess( '' );
 		setAppliedFilters( { ...filters } );
 	}
 
 	function resetFilters() {
 		setFilters( EMPTY_FILTERS );
 		setFilterError( '' );
+		setSuccess( '' );
 		setAppliedFilters( EMPTY_FILTERS );
 	}
 
@@ -300,6 +305,8 @@ export function LogsPanel() {
 			setRecords( [] );
 			setHasMore( false );
 			setNextCursor( null );
+			setLoadingMore( false );
+			setSuccess( __( 'Operational logs were cleared successfully.', 'melipayamak-otp' ) + ' ' + String( result.cleared ?? 0 ) );
 			setClearDialogOpen( false );
 		} catch ( requestError ) {
 			setError( requestError instanceof Error ? requestError.message : getRequestError( 500 ) );
@@ -324,6 +331,8 @@ export function LogsPanel() {
 					{ __( 'Clear all logs', 'melipayamak-otp' ) }
 				</Button>
 			</div>
+
+			{ success && <div className="otp-app__success-notice" role="status">{ success }</div> }
 
 			<div className="otp-app__logs-filters" aria-label={ __( 'Log filters', 'melipayamak-otp' ) }>
 				<label>
@@ -386,7 +395,7 @@ export function LogsPanel() {
 			) : records.length === 0 && ! error ? (
 				<div className="otp-app__logs-empty" role="status">
 					<h4>{ __( 'No log records found', 'melipayamak-otp' ) }</h4>
-					<p>{ __( 'There are no records matching the current filters. Enable privacy-safe operational logs to record future events.', 'melipayamak-otp' ) }</p>
+					<p>{ Object.values( appliedFilters ).some( Boolean ) ? __( 'No records match the selected filters. Adjust the filters and try again.', 'melipayamak-otp' ) : __( 'No operational events have been recorded yet. Enable privacy-safe operational logs to record future events.', 'melipayamak-otp' ) }</p>
 				</div>
 			) : records.length > 0 ? (
 				<>
