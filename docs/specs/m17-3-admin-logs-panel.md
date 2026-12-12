@@ -185,3 +185,8 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 - Derive selector values and month labels from the same ICU-backed Persian calendar helpers used to build the day grid. Changing either selector must preserve the other selected dimension and rebuild the grid from the first Gregorian day of the selected Jalali month.
 - Keep the year selector to a bounded 21-year window centered on the currently displayed Jalali year; this avoids an unwieldy native select while allowing practical historical/future navigation. Keep the Gregorian ISO value boundary unchanged.
 - Cover the month/year option data, year-boundary conversion, and both selector interactions in unit and Playwright tests. Assert the resulting ISO date sent to the REST API, not only the visible Jalali label.
+
+### M17.3 follow-up — Jalali selector typography and controls
+- Format the Jalali year with `Intl.NumberFormat('fa-IR', { useGrouping: false })`. The default number formatter may insert a locale-specific thousands separator into a four-digit calendar year, which is not wanted in a year selector.
+- Style the month/year controls as date-picker-specific custom selects rather than relying on WordPress/browser native select appearance. Keep the chevron, focus ring, spacing, and sizing scoped to the calendar header; use logical inline padding/positioning so the controls remain correct in RTL and LTR.
+- Add browser assertions for the exact Persian year text (without comma/group separator), custom select appearance, border radius, and both selected values. Keep the Gregorian ISO conversion and month/year navigation behavior covered.
