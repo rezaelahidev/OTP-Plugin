@@ -2191,3 +2191,11 @@ msgstr "گذرواژه"
 #: src/admin/components/LogsPanel.tsx
 msgid "Registration"
 msgstr "ثبت‌نام"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention."
+msgstr "ثبت گزارش فعال است. رویدادهای جدید و امن از نظر حریم خصوصی به‌صورت محلی ذخیره می‌شوند؛ رکوردهای قبلی همچنان مشمول سیاست نگهداری هستند."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing."
+msgstr "ثبت گزارش غیرفعال است. رویداد عملیاتی جدیدی ثبت نمی‌شود؛ رکوردهای قبلی تا پایان دوره نگهداری یا پاک‌سازی دستی در دسترس می‌مانند."
