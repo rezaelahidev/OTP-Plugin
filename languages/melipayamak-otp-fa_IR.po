@@ -2203,3 +2203,14 @@ msgstr "ثبت گزارش غیرفعال است. رویداد عملیاتی ج�
 #: src/admin/components/LogsPanel.tsx
 msgid "Previously loaded records remain visible. Some older records may be missing until you retry."
 msgstr "رکوردهای بارگذاری‌شده قبلی همچنان نمایش داده می‌شوند. ممکن است برخی رکوردهای قدیمی‌تر تا زمان تلاش دوباره نمایش داده نشوند."
+#: build/index.js:1
+msgid "From date (Jalali)"
+msgstr "تاریخ شروع (شمسی)"
+
+#: build/index.js:1
+msgid "To date (Jalali)"
+msgstr "تاریخ پایان (شمسی)"
+
+#: build/index.js:1
+msgid "Enter valid Jalali dates in YYYY/MM/DD format for both fields."
+msgstr "برای هر دو فیلد، تاریخ شمسی معتبر را با قالب YYYY/MM/DD وارد کنید."
