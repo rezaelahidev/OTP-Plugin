@@ -2224,10 +2224,10 @@ msgstr "تاریخ شروع (میلادی)"
 msgid "To date (Gregorian)"
 msgstr "تاریخ پایان (میلادی)"
 
-#: src/admin/components/LogsPanel.tsx
+#: src/admin/components/JalaliDatePicker.tsx
 msgid "Previous month"
 msgstr "ماه قبل"
 
-#: src/admin/components/LogsPanel.tsx
+#: src/admin/components/JalaliDatePicker.tsx
 msgid "Next month"
 msgstr "ماه بعد"
