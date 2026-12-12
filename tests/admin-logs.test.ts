@@ -9,7 +9,7 @@ import {
 	isValidDateRange,
 	type LogFilters,
 	type LogRecord,
-} from '../src/admin/components/LogsPanel';
+} from '../src/admin/components/logsUtils';
 
 describe( 'operational logs viewer helpers', () => {
 	it( 'validates paired UTC dates and the API maximum range', () => {
