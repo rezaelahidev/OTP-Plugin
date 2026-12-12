@@ -2,6 +2,7 @@
  * External dependencies.
  */
 import { Button, Modal } from '@wordpress/components';
+import { JalaliDatePicker } from './JalaliDatePicker';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
 
@@ -21,7 +22,6 @@ import {
 	getSafeErrorMessage,
 	getSeverityLabel,
 	isValidDateRange,
-	jalaliDateToIso,
 	STATUS_LABELS,
 	type LogFilters,
 	type LogRecord,
@@ -30,6 +30,9 @@ import {
 
 export function LogsPanel() {
 	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
+	const usesJalaliCalendar = ( bootstrap?.siteLocale || bootstrap?.locale || 'en-US' )
+		.toLowerCase()
+		.startsWith( 'fa' );
 	const [ filters, setFilters ] = useState< LogFilters >( EMPTY_FILTERS );
 	const [ dateInputs, setDateInputs ] = useState( { date_from: '', date_to: '' } );
 	const [ appliedFilters, setAppliedFilters ] =
@@ -125,31 +128,10 @@ export function LogsPanel() {
 	}
 
 	function applyFilters() {
-		const dateFrom = dateInputs.date_from
-			? jalaliDateToIso( dateInputs.date_from )
-			: '';
-		const dateTo = dateInputs.date_to
-			? jalaliDateToIso( dateInputs.date_to )
-			: '';
-
-		if (
-			( dateInputs.date_from && ! dateFrom ) ||
-			( dateInputs.date_to && ! dateTo ) ||
-			Boolean( dateFrom ) !== Boolean( dateTo )
-		) {
-			setFilterError(
-				__(
-					'Enter valid Jalali dates in YYYY/MM/DD format for both fields.',
-					'melipayamak-otp'
-				)
-			);
-			return;
-		}
-
 		const nextFilters = {
 			...filters,
-			date_from: dateFrom,
-			date_to: dateTo,
+			date_from: dateInputs.date_from,
+			date_to: dateInputs.date_to,
 		};
 		if ( ! isValidDateRange( nextFilters ) ) {
 			setFilterError(
@@ -571,42 +553,64 @@ export function LogsPanel() {
 						) }
 					</select>
 				</label>
-				<label htmlFor="otp-logs-filter-date-from">
-					<span>{ __( 'From date (Jalali)', 'melipayamak-otp' ) }</span>
-					<input
-						dir="ltr"
+				{ usesJalaliCalendar ? (
+					<JalaliDatePicker
 						id="otp-logs-filter-date-from"
-						type="text"
-						inputMode="text"
-						placeholder="۱۴۰۵/۰۱/۰۱"
-						autoComplete="off"
+						label={ __( 'From date', 'melipayamak-otp' ) }
 						value={ dateInputs.date_from }
-						onChange={ ( event ) =>
+						onChange={ ( value ) =>
 							setDateInputs( ( current ) => ( {
 								...current,
-								date_from: event.target.value,
+								date_from: value,
 							} ) )
 						}
 					/>
-				</label>
-				<label htmlFor="otp-logs-filter-date-to">
-					<span>{ __( 'To date (Jalali)', 'melipayamak-otp' ) }</span>
-					<input
-						dir="ltr"
+				) : (
+					<label htmlFor="otp-logs-filter-date-from">
+						<span>{ __( 'From date', 'melipayamak-otp' ) }</span>
+						<input
+							dir="ltr"
+							id="otp-logs-filter-date-from"
+							type="date"
+							value={ dateInputs.date_from }
+							onChange={ ( event ) =>
+								setDateInputs( ( current ) => ( {
+									...current,
+									date_from: event.target.value,
+								} ) )
+							}
+						/>
+					</label>
+				) }
+				{ usesJalaliCalendar ? (
+					<JalaliDatePicker
 						id="otp-logs-filter-date-to"
-						type="text"
-						inputMode="text"
-						placeholder="۱۴۰۵/۰۱/۳۱"
-						autoComplete="off"
+						label={ __( 'To date', 'melipayamak-otp' ) }
 						value={ dateInputs.date_to }
-						onChange={ ( event ) =>
+						onChange={ ( value ) =>
 							setDateInputs( ( current ) => ( {
 								...current,
-								date_to: event.target.value,
+								date_to: value,
 							} ) )
 						}
 					/>
-				</label>
+				) : (
+					<label htmlFor="otp-logs-filter-date-to">
+						<span>{ __( 'To date', 'melipayamak-otp' ) }</span>
+						<input
+							dir="ltr"
+							id="otp-logs-filter-date-to"
+							type="date"
+							value={ dateInputs.date_to }
+							onChange={ ( event ) =>
+								setDateInputs( ( current ) => ( {
+									...current,
+									date_to: event.target.value,
+								} ) )
+							}
+						/>
+					</label>
+				) }
 				<div className="otp-app__logs-filter-actions">
 					<Button
 						variant="primary"
