@@ -2,10 +2,6 @@ jest.mock( '@wordpress/i18n', () => ( {
 	__: ( message: string ) => message,
 } ) );
 
-jest.mock( '@wordpress/date', () => ( {
-	dateI18n: ( format: string, value: string ) => value,
-} ) );
-
 import {
 	buildLogsUrl,
 	formatLogDate,
@@ -96,8 +92,6 @@ describe( 'operational logs viewer helpers', () => {
 	} );
 
 	it( 'treats persisted timestamps as UTC before localized formatting', () => {
-		expect( formatLogDate( '2026-12-12 08:00:00' ) ).toBe(
-			'2026-12-12T08:00:00Z'
-		);
+		expect( formatLogDate( '2026-12-12 08:00:00', '+03:30' ) ).toContain( '11:30' );
 	} );
 } );
