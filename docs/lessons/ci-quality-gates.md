@@ -66,3 +66,10 @@ For each task, add a short PR comment with:
 
 - Browser assertions that measure animated geometry must wait for the target computed CSS value before reading bounding boxes. A focus-triggered floating label transitions its `top` property; an immediate geometry read can capture the starting position and produce a false failure. Keep the behavioral assertion, but synchronize on the final computed `top` value.
 - When theme-level input styles compete with the authentication form, use a scoped selector with enough specificity to preserve the instance's `--mp-otp-border` value; do not hard-code a single color or weaken per-instance customization.
+
+
+### Authentication browser regressions — follow-up
+
+- Assert all four input border components explicitly when global/theme input styles can override shorthand declarations; retain the per-instance `--mp-otp-border` variable.
+- When a floating label changes state after typing and blur, wait for its computed target position before measuring geometry; transitions make immediate bounding-box assertions nondeterministic.
+- Registration custom fields must be completed before the 11-digit phone entry auto-submits the OTP request, because verification mode intentionally hides/disables registration-only fields.
