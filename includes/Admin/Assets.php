@@ -93,6 +93,10 @@ final class Assets {
 					'settings'               => Settings::get_settings(),
 					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
 					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
+					'logsUrl'                => rest_url( 'melipayamak-otp/v1/logs' ),
+					'timezone'               => wp_timezone_string(),
+					'siteLocale'             => str_replace( '_', '-', get_locale() ),
+					'locale'                 => str_replace( '_', '-', get_user_locale() ),
 					'nonce'                  => wp_create_nonce( 'wp_rest' ),
 					'credentialsSaveAllowed' => Settings::credentials_may_be_saved_over_current_transport(),
 					'roleOptions'            => Settings::get_allowed_role_options(),
@@ -103,7 +107,10 @@ final class Assets {
 
 		$style_dependencies = array();
 
-		if ( 0 === strpos( strtolower( get_user_locale() ), 'fa' ) ) {
+		if (
+			0 === strpos( strtolower( get_locale() ), 'fa' )
+			|| 0 === strpos( strtolower( get_user_locale() ), 'fa' )
+		) {
 			$font_style_file = $this->plugin_directory . 'assets/css/fonts.css';
 
 			if ( file_exists( $font_style_file ) ) {

@@ -2048,3 +2048,387 @@ msgstr "سرویس‌دهنده صوتی نتوانست درخواست را تأ
 msgid "Seconds"
 msgstr "ثانیه"
 
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Actions"
+msgstr "اقدامات"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "All categories"
+msgstr "همه دسته‌ها"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "All events"
+msgstr "همه رویدادها"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "All severities"
+msgstr "همه سطوح شدت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Apply filters"
+msgstr "اعمال فیلترها"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication"
+msgstr "احراز هویت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication mode disabled"
+msgstr "حالت احراز هویت غیرفعال است"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication mode or input invalid"
+msgstr "حالت احراز هویت یا ورودی نامعتبر است"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication request blocked"
+msgstr "درخواست احراز هویت مسدود شد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication succeeded"
+msgstr "احراز هویت با موفقیت انجام شد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Batch"
+msgstr "دسته"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Category"
+msgstr "دسته‌بندی"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Category / event"
+msgstr "دسته‌بندی / رویداد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Challenge unavailable"
+msgstr "چالش در دسترس نیست"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Choose both dates and ensure the range is no longer than 31 days."
+msgstr "هر دو تاریخ را انتخاب کنید و مطمئن شوید بازه بیشتر از ۳۱ روز نیست."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Clear all logs"
+msgstr "پاک کردن همه گزارش‌ها"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Clear all operational logs?"
+msgstr "همه گزارش‌های عملیاتی پاک شوند؟"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Clearing…"
+msgstr "در حال پاک‌سازی…"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Component"
+msgstr "مؤلفه"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Confirm clear all"
+msgstr "تأیید پاک‌سازی همه"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Count"
+msgstr "تعداد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Date and time"
+msgstr "تاریخ و زمان"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Delivery"
+msgstr "ارسال"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Delivery metadata could not be saved"
+msgstr "اطلاعات رسید ارسال ذخیره نشد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Delivery outcome could not be determined"
+msgstr "نتیجه ارسال قابل تشخیص نیست"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Duplicate phone candidate"
+msgstr "نامزد شماره تکراری"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Error"
+msgstr "خطا"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Event"
+msgstr "رویداد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "From date (UTC)"
+msgstr "از تاریخ (UTC)"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Identity"
+msgstr "هویت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Identity claim conflict"
+msgstr "تعارض مالکیت هویت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Identity conflict"
+msgstr "تعارض هویت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Info"
+msgstr "اطلاعات"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Invalid credentials"
+msgstr "اطلاعات ورود نامعتبر است"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Invalid request"
+msgstr "درخواست نامعتبر"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Invalid verification code"
+msgstr "کد تأیید نامعتبر"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Load more"
+msgstr "بارگذاری بیشتر"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Loading operational logs…"
+msgstr "در حال بارگذاری گزارش‌های عملیاتی…"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Log filters"
+msgstr "فیلترهای گزارش"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Log record details"
+msgstr "جزئیات رکورد گزارش"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Migration"
+msgstr "مهاجرت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No additional safe context"
+msgstr "اطلاعات تکمیلی امن وجود ندارد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No log records found"
+msgstr "هیچ رکورد گزارشی یافت نشد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No operational events have been recorded yet. Enable privacy-safe operational logs to record future events."
+msgstr "هنوز رویداد عملیاتی ثبت نشده است. برای ثبت رویدادهای آینده، گزارش‌های عملیاتی امن را فعال کنید."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No records match the selected filters. Adjust the filters and try again."
+msgstr "هیچ رکوردی با فیلترهای انتخاب‌شده مطابقت ندارد. فیلترها را تغییر دهید و دوباره تلاش کنید."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "OTP delivery failed"
+msgstr "ارسال کد یک‌بارمصرف ناموفق بود"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Operational log history"
+msgstr "تاریخچه گزارش‌های عملیاتی"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Operational logs are temporarily unavailable. Please try again."
+msgstr "گزارش‌های عملیاتی موقتاً در دسترس نیستند. لطفاً دوباره تلاش کنید."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Operational logs were cleared successfully."
+msgstr "گزارش‌های عملیاتی با موفقیت پاک شدند."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Phone identity conflict"
+msgstr "تعارض هویت شماره تلفن"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Phone migration batch completed"
+msgstr "دسته مهاجرت شماره تلفن تکمیل شد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Phone migration conflict"
+msgstr "تعارض در مهاجرت شماره تلفن"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Provider receipt could not be saved"
+msgstr "رسید ارائه‌دهنده ذخیره نشد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Provider rejected the delivery request"
+msgstr "ارائه‌دهنده درخواست ارسال را رد کرد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Rate limited"
+msgstr "محدودیت تعداد درخواست‌ها اعمال شد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Reason"
+msgstr "دلیل"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Record ID"
+msgstr "شناسه رکورد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Registration succeeded"
+msgstr "ثبت‌نام با موفقیت انجام شد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Reset"
+msgstr "بازنشانی"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Retry"
+msgstr "تلاش دوباره"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service."
+msgstr "رویدادهای پالایش‌شده از نظر حریم خصوصی را که در این وردپرس ذخیره شده‌اند بررسی کنید. رکوردها به‌صورت محلی ذخیره می‌شوند و هرگز به سرویس گزارش‌دهی راه دور ارسال نمی‌شوند."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Severity"
+msgstr "سطح شدت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Showing"
+msgstr "نمایش"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Status"
+msgstr "وضعیت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Status code"
+msgstr "کد وضعیت"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Summary"
+msgstr "خلاصه"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "The log service is unavailable. Refresh this page and try again."
+msgstr "سرویس گزارش‌ها در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "The server returned an invalid log response."
+msgstr "سرور پاسخ نامعتبر برای گزارش‌ها برگرداند."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "This permanently clears all records that exist when the operation begins. It does not change the logging preference or stop future events from being recorded."
+msgstr "این عملیات همه رکوردهایی را که هنگام شروع عملیات وجود دارند برای همیشه پاک می‌کند. این کار تنظیمات ثبت گزارش را تغییر نمی‌دهد و مانع ثبت رویدادهای آینده نمی‌شود."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "To date (UTC)"
+msgstr "تا تاریخ (UTC)"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Verification failed"
+msgstr "تأیید ناموفق بود"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Verified identity"
+msgstr "هویت تأییدشده"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Verified phone"
+msgstr "شماره تلفن تأییدشده"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "View details"
+msgstr "مشاهده جزئیات"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Warning"
+msgstr "هشدار"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Your administrator session or security nonce has expired. Refresh this page and try again."
+msgstr "نشست مدیر یا nonce امنیتی منقضی شده است. صفحه را تازه‌سازی و دوباره تلاش کنید."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "records"
+msgstr "رکورد"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Completed"
+msgstr "تکمیل‌شده"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Finalizing"
+msgstr "در حال نهایی‌سازی"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Needs review"
+msgstr "نیازمند بازبینی"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "OTP"
+msgstr "رمز یک‌بارمصرف"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Password"
+msgstr "گذرواژه"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Registration"
+msgstr "ثبت‌نام"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention."
+msgstr "ثبت گزارش فعال است. رویدادهای جدید و امن از نظر حریم خصوصی به‌صورت محلی ذخیره می‌شوند؛ رکوردهای قبلی همچنان مشمول سیاست نگهداری هستند."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing."
+msgstr "ثبت گزارش غیرفعال است. رویداد عملیاتی جدیدی ثبت نمی‌شود؛ رکوردهای قبلی تا پایان دوره نگهداری یا پاک‌سازی دستی در دسترس می‌مانند."
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Previously loaded records remain visible. Some older records may be missing until you retry."
+msgstr "رکوردهای بارگذاری‌شده قبلی همچنان نمایش داده می‌شوند. ممکن است برخی رکوردهای قدیمی‌تر تا زمان تلاش دوباره نمایش داده نشوند."
+#: build/index.js:1
+msgid "From date (Jalali)"
+msgstr "تاریخ شروع (شمسی)"
+
+#: build/index.js:1
+msgid "To date (Jalali)"
+msgstr "تاریخ پایان (شمسی)"
+
+#: build/index.js:1
+msgid "Enter valid Jalali dates in YYYY/MM/DD format for both fields."
+msgstr "برای هر دو فیلد، تاریخ شمسی معتبر را با قالب YYYY/MM/DD وارد کنید."
+
+
+#: src/admin/components/LogsPanel.tsx
+msgid "From date (Gregorian)"
+msgstr "تاریخ شروع (میلادی)"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "To date (Gregorian)"
+msgstr "تاریخ پایان (میلادی)"
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Previous month"
+msgstr "ماه قبل"
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Next month"
+msgstr "ماه بعد"
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Month"
+msgstr "ماه"
+
+#: src/admin/components/JalaliDatePicker.tsx
+msgid "Year"
+msgstr "سال"

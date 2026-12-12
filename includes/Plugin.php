@@ -29,6 +29,9 @@ use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
 use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
 use Melipayamak\Otp\Logging\PrivacySafeLogger;
+use Melipayamak\Otp\Logging\LoggingSchema;
+use Melipayamak\Otp\Logging\LoggingRepository;
+use Melipayamak\Otp\Logging\LogsController;
 use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
 
 /**
@@ -136,6 +139,15 @@ final class Plugin {
 	 */
 	private $privacy_safe_logger;
 
+	/** Operational log schema lifecycle. @var LoggingSchema */
+	private $logging_schema;
+
+	/** Structured operational log repository. @var LoggingRepository */
+	private $logging_repository;
+
+	/** Administrator-only log REST controller. @var LogsController */
+	private $logs_controller;
+
 	/**
 	 * Administrator-only provider test endpoint.
 	 *
@@ -155,7 +167,10 @@ final class Plugin {
 		$this->admin_page          = new AdminPage( $plugin_directory );
 		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings            = new Settings();
-		$this->privacy_safe_logger = new PrivacySafeLogger();
+		$this->logging_schema = new LoggingSchema();
+		$this->logging_repository = new LoggingRepository();
+		$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
+		$this->logs_controller = new LogsController( $this->logging_repository );
 
 		$this->phone_identity_schema           = new PhoneIdentitySchema();
 		$this->phone_identity_repository       = new PhoneIdentityRepository();
@@ -227,6 +242,8 @@ final class Plugin {
 		$this->admin_page->register();
 		$this->assets->register();
 		$this->settings->register();
+		$this->logging_schema->register();
+		$this->logs_controller->register();
 		$this->phone_identity_schema->register();
 		$this->phone_identity_repository->register();
 		$this->authentication_schema->register();
@@ -236,6 +253,8 @@ final class Plugin {
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
+		register_activation_hook( $this->plugin_file, array( $this->logging_schema, 'maybe_upgrade' ) );
+		register_deactivation_hook( $this->plugin_file, array( $this->logging_schema, 'deactivate' ) );
 	}
 
 	/**

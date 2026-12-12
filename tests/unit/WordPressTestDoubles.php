@@ -85,6 +85,12 @@ if ( ! function_exists( 'add_action' ) ) {
 	}
 }
 
+if ( ! function_exists( 'register_deactivation_hook' ) ) {
+	function register_deactivation_hook( string $file, $callback ): void {
+		$GLOBALS['otp_test_deactivation_hooks'][] = array( $file, $callback );
+	}
+}
+
 if ( ! function_exists( 'register_activation_hook' ) ) {
 	function register_activation_hook( string $file, $callback ): void {
 		$GLOBALS['otp_test_activation_hooks'][] = array( $file, $callback );
@@ -576,6 +582,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_capabilities'] = array( 'manage_options' => true );
 	$GLOBALS['otp_test_locale']       = 'en_US';
 	$GLOBALS['otp_test_activation_hooks'] = array();
+	$GLOBALS['otp_test_deactivation_hooks'] = array();
 	$GLOBALS['otp_test_menu_pages']   = array();
 	$GLOBALS['otp_test_options']      = array();
 	$GLOBALS['otp_test_user_meta'] = array();

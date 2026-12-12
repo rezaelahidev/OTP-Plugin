@@ -910,6 +910,297 @@
       "This setting is required.": [
         "این تنظیم الزامی است."
       ],
+      "Authentication": [
+        "احراز هویت"
+      ],
+      "Delivery": [
+        "ارسال"
+      ],
+      "Identity": [
+        "هویت"
+      ],
+      "Migration": [
+        "مهاجرت"
+      ],
+      "Authentication request blocked": [
+        "درخواست احراز هویت مسدود شد"
+      ],
+      "OTP delivery failed": [
+        "ارسال کد یک‌بارمصرف ناموفق بود"
+      ],
+      "Verification failed": [
+        "تأیید ناموفق بود"
+      ],
+      "Authentication succeeded": [
+        "احراز هویت با موفقیت انجام شد"
+      ],
+      "Registration succeeded": [
+        "ثبت‌نام با موفقیت انجام شد"
+      ],
+      "Delivery metadata could not be saved": [
+        "اطلاعات رسید ارسال ذخیره نشد"
+      ],
+      "Phone identity conflict": [
+        "تعارض هویت شماره تلفن"
+      ],
+      "Phone migration conflict": [
+        "تعارض در مهاجرت شماره تلفن"
+      ],
+      "Phone migration batch completed": [
+        "دسته مهاجرت شماره تلفن تکمیل شد"
+      ],
+      "OTP": [
+        "رمز یک‌بارمصرف"
+      ],
+      "Password": [
+        "گذرواژه"
+      ],
+      "Registration": [
+        "ثبت‌نام"
+      ],
+      "Finalizing": [
+        "در حال نهایی‌سازی"
+      ],
+      "Needs review": [
+        "نیازمند بازبینی"
+      ],
+      "Completed": [
+        "تکمیل‌شده"
+      ],
+      "Invalid request": [
+        "درخواست نامعتبر"
+      ],
+      "Authentication mode disabled": [
+        "حالت احراز هویت غیرفعال است"
+      ],
+      "Rate limited": [
+        "محدودیت تعداد درخواست‌ها اعمال شد"
+      ],
+      "Challenge unavailable": [
+        "چالش در دسترس نیست"
+      ],
+      "Delivery outcome could not be determined": [
+        "نتیجه ارسال قابل تشخیص نیست"
+      ],
+      "Provider rejected the delivery request": [
+        "ارائه‌دهنده درخواست ارسال را رد کرد"
+      ],
+      "Invalid verification code": [
+        "کد تأیید نامعتبر"
+      ],
+      "Authentication mode or input invalid": [
+        "حالت احراز هویت یا ورودی نامعتبر است"
+      ],
+      "Invalid credentials": [
+        "اطلاعات ورود نامعتبر است"
+      ],
+      "Verified identity": [
+        "هویت تأییدشده"
+      ],
+      "Verified phone": [
+        "شماره تلفن تأییدشده"
+      ],
+      "Identity claim conflict": [
+        "تعارض مالکیت هویت"
+      ],
+      "Duplicate phone candidate": [
+        "نامزد شماره تکراری"
+      ],
+      "Identity conflict": [
+        "تعارض هویت"
+      ],
+      "Provider receipt could not be saved": [
+        "رسید ارائه‌دهنده ذخیره نشد"
+      ],
+      "Info": [
+        "اطلاعات"
+      ],
+      "Warning": [
+        "هشدار"
+      ],
+      "Error": [
+        "خطا"
+      ],
+      "Status code": [
+        "کد وضعیت"
+      ],
+      "Count": [
+        "تعداد"
+      ],
+      "No additional safe context": [
+        "اطلاعات تکمیلی امن وجود ندارد"
+      ],
+      "The server returned an invalid log response.": [
+        "سرور پاسخ نامعتبر برای گزارش‌ها برگرداند."
+      ],
+      "Operational logs could not be cleared. Please try again.": [
+        "گزارش‌های عملیاتی پاک نشدند. لطفاً دوباره تلاش کنید."
+      ],
+      "Your administrator session or security nonce has expired. Refresh this page and try again.": [
+        "نشست مدیر یا nonce امنیتی منقضی شده است. صفحه را تازه‌سازی و دوباره تلاش کنید."
+      ],
+      "Operational logs are temporarily unavailable. Please try again.": [
+        "گزارش‌های عملیاتی موقتاً در دسترس نیستند. لطفاً دوباره تلاش کنید."
+      ],
+      "The log service is unavailable. Refresh this page and try again.": [
+        "سرویس گزارش‌ها در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+      ],
+      "Choose both dates and ensure the range is no longer than 31 days.": [
+        "هر دو تاریخ را انتخاب کنید و مطمئن شوید بازه بیشتر از ۳۱ روز نیست."
+      ],
+      "Previously loaded records remain visible. Some older records may be missing until you retry.": [
+        "رکوردهای بارگذاری‌شده قبلی همچنان نمایش داده می‌شوند. ممکن است برخی رکوردهای قدیمی‌تر تا زمان تلاش دوباره نمایش داده نشوند."
+      ],
+      "Operational logs were cleared successfully.": [
+        "گزارش‌های عملیاتی با موفقیت پاک شدند."
+      ],
+      "Operational log history": [
+        "تاریخچه گزارش‌های عملیاتی"
+      ],
+      "Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service.": [
+        "رویدادهای پالایش‌شده از نظر حریم خصوصی را که در این وردپرس ذخیره شده‌اند بررسی کنید. رکوردها به‌صورت محلی ذخیره می‌شوند و هرگز به سرویس گزارش‌دهی راه دور ارسال نمی‌شوند."
+      ],
+      "Clear all logs": [
+        "پاک کردن همه گزارش‌ها"
+      ],
+      "Log filters": [
+        "فیلترهای گزارش"
+      ],
+      "Severity": [
+        "سطح شدت"
+      ],
+      "All severities": [
+        "همه سطوح شدت"
+      ],
+      "Category": [
+        "دسته‌بندی"
+      ],
+      "All categories": [
+        "همه دسته‌ها"
+      ],
+      "Event": [
+        "رویداد"
+      ],
+      "All events": [
+        "همه رویدادها"
+      ],
+      "From date (UTC)": [
+        "از تاریخ (UTC)"
+      ],
+      "To date (UTC)": [
+        "تا تاریخ (UTC)"
+      ],
+      "Apply filters": [
+        "اعمال فیلترها"
+      ],
+      "Reset": [
+        "بازنشانی"
+      ],
+      "Retry": [
+        "تلاش دوباره"
+      ],
+      "Loading operational logs…": [
+        "در حال بارگذاری گزارش‌های عملیاتی…"
+      ],
+      "No log records found": [
+        "هیچ رکورد گزارشی یافت نشد"
+      ],
+      "No records match the selected filters. Adjust the filters and try again.": [
+        "هیچ رکوردی با فیلترهای انتخاب‌شده مطابقت ندارد. فیلترها را تغییر دهید و دوباره تلاش کنید."
+      ],
+      "No operational events have been recorded yet. Enable privacy-safe operational logs to record future events.": [
+        "هنوز رویداد عملیاتی ثبت نشده است. برای ثبت رویدادهای آینده، گزارش‌های عملیاتی امن را فعال کنید."
+      ],
+      "Date and time": [
+        "تاریخ و زمان"
+      ],
+      "Category / event": [
+        "دسته‌بندی / رویداد"
+      ],
+      "Summary": [
+        "خلاصه"
+      ],
+      "Actions": [
+        "اقدامات"
+      ],
+      "View details": [
+        "مشاهده جزئیات"
+      ],
+      "Showing": [
+        "نمایش"
+      ],
+      "records": [
+        "رکورد"
+      ],
+      "Loading…": [
+        "در حال بارگذاری…"
+      ],
+      "Load more": [
+        "بارگذاری بیشتر"
+      ],
+      "Log record details": [
+        "جزئیات رکورد گزارش"
+      ],
+      "Record ID": [
+        "شناسه رکورد"
+      ],
+      "Component": [
+        "مؤلفه"
+      ],
+      "Reason": [
+        "دلیل"
+      ],
+      "Status": [
+        "وضعیت"
+      ],
+      "Batch": [
+        "دسته"
+      ],
+      "Clear all operational logs?": [
+        "همه گزارش‌های عملیاتی پاک شوند؟"
+      ],
+      "This permanently clears all records that exist when the operation begins. It does not change the logging preference or stop future events from being recorded.": [
+        "این عملیات همه رکوردهایی را که هنگام شروع عملیات وجود دارند برای همیشه پاک می‌کند. این کار تنظیمات ثبت گزارش را تغییر نمی‌دهد و مانع ثبت رویدادهای آینده نمی‌شود."
+      ],
+      "Clearing…": [
+        "در حال پاک‌سازی…"
+      ],
+      "Confirm clear all": [
+        "تأیید پاک‌سازی همه"
+      ],
+      "Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.": [
+        "ثبت گزارش فعال است. رویدادهای جدید و امن از نظر حریم خصوصی به‌صورت محلی ذخیره می‌شوند؛ رکوردهای قبلی همچنان مشمول سیاست نگهداری هستند."
+      ],
+      "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.": [
+        "ثبت گزارش غیرفعال است. رویداد عملیاتی جدیدی ثبت نمی‌شود؛ رکوردهای قبلی تا پایان دوره نگهداری یا پاک‌سازی دستی در دسترس می‌مانند."
+      ],
+      "From date (Jalali)": [
+        "تاریخ شروع (شمسی)"
+      ],
+      "To date (Jalali)": [
+        "تاریخ پایان (شمسی)"
+      ],
+      "Enter valid Jalali dates in YYYY/MM/DD format for both fields.": [
+        "برای هر دو فیلد، تاریخ شمسی معتبر را با قالب YYYY/MM/DD وارد کنید."
+      ],
+      "From date (Gregorian)": [
+        "تاریخ شروع (میلادی)"
+      ],
+      "To date (Gregorian)": [
+        "تاریخ پایان (میلادی)"
+      ],
+      "Previous month": [
+        "ماه قبل"
+      ],
+      "Next month": [
+        "ماه بعد"
+      ],
+      "Month": [
+        "ماه"
+      ],
+      "Year": [
+        "سال"
+      ],
       "Occasion-based (Yalda)": [
         "مناسبتی (یلدا)"
       ],

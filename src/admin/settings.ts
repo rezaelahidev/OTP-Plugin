@@ -192,6 +192,10 @@ export interface AdminBootstrap {
 	settings: OtpSettings;
 	saveUrl: string;
 	testUrl: string;
+	logsUrl: string;
+	timezone?: string;
+	siteLocale?: string;
+	locale?: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
 	roleOptions?: Array< { value: string; label: string } >;

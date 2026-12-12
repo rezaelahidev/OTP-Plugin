@@ -52,6 +52,7 @@ const wpEnv = ( args, options ) =>
 let environmentMayBeRunning = false;
 let fixtureId = '';
 let blockFixtureId = '';
+let logsSeeded = false;
 
 try {
 	console.log( '\n[wp-env] Building plugin assets.' );
@@ -125,6 +126,16 @@ try {
 		`wp post update ${ blockFixtureId } --post_content='${ shellSafeBlockPageContent }'`,
 	] );
 
+	console.log( '\n[wp-env] Seeding a synthetic operational log record.' );
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'eval',
+		"$repository = new \\Melipayamak\\Otp\\Logging\\LoggingRepository(); $repository->insert( array( 'created_at' => gmdate( 'Y-m-d H:i:s' ), 'severity' => 'warning', 'category' => 'authentication', 'event' => 'authentication.verification_failed', 'component' => 'otp', 'reason' => 'invalid_code', 'status_code' => null, 'status_label' => null, 'count' => null, 'batch' => null ) );",
+	] );
+	logsSeeded = true;
+
 	const baseUrl =
 		process.env.WP_BASE_URL ??
 		`http://localhost:${ process.env.WP_ENV_PORT ?? '8888' }`;
@@ -150,6 +161,21 @@ try {
 	process.exitCode = 1;
 } finally {
 	if ( environmentMayBeRunning ) {
+		if ( logsSeeded ) {
+			try {
+				console.log( '\n[wp-env] Removing synthetic operational log records.' );
+				await wpEnv( [
+					'run',
+					'cli',
+					'wp',
+					'eval',
+					"$repository = new \\Melipayamak\\Otp\\Logging\\LoggingRepository(); $repository->clear_all();",
+				] );
+			} catch ( error ) {
+				console.error( 'Could not remove synthetic operational logs:', error );
+				process.exitCode = 1;
+			}
+		}
 		if ( blockFixtureId ) {
 			try {
 				console.log( '\n[wp-env] Removing the temporary block editor test page.' );
