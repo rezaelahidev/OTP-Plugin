@@ -68,7 +68,7 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Responsive semantic table on wide screens and readable stacked rows/cards on narrow screens.
    - Primary columns: timestamp, severity, category/event, and a concise safe summary.
    - Summary is composed only from translated labels for fixed event, component, reason, status, and bounded aggregate values. Never interpolate arbitrary values.
-   - Format UTC timestamps using the WordPress site's configured timezone and current admin-user locale. The date-filter contract remains UTC and must be labelled clearly so users are not misled.
+   - Format UTC timestamps using the WordPress site's configured timezone and current admin-user locale. Label the input controls as Jalali and explain that the submitted dates are converted to the backend's UTC/Gregorian date contract.
    - Severity is conveyed with text and accessible styling, not color alone.
 
 4. **Record inspection**
