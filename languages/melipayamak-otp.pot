@@ -1,11 +1,11 @@
-#: includes/Frontend/AuthenticationFormRenderer.php:1
-msgid " سایت خواهد بود."
-msgstr ""
-
 # Copyright (C) 2026 Melipayamak
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage-Team: LANGUAGE <LL@li.org>\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nMIME-Version: 1.0\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nPOT-Creation-Date: 2026-12-06T09:13:34+00:00\nProject-Id-Version: MeliPayamak OTP 0.1.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/melipayamak-otp\nX-Domain: melipayamak-otp\nX-Generator: WP-CLI 3.0.1\n"
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid " سایت خواهد بود."
+msgstr ""
 
 #. translators: %s is the selected dynamic pattern variable type.
 #: build/index.js:1

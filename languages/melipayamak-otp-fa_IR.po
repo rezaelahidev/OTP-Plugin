@@ -1,9 +1,9 @@
+msgid ""
+msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage: fa_IR\nLanguage-Team: \nLast-Translator: \nMIME-Version: 1.0\nPO-Revision-Date: 2026-12-06T09:13:36+00:00\nPOT-Creation-Date: 2026-12-02T07:17:32+00:00\nPlural-Forms: nplurals=1; plural=0;\nProject-Id-Version: MeliPayamak OTP 0.1.0\nReport-Msgid-Bugs-To: \n"
+
 #: includes/Frontend/AuthenticationFormRenderer.php:1
 msgid " سایت خواهد بود."
 msgstr " سایت خواهد بود."
-
-msgid ""
-msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage: fa_IR\nLanguage-Team: \nLast-Translator: \nMIME-Version: 1.0\nPO-Revision-Date: 2026-12-06T09:13:36+00:00\nPOT-Creation-Date: 2026-12-02T07:17:32+00:00\nPlural-Forms: nplurals=1; plural=0;\nProject-Id-Version: MeliPayamak OTP 0.1.0\nReport-Msgid-Bugs-To: \n"
 
 #. translators: %s is the selected dynamic pattern variable type.
 #: build/index.js:1
