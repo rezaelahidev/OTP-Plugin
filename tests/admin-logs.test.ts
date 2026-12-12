@@ -50,6 +50,7 @@ describe( 'operational logs viewer helpers', () => {
 		expect( jalaliDateToIso( '1405/01/01' ) ).toBe( '2026-03-21' );
 		expect( jalaliDateToIso( '۱۴۰۵/۰۱/۰۱' ) ).toBe( '2026-03-21' );
 		expect( jalaliDateToIso( '١٤٠٥-٠١-٠١' ) ).toBe( '2026-03-21' );
+		expect( jalaliDateToIso( '1403/12/30' ) ).toBe( '2025-03-20' );
 		expect( jalaliDateToIso( '1404/13/01' ) ).toBeNull();
 		expect( jalaliDateToIso( '1404/12/30' ) ).toBeNull();
 		expect( jalaliDateToIso( '1405/01/32' ) ).toBeNull();
