@@ -1910,6 +1910,7 @@ msgid "Operational logs are temporarily unavailable."
 msgstr "گزارش‌های عملیاتی موقتاً در دسترس نیستند."
 
 #: includes/Logging/LogsController.php
+#: build/index.js:1
 msgid "Operational logs could not be cleared. Please try again."
 msgstr "گزارش‌های عملیاتی پاک نشدند. لطفاً دوباره تلاش کنید."
 
@@ -2394,6 +2395,7 @@ msgid "Logging is disabled. No new operational events are recorded; existing rec
 msgstr "ثبت گزارش غیرفعال است. رویداد عملیاتی جدیدی ثبت نمی‌شود؛ رکوردهای قبلی تا پایان دوره نگهداری یا پاک‌سازی دستی در دسترس می‌مانند."
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Previously loaded records remain visible. Some older records may be missing until you retry."
 msgstr "رکوردهای بارگذاری‌شده قبلی همچنان نمایش داده می‌شوند. ممکن است برخی رکوردهای قدیمی‌تر تا زمان تلاش دوباره نمایش داده نشوند."
 
