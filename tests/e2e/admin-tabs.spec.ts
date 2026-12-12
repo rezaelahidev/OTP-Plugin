@@ -628,12 +628,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await yearSelect.click();
 	await expect( yearSelect ).toHaveValue( '1404' );
 	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );
-	const yearSelect = calendarSelectors.nth( 1 );
-	const initialYear = await yearSelect.inputValue();
-	await yearSelect.click();
-	await expect( yearSelect ).toHaveValue( initialYear );
-	await yearSelect.selectOption( '1404' );
-	await expect( yearSelect ).toHaveValue( '1404' );
 	await expect(
 		calendarSelectors.nth( 1 ).locator( 'option:checked' )
 	).toHaveText( '۱۴۰۴' );
