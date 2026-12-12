@@ -11,6 +11,7 @@ namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Logging\PrivacySafeLogger;
+use Melipayamak\Otp\Logging\LoggingRepository;
 use PHPUnit\Framework\TestCase;
 
 final class PrivacySafeLoggerTest extends TestCase {
