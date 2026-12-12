@@ -43,8 +43,8 @@ async function overrideWordPressSiteLocale(
 			const response = await route.fetch();
 			const html = await response.text();
 			const localizedHtml = html.replace(
-				/("siteLocale"\\s*:\\s*")[^"]+(")/,
-				`$1${ locale }$2`
+				/"siteLocale":"[^"]+"/,
+				`"siteLocale":"${ locale }"`
 			);
 			await route.fulfill( { response, body: localizedHtml } );
 		}
