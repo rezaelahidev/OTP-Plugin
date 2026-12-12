@@ -68,7 +68,11 @@ final class AuthenticationFormRenderer {
 		$show_copyright  = $presentation['copyright_enabled'];
 		$logo_id         = $presentation['logo_attachment_id'];
 		$site_name       = $presentation['site_name'];
-		$terms_url       = $presentation['terms_page_id'] > 0 ? get_permalink( $presentation['terms_page_id'] ) : '';
+		$terms_page_id   = $presentation['terms_page_id'];
+		if ( $terms_page_id > 0 && function_exists( 'get_post_type' ) && ( 'page' !== get_post_type( $terms_page_id ) || 'publish' !== get_post_status( $terms_page_id ) ) ) {
+			$terms_page_id = 0;
+		}
+		$terms_url       = $terms_page_id > 0 ? get_permalink( $terms_page_id ) : '';
 		$terms_url       = is_string( $terms_url ) ? $terms_url : '';
 		$inline_style    = $this->build_inline_style( $presentation );
 		$alignment_class = 'mp-otp-auth--align-' . $presentation['alignment'];
