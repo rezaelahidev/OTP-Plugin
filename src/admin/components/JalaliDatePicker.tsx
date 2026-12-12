@@ -124,10 +124,7 @@ export function JalaliDatePicker( {
 							›
 						</button>
 					</div>
-					<div
-						className="otp-app__jalali-calendar-weekdays"
-						aria-hidden="true"
-					>
+					<div className="otp-app__jalali-calendar-weekdays">
 						{ weekdays.map( ( weekday ) => (
 							<span key={ weekday }>{ weekday }</span>
 						) ) }
