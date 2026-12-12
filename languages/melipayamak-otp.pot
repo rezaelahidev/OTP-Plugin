@@ -2226,10 +2226,10 @@ msgstr ""
 msgid "To date (Gregorian)"
 msgstr ""
 
-#: src/admin/components/LogsPanel.tsx
+#: src/admin/components/JalaliDatePicker.tsx
 msgid "Previous month"
 msgstr ""
 
-#: src/admin/components/LogsPanel.tsx
+#: src/admin/components/JalaliDatePicker.tsx
 msgid "Next month"
 msgstr ""
