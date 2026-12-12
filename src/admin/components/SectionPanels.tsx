@@ -1878,6 +1878,7 @@ export function SectionPanels( {
 						id="site-name"
 						label={ __( 'Site name beside the logo', 'melipayamak-otp' ) }
 						value={ settings.styles.site_name }
+						maxLength={ 100 }
 						description={ __(
 							'Leave empty to use the WordPress site title. A block or shortcode can override this text.',
 							'melipayamak-otp'
