@@ -1406,3 +1406,11 @@
 		transition-duration: 0.01ms !important;
 	}
 }
+
+#otp-plugin-admin-app .otp-app__success-notice {
+	padding: 12px 14px;
+	border: 1px solid #86b89a;
+	border-radius: 6px;
+	background: #f0f8f2;
+	color: #245c37;
+}
