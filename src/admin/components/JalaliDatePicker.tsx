@@ -37,6 +37,12 @@ export function JalaliDatePicker( {
 	const [ viewDate, setViewDate ] = useState(
 		value || getLocalTodayIso()
 	);
+	// Keep the native select option order stable while the user changes years.
+	// Re-centering this list after every selection can make the browser's open
+	// select popup retain an old option index and appear to change the value.
+	const [ yearOptions ] = useState(
+		() => getJalaliCalendarNavigation( value || getLocalTodayIso() ).years
+	);
 	const triggerRef = useRef< HTMLButtonElement >( null );
 	const previousMonthRef = useRef< HTMLButtonElement >( null );
 	const calendar = getJalaliCalendarMonth( viewDate );
@@ -162,7 +168,7 @@ export function JalaliDatePicker( {
 										changeYear( Number( event.target.value ) )
 									}
 								>
-									{ navigation.years.map( ( year ) => (
+									{ yearOptions.map( ( year ) => (
 										<option key={ year } value={ year }>
 											{ new Intl.NumberFormat( 'fa-IR', { useGrouping: false } ).format(
 												year
