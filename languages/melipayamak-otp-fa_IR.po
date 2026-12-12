@@ -372,6 +372,7 @@ msgid "انتخاب نوع حساب کاربری"
 msgstr "انتخاب نوع حساب کاربری"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:108
+#: assets/js/authentication-form.js:161
 msgid "ورود"
 msgstr "ورود"
 
