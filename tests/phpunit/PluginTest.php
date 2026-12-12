@@ -33,7 +33,7 @@ final class PluginTest extends TestCase {
 
 		$this->assertSame(
 			array(
-				'plugins_loaded',
+				'init',
 				'admin_menu',
 				'admin_enqueue_scripts',
 				'rest_api_init',
