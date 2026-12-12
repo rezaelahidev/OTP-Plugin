@@ -339,7 +339,7 @@ export function LogsPanel() {
 				<Button
 					variant="secondary"
 					isDestructive
-					disabled={ records.length === 0 || loading || clearing }
+					disabled={ loading || loadingMore || clearing }
 					onClick={ () => setClearDialogOpen( true ) }
 				>
 					{ __( 'Clear all logs', 'melipayamak-otp' ) }
