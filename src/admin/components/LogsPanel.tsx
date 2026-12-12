@@ -694,11 +694,11 @@ export function LogsPanel() {
 							<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt>
 							<dd className="otp-app__logs-detail-value">
 								<span
-									className={
-										`otp-app__log-severity otp-app__log-severity--${ selectedRecord.severity }`
-									}
+									className={ `otp-app__log-severity otp-app__log-severity--${ selectedRecord.severity }` }
 								>
-									{ getSeverityLabel( selectedRecord.severity ) }
+									{ getSeverityLabel(
+										selectedRecord.severity
+									) }
 								</span>
 							</dd>
 						</div>
@@ -718,10 +718,13 @@ export function LogsPanel() {
 						</div>
 						{ selectedRecord.component && (
 							<div className="otp-app__logs-detail">
-								<dt>{ __( 'Component', 'melipayamak-otp' ) }</dt>
+								<dt>
+									{ __( 'Component', 'melipayamak-otp' ) }
+								</dt>
 								<dd className="otp-app__logs-detail-value">
-									{ COMPONENT_LABELS[ selectedRecord.component ] ||
-										selectedRecord.component }
+									{ COMPONENT_LABELS[
+										selectedRecord.component
+									] || selectedRecord.component }
 								</dd>
 							</div>
 						) }
@@ -736,7 +739,9 @@ export function LogsPanel() {
 						) }
 						{ selectedRecord.status_code !== null && (
 							<div className="otp-app__logs-detail">
-								<dt>{ __( 'Status code', 'melipayamak-otp' ) }</dt>
+								<dt>
+									{ __( 'Status code', 'melipayamak-otp' ) }
+								</dt>
 								<dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">
 									{ String( selectedRecord.status_code ) }
 								</dd>
@@ -746,8 +751,9 @@ export function LogsPanel() {
 							<div className="otp-app__logs-detail">
 								<dt>{ __( 'Status', 'melipayamak-otp' ) }</dt>
 								<dd className="otp-app__logs-detail-value">
-									{ STATUS_LABELS[ selectedRecord.status_label ] ||
-										selectedRecord.status_label }
+									{ STATUS_LABELS[
+										selectedRecord.status_label
+									] || selectedRecord.status_label }
 								</dd>
 							</div>
 						) }
