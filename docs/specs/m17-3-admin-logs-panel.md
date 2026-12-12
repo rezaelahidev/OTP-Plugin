@@ -1,6 +1,6 @@
 # M17.3 — Professional WordPress Admin Logs Panel
 
-**Status:** Implementation in PR #84 — final validation pending  
+**Status:** Implementation in PR #84; validation is tracked by the PR checks  
 **Issue:** [#80](https://github.com/rezaelahidev/OTP-Plugin/issues/80)  
 **Milestone:** M17 — Operational Logging & Admin Log Viewer  
 **Depends on:** [M17.1 architecture](./m17-1-operational-logging-architecture.md), [M17.2 backend](./m17-2-structured-logging-backend.md), [admin settings panel](./admin-settings-panel.md), [M15.3 admin UI/UX](./m15-3-professional-admin-settings-ui.md), and [security quality gates](./security-quality-gates.md).
