@@ -657,11 +657,13 @@ export function LogsPanel() {
 						</div>
 						<div className="otp-app__logs-detail">
 							<dt>{ __( 'Date and time', 'melipayamak-otp' ) }</dt>
-							<dd className="otp-app__logs-detail-value">{ formatLogDate(
-								selectedRecord.created_at,
-								bootstrap?.timezone ?? 'UTC',
-								bootstrap?.locale
-							) }</dd>
+							<dd className="otp-app__logs-detail-value">
+								{ formatLogDate(
+									selectedRecord.created_at,
+									bootstrap?.timezone ?? 'UTC',
+									bootstrap?.locale
+								) }
+							</dd>
 						</div>
 						<div className="otp-app__logs-detail">
 							<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt>
@@ -675,11 +677,17 @@ export function LogsPanel() {
 						</div>
 						<div className="otp-app__logs-detail">
 							<dt>{ __( 'Category', 'melipayamak-otp' ) }</dt>
-							<dd className="otp-app__logs-detail-value">{ CATEGORY_LABELS[ selectedRecord.category ] || selectedRecord.category }</dd>
+							<dd className="otp-app__logs-detail-value">
+								{ CATEGORY_LABELS[ selectedRecord.category ] ||
+									selectedRecord.category }
+							</dd>
 						</div>
 						<div className="otp-app__logs-detail otp-app__logs-detail--wide">
 							<dt>{ __( 'Event', 'melipayamak-otp' ) }</dt>
-							<dd className="otp-app__logs-detail-value">{ EVENT_LABELS[ selectedRecord.event ] || selectedRecord.event }</dd>
+							<dd className="otp-app__logs-detail-value">
+								{ EVENT_LABELS[ selectedRecord.event ] ||
+									selectedRecord.event }
+							</dd>
 						</div>
 						{ selectedRecord.component && (
 							<div className="otp-app__logs-detail">
@@ -697,7 +705,14 @@ export function LogsPanel() {
 								</dd>
 							</div>
 						) }
-						{ selectedRecord.status_code !== null && <div className="otp-app__logs-detail"><dt>{ __( 'Status code', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">{ String( selectedRecord.status_code ) }</dd></div> }
+						{ selectedRecord.status_code !== null && (
+							<div className="otp-app__logs-detail">
+								<dt>{ __( 'Status code', 'melipayamak-otp' ) }</dt>
+								<dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">
+									{ String( selectedRecord.status_code ) }
+								</dd>
+							</div>
+						) }
 						{ selectedRecord.status_label && (
 							<div className="otp-app__logs-detail">
 								<dt>{ __( 'Status', 'melipayamak-otp' ) }</dt>
@@ -706,8 +721,22 @@ export function LogsPanel() {
 								</dd>
 							</div>
 						) }
-						{ selectedRecord.count !== null && <div className="otp-app__logs-detail"><dt>{ __( 'Count', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">{ String( selectedRecord.count ) }</dd></div> }
-						{ selectedRecord.batch !== null && <div className="otp-app__logs-detail"><dt>{ __( 'Batch', 'melipayamak-otp' ) }</dt><dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">{ String( selectedRecord.batch ) }</dd></div> }
+						{ selectedRecord.count !== null && (
+							<div className="otp-app__logs-detail">
+								<dt>{ __( 'Count', 'melipayamak-otp' ) }</dt>
+								<dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">
+									{ String( selectedRecord.count ) }
+								</dd>
+							</div>
+						) }
+						{ selectedRecord.batch !== null && (
+							<div className="otp-app__logs-detail">
+								<dt>{ __( 'Batch', 'melipayamak-otp' ) }</dt>
+								<dd className="otp-app__logs-detail-value otp-app__logs-detail-value--mono">
+									{ String( selectedRecord.batch ) }
+								</dd>
+							</div>
+						) }
 					</dl>
 				</Modal>
 			) }
