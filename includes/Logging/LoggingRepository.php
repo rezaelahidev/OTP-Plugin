@@ -48,7 +48,7 @@ final class LoggingRepository {
 	}
 
 	/** Returns a bounded newest-first cursor page. */
-	public function query( array $filters = array() ): array {
+	public function query( array $filters = array() ) {
 		$where = array( '1=1' );
 		$args = array();
 		if ( isset( $filters['before_id'] ) ) {
@@ -67,7 +67,7 @@ final class LoggingRepository {
 		}
 		if ( isset( $filters['date_to'] ) ) {
 			$where[] = 'created_at < %s';
-			$args[] = gmdate( 'Y-m-d H:i:s', strtotime( $filters['date_to'] . ' +1 day UTC' ) );
+			$end_date = new \\DateTimeImmutable( $filters['date_to'], new \\DateTimeZone( 'UTC' ) );\n\t\t\t$args[] = $end_date->modify( '+1 day' )->format( 'Y-m-d H:i:s' );
 		}
 		$limit = isset( $filters['page_size'] ) ? max( 1, min( 100, (int) $filters['page_size'] ) ) : 25;
 		$args[] = $limit + 1;
@@ -92,7 +92,7 @@ final class LoggingRepository {
 		return array(
 			'items' => $rows,
 			'has_more' => $has_more,
-			'next_cursor' => $has_more && ! empty( $rows ) ? (int) end( $rows )['id'] : null,
+			'next_cursor' => $has_more && ! empty( $rows ) ? (int) $rows[ count( $rows ) - 1 ]['id'] : null,
 		);
 	}
 
