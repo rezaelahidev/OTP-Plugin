@@ -28,7 +28,7 @@ const customizedForm = `
 		<form class="mp-otp-auth__form">
 			<div class="mp-otp-auth__field">
 				<label for="customized-phone">Phone</label>
-				<input id="customized-phone" type="tel">
+				<input id="customized-phone" name="phone" type="tel" placeholder=" ">
 			</div>
 			<button class="mp-otp-auth__submit" type="submit">Continue</button>
 		</form>
@@ -36,18 +36,90 @@ const customizedForm = `
 	</div>
 `;
 
+test( 'Yalda occasion decoration is non-interactive and honors reduced motion', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setContent( `
+		<div class="mp-otp-auth mp-otp-auth--template-occasion">
+			<div class="mp-otp-auth__occasion-art" aria-hidden="true">
+				<svg class="mp-otp-auth__yalda-scene" viewBox="0 0 640 220" focusable="false">
+					<path class="yalda-leaf" d="M32 0C92 5 118 36 126 78 75 79 42 49 32 0Z" />
+					<path class="yalda-star" d="m300 36 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" />
+				</svg>
+			</div>
+			<form class="mp-otp-auth__form"><input aria-label="Phone"><button class="mp-otp-auth__submit">Continue</button></form>
+		</div>
+	` );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+
+	const decoration = await page.locator( '.mp-otp-auth__occasion-art' ).evaluate( ( element ) => {
+		const root = element.closest( '.mp-otp-auth' );
+		const shape = element.querySelector( '.yalda-leaf' );
+		return {
+			pointerEvents: getComputedStyle( element ).pointerEvents,
+			ariaHidden: element.getAttribute( 'aria-hidden' ),
+			animationName: shape ? getComputedStyle( shape ).animationName : '',
+			rootPosition: root ? getComputedStyle( root ).position : '',
+		};
+	} );
+
+	expect( decoration ).toEqual( {
+		pointerEvents: 'none',
+		ariaHidden: 'true',
+		animationName: 'none',
+		rootPosition: 'relative',
+	} );
+	await expect( page.getByLabel( 'Phone' ) ).toBeVisible();
+	await expect( page.getByRole( 'button', { name: 'Continue' } ) ).toBeVisible();
+} );
+
+test( 'shared templates animate revealed steps and pending submission feedback', async ( {
+	page,
+} ) => {
+	await page.setContent( `
+		<div class="mp-otp-auth mp-otp-auth--template-basic">
+			<section class="mp-otp-auth__panel"><p>Login panel</p></section>
+			<form class="mp-otp-auth__form" aria-busy="true">
+				<button class="mp-otp-auth__submit" type="submit">Continue</button>
+			</form>
+		</div>
+	` );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+
+	const feedback = await page.locator( '.mp-otp-auth' ).evaluate( ( root ) => {
+		const panel = root.querySelector( '.mp-otp-auth__panel' );
+		const button = root.querySelector( '.mp-otp-auth__submit' );
+		return {
+			panelAnimation: panel ? getComputedStyle( panel ).animationName : '',
+			spinnerAnimation: button
+				? getComputedStyle( button, '::after' ).animationName
+				: '',
+		};
+	} );
+
+	expect( feedback ).toEqual( {
+		panelAnimation: 'mp-otp-auth-enter',
+		spinnerAnimation: 'mp-otp-auth-spin',
+	} );
+} );
+
 test( 'applies every resolved presentation CSS value to the frontend form', async ( {
 	page,
 } ) => {
 	await page.setViewportSize( { width: 1280, height: 900 } );
 	await page.setContent( customizedForm );
 	await page.addStyleTag( { path: authenticationStylesheet } );
+	// The fixture is inserted before its stylesheet, so allow the declared border transition to settle.
+	await expect
+		.poll( () => page.locator( '#customized-phone' ).evaluate( ( input ) => getComputedStyle( input ).borderTopColor ) )
+		.toBe( 'rgb(215, 220, 226)' );
 
 	const presentation = await page.locator( '#customized-auth' ).evaluate(
 		( element ) => {
 			const root = getComputedStyle( element );
 			const form = element.querySelector( '.mp-otp-auth__form' );
-			const input = element.querySelector( 'input' );
+			const input = element.querySelector( '.mp-otp-auth__field input' );
 			const button = element.querySelector( 'button' );
 
 			return {
@@ -58,7 +130,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 				backgroundColor: root.backgroundColor,
 				color: root.color,
 				marginInlineStart: Number.parseFloat( root.marginInlineStart ),
-				marginInlineEnd: root.marginInlineEnd,
+				marginInlineEnd: Number.parseFloat( root.marginInlineEnd ),
 				formGap: form ? getComputedStyle( form ).rowGap : '',
 				inputBorderColor: input ? getComputedStyle( input ).borderTopColor : '',
 				buttonColor: button ? getComputedStyle( button ).backgroundColor : '',
@@ -68,7 +140,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		}
 	);
 
-	const { marginInlineStart, ...presentationValues } = presentation;
+	const { marginInlineStart, marginInlineEnd, ...presentationValues } = presentation;
 
 	expect( presentationValues ).toEqual( {
 		width: '620px',
@@ -77,14 +149,14 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		fontSize: '18px',
 		backgroundColor: 'rgb(248, 250, 252)',
 		color: 'rgb(32, 40, 51)',
-		marginInlineEnd: '0px',
 		formGap: '24px',
 		inputBorderColor: 'rgb(215, 220, 226)',
 		buttonColor: 'rgb(23, 105, 170)',
 		logoVisible: true,
 		copyright: 'Custom copyright',
 	} );
-	expect( marginInlineStart ).toBeGreaterThan( 0 );
+	expect( marginInlineStart ).toBe( 0 );
+	expect( marginInlineEnd ).toBeGreaterThan( 0 );
 } );
 
 test( 'keeps per-instance styles isolated and responsive on narrow viewports', async ( {

@@ -1,323 +1,76 @@
 # Copyright (C) 2026 Melipayamak
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
-msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T09:13:34+00:00\n"
-"Project-Id-Version: MeliPayamak OTP 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/melipayamak-otp\n"
-"X-Domain: melipayamak-otp\n"
-"X-Generator: WP-CLI 3.0.1\n"
+msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage-Team: LANGUAGE <LL@li.org>\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nMIME-Version: 1.0\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nPOT-Creation-Date: 2026-12-06T09:13:34+00:00\nProject-Id-Version: MeliPayamak OTP 0.1.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/melipayamak-otp\nX-Domain: melipayamak-otp\nX-Generator: WP-CLI 3.0.1\n"
 
-#. Plugin Name of the plugin
-#: otp-plugin.php:3
-#: includes/Admin/AdminPage.php:46
-#: includes/Admin/AdminPage.php:47
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid " سایت خواهد بود."
+msgstr ""
+
+#. translators: %s is the selected dynamic pattern variable type.
 #: build/index.js:1
-msgid "MeliPayamak OTP"
-msgstr ""
-
-#. Description of the plugin
-#: otp-plugin.php:4
-msgid "A WordPress plugin for OTP and password-based login and registration."
-msgstr ""
-
-#. Author of the plugin
-#: otp-plugin.php:6
-msgid "Melipayamak"
-msgstr ""
-
-#: includes/Admin/AdminPage.php:61
-msgid "You are not allowed to access this page."
-msgstr ""
-
-#: includes/Admin/AdminPage.php:69
-msgid "The admin interface assets are not built yet. Run npm install and npm run build in the plugin directory."
-msgstr ""
-
-#: includes/Admin/Settings.php:121
-msgid "You are not allowed to manage OTP settings."
-msgstr ""
-
-#: includes/Admin/Settings.php:129
-msgid "The REST nonce is missing or invalid. Refresh the page and try again."
-msgstr ""
-
-#: includes/Admin/Settings.php:149
-msgid "Submit the complete settings object as a JSON object."
-msgstr ""
-
-#: includes/Admin/Settings.php:186
-msgid "A profile cannot be cleared and updated in the same request."
-msgstr ""
-
-#: includes/Admin/Settings.php:197
-msgid "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses."
-msgstr ""
-
-#: includes/Admin/Settings.php:240
-msgid "Settings could not be saved. Please try again."
-msgstr ""
-
-#: includes/Admin/Settings.php:316
-#: includes/Frontend/AuthenticationFormRenderer.php:86
-#: includes/Frontend/AuthenticationFormRenderer.php:169
-#: build/index.js:1
-msgid "قدرت‌گرفته از ملی پیامک"
-msgstr ""
-
-#: includes/Admin/Settings.php:374
-msgid "Schema version must be 2."
-msgstr ""
-
-#: includes/Admin/Settings.php:486
-msgid "Choose an allowed authentication model."
-msgstr ""
-
-#: includes/Admin/Settings.php:514
-#: includes/Admin/Settings.php:538
-#: includes/Admin/Settings.php:683
-#: includes/Admin/Settings.php:949
-#: includes/Admin/Settings.php:1283
-msgid "This value must be true or false."
-msgstr ""
-
-#: includes/Admin/Settings.php:543
-msgid "Choose OTP, password, or both verification methods."
-msgstr ""
-
-#: includes/Admin/Settings.php:554
-#: build/index.js:1
-msgid "Choose one of the available authentication templates."
-msgstr ""
-
-#: includes/Admin/Settings.php:570
-msgid "Choose an installed role other than administrator."
-msgstr ""
-
-#: includes/Admin/Settings.php:600
-msgid "Choose an allowed sender mode."
-msgstr ""
-
-#: includes/Admin/Settings.php:609
-msgid "A sender line is required for direct OTP delivery."
-msgstr ""
-
-#: includes/Admin/Settings.php:613
-msgid "Provide exactly three backup line values."
-msgstr ""
-
-#: includes/Admin/Settings.php:629
-#: build/index.js:1
-msgid "Choose a valid image from the media library."
-msgstr ""
-
-#: includes/Admin/Settings.php:632
-msgid "The selected logo must be an image attachment from this site."
-msgstr ""
-
-#: includes/Admin/Settings.php:644
-msgid "Enter an empty value or a valid three- or six-digit hexadecimal color."
-msgstr ""
-
-#: includes/Admin/Settings.php:658
-msgid "This value must be an integer."
-msgstr ""
-
-#: includes/Admin/Settings.php:664
-msgid "This value is outside the supported presentation range."
-msgstr ""
-
-#: includes/Admin/Settings.php:669
-msgid "Choose left, center, or right alignment."
-msgstr ""
-
-#: includes/Admin/Settings.php:674
-msgid "Choose an allowed legacy form style."
-msgstr ""
-
-#: includes/Admin/Settings.php:784
-msgid "Choose a supported OTP delivery method."
-msgstr ""
-
-#: includes/Admin/Settings.php:788
-msgid "Pattern body ID must be a positive integer."
-msgstr ""
-
-#: includes/Admin/Settings.php:796
-msgid "Provide between one and ten ordered pattern variables."
-msgstr ""
-
-#: includes/Admin/Settings.php:810
-msgid "Each pattern argument must be an object."
-msgstr ""
-
-#: includes/Admin/Settings.php:818
-msgid "Each pattern argument must contain between one and ten ordered parts."
-msgstr ""
-
-#: includes/Admin/Settings.php:826
-msgid "Choose a supported pattern variable type and provide a string value."
-msgstr ""
-
-#: includes/Admin/Settings.php:830
-msgid "Only fixed text parts can be marked as relative links."
-msgstr ""
-
-#: includes/Admin/Settings.php:837
-#: build/index.js:1
-msgid "The OTP placeholder value must remain empty."
-msgstr ""
-
-#: includes/Admin/Settings.php:842
-msgid "Fixed text must be non-empty and cannot contain semicolons."
-msgstr ""
-
-#: includes/Admin/Settings.php:845
-msgid "Relative links must start with one slash and cannot contain a domain or URL scheme."
-msgstr ""
-
-#: includes/Admin/Settings.php:848
-msgid "Relative links cannot contain whitespace, control characters, or URL schemes."
-msgstr ""
-
-#: includes/Admin/Settings.php:859
-#: build/index.js:1
-msgid "Choose an available registration custom field."
-msgstr ""
-
-#: includes/Admin/Settings.php:862
-#: build/index.js:1
-msgid "Dynamic pattern variables do not accept a custom value."
-msgstr ""
-
-#: includes/Admin/Settings.php:870
-#: build/index.js:1
-msgid "An approved pattern must contain at least one OTP placeholder."
-msgstr ""
-
-#: includes/Admin/Settings.php:873
-msgid "Enter the approved pattern body ID before selecting pattern delivery."
-msgstr ""
-
-#: includes/Admin/Settings.php:892
-msgid "Credential updates must be an object."
-msgstr ""
-
-#: includes/Admin/Settings.php:897
-msgid "Choose a supported credential profile."
-msgstr ""
-
-#: includes/Admin/Settings.php:903
-msgid "Credential fields must be an object."
-msgstr ""
-
-#: includes/Admin/Settings.php:911
-msgid "Unknown credential field."
-msgstr ""
-
-#: includes/Admin/Settings.php:919
-msgid "Credential text exceeds the allowed length or has an invalid type."
-msgstr ""
-
-#: includes/Admin/Settings.php:936
-msgid "Profile clear flags must be an object."
-msgstr ""
-
-#: includes/Admin/Settings.php:1182
-msgid "This settings group must be an object."
-msgstr ""
-
-#: includes/Admin/Settings.php:1201
-msgid "Unknown setting key."
-msgstr ""
-
-#: includes/Admin/Settings.php:1207
-msgid "This setting is required."
-msgstr ""
-
-#: includes/Admin/Settings.php:1222
-msgid "Provide no more than 20 custom fields."
-msgstr ""
-
-#: includes/Admin/Settings.php:1248
-msgid "Each custom field must be an object."
+#, js-format
+msgid "%s is resolved from WordPress when the OTP is sent."
 msgstr ""
 
 #: includes/Admin/Settings.php:1260
 msgid "A custom field label is required."
 msgstr ""
 
-#: includes/Admin/Settings.php:1264
-msgid "Provide a valid machine key."
+#: build/index.js:1
+msgid "A preview of advanced options planned for this plugin."
 msgstr ""
 
-#: includes/Admin/Settings.php:1269
-msgid "This machine key is invalid or reserved."
+#: build/index.js:1
+msgid "A preview of an SMS delivery test panel. No test form or delivery action is available."
 msgstr ""
 
-#: includes/Admin/Settings.php:1273
-msgid "Machine keys must be unique."
+#: build/index.js:1
+msgid "A preview of error reporting planned for future support workflows."
 msgstr ""
 
-#: includes/Admin/Settings.php:1279
-msgid "Choose an allowed custom field type."
+#: build/index.js:1
+msgid "A preview of general messaging options planned for this plugin."
 msgstr ""
 
-#: includes/Admin/Settings.php:1287
-msgid "Provide no more than 50 select choices."
+#: build/index.js:1
+msgid "A preview of login and registration appearance options planned for this plugin."
 msgstr ""
 
-#: includes/Admin/Settings.php:1291
-msgid "Choices are only allowed for select fields."
+#: build/index.js:1
+msgid "A preview of login and registration sections planned for this plugin."
 msgstr ""
 
-#: includes/Admin/Settings.php:1295
-msgid "Select fields require at least one choice."
+#: build/index.js:1
+msgid "A preview of one-time passcode options planned for this plugin."
 msgstr ""
 
-#: includes/Admin/Settings.php:1306
-msgid "Choice text cannot be empty."
+#: build/index.js:1
+msgid "A preview of possible WooCommerce-related settings. No WooCommerce behavior is active."
 msgstr ""
 
-#: includes/Admin/Settings.php:1310
-msgid "Select choices must be unique."
+#: build/index.js:1
+msgid "A preview of the dashboard sections planned for this plugin."
 msgstr ""
 
-#: includes/Admin/Settings.php:1337
-#: includes/Admin/Settings.php:1343
-msgid "Provide text within the allowed length."
+#: includes/Admin/Settings.php:186
+msgid "A profile cannot be cleared and updated in the same request."
 msgstr ""
 
-#: includes/Admin/Settings.php:1358
-msgid "Provide a valid URL no longer than 2048 characters."
+#: includes/Authentication/AuthenticationService.php:484
+msgid "A registration field is not recognized."
 msgstr ""
 
-#: includes/Admin/Settings.php:1375
-msgid "Provide a valid HTTP or HTTPS URL."
+#: includes/Authentication/AuthenticationService.php:399
+msgid "A safe registration role is not available."
 msgstr ""
 
-#. translators: 1: minimum value, 2: maximum value.
-#: includes/Admin/Settings.php:1396
-#, php-format
-msgid "Enter a whole number from %1$d to %2$d."
+#: build/index.js:1
+msgid "A select field can have no more than 50 choices."
 msgstr ""
 
-#: includes/Admin/Settings.php:1414
-msgid "Choose a local page destination."
-msgstr ""
-
-#: includes/Admin/Settings.php:1418
-msgid "Choose an existing local WordPress page."
-msgstr ""
-
-#: includes/Authentication/AuthenticationService.php:120
-msgid "Please wait before requesting another code."
+#: includes/Admin/Settings.php:609
+msgid "A sender line is required for direct OTP delivery."
 msgstr ""
 
 #: includes/Authentication/AuthenticationService.php:160
@@ -325,192 +78,135 @@ msgstr ""
 msgid "A verification challenge could not be created."
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:185
-msgid "Verification delivery is temporarily unavailable."
+#. Description of the plugin
+#: otp-plugin.php:4
+msgid "A WordPress plugin for OTP and password-based login and registration."
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:250
-msgid "Choose a password to complete registration."
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Above logo"
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:254
-#: includes/Authentication/AuthenticationService.php:384
-msgid "Use a password containing at least 12 characters."
+#: blocks/authentication/index.js:263
+#: build/index.js:1
+msgid "Accent and button color"
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:399
-msgid "A safe registration role is not available."
+#: build/index.js:1
+msgid "Active authentication profile"
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:468
-msgid "Registration details are invalid."
+#: build/index.js:1
+msgid "Active lines"
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:484
-msgid "A registration field is not recognized."
+#: build/index.js:1
+msgid "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable."
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:562
-msgid "Please check this registration field."
+#: build/index.js:1
+msgid "Add choice"
 msgstr ""
 
-#: includes/Authentication/AuthenticationService.php:762
-msgid "The phone number or verification details are invalid. Please try again."
+#: build/index.js:1
+msgid "Add custom field"
 msgstr ""
 
-#: includes/Authentication/UnavailableOtpDeliveryGateway.php:31
-msgid "OTP delivery is not configured."
+#: build/index.js:1
+msgid "Add part to this argument"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:79
-#: includes/Frontend/AuthenticationFormRenderer.php:98
-#: includes/Frontend/AuthenticationFormRenderer.php:102
-msgid "ملی پیامک"
+#: build/index.js:1
+msgid "Add pattern argument"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:107
-msgid "انتخاب نوع حساب کاربری"
+#: build/index.js:1
+msgid "Administration"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:108
-msgid "ورود"
+#: build/index.js:1
+msgid "Administrator cannot be used as the automatic registration role."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:109
-#: includes/Frontend/AuthenticationFormRenderer.php:308
-#: includes/Frontend/AuthenticationFormRenderer.php:368
-#: assets/js/authentication-form.js:163
-msgid "ایجاد حساب کاربری"
+#: build/index.js:1
+msgid "Advanced checklist"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:122
-#: includes/Frontend/AuthenticationFormRenderer.php:318
-#: assets/js/authentication-form.js:529
-msgid "تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید"
+#: build/index.js:1
+msgid "Advanced"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:307
-#: includes/Frontend/AuthenticationFormRenderer.php:368
-#: assets/js/authentication-form.js:153
-msgid "ادامه"
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "After logo"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:309
-#: assets/js/authentication-form.js:158
-msgid "تأیید رمز یک‌بارمصرف"
+#: build/index.js:1
+msgid "After-login destination"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:310
-#: assets/js/authentication-form.js:330
-msgid "رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید."
+#: build/index.js:1
+msgid "Allow OTP or password"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:311
-#: assets/js/authentication-form.js:365
-#: assets/js/authentication-form.js:385
-msgid "با موفقیت وارد حساب کاربری خود شدید."
+#: includes/Admin/Settings.php:870
+#: build/index.js:1
+msgid "An approved pattern must contain at least one OTP placeholder."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:312
-#: assets/js/authentication-form.js:358
-msgid "حساب کاربری شما با موفقیت ایجاد شد و وارد شدید."
+#: build/index.js:1
+msgid "Approved pattern body ID"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:313
-#: assets/js/authentication-form.js:292
-#: assets/js/authentication-form.js:303
-msgid "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
+#: build/index.js:1
+msgid "Approved pattern"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:314
-#: assets/js/authentication-form.js:246
-msgid "لطفاً این فیلد را بررسی کنید."
+#: build/index.js:1
+msgid "Auth Token"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:315
-#: includes/Frontend/AuthenticationFormRenderer.php:369
-#: assets/js/authentication-form.js:188
-msgid "ارسال مجدد رمز"
+#: build/index.js:1
+msgid "Authentication behavior"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:316
-#: assets/js/authentication-form.js:192
-msgid "ارسال مجدد تا"
+#: build/index.js:1
+msgid "Authentication template"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:317
-#: assets/js/authentication-form.js:522
-msgid "بازگشت به ورود"
+#: build/index.js:1
+msgid "Back to sections"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:345
-msgid "شماره تلفن همراه"
+#: blocks/authentication/index.js:247
+#: build/index.js:1
+msgid "Background color"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:355
-msgid "گذرواژه"
+#: build/index.js:1
+msgid "Backup line 1"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:358
-msgid "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
+#: build/index.js:1
+msgid "Backup line 2"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:363
-msgid "رمز یک‌بارمصرف"
+#: build/index.js:1
+msgid "Backup line 3"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:399
-msgid "یک گزینه را انتخاب کنید"
+#: build/index.js:1
+msgid "Bale Bot fallback"
 msgstr ""
 
-#: includes/Provider/MeliPayamakProviderTestController.php:69
-msgid "You are not allowed to test SMS delivery."
+#: blocks/authentication/index.js:364
+#: build/index.js:1
+msgid "Base font size"
 msgstr ""
 
-#: includes/Provider/MeliPayamakProviderTestController.php:73
-msgid "The security token is invalid. Refresh the page and try again."
-msgstr ""
-
-#: includes/Provider/MeliPayamakProviderTestController.php:90
-msgid "Please wait before sending another test code."
-msgstr ""
-
-#: includes/Provider/MeliPayamakProviderTestController.php:100
-msgid "Enter a valid Iranian mobile number."
-msgstr ""
-
-#: includes/Provider/MeliPayamakProviderTestController.php:114
-msgid "The test verification message could not be sent. Check the provider settings and try again."
-msgstr ""
-
-#: includes/Provider/MeliPayamakProviderTestController.php:119
-msgid "The test verification code was accepted by the SMS provider."
-msgstr ""
-
-#: includes/Provider/MeliPayamakRecipientFormatter.php:34
-msgid "MeliPayamak WebService currently supports Iranian mobile numbers only."
-msgstr ""
-
-#: includes/Provider/MeliPayamakRestOtpTransport.php:229
-msgid "The SMS provider could not accept the verification message."
-msgstr ""
-
-#: otp-plugin.php:39
-msgid "Composer dependencies are missing. Run composer install in the plugin directory."
-msgstr ""
-
-#: assets/js/authentication-form.js:194
-msgid "ثانیه"
-msgstr ""
-
-#: assets/js/authentication-form.js:418
-msgid "انجام درخواست ممکن نشد."
-msgstr ""
-
-#: blocks/authentication/index.js:29
-#: blocks/authentication/index.js:39
-#: blocks/authentication/index.js:322
-msgid "Use site default"
+#: build/index.js:1
+msgid "Base section: template ID and line number"
 msgstr ""
 
 #: blocks/authentication/index.js:30
@@ -518,99 +214,211 @@ msgstr ""
 msgid "Basic"
 msgstr ""
 
-#: blocks/authentication/index.js:32
+#: blocks/authentication/index.js:1
 #: build/index.js:1
-msgid "Digikala-inspired"
+msgid "Before logo"
 msgstr ""
 
-#: blocks/authentication/index.js:35
+#: blocks/authentication/index.js:1
 #: build/index.js:1
-msgid "Snapp-inspired"
+msgid "Below logo"
 msgstr ""
 
-#: blocks/authentication/index.js:36
 #: build/index.js:1
-msgid "Tapsi-inspired"
-msgstr ""
-
-#: blocks/authentication/index.js:40
-msgid "Show"
-msgstr ""
-
-#: blocks/authentication/index.js:41
-msgid "Hide"
+msgid "Billing phone metadata compatibility"
 msgstr ""
 
 #: blocks/authentication/index.js:44
 msgid "Blue"
 msgstr ""
 
-#: blocks/authentication/index.js:45
-msgid "Red"
+#: blocks/authentication/index.js:280
+#: build/index.js:1
+msgid "Border radius"
 msgstr ""
 
-#: blocks/authentication/index.js:46
-msgid "Green"
+#: build/index.js:1
+msgid "Cancel"
 msgstr ""
 
-#: blocks/authentication/index.js:47
-msgid "Dark"
+#: blocks/authentication/index.js:330
+#: build/index.js:1
+msgid "Center"
 msgstr ""
 
-#: blocks/authentication/index.js:48
-msgid "White"
+#: build/index.js:1
+msgid "Change image"
 msgstr ""
 
-#: blocks/authentication/index.js:49
-msgid "Light gray"
+#: build/index.js:1
+msgid "Change WooCommerce checkout behavior"
 msgstr ""
 
-#: blocks/authentication/index.js:105
-msgid "The authentication preview is unavailable in this editor context."
+#: build/index.js:1
+msgid "Checkbox"
 msgstr ""
 
-#: blocks/authentication/index.js:117
-msgid "Form and registration"
+#: includes/Admin/Settings.php:1306
+msgid "Choice text cannot be empty."
 msgstr ""
 
-#: blocks/authentication/index.js:122
-msgid "Template"
+#: build/index.js:1
+msgid "Choice"
+msgstr ""
+
+#: includes/Admin/Settings.php:1291
+msgid "Choices are only allowed for select fields."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose a custom field"
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose a local Media Library image. A per-instance logo ID overrides this site-wide image."
+msgstr ""
+
+#: includes/Admin/Settings.php:1414
+msgid "Choose a local page destination."
+msgstr ""
+
+#: includes/Authentication/AuthenticationService.php:250
+msgid "Choose a password to complete registration."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose a sender mode when you are ready to configure a line. No provider connection is attempted."
+msgstr ""
+
+#: includes/Admin/Settings.php:897
+msgid "Choose a supported credential profile."
+msgstr ""
+
+#: includes/Admin/Settings.php:784
+msgid "Choose a supported OTP delivery method."
+msgstr ""
+
+#: includes/Admin/Settings.php:826
+msgid "Choose a supported pattern variable type and provide a string value."
 msgstr ""
 
 #: blocks/authentication/index.js:123
 msgid "Choose a template or inherit the site-wide template."
 msgstr ""
 
-#: blocks/authentication/index.js:132
-msgid "Registration form"
+#: includes/Admin/Settings.php:629
+#: build/index.js:1
+msgid "Choose a valid image from the media library."
 msgstr ""
 
-#: blocks/authentication/index.js:133
-msgid "You can hide registration here. The site-wide setting can still disable it globally."
+#: build/index.js:1
+msgid "Choose a valid local page destination."
 msgstr ""
 
-#: blocks/authentication/index.js:146
-msgid "Logo and branding"
+#: includes/Admin/Settings.php:1
+msgid "Choose a valid site-name position."
 msgstr ""
 
-#: blocks/authentication/index.js:151
-msgid "Logo visibility"
+#: includes/Admin/Settings.php:486
+msgid "Choose an allowed authentication model."
 msgstr ""
 
-#: blocks/authentication/index.js:152
-msgid "Override the logo visibility configured in plugin settings."
+#: includes/Admin/Settings.php:1279
+msgid "Choose an allowed custom field type."
 msgstr ""
 
-#: blocks/authentication/index.js:180
-msgid "Replace instance logo"
+#: includes/Admin/Settings.php:674
+msgid "Choose an allowed legacy form style."
+msgstr ""
+
+#: includes/Admin/Settings.php:600
+msgid "Choose an allowed sender mode."
+msgstr ""
+
+#: includes/Admin/Settings.php:859
+#: build/index.js:1
+msgid "Choose an available registration custom field."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose an eligible role"
+msgstr ""
+
+#: includes/Admin/Settings.php:1418
+msgid "Choose an existing local WordPress page."
+msgstr ""
+
+#: includes/Admin/Settings.php:570
+msgid "Choose an installed role other than administrator."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose image"
 msgstr ""
 
 #: blocks/authentication/index.js:184
 msgid "Choose instance logo"
 msgstr ""
 
-#: blocks/authentication/index.js:203
-msgid "Use site logo"
+#: includes/Admin/Settings.php:669
+msgid "Choose left, center, or right alignment."
+msgstr ""
+
+#: includes/Admin/Settings.php:1
+msgid "Choose left, center, or right logo alignment."
+msgstr ""
+
+#: includes/Admin/Settings.php:554
+#: build/index.js:1
+msgid "Choose one of the available authentication templates."
+msgstr ""
+
+#: includes/Admin/Settings.php:543
+msgid "Choose OTP, password, or both verification methods."
+msgstr ""
+
+#: build/index.js:1
+msgid "Clear profile credentials"
+msgstr ""
+
+#: build/index.js:1
+msgid "Clear this credential profile? The change will remain unsaved until you choose Save settings."
+msgstr ""
+
+#: blocks/authentication/index.js:248
+msgid "Clear to inherit the theme or template background."
+msgstr ""
+
+#: build/index.js:1
+msgid "Code timing and security"
+msgstr ""
+
+#: blocks/authentication/index.js:239
+msgid "Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Compatibility with WooCommerce billing phone metadata"
+msgstr ""
+
+#: otp-plugin.php:39
+msgid "Composer dependencies are missing. Run composer install in the plugin directory."
+msgstr ""
+
+#: build/index.js:1
+msgid "Configuration is stored only. No OTP delivery or other runtime behavior is activated."
+msgstr ""
+
+#: build/index.js:1
+msgid "Configure the Legacy WebService credentials and a valid delivery method before sending a test code."
+msgstr ""
+
+#: build/index.js:1
+msgid "Connection status"
+msgstr ""
+
+#: build/index.js:1
+msgid "Console REST Auth Token"
 msgstr ""
 
 #: blocks/authentication/index.js:210
@@ -621,116 +429,56 @@ msgstr ""
 msgid "Copyright visibility"
 msgstr ""
 
-#: blocks/authentication/index.js:221
-msgid "Instance copyright text"
-msgstr ""
-
-#: blocks/authentication/index.js:222
-msgid "Leave empty to use the site-wide copyright text."
-msgstr ""
-
-#: blocks/authentication/index.js:239
-msgid "Colors"
-msgstr ""
-
-#: blocks/authentication/index.js:247
 #: build/index.js:1
-msgid "Background color"
+msgid "Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development."
 msgstr ""
 
-#: blocks/authentication/index.js:248
-msgid "Clear to inherit the theme or template background."
-msgstr ""
-
-#: blocks/authentication/index.js:257
-#: build/index.js:1
-msgid "Text color"
-msgstr ""
-
-#: blocks/authentication/index.js:263
-#: build/index.js:1
-msgid "Accent and button color"
-msgstr ""
-
-#: blocks/authentication/index.js:269
-#: build/index.js:1
-msgid "Field and border color"
-msgstr ""
-
-#: blocks/authentication/index.js:275
-msgid "Layout and shape"
-msgstr ""
-
-#: blocks/authentication/index.js:280
-#: build/index.js:1
-msgid "Border radius"
-msgstr ""
-
-#: blocks/authentication/index.js:281
-msgid "The template radius is used when this value is reset."
-msgstr ""
-
-#: blocks/authentication/index.js:296
-msgid "Use template default radius"
-msgstr ""
-
-#: blocks/authentication/index.js:302
-#: build/index.js:1
-msgid "Form width"
-msgstr ""
-
-#: blocks/authentication/index.js:315
-msgid "Use template width"
-msgstr ""
-
-#: blocks/authentication/index.js:318
-#: build/index.js:1
-msgid "Form alignment"
-msgstr ""
-
-#: blocks/authentication/index.js:326
-#: build/index.js:1
-msgid "Left"
-msgstr ""
-
-#: blocks/authentication/index.js:330
-#: build/index.js:1
-msgid "Center"
-msgstr ""
-
-#: blocks/authentication/index.js:334
-#: build/index.js:1
-msgid "Right"
-msgstr ""
-
-#: blocks/authentication/index.js:344
-msgid "Typography and spacing"
-msgstr ""
-
-#: blocks/authentication/index.js:349
-#: build/index.js:1
-msgid "Field spacing"
-msgstr ""
-
-#: blocks/authentication/index.js:358
-msgid "Use site default spacing"
-msgstr ""
-
-#: blocks/authentication/index.js:364
-#: build/index.js:1
-msgid "Base font size"
-msgstr ""
-
-#: blocks/authentication/index.js:373
-msgid "Use site default font size"
+#: includes/Admin/Settings.php:903
+msgid "Credential fields must be an object."
 msgstr ""
 
 #: build/index.js:1
-msgid "Dashboard"
+msgid "Credential profiles may be stored, but they are unverified. No connection or API request is attempted."
+msgstr ""
+
+#: includes/Admin/Settings.php:919
+msgid "Credential text exceeds the allowed length or has an invalid type."
+msgstr ""
+
+#: includes/Admin/Settings.php:892
+msgid "Credential updates must be an object."
 msgstr ""
 
 #: build/index.js:1
-msgid "A preview of the dashboard sections planned for this plugin."
+msgid "Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted."
+msgstr ""
+
+#: build/index.js:1
+msgid "Credits and entitlements"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom field"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms."
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom fields for login and registration forms"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom fields"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom login path"
+msgstr ""
+
+#: blocks/authentication/index.js:47
+msgid "Dark"
 msgstr ""
 
 #: build/index.js:1
@@ -738,23 +486,203 @@ msgid "Dashboard checklist"
 msgstr ""
 
 #: build/index.js:1
-msgid "Connection status"
+msgid "Dashboard"
 msgstr ""
 
 #: build/index.js:1
-msgid "Active lines"
+msgid "Default colors"
 msgstr ""
 
 #: build/index.js:1
-msgid "Today SMS sent (counter)"
+msgid "Default copyright text"
 msgstr ""
 
 #: build/index.js:1
-msgid "Today SMS received (counter)"
+msgid "Default layout and typography"
 msgstr ""
 
 #: build/index.js:1
-msgid "Purchased MeliPayamak panel credits and entitlements"
+msgid "Default logo image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Default registration role"
+msgstr ""
+
+#: build/index.js:1
+msgid "Default user role after registration"
+msgstr ""
+
+#: blocks/authentication/index.js:32
+#: build/index.js:1
+msgid "Digikala-inspired"
+msgstr ""
+
+#: build/index.js:1
+msgid "digits"
+msgstr ""
+
+#: build/index.js:1
+msgid "Direct OTP WebService method"
+msgstr ""
+
+#: build/index.js:1
+msgid "Disabling registration leaves existing-account login available and prevents new account creation."
+msgstr ""
+
+#: build/index.js:1
+msgid "Do not link to a page"
+msgstr ""
+
+#: includes/Admin/Settings.php:862
+#: build/index.js:1
+msgid "Dynamic pattern variables do not accept a custom value."
+msgstr ""
+
+#: build/index.js:1
+msgid "Each custom field key must be unique."
+msgstr ""
+
+#: includes/Admin/Settings.php:1248
+msgid "Each custom field must be an object."
+msgstr ""
+
+#: includes/Admin/Settings.php:810
+msgid "Each pattern argument must be an object."
+msgstr ""
+
+#: includes/Admin/Settings.php:818
+msgid "Each pattern argument must contain between one and ten ordered parts."
+msgstr ""
+
+#: build/index.js:1
+msgid "Email"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable custom login path"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable new account registration"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable or disable MeliPayamak copyright on login and registration forms"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable or disable the logo"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable privacy-safe operational logs"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable webhook"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter a label for this custom field."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults."
+msgstr ""
+
+#: includes/Provider/MeliPayamakProviderTestController.php:100
+msgid "Enter a valid Iranian mobile number."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter a value for every select choice."
+msgstr ""
+
+#. translators: 1: minimum value, 2: maximum value.
+#: includes/Admin/Settings.php:1396
+#, php-format
+msgid "Enter a whole number from %1$d to %2$d."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter a whole number within the allowed range."
+msgstr ""
+
+#: includes/Admin/Settings.php:644
+msgid "Enter an empty value or a valid three- or six-digit hexadecimal color."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter an Iranian mobile number, for example 09121234567."
+msgstr ""
+
+#: includes/Admin/Settings.php:873
+msgid "Enter the approved pattern body ID before selecting pattern delivery."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter the approved pattern body ID."
+msgstr ""
+
+#: build/index.js:1
+msgid "Error reports to help debug end-user website issues"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fallback login or registration methods"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fallback methods"
+msgstr ""
+
+#: blocks/authentication/index.js:269
+#: build/index.js:1
+msgid "Field and border color"
+msgstr ""
+
+#: blocks/authentication/index.js:349
+#: build/index.js:1
+msgid "Field spacing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Field type"
+msgstr ""
+
+#: includes/Admin/Settings.php:842
+msgid "Fixed text must be non-empty and cannot contain semicolons."
+msgstr ""
+
+#: build/index.js:1
+msgid "Fixed text value"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fixed text"
+msgstr ""
+
+#: blocks/authentication/index.js:318
+#: build/index.js:1
+msgid "Form alignment"
+msgstr ""
+
+#: blocks/authentication/index.js:117
+msgid "Form and registration"
+msgstr ""
+
+#: blocks/authentication/index.js:302
+#: build/index.js:1
+msgid "Form width"
+msgstr ""
+
+#: build/index.js:1
+msgid "General checklist"
 msgstr ""
 
 #: build/index.js:1
@@ -762,11 +690,153 @@ msgid "General"
 msgstr ""
 
 #: build/index.js:1
-msgid "A preview of general messaging options planned for this plugin."
+msgid "Generated by the authentication service"
 msgstr ""
 
 #: build/index.js:1
-msgid "General checklist"
+msgid "Generated OTP code"
+msgstr ""
+
+#: blocks/authentication/index.js:46
+msgid "Green"
+msgstr ""
+
+#: blocks/authentication/index.js:41
+msgid "Hide"
+msgstr ""
+
+#: blocks/authentication/index.js:221
+msgid "Instance copyright text"
+msgstr ""
+
+#: blocks/authentication/index.js:1
+msgid "Instance site name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Keep copyright text within 250 characters."
+msgstr ""
+
+#: build/index.js:1
+msgid "Label"
+msgstr ""
+
+#: blocks/authentication/index.js:275
+msgid "Layout and shape"
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank to keep the saved Auth Token."
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank to keep the saved password / API key."
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank to keep the saved username."
+msgstr ""
+
+#: blocks/authentication/index.js:1
+msgid "Leave empty to inherit the site-wide name."
+msgstr ""
+
+#: blocks/authentication/index.js:222
+msgid "Leave empty to use the site-wide copyright text."
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave empty to use the WordPress site title. A block or shortcode can override this text."
+msgstr ""
+
+#: blocks/authentication/index.js:326
+#: build/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Legacy WebService"
+msgstr ""
+
+#: blocks/authentication/index.js:49
+msgid "Light gray"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line number"
+msgstr ""
+
+#: build/index.js:1
+msgid "Local page choices are unavailable until the server supplies page options."
+msgstr ""
+
+#: build/index.js:1
+msgid "Login and registration checklist"
+msgstr ""
+
+#: build/index.js:1
+msgid "Login behavior and WordPress login path"
+msgstr ""
+
+#: build/index.js:1
+msgid "Login path"
+msgstr ""
+
+#: build/index.js:1
+msgid "Login/Register"
+msgstr ""
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Logo alignment"
+msgstr ""
+
+#: blocks/authentication/index.js:146
+msgid "Logo and branding"
+msgstr ""
+
+#: blocks/authentication/index.js:151
+msgid "Logo visibility"
+msgstr ""
+
+#: build/index.js:1
+msgid "Logs checklist"
+msgstr ""
+
+#: build/index.js:1
+msgid "Logs"
+msgstr ""
+
+#: build/index.js:1
+msgid "Machine key"
+msgstr ""
+
+#: includes/Admin/Settings.php:1273
+msgid "Machine keys must be unique."
+msgstr ""
+
+#: build/index.js:1
+msgid "Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior."
+msgstr ""
+
+#: build/index.js:1
+msgid "Maximum failed attempts"
+msgstr ""
+
+#: build/index.js:1
+msgid "MeliPayamak Authentication"
+msgstr ""
+
+#: build/index.js:1
+msgid "MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile."
+msgstr ""
+
+#. Plugin Name of the plugin
+#: otp-plugin.php:3
+#: includes/Admin/AdminPage.php:46
+#: includes/Admin/AdminPage.php:47
+#: build/index.js:1
+msgid "MeliPayamak OTP"
 msgstr ""
 
 #: build/index.js:1
@@ -781,172 +851,45 @@ msgstr ""
 msgid "MeliPayamak SmartSMSLogic"
 msgstr ""
 
-#: build/index.js:1
-msgid "Login/Register"
+#: includes/Provider/MeliPayamakRecipientFormatter.php:34
+msgid "MeliPayamak WebService currently supports Iranian mobile numbers only."
+msgstr ""
+
+#. Author of the plugin
+#: otp-plugin.php:6
+msgid "Melipayamak"
 msgstr ""
 
 #: build/index.js:1
-msgid "A preview of login and registration sections planned for this plugin."
+msgid "MeliPayamak"
 msgstr ""
 
 #: build/index.js:1
-msgid "Login and registration checklist"
+msgid "Message routing options"
 msgstr ""
 
 #: build/index.js:1
-msgid "Base section: template ID and line number"
+msgid "minutes"
 msgstr ""
 
 #: build/index.js:1
-msgid "Login behavior and WordPress login path"
+msgid "Move argument down"
 msgstr ""
 
 #: build/index.js:1
-msgid "Default user role after registration"
+msgid "Move argument up"
 msgstr ""
 
 #: build/index.js:1
-msgid "Security settings and login attempt limits"
+msgid "Move part down"
 msgstr ""
 
 #: build/index.js:1
-msgid "Fallback login or registration methods"
+msgid "Move part up"
 msgstr ""
 
 #: build/index.js:1
-msgid "OTP Settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "A preview of one-time passcode options planned for this plugin."
-msgstr ""
-
-#: build/index.js:1
-msgid "OTP settings checklist"
-msgstr ""
-
-#: build/index.js:1
-msgid "OTP length"
-msgstr ""
-
-#: build/index.js:1
-msgid "OTP expiration time"
-msgstr ""
-
-#: build/index.js:1
-msgid "Resend delay"
-msgstr ""
-
-#: build/index.js:1
-msgid "Send from: specific line, service, shared line, smart backup lines, or voice"
-msgstr ""
-
-#: build/index.js:1
-msgid "Styles"
-msgstr ""
-
-#: build/index.js:1
-msgid "A preview of login and registration appearance options planned for this plugin."
-msgstr ""
-
-#: build/index.js:1
-msgid "Styles checklist"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable or disable the logo"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable or disable MeliPayamak copyright on login and registration forms"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select style variations"
-msgstr ""
-
-#: build/index.js:1
-msgid "WooCommerce Compatibility"
-msgstr ""
-
-#: build/index.js:1
-msgid "A preview of possible WooCommerce-related settings. No WooCommerce behavior is active."
-msgstr ""
-
-#: build/index.js:1
-msgid "WooCommerce checklist"
-msgstr ""
-
-#: build/index.js:1
-msgid "Change WooCommerce checkout behavior"
-msgstr ""
-
-#: build/index.js:1
-msgid "Compatibility with WooCommerce billing phone metadata"
-msgstr ""
-
-#: build/index.js:1
-msgid "Require login before checkout"
-msgstr ""
-
-#: build/index.js:1
-msgid "Logs"
-msgstr ""
-
-#: build/index.js:1
-msgid "A preview of error reporting planned for future support workflows."
-msgstr ""
-
-#: build/index.js:1
-msgid "Logs checklist"
-msgstr ""
-
-#: build/index.js:1
-msgid "Error reports to help debug end-user website issues"
-msgstr ""
-
-#: build/index.js:1
-msgid "Test"
-msgstr ""
-
-#: build/index.js:1
-msgid "A preview of an SMS delivery test panel. No test form or delivery action is available."
-msgstr ""
-
-#: build/index.js:1
-msgid "Test checklist"
-msgstr ""
-
-#: build/index.js:1
-msgid "SMS delivery test for administrators"
-msgstr ""
-
-#: build/index.js:1
-msgid "Advanced"
-msgstr ""
-
-#: build/index.js:1
-msgid "A preview of advanced options planned for this plugin."
-msgstr ""
-
-#: build/index.js:1
-msgid "Advanced checklist"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom fields for login and registration forms"
-msgstr ""
-
-#: build/index.js:1
-msgid "Webhook during login or registration"
-msgstr ""
-
-#: build/index.js:1
-msgid "Redirect after login"
-msgstr ""
-
-#: build/index.js:1
-msgid "Selected image attachment"
+msgid "No destination"
 msgstr ""
 
 #: build/index.js:1
@@ -954,27 +897,11 @@ msgid "No logo selected. The default MeliPayamak wordmark will be used."
 msgstr ""
 
 #: build/index.js:1
-msgid "Select a logo"
+msgid "No safe roles were provided."
 msgstr ""
 
 #: build/index.js:1
-msgid "Use this image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Change image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Choose image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Toggle"
+msgid "No unsaved changes."
 msgstr ""
 
 #: build/index.js:1
@@ -982,23 +909,394 @@ msgid "Not configured."
 msgstr ""
 
 #: build/index.js:1
-msgid "This profile will be cleared when you save settings."
-msgstr ""
-
-#: build/index.js:1
-msgid "Undo staged clear"
-msgstr ""
-
-#: build/index.js:1
-msgid "Clear profile credentials"
-msgstr ""
-
-#: build/index.js:1
 msgid "Not configured"
 msgstr ""
 
 #: build/index.js:1
-msgid "Specific line"
+msgid "Not connected"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+#: blocks/authentication/index.js
+#: build/index.js:1
+msgid "Occasion-based (Yalda)"
+msgstr ""
+
+#: includes/Logging/LogsController.php
+msgid "One or more log filters are invalid."
+msgstr ""
+
+#: includes/Admin/Settings.php:830
+msgid "Only fixed text parts can be marked as relative links."
+msgstr ""
+
+#: build/index.js:1
+msgid "Only local page choices supplied by WordPress are listed. No external page destinations are accepted."
+msgstr ""
+
+#: build/index.js:1
+msgid "Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server."
+msgstr ""
+
+#: build/index.js:1
+msgid "Only root-relative paths such as /account or /account/?tab=profile are accepted. Domains and absolute URLs are rejected."
+msgstr ""
+
+#: build/index.js:1
+msgid "Operational logging"
+msgstr ""
+
+#: includes/Logging/LogsController.php
+msgid "Operational logs are temporarily unavailable."
+msgstr ""
+
+#: includes/Logging/LogsController.php
+msgid "Operational logs could not be cleared. Please try again."
+msgstr ""
+
+#: includes/Authentication/UnavailableOtpDeliveryGateway.php:31
+msgid "OTP delivery is not configured."
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP delivery method"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP delivery provider"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP expiration time"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP expiry"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP length"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP only"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP plugin"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP settings checklist"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "OTP Settings"
+msgstr ""
+
+#: blocks/authentication/index.js:152
+msgid "Override the logo visibility configured in plugin settings."
+msgstr ""
+
+#. translators: %1$d is the one-based position of this part within a pattern argument.
+#: build/index.js:1
+#, js-format
+msgid "Part %1$d type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Parts are concatenated in order and sent as one pattern value."
+msgstr ""
+
+#: build/index.js:1
+msgid "Password / API key"
+msgstr ""
+
+#: build/index.js:1
+msgid "Password only"
+msgstr ""
+
+#. translators: %1$d is the one-based position of this argument in the approved pattern.
+#: build/index.js:1
+#, js-format
+msgid "Pattern argument %1$d"
+msgstr ""
+
+#: includes/Admin/Settings.php:788
+msgid "Pattern body ID must be a positive integer."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pattern text variables cannot be empty."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pattern text variables cannot contain semicolons."
+msgstr ""
+
+#: build/index.js:1
+msgid "Phone"
+msgstr ""
+
+#: build/index.js:1
+msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value."
+msgstr ""
+
+#: includes/Authentication/AuthenticationService.php:562
+msgid "Please check this registration field."
+msgstr ""
+
+#: includes/Authentication/AuthenticationService.php:120
+msgid "Please wait before requesting another code."
+msgstr ""
+
+#: includes/Provider/MeliPayamakProviderTestController.php:90
+msgid "Please wait before sending another test code."
+msgstr ""
+
+#: includes/Admin/Settings.php:936
+msgid "Profile clear flags must be an object."
+msgstr ""
+
+#: includes/Admin/Settings.php:1375
+msgid "Provide a valid HTTP or HTTPS URL."
+msgstr ""
+
+#: includes/Admin/Settings.php:1264
+msgid "Provide a valid machine key."
+msgstr ""
+
+#: includes/Admin/Settings.php:1358
+msgid "Provide a valid URL no longer than 2048 characters."
+msgstr ""
+
+#: includes/Admin/Settings.php:796
+msgid "Provide between one and ten ordered pattern variables."
+msgstr ""
+
+#: includes/Admin/Settings.php:613
+msgid "Provide exactly three backup line values."
+msgstr ""
+
+#: includes/Admin/Settings.php:1222
+msgid "Provide no more than 20 custom fields."
+msgstr ""
+
+#: includes/Admin/Settings.php:1287
+msgid "Provide no more than 50 select choices."
+msgstr ""
+
+#: includes/Admin/Settings.php:1337
+#: includes/Admin/Settings.php:1343
+msgid "Provide text within the allowed length."
+msgstr ""
+
+#: build/index.js:1
+msgid "Purchased MeliPayamak panel credits and entitlements"
+msgstr ""
+
+#: build/index.js:1
+msgid "Recipient phone number"
+msgstr ""
+
+#: blocks/authentication/index.js:45
+msgid "Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Redirect after login"
+msgstr ""
+
+#: build/index.js:1
+msgid "Redirect page"
+msgstr ""
+
+#: build/index.js:1
+msgid "Registration and security"
+msgstr ""
+
+#: build/index.js:1
+msgid "Registration custom field"
+msgstr ""
+
+#: includes/Authentication/AuthenticationService.php:468
+msgid "Registration details are invalid."
+msgstr ""
+
+#: blocks/authentication/index.js:132
+msgid "Registration form"
+msgstr ""
+
+#: includes/Admin/Settings.php:848
+msgid "Relative links cannot contain whitespace, control characters, or URL schemes."
+msgstr ""
+
+#: includes/Admin/Settings.php:845
+msgid "Relative links must start with one slash and cannot contain a domain or URL scheme."
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove argument"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove choice"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove custom fields until there are no more than 20."
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove field"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove part"
+msgstr ""
+
+#: blocks/authentication/index.js:180
+msgid "Replace instance logo"
+msgstr ""
+
+#: build/index.js:1
+msgid "Require login before checkout"
+msgstr ""
+
+#: build/index.js:1
+msgid "Required field"
+msgstr ""
+
+#: build/index.js:1
+msgid "Resend delay"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings."
+msgstr ""
+
+#: build/index.js:1
+msgid "Reset all"
+msgstr ""
+
+msgid "Reset this tab"
+msgstr ""
+
+#: blocks/authentication/index.js:334
+#: build/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Role choices are unavailable until the server supplies safe role options."
+msgstr ""
+
+#: build/index.js:1
+msgid "Save settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Saved page is not in the local page list."
+msgstr ""
+
+#: build/index.js:1
+msgid "Saved"
+msgstr ""
+
+#: build/index.js:1
+msgid "Saving settings…"
+msgstr ""
+
+#: build/index.js:1
+msgid "Saving…"
+msgstr ""
+
+#: includes/Admin/Settings.php:374
+msgid "Schema version must be 2."
+msgstr ""
+
+#: build/index.js:1
+msgid "seconds"
+msgstr ""
+
+#: build/index.js:1
+msgid "Security settings and login attempt limits"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select a logo"
+msgstr ""
+
+#: includes/Admin/Settings.php:1310
+msgid "Select choices must be unique."
+msgstr ""
+
+#: build/index.js:1
+msgid "Select choices"
+msgstr ""
+
+#: includes/Admin/Settings.php:1295
+msgid "Select fields require at least one choice."
+msgstr ""
+
+#: build/index.js:1
+msgid "Select style variations"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter."
+msgstr ""
+
+#: build/index.js:1
+msgid "Select"
+msgstr ""
+
+#: build/index.js:1
+msgid "Selected image attachment"
+msgstr ""
+
+#: build/index.js:1
+msgid "Send from: specific line, service, shared line, smart backup lines, or voice"
+msgstr ""
+
+#: build/index.js:1
+msgid "Send test code"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sender line"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sender mode"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sender settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control."
+msgstr ""
+
+#: build/index.js:1
+msgid "Sending…"
+msgstr ""
+
+#: build/index.js:1
+msgid "SendVoiceLogic"
 msgstr ""
 
 #: build/index.js:1
@@ -1006,23 +1304,376 @@ msgid "Service or shared line"
 msgstr ""
 
 #: build/index.js:1
+msgid "Settings are unavailable."
+msgstr ""
+
+#: build/index.js:1
+msgid "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator."
+msgstr ""
+
+#: includes/Admin/Settings.php:240
+msgid "Settings could not be saved. Please try again."
+msgstr ""
+
+#: build/index.js:1
+msgid "Settings saved."
+msgstr ""
+
+#: build/index.js:1
+msgid "Settings sections"
+msgstr ""
+
+#: build/index.js:1
+msgid "Settings were not saved."
+msgstr ""
+
+#: build/index.js:1
+msgid "Show copyright by default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show logo by default"
+msgstr ""
+
+#: blocks/authentication/index.js:40
+msgid "Show"
+msgstr ""
+
+#: build/index.js:1
+msgid "Site — Description"
+msgstr ""
+
+#: build/index.js:1
+msgid "Site — Site name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Site name beside the logo"
+msgstr ""
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Site-name position"
+msgstr ""
+
+#: build/index.js:1
 msgid "Smart with backup lines"
 msgstr ""
 
 #: build/index.js:1
-msgid "Voice"
+msgid "SmartSMSLogic"
 msgstr ""
 
 #: build/index.js:1
-msgid "Generated OTP code"
+msgid "SMS delivery test for administrators"
 msgstr ""
 
 #: build/index.js:1
-msgid "Fixed text"
+msgid "SMS received today"
 msgstr ""
 
 #: build/index.js:1
-msgid "User — Username"
+msgid "SMS sent today"
+msgstr ""
+
+#: blocks/authentication/index.js:35
+#: build/index.js:1
+msgid "Snapp-inspired"
+msgstr ""
+
+#: build/index.js:1
+msgid "Specific line"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stored for future configuration only; it does not send voice messages."
+msgstr ""
+
+#: build/index.js:1
+msgid "Stored for future configuration only; provider behavior is not active."
+msgstr ""
+
+#: build/index.js:1
+msgid "Stored only. No Bale Bot connection or message is activated."
+msgstr ""
+
+#: build/index.js:1
+msgid "Stored only. No webhook requests are made."
+msgstr ""
+
+#: build/index.js:1
+msgid "Stored only. Voice delivery is not activated."
+msgstr ""
+
+#: build/index.js:1
+msgid "Styles checklist"
+msgstr ""
+
+#: build/index.js:1
+msgid "Styles"
+msgstr ""
+
+#: includes/Admin/Settings.php:149
+msgid "Submit the complete settings object as a JSON object."
+msgstr ""
+
+#: blocks/authentication/index.js:36
+#: build/index.js:1
+msgid "Tapsi-inspired"
+msgstr ""
+
+#: build/index.js:1
+msgid "Template and branding"
+msgstr ""
+
+#: blocks/authentication/index.js:122
+msgid "Template"
+msgstr ""
+
+#: build/index.js:1
+msgid "Temporary lockout duration"
+msgstr ""
+
+#: blocks/authentication/index.js:1
+#: build/index.js:1
+msgid "Terms and conditions page"
+msgstr ""
+
+#: build/index.js:1
+msgid "Test checklist"
+msgstr ""
+
+#: build/index.js:1
+msgid "Test OTP delivery"
+msgstr ""
+
+#: build/index.js:1
+msgid "Test"
+msgstr ""
+
+#: blocks/authentication/index.js:257
+#: build/index.js:1
+msgid "Text color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text"
+msgstr ""
+
+#: includes/Admin/AdminPage.php:69
+msgid "The admin interface assets are not built yet. Run npm install and npm run build in the plugin directory."
+msgstr ""
+
+#: blocks/authentication/index.js:105
+msgid "The authentication preview is unavailable in this editor context."
+msgstr ""
+
+#: build/index.js:1
+msgid "The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there."
+msgstr ""
+
+#: includes/Admin/Settings.php:837
+#: build/index.js:1
+msgid "The OTP placeholder value must remain empty."
+msgstr ""
+
+#: includes/Authentication/AuthenticationService.php:762
+msgid "The phone number or verification details are invalid. Please try again."
+msgstr ""
+
+#: includes/Admin/Settings.php:129
+msgid "The REST nonce is missing or invalid. Refresh the page and try again."
+msgstr ""
+
+#: build/index.js:1
+msgid "The saved role is not in the current safe role list. Choose an available role to replace it."
+msgstr ""
+
+#: includes/Provider/MeliPayamakProviderTestController.php:73
+msgid "The security token is invalid. Refresh the page and try again."
+msgstr ""
+
+#: includes/Admin/Settings.php:632
+msgid "The selected logo must be an image attachment from this site."
+msgstr ""
+
+#: build/index.js:1
+msgid "The server enforces this mode for every authentication request."
+msgstr ""
+
+#: build/index.js:1
+msgid "The server returned an invalid settings response. Your draft is still available."
+msgstr ""
+
+#: build/index.js:1
+msgid "The settings could not be saved because the request failed. Your draft is still available."
+msgstr ""
+
+#: build/index.js:1
+msgid "The settings could not be saved. Try again."
+msgstr ""
+
+#: includes/Provider/MeliPayamakRestOtpTransport.php:229
+msgid "The SMS provider could not accept the verification message."
+msgstr ""
+
+#: blocks/authentication/index.js:281
+msgid "The template radius is used when this value is reset."
+msgstr ""
+
+#: build/index.js:1
+msgid "The test code could not be sent."
+msgstr ""
+
+#: build/index.js:1
+msgid "The test code was accepted by the SMS provider."
+msgstr ""
+
+#: build/index.js:1
+msgid "The test service is unavailable. Refresh the page and try again."
+msgstr ""
+
+#: includes/Provider/MeliPayamakProviderTestController.php:119
+msgid "The test verification code was accepted by the SMS provider."
+msgstr ""
+
+#: includes/Provider/MeliPayamakProviderTestController.php:114
+msgid "The test verification message could not be sent. Check the provider settings and try again."
+msgstr ""
+
+#: build/index.js:1
+msgid "These preferences are stored only. No WooCommerce hooks or checkout behavior are active."
+msgstr ""
+
+#: includes/Admin/Settings.php:1269
+msgid "This machine key is invalid or reserved."
+msgstr ""
+
+#: build/index.js:1
+msgid "This option is stored only. WordPress login URLs are not changed."
+msgstr ""
+
+#: build/index.js:1
+msgid "This profile will be cleared when you save settings."
+msgstr ""
+
+#: includes/Admin/Settings.php:1207
+msgid "This setting is required."
+msgstr ""
+
+#: includes/Admin/Settings.php:1182
+msgid "This settings group must be an object."
+msgstr ""
+
+#: includes/Admin/Settings.php:664
+msgid "This value is outside the supported presentation range."
+msgstr ""
+
+#: includes/Admin/Settings.php:658
+msgid "This value must be an integer."
+msgstr ""
+
+#: includes/Admin/Settings.php:514
+#: includes/Admin/Settings.php:538
+#: includes/Admin/Settings.php:683
+#: includes/Admin/Settings.php:949
+#: includes/Admin/Settings.php:1283
+msgid "This value must be true or false."
+msgstr ""
+
+#: build/index.js:1
+msgid "Today SMS received (counter)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Today SMS sent (counter)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Toggle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Treat this text as a relative link"
+msgstr ""
+
+#: blocks/authentication/index.js:344
+msgid "Typography and spacing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Unavailable"
+msgstr ""
+
+#: build/index.js:1
+msgid "Undo staged clear"
+msgstr ""
+
+#: includes/Admin/Settings.php:911
+msgid "Unknown credential field."
+msgstr ""
+
+#: includes/Admin/Settings.php:1201
+msgid "Unknown setting key."
+msgstr ""
+
+#: build/index.js:1
+msgid "Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels."
+msgstr ""
+
+#: build/index.js:1
+msgid "Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width."
+msgstr ""
+
+#: includes/Authentication/AuthenticationService.php:254
+#: includes/Authentication/AuthenticationService.php:384
+msgid "Use a password containing at least 12 characters."
+msgstr ""
+
+#: build/index.js:1
+msgid "Use a root-relative path without a domain or URL scheme."
+msgstr ""
+
+#: build/index.js:1
+msgid "Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores."
+msgstr ""
+
+#: includes/Admin/Settings.php:197
+msgid "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses."
+msgstr ""
+
+#: blocks/authentication/index.js:373
+msgid "Use site default font size"
+msgstr ""
+
+#: blocks/authentication/index.js:358
+msgid "Use site default spacing"
+msgstr ""
+
+#: blocks/authentication/index.js:29
+#: blocks/authentication/index.js:39
+#: blocks/authentication/index.js:322
+msgid "Use site default"
+msgstr ""
+
+#: blocks/authentication/index.js:203
+msgid "Use site logo"
+msgstr ""
+
+#: blocks/authentication/index.js:296
+msgid "Use template default radius"
+msgstr ""
+
+#: blocks/authentication/index.js:315
+msgid "Use template width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Use this image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Used as the site-wide default. A block or shortcode can override visibility for its own instance."
 msgstr ""
 
 #: build/index.js:1
@@ -1042,11 +1693,59 @@ msgid "User — Nickname"
 msgstr ""
 
 #: build/index.js:1
+msgid "User — OTP-Plugin custom field"
+msgstr ""
+
+#: build/index.js:1
 msgid "User — Role"
 msgstr ""
 
 #: build/index.js:1
-msgid "User — OTP-Plugin custom field"
+msgid "User — Username"
+msgstr ""
+
+#: build/index.js:1
+msgid "Username / Password / API key"
+msgstr ""
+
+#: build/index.js:1
+msgid "Username"
+msgstr ""
+
+#: includes/Authentication/AuthenticationService.php:185
+msgid "Verification delivery is temporarily unavailable."
+msgstr ""
+
+#: build/index.js:1
+msgid "Verification method"
+msgstr ""
+
+#: build/index.js:1
+msgid "Voice OTP fallback"
+msgstr ""
+
+#: build/index.js:1
+msgid "Voice"
+msgstr ""
+
+#: build/index.js:1
+msgid "Webhook during login or registration"
+msgstr ""
+
+#: build/index.js:1
+msgid "Webhook URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Webhook"
+msgstr ""
+
+#: blocks/authentication/index.js:48
+msgid "White"
+msgstr ""
+
+#: build/index.js:1
+msgid "WooCommerce — Billing company"
 msgstr ""
 
 #: build/index.js:1
@@ -1058,782 +1757,263 @@ msgid "WooCommerce — Billing last name"
 msgstr ""
 
 #: build/index.js:1
-msgid "WooCommerce — Billing company"
+msgid "WooCommerce checklist"
 msgstr ""
 
 #: build/index.js:1
-msgid "Site — Site name"
-msgstr ""
-
-#: build/index.js:1
-msgid "Site — Description"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backup line 1"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backup line 2"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backup line 3"
-msgstr ""
-
-#: build/index.js:1
-msgid "Not connected"
-msgstr ""
-
-#: build/index.js:1
-msgid "Credential profiles may be stored, but they are unverified. No connection or API request is attempted."
-msgstr ""
-
-#: build/index.js:1
-msgid "Unavailable"
-msgstr ""
-
-#: build/index.js:1
-msgid "SMS sent today"
-msgstr ""
-
-#: build/index.js:1
-msgid "SMS received today"
-msgstr ""
-
-#: build/index.js:1
-msgid "Credits and entitlements"
-msgstr ""
-
-#: build/index.js:1
-msgid "MeliPayamak Authentication"
-msgstr ""
-
-#: build/index.js:1
-msgid "Active authentication profile"
-msgstr ""
-
-#: build/index.js:1
-msgid "Legacy WebService"
-msgstr ""
-
-#: build/index.js:1
-msgid "Console REST Auth Token"
-msgstr ""
-
-#: build/index.js:1
-msgid "MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile."
-msgstr ""
-
-#: build/index.js:1
-msgid "Username / Password / API key"
-msgstr ""
-
-#: build/index.js:1
-msgid "Leave blank to keep the saved username."
-msgstr ""
-
-#: build/index.js:1
-msgid "Username"
-msgstr ""
-
-#: build/index.js:1
-msgid "Leave blank to keep the saved password / API key."
-msgstr ""
-
-#: build/index.js:1
-msgid "Password / API key"
-msgstr ""
-
-#: build/index.js:1
-msgid "Auth Token"
-msgstr ""
-
-#: build/index.js:1
-msgid "Leave blank to keep the saved Auth Token."
-msgstr ""
-
-#: build/index.js:1
-msgid "Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted."
-msgstr ""
-
-#: build/index.js:1
-msgid "Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development."
-msgstr ""
-
-#: build/index.js:1
-msgid "OTP delivery provider"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter."
-msgstr ""
-
-#: build/index.js:1
-msgid "OTP delivery method"
-msgstr ""
-
-#: build/index.js:1
-msgid "Direct OTP WebService method"
-msgstr ""
-
-#: build/index.js:1
-msgid "Approved pattern"
-msgstr ""
-
-#: build/index.js:1
-msgid "The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there."
-msgstr ""
-
-#: build/index.js:1
-msgid "Approved pattern body ID"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable."
-msgstr ""
-
-#. translators: %1$d is the one-based position of this argument in the approved pattern.
-#: build/index.js:1
-#, js-format
-msgid "Pattern argument %1$d"
-msgstr ""
-
-#: build/index.js:1
-msgid "Parts are concatenated in order and sent as one pattern value."
-msgstr ""
-
-#: build/index.js:1
-msgid "Generated by the authentication service"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fixed text value"
-msgstr ""
-
-#: build/index.js:1
-msgid "Treat this text as a relative link"
-msgstr ""
-
-#: build/index.js:1
-msgid "Only root-relative paths such as /account or /account/?tab=profile are accepted. Domains and absolute URLs are rejected."
-msgstr ""
-
-#: build/index.js:1
-msgid "Registration custom field"
-msgstr ""
-
-#: build/index.js:1
-msgid "Choose a custom field"
-msgstr ""
-
-#. translators: %s is the selected dynamic pattern variable type.
-#: build/index.js:1
-#, js-format
-msgid "%s is resolved from WordPress when the OTP is sent."
-msgstr ""
-
-#. translators: %1$d is the one-based position of this part within a pattern argument.
-#: build/index.js:1
-#, js-format
-msgid "Part %1$d type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Move part up"
-msgstr ""
-
-#: build/index.js:1
-msgid "Move part down"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove part"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add part to this argument"
-msgstr ""
-
-#: build/index.js:1
-msgid "Move argument up"
-msgstr ""
-
-#: build/index.js:1
-msgid "Move argument down"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove argument"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add pattern argument"
-msgstr ""
-
-#: build/index.js:1
-msgid "Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons."
-msgstr ""
-
-#: build/index.js:1
-msgid "Message routing options"
-msgstr ""
-
-#: build/index.js:1
-msgid "Stored for future configuration only; it does not send voice messages."
-msgstr ""
-
-#: build/index.js:1
-msgid "SendVoiceLogic"
-msgstr ""
-
-#: build/index.js:1
-msgid "Stored for future configuration only; provider behavior is not active."
-msgstr ""
-
-#: build/index.js:1
-msgid "SmartSMSLogic"
-msgstr ""
-
-#: build/index.js:1
-msgid "Authentication behavior"
-msgstr ""
-
-#: build/index.js:1
-msgid "Verification method"
-msgstr ""
-
-#: build/index.js:1
-msgid "The server enforces this mode for every authentication request."
-msgstr ""
-
-#: build/index.js:1
-msgid "OTP only"
-msgstr ""
-
-#: build/index.js:1
-msgid "Password only"
-msgstr ""
-
-#: build/index.js:1
-msgid "Allow OTP or password"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable new account registration"
-msgstr ""
-
-#: build/index.js:1
-msgid "Disabling registration leaves existing-account login available and prevents new account creation."
-msgstr ""
-
-#: build/index.js:1
-msgid "Line number"
-msgstr ""
-
-#: build/index.js:1
-msgid "Login path"
-msgstr ""
-
-#: build/index.js:1
-msgid "This option is stored only. WordPress login URLs are not changed."
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable custom login path"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom login path"
-msgstr ""
-
-#: build/index.js:1
-msgid "Registration and security"
-msgstr ""
-
-#: build/index.js:1
-msgid "Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server."
-msgstr ""
-
-#: build/index.js:1
-msgid "Default registration role"
-msgstr ""
-
-#: build/index.js:1
-msgid "Choose an eligible role"
-msgstr ""
-
-#: build/index.js:1
-msgid "No safe roles were provided."
-msgstr ""
-
-#: build/index.js:1
-msgid "The saved role is not in the current safe role list. Choose an available role to replace it."
-msgstr ""
-
-#: build/index.js:1
-msgid "Role choices are unavailable until the server supplies safe role options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Maximum failed attempts"
-msgstr ""
-
-#: build/index.js:1
-msgid "Temporary lockout duration"
-msgstr ""
-
-#: build/index.js:1
-msgid "minutes"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fallback methods"
-msgstr ""
-
-#: build/index.js:1
-msgid "Stored only. No Bale Bot connection or message is activated."
-msgstr ""
-
-#: build/index.js:1
-msgid "Bale Bot fallback"
-msgstr ""
-
-#: build/index.js:1
-msgid "Stored only. Voice delivery is not activated."
-msgstr ""
-
-#: build/index.js:1
-msgid "Voice OTP fallback"
-msgstr ""
-
-#: build/index.js:1
-msgid "Code timing and security"
-msgstr ""
-
-#: build/index.js:1
-msgid "digits"
-msgstr ""
-
-#: build/index.js:1
-msgid "OTP expiry"
-msgstr ""
-
-#: build/index.js:1
-msgid "seconds"
-msgstr ""
-
-#: build/index.js:1
-msgid "Template and branding"
-msgstr ""
-
-#: build/index.js:1
-msgid "Authentication template"
-msgstr ""
-
-#: build/index.js:1
-msgid "Used as the site-wide default. A block or shortcode can override visibility for its own instance."
-msgstr ""
-
-#: build/index.js:1
-msgid "Show logo by default"
-msgstr ""
-
-#: build/index.js:1
-msgid "Choose a local Media Library image. A per-instance logo ID overrides this site-wide image."
-msgstr ""
-
-#: build/index.js:1
-msgid "Default logo image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Show copyright by default"
-msgstr ""
-
-#: build/index.js:1
-msgid "Default copyright text"
-msgstr ""
-
-#: build/index.js:1
-msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value."
-msgstr ""
-
-#: build/index.js:1
-msgid "Default colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults."
-msgstr ""
-
-#: build/index.js:1
-msgid "Default layout and typography"
-msgstr ""
-
-#: build/index.js:1
-msgid "Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels."
-msgstr ""
-
-#: build/index.js:1
-msgid "Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width."
+msgid "WooCommerce Compatibility"
 msgstr ""
 
 #: build/index.js:1
 msgid "WooCommerce settings"
 msgstr ""
 
-#: build/index.js:1
-msgid "These preferences are stored only. No WooCommerce hooks or checkout behavior are active."
+#: includes/Admin/AdminPage.php:61
+msgid "You are not allowed to access this page."
 msgstr ""
 
-#: build/index.js:1
-msgid "Billing phone metadata compatibility"
+#: includes/Logging/LogsController.php
+msgid "You are not allowed to manage operational logs."
 msgstr ""
 
-#: build/index.js:1
-msgid "Operational logging"
+#: includes/Admin/Settings.php:121
+msgid "You are not allowed to manage OTP settings."
 msgstr ""
 
-#: build/index.js:1
-msgid "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled."
+#: includes/Provider/MeliPayamakProviderTestController.php:69
+msgid "You are not allowed to test SMS delivery."
 msgstr ""
 
-#: build/index.js:1
-msgid "Enable privacy-safe operational logs"
-msgstr ""
-
-#: build/index.js:1
-msgid "Test OTP delivery"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control."
-msgstr ""
-
-#: build/index.js:1
-msgid "Recipient phone number"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enter an Iranian mobile number, for example 09121234567."
-msgstr ""
-
-#: build/index.js:1
-msgid "Configure the Legacy WebService credentials and a valid delivery method before sending a test code."
-msgstr ""
-
-#: build/index.js:1
-msgid "The test code could not be sent."
-msgstr ""
-
-#: build/index.js:1
-msgid "The test code was accepted by the SMS provider."
-msgstr ""
-
-#: build/index.js:1
-msgid "The test service is unavailable. Refresh the page and try again."
-msgstr ""
-
-#: build/index.js:1
-msgid "Sending…"
-msgstr ""
-
-#: build/index.js:1
-msgid "Send test code"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom fields"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms."
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom field"
-msgstr ""
-
-#: build/index.js:1
-msgid "Label"
-msgstr ""
-
-#: build/index.js:1
-msgid "Machine key"
-msgstr ""
-
-#: build/index.js:1
-msgid "Field type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Text"
-msgstr ""
-
-#: build/index.js:1
-msgid "Email"
-msgstr ""
-
-#: build/index.js:1
-msgid "Phone"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select"
-msgstr ""
-
-#: build/index.js:1
-msgid "Checkbox"
-msgstr ""
-
-#: build/index.js:1
-msgid "Required field"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select choices"
-msgstr ""
-
-#: build/index.js:1
-msgid "Choice"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove choice"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add choice"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove field"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add custom field"
-msgstr ""
-
-#: build/index.js:1
-msgid "Webhook"
-msgstr ""
-
-#: build/index.js:1
-msgid "Stored only. No webhook requests are made."
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable webhook"
-msgstr ""
-
-#: build/index.js:1
-msgid "Webhook URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "After-login destination"
-msgstr ""
-
-#: build/index.js:1
-msgid "Only local page choices supplied by WordPress are listed. No external page destinations are accepted."
-msgstr ""
-
-#: build/index.js:1
-msgid "Redirect page"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saved page is not in the local page list."
-msgstr ""
-
-#: build/index.js:1
-msgid "No destination"
-msgstr ""
-
-#: build/index.js:1
-msgid "Local page choices are unavailable until the server supplies page options."
-msgstr ""
-
-#: build/index.js:1
-msgid "Configuration is stored only. No OTP delivery or other runtime behavior is activated."
-msgstr ""
-
-#: build/index.js:1
-#: build/index.js:1
-msgid "Cancel"
-msgstr ""
-
-msgid "Reset this tab"
-msgstr ""
-
-#: build/index.js:1
-msgid "Reset all"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sender settings"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sender mode"
-msgstr ""
-
-#: build/index.js:1
-msgid "Sender line"
-msgstr ""
-
-#: build/index.js:1
-msgid "Choose a sender mode when you are ready to configure a line. No provider connection is attempted."
-msgstr ""
-
-#: build/index.js:1
-msgid "Saving settings…"
-msgstr ""
-
-#: build/index.js:1
-msgid "Settings saved."
-msgstr ""
-
-#: build/index.js:1
-msgid "Settings were not saved."
+#: blocks/authentication/index.js:133
+msgid "You can hide registration here. The site-wide setting can still disable it globally."
 msgstr ""
 
 #: build/index.js:1
 msgid "You have unsaved changes."
 msgstr ""
 
-#: build/index.js:1
-msgid "No unsaved changes."
+#: includes/Frontend/AuthenticationFormRenderer.php:307
+#: includes/Frontend/AuthenticationFormRenderer.php:368
+#: assets/js/authentication-form.js:153
+msgid "ادامه"
 msgstr ""
 
-#: build/index.js:1
-msgid "Save settings"
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Saving…"
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Saved"
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال شد."
 msgstr ""
 
-#: build/index.js:1
-msgid "MeliPayamak"
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ارسال کد"
 msgstr ""
 
-#: build/index.js:1
-msgid "OTP plugin"
+#: includes/Frontend/AuthenticationFormRenderer.php:316
+#: assets/js/authentication-form.js:192
+msgid "ارسال مجدد تا"
 msgstr ""
 
-#: build/index.js:1
-msgid "Administration"
+#: includes/Frontend/AuthenticationFormRenderer.php:315
+#: includes/Frontend/AuthenticationFormRenderer.php:369
+#: assets/js/authentication-form.js:188
+msgid "ارسال مجدد رمز"
 msgstr ""
 
-#: build/index.js:1
-msgid "Settings sections"
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Settings are unavailable."
+#: assets/js/authentication-form.js
+msgid "اعتبار این کد به پایان رسیده است."
 msgstr ""
 
-#: build/index.js:1
-msgid "Enter a whole number within the allowed range."
+#: includes/Frontend/AuthenticationFormRenderer.php:107
+msgid "انتخاب نوع حساب کاربری"
 msgstr ""
 
-#: build/index.js:1
-msgid "Enter the approved pattern body ID."
+#: includes/Frontend/AuthenticationFormRenderer.php:313
+#: assets/js/authentication-form.js:292
+#: assets/js/authentication-form.js:303
+msgid "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Pattern text variables cannot contain semicolons."
+#: assets/js/authentication-form.js:418
+msgid "انجام درخواست ممکن نشد."
 msgstr ""
 
-#: build/index.js:1
-msgid "Use a root-relative path without a domain or URL scheme."
+#: includes/Frontend/AuthenticationFormRenderer.php:109
+#: includes/Frontend/AuthenticationFormRenderer.php:308
+#: includes/Frontend/AuthenticationFormRenderer.php:368
+#: assets/js/authentication-form.js:163
+msgid "ایجاد حساب کاربری"
 msgstr ""
 
-#: build/index.js:1
-msgid "Pattern text variables cannot be empty."
+#: includes/Frontend/AuthenticationFormRenderer.php:311
+#: assets/js/authentication-form.js:365
+#: assets/js/authentication-form.js:385
+msgid "با موفقیت وارد حساب کاربری خود شدید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Administrator cannot be used as the automatic registration role."
+#: includes/Frontend/AuthenticationFormRenderer.php:317
+#: assets/js/authentication-form.js:522
+msgid "بازگشت به ورود"
 msgstr ""
 
-#: build/index.js:1
-msgid "Remove custom fields until there are no more than 20."
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Keep copyright text within 250 characters."
+#: includes/Frontend/AuthenticationFormRenderer.php:358
+msgid "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 msgstr ""
 
-#: build/index.js:1
-msgid "Enter a label for this custom field."
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Each custom field key must be unique."
+#: includes/Frontend/AuthenticationFormRenderer.php:309
+#: assets/js/authentication-form.js:158
+msgid "تأیید رمز یک‌بارمصرف"
 msgstr ""
 
-#: build/index.js:1
-msgid "Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores."
+#: assets/js/authentication-form.js
+msgid "تأیید"
 msgstr ""
 
-#: build/index.js:1
-msgid "A select field can have no more than 50 choices."
+#: includes/Frontend/AuthenticationFormRenderer.php:122
+#: includes/Frontend/AuthenticationFormRenderer.php:318
+#: assets/js/authentication-form.js:529
+msgid "تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید"
 msgstr ""
 
-#: build/index.js:1
-msgid "Enter a value for every select choice."
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "تغییر شماره"
 msgstr ""
 
-#: build/index.js:1
-msgid "Choose a valid local page destination."
+#: assets/js/authentication-form.js
+msgid "ثانیه مانده تا پایان اعتبار این کد."
 msgstr ""
 
-#: build/index.js:1
-msgid "The settings could not be saved. Try again."
+#: assets/js/authentication-form.js:194
+msgid "ثانیه"
 msgstr ""
 
-#: build/index.js:1
-msgid "The server returned an invalid settings response. Your draft is still available."
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "ثبت نام به منزله پذیرش "
 msgstr ""
 
-#: build/index.js:1
-msgid "The settings could not be saved because the request failed. Your draft is still available."
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ثبت نام به منزله پذیرش قوانین و مقررات سایت خواهد بود."
 msgstr ""
 
-#: build/index.js:1
-msgid "Back to sections"
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "OTP settings"
+#: includes/Frontend/AuthenticationFormRenderer.php:312
+#: assets/js/authentication-form.js:358
+msgid "حساب کاربری شما با موفقیت ایجاد شد و وارد شدید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Manage stored configuration. These settings do not activate OTP delivery or other runtime behavior."
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator."
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 msgstr ""
 
-#: build/index.js:1
-msgid "Clear this credential profile? The change will remain unsaved until you choose Save settings."
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "رقم %d از %d کد تأیید"
 msgstr ""
 
-#: build/index.js:1
-msgid "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings."
+#: includes/Frontend/AuthenticationFormRenderer.php:310
+#: assets/js/authentication-form.js:330
+msgid "رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید."
 msgstr ""
 
-#: blocks/authentication/block.json
-msgctxt "block title"
-msgid "ورود و ثبت‌نام ملی پیامک"
+#: includes/Frontend/AuthenticationFormRenderer.php:363
+msgid "رمز یک‌بارمصرف"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:345
+msgid "شماره تلفن همراه"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "شماره موبایل"
+msgstr ""
+
+#: includes/Admin/Settings.php:316
+#: includes/Frontend/AuthenticationFormRenderer.php:86
+#: includes/Frontend/AuthenticationFormRenderer.php:169
+#: build/index.js:1
+msgid "قدرت‌گرفته از ملی پیامک"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "قوانین و مقررات"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "کد تأیید به شماره"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "کد تأیید"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد."
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:355
+msgid "گذرواژه"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:314
+#: assets/js/authentication-form.js:246
+msgid "لطفاً این فیلد را بررسی کنید."
+msgstr ""
+
+#: assets/js/authentication-form.js
+msgid "لطفاً کد تأیید را کامل وارد کنید."
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید."
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:79
+#: includes/Frontend/AuthenticationFormRenderer.php:98
+#: includes/Frontend/AuthenticationFormRenderer.php:102
+msgid "ملی پیامک"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:108
+msgid "ورود"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:399
+msgid "یک گزینه را انتخاب کنید"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید."
 msgstr ""
 
 #: blocks/authentication/block.json
@@ -1841,19 +2021,7 @@ msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr ""
 
-#: includes/Logging/LogsController.php
-msgid "You are not allowed to manage operational logs."
+#: blocks/authentication/block.json
+msgctxt "block title"
+msgid "ورود و ثبت‌نام ملی پیامک"
 msgstr ""
-
-#: includes/Logging/LogsController.php
-msgid "One or more log filters are invalid."
-msgstr ""
-
-#: includes/Logging/LogsController.php
-msgid "Operational logs could not be cleared. Please try again."
-msgstr ""
-
-#: includes/Logging/LogsController.php
-msgid "Operational logs are temporarily unavailable."
-msgstr ""
-

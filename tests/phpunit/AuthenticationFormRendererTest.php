@@ -33,6 +33,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertContains( 'wp-i18n', $GLOBALS['otp_test_scripts'][0][2] );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_styles'], 0 ) );
 		$this->assertContains( 'melipayamakOtpAuth', array_column( $GLOBALS['otp_test_localized_scripts'], 1 ) );
+		$this->assertStringContainsString( 'src="https://example.test/wp-content/plugins/otp-plugin/assets/img/logo.svg"', $html );
 	}
 
 	public function test_custom_fields_switch_to_separate_forms_and_are_rendered_only_in_registration(): void {
@@ -82,7 +83,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 	public function test_supported_templates_use_the_same_shared_authentication_markup(): void {
 		$settings = Settings::defaults();
 
-		foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi' ) as $template_id ) {
+		foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ) as $template_id ) {
 			$settings['login_register']['template_id'] = $template_id;
 			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
@@ -90,13 +91,50 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 			$this->assertStringContainsString( 'mp-otp-auth--template-' . $template_id, $html );
 			$this->assertStringContainsString( 'data-template-id="' . $template_id . '"', $html );
+			if ( 'occasion' === $template_id ) {
+				$this->assertStringContainsString( 'mp-otp-auth__occasion-art', $html );
+				$this->assertStringContainsString( 'yalda-pomegranate', $html );
+				$this->assertStringContainsString( 'yalda-watermelon', $html );
+				$this->assertStringContainsString( 'yalda-leaf', $html );
+				$this->assertStringContainsString( 'yalda-star', $html );
+			} else {
+				$this->assertStringNotContainsString( 'mp-otp-auth__occasion-art', $html );
+			}
 			$this->assertStringContainsString( 'شماره تلفن همراه', $html );
-			$this->assertStringContainsString( 'ادامه', $html );
+			$this->assertStringContainsString( 'ارسال کد', $html );
 			$this->assertStringContainsString( 'data-rest-base="https://example.test/wp-json/melipayamak-otp/v1"', $html );
 			$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
 			$this->assertStringContainsString( 'ملی پیامک', $html );
 			$this->assertStringContainsString( 'قدرت‌گرفته از ملی پیامک', $html );
 		}
+	}
+
+	public function test_segmented_otp_fields_follow_the_configured_code_length_and_expose_phone_change(): void {
+		$settings = Settings::defaults();
+		$settings['otp']['length'] = 8;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'data-code-length="8"', $html );
+		$this->assertSame( 8, substr_count( $html, 'data-otp-digit' ) );
+		$this->assertStringContainsString( 'name="code" value="" data-otp-code', $html );
+		$this->assertStringContainsString( 'data-auth-phone-display', $html );
+		$this->assertStringContainsString( 'data-auth-change-phone', $html );
+		$this->assertStringContainsString( 'data-auth-expiry', $html );
+		$this->assertStringContainsString( 'mp-otp-auth__terms', $html );
+		$this->assertStringContainsString( 'data-phone-step', $html );
+	}
+
+	public function test_gutenberg_block_schema_accepts_the_occasion_template(): void {
+		$schema_path = dirname( __DIR__, 2 ) . '/blocks/authentication/block.json';
+		$schema      = json_decode( (string) file_get_contents( $schema_path ), true );
+
+		$this->assertIsArray( $schema );
+		$this->assertArrayHasKey( 'attributes', $schema );
+		$this->assertArrayHasKey( 'template', $schema['attributes'] );
+		$this->assertContains( 'occasion', $schema['attributes']['template']['enum'] );
+		$this->assertSame( '', $schema['attributes']['template']['default'] );
 	}
 
 	public function test_authentication_template_uses_persian_for_all_builtin_visible_copy(): void {
@@ -113,7 +151,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'ورود', $html );
 		$this->assertStringContainsString( 'ایجاد حساب کاربری', $html );
 		$this->assertStringContainsString( 'شماره تلفن همراه', $html );
-		$this->assertStringContainsString( 'رمز یک‌بارمصرف', $html );
+		$this->assertStringContainsString( 'کد تأیید', $html );
 		$this->assertStringContainsString( 'ادامه', $html );
 		$this->assertStringContainsString( 'ارسال مجدد رمز', $html );
 		$this->assertStringNotContainsString( 'Phone number', $html );
@@ -317,6 +355,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$settings = Settings::defaults();
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+			array( 'label' => 'Email address', 'key' => 'contact_email', 'type' => 'email', 'required' => false, 'options' => array() ),
+			array( 'label' => 'Alternate phone', 'key' => 'alternate_phone', 'type' => 'phone', 'required' => false, 'options' => array() ),
 		);
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$renderer = new AuthenticationFormRenderer( 'https://example.test/plugins/otp' );
@@ -333,6 +373,15 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'type="submit"', $ltr );
 		$this->assertStringContainsString( 'aria-labelledby="mp-otp-login-heading-', $ltr );
 		$this->assertStringContainsString( 'for="mp-otp-phone-login-', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-phone-step', $ltr );
+		$this->assertStringContainsString( 'name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" "', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-custom-field="display_name"', $ltr );
+		$this->assertStringContainsString( 'name="display_name" type="text" placeholder=" "', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-custom-field="contact_email"', $ltr );
+		$this->assertStringContainsString( 'name="contact_email" type="email" placeholder=" "', $ltr );
+		$this->assertStringContainsString( 'mp-otp-auth__field--floating-label" data-custom-field="alternate_phone"', $ltr );
+		$this->assertStringContainsString( 'name="alternate_phone" type="tel" inputmode="tel" placeholder=" "', $ltr );
+		$this->assertDoesNotMatchRegularExpression( '/<input[^>]*data-otp-digit[^>]*placeholder=/s', $ltr );
 	}
 
 	public function test_both_verification_mode_has_no_method_selector_and_uses_progressive_password_input(): void {
@@ -361,5 +410,49 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( '.mp-otp-auth', $fonts );
 		$this->assertStringContainsString( 'IRANSansWeb.woff2', $fonts );
 	}
+
+
+	public function test_terms_link_and_site_branding_are_configurable(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['site_name'] = '';
+		$settings['styles']['logo_alignment'] = 'center';
+		$settings['styles']['site_name_position'] = 'after';
+		$settings['styles']['terms_page_id'] = 55;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'mp-otp-auth__brand--align-center', $html );
+		$this->assertStringContainsString( 'data-site-name-position="after"', $html );
+		$this->assertStringContainsString( '<span class="mp-otp-auth__site-name">Example Site</span>', $html );
+		$this->assertStringContainsString( 'href="https://example.test/terms/?page_id=55" target="_blank" rel="noopener noreferrer"', $html );
+		$this->assertStringContainsString( '>قوانین و مقررات</a>', $html );
+
+		$instance = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render(
+			array(
+				'logo_alignment'     => 'right',
+				'site_name'          => 'Instance Brand',
+				'site_name_position' => 'above',
+				'terms_page_id'      => 73,
+			)
+		);
+		$this->assertStringContainsString( 'mp-otp-auth__brand--align-right', $instance );
+		$this->assertStringContainsString( 'data-site-name-position="above"', $instance );
+		$this->assertStringContainsString( '<span class="mp-otp-auth__site-name">Instance Brand</span>', $instance );
+		$this->assertStringContainsString( 'href="https://example.test/terms/?page_id=73" target="_blank" rel="noopener noreferrer"', $instance );
+	}
+
+	public function test_terms_link_is_plain_text_when_no_page_is_selected(): void {
+		$settings = Settings::defaults();
+		$settings['styles']['terms_page_id'] = 0;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringNotContainsString( 'target="_blank"', $html );
+		$this->assertStringContainsString( 'ثبت نام به منزله پذیرش', $html );
+		$this->assertStringContainsString( 'قوانین و مقررات', $html );
+	}
+
 
 }

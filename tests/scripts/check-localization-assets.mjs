@@ -75,24 +75,16 @@ if ( po.size < 300 ) {
 }
 
 const scriptCatalogs = [
-	{
-		source: 'build/index.js',
-		file: 'languages/melipayamak-otp-fa_IR-dfbff627e6c248bcb3b61d7d06da9ca9.json',
-	},
-	{
-		source: 'blocks/authentication/index.js',
-		file: 'languages/melipayamak-otp-fa_IR-2744b6d1d4a0c69910cecfbc87db95af.json',
-	},
+	{ source: 'build/index.js' },
+	{ source: 'blocks/authentication/index.js' },
+	{ source: 'assets/js/authentication-form.js' },
 ];
 
 const scriptMessages = new Map();
-for ( const { source, file } of scriptCatalogs ) {
+for ( const { source } of scriptCatalogs ) {
 	read( source );
 	const expectedHash = createHash( 'md5' ).update( source ).digest( 'hex' );
-	const expectedFile = 'languages/melipayamak-otp-fa_IR-' + expectedHash + '.json';
-	if ( file !== expectedFile ) {
-		fail( 'unexpected script catalog filename for ' + source + ': expected ' + expectedFile + ', found ' + file );
-	}
+	const file = 'languages/melipayamak-otp-fa_IR-' + expectedHash + '.json';
 	const data = JSON.parse( read( file ) );
 	if (
 		data.source !== source ||

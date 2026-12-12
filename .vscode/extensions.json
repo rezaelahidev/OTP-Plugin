@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "dbaeumer.vscode-eslint",
+    "stylelint.vscode-stylelint",
+    "ikappas.phpcs",
+    "bmewburn.vscode-intelephense-client"
+  ]
+}

@@ -1113,6 +1113,7 @@
 #otp-plugin-admin-app .otp-app__save-notice {
 	max-width: 1240px;
 	margin: 0 auto var(--otp-space-4);
+	font-family: var(--otp-font-sans);
 }
 
 .components-modal__screen-overlay {

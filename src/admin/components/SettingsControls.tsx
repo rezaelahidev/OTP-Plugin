@@ -59,6 +59,7 @@ type TextControlProps = {
 	type?: 'text' | 'email' | 'password' | 'tel' | 'url';
 	autoComplete?: string;
 	disabled?: boolean;
+	maxLength?: number;
 };
 
 export function TextControl( {
@@ -71,6 +72,7 @@ export function TextControl( {
 	type = 'text',
 	autoComplete,
 	disabled = false,
+	maxLength,
 }: TextControlProps ) {
 	return (
 		<SettingsField
@@ -86,6 +88,7 @@ export function TextControl( {
 				className="otp-app__input"
 				disabled={ disabled }
 				id={ id }
+				maxLength={ maxLength }
 				onChange={ ( event: ChangeEvent< HTMLInputElement > ) =>
 					onChange( event.currentTarget.value )
 				}
