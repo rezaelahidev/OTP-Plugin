@@ -136,7 +136,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		}
 	);
 
-	const { marginInlineStart, ...presentationValues } = presentation;
+	const { marginInlineStart, marginInlineEnd, ...presentationValues } = presentation;
 
 	expect( presentationValues ).toEqual( {
 		width: '620px',
@@ -145,14 +145,14 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 		fontSize: '18px',
 		backgroundColor: 'rgb(248, 250, 252)',
 		color: 'rgb(32, 40, 51)',
-		marginInlineEnd: '0px',
 		formGap: '24px',
 		inputBorderColor: 'rgb(215, 220, 226)',
 		buttonColor: 'rgb(23, 105, 170)',
 		logoVisible: true,
 		copyright: 'Custom copyright',
 	} );
-	expect( marginInlineStart ).toBeGreaterThan( 0 );
+	expect( marginInlineStart ).toBe( 0 );
+	expect( marginInlineEnd ).toBeGreaterThan( 0 );
 } );
 
 test( 'keeps per-instance styles isolated and responsive on narrow viewports', async ( {
