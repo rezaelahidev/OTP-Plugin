@@ -1152,3 +1152,257 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/* M17.3 operational logs viewer. */
+#otp-plugin-admin-app .otp-app__logs {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar,
+#otp-plugin-admin-app .otp-app__logs-pagination,
+#otp-plugin-admin-app .otp-app__logs-filter-actions,
+#otp-plugin-admin-app .otp-app__logs-dialog-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar-copy {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar-copy h3,
+#otp-plugin-admin-app .otp-app__logs-empty h4 {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar-copy p,
+#otp-plugin-admin-app .otp-app__logs-empty p,
+#otp-plugin-admin-app .otp-app__logs-pagination p {
+	margin: 0;
+	color: var(--otp-color-text-secondary, #64748b);
+}
+
+#otp-plugin-admin-app .otp-app__logs-filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	align-items: end;
+	gap: 14px;
+	padding: 18px;
+	border: 1px solid var(--otp-color-border, #eaeff5);
+	border-radius: 8px;
+	background: var(--otp-color-surface-subtle, #f8fafc);
+}
+
+#otp-plugin-admin-app .otp-app__logs-filters label {
+	display: grid;
+	gap: 7px;
+	min-width: 0;
+	font-weight: 500;
+}
+
+#otp-plugin-admin-app .otp-app__logs-filters label > span {
+	font-size: 12px;
+}
+
+#otp-plugin-admin-app .otp-app__logs-filters select,
+#otp-plugin-admin-app .otp-app__logs-filters input {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	padding: 9px 11px;
+	border: 1px solid var(--otp-color-border, #eaeff5);
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+
+#otp-plugin-admin-app .otp-app__logs-filter-actions {
+	justify-content: flex-start;
+	align-self: end;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table-wrap {
+	width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--otp-color-border, #eaeff5);
+	border-radius: 8px;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table {
+	width: 100%;
+	min-width: 760px;
+	border-collapse: collapse;
+	text-align: start;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table th,
+#otp-plugin-admin-app .otp-app__logs-table td {
+	padding: 13px 14px;
+	border-bottom: 1px solid var(--otp-color-border, #eaeff5);
+	text-align: start;
+	vertical-align: middle;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table th {
+	background: var(--otp-color-surface-subtle, #f8fafc);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3) {
+	min-width: 190px;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3) strong,
+#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3) span {
+	display: block;
+}
+
+#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3) span {
+	margin-top: 4px;
+	color: var(--otp-color-text-secondary, #64748b);
+	font-size: 12px;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity--info {
+	color: #2563eb;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity--warning {
+	color: #a16207;
+}
+
+#otp-plugin-admin-app .otp-app__log-severity--error {
+	color: #b91c1c;
+}
+
+#otp-plugin-admin-app .otp-app__logs-row-action {
+	white-space: nowrap;
+}
+
+#otp-plugin-admin-app .otp-app__logs-pagination {
+	padding-top: 4px;
+}
+
+#otp-plugin-admin-app .otp-app__logs-state,
+#otp-plugin-admin-app .otp-app__logs-empty {
+	padding: 28px 18px;
+	border: 1px dashed var(--otp-color-border, #cbd5e1);
+	border-radius: 8px;
+	text-align: center;
+}
+
+#otp-plugin-admin-app .otp-app__logs-details {
+	display: grid;
+	grid-template-columns: minmax(120px, 0.4fr) minmax(0, 1fr);
+	gap: 10px 18px;
+	margin: 0;
+}
+
+#otp-plugin-admin-app .otp-app__logs-details dt {
+	font-weight: 600;
+}
+
+#otp-plugin-admin-app .otp-app__logs-details dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+#otp-plugin-admin-app .otp-app__logs-dialog-actions {
+	justify-content: flex-end;
+	margin-top: 20px;
+}
+
+@media (max-width: 782px) {
+	#otp-plugin-admin-app .otp-app__logs-table,
+	#otp-plugin-admin-app .otp-app__logs-table tbody,
+	#otp-plugin-admin-app .otp-app__logs-table tr,
+	#otp-plugin-admin-app .otp-app__logs-table td {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table {
+		min-width: 0;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		clip-path: inset(50%);
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table tr {
+		padding: 10px 14px;
+		border-bottom: 1px solid var(--otp-color-border, #eaeff5);
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table tbody tr:last-child {
+		border-bottom: 0;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table td {
+		display: grid;
+		grid-template-columns: minmax(100px, 0.35fr) minmax(0, 1fr);
+		gap: 12px;
+		padding: 8px 0;
+		border: 0;
+		overflow-wrap: anywhere;
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table td::before {
+		content: attr(data-label);
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--otp-color-text-secondary, #64748b);
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-table .otp-app__logs-row-action {
+		display: flex;
+		justify-content: flex-start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#otp-plugin-admin-app .otp-app__logs *,
+	#otp-plugin-admin-app .otp-app__logs *::before,
+	#otp-plugin-admin-app .otp-app__logs *::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
