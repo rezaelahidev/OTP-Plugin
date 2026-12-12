@@ -189,6 +189,7 @@ export interface AdminBootstrap {
 	saveUrl: string;
 	testUrl: string;
 	logsUrl: string;
+	timezone?: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
 	roleOptions?: Array< { value: string; label: string } >;
