@@ -344,7 +344,11 @@ export function LogsPanel() {
 				headers: { 'X-WP-Nonce': bootstrap.nonce },
 			} );
 			if ( ! response.ok ) {
-				throw new Error( getRequestError( response.status ) );
+				throw new Error(
+					response.status === 401 || response.status === 403
+						? getRequestError( response.status )
+						: __( 'Operational logs could not be cleared. Please try again.', 'melipayamak-otp' )
+				);
 			}
 			const result = ( await response.json() ) as { success?: boolean; cleared?: number };
 			if ( result.success !== true ) {
