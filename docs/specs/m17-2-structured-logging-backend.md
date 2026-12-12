@@ -43,6 +43,7 @@ The database remains site-local. No external logging service, remote telemetry, 
 7. **Do not silently erase history when opt-in is disabled or the plugin is deactivated.** Stop new writes, retain records under normal retention, and unschedule cron on deactivation.
 8. **Test both the isolated logger boundary and real WordPress database behavior.** Mock-only tests cannot verify dbDelta, SQL ordering, cursor behavior, or cleanup.
 9. **Do not depend on wp-env's wrapper forwarding WP-CLI `--porcelain` output.** Create the fixture through WP-CLI, then resolve published fixture IDs through the WordPress REST API. This keeps the browser suite independent of wrapper stdout behavior.
+10. **Load plugin translations no earlier than `init` on WordPress 6.7+.** Registering `load_plugin_textdomain()` on `plugins_loaded` can trigger just-in-time translation loading before WordPress considers translations safe. Keep the text-domain hook on `init` and assert its timing in the plugin bootstrap test.
 
 ## Validation
 
