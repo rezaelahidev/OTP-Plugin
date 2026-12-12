@@ -89,6 +89,7 @@
 	display: grid;
 	gap: 0.4rem;
 	min-width: 0;
+	transition: opacity 160ms ease, transform 160ms ease;
 }
 
 .mp-otp-auth__field--floating-label {
@@ -656,9 +657,7 @@
 	display: none !important;
 }
 
-.mp-otp-auth__field {
-	transition: opacity 160ms ease, transform 160ms ease;
-}
+
 
 .mp-otp-auth--template-digikala .mp-otp-auth__message:not(:empty) {
 	padding: 0.8rem 1rem;
@@ -1009,7 +1008,7 @@
 
 /* Shared phone and floating-label behavior. */
 .mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
-	border-color: var(--mp-otp-border);
+	border-color: var(--mp-otp-border) !important;
 }
 
 .mp-otp-auth .mp-otp-auth__field--floating-label:focus-within > label,
@@ -1027,9 +1026,7 @@
 	text-align: center !important;
 }
 
-.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
-	border-color: var(--mp-otp-border) !important;
-}
+
 
 
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:focus) > label,
