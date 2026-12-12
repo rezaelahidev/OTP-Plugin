@@ -2102,7 +2102,7 @@ export function SectionPanels( {
 				/>
 			</SettingsCard>
 		),
-		logs: (
+		logs: activeTabId === 'logs' ? (
 			<>
 				<SettingsCard
 					title={ __( 'Operational logging', 'melipayamak-otp' ) }
@@ -2129,7 +2129,7 @@ export function SectionPanels( {
 					<LogsPanel />
 				</SettingsCard>
 			</>
-		),
+		) : null,
 		test: (
 			<SettingsCard
 				title={ __( 'Test OTP delivery', 'melipayamak-otp' ) }
