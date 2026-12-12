@@ -1010,6 +1010,12 @@
 	border: 1px solid var(--mp-otp-border, #d7dce2) !important;
 }
 
+.mp-otp-auth .mp-otp-auth__field--floating-label:focus-within > label {
+	position: absolute;
+	top: -0.4rem !important;
+	transform: none !important;
+}
+
 .mp-otp-auth .mp-otp-auth__field--floating-label:focus-within > label,
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:not(:placeholder-shown)) > label,
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:valid) > label {
@@ -1026,7 +1032,6 @@
 }
 
 
-.mp-otp-auth .mp-otp-auth__field--floating-label:focus-within > label,
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:focus) > label,
 .mp-otp-auth .mp-otp-auth__field--floating-label:has(> input:not(:placeholder-shown)) > label {
 	position: absolute;
