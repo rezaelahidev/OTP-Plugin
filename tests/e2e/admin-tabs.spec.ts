@@ -652,3 +652,66 @@ test( 'Logs tab shows a generic error and recovers on retry', async ( {
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 	expect( attempts ).toBe( 2 );
 } );
+
+
+test( 'Logs tab preserves loaded rows and labels them stale when pagination fails', async ( {
+	page,
+} ) => {
+	let pageRequests = 0;
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			const url = new URL( route.request().url() );
+			if ( url.searchParams.has( 'before_id' ) ) {
+				await route.fulfill( {
+					status: 500,
+					contentType: 'application/json',
+					body: JSON.stringify( { message: 'Private storage failure.' } ),
+				} );
+				return;
+			}
+			pageRequests += 1;
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [
+						{
+							id: 101,
+							created_at: '2026-12-12 08:00:00',
+							severity: 'warning',
+							category: 'authentication',
+							event: 'authentication.verification_failed',
+							component: 'otp',
+							reason: 'invalid_code',
+							status_code: null,
+							status_label: null,
+							count: null,
+							batch: null,
+						},
+					],
+					has_more: pageRequests === 1,
+					next_cursor: pageRequests === 1 ? 100 : null,
+				} ),
+			} );
+		}
+	);
+
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+
+	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
+	await expect(
+		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
+	).toBeVisible();
+	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+
+	await logsPanel.getByRole( 'button', { name: 'Retry' } ).click();
+	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	await expect(
+		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
+	).toHaveCount( 0 );
+	expect( pageRequests ).toBe( 2 );
+} );
