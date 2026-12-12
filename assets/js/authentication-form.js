@@ -460,12 +460,7 @@
 					}
 				);
 			} catch ( error ) {
-				throw new Error(
-					wp.i18n.__(
-						'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
-						'melipayamak-otp'
-					)
-				);
+				throw new Error( t( 'network_error', t( 'request_error', '' ) ) );
 			}
 
 			let result = {};
@@ -473,73 +468,31 @@
 				result = await response.json();
 			} catch ( error ) {
 				throw new Error(
-					wp.i18n.__(
-						'پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید.',
-						'melipayamak-otp'
-					)
+					t( 'invalid_server_response', t( 'request_error', '' ) )
 				);
 			}
 			if ( ! response.ok ) {
 				const messages = {
-					otp_rate_limited: wp.i18n.__(
-						'درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید.',
-						'melipayamak-otp'
-					),
-					otp_challenge_unavailable: wp.i18n.__(
-						'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.',
-						'melipayamak-otp'
-					),
-					otp_delivery_unavailable: wp.i18n.__(
-						'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.',
-						'melipayamak-otp'
-					),
-					registration_password_required: wp.i18n.__(
-						'برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید.',
-						'melipayamak-otp'
-					),
-					registration_password_invalid: wp.i18n.__(
-						'گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد.',
-						'melipayamak-otp'
-					),
-					registration_role_unavailable: wp.i18n.__(
-						'ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید.',
-						'melipayamak-otp'
-					),
-					registration_fields_invalid: wp.i18n.__(
-						'اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید.',
-						'melipayamak-otp'
-					),
-					registration_field_unknown: wp.i18n.__(
-						'یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید.',
-						'melipayamak-otp'
-					),
-					registration_field_invalid: wp.i18n.__(
-						'مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید.',
-						'melipayamak-otp'
-					),
-					authentication_failed: wp.i18n.__(
-						'شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید.',
-						'melipayamak-otp'
-					),
+					otp_rate_limited: t( 'otp_rate_limited', '' ),
+					otp_challenge_unavailable: t( 'otp_challenge_unavailable', '' ),
+					otp_delivery_unavailable: t( 'otp_delivery_unavailable', '' ),
+					registration_password_required: t( 'registration_password_required', '' ),
+					registration_password_invalid: t( 'registration_password_invalid', '' ),
+					registration_role_unavailable: t( 'registration_role_unavailable', '' ),
+					registration_fields_invalid: t( 'registration_fields_invalid', '' ),
+					registration_field_unknown: t( 'registration_field_unknown', '' ),
+					registration_field_invalid: t( 'registration_field_invalid', '' ),
+					authentication_failed: t( 'authentication_failed', '' ),
 				};
 				let message = messages[ result.code ] || '';
 				if ( ! message && response.status === 429 ) {
-					message = messages.otp_rate_limited;
+					message = t( 'otp_rate_limited', t( 'request_error', '' ) );
 				} else if ( ! message && response.status >= 500 ) {
-					message = wp.i18n.__(
-						'سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.',
-						'melipayamak-otp'
-					);
+					message = t( 'authentication_service_unavailable', t( 'request_error', '' ) );
 				} else if ( ! message && result.data && result.data.field ) {
-					message = wp.i18n.__(
-						'اطلاعات واردشده معتبر نیست. لطفاً فیلد مشخص‌شده را بررسی کنید.',
-						'melipayamak-otp'
-					);
+					message = t( 'registration_fields_invalid', t( 'request_error', '' ) );
 				} else if ( ! message ) {
-					message = wp.i18n.__(
-						'اطلاعات تأییدشده نیست یا درخواست معتبر نیست. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.',
-						'melipayamak-otp'
-					);
+					message = t( 'authentication_failed', t( 'request_error', '' ) );
 				}
 				const failure = new Error( message );
 				failure.field =
