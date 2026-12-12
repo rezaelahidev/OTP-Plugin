@@ -604,3 +604,51 @@ test( 'Logs tab reads and clears a persisted record through real WordPress REST'
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 } );
+
+
+test( 'Logs tab shows a generic error and recovers on retry', async ( {
+	page,
+} ) => {
+	let attempts = 0;
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			attempts += 1;
+			if ( attempts === 1 ) {
+				await route.fulfill( {
+					status: 500,
+					contentType: 'application/json',
+					body: JSON.stringify( {
+						code: 'logs_storage_unavailable',
+						message: 'Sensitive SQL connection details must not reach the browser.',
+						data: { status: 500 },
+					} ),
+				} );
+				return;
+			}
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [],
+					has_more: false,
+					next_cursor: null,
+				} ),
+			} );
+		}
+	);
+
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await expect(
+		logsPanel.getByText( 'Operational logs are temporarily unavailable. Please try again.' )
+	).toBeVisible();
+	await expect(
+		logsPanel.getByText( 'Sensitive SQL connection details must not reach the browser.' )
+	).toHaveCount( 0 );
+
+	await logsPanel.getByRole( 'button', { name: 'Retry' } ).click();
+	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
+	expect( attempts ).toBe( 2 );
+} );
