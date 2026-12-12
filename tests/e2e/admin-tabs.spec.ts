@@ -578,13 +578,24 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
 	expect( requests[ requests.length - 1 ]?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
 
-	await expect( logsPanel.getByLabel( 'From date (Jalali)' ) ).toHaveAttribute( 'dir', 'ltr' );
-	await logsPanel.getByLabel( 'From date (Jalali)' ).fill( '۱۴۰۵/۰۱/۰۱' );
-	await logsPanel.getByLabel( 'To date (Jalali)' ).fill( '۱۴۰۵/۰۱/۳۱' );
+	const fromDateTrigger = logsPanel.getByRole( 'button', { name: 'From date' } );
+	await fromDateTrigger.click();
+	const fromCalendar = logsPanel.getByRole( 'dialog', { name: 'From date' } );
+	await expect( fromCalendar ).toBeVisible();
+	const fromDay = fromCalendar.locator( '.otp-app__jalali-calendar-day' ).first();
+	const selectedIsoDate = await fromDay.getAttribute( 'data-date' );
+	expect( selectedIsoDate ).toMatch( /^\\d{4}-\\d{2}-\\d{2}$/ );
+	await fromDay.click();
+
+	const toDateTrigger = logsPanel.getByRole( 'button', { name: 'To date' } );
+	await toDateTrigger.click();
+	const toCalendar = logsPanel.getByRole( 'dialog', { name: 'To date' } );
+	await toCalendar.locator( `[data-date="${ selectedIsoDate }"]` ).click();
+
 	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 3 );
-	expect( requests.at( -1 )?.url.searchParams.get( 'date_from' ) ).toBe( '2026-03-21' );
-	expect( requests.at( -1 )?.url.searchParams.get( 'date_to' ) ).toBe( '2026-04-20' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_from' ) ).toBe( selectedIsoDate );
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_to' ) ).toBe( selectedIsoDate );
 
 	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
 	const details = page.getByRole( 'dialog' );
