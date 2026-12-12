@@ -148,7 +148,6 @@ final class Assets {
 				array(
 					'sort_column' => 'post_title',
 					'sort_order'  => 'ASC',
-					'post_status' => 'publish',
 				)
 			) as $page
 		) {
