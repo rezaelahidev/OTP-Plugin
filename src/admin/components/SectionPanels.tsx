@@ -2124,6 +2124,11 @@ export function SectionPanels( {
 							} )
 						}
 					/>
+					<p className="otp-app__field-description" role="status">
+						{ settings.logs.error_reports_enabled
+							? __( 'Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.', 'melipayamak-otp' )
+							: __( 'Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.', 'melipayamak-otp' ) }
+					</p>
 				</SettingsCard>
 				<SettingsCard title={ __( 'Operational log history', 'melipayamak-otp' ) } wide>
 					<LogsPanel />
