@@ -1183,10 +1183,10 @@
 	font-weight: 600;
 }
 
-#otp-plugin-admin-app :where(
-	.otp-app__logs-toolbar-copy p,
-	.otp-app__logs-empty p,
-	.otp-app__logs-pagination p
+:where(
+	#otp-plugin-admin-app .otp-app__logs-toolbar-copy p,
+	#otp-plugin-admin-app .otp-app__logs-empty p,
+	#otp-plugin-admin-app .otp-app__logs-pagination p
 ) {
 	margin: 0;
 	color: var(--otp-color-text-secondary, #64748b);
@@ -1214,9 +1214,9 @@
 	font-size: 12px;
 }
 
-#otp-plugin-admin-app :where(
-	.otp-app__logs-filters select,
-	.otp-app__logs-filters input
+:where(
+	#otp-plugin-admin-app .otp-app__logs-filters select,
+	#otp-plugin-admin-app .otp-app__logs-filters input
 ) {
 	box-sizing: border-box;
 	width: 100%;
@@ -1268,7 +1268,7 @@
 	border-bottom: 0;
 }
 
-#otp-plugin-admin-app :where(.otp-app__logs-table td:nth-child(3)) {
+:where(#otp-plugin-admin-app .otp-app__logs-table td:nth-child(3)) {
 	min-width: 190px;
 }
 
