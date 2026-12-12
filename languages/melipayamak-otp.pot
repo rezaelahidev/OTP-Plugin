@@ -2193,3 +2193,11 @@ msgstr ""
 #: src/admin/components/LogsPanel.tsx
 msgid "Registration"
 msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing."
+msgstr ""
