@@ -61,6 +61,20 @@ const EVENT_LABELS: Record<string, string> = {
 	'phone_migration.batch_completed': __( 'Phone migration batch completed', 'melipayamak-otp' ),
 };
 
+const COMPONENT_LABELS: Record<string, string> = {
+	otp: __( 'OTP', 'melipayamak-otp' ),
+	password: __( 'Password', 'melipayamak-otp' ),
+	authentication: __( 'Authentication', 'melipayamak-otp' ),
+	registration: __( 'Registration', 'melipayamak-otp' ),
+	migration: __( 'Migration', 'melipayamak-otp' ),
+};
+
+const STATUS_LABELS: Record<string, string> = {
+	finalizing: __( 'Finalizing', 'melipayamak-otp' ),
+	needs_review: __( 'Needs review', 'melipayamak-otp' ),
+	completed: __( 'Completed', 'melipayamak-otp' ),
+};
+
 const REASON_LABELS: Record<string, string> = {
 	invalid_request: __( 'Invalid request', 'melipayamak-otp' ),
 	mode_disabled: __( 'Authentication mode disabled', 'melipayamak-otp' ),
@@ -85,7 +99,7 @@ export function getLogSummary( record: LogRecord ): string {
 		parts.push( REASON_LABELS[ record.reason ] );
 	}
 	if ( record.status_label ) {
-		parts.push( record.status_label );
+		parts.push( STATUS_LABELS[ record.status_label ] || record.status_label );
 	}
 	if ( record.status_code !== null ) {
 		parts.push(
@@ -451,10 +465,10 @@ export function LogsPanel() {
 						<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt><dd>{ selectedRecord.severity }</dd>
 						<dt>{ __( 'Category', 'melipayamak-otp' ) }</dt><dd>{ CATEGORY_LABELS[ selectedRecord.category ] || selectedRecord.category }</dd>
 						<dt>{ __( 'Event', 'melipayamak-otp' ) }</dt><dd>{ EVENT_LABELS[ selectedRecord.event ] || selectedRecord.event }</dd>
-						{ selectedRecord.component && <><dt>{ __( 'Component', 'melipayamak-otp' ) }</dt><dd>{ selectedRecord.component }</dd></> }
+						{ selectedRecord.component && <><dt>{ __( 'Component', 'melipayamak-otp' ) }</dt><dd>{ COMPONENT_LABELS[ selectedRecord.component ] || selectedRecord.component }</dd></> }
 						{ selectedRecord.reason && <><dt>{ __( 'Reason', 'melipayamak-otp' ) }</dt><dd>{ REASON_LABELS[ selectedRecord.reason ] || selectedRecord.reason }</dd></> }
 						{ selectedRecord.status_code !== null && <><dt>{ __( 'Status code', 'melipayamak-otp' ) }</dt><dd>{ String( selectedRecord.status_code ) }</dd></> }
-						{ selectedRecord.status_label && <><dt>{ __( 'Status', 'melipayamak-otp' ) }</dt><dd>{ selectedRecord.status_label }</dd></> }
+						{ selectedRecord.status_label && <><dt>{ __( 'Status', 'melipayamak-otp' ) }</dt><dd>{ STATUS_LABELS[ selectedRecord.status_label ] || selectedRecord.status_label }</dd></> }
 						{ selectedRecord.count !== null && <><dt>{ __( 'Count', 'melipayamak-otp' ) }</dt><dd>{ String( selectedRecord.count ) }</dd></> }
 						{ selectedRecord.batch !== null && <><dt>{ __( 'Batch', 'melipayamak-otp' ) }</dt><dd>{ String( selectedRecord.batch ) }</dd></> }
 					</dl>
