@@ -1322,20 +1322,55 @@
 	text-align: center;
 }
 
+/* Log detail dialog: balanced cards with clear label/value hierarchy. */
 #otp-plugin-admin-app .otp-app__logs-details {
 	display: grid;
-	grid-template-columns: minmax(120px, 0.4fr) minmax(0, 1fr);
-	gap: 10px 18px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	width: min(760px, 100%);
 	margin: 0;
 }
 
-#otp-plugin-admin-app .otp-app__logs-details dt {
+#otp-plugin-admin-app .otp-app__logs-detail {
+	display: grid;
+	align-content: start;
+	gap: 8px;
+	min-width: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--otp-color-border, #e2e8f0);
+	border-radius: 10px;
+	background: var(--otp-color-surface-subtle, #f8fafc);
+}
+
+#otp-plugin-admin-app .otp-app__logs-detail--wide {
+	grid-column: 1 / -1;
+}
+
+#otp-plugin-admin-app .otp-app__logs-detail dt {
+	margin: 0;
+	color: var(--otp-color-text-secondary, #64748b);
+	font-size: 11px;
 	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.5;
 }
 
-#otp-plugin-admin-app .otp-app__logs-details dd {
+#otp-plugin-admin-app .otp-app__logs-detail-value {
+	min-width: 0;
 	margin: 0;
+	color: var(--otp-color-text-primary, #1e293b);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.7;
 	overflow-wrap: anywhere;
+}
+
+#otp-plugin-admin-app .otp-app__logs-detail-value--mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-variant-numeric: tabular-nums;
+	direction: ltr;
+	text-align: start;
+	unicode-bidi: plaintext;
 }
 
 #otp-plugin-admin-app .otp-app__logs-dialog-actions {
@@ -1344,6 +1379,14 @@
 }
 
 @media (max-width: 782px) {
+
+	#otp-plugin-admin-app .otp-app__logs-details {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#otp-plugin-admin-app .otp-app__logs-detail--wide {
+		grid-column: auto;
+	}
 
 	#otp-plugin-admin-app .otp-app__logs-table,
 	#otp-plugin-admin-app .otp-app__logs-table tbody,
