@@ -16,14 +16,21 @@ final class LogsController {
 	private const REST_NAMESPACE = 'melipayamak-otp/v1';
 	private $repository;
 
+	/**
+	 * Creates the controller.
+	 *
+	 * @param LoggingRepository $repository Structured log repository.
+	 */
 	public function __construct( LoggingRepository $repository ) {
 		$this->repository = $repository;
 	}
 
+	/** Registers the administrator-only log routes. */
 	public function register(): void {
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 	}
 
+	/** Registers the GET and DELETE log endpoints. */
 	public function register_routes(): void {
 		register_rest_route(
 			self::REST_NAMESPACE,
@@ -134,14 +141,17 @@ final class LogsController {
 		return array( 'success' => true, 'cleared' => (int) $result['cleared'] );
 	}
 
+	/** Creates a generic validation error without echoing submitted values. */
 	private function invalid_filter( string $field ): WP_Error {
 		return new WP_Error( 'invalid_log_filter', __( 'One or more log filters are invalid.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => $field ) );
 	}
 
+	/** Creates a generic storage error without exposing database details. */
 	private function storage_error(): WP_Error {
 		return new WP_Error( 'logs_storage_unavailable', __( 'Operational logs are temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 500 ) );
 	}
 
+	/** Validates a strict UTC calendar date. */
 	private function is_valid_date( string $value ): bool {
 		$date = \DateTimeImmutable::createFromFormat( '!Y-m-d', $value, new \DateTimeZone( 'UTC' ) );
 		$errors = \DateTimeImmutable::getLastErrors();
