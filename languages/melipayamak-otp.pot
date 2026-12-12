@@ -1857,3 +1857,315 @@ msgstr ""
 msgid "Operational logs are temporarily unavailable."
 msgstr ""
 
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Actions"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "All categories"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "All events"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "All severities"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Apply filters"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication mode disabled"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication mode or input invalid"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication request blocked"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Authentication succeeded"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Batch"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Category"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Category / event"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Challenge unavailable"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Choose both dates and ensure the range is no longer than 31 days."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Clear all logs"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Clear all operational logs?"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Clearing…"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Component"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Confirm clear all"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Count"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Date and time"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Delivery"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Delivery metadata could not be saved"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Delivery outcome could not be determined"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Duplicate phone candidate"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Error"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Event"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "From date (UTC)"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Identity"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Identity claim conflict"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Identity conflict"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Info"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Invalid credentials"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Invalid request"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Invalid verification code"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Load more"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Loading operational logs…"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Loading…"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Log filters"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Log record details"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Migration"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No additional safe context"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No log records found"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No operational events have been recorded yet. Enable privacy-safe operational logs to record future events."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "No records match the selected filters. Adjust the filters and try again."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "OTP delivery failed"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Operational log history"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Operational logs are temporarily unavailable. Please try again."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Operational logs were cleared successfully."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Phone identity conflict"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Phone migration batch completed"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Phone migration conflict"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Provider receipt could not be saved"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Provider rejected the delivery request"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Rate limited"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Reason"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Record ID"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Registration succeeded"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Reset"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Retry"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Severity"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Showing"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Status"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Status code"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Summary"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "The log service is unavailable. Refresh this page and try again."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "The server returned an invalid log response."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "This permanently clears all records that exist when the operation begins. It does not change the logging preference or stop future events from being recorded."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "To date (UTC)"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Verification failed"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Verified identity"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Verified phone"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "View details"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Warning"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Your administrator session or security nonce has expired. Refresh this page and try again."
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "records"
+msgstr ""
