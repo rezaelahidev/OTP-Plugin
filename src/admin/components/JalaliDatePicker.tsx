@@ -2,8 +2,8 @@
  * Jalali calendar date picker used when the WordPress site locale is Persian.
  */
 
-import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import {
 	formatJalaliDate,
 	formatJalaliDay,
@@ -20,6 +20,11 @@ type JalaliDatePickerProps = {
 	onChange: ( value: string ) => void;
 };
 
+/**
+ * Renders an accessible Jalali calendar picker with Gregorian ISO values.
+ *
+ * @param props Date picker identity, label, value, and change callback.
+ */
 export function JalaliDatePicker( {
 	id,
 	label,
@@ -91,7 +96,10 @@ export function JalaliDatePicker( {
 						<button
 							type="button"
 							ref={ previousMonthRef }
-							aria-label={ __( 'Previous month', 'melipayamak-otp' ) }
+							aria-label={ __(
+								'Previous month',
+								'melipayamak-otp'
+							) }
 							onClick={ () =>
 								setViewDate(
 									shiftJalaliCalendarMonth( viewDate, -1 )
@@ -103,7 +111,10 @@ export function JalaliDatePicker( {
 						<strong>{ calendar.label }</strong>
 						<button
 							type="button"
-							aria-label={ __( 'Next month', 'melipayamak-otp' ) }
+							aria-label={ __(
+								'Next month',
+								'melipayamak-otp'
+							) }
 							onClick={ () =>
 								setViewDate(
 									shiftJalaliCalendarMonth( viewDate, 1 )
@@ -113,7 +124,10 @@ export function JalaliDatePicker( {
 							›
 						</button>
 					</div>
-					<div className="otp-app__jalali-calendar-weekdays" aria-hidden="true">
+					<div
+						className="otp-app__jalali-calendar-weekdays"
+						aria-hidden="true"
+					>
 						{ weekdays.map( ( weekday ) => (
 							<span key={ weekday }>{ weekday }</span>
 						) ) }
