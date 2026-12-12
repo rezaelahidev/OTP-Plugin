@@ -263,7 +263,8 @@ export function jalaliDateToIso( value: string ): string | null {
 	);
 
 	// Farvardin 1 always falls in late March in Gregorian year Jalali + 621.
-	// Search that narrow boundary window and require an exact calendar match.
+	// Find the year boundary, then apply the Jalali month's day offset.
+	let newYear: Date | null = null;
 	for ( let dayOffset = 18; dayOffset <= 26; dayOffset++ ) {
 		const candidate = new Date(
 			Date.UTC( target.year + 621, 2, dayOffset )
@@ -279,15 +280,43 @@ export function jalaliDateToIso( value: string ): string | null {
 
 		if (
 			actual.year === target.year &&
-			actual.month === target.month &&
-			actual.day === target.day
+			actual.month === 1 &&
+			actual.day === 1
 		) {
-			return candidate.toISOString().slice( 0, 10 );
+			newYear = candidate;
+			break;
 		}
 	}
 
-	return null;
-}
+	if ( ! newYear ) {
+		return null;
+	}
+
+	const monthOffset =
+		target.month <= 6
+			? ( target.month - 1 ) * 31
+			: 186 + ( target.month - 7 ) * 30;
+	const result = new Date(
+		newYear.getTime() +
+			( monthOffset + target.day - 1 ) * 86400000
+	);
+	const resultParts = formatter.formatToParts( result );
+	const actual = Object.fromEntries(
+		resultParts
+			.filter( ( part ) =>
+				[ 'year', 'month', 'day' ].includes( part.type )
+			)
+			.map( ( part ) => [ part.type, Number( part.value ) ] )
+	) as { year?: number; month?: number; day?: number };
+
+	if (
+		actual.year !== target.year ||
+		actual.month !== target.month ||
+		actual.day !== target.day
+	) {
+		return null;
+	}
+	return result.toISOString().slice( 0, 10 );
 
 export function isValidDateRange( filters: LogFilters ): boolean {
 	if ( ! filters.date_from && ! filters.date_to ) {
