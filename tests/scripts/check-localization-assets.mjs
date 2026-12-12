@@ -108,7 +108,17 @@ for ( const { source } of scriptCatalogs ) {
 		}
 		const canonical = po.get( key );
 		if ( canonical === undefined || canonical !== translations[0] ) {
-			fail( 'script translation differs from canonical PO entry "' + key + '" in ' + file );
+			fail(
+				'script translation differs from canonical PO entry "' +
+					key +
+					'" in ' +
+					file +
+					' (JSON: ' +
+					JSON.stringify( translations[0] ) +
+					', PO: ' +
+					JSON.stringify( canonical ) +
+					')'
+			);
 		}
 	}
 }
