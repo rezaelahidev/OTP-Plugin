@@ -130,7 +130,7 @@ test( 'applies every resolved presentation CSS value to the frontend form', asyn
 				backgroundColor: root.backgroundColor,
 				color: root.color,
 				marginInlineStart: Number.parseFloat( root.marginInlineStart ),
-				marginInlineEnd: root.marginInlineEnd,
+				marginInlineEnd: Number.parseFloat( root.marginInlineEnd ),
 				formGap: form ? getComputedStyle( form ).rowGap : '',
 				inputBorderColor: input ? getComputedStyle( input ).borderTopColor : '',
 				buttonColor: button ? getComputedStyle( button ).backgroundColor : '',
