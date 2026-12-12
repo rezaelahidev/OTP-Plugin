@@ -142,7 +142,7 @@ export function getSeverityLabel( severity: LogRecord[ 'severity' ] ): string {
 	return __( 'Error', 'melipayamak-otp' );
 }
 
-function getLogSummary( record: LogRecord ): string {
+export function getLogSummary( record: LogRecord ): string {
 	const parts: string[] = [];
 	if ( record.reason && REASON_LABELS[ record.reason ] ) {
 		parts.push( REASON_LABELS[ record.reason ] );
