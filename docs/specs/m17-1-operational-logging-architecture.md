@@ -39,6 +39,26 @@ The table is per site (including a site-specific prefix on multisite). It stores
 | `phone_migration.conflict` | `LegacyPhoneMetadataMigrator::finalize_batch()` | component, reason, count | migration | warning |
 | `phone_migration.batch_completed` | `LegacyPhoneMetadataMigrator::finalize_batch()` | component, status, count | migration | info |
 
+### Producer value inventory
+
+The source audit identifies these producer values (these are implementation inputs, not permission to accept arbitrary strings):
+
+| Event | Component values | Reason values | Status values | Numeric values |
+|---|---|---|---|---|
+| `authentication.request_blocked` | `otp` | `invalid_request`, `mode_disabled`, `rate_limited`, `challenge_unavailable` | — | — |
+| `authentication.delivery_failed` | `otp` | `delivery_indeterminate`, `delivery_rejected` | — | — |
+| `authentication.verification_failed` | `otp`, `password` | `invalid_request`, `challenge_unavailable`, `invalid_code`, `mode_or_input_invalid`, `rate_limited`, `invalid_credentials` | — | — |
+| `authentication.succeeded` | `authentication` | `verified_identity` | — | — |
+| `authentication.registration_succeeded` | `registration` | `verified_phone` | — | — |
+| `phone_identity.conflict` | `registration` | `identity_claim_conflict` | — | — |
+| `phone_migration.conflict` | `migration` | `duplicate_phone`, `identity_conflict` | — | `count` = duplicate + identity-conflict candidates |
+| `phone_migration.batch_completed` | `migration` | — | `finalizing`, `needs_review`, `completed` | `count` = migrated candidates |
+| `authentication.delivery_metadata_failed` (currently rejected) | `otp` | `receipt_persistence_failed` | — | — |
+
+The migrator may also transition through `scanning` and `ready` during its own scan workflow, but the currently observed `phone_migration.batch_completed` emission occurs after finalization and emits the finalization state. M17.2 must verify the live call sites again before freezing the enum map.
+
+The current `batch` context key is accepted by the logger but no producer was found supplying it. Keep it out of persisted records until a reviewed producer actually needs it; do not create data fields just because the generic sanitizer currently permits them.
+
 ### Audit findings to resolve in implementation
 
 1. `AuthenticationService` calls `authentication.delivery_metadata_failed` when provider-receipt persistence fails, but that event is absent from the logger's event allowlist. It is currently discarded. M17.2 should add it only as an explicitly reviewed, fixed event with the safe reason `receipt_persistence_failed`.
