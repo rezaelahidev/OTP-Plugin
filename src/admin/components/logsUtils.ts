@@ -229,7 +229,7 @@ export function jalaliDateToIso( value: string ): string | null {
 			String( digit.charCodeAt( 0 ) - 1632 )
 		)
 		.trim();
-	const match = normalized.match( /^(\\d{4})[\\/.-](\\d{1,2})[\\/.-](\\d{1,2})$/ );
+	const match = normalized.match( /^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})$/ );
 	if ( ! match ) {
 		return null;
 	}
