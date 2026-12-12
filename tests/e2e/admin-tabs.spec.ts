@@ -552,7 +552,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
-	await adminApp.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
+	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
 	expect(
 		await logsPanel.evaluate( ( element ) => getComputedStyle( element ).direction )
 	).toBe( 'rtl' );
