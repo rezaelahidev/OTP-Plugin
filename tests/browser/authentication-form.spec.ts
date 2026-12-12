@@ -528,7 +528,7 @@ test( 'announces authentication errors assertively without exposing account stat
 	const message = page.locator( '[data-auth-message]' );
 	await expect( message ).toHaveAttribute( 'role', 'alert' );
 	await expect( message ).toHaveAttribute( 'aria-live', 'assertive' );
-	await expect( message ).toContainText( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.' );
+	await expect( message ).toContainText( 'اعتبار این کد به پایان رسیده است.' );
 	await expect( message ).not.toContainText( 'account exists' );
 } );
 
