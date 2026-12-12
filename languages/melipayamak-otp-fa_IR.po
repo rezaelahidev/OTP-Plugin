@@ -1906,126 +1906,126 @@ msgid "اعتبار این کد به پایان رسیده است."
 msgstr "اعتبار این کد به پایان رسیده است."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 msgstr "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید."
 msgstr "پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
 msgstr "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 msgstr "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
 msgstr "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
 msgstr "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید."
 msgstr "برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد."
 msgstr "گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید."
 msgstr "ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید."
 msgstr "اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید."
 msgstr "یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید."
 msgstr "مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید."
 
 
-#: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php
 msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
 msgstr "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Logo alignment"
 msgstr "تراز لوگو"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Site name beside the logo"
 msgstr "نام سایت در کنار لوگو"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Leave empty to use the WordPress site title. A block or shortcode can override this text."
 msgstr "برای استفاده از عنوان سایت وردپرس خالی بگذارید. بلوک یا کد کوتاه می‌تواند این متن را بازنویسی کند."
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Site-name position"
 msgstr "موقعیت نام سایت"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Before logo"
 msgstr "قبل از لوگو"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "After logo"
 msgstr "بعد از لوگو"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Above logo"
 msgstr "بالای لوگو"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Below logo"
 msgstr "پایین لوگو"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Terms and conditions page"
 msgstr "صفحه قوانین و مقررات"
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Do not link to a page"
 msgstr "بدون پیوند به صفحه"
 
 
-#: blocks/authentication/index.js
+#: blocks/authentication/index.js:1
 msgid "Instance site name"
 msgstr "نام سایت برای این نمونه"
 
 
-#: blocks/authentication/index.js
+#: blocks/authentication/index.js:1
 msgid "Leave empty to inherit the site-wide name."
 msgstr "برای استفاده از نام پیش‌فرض سایت خالی بگذارید."
