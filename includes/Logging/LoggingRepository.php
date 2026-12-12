@@ -70,7 +70,7 @@ final class LoggingRepository {
 		if ( isset( $filters['date_to'] ) ) {
 			$where[] = 'created_at < %s';
 			$end_date = new \DateTimeImmutable( $filters['date_to'], new \DateTimeZone( 'UTC' ) );
-\t\t\t$args[] = $end_date->modify( '+1 day' )->format( 'Y-m-d H:i:s' );
+			$args[] = $end_date->modify( '+1 day' )->format( 'Y-m-d H:i:s' );
 		}
 		$limit = isset( $filters['page_size'] ) ? max( 1, min( 100, (int) $filters['page_size'] ) ) : 25;
 		$args[] = $limit + 1;
