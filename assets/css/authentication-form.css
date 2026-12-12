@@ -238,6 +238,18 @@
 	order: -1;
 }
 
+.mp-otp-auth__brand--align-left[data-site-name-position="above"] > *,
+.mp-otp-auth__brand--align-left[data-site-name-position="below"] > * {
+	margin-inline-start: 0;
+	margin-inline-end: auto;
+}
+
+.mp-otp-auth__brand--align-right[data-site-name-position="above"] > *,
+.mp-otp-auth__brand--align-right[data-site-name-position="below"] > * {
+	margin-inline-start: auto;
+	margin-inline-end: 0;
+}
+
 .mp-otp-auth__brand[data-site-name-position="after"] .mp-otp-auth__site-name,
 .mp-otp-auth__brand[data-site-name-position="below"] .mp-otp-auth__site-name {
 	order: 1;
