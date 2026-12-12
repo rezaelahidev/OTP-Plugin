@@ -448,39 +448,72 @@
 		}
 
 		async request( endpoint, payload ) {
-			const response = await fetch(
-				this.root.dataset.restBase + '/auth/' + endpoint,
-				{
-					method: 'POST',
-					credentials: 'same-origin',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify( payload ),
-				}
-			);
+			let response;
+			try {
+				response = await fetch(
+					this.root.dataset.restBase + '/auth/' + endpoint,
+					{
+						method: 'POST',
+						credentials: 'same-origin',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify( payload ),
+					}
+				);
+			} catch ( error ) {
+				throw new Error(
+					wp.i18n.__(
+						'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
+						'melipayamak-otp'
+					)
+				);
+			}
+
 			let result = {};
 			try {
 				result = await response.json();
 			} catch ( error ) {
 				throw new Error(
-					t(
-						'request_error',
-						wp.i18n.__(
-							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
-							'melipayamak-otp'
-						)
+					wp.i18n.__(
+						'پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید.',
+						'melipayamak-otp'
 					)
 				);
 			}
 			if ( ! response.ok ) {
-				const failure = new Error(
-					t(
-						'request_error',
-						wp.i18n.__(
-							'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
-							'melipayamak-otp'
-						)
-					)
-				);
+				const messages = {
+					otp_rate_limited: wp.i18n.__(
+						'درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید.',
+						'melipayamak-otp'
+					),
+					otp_challenge_unavailable: wp.i18n.__(
+						'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.',
+						'melipayamak-otp'
+					),
+					otp_delivery_unavailable: wp.i18n.__(
+						'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.',
+						'melipayamak-otp'
+					),
+				};
+				let message = messages[ result.code ] || '';
+				if ( ! message && response.status === 429 ) {
+					message = messages.otp_rate_limited;
+				} else if ( ! message && response.status >= 500 ) {
+					message = wp.i18n.__(
+						'سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.',
+						'melipayamak-otp'
+					);
+				} else if ( ! message && result.data && result.data.field ) {
+					message = wp.i18n.__(
+						'اطلاعات واردشده معتبر نیست. لطفاً فیلد مشخص‌شده را بررسی کنید.',
+						'melipayamak-otp'
+					);
+				} else if ( ! message ) {
+					message = wp.i18n.__(
+						'اطلاعات تأییدشده نیست یا درخواست معتبر نیست. لطفاً اطلاعات را بررسی و دوباره تلاش کنید.',
+						'melipayamak-otp'
+					);
+				}
+				const failure = new Error( message );
 				failure.field =
 					result.data && result.data.field ? result.data.field : '';
 				throw failure;
