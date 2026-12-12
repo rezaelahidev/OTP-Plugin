@@ -200,12 +200,12 @@ export function formatLogDate(
 	}
 
 	try {
-		return new Intl.DateTimeFormat( undefined, {
+		return new Intl.DateTimeFormat( dateLocale, {
 			...formatOptions,
 			timeZone: timezone || 'UTC',
 		} ).format( date );
 	} catch {
-		return new Intl.DateTimeFormat( undefined, {
+		return new Intl.DateTimeFormat( dateLocale, {
 			...formatOptions,
 			timeZone: 'UTC',
 		} ).format( date );
