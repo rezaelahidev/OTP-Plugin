@@ -37,7 +37,7 @@ function renderForm(
 		purpose +
 		'" ' +
 		( purpose === 'registration' ? 'hidden' : '' ) +
-		'><form method="post" data-otp-auth-form data-purpose="' +
+		'><form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="' +
 		purpose +
 		'" data-mode="' +
 		mode +
@@ -46,7 +46,7 @@ function renderForm(
 		purpose +
 		'">شماره تلفن همراه</label><input id="otp-phone-' +
 		purpose +
-		'" name="phone" placeholder=" " required></div>' +
+		'" name="phone" type="tel" placeholder=" " required></div>' +
 		'<input type="hidden" name="challenge_id" value="">' +
 		password +
 		registrationFields +
