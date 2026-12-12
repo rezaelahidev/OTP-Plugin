@@ -93,7 +93,17 @@ const REASON_LABELS: Record<string, string> = {
 	receipt_persistence_failed: __( 'Provider receipt could not be saved', 'melipayamak-otp' ),
 };
 
-export function getLogSummary( record: LogRecord ): string {
+export function getSeverityLabel( severity: LogRecord['severity'] ): string {
+	if ( severity === 'info' ) {
+		return __( 'Info', 'melipayamak-otp' );
+	}
+	if ( severity === 'warning' ) {
+		return __( 'Warning', 'melipayamak-otp' );
+	}
+	return __( 'Error', 'melipayamak-otp' );
+}
+
+function getLogSummary( record: LogRecord ): string {
 	const parts: string[] = [];
 	if ( record.reason && REASON_LABELS[ record.reason ] ) {
 		parts.push( REASON_LABELS[ record.reason ] );
@@ -429,7 +439,7 @@ export function LogsPanel() {
 									<tr key={ record.id }>
 										<td data-label={ __( 'Date and time', 'melipayamak-otp' ) }>{ formatLogDate( record.created_at ) }</td>
 										<td data-label={ __( 'Severity', 'melipayamak-otp' ) }>
-											<span className={ `otp-app__log-severity otp-app__log-severity--${ record.severity }` }>{ record.severity === 'info' ? __( 'Info', 'melipayamak-otp' ) : record.severity === 'warning' ? __( 'Warning', 'melipayamak-otp' ) : __( 'Error', 'melipayamak-otp' ) }</span>
+											<span className={ `otp-app__log-severity otp-app__log-severity--${ record.severity }` }>{ getSeverityLabel( record.severity ) }</span>
 										</td>
 										<td data-label={ __( 'Category / event', 'melipayamak-otp' ) }>
 											<strong>{ CATEGORY_LABELS[ record.category ] || record.category }</strong>
@@ -462,7 +472,7 @@ export function LogsPanel() {
 					<dl className="otp-app__logs-details">
 						<dt>{ __( 'Record ID', 'melipayamak-otp' ) }</dt><dd>{ String( selectedRecord.id ) }</dd>
 						<dt>{ __( 'Date and time', 'melipayamak-otp' ) }</dt><dd>{ formatLogDate( selectedRecord.created_at ) }</dd>
-						<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt><dd>{ selectedRecord.severity }</dd>
+						<dt>{ __( 'Severity', 'melipayamak-otp' ) }</dt><dd>{ getSeverityLabel( selectedRecord.severity ) }</dd>
 						<dt>{ __( 'Category', 'melipayamak-otp' ) }</dt><dd>{ CATEGORY_LABELS[ selectedRecord.category ] || selectedRecord.category }</dd>
 						<dt>{ __( 'Event', 'melipayamak-otp' ) }</dt><dd>{ EVENT_LABELS[ selectedRecord.event ] || selectedRecord.event }</dd>
 						{ selectedRecord.component && <><dt>{ __( 'Component', 'melipayamak-otp' ) }</dt><dd>{ COMPONENT_LABELS[ selectedRecord.component ] || selectedRecord.component }</dd></> }
