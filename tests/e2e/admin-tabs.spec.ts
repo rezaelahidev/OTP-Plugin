@@ -614,6 +614,13 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await calendarSelectors.nth( 1 ).selectOption( '1404' );
 	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );
 	await expect( calendarSelectors.nth( 1 ) ).toHaveValue( '1404' );
+	await expect(
+		calendarSelectors.nth( 1 ).locator( 'option:checked' )
+	).toHaveText( '۱۴۰۴' );
+	await expect( calendarSelectors.nth( 1 ).locator( 'option:checked' ) ).not.toContainText( /[,٬]/ );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'border-radius', '9px' );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'appearance', 'none' );
+	await expect( calendarSelectors.nth( 1 ) ).toHaveCSS( 'border-radius', '9px' );
 	const fromDay = fromCalendar
 		.locator( '.otp-app__jalali-calendar-day' )
 		.first();
