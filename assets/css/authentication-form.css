@@ -1045,7 +1045,3 @@
 	border: 1px solid var(--mp-otp-border, #d7dce2) !important;
 }
 
-/* Keep theme input borders from masking instance colors. */
-.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
-	border-color: var(--mp-otp-border, #d7dce2) !important;
-}
