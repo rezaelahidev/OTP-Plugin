@@ -659,12 +659,30 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	page,
 } ) => {
 	await overrideWordPressSiteLocale( page, 'en-US' );
+	const requests: URL[] = [];
+	await page.route(
+		'**/wp-json/melipayamak-otp/v1/logs**',
+		async ( route ) => {
+			requests.push( new URL( route.request().url() ) );
+			await route.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					items: [],
+					has_more: false,
+					next_cursor: null,
+				} ),
+			} );
+		}
+	);
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
 
 	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
-	await expect( logsPanel.locator( 'input[type="date"]' ).first() ).toHaveAttribute( 'lang', 'en-US' );
+	await expect(
+		logsPanel.locator( 'input[type="date"]' ).first()
+	).toHaveAttribute( 'lang', 'en-US' );
 	await expect(
 		logsPanel.locator( '.otp-app__jalali-date-picker' )
 	).toHaveCount( 0 );
@@ -674,6 +692,21 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	await expect(
 		logsPanel.getByLabel( 'To date (Gregorian)' )
 	).toBeVisible();
+
+	await logsPanel
+		.getByLabel( 'From date (Gregorian)' )
+		.fill( '2026-12-01' );
+	await logsPanel
+		.getByLabel( 'To date (Gregorian)' )
+		.fill( '2026-12-12' );
+	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
+	expect( requests.at( -1 )?.searchParams.get( 'date_from' ) ).toBe(
+		'2026-12-01'
+	);
+	expect( requests.at( -1 )?.searchParams.get( 'date_to' ) ).toBe(
+		'2026-12-12'
+	);
 } );
 
 test( 'Logs tab reads and clears a persisted record through real WordPress REST', async ( {
