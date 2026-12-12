@@ -746,6 +746,10 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 16, $public['styles']['spacing'] );
 		$this->assertSame( 16, $public['styles']['font_size'] );
 		$this->assertSame( 'center', $public['styles']['alignment'] );
+		$this->assertSame( 'center', $public['styles']['logo_alignment'] );
+		$this->assertSame( '', $public['styles']['site_name'] );
+		$this->assertSame( 'after', $public['styles']['site_name_position'] );
+		$this->assertSame( 0, $public['styles']['terms_page_id'] );
 		$this->assertSame( 'basic', $public['login_register']['template_id'] );
 	}
 
