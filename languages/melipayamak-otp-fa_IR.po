@@ -497,9 +497,6 @@ msgstr "سرویس‌دهنده پیامک نتوانست پیام تأیید ر
 msgid "Composer dependencies are missing. Run composer install in the plugin directory."
 msgstr "وابستگی‌های Composer نصب نشده‌اند. دستور composer install را در پوشه افزونه اجرا کنید."
 
-#: assets/js/authentication-form.js:194
-msgid "ثانیه"
-msgstr "ثانیه"
 
 
 #: blocks/authentication/index.js:29
@@ -1835,3 +1832,7 @@ msgstr "ورود و ثبت‌نام ملی پیامک"
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
+
+#: includes/Frontend/AuthenticationFormRenderer.php
+msgid "Seconds"
+msgstr "ثانیه"
