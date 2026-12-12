@@ -6,7 +6,7 @@ import { dateI18n } from '@wordpress/date';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
 
-type LogRecord = {
+export type LogRecord = {
 	id: number;
 	created_at: string;
 	severity: 'info' | 'warning' | 'error';
@@ -26,7 +26,7 @@ type LogsResponse = {
 	next_cursor: number | null;
 };
 
-type LogFilters = {
+export type LogFilters = {
 	severity: string;
 	category: string;
 	event: string;
@@ -79,7 +79,7 @@ const REASON_LABELS: Record<string, string> = {
 	receipt_persistence_failed: __( 'Provider receipt could not be saved', 'melipayamak-otp' ),
 };
 
-function getLogSummary( record: LogRecord ): string {
+export function getLogSummary( record: LogRecord ): string {
 	const parts: string[] = [];
 	if ( record.reason && REASON_LABELS[ record.reason ] ) {
 		parts.push( REASON_LABELS[ record.reason ] );
@@ -100,12 +100,12 @@ function getLogSummary( record: LogRecord ): string {
 	return parts.length ? parts.join( ' · ' ) : __( 'No additional safe context', 'melipayamak-otp' );
 }
 
-function formatLogDate( value: string ): string {
+export function formatLogDate( value: string ): string {
 	const utcValue = value.replace( ' ', 'T' ) + 'Z';
 	return dateI18n( 'Y-m-d H:i:s', utcValue );
 }
 
-function isValidDateRange( filters: LogFilters ): boolean {
+export function isValidDateRange( filters: LogFilters ): boolean {
 	if ( ! filters.date_from && ! filters.date_to ) {
 		return true;
 	}
@@ -117,7 +117,7 @@ function isValidDateRange( filters: LogFilters ): boolean {
 	return Number.isFinite( from ) && Number.isFinite( to ) && from <= to && ( to - from ) / 86400000 <= 31;
 }
 
-function buildLogsUrl(
+export function buildLogsUrl(
 	baseUrl: string,
 	filters: LogFilters,
 	cursor: number | null
