@@ -53,16 +53,18 @@ const baseUrl =
 	`http://localhost:${ process.env.WP_ENV_PORT ?? '8888' }`;
 
 async function getPublishedPageId( slug ) {
-	const url = new URL( baseUrl );
-	url.searchParams.set( 'rest_route', '/wp/v2/pages' );
+	const url = new URL( '/wp-json/wp/v2/pages', baseUrl );
 	url.searchParams.set( 'slug', slug );
 
 	const response = await fetch( url );
+	const responseBody = await response.text();
 	if ( ! response.ok ) {
-		throw new Error( `Could not look up the E2E fixture page (${ response.status }).` );
+		throw new Error(
+			`Could not look up the E2E fixture page (${ response.status }): ${ responseBody.slice( 0, 1000 ) }`
+		);
 	}
 
-	const pages = await response.json();
+	const pages = JSON.parse( responseBody );
 	const page = pages.find( ( item ) => item.slug === slug );
 	return page ? String( page.id ) : '';
 }
