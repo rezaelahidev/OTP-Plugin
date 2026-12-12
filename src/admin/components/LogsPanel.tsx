@@ -570,6 +570,7 @@ export function LogsPanel() {
 						id="otp-logs-filter-date-from"
 						label={ __( 'From date (Jalali)', 'melipayamak-otp' ) }
 						value={ dateInputs.date_from }
+						fallbackValue={ dateInputs.date_to }
 						onChange={ ( value ) =>
 							setDateInputs( ( current ) => ( {
 								...current,
@@ -602,6 +603,7 @@ export function LogsPanel() {
 						id="otp-logs-filter-date-to"
 						label={ __( 'To date (Jalali)', 'melipayamak-otp' ) }
 						value={ dateInputs.date_to }
+						fallbackValue={ dateInputs.date_from }
 						onChange={ ( value ) =>
 							setDateInputs( ( current ) => ( {
 								...current,

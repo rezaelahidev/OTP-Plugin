@@ -19,6 +19,7 @@ type JalaliDatePickerProps = {
 	id: string;
 	label: string;
 	value: string;
+	fallbackValue?: string;
 	onChange: ( value: string ) => void;
 };
 
@@ -41,6 +42,7 @@ export function JalaliDatePicker( {
 	id,
 	label,
 	value,
+	fallbackValue = '',
 	onChange,
 }: JalaliDatePickerProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
@@ -111,7 +113,7 @@ export function JalaliDatePicker( {
 
 	function toggleCalendar() {
 		if ( ! isOpen ) {
-			setViewDate( value || getLocalTodayIso() );
+			setViewDate( value || fallbackValue || getLocalTodayIso() );
 		}
 		setIsOpen( ( current ) => ! current );
 	}
