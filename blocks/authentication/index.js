@@ -105,6 +105,16 @@
 
 	function AuthenticationBlockEdit( props ) {
 		const attributes = props.attributes;
+		const pages = wp.data && wp.data.useSelect
+			? wp.data.useSelect(
+					( select ) => select( 'core' ).getEntityRecords( 'postType', 'page', { per_page: 100, status: 'publish' } ),
+					[]
+				)
+			: [];
+		const pageOptions = [
+			{ label: __( 'Use site default', 'melipayamak-otp' ), value: 0 },
+			...( pages || [] ).map( ( page ) => ( { label: page.title.rendered, value: page.id } ) ),
+		];
 		const blockProps = wp.blockEditor.useBlockProps( {
 			className: 'otp-auth-block',
 		} );
@@ -221,7 +231,42 @@
 							},
 							__( 'Use site logo', 'melipayamak-otp' )
 					  )
-					: null
+					: null,
+				el( SelectControl, {
+					label: __( 'Logo alignment', 'melipayamak-otp' ),
+					value: attributes.logo_alignment || '',
+					options: [
+						{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
+						{ label: __( 'Left', 'melipayamak-otp' ), value: 'left' },
+						{ label: __( 'Center', 'melipayamak-otp' ), value: 'center' },
+						{ label: __( 'Right', 'melipayamak-otp' ), value: 'right' },
+					],
+					onChange: ( value ) => set( 'logo_alignment', value ),
+				} ),
+				el( TextControl, {
+					label: __( 'Instance site name', 'melipayamak-otp' ),
+					help: __( 'Leave empty to inherit the site-wide name.', 'melipayamak-otp' ),
+					value: attributes.site_name || '',
+					onChange: ( value ) => set( 'site_name', value ),
+				} ),
+				el( SelectControl, {
+					label: __( 'Site-name position', 'melipayamak-otp' ),
+					value: attributes.site_name_position || '',
+					options: [
+						{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
+						{ label: __( 'Before logo', 'melipayamak-otp' ), value: 'before' },
+						{ label: __( 'After logo', 'melipayamak-otp' ), value: 'after' },
+						{ label: __( 'Above logo', 'melipayamak-otp' ), value: 'above' },
+						{ label: __( 'Below logo', 'melipayamak-otp' ), value: 'below' },
+					],
+					onChange: ( value ) => set( 'site_name_position', value ),
+				} ),
+				el( SelectControl, {
+					label: __( 'Terms and conditions page', 'melipayamak-otp' ),
+					value: attributes.terms_page_id || 0,
+					options: pageOptions,
+					onChange: ( value ) => set( 'terms_page_id', Number( value ) || 0 ),
+				} )
 			),
 			el(
 				PanelBody,
