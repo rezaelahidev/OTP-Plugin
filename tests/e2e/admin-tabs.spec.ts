@@ -550,8 +550,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
-	await expect( logsPanel.getByText( 'OTP delivery failed' ) ).toBeVisible();
-	await expect( logsPanel.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'OTP delivery failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
 	await expect( logsPanel.locator( 'input[type="search"]' ) ).toHaveCount( 0 );
 	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
@@ -571,7 +571,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( details ).toHaveCount( 0 );
 
 	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
-	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
 	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBe( '100' );
 
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
@@ -593,7 +593,7 @@ test( 'Logs tab reads and clears a persisted record through real WordPress REST'
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
 
 	await expect( logsPanel.getByText( 'Verification failed' ) ).toBeVisible();
-	await expect( logsPanel.getByText( 'Invalid verification code' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Invalid verification code' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
 
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
