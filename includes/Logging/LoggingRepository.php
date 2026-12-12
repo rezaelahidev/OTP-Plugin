@@ -59,7 +59,8 @@ final class LoggingRepository {
 		}
 		foreach ( array( 'severity', 'category', 'event' ) as $field ) {
 			if ( isset( $filters[ $field ] ) && '' !== $filters[ $field ] ) {
-				$where[] = $field . ' = %s';
+				$column = 'event' === $field ? '`event`' : $field;
+				$where[] = $column . ' = %s';
 				$args[] = $filters[ $field ];
 			}
 		}
@@ -74,7 +75,7 @@ final class LoggingRepository {
 		}
 		$limit = isset( $filters['page_size'] ) ? max( 1, min( 100, (int) $filters['page_size'] ) ) : 25;
 		$args[] = $limit + 1;
-		$sql = 'SELECT id, created_at, severity, category, event, component, reason, status_code, status_label, count, batch FROM ' .
+		$sql = 'SELECT id, created_at, severity, category, `event`, component, reason, status_code, status_label, count, batch FROM ' .
 			$this->get_table_name() . ' WHERE ' . implode( ' AND ', $where ) . ' ORDER BY id DESC LIMIT %d';
 		$query = $this->database->prepare( $sql, $args );
 		$rows = $this->database->get_results( $query, ARRAY_A );
