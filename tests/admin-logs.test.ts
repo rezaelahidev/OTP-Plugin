@@ -66,18 +66,18 @@ describe( 'operational logs viewer helpers', () => {
 	it(
 		'builds selectable Jalali calendar months and navigates across year boundaries',
 		() => {
-		const farvardin = getJalaliCalendarMonth( '2026-03-21' );
-		expect( farvardin.dates[ 0 ] ).toBe( '2026-03-21' );
-		expect( farvardin.dates[ 30 ] ).toBe( '2026-04-20' );
-		expect( farvardin.dates[ 31 ] ).toBeNull();
-		expect( formatJalaliDate( '2026-03-21' ) ).toContain( '۱۴۰۵' );
-		expect( getJalaliWeekdayLabels() ).toHaveLength( 7 );
-		expect(
-			shiftJalaliCalendarMonth( '2026-03-21', 1 )
-		).toBe( '2026-04-21' );
-		expect(
-			shiftJalaliCalendarMonth( '2026-03-21', -1 )
-		).toBe( '2026-02-20' );
+			const farvardin = getJalaliCalendarMonth( '2026-03-21' );
+			expect( farvardin.dates[ 0 ] ).toBe( '2026-03-21' );
+			expect( farvardin.dates[ 30 ] ).toBe( '2026-04-20' );
+			expect( farvardin.dates[ 31 ] ).toBeNull();
+			expect( formatJalaliDate( '2026-03-21' ) ).toContain( '۱۴۰۵' );
+			expect( getJalaliWeekdayLabels() ).toHaveLength( 7 );
+			expect(
+				shiftJalaliCalendarMonth( '2026-03-21', 1 )
+			).toBe( '2026-04-21' );
+			expect(
+				shiftJalaliCalendarMonth( '2026-03-21', -1 )
+			).toBe( '2026-02-20' );
 		}
 	);
 
