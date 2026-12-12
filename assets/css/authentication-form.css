@@ -1039,7 +1039,7 @@
 	transform: none !important;
 }
 
-/* Explicitly preserve per-instance field border colors against theme input styles. */
+/* Preserve custom borders over theme styles. */
 .mp-otp-auth.mp-otp-auth.mp-otp-auth .mp-otp-auth__field > input:not([type="checkbox"]),
 .mp-otp-auth.mp-otp-auth.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
 	border: 1px solid var(--mp-otp-border, #d7dce2) !important;
