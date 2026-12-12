@@ -150,6 +150,7 @@ test( 'floats labels on focus or value for text fields but not OTP digits', asyn
 		expect( phoneLabelBeforeFocus.y ).toBeGreaterThan( phoneInputBox.y );
 
 		await phoneInput.focus();
+		await expect( phoneLabel ).toHaveCSS( 'top', '-6.4px' );
 		const focusedPhoneLabel = await phoneLabel.boundingBox();
 		if ( ! focusedPhoneLabel ) {
 			throw new Error( 'Focused phone label geometry could not be measured.' );
