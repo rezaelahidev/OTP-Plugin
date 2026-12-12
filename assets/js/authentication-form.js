@@ -516,7 +516,10 @@
 						'registration_field_invalid',
 						''
 					),
-					authentication_failed: t( 'authentication_failed', requestError ),
+					authentication_failed: t(
+						'authentication_failed',
+						requestError
+					),
 				};
 				let message = messages[ result.code ] || '';
 				if ( ! message && response.status === 410 ) {
