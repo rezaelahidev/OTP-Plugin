@@ -493,6 +493,34 @@
 						'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.',
 						'melipayamak-otp'
 					),
+					registration_password_required: wp.i18n.__(
+						'برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید.',
+						'melipayamak-otp'
+					),
+					registration_password_invalid: wp.i18n.__(
+						'گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد.',
+						'melipayamak-otp'
+					),
+					registration_role_unavailable: wp.i18n.__(
+						'ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید.',
+						'melipayamak-otp'
+					),
+					registration_fields_invalid: wp.i18n.__(
+						'اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید.',
+						'melipayamak-otp'
+					),
+					registration_field_unknown: wp.i18n.__(
+						'یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید.',
+						'melipayamak-otp'
+					),
+					registration_field_invalid: wp.i18n.__(
+						'مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید.',
+						'melipayamak-otp'
+					),
+					authentication_failed: wp.i18n.__(
+						'شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید.',
+						'melipayamak-otp'
+					),
 				};
 				let message = messages[ result.code ] || '';
 				if ( ! message && response.status === 429 ) {
