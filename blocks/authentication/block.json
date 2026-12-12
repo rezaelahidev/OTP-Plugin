@@ -94,6 +94,35 @@
         "show",
         "hide"
       ]
+    },
+    "logo_alignment": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "site_name": {
+      "type": "string",
+      "default": ""
+    },
+    "site_name_position": {
+      "type": "string",
+      "default": "",
+      "enum": [
+        "",
+        "before",
+        "after",
+        "above",
+        "below"
+      ]
+    },
+    "terms_page_id": {
+      "type": "number",
+      "default": 0
     }
   },
   "supports": {
