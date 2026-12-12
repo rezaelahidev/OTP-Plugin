@@ -2169,3 +2169,27 @@ msgstr ""
 #: src/admin/components/LogsPanel.tsx
 msgid "records"
 msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Completed"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Finalizing"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Needs review"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "OTP"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Password"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Registration"
+msgstr ""
