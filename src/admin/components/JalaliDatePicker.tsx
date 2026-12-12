@@ -164,7 +164,7 @@ export function JalaliDatePicker( {
 								>
 									{ navigation.years.map( ( year ) => (
 										<option key={ year } value={ year }>
-											{ new Intl.NumberFormat( 'fa-IR' ).format(
+											{ new Intl.NumberFormat( 'fa-IR', { useGrouping: false } ).format(
 												year
 											) }
 										</option>
