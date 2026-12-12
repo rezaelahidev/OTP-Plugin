@@ -233,7 +233,7 @@ final class AuthenticationFormRenderer {
 		$site_name = isset( $styles['site_name'] )
 			&& is_string( $styles['site_name'] )
 			&& '' !== trim( $styles['site_name'] )
-				? $styles['site_name']
+				? wp_html_excerpt( sanitize_text_field( $styles['site_name'] ), 100, '' )
 				: ( function_exists( 'get_bloginfo' ) ? (string) get_bloginfo( 'name' ) : '' );
 		if (
 			isset( $attributes['site_name'] )
