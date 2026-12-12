@@ -89,3 +89,9 @@ For each task, add a short PR comment with:
 
 - Never hand-build GNU MO descriptor offsets without checking the format: the original and translation descriptor tables are each `8 * entry_count` bytes, so the first string-data offset is `28 + 16 * entry_count` for the standard 7-word header. An offset based on `32 * entry_count` points beyond the actual data layout and makes `msgunfmt` report non-NUL-terminated strings.
 - After any catalog merge, run the complete CI localization chain: `msgfmt --check --check-format`, `msgunfmt`, `msgcmp` between MO/PO, script JSON generation, and asset consistency checks. Do not treat a binary blob upload as proof that the MO is valid.
+
+### Descending specificity in authentication CSS
+
+- A later broad selector such as `.mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"])` must not follow a more-specific version of the same selector. Stylelint's `no-descending-specificity` flags this even when the later declaration only sets `border-color`.
+- Before adding a theme override, check whether an existing scoped high-specificity declaration already sets the same property/value from the instance variable. Remove a redundant lower-specificity override rather than duplicating the cascade.
+- Keep one intentional, scoped border rule using `--mp-otp-border` and verify the actual computed browser border in CI.
