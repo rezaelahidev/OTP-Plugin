@@ -169,7 +169,9 @@ test( 'floats labels on focus or value for text fields but not OTP digits', asyn
 		}
 		expect( customLabelBox.y ).toBeLessThan( customInputBox.y );
 
-		const otpLabel = page.locator( '[data-otp-step] > label' );
+		const otpLabel = page.locator(
+			'[data-auth-panel="registration"] [data-otp-step] > label'
+		);
 		await expect( otpLabel ).not.toHaveCSS( 'position', 'absolute' );
 	}
 } );
