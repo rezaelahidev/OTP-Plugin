@@ -16,6 +16,7 @@ msgstr ""
 #: otp-plugin.php:3
 #: includes/Admin/AdminPage.php:46
 #: includes/Admin/AdminPage.php:47
+#: build/index.js:1
 msgid "MeliPayamak OTP"
 msgstr "ملی پیامک OTP"
 

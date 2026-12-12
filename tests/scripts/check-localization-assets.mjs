@@ -104,7 +104,14 @@ for ( const { source } of scriptCatalogs ) {
 			translations.length === 0 ||
 			translations.some( ( translation ) => typeof translation !== 'string' || translation.trim() === '' )
 		) {
-			fail( 'empty or malformed translation for "' + key + '" in ' + file );
+			fail(
+			'empty or malformed translation for "' +
+				key +
+				'" in ' +
+				file +
+				': ' +
+				JSON.stringify( translations )
+		);
 		}
 		const canonical = po.get( key );
 		if ( canonical === undefined || canonical !== translations[0] ) {
