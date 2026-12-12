@@ -165,6 +165,10 @@ export interface OtpSettings {
 		spacing: number;
 		font_size: number;
 		alignment: 'left' | 'center' | 'right';
+		logo_alignment: 'left' | 'center' | 'right';
+		site_name: string;
+		site_name_position: 'before' | 'after' | 'above' | 'below';
+		terms_page_id: number;
 		/** @deprecated Retained for existing saved settings; it has no frontend effect. */
 		variation: 'standard' | 'compact' | 'minimal';
 	};
@@ -258,6 +262,10 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		spacing: 16,
 		font_size: 16,
 		alignment: 'center',
+		logo_alignment: 'center',
+		site_name: '',
+		site_name_position: 'after',
+		terms_page_id: 0,
 		variation: 'standard',
 	},
 	woocommerce: {
