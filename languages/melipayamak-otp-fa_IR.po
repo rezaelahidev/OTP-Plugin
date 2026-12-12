@@ -1670,6 +1670,7 @@ msgstr "پیکربندی فقط ذخیره می‌شود. ارسال رمز یک
 msgid "Cancel"
 msgstr "لغو"
 
+#: build/index.js:1
 msgid "Reset this tab"
 msgstr "بازنشانی این زبانه"
 
