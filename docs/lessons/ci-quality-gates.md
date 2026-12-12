@@ -46,6 +46,13 @@ This document records recurring failure patterns and the checks required before 
 - Stylelint also enforces `@stylistic/max-empty-lines`. When editing a long stylesheet, keep no more than two completely blank lines between rules/comments; remove accidental runs of three or more blank lines rather than relying on selector lint alone.
 - If a Persian msgid is shared by PHP and a frontend JavaScript file, retain both source references in the same PO entry. In particular, `ارسال کد` is used by `includes/Frontend/AuthenticationFormRenderer.php` and `assets/js/authentication-form.js`; omitting the JavaScript reference causes the frontend Jed catalog to lose the translation during CI regeneration.
 
+
+- Browser authentication fixtures must mirror the production renderer's structural hooks, not only its visible text. Keep `mp-otp-auth__form` on the form and `type="tel"` on the phone input; otherwise scoped phone-input styles are not exercised and browser checks report misleading alignment failures.
+- When a browser test asserts physical alignment in an RTL document, assert the physical margin side (for example, a physically right-aligned root has an automatic left margin, which is `margin-inline-end` in RTL). Do not assume logical start/end maps to the same physical side in LTR and RTL.
+- Floating-label focus styles should include an explicit `:focus-within` state in the final high-specificity override, alongside `:has()` value states, so focus behavior remains stable across supported markup and browser engines.
+- The localization source-reference audit validates generated Jed catalogs against extracted POT references. Every UI string emitted from `build/index.js`, including `Reset this tab`, must carry a `#: build/index.js:1` reference in the canonical PO entry before `wp i18n make-json` runs.
+- For frontend error handling, never let a missing localized map entry produce an empty message. Provide a safe translated fallback at the point of use; map known HTTP statuses such as 410 (expired challenge) to an actionable message, and test the user-visible message rather than exposing raw server text.
+
 ## Completion record
 
 For each task, add a short PR comment with:
