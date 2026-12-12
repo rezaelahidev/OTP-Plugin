@@ -29,7 +29,7 @@ type JalaliDatePickerProps = {
  * @param {string}                  props.id        - Unique date-picker input ID.
  * @param {string}                  props.label     - Accessible field label.
  * @param {string}                  props.value     - Selected Gregorian ISO date.
- * @param {(value: string) => void} props.onChange - Called with the selected Gregorian ISO date.
+ * @param {(value: string) => void} props.onChange  - Called with the selected Gregorian ISO date.
  */
 export function JalaliDatePicker( {
 	id,
