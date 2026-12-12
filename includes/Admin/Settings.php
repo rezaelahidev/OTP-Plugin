@@ -750,7 +750,7 @@ final class Settings {
 		if ( is_wp_error( $styles['site_name'] ) ) {
 			return $styles['site_name'];
 		}
-		$error = $this->validate_page_id( $styles['terms_page_id'] );
+		$error = $this->validate_page_id( $styles['terms_page_id'], 'styles.terms_page_id' );
 		if ( is_wp_error( $error ) ) {
 			return $error;
 		}
@@ -1494,13 +1494,13 @@ final class Settings {
 	 * @param mixed $page_id Submitted page ID.
 	 * @return true|WP_Error Whether the destination is valid.
 	 */
-	private function validate_page_id( $page_id ) {
+	private function validate_page_id( $page_id, string $field = 'advanced.redirect_page_id' ) {
 		if ( ! is_int( $page_id ) || $page_id < 0 ) {
-			return $this->invalid_setting( 'advanced.redirect_page_id', __( 'Choose a local page destination.', 'melipayamak-otp' ) );
+			return $this->invalid_setting( $field, __( 'Choose a local page destination.', 'melipayamak-otp' ) );
 		}
 
-		if ( 0 !== $page_id && 'page' !== get_post_type( $page_id ) ) {
-			return $this->invalid_setting( 'advanced.redirect_page_id', __( 'Choose an existing local WordPress page.', 'melipayamak-otp' ) );
+		if ( 0 !== $page_id && ( 'page' !== get_post_type( $page_id ) || 'publish' !== get_post_status( $page_id ) ) ) {
+			return $this->invalid_setting( $field, __( 'Choose an existing published WordPress page.', 'melipayamak-otp' ) );
 		}
 
 		return true;
