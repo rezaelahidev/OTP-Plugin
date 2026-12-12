@@ -113,6 +113,27 @@ final class PrivacySafeLoggerTest extends TestCase {
 		);
 	}
 
+	public function test_database_insert_failure_does_not_interrupt_event_emission(): void {
+		$settings = Settings::defaults();
+		$settings['logs']['error_reports_enabled'] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$database = new class() {
+			public $prefix = 'wp_';
+			public function insert( $table, $data, $formats ) {
+				return false;
+			}
+		};
+		$logger = new PrivacySafeLogger( new LoggingRepository( $database ) );
+
+		$logger->log(
+			'authentication.delivery_failed',
+			array( 'component' => 'otp', 'reason' => 'delivery_rejected' )
+		);
+
+		$this->assertCount( 1, $GLOBALS['otp_test_fired_actions'] );
+		$this->assertSame( 'authentication.delivery_failed', $GLOBALS['otp_test_fired_actions'][0][1][0] );
+	}
+
 	public function test_unknown_event_names_are_discarded(): void {
 		$settings = Settings::defaults();
 		$settings['logs']['error_reports_enabled'] = true;
