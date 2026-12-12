@@ -139,20 +139,20 @@ final class Plugin {
 	 */
 	private $privacy_safe_logger;
 
-\t/** Operational log schema lifecycle.
-\t * @var LoggingSchema
-\t */
-\tprivate $logging_schema;
+	/** Operational log schema lifecycle.
+	 * @var LoggingSchema
+	 */
+	private $logging_schema;
 
-\t/** Structured operational log repository.
-\t * @var LoggingRepository
-\t */
-\tprivate $logging_repository;
+	/** Structured operational log repository.
+	 * @var LoggingRepository
+	 */
+	private $logging_repository;
 
-\t/** Administrator-only log REST controller.
-\t * @var LogsController
-\t */
-\tprivate $logs_controller;
+	/** Administrator-only log REST controller.
+	 * @var LogsController
+	 */
+	private $logs_controller;
 
 	/**
 	 * Administrator-only provider test endpoint.
@@ -174,9 +174,9 @@ final class Plugin {
 		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings            = new Settings();
 		$this->logging_schema     = new LoggingSchema();
-\t	$this->logging_repository = new LoggingRepository();
-\t	$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
-\t	$this->logs_controller    = new LogsController( $this->logging_repository );
+		$this->logging_repository = new LoggingRepository();
+		$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
+		$this->logs_controller    = new LogsController( $this->logging_repository );
 
 		$this->phone_identity_schema           = new PhoneIdentitySchema();
 		$this->phone_identity_repository       = new PhoneIdentityRepository();
@@ -248,8 +248,8 @@ final class Plugin {
 		$this->admin_page->register();
 		$this->assets->register();
 		$this->settings->register();
-\t\t$this->logging_schema->register();
-\t\t$this->logs_controller->register();
+		$this->logging_schema->register();
+		$this->logs_controller->register();
 		$this->phone_identity_schema->register();
 		$this->phone_identity_repository->register();
 		$this->authentication_schema->register();
@@ -259,8 +259,8 @@ final class Plugin {
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
-\t\tregister_activation_hook( $this->plugin_file, array( $this->logging_schema, 'maybe_upgrade' ) );
-\t\tregister_deactivation_hook( $this->plugin_file, array( $this->logging_schema, 'deactivate' ) );
+		register_activation_hook( $this->plugin_file, array( $this->logging_schema, 'maybe_upgrade' ) );
+		register_deactivation_hook( $this->plugin_file, array( $this->logging_schema, 'deactivate' ) );
 	}
 
 	/**
