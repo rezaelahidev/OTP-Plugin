@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Logging;
 
+use WP_Error;
+
 /**
  * Database repository for the current site's privacy-safe operational logs.
  */
@@ -67,7 +69,8 @@ final class LoggingRepository {
 		}
 		if ( isset( $filters['date_to'] ) ) {
 			$where[] = 'created_at < %s';
-			$end_date = new \\DateTimeImmutable( $filters['date_to'], new \\DateTimeZone( 'UTC' ) );\n\t\t\t$args[] = $end_date->modify( '+1 day' )->format( 'Y-m-d H:i:s' );
+			$end_date = new \DateTimeImmutable( $filters['date_to'], new \DateTimeZone( 'UTC' ) );
+\t\t\t$args[] = $end_date->modify( '+1 day' )->format( 'Y-m-d H:i:s' );
 		}
 		$limit = isset( $filters['page_size'] ) ? max( 1, min( 100, (int) $filters['page_size'] ) ) : 25;
 		$args[] = $limit + 1;
@@ -76,7 +79,7 @@ final class LoggingRepository {
 		$query = $this->database->prepare( $sql, $args );
 		$rows = $this->database->get_results( $query, ARRAY_A );
 		if ( ! is_array( $rows ) ) {
-			return array( 'items' => array(), 'has_more' => false, 'next_cursor' => null );
+			return new WP_Error( 'logs_query_failed', 'Operational logs could not be queried.' );
 		}
 		$has_more = count( $rows ) > $limit;
 		if ( $has_more ) {
