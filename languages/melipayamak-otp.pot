@@ -1906,3 +1906,128 @@ msgstr ""
 #: assets/js/authentication-form.js
 msgid "اعتبار این کد به پایان رسیده است."
 msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید."
+msgstr ""
+
+
+#: assets/js/authentication-form.js
+msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Logo alignment"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Site name beside the logo"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Leave empty to use the WordPress site title. A block or shortcode can override this text."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Site-name position"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Before logo"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "After logo"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Above logo"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Below logo"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Terms and conditions page"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Do not link to a page"
+msgstr ""
+
+
+#: blocks/authentication/index.js
+msgid "Instance site name"
+msgstr ""
+
+
+#: blocks/authentication/index.js
+msgid "Leave empty to inherit the site-wide name."
+msgstr ""
