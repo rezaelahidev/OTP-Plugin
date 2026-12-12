@@ -1613,3 +1613,48 @@
 	background: #f0f8f2;
 	color: #245c37;
 }
+
+
+/* Direct Jalali month/year controls keep long-range calendar navigation efficient. */
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label {
+	display: block;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
+	box-sizing: border-box;
+	max-width: 142px;
+	min-width: 0;
+	height: 36px;
+	padding: 4px 8px;
+	border: 1px solid var(--otp-color-border, #e2e8f0);
+	border-radius: 6px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	font-size: 12px;
+}
+
+#otp-plugin-admin-app .otp-app__jalali-calendar-selectors label:last-child select {
+	width: 88px;
+}
+
+@media (max-width: 360px) {
+	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors {
+		gap: 3px;
+	}
+
+	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
+		max-width: 112px;
+		padding-inline: 5px;
+	}
+}
