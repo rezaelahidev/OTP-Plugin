@@ -2214,3 +2214,20 @@ msgstr "تاریخ پایان (شمسی)"
 #: build/index.js:1
 msgid "Enter valid Jalali dates in YYYY/MM/DD format for both fields."
 msgstr "برای هر دو فیلد، تاریخ شمسی معتبر را با قالب YYYY/MM/DD وارد کنید."
+
+
+#: src/admin/components/LogsPanel.tsx
+msgid "From date (Gregorian)"
+msgstr "تاریخ شروع (میلادی)"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "To date (Gregorian)"
+msgstr "تاریخ پایان (میلادی)"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Previous month"
+msgstr "ماه قبل"
+
+#: src/admin/components/LogsPanel.tsx
+msgid "Next month"
+msgstr "ماه بعد"
