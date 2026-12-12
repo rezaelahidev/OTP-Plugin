@@ -460,7 +460,9 @@
 					}
 				);
 			} catch ( error ) {
-				throw new Error( t( 'network_error', t( 'request_error', '' ) ) );
+				throw new Error(
+					t( 'network_error', t( 'request_error', '' ) )
+				);
 			}
 
 			let result = {};
@@ -475,25 +477,58 @@
 			if ( ! response.ok ) {
 				const messages = {
 					otp_rate_limited: t( 'otp_rate_limited', '' ),
-					otp_challenge_unavailable: t( 'otp_challenge_unavailable', '' ),
-					otp_delivery_unavailable: t( 'otp_delivery_unavailable', '' ),
-					registration_password_required: t( 'registration_password_required', '' ),
-					registration_password_invalid: t( 'registration_password_invalid', '' ),
-					registration_role_unavailable: t( 'registration_role_unavailable', '' ),
-					registration_fields_invalid: t( 'registration_fields_invalid', '' ),
-					registration_field_unknown: t( 'registration_field_unknown', '' ),
-					registration_field_invalid: t( 'registration_field_invalid', '' ),
+					otp_challenge_unavailable: t(
+						'otp_challenge_unavailable',
+						''
+					),
+					otp_delivery_unavailable: t(
+						'otp_delivery_unavailable',
+						''
+					),
+					registration_password_required: t(
+						'registration_password_required',
+						''
+					),
+					registration_password_invalid: t(
+						'registration_password_invalid',
+						''
+					),
+					registration_role_unavailable: t(
+						'registration_role_unavailable',
+						''
+					),
+					registration_fields_invalid: t(
+						'registration_fields_invalid',
+						''
+					),
+					registration_field_unknown: t(
+						'registration_field_unknown',
+						''
+					),
+					registration_field_invalid: t(
+						'registration_field_invalid',
+						''
+					),
 					authentication_failed: t( 'authentication_failed', '' ),
 				};
 				let message = messages[ result.code ] || '';
 				if ( ! message && response.status === 429 ) {
 					message = t( 'otp_rate_limited', t( 'request_error', '' ) );
 				} else if ( ! message && response.status >= 500 ) {
-					message = t( 'authentication_service_unavailable', t( 'request_error', '' ) );
+					message = t(
+						'authentication_service_unavailable',
+						t( 'request_error', '' )
+					);
 				} else if ( ! message && result.data && result.data.field ) {
-					message = t( 'registration_fields_invalid', t( 'request_error', '' ) );
+					message = t(
+						'registration_fields_invalid',
+						t( 'request_error', '' )
+					);
 				} else if ( ! message ) {
-					message = t( 'authentication_failed', t( 'request_error', '' ) );
+					message = t(
+						'authentication_failed',
+						t( 'request_error', '' )
+					);
 				}
 				const failure = new Error( message );
 				failure.field =
