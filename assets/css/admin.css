@@ -1323,7 +1323,7 @@
 }
 
 /* Log detail dialog: balanced cards with clear label/value hierarchy. */
-#otp-plugin-admin-app .otp-app__logs-details {
+.components-modal__content .otp-app__logs-details {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
@@ -1331,7 +1331,7 @@
 	margin: 0;
 }
 
-#otp-plugin-admin-app .otp-app__logs-detail {
+.components-modal__content .otp-app__logs-detail {
 	display: grid;
 	align-content: start;
 	gap: 8px;
@@ -1342,11 +1342,11 @@
 	background: var(--otp-color-surface-subtle, #f8fafc);
 }
 
-#otp-plugin-admin-app .otp-app__logs-detail--wide {
+.components-modal__content .otp-app__logs-detail--wide {
 	grid-column: 1 / -1;
 }
 
-#otp-plugin-admin-app .otp-app__logs-detail dt {
+.components-modal__content .otp-app__logs-detail dt {
 	margin: 0;
 	color: var(--otp-color-text-secondary, #64748b);
 	font-size: 11px;
@@ -1355,7 +1355,7 @@
 	line-height: 1.5;
 }
 
-#otp-plugin-admin-app .otp-app__logs-detail-value {
+.components-modal__content .otp-app__logs-detail-value {
 	min-width: 0;
 	margin: 0;
 	color: var(--otp-color-text-primary, #1e293b);
@@ -1365,7 +1365,7 @@
 	overflow-wrap: anywhere;
 }
 
-#otp-plugin-admin-app .otp-app__logs-detail-value--mono {
+.components-modal__content .otp-app__logs-detail-value--mono {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	font-variant-numeric: tabular-nums;
 	direction: ltr;
@@ -1380,11 +1380,11 @@
 
 @media (max-width: 782px) {
 
-	#otp-plugin-admin-app .otp-app__logs-details {
+	.components-modal__content .otp-app__logs-details {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	#otp-plugin-admin-app .otp-app__logs-detail--wide {
+	.components-modal__content .otp-app__logs-detail--wide {
 		grid-column: auto;
 	}
 
