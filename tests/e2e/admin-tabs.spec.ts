@@ -551,7 +551,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
 	await expect( logsPanel.getByText( 'OTP delivery failed' ) ).toBeVisible();
-	await expect( logsPanel.getByText( 'Delivery rejected by provider' ) ).toBeVisible();
+	await expect( logsPanel.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
 	await expect( logsPanel.locator( 'input[type="search"]' ) ).toHaveCount( 0 );
 	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
