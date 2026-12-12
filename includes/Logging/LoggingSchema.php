@@ -121,8 +121,7 @@ final class LoggingSchema {
 	public function run_cleanup(): void {
 		$repository = new LoggingRepository();
 		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) );
-		$repository->cleanup_expired( $cutoff, 500 );
-		$repository->trim_to_limit( 10000, 500 );
+		$repository->cleanup( $cutoff, 10000, 500 );
 		if ( $repository->has_cleanup_work( $cutoff, 10000 ) && function_exists( 'wp_schedule_single_event' ) && ! wp_next_scheduled( self::CLEANUP_CONTINUE_HOOK ) ) {
 			wp_schedule_single_event( time() + 60, self::CLEANUP_CONTINUE_HOOK );
 		} elseif ( function_exists( 'wp_clear_scheduled_hook' ) ) {
