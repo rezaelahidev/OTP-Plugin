@@ -99,7 +99,7 @@ export const STATUS_LABELS: Record< string, string > = {
 	completed: __( 'Completed', 'melipayamak-otp' ),
 };
 
-const REASON_LABELS: Record< string, string > = {
+export const REASON_LABELS: Record< string, string > = {
 	invalid_request: __( 'Invalid request', 'melipayamak-otp' ),
 	mode_disabled: __( 'Authentication mode disabled', 'melipayamak-otp' ),
 	rate_limited: __( 'Rate limited', 'melipayamak-otp' ),
