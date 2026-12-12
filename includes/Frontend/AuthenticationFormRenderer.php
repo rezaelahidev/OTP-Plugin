@@ -395,7 +395,10 @@ final class AuthenticationFormRenderer {
 		?>
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
 			<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step>
-				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'شماره موبایل', 'melipayamak-otp' ); ?></label>
+				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>">
+					<?php esc_html_e( 'شماره موبایل', 'melipayamak-otp' ); ?>
+					<span aria-hidden="true">*</span>
+				</label>
 				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required maxlength="32" />
 			</div>
 			<?php if ( $is_registration ) : ?>
@@ -427,7 +430,7 @@ final class AuthenticationFormRenderer {
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
 			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'ایجاد حساب کاربری', 'melipayamak-otp' ) : esc_html__( 'ارسال کد', 'melipayamak-otp' ); ?></button>
-			<p class="mp-otp-auth__terms"><?php esc_html_e( 'با ورود یا ثبت‌نام در این وب‌سایت، شما به‌طور خودکار تمام قوانین و مقررات استفاده از سایت را می‌پذیرید.', 'melipayamak-otp' ); ?></p>
+			<p class="mp-otp-auth__terms"><?php esc_html_e( 'ثبت نام به منزله پذیرش قوانین و مقررات سایت خواهد بود.', 'melipayamak-otp' ); ?></p>
 			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'ارسال مجدد رمز', 'melipayamak-otp' ); ?></button>
 		</form>
 		<?php
