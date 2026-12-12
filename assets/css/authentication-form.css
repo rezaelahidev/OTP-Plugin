@@ -1007,7 +1007,7 @@
 
 /* Shared phone and floating-label behavior. */
 .mp-otp-auth .mp-otp-auth__field input:not([type="checkbox"]) {
-	border-color: var(--mp-otp-border) !important;
+	border: 1px solid var(--mp-otp-border, #d7dce2) !important;
 }
 
 .mp-otp-auth .mp-otp-auth__field--floating-label:focus-within > label,
