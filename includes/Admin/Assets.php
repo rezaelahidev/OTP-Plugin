@@ -107,7 +107,10 @@ final class Assets {
 
 		$style_dependencies = array();
 
-		if ( 0 === strpos( strtolower( get_user_locale() ), 'fa' ) ) {
+		if (
+			0 === strpos( strtolower( get_locale() ), 'fa' )
+			|| 0 === strpos( strtolower( get_user_locale() ), 'fa' )
+		) {
 			$font_style_file = $this->plugin_directory . 'assets/css/fonts.css';
 
 			if ( file_exists( $font_style_file ) ) {
