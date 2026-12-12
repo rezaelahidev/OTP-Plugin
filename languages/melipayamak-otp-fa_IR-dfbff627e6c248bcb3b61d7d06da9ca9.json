@@ -1182,6 +1182,18 @@
       ],
       "Enter valid Jalali dates in YYYY/MM/DD format for both fields.": [
         "برای هر دو فیلد، تاریخ شمسی معتبر را با قالب YYYY/MM/DD وارد کنید."
+      ],
+      "From date (Gregorian)": [
+        "تاریخ شروع (میلادی)"
+      ],
+      "To date (Gregorian)": [
+        "تاریخ پایان (میلادی)"
+      ],
+      "Previous month": [
+        "ماه قبل"
+      ],
+      "Next month": [
+        "ماه بعد"
       ]
     }
   }
