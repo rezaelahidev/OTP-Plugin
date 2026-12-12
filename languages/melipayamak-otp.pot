@@ -1849,7 +1849,7 @@ msgstr ""
 
 
 #: includes/Frontend/AuthenticationFormRenderer.php
-msgid "برای ورود / ثبت نام شماره موبایل خود را وارد کنید"
+msgid "شماره موبایل"
 msgstr ""
 
 

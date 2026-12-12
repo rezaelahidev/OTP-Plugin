@@ -1847,8 +1847,8 @@ msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره
 
 
 #: includes/Frontend/AuthenticationFormRenderer.php
-msgid "برای ورود / ثبت نام شماره موبایل خود را وارد کنید"
-msgstr "برای ورود / ثبت نام شماره موبایل خود را وارد کنید"
+msgid "شماره موبایل"
+msgstr "شماره موبایل"
 
 
 #: includes/Frontend/AuthenticationFormRenderer.php

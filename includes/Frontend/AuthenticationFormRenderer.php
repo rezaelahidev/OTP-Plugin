@@ -395,7 +395,7 @@ final class AuthenticationFormRenderer {
 		?>
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
 			<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step>
-				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'برای ورود / ثبت نام شماره موبایل خود را وارد کنید', 'melipayamak-otp' ); ?></label>
+				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'شماره موبایل', 'melipayamak-otp' ); ?></label>
 				<input id="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required maxlength="32" />
 			</div>
 			<?php if ( $is_registration ) : ?>
