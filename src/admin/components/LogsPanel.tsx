@@ -167,6 +167,22 @@ export function buildLogsUrl(
 	return url.toString();
 }
 
+function getSafeErrorMessage( error: unknown ): string {
+	if ( ! ( error instanceof Error ) ) {
+		return getRequestError( 500 );
+	}
+	const knownMessages = [
+		getRequestError( 401 ),
+		getRequestError( 403 ),
+		getRequestError( 500 ),
+		__( 'The server returned an invalid log response.', 'melipayamak-otp' ),
+		__( 'Operational logs could not be cleared. Please try again.', 'melipayamak-otp' ),
+	];
+	return knownMessages.includes( error.message )
+		? error.message
+		: getRequestError( 500 );
+}
+
 function getRequestError( status: number ): string {
 	if ( status === 401 || status === 403 ) {
 		return __( 'Your administrator session or security nonce has expired. Refresh this page and try again.', 'melipayamak-otp' );
@@ -229,7 +245,7 @@ export function LogsPanel() {
 				}
 			} catch ( requestError ) {
 				if ( active && requestSequence.current === sequence ) {
-					setError( requestError instanceof Error ? requestError.message : getRequestError( 500 ) );
+					setError( getSafeErrorMessage( requestError ) );
 				}
 			} finally {
 				if ( active && requestSequence.current === sequence ) {
