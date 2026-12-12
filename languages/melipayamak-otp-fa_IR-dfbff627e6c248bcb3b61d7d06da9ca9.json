@@ -912,6 +912,36 @@
       ],
       "Occasion-based (Yalda)": [
         "مناسبتی (یلدا)"
+      ],
+      "Logo alignment": [
+        "تراز لوگو"
+      ],
+      "Site name beside the logo": [
+        "نام سایت در کنار لوگو"
+      ],
+      "Leave empty to use the WordPress site title. A block or shortcode can override this text.": [
+        "برای استفاده از عنوان سایت وردپرس خالی بگذارید. بلوک یا کد کوتاه می‌تواند این متن را بازنویسی کند."
+      ],
+      "Site-name position": [
+        "موقعیت نام سایت"
+      ],
+      "Before logo": [
+        "قبل از لوگو"
+      ],
+      "After logo": [
+        "بعد از لوگو"
+      ],
+      "Above logo": [
+        "بالای لوگو"
+      ],
+      "Below logo": [
+        "پایین لوگو"
+      ],
+      "Terms and conditions page": [
+        "صفحه قوانین و مقررات"
+      ],
+      "Do not link to a page": [
+        "بدون پیوند به صفحه"
       ]
     }
   }
