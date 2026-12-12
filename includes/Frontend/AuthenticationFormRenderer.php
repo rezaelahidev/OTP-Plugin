@@ -314,6 +314,7 @@ final class AuthenticationFormRenderer {
 				'field_error'          => __( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' ),
 				'resend_code'          => __( 'ارسال مجدد رمز', 'melipayamak-otp' ),
 				'resend_in'            => __( 'ارسال مجدد تا', 'melipayamak-otp' ),
+				'seconds'              => __( 'Seconds', 'melipayamak-otp' ),
 				'back_to_login'        => __( 'بازگشت به ورود', 'melipayamak-otp' ),
 				'create_account_cta'   => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
 			)
