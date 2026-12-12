@@ -161,6 +161,7 @@ test( 'floats labels on focus or value for text fields but not OTP digits', asyn
 		await customInput.fill( 'Example User' );
 		await customInput.blur();
 		const customLabel = page.locator( '[data-custom-field="display_name"] > label' );
+		await expect( customLabel ).toHaveCSS( 'top', '-6.4px' );
 		const customLabelBox = await customLabel.boundingBox();
 		const customInputBox = await customInput.boundingBox();
 		if ( ! customLabelBox || ! customInputBox ) {
@@ -471,11 +472,12 @@ test( 'sends registration fields and maps server errors to the matching field', 
 		createMarkup( { customFields: true, mode: 'both' } )
 	);
 	await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
+	// Complete registration-only fields before the phone step auto-requests OTP.
+	await page.getByLabel( 'Display name' ).fill( 'Example User' );
 	await page
 		.locator( '[data-auth-panel="registration"]' )
 		.getByLabel( 'شماره تلفن همراه' )
 		.fill( '09123456789' );
-	await page.getByLabel( 'Display name' ).fill( 'Example User' );
 	await expect(
 		page.locator( '[data-auth-panel="registration"] [data-otp-step]' )
 	).toBeVisible();
