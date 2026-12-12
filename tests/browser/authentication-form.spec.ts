@@ -680,3 +680,36 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 		password: 'a-long-password-value',
 	} );
 } );
+
+
+test( 'collapses an empty authentication message and grows only for visible feedback', async ( { page } ) => {
+	await loadAuthenticationPage( page, createMarkup() );
+	const message = page.locator( '[data-auth-message]' );
+	await expect( message ).toHaveCSS( 'min-height', '0px' );
+	await expect( message ).toHaveCSS( 'display', 'none' );
+	await message.evaluate( ( element ) => {
+		element.textContent = 'یک پیام برای کاربر';
+	} );
+	await expect( message ).toHaveCSS( 'display', 'block' );
+	await expect( message ).toContainText( 'یک پیام برای کاربر' );
+} );
+
+test( 'shows a delivery-specific Persian error for a rejected OTP delivery request', async ( { page } ) => {
+	await page.route( '**/auth/otp/request', ( route ) =>
+		route.fulfill( {
+			status: 503,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				code: 'otp_delivery_unavailable',
+				message: 'Verification delivery is temporarily unavailable.',
+				data: { status: 503 },
+			} ),
+		} )
+	);
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	const message = page.locator( '[data-auth-message]' );
+	await expect( message ).toContainText( 'ارسال پیامک تأیید با مشکل روبه‌رو شد' );
+	await expect( message ).not.toContainText( 'انجام درخواست ممکن نشد' );
+} );
+
