@@ -98,7 +98,7 @@
 						'p',
 						{ className: 'components-base-control__help' },
 						help
-				  )
+					)
 				: null
 		);
 	}
@@ -241,16 +241,31 @@
 					label: __( 'Logo alignment', 'melipayamak-otp' ),
 					value: attributes.logo_alignment || '',
 					options: [
-						{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
-						{ label: __( 'Left', 'melipayamak-otp' ), value: 'left' },
-						{ label: __( 'Center', 'melipayamak-otp' ), value: 'center' },
-						{ label: __( 'Right', 'melipayamak-otp' ), value: 'right' },
+						{
+							label: __( 'Use site default', 'melipayamak-otp' ),
+							value: '',
+						},
+						{
+							label: __( 'Left', 'melipayamak-otp' ),
+							value: 'left',
+						},
+						{
+							label: __( 'Center', 'melipayamak-otp' ),
+							value: 'center',
+						},
+						{
+							label: __( 'Right', 'melipayamak-otp' ),
+							value: 'right',
+						},
 					],
 					onChange: ( value ) => set( 'logo_alignment', value ),
 				} ),
 				el( TextControl, {
 					label: __( 'Instance site name', 'melipayamak-otp' ),
-					help: __( 'Leave empty to inherit the site-wide name.', 'melipayamak-otp' ),
+					help: __(
+						'Leave empty to inherit the site-wide name.',
+						'melipayamak-otp'
+					),
 					value: attributes.site_name || '',
 					maxLength: 100,
 					onChange: ( value ) => set( 'site_name', value ),
@@ -259,11 +274,26 @@
 					label: __( 'Site-name position', 'melipayamak-otp' ),
 					value: attributes.site_name_position || '',
 					options: [
-						{ label: __( 'Use site default', 'melipayamak-otp' ), value: '' },
-						{ label: __( 'Before logo', 'melipayamak-otp' ), value: 'before' },
-						{ label: __( 'After logo', 'melipayamak-otp' ), value: 'after' },
-						{ label: __( 'Above logo', 'melipayamak-otp' ), value: 'above' },
-						{ label: __( 'Below logo', 'melipayamak-otp' ), value: 'below' },
+						{
+							label: __( 'Use site default', 'melipayamak-otp' ),
+							value: '',
+						},
+						{
+							label: __( 'Before logo', 'melipayamak-otp' ),
+							value: 'before',
+						},
+						{
+							label: __( 'After logo', 'melipayamak-otp' ),
+							value: 'after',
+						},
+						{
+							label: __( 'Above logo', 'melipayamak-otp' ),
+							value: 'above',
+						},
+						{
+							label: __( 'Below logo', 'melipayamak-otp' ),
+							value: 'below',
+						},
 					],
 					onChange: ( value ) => set( 'site_name_position', value ),
 				} ),
