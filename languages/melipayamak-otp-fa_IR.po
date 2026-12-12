@@ -2036,3 +2036,28 @@ msgstr "نام سایت برای این نمونه"
 #: blocks/authentication/index.js:1
 msgid "Leave empty to inherit the site-wide name."
 msgstr "برای استفاده از نام پیش‌فرض سایت خالی بگذارید."
+
+
+#: includes/Admin/Settings.php:1
+msgid "Choose left, center, or right logo alignment."
+msgstr "یکی از گزینه‌های چپ، وسط یا راست را برای تراز لوگو انتخاب کنید."
+
+
+#: includes/Admin/Settings.php:1
+msgid "Choose a valid site-name position."
+msgstr "موقعیت معتبری برای نام سایت انتخاب کنید."
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "ثبت نام به منزله پذیرش "
+msgstr "ثبت نام به منزله پذیرش "
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid "قوانین و مقررات"
+msgstr "قوانین و مقررات"
+
+
+#: includes/Frontend/AuthenticationFormRenderer.php:1
+msgid " سایت خواهد بود."
+msgstr " سایت خواهد بود."
