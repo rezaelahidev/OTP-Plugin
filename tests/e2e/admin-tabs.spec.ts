@@ -33,6 +33,24 @@ test.beforeEach( async ( { page } ) => {
 	} );
 } );
 
+async function overrideWordPressSiteLocale(
+	page: import( '@playwright/test' ).Page,
+	locale: string
+) {
+	await page.route(
+		'**/wp-admin/admin.php?page=melipayamak-otp',
+		async ( route ) => {
+			const response = await route.fetch();
+			const html = await response.text();
+			const localizedHtml = html.replace(
+				/("siteLocale"\\s*:\\s*")[^"]+(")/,
+				`$1${ locale }$2`
+			);
+			await route.fulfill( { response, body: localizedHtml } );
+		}
+	);
+}
+
 async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	await page.goto( new URL( '/wp-login.php', baseUrl ).href );
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
@@ -486,6 +504,7 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-all', async ( {
 	page,
 } ) => {
+	await overrideWordPressSiteLocale( page, 'fa-IR' );
 	const requests: Array<{ method: string; url: URL; nonce: string | undefined }> = [];
 	await page.route(
 		'**/wp-json/melipayamak-otp/v1/logs**',
@@ -631,6 +650,28 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests[ requests.length - 1 ]?.nonce ).toBeTruthy();
 } );
 
+
+
+
+test( 'Logs date filters use Gregorian pickers for an English site locale', async ( {
+	page,
+} ) => {
+	await overrideWordPressSiteLocale( page, 'en-US' );
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+
+	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
+	await expect(
+		logsPanel.locator( '.otp-app__jalali-date-picker' )
+	).toHaveCount( 0 );
+	await expect(
+		logsPanel.getByLabel( 'From date (Gregorian)' )
+	).toBeVisible();
+	await expect(
+		logsPanel.getByLabel( 'To date (Gregorian)' )
+	).toBeVisible();
+} );
 
 test( 'Logs tab reads and clears a persisted record through real WordPress REST', async ( {
 	page,
