@@ -386,7 +386,7 @@ final class Settings {
 				'logo_enabled'       => true,
 				'logo_attachment_id' => 0,
 				'copyright_enabled'  => true,
-				'copyright_text'     => __( 'قدرت‌گرفته از ملی پیامک', 'melipayamak-otp' ),
+				'copyright_text'     => 'قدرت‌گرفته از ملی پیامک',
 				'background_color'   => '',
 				'text_color'         => '',
 				'accent_color'       => '',
