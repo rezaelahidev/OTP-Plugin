@@ -7,6 +7,7 @@ import {
 	formatLogDate,
 	getLogSummary,
 	isValidDateRange,
+	jalaliDateToIso,
 	type LogFilters,
 	type LogRecord,
 } from '../src/admin/components/logsUtils';
@@ -43,6 +44,16 @@ describe( 'operational logs viewer helpers', () => {
 				date_to: '2026-01-01',
 			} )
 		).toBe( false );
+	} );
+
+	it( 'converts Jalali dates to Gregorian API dates, including Persian digits', () => {
+		expect( jalaliDateToIso( '1405/01/01' ) ).toBe( '2026-03-21' );
+		expect( jalaliDateToIso( '۱۴۰۵/۰۱/۰۱' ) ).toBe( '2026-03-21' );
+		expect( jalaliDateToIso( '١٤٠٥-٠١-٠١' ) ).toBe( '2026-03-21' );
+		expect( jalaliDateToIso( '1404/13/01' ) ).toBeNull();
+		expect( jalaliDateToIso( '1404/12/30' ) ).toBeNull();
+		expect( jalaliDateToIso( '1405/01/32' ) ).toBeNull();
+		expect( jalaliDateToIso( 'not-a-date' ) ).toBeNull();
 	} );
 
 	it( 'serializes only the supported server filters and cursor parameters', () => {
