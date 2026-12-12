@@ -17,7 +17,16 @@ type PersianDateParts = {
 
 export type JalaliCalendarMonth = {
 	label: string;
+	year: number;
+	month: number;
 	dates: Array< string | null >;
+};
+
+export type JalaliCalendarNavigation = {
+	year: number;
+	month: number;
+	months: Array< { value: number; label: string } >;
+	years: number[];
 };
 
 const persianPartsFormatter = new Intl.DateTimeFormat(
@@ -54,7 +63,20 @@ function getPersianDateParts( value: string ): PersianDateParts {
 	return parts as PersianDateParts;
 }
 
-function getJalaliMonthStart( year: number, month: number ): string {
+export function getJalaliCalendarMonthStart(
+	year: number,
+	month: number
+): string {
+	if (
+		! Number.isInteger( year ) ||
+		! Number.isInteger( month ) ||
+		year < 1200 ||
+		year > 1600 ||
+		month < 1 ||
+		month > 12
+	) {
+		throw new Error( 'Invalid Persian calendar month.' );
+	}
 	const iso = jalaliDateToIso(
 		`${ year }/${ String( month ).padStart( 2, '0' ) }/01`
 	);
@@ -73,11 +95,11 @@ export function getJalaliCalendarMonth(
 	value: string
 ): JalaliCalendarMonth {
 	const parts = getPersianDateParts( value );
-	const firstDay = getJalaliMonthStart( parts.year, parts.month );
+	const firstDay = getJalaliCalendarMonthStart( parts.year, parts.month );
 	const nextMonth =
 		parts.month === 12
-			? getJalaliMonthStart( parts.year + 1, 1 )
-			: getJalaliMonthStart( parts.year, parts.month + 1 );
+			? getJalaliCalendarMonthStart( parts.year + 1, 1 )
+			: getJalaliCalendarMonthStart( parts.year, parts.month + 1 );
 	const firstTimestamp = Date.parse( firstDay + 'T00:00:00.000Z' );
 	const nextTimestamp = Date.parse( nextMonth + 'T00:00:00.000Z' );
 	const dayCount = Math.round(
@@ -101,7 +123,38 @@ export function getJalaliCalendarMonth(
 			month: 'long',
 			timeZone: 'UTC',
 		} ).format( new Date( firstTimestamp ) ),
+		year: parts.year,
+		month: parts.month,
 		dates,
+	};
+}
+
+/**
+ * Supplies direct month/year selector options for the calendar header.
+ *
+ * @param value Gregorian ISO date identifying the visible Jalali month.
+ */
+export function getJalaliCalendarNavigation(
+	value: string
+): JalaliCalendarNavigation {
+	const { year, month } = getPersianDateParts( value );
+	const months = Array.from( { length: 12 }, ( _, index ) => {
+		const monthNumber = index + 1;
+		const monthStart = getJalaliCalendarMonthStart( year, monthNumber );
+		return {
+			value: monthNumber,
+			label: new Intl.DateTimeFormat( 'fa-IR-u-ca-persian', {
+				month: 'long',
+				timeZone: 'UTC',
+			} ).format( new Date( monthStart + 'T00:00:00.000Z' ) ),
+		};
+	} );
+
+	return {
+		year,
+		month,
+		months,
+		years: Array.from( { length: 21 }, ( _, index ) => year - 10 + index ),
 	};
 }
 
@@ -119,7 +172,7 @@ export function shiftJalaliCalendarMonth(
 	const monthIndex = parts.year * 12 + parts.month - 1 + amount;
 	const year = Math.floor( monthIndex / 12 );
 	const month = ( monthIndex % 12 ) + 1;
-	return getJalaliMonthStart( year, month );
+	return getJalaliCalendarMonthStart( year, month );
 }
 
 /**
