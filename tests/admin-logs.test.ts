@@ -92,6 +92,6 @@ describe( 'operational logs viewer helpers', () => {
 	} );
 
 	it( 'treats persisted timestamps as UTC before localized formatting', () => {
-		expect( formatLogDate( '2026-12-12 08:00:00', '+03:30' ) ).toContain( '11:30' );
+		expect( formatLogDate( '2026-12-12 08:00:00', '+03:30', 'en-US' ) ).toContain( '11:30' );
 	} );
 } );
