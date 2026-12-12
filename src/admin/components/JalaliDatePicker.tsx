@@ -8,6 +8,8 @@ import {
 	formatJalaliDate,
 	formatJalaliDay,
 	getJalaliCalendarMonth,
+	getJalaliCalendarMonthStart,
+	getJalaliCalendarNavigation,
 	getJalaliWeekdayLabels,
 	getLocalTodayIso,
 	shiftJalaliCalendarMonth,
@@ -38,6 +40,7 @@ export function JalaliDatePicker( {
 	const triggerRef = useRef< HTMLButtonElement >( null );
 	const previousMonthRef = useRef< HTMLButtonElement >( null );
 	const calendar = getJalaliCalendarMonth( viewDate );
+	const navigation = getJalaliCalendarNavigation( viewDate );
 	const weekdays = getJalaliWeekdayLabels();
 
 	useEffect( () => {
@@ -56,6 +59,18 @@ export function JalaliDatePicker( {
 	function closeCalendar() {
 		setIsOpen( false );
 		triggerRef.current?.focus();
+	}
+
+	function changeMonth( month: number ) {
+		setViewDate(
+			getJalaliCalendarMonthStart( navigation.year, month )
+		);
+	}
+
+	function changeYear( year: number ) {
+		setViewDate(
+			getJalaliCalendarMonthStart( year, navigation.month )
+		);
 	}
 
 	return (
@@ -108,7 +123,55 @@ export function JalaliDatePicker( {
 						>
 							‹
 						</button>
-						<strong>{ calendar.label }</strong>
+						<div className="otp-app__jalali-calendar-selectors">
+							<label>
+								<span className="screen-reader-text">
+									{ __( 'Month', 'melipayamak-otp' ) }
+								</span>
+								<select
+									aria-label={ __(
+										'Month',
+										'melipayamak-otp'
+									) }
+									value={ navigation.month }
+									onChange={ ( event ) =>
+										changeMonth( Number( event.target.value ) )
+									}
+								>
+									{ navigation.months.map( ( month ) => (
+										<option
+											key={ month.value }
+											value={ month.value }
+										>
+											{ month.label }
+										</option>
+									) ) }
+								</select>
+							</label>
+							<label>
+								<span className="screen-reader-text">
+									{ __( 'Year', 'melipayamak-otp' ) }
+								</span>
+								<select
+									aria-label={ __(
+										'Year',
+										'melipayamak-otp'
+									) }
+									value={ navigation.year }
+									onChange={ ( event ) =>
+										changeYear( Number( event.target.value ) )
+									}
+								>
+									{ navigation.years.map( ( year ) => (
+										<option key={ year } value={ year }>
+											{ new Intl.NumberFormat( 'fa-IR' ).format(
+												year
+											) }
+										</option>
+									) ) }
+								</select>
+							</label>
+						</div>
 						<button
 							type="button"
 							aria-label={ __(
