@@ -64,6 +64,11 @@ function getJalaliMonthStart( year: number, month: number ): string {
 	return iso;
 }
 
+/**
+ * Builds a six-week Jalali calendar grid for the month containing an ISO date.
+ *
+ * @param value Gregorian ISO date used to identify the Jalali month.
+ */
 export function getJalaliCalendarMonth(
 	value: string
 ): JalaliCalendarMonth {
@@ -100,6 +105,12 @@ export function getJalaliCalendarMonth(
 	};
 }
 
+/**
+ * Returns the first Gregorian day of a month offset from the supplied Jalali date.
+ *
+ * @param value  Gregorian ISO date identifying the current Jalali month.
+ * @param amount Number of Jalali months to move backward or forward.
+ */
 export function shiftJalaliCalendarMonth(
 	value: string,
 	amount: number
@@ -111,6 +122,11 @@ export function shiftJalaliCalendarMonth(
 	return getJalaliMonthStart( year, month );
 }
 
+/**
+ * Formats a Gregorian ISO date using Persian calendar numerals and ordering.
+ *
+ * @param value Gregorian ISO date.
+ */
 export function formatJalaliDate( value: string ): string {
 	return new Intl.DateTimeFormat( 'fa-IR-u-ca-persian', {
 		year: 'numeric',
@@ -120,6 +136,11 @@ export function formatJalaliDate( value: string ): string {
 	} ).format( new Date( value + 'T00:00:00.000Z' ) );
 }
 
+/**
+ * Formats the day number of a Gregorian ISO date using Persian numerals.
+ *
+ * @param value Gregorian ISO date.
+ */
 export function formatJalaliDay( value: string ): string {
 	return new Intl.DateTimeFormat( 'fa-IR', {
 		day: 'numeric',
