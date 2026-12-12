@@ -358,7 +358,7 @@ export function LogsPanel() {
 			setSuccess( __( 'Operational logs were cleared successfully.', 'melipayamak-otp' ) + ' ' + String( result.cleared ?? 0 ) );
 			setClearDialogOpen( false );
 		} catch ( requestError ) {
-			setError( requestError instanceof Error ? requestError.message : getRequestError( 500 ) );
+			setError( getSafeErrorMessage( requestError ) );
 		} finally {
 			setClearing( false );
 		}
