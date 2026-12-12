@@ -95,16 +95,16 @@ export function JalaliDatePicker( {
 			}
 		};
 		document.addEventListener( 'keydown', handleKeyDown );
-		document.addEventListener(
-			'scroll',
-			updateCalendarPosition,
-			true
-		);
+		document.addEventListener( 'scroll', updateCalendarPosition, true );
 		window.addEventListener( 'resize', updateCalendarPosition );
 
 		return () => {
 			document.removeEventListener( 'keydown', handleKeyDown );
-			document.removeEventListener( 'scroll', updateCalendarPosition, true );
+			document.removeEventListener(
+				'scroll',
+				updateCalendarPosition,
+				true
+			);
 			window.removeEventListener( 'resize', updateCalendarPosition );
 		};
 	}, [ isOpen ] );
@@ -155,11 +155,11 @@ export function JalaliDatePicker( {
 					style={
 						calendarPosition
 							? {
-							  top: calendarPosition.top,
-							  left: calendarPosition.left,
-							  width: calendarPosition.width,
+								top: calendarPosition.top,
+								left: calendarPosition.left,
+								width: calendarPosition.width,
 							}
-							: undefined
+							  : undefined
 					}
 				>
 					<div className="otp-app__jalali-calendar-header">
