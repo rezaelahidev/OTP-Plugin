@@ -42,6 +42,10 @@ This document records recurring failure patterns and the checks required before 
 - Localization validation found `ورود` in the frontend JavaScript POT references but absent from the source-associated catalog after `make-json` regenerated it. The canonical PO entry had only the PHP reference; adding the JavaScript reference is the durable fix.
 - CI jobs may pass independently: do not report the PR as green while even one required job (for example localization or CSS lint) remains failed or pending.
 
+
+- Stylelint also enforces `@stylistic/max-empty-lines`. When editing a long stylesheet, keep no more than two completely blank lines between rules/comments; remove accidental runs of three or more blank lines rather than relying on selector lint alone.
+- If a Persian msgid is shared by PHP and a frontend JavaScript file, retain both source references in the same PO entry. In particular, `ارسال کد` is used by `includes/Frontend/AuthenticationFormRenderer.php` and `assets/js/authentication-form.js`; omitting the JavaScript reference causes the frontend Jed catalog to lose the translation during CI regeneration.
+
 ## Completion record
 
 For each task, add a short PR comment with:
