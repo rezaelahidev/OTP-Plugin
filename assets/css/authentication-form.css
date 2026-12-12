@@ -217,7 +217,7 @@
 }
 
 .mp-otp-auth__brand--align-left {
-	justify-content: flex-start;
+	justify-content: left;
 }
 
 .mp-otp-auth__brand--align-center {
@@ -225,7 +225,7 @@
 }
 
 .mp-otp-auth__brand--align-right {
-	justify-content: flex-end;
+	justify-content: right;
 }
 
 .mp-otp-auth__brand[data-site-name-position="above"],
