@@ -228,7 +228,7 @@ if ( ! function_exists( 'sanitize_text_field' ) ) {
 }
 
 if ( ! function_exists( 'wp_html_excerpt' ) ) {
-	function wp_html_excerpt( string $text, int $length, string $more = null ): string {
+	function wp_html_excerpt( string $text, int $length, $more = null ): string {
 		$text = sanitize_text_field( $text );
 		if ( function_exists( 'mb_substr' ) ) {
 			return mb_substr( $text, 0, $length ) . ( mb_strlen( $text ) > $length ? (string) $more : '' );
