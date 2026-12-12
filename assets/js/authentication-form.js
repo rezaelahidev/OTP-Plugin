@@ -191,7 +191,7 @@
 				'resend_in',
 				wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' )
 			);
-			const secondsLabel = wp.i18n.__( 'ثانیه', 'melipayamak-otp' );
+			const secondsLabel = t( 'seconds', 'Seconds' );
 			const update = () => {
 				this.resend.disabled = remaining > 0;
 				const formattedRemaining =
