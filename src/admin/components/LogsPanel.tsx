@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
  * Internal dependencies.
  */
 import { JalaliDatePicker } from './JalaliDatePicker';
+import { SelectControl } from './SettingsControls';
 import {
 	buildLogsUrl,
 	CATEGORY_LABELS,
@@ -442,6 +443,7 @@ export function LogsPanel() {
 						{ hasMore && (
 							<Button
 								variant="secondary"
+								className="button otp-app__field-action"
 								isBusy={ loadingMore }
 								disabled={ loadingMore }
 								onClick={ () => void loadMore() }
@@ -500,71 +502,54 @@ export function LogsPanel() {
 				role="group"
 				aria-label={ __( 'Log filters', 'melipayamak-otp' ) }
 			>
-				<label htmlFor="otp-logs-filter-severity">
-					<span>{ __( 'Severity', 'melipayamak-otp' ) }</span>
-					<select
-						id="otp-logs-filter-severity"
-						value={ filters.severity }
-						onChange={ ( event ) =>
-							updateFilter( 'severity', event.target.value )
-						}
-					>
-						<option value="">
-							{ __( 'All severities', 'melipayamak-otp' ) }
-						</option>
-						<option value="info">
-							{ __( 'Info', 'melipayamak-otp' ) }
-						</option>
-						<option value="warning">
-							{ __( 'Warning', 'melipayamak-otp' ) }
-						</option>
-						<option value="error">
-							{ __( 'Error', 'melipayamak-otp' ) }
-						</option>
-					</select>
-				</label>
-				<label htmlFor="otp-logs-filter-category">
-					<span>{ __( 'Category', 'melipayamak-otp' ) }</span>
-					<select
-						id="otp-logs-filter-category"
-						value={ filters.category }
-						onChange={ ( event ) =>
-							updateFilter( 'category', event.target.value )
-						}
-					>
-						<option value="">
-							{ __( 'All categories', 'melipayamak-otp' ) }
-						</option>
-						{ Object.entries( CATEGORY_LABELS ).map(
-							( [ value, label ] ) => (
-								<option key={ value } value={ value }>
-									{ label }
-								</option>
-							)
-						) }
-					</select>
-				</label>
-				<label htmlFor="otp-logs-filter-event">
-					<span>{ __( 'Event', 'melipayamak-otp' ) }</span>
-					<select
-						id="otp-logs-filter-event"
-						value={ filters.event }
-						onChange={ ( event ) =>
-							updateFilter( 'event', event.target.value )
-						}
-					>
-						<option value="">
-							{ __( 'All events', 'melipayamak-otp' ) }
-						</option>
-						{ Object.entries( EVENT_LABELS ).map(
-							( [ value, label ] ) => (
-								<option key={ value } value={ value }>
-									{ label }
-								</option>
-							)
-						) }
-					</select>
-				</label>
+				<SelectControl
+					id="otp-logs-filter-severity"
+					label={ __( 'Severity', 'melipayamak-otp' ) }
+					value={ filters.severity }
+					options={[
+						{
+							value: '',
+							label: __( 'All severities', 'melipayamak-otp' ),
+						},
+						{ value: 'info', label: __( 'Info', 'melipayamak-otp' ) },
+						{
+							value: 'warning',
+							label: __( 'Warning', 'melipayamak-otp' ),
+						},
+						{ value: 'error', label: __( 'Error', 'melipayamak-otp' ) },
+					]}
+					onChange={( value ) => updateFilter( 'severity', value )}
+				/>
+				<SelectControl
+					id="otp-logs-filter-category"
+					label={ __( 'Category', 'melipayamak-otp' ) }
+					value={ filters.category }
+					options={[
+						{
+							value: '',
+							label: __( 'All categories', 'melipayamak-otp' ),
+						},
+						...Object.entries( CATEGORY_LABELS ).map(
+							( [ value, label ] ) => ( { value, label } )
+						),
+					]}
+					onChange={( value ) => updateFilter( 'category', value )}
+				/>
+				<SelectControl
+					id="otp-logs-filter-event"
+					label={ __( 'Event', 'melipayamak-otp' ) }
+					value={ filters.event }
+					options={[
+						{
+							value: '',
+							label: __( 'All events', 'melipayamak-otp' ),
+						},
+						...Object.entries( EVENT_LABELS ).map(
+							( [ value, label ] ) => ( { value, label } )
+						),
+					]}
+					onChange={( value ) => updateFilter( 'event', value )}
+				/>
 				{ usesJalaliCalendar ? (
 					<JalaliDatePicker
 						id="otp-logs-filter-date-from"
@@ -634,6 +619,7 @@ export function LogsPanel() {
 				<div className="otp-app__logs-filter-actions">
 					<Button
 						variant="primary"
+						className="button otp-app__field-action otp-app__field-action--primary"
 						onClick={ applyFilters }
 						disabled={ loading }
 					>
@@ -641,6 +627,7 @@ export function LogsPanel() {
 					</Button>
 					<Button
 						variant="tertiary"
+						className="button otp-app__field-action"
 						onClick={ resetFilters }
 						disabled={ loading }
 					>
@@ -659,6 +646,7 @@ export function LogsPanel() {
 					<p>{ error }</p>
 					<Button
 						variant="secondary"
+						className="button otp-app__field-action"
 						onClick={ () =>
 							setAppliedFilters( { ...appliedFilters } )
 						}
