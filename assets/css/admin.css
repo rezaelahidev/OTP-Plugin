@@ -1716,7 +1716,7 @@
 	padding: var(--otp-space-6);
 	background: rgba(30, 30, 30, 0.72);
 	color: var(--otp-neutral-900);
-	font-family: var(--otp-font-sans, Tahoma, Arial, sans-serif);
+	font-family: var(--otp-font-sans, "IRANSans", Tahoma, Arial, sans-serif);
 	font-size: 14px;
 	line-height: 1.65;
 	text-align: start;
@@ -1840,14 +1840,14 @@
 	color: var(--otp-neutral-900);
 	font-size: 28px;
 	font-weight: 700;
-	line-height: 1.4;
+	line-height: 1.7;
 }
 
 .otp-setup-wizard__description {
 	margin: 0;
 	color: var(--otp-neutral-500);
-	font-size: 15px;
-	line-height: 1.9;
+	font-size: 16px;
+	line-height: 2;
 }
 
 .otp-setup-wizard__placeholder {
@@ -1867,7 +1867,7 @@
 }
 
 .otp-setup-wizard button:focus-visible {
-	outline: 2px solid var(--otp-brand-600);
+	outline: 3px solid rgba(31, 148, 206, 0.35);
 	outline-offset: 3px;
 }
 
