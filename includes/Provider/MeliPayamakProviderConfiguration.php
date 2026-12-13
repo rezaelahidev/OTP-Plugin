@@ -75,11 +75,15 @@ final class MeliPayamakProviderConfiguration {
 		$sender_mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] )
 			? $otp['sender_mode']
 			: 'unconfigured';
-		$mode = 'specific' === $sender_mode
-			? 'direct_otp'
-			: ( 'service' === $sender_mode ? 'pattern' : ( 'smart' === $sender_mode ? 'smart' : 'unconfigured' ) );
+		$mode_map = array(
+			'specific' => 'direct_otp',
+			'service'  => 'pattern',
+			'smart'    => 'smart',
+			'voice'    => 'voice',
+		);
+		$mode = isset( $mode_map[ $sender_mode ] ) ? $mode_map[ $sender_mode ] : 'unconfigured';
 
-		if ( ! in_array( $sender_mode, array( 'specific', 'service', 'smart' ), true ) ) {
+		if ( ! in_array( $sender_mode, array( 'specific', 'service', 'smart', 'voice' ), true ) ) {
 			return null;
 		}
 
@@ -100,6 +104,18 @@ final class MeliPayamakProviderConfiguration {
 			strlen( $password ) > 4096
 		) {
 			return null;
+		}
+
+		if ( 'voice' === $mode ) {
+			return new self(
+				$mode,
+				$username,
+				$password,
+				'',
+				0,
+				array(),
+				array()
+			);
 		}
 
 		if ( 'smart' === $mode ) {
