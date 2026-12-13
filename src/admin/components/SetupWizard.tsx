@@ -295,11 +295,21 @@ export function SetupWizard( {
 							{ __( 'Back', 'melipayamak-otp' ) }
 						</Button>
 						{ state.current_step === 'review' ? (
-							<Button variant="primary" onClick={ finishWizard } disabled={ isSaving }>
+							<Button
+							variant="primary"
+							className="otp-setup-wizard__button--primary"
+							onClick={ finishWizard }
+							disabled={ isSaving }
+						>
 								{ __( 'Finish setup', 'melipayamak-otp' ) }
 							</Button>
 						) : (
-							<Button variant="primary" onClick={ () => move( 'next' ) } disabled={ isSaving }>
+							<Button
+							variant="primary"
+							className="otp-setup-wizard__button--primary"
+							onClick={ () => move( 'next' ) }
+							disabled={ isSaving }
+						>
 								{ __( 'Continue', 'melipayamak-otp' ) }
 							</Button>
 						) }
