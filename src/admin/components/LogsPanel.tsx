@@ -506,7 +506,7 @@ export function LogsPanel() {
 					id="otp-logs-filter-severity"
 					label={ __( 'Severity', 'melipayamak-otp' ) }
 					value={ filters.severity }
-					options={[
+					options={ [
 						{
 							value: '',
 							label: __( 'All severities', 'melipayamak-otp' ),
@@ -517,8 +517,8 @@ export function LogsPanel() {
 							label: __( 'Warning', 'melipayamak-otp' ),
 						},
 						{ value: 'error', label: __( 'Error', 'melipayamak-otp' ) },
-					]}
-					onChange={( value ) => updateFilter( 'severity', value )}
+					] }
+					onChange={ ( value ) => updateFilter( 'severity', value ) }
 				/>
 				<SelectControl
 					id="otp-logs-filter-category"
@@ -533,7 +533,7 @@ export function LogsPanel() {
 							( [ value, label ] ) => ( { value, label } )
 						),
 					]}
-					onChange={( value ) => updateFilter( 'category', value )}
+					onChange={( value ) => updateFilter( 'category', value ) }
 				/>
 				<SelectControl
 					id="otp-logs-filter-event"
@@ -548,7 +548,7 @@ export function LogsPanel() {
 							( [ value, label ] ) => ( { value, label } )
 						),
 					]}
-					onChange={( value ) => updateFilter( 'event', value )}
+					onChange={( value ) => updateFilter( 'event', value ) }
 				/>
 				{ usesJalaliCalendar ? (
 					<JalaliDatePicker
