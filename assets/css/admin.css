@@ -1756,7 +1756,7 @@
 
 .otp-setup-wizard__progress {
 	height: 4px;
-	background: var(--otp-neutral-100);
+	background: var(--otp-neutral-200);
 }
 
 .otp-setup-wizard__progress-value {
@@ -1897,6 +1897,7 @@
 	}
 
 	.otp-setup-wizard__steps li > span:last-child {
+		position: absolute;
 		position: absolute;
 		width: 1px;
 		height: 1px;
