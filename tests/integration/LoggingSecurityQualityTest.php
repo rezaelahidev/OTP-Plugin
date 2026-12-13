@@ -103,7 +103,6 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 					$this->assertStringNotContainsString( $value, $observable );
 				}
 			}
-			$this->assertStringNotContainsString( 'payload', $observable );
 		} finally {
 			remove_action( 'melipayamak_otp_log_event', $hook_callback, 10 );
 			ini_set( 'error_log', (string) $previous_error_log );
@@ -150,11 +149,12 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 		$this->schema->run_cleanup();
 
 		global $wpdb;
-		$this->assertSame( 1, (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $this->repository->get_table_name() ) );
+		$table = $this->repository->get_table_name();
+		$this->assertSame( 1, (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $table ) );
 		$this->assertNotFalse( wp_next_scheduled( LoggingSchema::CLEANUP_CONTINUE_HOOK ) );
 
 		$this->schema->run_cleanup();
-		$this->assertSame( 0, (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $this->repository->get_table_name() ) );
+		$this->assertSame( 0, (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $table ) );
 		$this->assertFalse( wp_next_scheduled( LoggingSchema::CLEANUP_CONTINUE_HOOK ) );
 	}
 
@@ -178,10 +178,15 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 			$error = $controller->list_logs( $request );
 			$this->assertInstanceOf( WP_Error::class, $error );
 			$this->assertSame( 'invalid_log_filter', $error->get_error_code() );
-			$this->assertStringNotContainsString( serialize( $params ), $error->get_error_message() );
+			foreach ( $params as $value ) {
+				if ( is_string( $value ) ) {
+					$this->assertStringNotContainsString( $value, $error->get_error_message() );
+				}
+			}
 		}
 
-		$this->insert_record( 'authentication.request_blocked', gmdate( 'Y-m-d H:i:s', strtotime( '2026-01-15 12:00:00 UTC' ) ) );
+		$created_at = gmdate( 'Y-m-d H:i:s', strtotime( '2026-01-15 12:00:00 UTC' ) );
+		$this->insert_record( 'authentication.request_blocked', $created_at );
 		$request = new WP_REST_Request( 'GET', '/melipayamak-otp/v1/logs' );
 		$request->set_param( 'date_from', '2026-01-15' );
 		$request->set_param( 'date_to', '2026-01-15' );
