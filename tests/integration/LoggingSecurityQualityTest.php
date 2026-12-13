@@ -140,6 +140,36 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 		$this->assertSame( 'authentication.verification_failed', $remaining['items'][0]['event'] );
 	}
 
+	public function test_capacity_cleanup_restores_the_ten_thousand_record_site_limit(): void {
+		global $wpdb;
+		$table = $this->repository->get_table_name();
+		$remaining = 10001;
+
+		while ( $remaining > 0 ) {
+			$batch_size = min( 500, $remaining );
+			$values = array_fill(
+				0,
+				$batch_size,
+				"(UTC_TIMESTAMP(), 'warning', 'authentication', 'authentication.request_blocked', 'otp', 'rate_limited', NULL, NULL, NULL, NULL)"
+			);
+			$sql = 'INSERT INTO ' . $table .
+				' (created_at, severity, category, `event`, component, reason, status_code, status_label, count, batch) VALUES ' .
+				implode( ', ', $values );
+			$this->assertSame( $batch_size, $wpdb->query( $sql ) );
+			$remaining -= $batch_size;
+		}
+
+		$this->assertSame( 10001, (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $table ) );
+		$this->assertTrue(
+			$this->repository->cleanup(
+				gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) ),
+				10000,
+				500
+			)
+		);
+		$this->assertSame( 10000, (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $table ) );
+	}
+
 	public function test_cleanup_continues_after_each_bounded_batch_of_five_hundred(): void {
 		$expired = gmdate( 'Y-m-d H:i:s', time() - ( 40 * DAY_IN_SECONDS ) );
 		for ( $index = 0; $index < 501; $index++ ) {
