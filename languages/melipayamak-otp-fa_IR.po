@@ -43,6 +43,7 @@ msgid "You are not allowed to manage OTP settings."
 msgstr "شما اجازه مدیریت تنظیمات رمز یک‌بارمصرف را ندارید."
 
 #: includes/Admin/Settings.php:129
+#: includes/Admin/SetupWizard.php
 msgid "The REST nonce is missing or invalid. Refresh the page and try again."
 msgstr "توکن امنیتی REST وجود ندارد یا معتبر نیست. صفحه را تازه‌سازی کنید و دوباره تلاش کنید."
 
@@ -2076,6 +2077,7 @@ msgid "Apply filters"
 msgstr "اعمال فیلترها"
 
 #: src/admin/components/LogsPanel.tsx
+#: src/admin/components/SetupWizard.tsx
 #: build/index.js:1
 msgid "Authentication"
 msgstr "احراز هویت"
@@ -2527,3 +2529,162 @@ msgstr "ماه"
 #: build/index.js:1
 msgid "Year"
 msgstr "سال"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Welcome to MeliPayamak OTP"
+msgstr "به ملی پیامک OTP خوش آمدید"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Let’s prepare your authentication setup in a few clear steps. You can leave at any time and continue later."
+msgstr "بیایید راه‌اندازی احراز هویت را در چند مرحله روشن آماده کنیم. هر زمان بخواهید می‌توانید خارج شوید و بعداً ادامه دهید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "SMS provider"
+msgstr "ارائه‌دهنده پیامک"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Connect your SMS provider and choose how verification messages will be delivered."
+msgstr "سرویس پیامکی خود را متصل کنید و روش ارسال پیام‌های تأیید را انتخاب کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Choose the login and registration experience for your website."
+msgstr "تجربه ورود و ثبت‌نام وب‌سایت خود را انتخاب کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Appearance"
+msgstr "ظاهر"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Set the essential appearance of your authentication form."
+msgstr "ظاهر اصلی فرم احراز هویت را تنظیم کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Review and finish"
+msgstr "بازبینی و پایان"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Review your setup and finish the initial configuration."
+msgstr "پیکربندی خود را بررسی و تنظیمات اولیه را تکمیل کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: includes/Admin/SetupWizard.php
+#: build/index.js:1
+msgid "Setup progress could not be saved. Please try again."
+msgstr "پیشرفت راه‌اندازی ذخیره نشد. دوباره تلاش کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "An unexpected error occurred. Please try again."
+msgstr "خطای پیش‌بینی‌نشده‌ای رخ داد. دوباره تلاش کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: src/admin/components/AdminShell.tsx
+#: build/index.js:1
+msgid "Setup guide"
+msgstr "راهنمای راه‌اندازی"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "MeliPayamak OTP · Setup"
+msgstr "ملی پیامک OTP · راه‌اندازی"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Save progress and exit setup"
+msgstr "ذخیره پیشرفت و خروج از راه‌اندازی"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Save and exit"
+msgstr "ذخیره و خروج"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Setup progress"
+msgstr "پیشرفت راه‌اندازی"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Setup steps"
+msgstr "مراحل راه‌اندازی"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Step"
+msgstr "مرحله"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged."
+msgstr "گزینه‌های پیکربندی این مرحله در به‌روزرسانی بعدی راه‌اندازی در دسترس خواهند بود. تنظیمات فعلی شما بدون تغییر می‌مانند."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "This guided setup will help you prepare the provider, authentication method, and form appearance without changing settings until you choose to save them."
+msgstr "این راهنمای گام‌به‌گام به شما کمک می‌کند سرویس‌دهنده، روش احراز هویت و ظاهر فرم را آماده کنید؛ تا زمانی که ذخیره را انتخاب نکنید، تنظیمات تغییر نمی‌کنند."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "The setup foundation is ready. Continue with the remaining onboarding steps to configure your website."
+msgstr "زیرساخت راه‌اندازی آماده است. مراحل باقی‌مانده را ادامه دهید تا وب‌سایت خود را پیکربندی کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Skip setup"
+msgstr "رد کردن راه‌اندازی"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Back"
+msgstr "بازگشت"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Finish setup"
+msgstr "پایان راه‌اندازی"
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Continue"
+msgstr "ادامه"
+
+#: includes/Admin/SetupWizard.php
+msgid "MeliPayamak OTP is ready. %s to complete the initial setup."
+msgstr "افزونه ملی پیامک OTP آماده است. برای تکمیل راه‌اندازی اولیه %s."
+
+#: includes/Admin/SetupWizard.php
+msgid "Open the setup guide"
+msgstr "باز کردن راهنمای راه‌اندازی"
+
+#: includes/Admin/SetupWizard.php
+msgid "You are not allowed to manage setup."
+msgstr "شما اجازه مدیریت راه‌اندازی را ندارید."
+
+#: includes/Admin/SetupWizard.php
+msgid "Submit a valid setup state."
+msgstr "وضعیت معتبر راه‌اندازی را ارسال کنید."
+
+#: includes/Admin/SetupWizard.php
+msgid "The setup progress contains an unsupported value."
+msgstr "وضعیت پیشرفت راه‌اندازی شامل مقداری پشتیبانی‌نشده است."
+
+#: includes/Admin/SetupWizard.php
+msgid "The setup progress contains an unsupported step."
+msgstr "پیشرفت راه‌اندازی شامل مرحله‌ای پشتیبانی‌نشده است."
+
+#: includes/Admin/SetupWizard.php
+msgid "The setup progress contains an unsupported field."
+msgstr "پیشرفت راه‌اندازی شامل فیلدی پشتیبانی‌نشده است."
+
+#: includes/Admin/SetupWizard.php
+msgid "Complete every setup step before finishing the wizard."
+msgstr "پیش از پایان راه‌اندازی، همه مراحل را تکمیل کنید."

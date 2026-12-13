@@ -33,6 +33,7 @@ import {
 import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
+import { SetupWizard } from './SetupWizard';
 
 type TextDirection = 'ltr' | 'rtl';
 
@@ -82,6 +83,11 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
 	const [ resetIntent, setResetIntent ] = useState< ResetIntent >( null );
 	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );
+	const [ setupWizardVisible, setSetupWizardVisible ] = useState(
+		() =>
+			new URLSearchParams( window.location.search ).get( 'setup' ) === '1' &&
+			bootstrap?.setupWizard?.state.status === 'in_progress'
+	);
 	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
@@ -373,6 +379,12 @@ export function AdminShell( { direction }: AdminShellProps ) {
 
 					<header className="otp-app__page-header">
 						<h1>{ activeTabLabel }</h1>
+						<Button
+							variant="secondary"
+							onClick={ () => setSetupWizardVisible( true ) }
+						>
+							{ __( 'Setup guide', 'melipayamak-otp' ) }
+						</Button>
 					</header>
 
 					<nav
@@ -439,6 +451,16 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					/>
 				</main>
 			</div>
+			{ bootstrap?.setupWizard && (
+				<SetupWizard
+					isOpen={ setupWizardVisible }
+					initialState={ bootstrap.setupWizard.state }
+					endpoint={ bootstrap.setupWizard.endpoint }
+					nonce={ bootstrap.nonce }
+					direction={ direction }
+					onClose={ () => setSetupWizardVisible( false ) }
+				/>
+			) }
 			{ resetIntent && (
 				<Modal
 					title={ __( 'Reset all', 'melipayamak-otp' ) }
