@@ -1,6 +1,6 @@
 # M17.3 — Professional WordPress Admin Logs Panel
 
-**Status:** Implementation in PR #84; validation is tracked by the PR checks
+**Status:** Implemented and merged in [PR #84](https://github.com/rezaelahidev/OTP-Plugin/pull/84) on 2026-12-12. Required JavaScript, localization, and WordPress integration/E2E checks (PHP 8.3 and PHP 8.4) passed.
 **Issue:** [#80](https://github.com/rezaelahidev/OTP-Plugin/issues/80)
 **Milestone:** M17 — Operational Logging & Admin Log Viewer
 **Depends on:** [M17.1 architecture](./m17-1-operational-logging-architecture.md), [M17.2 backend](./m17-2-structured-logging-backend.md), [admin settings panel](./admin-settings-panel.md), [M15.3 admin UI/UX](./m15-3-professional-admin-settings-ui.md), and [security quality gates](./security-quality-gates.md).
@@ -195,3 +195,8 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 - The admin main panel is a scroll container. An absolutely positioned calendar can be visually present but remain underneath the main panel's hit-testing layer, making its day buttons impossible to click in browser tests.
 - Position the open calendar with viewport coordinates from the trigger's `getBoundingClientRect()`, use `position: fixed`, and recompute on captured document scroll and window resize. Remove the position when the popover closes. Keep the date value as a Gregorian ISO string.
 - Browser coverage opens the native year select and asserts its value is unchanged before selecting a different year; this protects against click-to-open accidentally committing the highlighted option.
+
+
+## M17.5 follow-up — shared admin control consistency
+
+The initial Logs panel implementation is complete. A focused consistency follow-up is tracked by [issue #86](https://github.com/rezaelahidev/OTP-Plugin/issues/86) under M17.5. It reuses the shared settings select control for Severity, Category, and Event, and aligns Logs actions with the established admin button patterns. This follow-up must preserve the date-picker behavior and all logging/API contracts documented above.
