@@ -48,6 +48,7 @@ describe( 'admin shell tab state', () => {
 		const sourceFiles = [
 			'../src/admin/tabs.ts',
 			'../src/admin/components/AdminShell.tsx',
+			'../src/admin/components/SetupWizard.tsx',
 			'../src/admin/components/SectionNavigation.tsx',
 			'../src/admin/components/SectionPanels.tsx',
 		];

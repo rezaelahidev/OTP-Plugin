@@ -1233,6 +1233,81 @@
       ],
       "MeliPayamak OTP": [
         "ملی پیامک OTP"
+      ],
+      "Welcome to MeliPayamak OTP": [
+        "به ملی پیامک OTP خوش آمدید"
+      ],
+      "Let’s prepare your authentication setup in a few clear steps. You can leave at any time and continue later.": [
+        "بیایید راه‌اندازی احراز هویت را در چند مرحله روشن آماده کنیم. هر زمان بخواهید می‌توانید خارج شوید و بعداً ادامه دهید."
+      ],
+      "SMS provider": [
+        "ارائه‌دهنده پیامک"
+      ],
+      "Connect your SMS provider and choose how verification messages will be delivered.": [
+        "سرویس پیامکی خود را متصل کنید و روش ارسال پیام‌های تأیید را انتخاب کنید."
+      ],
+      "Choose the login and registration experience for your website.": [
+        "تجربه ورود و ثبت‌نام وب‌سایت خود را انتخاب کنید."
+      ],
+      "Appearance": [
+        "ظاهر"
+      ],
+      "Set the essential appearance of your authentication form.": [
+        "ظاهر اصلی فرم احراز هویت را تنظیم کنید."
+      ],
+      "Review and finish": [
+        "بازبینی و پایان"
+      ],
+      "Setup progress could not be saved. Please try again.": [
+        "پیشرفت راه‌اندازی ذخیره نشد. دوباره تلاش کنید."
+      ],
+      "An unexpected error occurred. Please try again.": [
+        "خطای پیش‌بینی‌نشده‌ای رخ داد. دوباره تلاش کنید."
+      ],
+      "Setup guide": [
+        "راهنمای راه‌اندازی"
+      ],
+      "MeliPayamak OTP · Setup": [
+        "ملی پیامک OTP · راه‌اندازی"
+      ],
+      "Save progress and exit setup": [
+        "ذخیره پیشرفت و خروج از راه‌اندازی"
+      ],
+      "Save and exit": [
+        "ذخیره و خروج"
+      ],
+      "Setup progress": [
+        "پیشرفت راه‌اندازی"
+      ],
+      "Setup steps": [
+        "مراحل راه‌اندازی"
+      ],
+      "Step": [
+        "مرحله"
+      ],
+      "Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged.": [
+        "گزینه‌های پیکربندی این مرحله در به‌روزرسانی بعدی راه‌اندازی در دسترس خواهند بود. تنظیمات فعلی شما بدون تغییر می‌مانند."
+      ],
+      "This guided setup will help you prepare the provider, authentication method, and form appearance without changing settings until you choose to save them.": [
+        "این راهنمای گام‌به‌گام به شما کمک می‌کند سرویس‌دهنده، روش احراز هویت و ظاهر فرم را آماده کنید؛ تا زمانی که ذخیره را انتخاب نکنید، تنظیمات تغییر نمی‌کنند."
+      ],
+      "Skip setup": [
+        "رد کردن راه‌اندازی"
+      ],
+      "Back": [
+        "بازگشت"
+      ],
+      "Continue": [
+        "ادامه"
+      ],
+      "Review the onboarding guide and finish this introduction.": [
+        "راهنمای راه‌اندازی را بازبینی و این مقدمه را به پایان برسانید."
+      ],
+      "This completes the setup guide foundation only. Provider, authentication, and appearance configuration will be added in the remaining onboarding steps.": [
+        "این فقط زیرساخت راهنمای راه‌اندازی را تکمیل می‌کند. پیکربندی سرویس‌دهنده پیامک، احراز هویت و ظاهر در مراحل بعدی راه‌اندازی اضافه خواهند شد."
+      ],
+      "Finish guide": [
+        "پایان راهنما"
       ]
     }
   }
