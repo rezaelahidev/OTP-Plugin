@@ -37,6 +37,7 @@ final class PluginTest extends TestCase {
 				'admin_menu',
 				'admin_enqueue_scripts',
 				'rest_api_init',
+				'admin_notices',
 				'rest_api_init',
 				'plugins_loaded',
 				'melipayamak_otp_logs_cleanup',
