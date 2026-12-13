@@ -1715,10 +1715,10 @@
 	place-items: center;
 	padding: var(--otp-space-6);
 	background: rgba(30, 30, 30, 0.72);
-	color: var(--otp-neutral-900);
+	color: var(--otp-neutral-500);
 	font-family: var(--otp-font-sans, "IRANSans", Tahoma, Arial, sans-serif);
 	font-size: 14px;
-	line-height: 1.65;
+	line-height: 2;
 	text-align: start;
 }
 
@@ -1859,7 +1859,7 @@
 	background: var(--otp-neutral-50);
 	color: var(--otp-neutral-700);
 	font-size: 14px;
-	line-height: 1.9;
+	line-height: 2;
 }
 
 .otp-setup-wizard__footer {
