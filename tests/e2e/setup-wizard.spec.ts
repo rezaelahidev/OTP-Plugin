@@ -72,7 +72,7 @@ test( 'opens only from the explicit setup entry point and resumes saved progress
 		dialog.getByRole( 'heading', { name: 'SMS provider' } )
 	).toBeVisible();
 
-	await dialog.getByRole( 'button', { name: 'Save and exit' } ).click();
+	await dialog.getByRole( 'button', { name: 'Save progress and exit setup' } ).click();
 	await expect( dialog ).toBeHidden();
 
 	await adminApp.getByRole( 'button', { name: 'Setup guide' } ).click();
@@ -131,7 +131,7 @@ test( 'offers the first-run wizard through a non-blocking activation notice', as
 	await expect(
 		dialog.getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
 	).toBeVisible();
-	await dialog.getByRole( 'button', { name: 'Save and exit' } ).click();
+	await dialog.getByRole( 'button', { name: 'Save progress and exit setup' } ).click();
 	await expect( dialog ).toBeHidden();
 
 	await page.goto( new URL( '/wp-admin/plugins.php', baseUrl ).href );
