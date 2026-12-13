@@ -88,14 +88,19 @@ test( 'opens only from the explicit setup entry point and resumes saved progress
 		page.getByRole( 'dialog' ).getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
 	).toBeVisible();
 
-	await page.setViewportSize( { width: 390, height: 844 } );
 	const surface = page.locator( '.otp-setup-wizard__surface' );
-	await expect( surface ).toBeVisible();
-	const dimensions = await surface.evaluate( ( element ) => ( {
-		width: element.getBoundingClientRect().width,
-		viewport: document.documentElement.clientWidth,
-	} ) );
-	expect( dimensions.width ).toBeLessThanOrEqual( dimensions.viewport );
+	for ( const viewport of [
+		{ width: 390, height: 844 },
+		{ width: 360, height: 800 },
+	] ) {
+		await page.setViewportSize( viewport );
+		await expect( surface ).toBeVisible();
+		const dimensions = await surface.evaluate( ( element ) => ( {
+			width: element.getBoundingClientRect().width,
+			viewport: document.documentElement.clientWidth,
+		} ) );
+		expect( dimensions.width ).toBeLessThanOrEqual( dimensions.viewport );
+	}
 
 	for ( let step = 0; step < 4; step++ ) {
 		await page.getByRole( 'dialog' ).getByRole( 'button', { name: 'Continue' } ).click();
