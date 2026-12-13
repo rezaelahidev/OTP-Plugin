@@ -1,8 +1,9 @@
 # M17.1 — Operational Logging Storage, Retention & Management Architecture
 
-**Status:** Architecture proposal for issue [#78](https://github.com/rezaelahidev/OTP-Plugin/issues/78)  
+**Status:** Approved architecture; specification merged in [PR #82](https://github.com/rezaelahidev/OTP-Plugin/pull/82). Backend implementation delivered by [PR #83](https://github.com/rezaelahidev/OTP-Plugin/pull/83).  
+**Issue:** [#78](https://github.com/rezaelahidev/OTP-Plugin/issues/78)  
 **Milestone:** M17 — Operational Logging & Admin Log Viewer  
-**Scope:** Design only. This document does not implement storage, routes, UI, scheduled jobs, or runtime logger changes.
+**Scope:** Architecture decision record and implementation contract. Runtime storage and backend behavior are delivered by M17.2; the Logs interface and security verification are tracked by M17.3 and M17.4.
 
 ## 1. Executive decision
 
@@ -213,9 +214,9 @@ The route contract is design guidance for M17.2/M17.3; route registration is not
 
 Required synthetic canaries include a phone number, OTP, password, API token, provider receipt, URL, IP address, user/challenge identifiers, exception message, and arbitrary nested payload. Assertions must inspect the persisted row and every externally observable logging surface, not only the in-memory event action.
 
-## 12. Decisions requiring confirmation
+## 12. Confirmed policy implemented
 
-The architecture is internally consistent, but these product-policy defaults should be confirmed before M17.2 implements them:
+The M17.1 policy was accepted and implemented by M17.2 (issue [#79](https://github.com/rezaelahidev/OTP-Plugin/issues/79), [PR #83](https://github.com/rezaelahidev/OTP-Plugin/pull/83)):
 
 1. Retention: 30 days.
 2. Maximum: 10,000 records per site.
@@ -223,4 +224,4 @@ The architecture is internally consistent, but these product-policy defaults sho
 4. Severity taxonomy: info / warning / error, with fixed event-to-severity mapping.
 5. Clear operation: clear all rows up to a high-water ID, preserving events created during the clear.
 
-No code-level implementation is authorized by this architecture document. Changes to the event taxonomy or retention policy beyond the decisions above require explicit review.
+These are implemented contracts, not pending confirmations. Changes to the event taxonomy or retention policy beyond the approved decisions require explicit review.
