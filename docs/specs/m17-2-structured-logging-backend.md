@@ -1,6 +1,6 @@
 # M17.2 — Structured Logging & Log Management Backend
 
-**Status:** Implementation submitted for review  
+**Status:** Implemented and merged in [PR #83](https://github.com/rezaelahidev/OTP-Plugin/pull/83) on 2026-12-12.  
 **Issue:** [#79](https://github.com/rezaelahidev/OTP-Plugin/issues/79)  
 **Architecture:** [M17.1 approved design](m17-1-operational-logging-architecture.md)
 
@@ -49,4 +49,4 @@ The database remains site-local. No external logging service, remote telemetry, 
 
 - Isolated PHPUnit coverage was expanded for disabled-by-default behavior, unknown events, enum rejection, the new event, secret omission, and database failure isolation.
 - WordPress integration coverage was added for schema creation, persistence, pagination, retention/capacity cleanup, high-water clear, and REST authorization/filter validation.
-- CI is the authoritative runtime validation for this branch; any failures will be corrected before the PR is marked ready.
+- PR #83's required GitHub checks completed successfully: JavaScript quality, localization quality, and WordPress integration/E2E on PHP 8.3 and PHP 8.4 (2026-12-12).
