@@ -32,7 +32,7 @@ import {
 } from './helpers';
 import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
-import { SectionNavigation } from './SectionNavigation';
+import { SectionNavigation } from './SectionNavigation';\nimport { SetupWizard } from './SetupWizard';
 
 type TextDirection = 'ltr' | 'rtl';
 
@@ -81,7 +81,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		__( 'Dashboard', 'melipayamak-otp' );
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
 	const [ resetIntent, setResetIntent ] = useState< ResetIntent >( null );
-	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );
+	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );\n\tconst [ setupWizardVisible, setSetupWizardVisible ] = useState(\n\t	() => bootstrap?.setupWizard?.state.status === 'in_progress'\n\t);
 	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
