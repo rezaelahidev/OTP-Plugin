@@ -1765,6 +1765,10 @@
 	transition: width 200ms ease-in-out;
 }
 
+.otp-setup-wizard[dir="rtl"] .otp-setup-wizard__progress-value {
+	margin-inline-end: auto;
+}
+
 .otp-setup-wizard__body {
 	display: grid;
 	min-height: 0;
