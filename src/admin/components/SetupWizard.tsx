@@ -193,117 +193,117 @@ export function SetupWizard( {
 		>
 			<div className="otp-setup-wizard" dir={ direction }>
 				<div className="otp-setup-wizard__surface">
-				<header className="otp-setup-wizard__header">
-					<p className="otp-setup-wizard__eyebrow">
-						{ __( 'MeliPayamak OTP · Setup', 'melipayamak-otp' ) }
-					</p>
-					<Button
-						variant="tertiary"
-						onClick={ closeWizard }
-						disabled={ isSaving }
-						aria-label={ __( 'Save progress and exit setup', 'melipayamak-otp' ) }
-					>
-						{ __( 'Save and exit', 'melipayamak-otp' ) }
-					</Button>
-				</header>
-
-				<div
-					className="otp-setup-wizard__progress"
-					role="progressbar"
-					aria-label={ __( 'Setup progress', 'melipayamak-otp' ) }
-					aria-valuemin={ 0 }
-					aria-valuemax={ 100 }
-					aria-valuenow={ Math.round( progress ) }
-				>
+					<header className="otp-setup-wizard__header">
+						<p className="otp-setup-wizard__eyebrow">
+							{ __( 'MeliPayamak OTP · Setup', 'melipayamak-otp' ) }
+						</p>
+						<Button
+							variant="tertiary"
+							onClick={ closeWizard }
+							disabled={ isSaving }
+							aria-label={ __( 'Save progress and exit setup', 'melipayamak-otp' ) }
+						>
+							{ __( 'Save and exit', 'melipayamak-otp' ) }
+						</Button>
+					</header>
+	
 					<div
-						className="otp-setup-wizard__progress-value"
-						style={ { width: `${ progress }%` } }
-					/>
-				</div>
-
-				<div className="otp-setup-wizard__body">
-					<nav className="otp-setup-wizard__steps" aria-label={ __( 'Setup steps', 'melipayamak-otp' ) }>
-						<ol>
-							{ SETUP_WIZARD_STEPS.map( ( step, index ) => (
-								<li
-									key={ step }
-									className={ step === state.current_step ? 'is-active' : '' }
-									aria-current={ step === state.current_step ? 'step' : undefined }
-								>
-									<span className="otp-setup-wizard__step-number">
-										{ index + 1 }
-									</span>
-									<span>{ STEP_COPY[ step ].title }</span>
-								</li>
-							) ) }
-						</ol>
-					</nav>
-
-					<main className="otp-setup-wizard__content">
-						{ error && (
-							<Notice status="error" isDismissible={ false }>
-								{ error }
-							</Notice>
-						) }
-						<p className="otp-setup-wizard__step-count">
-							{ __( 'Step', 'melipayamak-otp' ) } { activeIndex + 1 } / { SETUP_WIZARD_STEPS.length }
-						</p>
-						<h1 id="otp-setup-wizard-title">{ activeCopy.title }</h1>
-						<p className="otp-setup-wizard__description">
-							{ activeCopy.description }
-						</p>
-						{ state.current_step !== 'welcome' && state.current_step !== 'review' && (
-							<div className="otp-setup-wizard__placeholder" role="status">
-								{ __(
-									'Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged.',
-									'melipayamak-otp'
-								) }
-							</div>
-						) }
-						{ state.current_step === 'welcome' && (
-							<div className="otp-setup-wizard__placeholder">
-								{ __(
-									'This guided setup will help you prepare the provider, authentication method, and form appearance without changing settings until you choose to save them.',
-									'melipayamak-otp'
-								) }
-							</div>
-						) }
-						{ state.current_step === 'review' && (
-							<div className="otp-setup-wizard__placeholder">
-								{ __(
-									'The setup foundation is ready. Continue with the remaining onboarding steps to configure your website.',
-									'melipayamak-otp'
-								) }
-							</div>
-						) }
-					</main>
-				</div>
-
-				<footer className="otp-setup-wizard__footer">
-					<Button
-						variant="tertiary"
-						onClick={ skipWizard }
-						disabled={ isSaving }
+						className="otp-setup-wizard__progress"
+						role="progressbar"
+						aria-label={ __( 'Setup progress', 'melipayamak-otp' ) }
+						aria-valuemin={ 0 }
+						aria-valuemax={ 100 }
+						aria-valuenow={ Math.round( progress ) }
 					>
-						{ __( 'Skip setup', 'melipayamak-otp' ) }
-					</Button>
-					<Button
-						variant="secondary"
-						onClick={ () => move( 'previous' ) }
-						disabled={ isSaving || activeIndex === 0 }
-					>
-						{ __( 'Back', 'melipayamak-otp' ) }
-					</Button>
-					{ state.current_step === 'review' ? (
-						<Button variant="primary" onClick={ finishWizard } disabled={ isSaving }>
-							{ __( 'Finish setup', 'melipayamak-otp' ) }
+						<div
+							className="otp-setup-wizard__progress-value"
+							style={ { width: `${ progress }%` } }
+						/>
+					</div>
+	
+					<div className="otp-setup-wizard__body">
+						<nav className="otp-setup-wizard__steps" aria-label={ __( 'Setup steps', 'melipayamak-otp' ) }>
+							<ol>
+								{ SETUP_WIZARD_STEPS.map( ( step, index ) => (
+									<li
+										key={ step }
+										className={ step === state.current_step ? 'is-active' : '' }
+										aria-current={ step === state.current_step ? 'step' : undefined }
+									>
+										<span className="otp-setup-wizard__step-number">
+											{ index + 1 }
+										</span>
+										<span>{ STEP_COPY[ step ].title }</span>
+									</li>
+								) ) }
+							</ol>
+						</nav>
+	
+						<main className="otp-setup-wizard__content">
+							{ error && (
+								<Notice status="error" isDismissible={ false }>
+									{ error }
+								</Notice>
+							) }
+							<p className="otp-setup-wizard__step-count">
+								{ __( 'Step', 'melipayamak-otp' ) } { activeIndex + 1 } / { SETUP_WIZARD_STEPS.length }
+							</p>
+							<h1 id="otp-setup-wizard-title">{ activeCopy.title }</h1>
+							<p className="otp-setup-wizard__description">
+								{ activeCopy.description }
+							</p>
+							{ state.current_step !== 'welcome' && state.current_step !== 'review' && (
+								<div className="otp-setup-wizard__placeholder" role="status">
+									{ __(
+										'Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged.',
+										'melipayamak-otp'
+									) }
+								</div>
+							) }
+							{ state.current_step === 'welcome' && (
+								<div className="otp-setup-wizard__placeholder">
+									{ __(
+										'This guided setup will help you prepare the provider, authentication method, and form appearance without changing settings until you choose to save them.',
+										'melipayamak-otp'
+									) }
+								</div>
+							) }
+							{ state.current_step === 'review' && (
+								<div className="otp-setup-wizard__placeholder">
+									{ __(
+										'The setup foundation is ready. Continue with the remaining onboarding steps to configure your website.',
+										'melipayamak-otp'
+									) }
+								</div>
+							) }
+						</main>
+					</div>
+	
+					<footer className="otp-setup-wizard__footer">
+						<Button
+							variant="tertiary"
+							onClick={ skipWizard }
+							disabled={ isSaving }
+						>
+							{ __( 'Skip setup', 'melipayamak-otp' ) }
 						</Button>
-					) : (
-						<Button variant="primary" onClick={ () => move( 'next' ) } disabled={ isSaving }>
-							{ __( 'Continue', 'melipayamak-otp' ) }
+						<Button
+							variant="secondary"
+							onClick={ () => move( 'previous' ) }
+							disabled={ isSaving || activeIndex === 0 }
+						>
+							{ __( 'Back', 'melipayamak-otp' ) }
 						</Button>
-					) }
-				</footer>
+						{ state.current_step === 'review' ? (
+							<Button variant="primary" onClick={ finishWizard } disabled={ isSaving }>
+								{ __( 'Finish setup', 'melipayamak-otp' ) }
+							</Button>
+						) : (
+							<Button variant="primary" onClick={ () => move( 'next' ) } disabled={ isSaving }>
+								{ __( 'Continue', 'melipayamak-otp' ) }
+							</Button>
+						) }
+					</footer>
 				</div>
 			</div>
 		</Modal>
