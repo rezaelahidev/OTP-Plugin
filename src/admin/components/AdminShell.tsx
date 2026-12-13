@@ -457,6 +457,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					initialState={ bootstrap.setupWizard.state }
 					endpoint={ bootstrap.setupWizard.endpoint }
 					nonce={ bootstrap.nonce }
+					direction={ direction }
 					onClose={ () => setSetupWizardVisible( false ) }
 				/>
 			) }
