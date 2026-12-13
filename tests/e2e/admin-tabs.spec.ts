@@ -622,6 +622,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
 	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
 	await expect( logsPanel.locator( '.otp-app__field' ) ).toHaveCount( 3 );
+	await expect(
+		logsPanel.locator( '.otp-app__logs-filters' )
+	).toHaveJSProperty( 'scrollWidth', await logsPanel.locator( '.otp-app__logs-filters' ).evaluate( ( element ) => element.clientWidth ) );
 	await expect( logsPanel.getByRole( 'button', { name: 'Apply filters' } ) ).toHaveClass( /otp-app__field-action--primary/ );
 	await expect( logsPanel.getByRole( 'button', { name: 'Reset' } ) ).toHaveClass( /otp-app__field-action/ );
 	await page.setViewportSize( { width: 390, height: 844 } );
@@ -724,7 +727,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( severitySelect ).toHaveValue( '' );
 	await expect( categorySelect ).toHaveValue( '' );
 	await expect( eventSelect ).toHaveValue( '' );
-	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveValue( '' );
+	await expect( logsPanel.locator( 'input[type="date"]' ).nth( 0 ) ).toHaveValue( '' );
+	await expect( logsPanel.locator( 'input[type="date"]' ).nth( 1 ) ).toHaveValue( '' );
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 4 );
 	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
 	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBeNull();
