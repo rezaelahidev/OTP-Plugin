@@ -41,7 +41,7 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	public function test_every_event_rejects_adversarial_canaries_at_all_observable_boundaries(): void {
+	public function test_every_event_rejects_adversarial_canaries_at_all_boundaries(): void {
 		$canaries = array(
 			'phone' => '+989123456789',
 			'otp' => 'synthetic-otp-927461',
@@ -58,14 +58,40 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 		);
 		$events = array(
 			'authentication.request_blocked' => array( 'component' => 'otp', 'reason' => 'rate_limited' ),
-			'authentication.delivery_failed' => array( 'component' => 'otp', 'reason' => 'delivery_rejected' ),
-			'authentication.verification_failed' => array( 'component' => 'otp', 'reason' => 'invalid_code' ),
-			'authentication.succeeded' => array( 'component' => 'authentication', 'reason' => 'verified_identity' ),
-			'authentication.registration_succeeded' => array( 'component' => 'registration', 'reason' => 'verified_phone' ),
-			'phone_identity.conflict' => array( 'component' => 'registration', 'reason' => 'identity_claim_conflict' ),
-			'phone_migration.conflict' => array( 'component' => 'migration', 'reason' => 'duplicate_phone', 'count' => 2 ),
-			'phone_migration.batch_completed' => array( 'component' => 'migration', 'status' => 'completed', 'count' => 3 ),
-			'authentication.delivery_metadata_failed' => array( 'component' => 'otp', 'reason' => 'receipt_persistence_failed' ),
+			'authentication.delivery_failed' => array(
+				'component' => 'otp',
+				'reason' => 'delivery_rejected',
+			),
+			'authentication.verification_failed' => array(
+				'component' => 'otp',
+				'reason' => 'invalid_code',
+			),
+			'authentication.succeeded' => array(
+				'component' => 'authentication',
+				'reason' => 'verified_identity',
+			),
+			'authentication.registration_succeeded' => array(
+				'component' => 'registration',
+				'reason' => 'verified_phone',
+			),
+			'phone_identity.conflict' => array(
+				'component' => 'registration',
+				'reason' => 'identity_claim_conflict',
+			),
+			'phone_migration.conflict' => array(
+				'component' => 'migration',
+				'reason' => 'duplicate_phone',
+				'count' => 2,
+			),
+			'phone_migration.batch_completed' => array(
+				'component' => 'migration',
+				'status' => 'completed',
+				'count' => 3,
+			),
+			'authentication.delivery_metadata_failed' => array(
+				'component' => 'otp',
+				'reason' => 'receipt_persistence_failed',
+			),
 		);
 
 		$hook_events = array();
@@ -117,7 +143,10 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 		$this->insert_record( 'authentication.delivery_failed' );
 		$table = $this->repository->get_table_name();
 		$inserted_during_clear = false;
-		$inject_concurrent_record = function ( string $query ) use ( $table, &$inserted_during_clear ): string {
+		$inject_concurrent_record = function ( string $query ) use (
+			$table,
+			&$inserted_during_clear
+		): string {
 			if ( ! $inserted_during_clear && false !== strpos( $query, 'DELETE FROM ' . $table . ' WHERE id <= 2' ) ) {
 				$inserted_during_clear = true;
 				$this->insert_record( 'authentication.verification_failed' );
@@ -150,10 +179,25 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 			$values = array_fill(
 				0,
 				$batch_size,
-				"(UTC_TIMESTAMP(), 'warning', 'authentication', 'authentication.request_blocked', 'otp', 'rate_limited', NULL, NULL, NULL, NULL)"
+				'(' . implode(
+					', ',
+					array(
+						'UTC_TIMESTAMP()',
+					"'warning'",
+					"'authentication'",
+					"'authentication.request_blocked'",
+					"'otp'",
+					"'rate_limited'",
+					'NULL',
+					'NULL',
+					'NULL',
+					'NULL',
+				)
+				) . ')'
 			);
 			$sql = 'INSERT INTO ' . $table .
-				' (created_at, severity, category, `event`, component, reason, status_code, status_label, count, batch) VALUES ' .
+				' (created_at, severity, category, `event`, component, reason, ' .
+				'status_code, status_label, count, batch) VALUES ' .
 				implode( ', ', $values );
 			$this->assertSame( $batch_size, $wpdb->query( $sql ) );
 			$remaining -= $batch_size;
@@ -267,10 +311,18 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 	private function insert_record( string $event, ?string $created_at = null ): void {
 		$contexts = array(
 			'authentication.request_blocked' => array( 'component' => 'otp', 'reason' => 'rate_limited' ),
-			'authentication.delivery_failed' => array( 'component' => 'otp', 'reason' => 'delivery_rejected' ),
-			'authentication.verification_failed' => array( 'component' => 'otp', 'reason' => 'invalid_code' ),
+			'authentication.delivery_failed' => array(
+				'component' => 'otp',
+				'reason' => 'delivery_rejected',
+			),
+			'authentication.verification_failed' => array(
+				'component' => 'otp',
+				'reason' => 'invalid_code',
+			),
 		);
-		$context = isset( $contexts[ $event ] ) ? $contexts[ $event ] : array( 'component' => 'otp', 'reason' => 'invalid_request' );
+		$context = isset( $contexts[ $event ] )
+			? $contexts[ $event ]
+			: array( 'component' => 'otp', 'reason' => 'invalid_request' );
 		$record = array(
 			'created_at' => $created_at ? $created_at : gmdate( 'Y-m-d H:i:s' ),
 			'severity' => 'warning',
