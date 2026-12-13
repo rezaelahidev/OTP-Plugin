@@ -17,6 +17,19 @@ final class SetupWizardTest extends TestCase {
 		melipayamak_otp_test_reset_state();
 	}
 
+	public function test_registers_authenticated_read_and_write_routes(): void {
+		$wizard = new SetupWizard();
+		$wizard->register_rest_routes();
+
+		$this->assertCount( 1, $GLOBALS['otp_test_rest_routes'] );
+		$this->assertSame( 'melipayamak-otp/v1', $GLOBALS['otp_test_rest_routes'][0][0] );
+		$this->assertSame( '/setup-wizard', $GLOBALS['otp_test_rest_routes'][0][1] );
+		$this->assertSame(
+			array( 'GET', 'POST' ),
+			array_column( $GLOBALS['otp_test_rest_routes'][0][2], 'methods' )
+		);
+	}
+
 	public function test_fresh_activation_starts_the_wizard_without_touching_settings(): void {
 		$wizard = new SetupWizard();
 		$wizard->activate();
