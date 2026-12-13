@@ -26,6 +26,7 @@ final class SetupWizard {
 	 */
 	public function register(): void {
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
+		add_action( 'admin_notices', array( $this, 'render_admin_notice' ) );
 	}
 
 	/**
@@ -63,9 +64,17 @@ final class SetupWizard {
 		$current_step = isset( $stored['current_step'] ) && in_array( $stored['current_step'], self::STEPS, true )
 			? $stored['current_step']
 			: 'welcome';
-		$completed_steps = isset( $stored['completed_steps'] ) && is_array( $stored['completed_steps'] )
-			? array_values( array_intersect( self::STEPS, $stored['completed_steps'] ) )
+		$stored_completed_steps = isset( $stored['completed_steps'] ) && is_array( $stored['completed_steps'] )
+			? $stored['completed_steps']
 			: array();
+		$completed_steps = array_values(
+			array_filter(
+				self::STEPS,
+				static function ( string $step ) use ( $stored_completed_steps ): bool {
+					return in_array( $step, $stored_completed_steps, true );
+				}
+			)
+		);
 
 		return array(
 			'status'          => $status,
@@ -75,6 +84,36 @@ final class SetupWizard {
 				? (int) $stored['updated_at']
 				: 0,
 		);
+	}
+
+	/**
+	 * Displays a first-run entry point without redirecting administrators away
+	 * from the screen they were working on after plugin activation.
+	 */
+	public function render_admin_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) || 'in_progress' !== self::get_state()['status'] ) {
+			return;
+		}
+
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( 'melipayamak-otp' === $page ) {
+			return;
+		}
+
+		$setup_url = add_query_arg( 'page', 'melipayamak-otp', admin_url( 'admin.php' ) );
+		?>
+		<div class="notice notice-info">
+			<p>
+				<?php
+				printf(
+					/* translators: %s: link to the plugin setup wizard. */
+					esc_html__( 'MeliPayamak OTP is ready. %s to complete the initial setup.', 'melipayamak-otp' ),
+					'<a href="' . esc_url( $setup_url ) . '">' . esc_html__( 'Open the setup guide', 'melipayamak-otp' ) . '</a>'
+				);
+				?>
+			</p>
+		</div>
+		<?php
 	}
 
 	/**
