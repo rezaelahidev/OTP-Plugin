@@ -417,6 +417,7 @@ export function LogsPanel() {
 										<td className="otp-app__logs-row-action">
 											<Button
 												variant="tertiary"
+												className="button otp-app__field-action"
 												onClick={ () =>
 													setSelectedRecord( record )
 												}
