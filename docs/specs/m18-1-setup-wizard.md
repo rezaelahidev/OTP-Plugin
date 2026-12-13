@@ -13,7 +13,7 @@ Offer a resumable, administrator-only guided setup to a genuinely fresh OTP-Plug
 4. Back/Continue navigation persists the current step and completed-step markers through an authenticated REST endpoint.
 5. Save and exit closes the current view but leaves onboarding in_progress, so the administrator resumes at the same step on the next visit.
 6. Skip changes status to skipped, suppressing automatic re-entry. The persistent Setup guide action deliberately restarts onboarding from Welcome.
-7. Finish changes status to completed and suppresses automatic re-entry. The Setup guide action can deliberately restart it.
+7. Finish changes status to completed and suppresses automatic re-entry. In M18.1 this completes only the guide foundation, not the plugin's actual provider/authentication/appearance configuration; later M18 issues replace the placeholders. The Setup guide action can deliberately restart it.
 
 ## State contract
 Persist onboarding separately from melipayamak_otp_settings in the non-autoloaded option melipayamak_otp_setup_wizard.
