@@ -16,6 +16,7 @@ type SetupWizardProps = {
 	endpoint: string;
 	nonce: string;
 	onClose: () => void;
+	direction: 'rtl' | 'ltr';
 };
 
 const STEP_COPY: Record<
@@ -65,6 +66,7 @@ export function SetupWizard( {
 	endpoint,
 	nonce,
 	onClose,
+	direction,
 }: SetupWizardProps ) {
 	const [ state, setState ] = useState( () =>
 		normalizeSetupWizardState( initialState )
@@ -184,7 +186,7 @@ export function SetupWizard( {
 			onRequestClose={ closeWizard }
 			isDismissible={ false }
 		>
-			<div className="otp-setup-wizard">
+			<div className="otp-setup-wizard" dir={ direction }>
 			<div className="otp-setup-wizard__surface">
 				<header className="otp-setup-wizard__header">
 					<p className="otp-setup-wizard__eyebrow">
