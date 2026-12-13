@@ -226,7 +226,14 @@ final class SetupWizard {
 			}
 		}
 
-		$completed_steps = array_values( array_unique( $completed ) );
+		$completed_steps = array_values(
+			array_filter(
+				self::STEPS,
+				static function ( string $step ) use ( $completed ): bool {
+					return in_array( $step, $completed, true );
+				}
+			)
+		);
 		if ( 'completed' === $status && ( 'review' !== $current_step || count( $completed_steps ) !== count( self::STEPS ) ) ) {
 			return new WP_Error(
 				'otp_setup_incomplete_completion',
