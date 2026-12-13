@@ -803,9 +803,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect(
 		confirmation.getByRole( 'button', { name: 'Confirm clear all' } )
 	).toHaveClass( /otp-app__button--danger/ );
-	const confirmClearButton = confirmation.getByRole( 'button', {
-		name: 'Confirm clear all',
-	} );
+	const confirmClearButton = confirmation.locator(
+		'.otp-app__button--danger'
+	);
 	await confirmClearButton.click();
 	await expect( confirmClearButton ).toBeDisabled();
 	await expect( confirmation.getByRole( 'button', { name: 'Clearing…' } ) ).toBeVisible();
