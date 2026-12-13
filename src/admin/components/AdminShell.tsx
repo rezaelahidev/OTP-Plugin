@@ -84,7 +84,9 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const [ resetIntent, setResetIntent ] = useState< ResetIntent >( null );
 	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );
 	const [ setupWizardVisible, setSetupWizardVisible ] = useState(
-		() => bootstrap?.setupWizard?.state.status === 'in_progress'
+		() =>
+			new URLSearchParams( window.location.search ).get( 'setup' ) === '1' &&
+			bootstrap?.setupWizard?.state.status === 'in_progress'
 	);
 	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
