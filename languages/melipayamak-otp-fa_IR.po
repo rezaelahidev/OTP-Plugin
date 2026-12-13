@@ -2640,8 +2640,8 @@ msgid "Continue"
 msgstr "ادامه"
 
 #: includes/Admin/SetupWizard.php
-msgid "MeliPayamak OTP is ready. %s to complete the initial setup."
-msgstr "افزونه ملی پیامک OTP آماده است. برای تکمیل راه‌اندازی اولیه %s."
+msgid "MeliPayamak OTP is ready. %s to begin the initial setup."
+msgstr "افزونه ملی پیامک OTP آماده است. برای شروع راه‌اندازی اولیه %s."
 
 #: includes/Admin/SetupWizard.php
 msgid "Open the setup guide"
