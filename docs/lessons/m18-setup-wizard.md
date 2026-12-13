@@ -19,6 +19,7 @@
 - Keep card, field, spacing, typography, color, radius, shadow, and motion decisions token-based. Avoid a one-off wizard visual language.
 - Preserve RTL/LTR through logical properties and inherited direction. Test long Persian labels and narrow widths.
 - A dialog needs managed focus and keyboard semantics; prefer the WordPress Modal primitive over a hand-built dialog wrapper.
+- WordPress Modal renders through a portal outside the admin app root. Keep wizard selectors globally namespaced to the wizard classes rather than relying on an admin-root ancestor selector; the stylesheet itself must still be enqueued only on the plugin admin page.
 - Respect reduced-motion preferences and keep progress feedback available to assistive technology.
 
 ## Validation
