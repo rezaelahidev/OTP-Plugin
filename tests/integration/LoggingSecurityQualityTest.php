@@ -99,6 +99,12 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 			$hook_events[] = array( $event, $context );
 		};
 		add_action( 'melipayamak_otp_log_event', $hook_callback, 10, 2 );
+		$http_requests = array();
+		$http_callback = static function ( $preempt, $args, $url ) use ( &$http_requests ) {
+			$http_requests[] = $url;
+			return $preempt;
+		};
+		add_filter( 'pre_http_request', $http_callback, 10, 3 );
 
 		$log_file = tempnam( sys_get_temp_dir(), 'otp-logs-' );
 		$this->assertNotFalse( $log_file );
@@ -115,14 +121,35 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 			$rows = $wpdb->get_results( 'SELECT * FROM ' . $this->repository->get_table_name() );
 			$this->assertCount( count( $events ), $rows );
 			$this->assertCount( count( $events ), $hook_events );
+			$this->assertSame( array_keys( $events ), array_column( $hook_events, 0 ) );
+			$this->assertSame( array(), $http_requests );
 
 			$controller = new LogsController( $this->repository );
 			$response = $controller->list_logs( new WP_REST_Request( 'GET', '/melipayamak-otp/v1/logs' ) );
 			$this->assertIsArray( $response );
 			$this->assertCount( count( $events ), $response['items'] );
+			$expected_fields = array(
+				'id',
+				'created_at',
+				'severity',
+				'category',
+				'event',
+				'component',
+				'reason',
+				'status_code',
+				'status_label',
+				'count',
+				'batch',
+			);
+			foreach ( $response['items'] as $item ) {
+				$this->assertSame( $expected_fields, array_keys( $item ) );
+			}
 
-			$observable = serialize( array( $rows, $hook_events, $response ) );
-			$observable .= (string) file_get_contents( $log_file );
+			$log_output = (string) file_get_contents( $log_file );
+			foreach ( array_keys( $events ) as $event ) {
+				$this->assertStringContainsString( $event, $log_output );
+			}
+			$observable = serialize( array( $rows, $hook_events, $response ) ) . $log_output;
 			foreach ( $canaries as $canary ) {
 				$values = is_array( $canary ) ? array( $canary['nested']['secret'] ) : array( $canary );
 				foreach ( $values as $value ) {
@@ -131,6 +158,7 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 			}
 		} finally {
 			remove_action( 'melipayamak_otp_log_event', $hook_callback, 10 );
+			remove_filter( 'pre_http_request', $http_callback, 10 );
 			ini_set( 'error_log', (string) $previous_error_log );
 			if ( is_string( $log_file ) && file_exists( $log_file ) ) {
 				unlink( $log_file );
