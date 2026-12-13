@@ -95,8 +95,8 @@ final class SetupWizard {
 			return;
 		}
 
-		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-		if ( 'melipayamak-otp' === $page ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && 'toplevel_page_melipayamak-otp' === $screen->id ) {
 			return;
 		}
 
@@ -189,6 +189,15 @@ final class SetupWizard {
 			);
 		}
 
+		$allowed_keys = array( 'status', 'current_step', 'completed_steps' );
+		if ( array_diff( array_keys( $submitted ), $allowed_keys ) ) {
+			return new WP_Error(
+				'otp_setup_unknown_field',
+				__( 'The setup progress contains an unsupported field.', 'melipayamak-otp' ),
+				array( 'status' => 400 )
+			);
+		}
+
 		$status       = isset( $submitted['status'] ) && is_string( $submitted['status'] ) ? sanitize_key( $submitted['status'] ) : '';
 		$current_step = isset( $submitted['current_step'] ) && is_string( $submitted['current_step'] ) ? sanitize_key( $submitted['current_step'] ) : '';
 		$completed    = isset( $submitted['completed_steps'] ) && is_array( $submitted['completed_steps'] ) ? $submitted['completed_steps'] : null;
@@ -216,10 +225,19 @@ final class SetupWizard {
 			}
 		}
 
+		$completed_steps = array_values( array_unique( $completed ) );
+		if ( 'completed' === $status && ( 'review' !== $current_step || count( $completed_steps ) !== count( self::STEPS ) ) ) {
+			return new WP_Error(
+				'otp_setup_incomplete_completion',
+				__( 'Complete every setup step before finishing the wizard.', 'melipayamak-otp' ),
+				array( 'status' => 400 )
+			);
+		}
+
 		$state = array(
 			'status'          => $status,
 			'current_step'    => $current_step,
-			'completed_steps' => array_values( array_unique( $completed ) ),
+			'completed_steps' => $completed_steps,
 			'updated_at'      => time(),
 		);
 
