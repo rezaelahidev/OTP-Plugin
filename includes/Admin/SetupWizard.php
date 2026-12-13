@@ -19,7 +19,7 @@ final class SetupWizard {
 	private const OPTION_NAME    = 'melipayamak_otp_setup_wizard';
 	private const REST_NAMESPACE = 'melipayamak-otp/v1';
 	private const REST_ROUTE     = '/setup-wizard';
-	private const STEPS           = array( 'welcome', 'provider', 'authentication', 'appearance', 'review' );
+	private const STEPS          = array( 'welcome', 'provider', 'authentication', 'appearance', 'review' );
 
 	/**
 	 * Registers the setup wizard REST routes.
@@ -167,9 +167,10 @@ final class SetupWizard {
 	/**
 	 * Returns the current setup state.
 	 *
+	 * @param WP_REST_Request $request Current REST request.
 	 * @return array<string, mixed> Public wizard state.
 	 */
-	public function read_state(): array {
+	public function read_state( WP_REST_Request $request ): array {
 		return self::get_state();
 	}
 
