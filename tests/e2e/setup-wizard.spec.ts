@@ -96,4 +96,17 @@ test( 'opens only from the explicit setup entry point and resumes saved progress
 		viewport: document.documentElement.clientWidth,
 	} ) );
 	expect( dimensions.width ).toBeLessThanOrEqual( dimensions.viewport );
+
+	for ( let step = 0; step < 4; step++ ) {
+		await page.getByRole( 'dialog' ).getByRole( 'button', { name: 'Continue' } ).click();
+	}
+	await expect(
+		page.getByRole( 'dialog' ).getByRole( 'heading', { name: 'Review and finish' } )
+	).toBeVisible();
+	await page.getByRole( 'dialog' ).getByRole( 'button', { name: 'Finish setup' } ).click();
+	await expect( page.getByRole( 'dialog' ) ).toBeHidden();
+
+	await page.reload();
+	await expect( adminApp ).toBeVisible();
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 } );
