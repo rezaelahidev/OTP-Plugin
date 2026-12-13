@@ -39,10 +39,23 @@
 }
 
 /* M18.1 — first-run onboarding, using the shared MeliPayamak brand tokens. */
+.otp-setup-wizard-modal .components-modal__header {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+.otp-setup-wizard-modal .components-modal__content {
+	padding: 0;
+}
+
 .otp-setup-wizard {
-	position: fixed;
-	z-index: 10010;
-	inset: var(--wp-admin--admin-bar--height, 32px) 0 0;
+	position: relative;
+	z-index: auto;
+	min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
 	display: grid;
 	overflow-y: auto;
 	place-items: center;
