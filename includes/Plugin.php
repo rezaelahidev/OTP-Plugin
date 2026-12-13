@@ -74,7 +74,7 @@ final class Plugin {
 	 *
 	 * @var Settings
 	 */
-	private $settings;
+	private $settings;\n\n\t/**\n\t * First-run onboarding lifecycle and REST contract.\n\t *\n\t * @var SetupWizard\n\t */\n\tprivate $setup_wizard;
 
 	/**
 	 * Phone identity schema lifecycle.
@@ -166,7 +166,7 @@ final class Plugin {
 
 		$this->admin_page          = new AdminPage( $plugin_directory );
 		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
-		$this->settings            = new Settings();
+		$this->settings            = new Settings();\n\t\t$this->setup_wizard        = new SetupWizard();
 		$this->logging_schema = new LoggingSchema();
 		$this->logging_repository = new LoggingRepository();
 		$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
@@ -241,7 +241,7 @@ final class Plugin {
 		add_action( 'init', array( $this, 'load_text_domain' ) );
 		$this->admin_page->register();
 		$this->assets->register();
-		$this->settings->register();
+		$this->setup_wizard->register();\n\t\t$this->settings->register();
 		$this->logging_schema->register();
 		$this->logs_controller->register();
 		$this->phone_identity_schema->register();
@@ -250,7 +250,7 @@ final class Plugin {
 		$this->authentication_controller->register();
 		$this->provider_test_controller->register();
 		$this->authentication_embed_controller->register();
-		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
+		// Register onboarding before settings so it can distinguish a fresh install\n\t\t// from an existing installation without overwriting existing options.\n\t\tregister_activation_hook( $this->plugin_file, array( $this->setup_wizard, 'activate' ) );\n\t\tregister_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->logging_schema, 'maybe_upgrade' ) );
