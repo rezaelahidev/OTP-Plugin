@@ -132,6 +132,13 @@ export function SetupWizard( {
 	}
 
 	async function closeWizard(): Promise< void > {
+		const saved = await persist( { ...state, status: 'in_progress' } );
+		if ( saved ) {
+			onClose();
+		}
+	}
+
+	async function skipWizard(): Promise< void > {
 		const saved = await persist( { ...state, status: 'skipped' } );
 		if ( saved ) {
 			onClose();
@@ -259,6 +266,13 @@ export function SetupWizard( {
 				</div>
 
 				<footer className="otp-setup-wizard__footer">
+					<Button
+						variant="tertiary"
+						onClick={ skipWizard }
+						disabled={ isSaving }
+					>
+						{ __( 'Skip setup', 'melipayamak-otp' ) }
+					</Button>
 					<Button
 						variant="secondary"
 						onClick={ () => move( 'previous' ) }
