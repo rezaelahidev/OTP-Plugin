@@ -622,9 +622,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
 	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
 	await expect( logsPanel.locator( '.otp-app__field' ) ).toHaveCount( 3 );
-	await expect(
-		logsPanel.locator( '.otp-app__logs-filters' )
-	).toHaveJSProperty( 'scrollWidth', await logsPanel.locator( '.otp-app__logs-filters' ).evaluate( ( element ) => element.clientWidth ) );
+	const filterDimensions = await logsPanel
+		.locator( '.otp-app__logs-filters' )
+		.evaluate( ( element ) => ( {
+			scrollWidth: element.scrollWidth,
+			clientWidth: element.clientWidth,
+		} ) );
+	expect( filterDimensions.scrollWidth ).toBeLessThanOrEqual(
+		filterDimensions.clientWidth
+	);
 	await expect( logsPanel.getByRole( 'button', { name: 'Apply filters' } ) ).toHaveClass( /otp-app__field-action--primary/ );
 	await expect( logsPanel.getByRole( 'button', { name: 'Reset' } ) ).toHaveClass( /otp-app__field-action/ );
 	await page.setViewportSize( { width: 390, height: 844 } );
@@ -850,8 +856,15 @@ test( 'Logs tab reads and clears a persisted record through real WordPress REST'
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
 
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
-	const confirmation = page.getByRole( 'dialog' );
+	let confirmation = page.getByRole( 'dialog' );
 	await expect( confirmation ).toBeVisible();
+	await expect( confirmation.getByRole( 'button', { name: 'Cancel' } ) ).toHaveClass( /otp-app__button--neutral/ );
+	await confirmation.getByRole( 'button', { name: 'Cancel' } ).click();
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await expect( confirmation.getByRole( 'button', { name: 'Confirm clear all' } ) ).toHaveClass( /otp-app__button--danger/ );
 	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
 
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
