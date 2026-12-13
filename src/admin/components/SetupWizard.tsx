@@ -127,7 +127,7 @@ export function SetupWizard( {
 					: __(
 							'An unexpected error occurred. Please try again.',
 							'melipayamak-otp'
-						)
+					  )
 			);
 			return false;
 		} finally {
