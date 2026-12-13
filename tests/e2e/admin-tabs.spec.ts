@@ -631,8 +631,12 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( filterDimensions.scrollWidth ).toBeLessThanOrEqual(
 		filterDimensions.clientWidth
 	);
-	await expect( logsPanel.getByRole( 'button', { name: 'Apply filters' } ) ).toHaveClass( /button-primary/ );
-	await expect( logsPanel.getByRole( 'button', { name: 'Reset' } ) ).toHaveClass( /otp-app__field-action/ );
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'Apply filters' } )
+	).toHaveClass( /button-primary/ );
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'Reset' } )
+	).toHaveClass( /otp-app__field-action/ );
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
@@ -652,9 +656,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'OTP delivery failed' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
-	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toHaveClass( /otp-app__button--danger/ );
-	await expect( logsPanel.getByRole( 'button', { name: 'View details' } ) ).toHaveClass( /otp-app__field-action/ );
-	await expect( logsPanel.getByRole( 'button', { name: 'Load more' } ) ).toHaveClass( /otp-app__field-action/ );
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'Clear all logs' } )
+	).toHaveClass( /otp-app__button--danger/ );
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'View details' } )
+	).toHaveClass( /otp-app__field-action/ );
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'Load more' } )
+	).toHaveClass( /otp-app__field-action/ );
 	await expect( logsPanel.locator( 'input[type="search"]' ) ).toHaveCount( 0 );
 	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
 	expect( requests[ 0 ]?.nonce ).toBeTruthy();
@@ -772,13 +782,17 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
 	let confirmation = page.getByRole( 'dialog' );
 	await expect( confirmation ).toBeVisible();
-	await expect( confirmation.getByRole( 'button', { name: 'Cancel' } ) ).toHaveClass( /otp-app__button--neutral/ );
+	await expect(
+		confirmation.getByRole( 'button', { name: 'Cancel' } )
+	).toHaveClass( /otp-app__button--neutral/ );
 	await confirmation.getByRole( 'button', { name: 'Cancel' } ).click();
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
 	confirmation = page.getByRole( 'dialog' );
 	await expect( confirmation ).toBeVisible();
-	await expect( confirmation.getByRole( 'button', { name: 'Confirm clear all' } ) ).toHaveClass( /otp-app__button--danger/ );
+	await expect(
+		confirmation.getByRole( 'button', { name: 'Confirm clear all' } )
+	).toHaveClass( /otp-app__button--danger/ );
 	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
