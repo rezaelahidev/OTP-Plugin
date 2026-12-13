@@ -379,12 +379,14 @@ export function AdminShell( { direction }: AdminShellProps ) {
 
 					<header className="otp-app__page-header">
 						<h1>{ activeTabLabel }</h1>
-						<Button
-							variant="secondary"
-							onClick={ () => setSetupWizardVisible( true ) }
-						>
-							{ __( 'Setup guide', 'melipayamak-otp' ) }
-						</Button>
+						{ bootstrap?.setupWizard && (
+							<Button
+								variant="secondary"
+								onClick={ () => setSetupWizardVisible( true ) }
+							>
+								{ __( 'Setup guide', 'melipayamak-otp' ) }
+							</Button>
+						) }
 					</header>
 
 					<nav
