@@ -300,6 +300,45 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 		$this->assertSame( 1, $response['items'][0]['id'] );
 	}
 
+	public function test_rest_storage_failures_are_generic_and_do_not_leak_database_details(): void {
+		$database = new class() {
+			public $prefix = 'wp_';
+			public $last_error = 'synthetic SQL connection secret';
+
+			public function prepare( $query, $arguments = array() ) {
+				return $query;
+			}
+
+			public function get_results( $query, $output ) {
+				return null;
+			}
+
+			public function get_var( $query ) {
+				return null;
+			}
+		};
+		$controller = new LogsController( new LoggingRepository( $database ) );
+
+		$list_error = $controller->list_logs(
+			new WP_REST_Request( 'GET', '/melipayamak-otp/v1/logs' )
+		);
+		$this->assertInstanceOf( WP_Error::class, $list_error );
+		$this->assertSame( 'logs_storage_unavailable', $list_error->get_error_code() );
+		$this->assertSame( 'Operational logs are temporarily unavailable.', $list_error->get_error_message() );
+
+		$clear_error = $controller->clear_logs(
+			new WP_REST_Request( 'DELETE', '/melipayamak-otp/v1/logs' )
+		);
+		$this->assertInstanceOf( WP_Error::class, $clear_error );
+		$this->assertSame( 'logs_clear_failed', $clear_error->get_error_code() );
+		$this->assertSame(
+			'Operational logs could not be cleared. Please try again.',
+			$clear_error->get_error_message()
+		);
+		$this->assertStringNotContainsString( 'synthetic SQL connection secret', $list_error->get_error_message() );
+		$this->assertStringNotContainsString( 'synthetic SQL connection secret', $clear_error->get_error_message() );
+	}
+
 	public function test_rest_routes_reject_missing_invalid_and_insufficient_authorization(): void {
 		$controller = new LogsController( $this->repository );
 		$request = new WP_REST_Request( 'GET', '/melipayamak-otp/v1/logs' );
