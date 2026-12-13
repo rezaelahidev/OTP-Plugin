@@ -630,7 +630,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		logsPanel.getByRole( 'button', { name: 'Apply filters' } )
 	).toHaveClass( /button-primary/ );
 	await expect(
-		logsPanel.getByRole( 'button', { name: 'Reset' } )
+		logsPanel.getByRole( 'button', { name: 'Reset', exact: true } )
 	).toHaveClass( /otp-app__field-action/ );
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
