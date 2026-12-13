@@ -100,14 +100,14 @@ final class SetupWizard {
 			return;
 		}
 
-		$setup_url = add_query_arg( 'page', 'melipayamak-otp', admin_url( 'admin.php' ) );
+		$setup_url = add_query_arg( array( 'page' => 'melipayamak-otp', 'setup' => '1' ), admin_url( 'admin.php' ) );
 		?>
 		<div class="notice notice-info">
 			<p>
 				<?php
 				printf(
 					/* translators: %s: link to the plugin setup wizard. */
-					esc_html__( 'MeliPayamak OTP is ready. %s to complete the initial setup.', 'melipayamak-otp' ),
+					wp_kses_post( __( 'MeliPayamak OTP is ready. %s to complete the initial setup.', 'melipayamak-otp' ) ),
 					'<a href="' . esc_url( $setup_url ) . '">' . esc_html__( 'Open the setup guide', 'melipayamak-otp' ) . '</a>'
 				);
 				?>
