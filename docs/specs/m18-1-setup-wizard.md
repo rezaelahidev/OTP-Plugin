@@ -8,7 +8,7 @@ Offer a resumable, administrator-only guided setup to a genuinely fresh OTP-Plug
 
 ## User journey
 1. Plugin activation initializes onboarding state only when the plugin settings option does not yet exist.
-2. An administrator sees a non-blocking WordPress admin notice linking to the plugin's setup guide. The wizard also opens automatically when the administrator visits the OTP-Plugin settings page while onboarding is in progress.
+2. An administrator sees a non-blocking WordPress admin notice linking to the plugin's setup guide. The link opens the wizard through an explicit setup query flag; routine visits to settings are never blocked. A persistent Setup guide action also allows deliberate restart/revisit.
 3. The wizard presents the shared step sequence: Welcome → SMS Provider → Authentication → Appearance → Review & Finish.
 4. Back/Continue navigation persists the current step and completed-step markers through an authenticated REST endpoint.
 5. Save and exit closes the current view but leaves onboarding in_progress, so the administrator resumes at the same step on the next visit.
