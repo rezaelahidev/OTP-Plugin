@@ -199,6 +199,7 @@ export function SetupWizard( {
 						</p>
 						<Button
 							variant="tertiary"
+							className="otp-setup-wizard__button--text"
 							onClick={ closeWizard }
 							disabled={ isSaving }
 							aria-label={ __( 'Save progress and exit setup', 'melipayamak-otp' ) }
@@ -282,6 +283,7 @@ export function SetupWizard( {
 					<footer className="otp-setup-wizard__footer">
 						<Button
 							variant="tertiary"
+							className="otp-setup-wizard__button--text"
 							onClick={ skipWizard }
 							disabled={ isSaving }
 						>
@@ -289,6 +291,7 @@ export function SetupWizard( {
 						</Button>
 						<Button
 							variant="secondary"
+							className="otp-setup-wizard__button--secondary"
 							onClick={ () => move( 'previous' ) }
 							disabled={ isSaving || activeIndex === 0 }
 						>
