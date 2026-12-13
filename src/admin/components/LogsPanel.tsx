@@ -512,12 +512,18 @@ export function LogsPanel() {
 							value: '',
 							label: __( 'All severities', 'melipayamak-otp' ),
 						},
-						{ value: 'info', label: __( 'Info', 'melipayamak-otp' ) },
+						{
+							value: 'info',
+							label: __( 'Info', 'melipayamak-otp' ),
+						},
 						{
 							value: 'warning',
 							label: __( 'Warning', 'melipayamak-otp' ),
 						},
-						{ value: 'error', label: __( 'Error', 'melipayamak-otp' ) },
+						{
+							value: 'error',
+							label: __( 'Error', 'melipayamak-otp' ),
+						},
 					] }
 					onChange={ ( value ) => updateFilter( 'severity', value ) }
 				/>
