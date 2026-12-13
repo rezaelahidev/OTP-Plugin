@@ -200,6 +200,11 @@
 	background: var(--otp-neutral-0);
 }
 
+.otp-setup-wizard button:focus-visible {
+	outline: 3px solid rgba(31, 148, 206, 0.35);
+	outline-offset: 3px;
+}
+
 .otp-setup-wizard .components-button.otp-setup-wizard__button--primary {
 	min-height: 46px;
 	border: 0;
@@ -213,12 +218,6 @@
 	line-height: 1.5;
 	box-shadow: 0 2px 5px rgba(255, 255, 255, 0.25), 0 5px 15px rgba(106, 200, 71, 0.35);
 	transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out, background 200ms ease-in-out;
-}
-
-.otp-setup-wizard .components-button.otp-setup-wizard__button--primary:hover {
-	transform: translateY(-2px);
-	background: var(--otp-brand-600);
-	color: var(--otp-neutral-0);
 }
 
 .otp-setup-wizard .components-button.otp-setup-wizard__button--secondary {
@@ -235,11 +234,6 @@
 	transition: background 200ms ease-in-out, color 200ms ease-in-out;
 }
 
-.otp-setup-wizard .components-button.otp-setup-wizard__button--secondary:hover {
-	background: var(--otp-brand-500);
-	color: var(--otp-neutral-0);
-}
-
 .otp-setup-wizard .components-button.otp-setup-wizard__button--text {
 	min-height: 44px;
 	border: 0;
@@ -252,20 +246,26 @@
 	font-weight: 500;
 }
 
+.otp-setup-wizard .components-button.otp-setup-wizard__button--primary:hover {
+	transform: translateY(-2px);
+	background: var(--otp-brand-600);
+	color: var(--otp-neutral-0);
+}
+
+.otp-setup-wizard .components-button.otp-setup-wizard__button--secondary:hover {
+	background: var(--otp-brand-500);
+	color: var(--otp-neutral-0);
+}
+
 .otp-setup-wizard .components-button.otp-setup-wizard__button--text:hover {
 	background: transparent;
 	color: var(--otp-brand-600);
 }
 
-.otp-setup-wizard .components-button:disabled {
+.otp-setup-wizard .components-button:disabled:disabled {
 	cursor: not-allowed;
 	opacity: 0.55;
 	transform: none;
-}
-
-.otp-setup-wizard button:focus-visible {
-	outline: 3px solid rgba(31, 148, 206, 0.35);
-	outline-offset: 3px;
 }
 
 @media (max-width: 782px) {
