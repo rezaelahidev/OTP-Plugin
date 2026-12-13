@@ -1837,7 +1837,6 @@ msgctxt "block title"
 msgid "ورود و ثبت‌نام ملی پیامک"
 msgstr "ورود و ثبت‌نام ملی پیامک"
 
-
 #: blocks/authentication/block.json
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
@@ -2049,7 +2048,6 @@ msgstr "سرویس‌دهنده صوتی نتوانست درخواست را تأ
 #: includes/Frontend/AuthenticationFormRenderer.php
 msgid "Seconds"
 msgstr "ثانیه"
-
 
 #: src/admin/components/LogsPanel.tsx
 #: build/index.js:1
@@ -2499,7 +2497,6 @@ msgstr "تاریخ پایان (شمسی)"
 msgid "Enter valid Jalali dates in YYYY/MM/DD format for both fields."
 msgstr "برای هر دو فیلد، تاریخ شمسی معتبر را با قالب YYYY/MM/DD وارد کنید."
 
-
 #: src/admin/components/LogsPanel.tsx
 #: build/index.js:1
 msgid "From date (Gregorian)"
@@ -2571,11 +2568,6 @@ msgid "Review and finish"
 msgstr "بازبینی و پایان"
 
 #: src/admin/components/SetupWizard.tsx
-#: build/index.js:1
-msgid "Review your setup and finish the initial configuration."
-msgstr "پیکربندی خود را بررسی و تنظیمات اولیه را تکمیل کنید."
-
-#: src/admin/components/SetupWizard.tsx
 #: includes/Admin/SetupWizard.php
 #: build/index.js:1
 msgid "Setup progress could not be saved. Please try again."
@@ -2634,11 +2626,6 @@ msgstr "این راهنمای گام‌به‌گام به شما کمک می‌�
 
 #: src/admin/components/SetupWizard.tsx
 #: build/index.js:1
-msgid "The setup foundation is ready. Continue with the remaining onboarding steps to configure your website."
-msgstr "زیرساخت راه‌اندازی آماده است. مراحل باقی‌مانده را ادامه دهید تا وب‌سایت خود را پیکربندی کنید."
-
-#: src/admin/components/SetupWizard.tsx
-#: build/index.js:1
 msgid "Skip setup"
 msgstr "رد کردن راه‌اندازی"
 
@@ -2646,11 +2633,6 @@ msgstr "رد کردن راه‌اندازی"
 #: build/index.js:1
 msgid "Back"
 msgstr "بازگشت"
-
-#: src/admin/components/SetupWizard.tsx
-#: build/index.js:1
-msgid "Finish setup"
-msgstr "پایان راه‌اندازی"
 
 #: src/admin/components/SetupWizard.tsx
 #: build/index.js:1
@@ -2688,3 +2670,18 @@ msgstr "پیشرفت راه‌اندازی شامل فیلدی پشتیبانی�
 #: includes/Admin/SetupWizard.php
 msgid "Complete every setup step before finishing the wizard."
 msgstr "پیش از پایان راه‌اندازی، همه مراحل را تکمیل کنید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Review the onboarding guide and finish this introduction."
+msgstr "راهنمای راه‌اندازی را بازبینی و این مقدمه را به پایان برسانید."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "This completes the setup guide foundation only. Provider, authentication, and appearance configuration will be added in the remaining onboarding steps."
+msgstr "این فقط زیرساخت راهنمای راه‌اندازی را تکمیل می‌کند. پیکربندی سرویس‌دهنده پیامک، احراز هویت و ظاهر در مراحل بعدی راه‌اندازی اضافه خواهند شد."
+
+#: src/admin/components/SetupWizard.tsx
+#: build/index.js:1
+msgid "Finish guide"
+msgstr "پایان راهنما"
