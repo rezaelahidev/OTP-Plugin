@@ -615,6 +615,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	const severitySelect = logsPanel.locator( '#otp-logs-filter-severity' );
+	const categorySelect = logsPanel.locator( '#otp-logs-filter-category' );
+	const eventSelect = logsPanel.locator( '#otp-logs-filter-event' );
+	await expect( severitySelect ).toHaveClass( /otp-app__select/ );
+	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
+	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
+	await expect( logsPanel.locator( '.otp-app__field' ) ).toHaveCount( 3 );
+	await expect( logsPanel.getByRole( 'button', { name: 'Apply filters' } ) ).toHaveClass( /otp-app__field-action--primary/ );
+	await expect( logsPanel.getByRole( 'button', { name: 'Reset' } ) ).toHaveClass( /otp-app__field-action/ );
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
@@ -638,10 +647,14 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
 	expect( requests[ 0 ]?.nonce ).toBeTruthy();
 
-	await logsPanel.getByLabel( 'Severity' ).selectOption( 'error' );
+	await severitySelect.selectOption( 'error' );
+	await categorySelect.selectOption( 'delivery' );
+	await eventSelect.selectOption( 'authentication.delivery_failed' );
 	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
-	expect( requests[ requests.length - 1 ]?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBe( 'delivery' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBe( 'authentication.delivery_failed' );
 
 	const fromDateTrigger = logsPanel.getByRole( 'button', {
 		name: 'From date (Jalali)',
@@ -707,6 +720,18 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		requests.at( -1 )?.url.searchParams.get( 'date_to' )
 	).toBe( selectedIsoDate );
 
+	await logsPanel.getByRole( 'button', { name: 'Reset' } ).click();
+	await expect( severitySelect ).toHaveValue( '' );
+	await expect( categorySelect ).toHaveValue( '' );
+	await expect( eventSelect ).toHaveValue( '' );
+	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveValue( '' );
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 4 );
+	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_from' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_to' ) ).toBeNull();
+
 	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
 	const details = page.getByRole( 'dialog' );
 	await expect( details ).toBeVisible();
@@ -732,8 +757,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBe( '100' );
 
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
-	const confirmation = page.getByRole( 'dialog' );
+	let confirmation = page.getByRole( 'dialog' );
 	await expect( confirmation ).toBeVisible();
+	await expect( confirmation.getByRole( 'button', { name: 'Cancel' } ) ).toHaveClass( /otp-app__button--neutral/ );
+	await confirmation.getByRole( 'button', { name: 'Cancel' } ).click();
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await expect( confirmation.getByRole( 'button', { name: 'Confirm clear all' } ) ).toHaveClass( /otp-app__button--danger/ );
 	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
@@ -768,6 +800,10 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
 
+	await expect( logsPanel ).toHaveCSS( 'direction', 'ltr' );
+	await expect( logsPanel.locator( '#otp-logs-filter-severity' ) ).toHaveClass( /otp-app__select/ );
+	await expect( logsPanel.locator( '#otp-logs-filter-category' ) ).toHaveClass( /otp-app__select/ );
+	await expect( logsPanel.locator( '#otp-logs-filter-event' ) ).toHaveClass( /otp-app__select/ );
 	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
 	await expect(
 		logsPanel.locator( 'input[type="date"]' ).first()
