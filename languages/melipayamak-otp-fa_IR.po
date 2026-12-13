@@ -2680,3 +2680,11 @@ msgstr "وضعیت پیشرفت راه‌اندازی شامل مقداری پش
 #: includes/Admin/SetupWizard.php
 msgid "The setup progress contains an unsupported step."
 msgstr "پیشرفت راه‌اندازی شامل مرحله‌ای پشتیبانی‌نشده است."
+
+#: includes/Admin/SetupWizard.php
+msgid "The setup progress contains an unsupported field."
+msgstr "پیشرفت راه‌اندازی شامل فیلدی پشتیبانی‌نشده است."
+
+#: includes/Admin/SetupWizard.php
+msgid "Complete every setup step before finishing the wizard."
+msgstr "پیش از پایان راه‌اندازی، همه مراحل را تکمیل کنید."
