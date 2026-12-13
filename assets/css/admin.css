@@ -1984,7 +1984,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.otp-setup-wizard__progress-value {
+	.otp-setup-wizard__progress-value,
+	.otp-setup-wizard .components-button {
 		transition: none;
+	}
+
+	.otp-setup-wizard .components-button.otp-setup-wizard__button--primary:hover {
+		transform: none;
 	}
 }
