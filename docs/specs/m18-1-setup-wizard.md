@@ -45,7 +45,7 @@ The public state contains no credentials, provider secrets, or business settings
 - Shared design source: rezaelahidev/melipayamak-ui-kit.
 - Follow AI-HANDOFF.md, styles/tokens.css, styles/components.css, and tokens/tokens.json.
 - Reuse the existing OTP admin shell and its tokenized brand palette, spacing, typography, focus treatment, and responsive patterns. The wizard card uses the shared MeliPayamak white-card treatment, restrained radius/shadow, green primary action, and neutral canvas.
-- Keep styles under the OTP admin root and wizard-specific selectors. Do not edit the UI Kit or leak styles into unrelated WordPress screens.
+- Keep styles namespaced to wizard-specific classes and enqueue them only with the OTP admin assets. WordPress Modal renders through a portal outside the admin app root, so selectors must not depend on an #otp-plugin-admin-app ancestor. Do not edit the UI Kit or leak styles into unrelated WordPress screens.
 - Preserve Persian translations, locale-aware RTL/LTR direction, keyboard focus management, semantic step navigation, and reduced-motion behavior.
 - Do not copy UI Kit font files; continue using the plugin's existing font assets and license constraints.
 
