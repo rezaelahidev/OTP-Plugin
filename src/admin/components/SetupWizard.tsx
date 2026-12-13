@@ -1,4 +1,4 @@
-import { Button, Notice } from '@wordpress/components';
+import { Button, Modal, Notice } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import {
@@ -172,7 +172,12 @@ export function SetupWizard( {
 	}
 
 	return (
-		<div className="otp-setup-wizard" role="dialog" aria-modal="true" aria-labelledby="otp-setup-wizard-title">
+		<Modal
+			title={ __( 'Setup guide', 'melipayamak-otp' ) }
+			onRequestClose={ closeWizard }
+			isDismissible={ false }
+		>
+			<div className="otp-setup-wizard" dir="inherit">
 			<div className="otp-setup-wizard__surface" dir="inherit">
 				<header className="otp-setup-wizard__header">
 					<p className="otp-setup-wizard__eyebrow">
@@ -272,6 +277,6 @@ export function SetupWizard( {
 					) }
 				</footer>
 			</div>
-		</div>
+		</Modal>
 	);
 }
