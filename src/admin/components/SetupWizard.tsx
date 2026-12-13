@@ -207,6 +207,8 @@ export function SetupWizard( {
 			title={ __( 'Setup guide', 'melipayamak-otp' ) }
 			onRequestClose={ closeWizard }
 			isDismissible={ false }
+			isFullScreen
+			className="otp-setup-wizard-modal"
 		>
 			<div className="otp-setup-wizard" dir={ direction }>
 				<div className="otp-setup-wizard__surface">
