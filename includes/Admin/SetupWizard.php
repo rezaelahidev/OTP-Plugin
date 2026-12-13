@@ -107,7 +107,7 @@ final class SetupWizard {
 				<?php
 				printf(
 					/* translators: %s: link to the plugin setup wizard. */
-					wp_kses_post( __( 'MeliPayamak OTP is ready. %s to complete the initial setup.', 'melipayamak-otp' ) ),
+					wp_kses_post( __( 'MeliPayamak OTP is ready. %s to begin the initial setup.', 'melipayamak-otp' ) ),
 					'<a href="' . esc_url( $setup_url ) . '">' . esc_html__( 'Open the setup guide', 'melipayamak-otp' ) . '</a>'
 				);
 				?>
