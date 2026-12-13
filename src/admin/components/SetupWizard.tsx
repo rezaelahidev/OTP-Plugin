@@ -185,7 +185,7 @@ export function SetupWizard( {
 			isDismissible={ false }
 		>
 			<div className="otp-setup-wizard">
-			<div className="otp-setup-wizard__surface" dir="inherit">
+			<div className="otp-setup-wizard__surface">
 				<header className="otp-setup-wizard__header">
 					<p className="otp-setup-wizard__eyebrow">
 						{ __( 'MeliPayamak OTP · Setup', 'melipayamak-otp' ) }
