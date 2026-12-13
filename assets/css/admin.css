@@ -1329,6 +1329,10 @@
 	background: var(--otp-color-surface-subtle, #f8fafc);
 }
 
+#otp-plugin-admin-app .otp-app__logs-filters .otp-app__field {
+	min-width: 0;
+}
+
 #otp-plugin-admin-app .otp-app__logs-filters label {
 	display: grid;
 	gap: 7px;
@@ -1340,10 +1344,8 @@
 	font-size: 12px;
 }
 
-:where(
-#otp-plugin-admin-app .otp-app__logs-filters select,
-#otp-plugin-admin-app .otp-app__logs-filters input
-) {
+/* Date inputs keep their Logs-specific sizing; filter selects use the shared settings control. */
+:where(#otp-plugin-admin-app .otp-app__logs-filters input) {
 	box-sizing: border-box;
 	width: 100%;
 	min-width: 0;
