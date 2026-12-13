@@ -203,7 +203,7 @@ export interface AdminBootstrap {
 	locale?: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
-	setupWizard: SetupWizardBootstrap;
+	setupWizard?: SetupWizardBootstrap;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
 }
