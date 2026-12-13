@@ -184,7 +184,7 @@ export function SetupWizard( {
 			onRequestClose={ closeWizard }
 			isDismissible={ false }
 		>
-			<div className="otp-setup-wizard" dir="inherit">
+			<div className="otp-setup-wizard">
 			<div className="otp-setup-wizard__surface" dir="inherit">
 				<header className="otp-setup-wizard__header">
 					<p className="otp-setup-wizard__eyebrow">
@@ -200,7 +200,14 @@ export function SetupWizard( {
 					</Button>
 				</header>
 
-				<div className="otp-setup-wizard__progress" aria-label={ __( 'Setup progress', 'melipayamak-otp' ) }>
+				<div
+					className="otp-setup-wizard__progress"
+					role="progressbar"
+					aria-label={ __( 'Setup progress', 'melipayamak-otp' ) }
+					aria-valuemin={ 0 }
+					aria-valuemax={ 100 }
+					aria-valuenow={ Math.round( progress ) }
+				>
 					<div
 						className="otp-setup-wizard__progress-value"
 						style={ { width: `${ progress }%` } }
