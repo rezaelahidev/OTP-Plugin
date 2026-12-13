@@ -1344,7 +1344,8 @@
 	font-size: 12px;
 }
 
-/* Date inputs keep their Logs-specific sizing; filter selects use the shared settings control. */
+/* Date inputs keep their Logs-specific sizing. */
+/* Shared select controls own their styles. */
 :where(#otp-plugin-admin-app .otp-app__logs-filters input) {
 	box-sizing: border-box;
 	width: 100%;
