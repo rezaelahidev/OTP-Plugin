@@ -524,7 +524,7 @@ export function LogsPanel() {
 					id="otp-logs-filter-category"
 					label={ __( 'Category', 'melipayamak-otp' ) }
 					value={ filters.category }
-					options={[
+					options={ [
 						{
 							value: '',
 							label: __( 'All categories', 'melipayamak-otp' ),
@@ -532,14 +532,14 @@ export function LogsPanel() {
 						...Object.entries( CATEGORY_LABELS ).map(
 							( [ value, label ] ) => ( { value, label } )
 						),
-					]}
+					] }
 					onChange={( value ) => updateFilter( 'category', value ) }
 				/>
 				<SelectControl
 					id="otp-logs-filter-event"
 					label={ __( 'Event', 'melipayamak-otp' ) }
 					value={ filters.event }
-					options={[
+					options={ [
 						{
 							value: '',
 							label: __( 'All events', 'melipayamak-otp' ),
@@ -547,7 +547,7 @@ export function LogsPanel() {
 						...Object.entries( EVENT_LABELS ).map(
 							( [ value, label ] ) => ( { value, label } )
 						),
-					]}
+					] }
 					onChange={( value ) => updateFilter( 'event', value ) }
 				/>
 				{ usesJalaliCalendar ? (
