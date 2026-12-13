@@ -28,6 +28,9 @@ final class SetupWizardTest extends TestCase {
 			array( 'GET', 'POST' ),
 			array_column( $GLOBALS['otp_test_rest_routes'][0][2], 'methods' )
 		);
+		foreach ( $GLOBALS['otp_test_rest_routes'][0][2] as $endpoint ) {
+			$this->assertSame( array( $wizard, 'permissions_check' ), $endpoint['permission_callback'] );
+		}
 	}
 
 	public function test_fresh_activation_starts_the_wizard_without_touching_settings(): void {
