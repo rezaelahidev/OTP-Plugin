@@ -747,7 +747,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		requests.at( -1 )?.url.searchParams.get( 'date_to' )
 	).toBe( selectedIsoDate );
 
-	await logsPanel.getByRole( 'button', { name: 'Reset' } ).click();
+	await logsPanel.getByRole( 'button', { name: 'Reset', exact: true } ).click();
 	await expect( severitySelect ).toHaveValue( '' );
 	await expect( categorySelect ).toHaveValue( '' );
 	await expect( eventSelect ).toHaveValue( '' );
