@@ -529,7 +529,7 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 	).toBeVisible();
 
 	await adminApp.locator( '.otp-app__save-button' ).click();
-	await expect( adminApp.getByText( 'Settings saved.' ) ).toBeVisible();
+	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
 
 	await page.reload();
 	await expect( adminApp ).toBeVisible();
