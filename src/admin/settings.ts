@@ -188,7 +188,7 @@ export interface OtpSettings {
 	};
 }
 
-export interface AdminBootstrap {
+export interface SetupWizardBootstrap {\n\tstate: import( './setupWizard' ).SetupWizardState;\n\tendpoint: string;\n}\n\nexport interface AdminBootstrap {
 	settings: OtpSettings;
 	saveUrl: string;
 	testUrl: string;
@@ -197,7 +197,7 @@ export interface AdminBootstrap {
 	siteLocale?: string;
 	locale?: string;
 	nonce: string;
-	credentialsSaveAllowed: boolean;
+	credentialsSaveAllowed: boolean;\n\tsetupWizard: SetupWizardBootstrap;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
 }
