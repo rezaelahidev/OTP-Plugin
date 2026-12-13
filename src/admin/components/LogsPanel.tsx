@@ -619,7 +619,7 @@ export function LogsPanel() {
 				<div className="otp-app__logs-filter-actions">
 					<Button
 						variant="primary"
-						className="button otp-app__field-action otp-app__field-action--primary"
+						className="button button-primary"
 						onClick={ applyFilters }
 						disabled={ loading }
 					>
