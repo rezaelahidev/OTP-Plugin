@@ -189,7 +189,7 @@ export interface OtpSettings {
 }
 
 export interface SetupWizardBootstrap {
-	state: import( './setupWizard' ).SetupWizardState;
+	state: import('./setupWizard').SetupWizardState;
 	endpoint: string;
 }
 
