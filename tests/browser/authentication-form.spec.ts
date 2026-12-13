@@ -347,6 +347,57 @@ test( 'shares the phone and otp interaction flow across every template', async (
 	expect( requestCount ).toBe( 5 );
 } );
 
+test( 'routes login and registration OTP requests through the same provider-independent endpoint in every template', async ( { page } ) => {
+	const requests: Array< Record< string, unknown > > = [];
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requests.push( route.request().postDataJSON() );
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'unified-sender-' + requests.length,
+				expires_in: 300,
+				resend_after: 0,
+			} ),
+		} );
+	} );
+
+	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
+		await loadAuthenticationPage( page, createMarkup( { template, customFields: true } ) );
+
+		const loginPanel = page.locator( '[data-auth-panel="login"]' );
+		await loginPanel.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+		await expect( loginPanel.locator( '[data-otp-step]' ) ).toBeVisible();
+
+		await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
+		const registrationPanel = page.locator( '[data-auth-panel="registration"]' );
+		await registrationPanel.getByLabel( 'Display name' ).fill( 'Example User' );
+		await registrationPanel.getByLabel( 'شماره تلفن همراه' ).fill( '09123456788' );
+		await expect( registrationPanel.locator( '[data-otp-step]' ) ).toBeVisible();
+
+		const resend = registrationPanel.getByRole( 'button', { name: 'ارسال مجدد رمز' } );
+		await expect( resend ).toBeEnabled();
+		await resend.click();
+		await expect.poll( () => requests ).toHaveLength( ( [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ].indexOf( template ) + 1 ) * 3 );
+	}
+
+	const expected: Array< Record< string, unknown > > = [];
+	for ( let index = 0; index < 5; index++ ) {
+		expected.push(
+			{ phone: '09123456789', purpose: 'login' },
+			{ phone: '09123456788', purpose: 'registration' },
+			{ phone: '09123456788', purpose: 'registration' }
+		);
+	}
+	expect( requests ).toEqual( expected );
+	for ( const payload of requests ) {
+		expect( payload ).not.toHaveProperty( 'sender_mode' );
+		expect( payload ).not.toHaveProperty( 'sender_line' );
+		expect( payload ).not.toHaveProperty( 'provider' );
+	}
+} );
+
 test( 'supports keyboard navigation and deletion between OTP digit cells', async ( { page } ) => {
 	await page.route( '**/auth/otp/request', ( route ) =>
 		route.fulfill( {

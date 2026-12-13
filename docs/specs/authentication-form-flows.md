@@ -31,7 +31,9 @@ Phone, password, and text/email/phone registration inputs keep their explicit as
 
 ## Delivery and rollout boundary
 
-The current production composition root still uses UnavailableOtpDeliveryGateway. Rendering a form does not enable message delivery and does not make a provider request. OTP requests will return the backend's delivery-unavailable response until a delivery adapter is separately authorized and configured.
+The production composition root reads the private saved settings for each WordPress request and selects the configured MeliPayamak delivery gateway only when the Legacy WebService credential profile and the selected sender mode are valid. Otherwise it uses `UnavailableOtpDeliveryGateway` and fails closed. This selection is server-side and is shared by every rendered template, login/registration purpose, resend request, and the administrator test action.
+
+Basic, DigiKala, Snapp, Tapsi, and Occasion are presentation variants over the same renderer and public authentication routes. The browser never receives provider credentials or chooses the sender mode. It submits only the phone and purpose; the application service creates and manages the challenge, and the provider gateway resolves the configured Direct OTP, Pattern, SmartSMS, or Voice operation. Automated tests use fake transports and never contact MeliPayamak.
 
 M11.6 owns the presentation template collection. M11.8 owns the Gutenberg block and shortcode integration. The renderer is exposed from the plugin composition root for those later entry points to reuse.
 

@@ -56,11 +56,22 @@ The routes intentionally have public permission callbacks because visitors must 
 
 `OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`. The configured provider returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status and an optional receipt ID, which is persisted only in the existing challenge row's internal `provider_receipt_id` column. The unconfigured fallback may return `WP_Error`, which `AuthenticationService` normalizes to a rejection.
 
-The MeliPayamak adapter supports two operations through fixed HTTPS REST endpoints:
+The canonical `otp.sender_mode` setting is the only sender-strategy selector. The production composition root reads the private settings option, validates it with `MeliPayamakProviderConfiguration`, and supplies one `MeliPayamakOtpDeliveryGateway` to both public authentication and the administrator-only test controller. Invalid, missing, or unsupported configuration selects `UnavailableOtpDeliveryGateway` and fails closed.
 
-- Direct OTP: `POST https://rest.payamak-panel.com/api/SendSMS/SendOTP`, with a JSON body (`application/json; charset=utf-8`) containing username, password/API key, sender line, recipient, and generated OTP string in `code`.
-- Approved pattern: `POST https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber`, with username, password/API key, recipient, approved body ID, and an ordered semicolon-delimited `text` string. The adapter uses the M14 semicolon-delimited ordered `text` serialization contract; it does not expose a provider method selector.
+The shared provider gateway maps the four supported modes as follows:
 
+| Canonical mode | Provider operation | Sender configuration |
+|---|---|---|
+| `specific` | Direct OTP (`SendOTP`) | Requires `otp.sender_line` |
+| `service` | Approved pattern (`BaseServiceNumber`) | Uses `provider.pattern_body_id` and ordered variables; no sender-line parameter |
+| `smart` | SmartSMS REST (`Smartsms/Send`) | Uses the ordered `otp.smart_backup_lines` values as primary, fallback one, and fallback two |
+| `voice` | Voice SOAP (`SendVoiceOtp`) | Uses the Legacy WebService credentials; no sender-line parameter |
+
+All four modes require the explicitly selected Legacy WebService credential profile. The Console REST/Auth Token profile is not interchangeable. Provider configuration and dispatch remain server-side; the browser submits only the phone and purpose and cannot choose a sender mode, sender line, credentials, or provider operation.
+
+Login, registration, and resend use the same `/auth/otp/request` route, `AuthenticationService`, and `OtpDeliveryGateway`. The renderer's Basic, DigiKala, Snapp, Tapsi, and Occasion templates are presentation variants only; none selects or calls a provider. The frontend resend action repeats the same request contract with the current form purpose, so it cannot drift to a different delivery mode.
+
+The Direct OTP and Pattern request/response contracts, SmartSMS REST request fields and response compatibility assumption, and Voice SOAP contract/error limitations are maintained in [MeliPayamak Provider Runtime](./melipayamak-provider-runtime.md), [M16.4 Smart OTP Provider](./m16-4-smart-otp-provider.md), and [M16.5 Voice OTP Provider](./m16-5-voice-otp-provider.md).
 For authenticated existing identities, `AuthenticationService` passes the verified identity's WordPress `user_id` to the delivery gateway as server-side context. New registration requests without an existing verified identity pass no user ID. This context is not accepted from REST/browser input and is used only by the provider's allowlisted pattern-variable resolver. User/site values are resolved at send time; absent user-profile values resolve to the non-empty `-` fallback so the REST request never depends on undocumented empty pattern arguments. The resolver may read core WordPress user properties, configured OTP-Plugin registration custom fields, explicitly supported WooCommerce billing metadata, and approved site options only; arbitrary user meta, password/session/token data, and credentials are excluded. Dynamic values are sanitized and semicolons are replaced before serialization so user-controlled content cannot inject extra pattern arguments.
 
 The authentication service remains responsible for challenge creation, code hashing, expiry, attempt limits, resend cooldown, account policy, and failed-delivery cleanup. Only `RetStatus = 1` is accepted as provider success. Definitive rejection and indeterminate outcomes both invalidate the new challenge and return a generic error; ambiguous sends are never retried automatically. Provider failures never expose response bodies or credentials. OTP values are numeric strings without leading zeroes because the direct provider operation expects a numeric code.
