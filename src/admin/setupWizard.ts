@@ -42,8 +42,8 @@ export function normalizeSetupWizardState(
 		? ( state?.current_step as SetupWizardStep )
 		: 'welcome';
 	const completedSteps = Array.isArray( state?.completed_steps )
-		? SETUP_WIZARD_STEPS.filter( ( step ) =>
-				state.completed_steps?.includes( step )
+		? SETUP_WIZARD_STEPS.filter(
+				( step ) => state.completed_steps?.includes( step )
 		  )
 		: [];
 	const status =
