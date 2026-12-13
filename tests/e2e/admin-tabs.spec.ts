@@ -502,6 +502,49 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 } );
 
 
+test( 'Logs opt-in preference persists and explains its local-only behavior', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	let logsPanel = adminApp.locator( '#otp-panel-logs' );
+	let toggle = logsPanel.locator( '#error-reports-enabled' );
+	const initialEnabled = await toggle.isChecked();
+	const nextEnabled = ! initialEnabled;
+
+	await expect(
+		logsPanel.getByText(
+			'Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.'
+		)
+	).toBeVisible();
+
+	await toggle.click();
+	await expect( toggle ).toBeChecked( { checked: nextEnabled } );
+	await expect(
+		logsPanel.getByText(
+			nextEnabled
+				? 'Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.'
+				: 'Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.'
+		)
+	).toBeVisible();
+
+	await adminApp.locator( '.otp-app__save-button' ).click();
+	await expect( adminApp.getByText( 'Settings saved.' ) ).toBeVisible();
+
+	await page.reload();
+	await expect( adminApp ).toBeVisible();
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	logsPanel = adminApp.locator( '#otp-panel-logs' );
+	toggle = logsPanel.locator( '#error-reports-enabled' );
+	await expect( toggle ).toBeChecked( { checked: nextEnabled } );
+
+	await toggle.click();
+	await adminApp.locator( '.otp-app__save-button' ).click();
+	await expect( adminApp.getByText( 'Settings saved.' ) ).toBeVisible();
+	await expect( toggle ).toBeChecked( { checked: initialEnabled } );
+} );
+
+
 test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-all', async ( {
 	page,
 } ) => {
