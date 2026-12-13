@@ -86,6 +86,11 @@ export function SetupWizard( {
 		setError( '' );
 
 		try {
+			const payload = {
+				status: nextState.status,
+				current_step: nextState.current_step,
+				completed_steps: nextState.completed_steps,
+			};
 			const response = await window.fetch( endpoint, {
 				method: 'POST',
 				cache: 'no-store',
@@ -94,7 +99,7 @@ export function SetupWizard( {
 					'Content-Type': 'application/json',
 					'X-WP-Nonce': nonce,
 				},
-				body: JSON.stringify( nextState ),
+				body: JSON.stringify( payload ),
 			} );
 			const responseData: unknown = await response.json();
 
