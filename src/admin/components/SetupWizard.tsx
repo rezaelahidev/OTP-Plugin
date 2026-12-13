@@ -135,8 +135,13 @@ export function SetupWizard( {
 		}
 	}
 
-	async function move( navigationDirection: 'next' | 'previous' ): Promise< void > {
-		const nextStep = getSetupWizardStep( state.current_step, navigationDirection );
+	async function move(
+		navigationDirection: 'next' | 'previous'
+	): Promise< void > {
+		const nextStep = getSetupWizardStep(
+			state.current_step,
+			navigationDirection
+		);
 		const completed = new Set( state.completed_steps );
 		if ( navigationDirection === 'next' ) {
 			completed.add( state.current_step );
@@ -280,7 +285,7 @@ export function SetupWizard( {
 							) }
 							<p className="otp-setup-wizard__step-count">
 								{ __( 'Step', 'melipayamak-otp' ) }{ ' ' }
-								{ activeIndex + 1 } / { ' ' }
+								{ activeIndex + 1 } /{ ' ' }
 								{ SETUP_WIZARD_STEPS.length }
 							</p>
 							<h1 id="otp-setup-wizard-title">
