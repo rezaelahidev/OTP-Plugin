@@ -90,7 +90,7 @@ final class Assets {
 			'melipayamakOtpAdmin',
 			array(
 				'bootstrap' => array(
-					'settings'               => Settings::get_settings(),
+					'settings'               => Settings::get_settings(),\n\t\t\t\t\t'setupWizard'            => array(\n\t\t\t\t\t\t'state'    => SetupWizard::get_state(),\n\t\t\t\t\t\t'endpoint' => rest_url( 'melipayamak-otp/v1/setup-wizard' ),\n\t\t\t\t\t),
 					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
 					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
 					'logsUrl'                => rest_url( 'melipayamak-otp/v1/logs' ),
