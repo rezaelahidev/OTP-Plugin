@@ -751,8 +751,12 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( severitySelect ).toHaveValue( '' );
 	await expect( categorySelect ).toHaveValue( '' );
 	await expect( eventSelect ).toHaveValue( '' );
-	await expect( logsPanel.locator( 'input[type="date"]' ).nth( 0 ) ).toHaveValue( '' );
-	await expect( logsPanel.locator( 'input[type="date"]' ).nth( 1 ) ).toHaveValue( '' );
+	await expect(
+		logsPanel.locator( '.otp-app__jalali-date-trigger' ).nth( 0 )
+	).toContainText( '—' );
+	await expect(
+		logsPanel.locator( '.otp-app__jalali-date-trigger' ).nth( 1 )
+	).toContainText( '—' );
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 4 );
 	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
 	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBeNull();
