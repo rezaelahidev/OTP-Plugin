@@ -509,6 +509,7 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	let logsPanel = adminApp.locator( '#otp-panel-logs' );
 	let toggle = logsPanel.locator( '#error-reports-enabled' );
+	let toggleLabel = logsPanel.locator( 'label[for="error-reports-enabled"]' );
 	const initialEnabled = await toggle.isChecked();
 	const nextEnabled = ! initialEnabled;
 
@@ -518,7 +519,7 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 		)
 	).toBeVisible();
 
-	await toggle.click();
+	await toggleLabel.click();
 	await expect( toggle ).toBeChecked( { checked: nextEnabled } );
 	await expect(
 		logsPanel.getByText(
@@ -536,9 +537,10 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	logsPanel = adminApp.locator( '#otp-panel-logs' );
 	toggle = logsPanel.locator( '#error-reports-enabled' );
+	toggleLabel = logsPanel.locator( 'label[for="error-reports-enabled"]' );
 	await expect( toggle ).toBeChecked( { checked: nextEnabled } );
 
-	await toggle.click();
+	await toggleLabel.click();
 	await adminApp.locator( '.otp-app__save-button' ).click();
 	await expect( adminApp.getByText( 'Settings saved.' ) ).toBeVisible();
 	await expect( toggle ).toBeChecked( { checked: initialEnabled } );
