@@ -187,7 +187,7 @@ export function SetupWizard( {
 			isDismissible={ false }
 		>
 			<div className="otp-setup-wizard" dir={ direction }>
-			<div className="otp-setup-wizard__surface">
+				<div className="otp-setup-wizard__surface">
 				<header className="otp-setup-wizard__header">
 					<p className="otp-setup-wizard__eyebrow">
 						{ __( 'MeliPayamak OTP · Setup', 'melipayamak-otp' ) }
@@ -299,6 +299,7 @@ export function SetupWizard( {
 						</Button>
 					) }
 				</footer>
+				</div>
 			</div>
 		</Modal>
 	);
