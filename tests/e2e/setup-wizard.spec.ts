@@ -110,3 +110,32 @@ test( 'opens only from the explicit setup entry point and resumes saved progress
 	await expect( adminApp ).toBeVisible();
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 } );
+
+test( 'offers the first-run wizard through a non-blocking activation notice', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.getByRole( 'button', { name: 'Setup guide' } ).click();
+
+	const dialog = page.getByRole( 'dialog' );
+	await expect( dialog ).toBeVisible();
+	await dialog.getByRole( 'button', { name: 'Skip setup' } ).click();
+	await expect( dialog ).toBeHidden();
+
+	await adminApp.getByRole( 'button', { name: 'Setup guide' } ).click();
+	await expect(
+		dialog.getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
+	).toBeVisible();
+	await dialog.getByRole( 'button', { name: 'Save and exit' } ).click();
+	await expect( dialog ).toBeHidden();
+
+	await page.goto( new URL( '/wp-admin/plugins.php', baseUrl ).href );
+	const setupNotice = page.getByRole( 'link', { name: 'Open the setup guide' } );
+	await expect( setupNotice ).toBeVisible();
+	await setupNotice.click();
+	await expect( page ).toHaveURL( /page=melipayamak-otp.*setup=1/ );
+	await expect( page.getByRole( 'dialog' ) ).toBeVisible();
+	await expect(
+		page.getByRole( 'dialog' ).getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
+	).toBeVisible();
+} );
