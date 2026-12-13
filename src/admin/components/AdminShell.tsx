@@ -85,7 +85,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );
 	const [ setupWizardVisible, setSetupWizardVisible ] = useState(
 		() =>
-			new URLSearchParams( window.location.search ).get( 'setup' ) === '1' &&
+			new URLSearchParams( window.location.search ).get( 'setup' ) ===
+				'1' &&
 			bootstrap?.setupWizard?.state.status === 'in_progress'
 	);
 	const saveInFlightRef = useRef( false );
