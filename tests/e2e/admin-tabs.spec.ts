@@ -564,6 +564,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			} );
 
 			if ( request.method() === 'DELETE' ) {
+				await new Promise( ( resolve ) => setTimeout( resolve, 150 ) );
 				await route.fulfill( {
 					status: 200,
 					contentType: 'application/json',
@@ -573,6 +574,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			}
 
 			const secondPage = url.searchParams.get( 'before_id' ) === '100';
+			if ( secondPage ) {
+				await new Promise( ( resolve ) => setTimeout( resolve, 150 ) );
+			}
 			const item = secondPage
 				? {
 						id: 99,
@@ -622,15 +626,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
 	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
 	await expect( logsPanel.locator( '.otp-app__field' ) ).toHaveCount( 3 );
-	const filterDimensions = await logsPanel
-		.locator( '.otp-app__logs-filters' )
-		.evaluate( ( element ) => ( {
-			scrollWidth: element.scrollWidth,
-			clientWidth: element.clientWidth,
-		} ) );
-	expect( filterDimensions.scrollWidth ).toBeLessThanOrEqual(
-		filterDimensions.clientWidth
-	);
 	await expect(
 		logsPanel.getByRole( 'button', { name: 'Apply filters' } )
 	).toHaveClass( /button-primary/ );
@@ -640,6 +635,16 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
+
+	const filterDimensions = await logsPanel
+		.locator( '.otp-app__logs-filters' )
+		.evaluate( ( element ) => ( {
+			scrollWidth: element.scrollWidth,
+			clientWidth: element.clientWidth,
+		} ) );
+	expect( filterDimensions.scrollWidth ).toBeLessThanOrEqual(
+		filterDimensions.clientWidth
+	);
 	expect(
 		await logsPanel.evaluate( ( element ) => getComputedStyle( element ).direction )
 	).toBe( 'rtl' );
@@ -775,7 +780,12 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await page.keyboard.press( 'Escape' );
 	await expect( details ).toHaveCount( 0 );
 
-	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
+	const loadMoreButton = logsPanel.locator(
+		'.otp-app__logs-pagination button'
+	);
+	await loadMoreButton.click();
+	await expect( loadMoreButton ).toBeDisabled();
+	await expect( loadMoreButton ).toContainText( 'Loading…' );
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
 	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBe( '100' );
 
@@ -793,7 +803,12 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect(
 		confirmation.getByRole( 'button', { name: 'Confirm clear all' } )
 	).toHaveClass( /otp-app__button--danger/ );
-	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
+	const confirmClearButton = confirmation.getByRole( 'button', {
+		name: 'Confirm clear all',
+	} );
+	await confirmClearButton.click();
+	await expect( confirmClearButton ).toBeDisabled();
+	await expect( confirmation.getByRole( 'button', { name: 'Clearing…' } ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 	expect( requests[ requests.length - 1 ]?.method ).toBe( 'DELETE' );
