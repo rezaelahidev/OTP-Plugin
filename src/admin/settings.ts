@@ -188,7 +188,12 @@ export interface OtpSettings {
 	};
 }
 
-export interface SetupWizardBootstrap {\n\tstate: import( './setupWizard' ).SetupWizardState;\n\tendpoint: string;\n}\n\nexport interface AdminBootstrap {
+export interface SetupWizardBootstrap {
+	state: import( './setupWizard' ).SetupWizardState;
+	endpoint: string;
+}
+
+export interface AdminBootstrap {
 	settings: OtpSettings;
 	saveUrl: string;
 	testUrl: string;
@@ -197,7 +202,8 @@ export interface SetupWizardBootstrap {\n\tstate: import( './setupWizard' ).Setu
 	siteLocale?: string;
 	locale?: string;
 	nonce: string;
-	credentialsSaveAllowed: boolean;\n\tsetupWizard: SetupWizardBootstrap;
+	credentialsSaveAllowed: boolean;
+	setupWizard: SetupWizardBootstrap;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
 }
