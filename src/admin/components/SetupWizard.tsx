@@ -103,19 +103,31 @@ export function SetupWizard( {
 			} );
 			const responseData: unknown = await response.json();
 
-			if ( ! response.ok || ! responseData || typeof responseData !== 'object' ) {
+			if (
+				! response.ok ||
+				! responseData ||
+				typeof responseData !== 'object'
+			) {
 				throw new Error(
-					__( 'Setup progress could not be saved. Please try again.', 'melipayamak-otp' )
+					__(
+						'Setup progress could not be saved. Please try again.',
+						'melipayamak-otp'
+					)
 				);
 			}
 
-			setState( normalizeSetupWizardState( responseData as SetupWizardState ) );
+			setState(
+				normalizeSetupWizardState( responseData as SetupWizardState )
+			);
 			return true;
 		} catch ( requestError ) {
 			setError(
 				requestError instanceof Error
 					? requestError.message
-					: __( 'An unexpected error occurred. Please try again.', 'melipayamak-otp' )
+					: __(
+							'An unexpected error occurred. Please try again.',
+							'melipayamak-otp'
+						)
 			);
 			return false;
 		} finally {
@@ -123,10 +135,10 @@ export function SetupWizard( {
 		}
 	}
 
-	async function move( direction: 'next' | 'previous' ): Promise< void > {
-		const nextStep = getSetupWizardStep( state.current_step, direction );
+	async function move( navigationDirection: 'next' | 'previous' ): Promise< void > {
+		const nextStep = getSetupWizardStep( state.current_step, navigationDirection );
 		const completed = new Set( state.completed_steps );
-		if ( direction === 'next' ) {
+		if ( navigationDirection === 'next' ) {
 			completed.add( state.current_step );
 		}
 
@@ -195,19 +207,25 @@ export function SetupWizard( {
 				<div className="otp-setup-wizard__surface">
 					<header className="otp-setup-wizard__header">
 						<p className="otp-setup-wizard__eyebrow">
-							{ __( 'MeliPayamak OTP · Setup', 'melipayamak-otp' ) }
+							{ __(
+								'MeliPayamak OTP · Setup',
+								'melipayamak-otp'
+							) }
 						</p>
 						<Button
 							variant="tertiary"
 							className="otp-setup-wizard__button--text"
 							onClick={ closeWizard }
 							disabled={ isSaving }
-							aria-label={ __( 'Save progress and exit setup', 'melipayamak-otp' ) }
+							aria-label={ __(
+								'Save progress and exit setup',
+								'melipayamak-otp'
+							) }
 						>
 							{ __( 'Save and exit', 'melipayamak-otp' ) }
 						</Button>
 					</header>
-	
+
 					<div
 						className="otp-setup-wizard__progress"
 						role="progressbar"
@@ -221,15 +239,29 @@ export function SetupWizard( {
 							style={ { width: `${ progress }%` } }
 						/>
 					</div>
-	
+
 					<div className="otp-setup-wizard__body">
-						<nav className="otp-setup-wizard__steps" aria-label={ __( 'Setup steps', 'melipayamak-otp' ) }>
+						<nav
+							className="otp-setup-wizard__steps"
+							aria-label={ __(
+								'Setup steps',
+								'melipayamak-otp'
+							) }
+						>
 							<ol>
 								{ SETUP_WIZARD_STEPS.map( ( step, index ) => (
 									<li
 										key={ step }
-										className={ step === state.current_step ? 'is-active' : '' }
-										aria-current={ step === state.current_step ? 'step' : undefined }
+										className={
+											step === state.current_step
+												? 'is-active'
+												: ''
+										}
+										aria-current={
+											step === state.current_step
+												? 'step'
+												: undefined
+										}
 									>
 										<span className="otp-setup-wizard__step-number">
 											{ index + 1 }
@@ -239,7 +271,7 @@ export function SetupWizard( {
 								) ) }
 							</ol>
 						</nav>
-	
+
 						<main className="otp-setup-wizard__content">
 							{ error && (
 								<Notice status="error" isDismissible={ false }>
@@ -247,20 +279,28 @@ export function SetupWizard( {
 								</Notice>
 							) }
 							<p className="otp-setup-wizard__step-count">
-								{ __( 'Step', 'melipayamak-otp' ) } { activeIndex + 1 } / { SETUP_WIZARD_STEPS.length }
+								{ __( 'Step', 'melipayamak-otp' ) }{ ' ' }
+								{ activeIndex + 1 } / { ' ' }
+								{ SETUP_WIZARD_STEPS.length }
 							</p>
-							<h1 id="otp-setup-wizard-title">{ activeCopy.title }</h1>
+							<h1 id="otp-setup-wizard-title">
+								{ activeCopy.title }
+							</h1>
 							<p className="otp-setup-wizard__description">
 								{ activeCopy.description }
 							</p>
-							{ state.current_step !== 'welcome' && state.current_step !== 'review' && (
-								<div className="otp-setup-wizard__placeholder" role="status">
-									{ __(
-										'Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged.',
-										'melipayamak-otp'
-									) }
-								</div>
-							) }
+							{ state.current_step !== 'welcome' &&
+								state.current_step !== 'review' && (
+									<div
+										className="otp-setup-wizard__placeholder"
+										role="status"
+									>
+										{ __(
+											'Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged.',
+											'melipayamak-otp'
+										) }
+									</div>
+								) }
 							{ state.current_step === 'welcome' && (
 								<div className="otp-setup-wizard__placeholder">
 									{ __(
@@ -279,7 +319,7 @@ export function SetupWizard( {
 							) }
 						</main>
 					</div>
-	
+
 					<footer className="otp-setup-wizard__footer">
 						<Button
 							variant="tertiary"
@@ -299,20 +339,20 @@ export function SetupWizard( {
 						</Button>
 						{ state.current_step === 'review' ? (
 							<Button
-							variant="primary"
-							className="otp-setup-wizard__button--primary"
-							onClick={ finishWizard }
-							disabled={ isSaving }
-						>
+								variant="primary"
+								className="otp-setup-wizard__button--primary"
+								onClick={ finishWizard }
+								disabled={ isSaving }
+							>
 								{ __( 'Finish guide', 'melipayamak-otp' ) }
 							</Button>
 						) : (
 							<Button
-							variant="primary"
-							className="otp-setup-wizard__button--primary"
-							onClick={ () => move( 'next' ) }
-							disabled={ isSaving }
-						>
+								variant="primary"
+								className="otp-setup-wizard__button--primary"
+								onClick={ () => move( 'next' ) }
+								disabled={ isSaving }
+							>
 								{ __( 'Continue', 'melipayamak-otp' ) }
 							</Button>
 						) }
