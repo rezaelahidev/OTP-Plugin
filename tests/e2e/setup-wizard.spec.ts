@@ -108,7 +108,7 @@ test( 'opens only from the explicit setup entry point and resumes saved progress
 	await expect(
 		page.getByRole( 'dialog' ).getByRole( 'heading', { name: 'Review and finish' } )
 	).toBeVisible();
-	await page.getByRole( 'dialog' ).getByRole( 'button', { name: 'Finish setup' } ).click();
+	await page.getByRole( 'dialog' ).getByRole( 'button', { name: 'Finish guide' } ).click();
 	await expect( page.getByRole( 'dialog' ) ).toBeHidden();
 
 	await page.reload();
