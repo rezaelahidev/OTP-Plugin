@@ -54,7 +54,7 @@ const STEP_COPY: Record<
 	review: {
 		title: __( 'Review and finish', 'melipayamak-otp' ),
 		description: __(
-			'Review your setup and finish the initial configuration.',
+			'Review the onboarding guide and finish this introduction.',
 			'melipayamak-otp'
 		),
 	},
@@ -272,7 +272,7 @@ export function SetupWizard( {
 							{ state.current_step === 'review' && (
 								<div className="otp-setup-wizard__placeholder">
 									{ __(
-										'The setup foundation is ready. Continue with the remaining onboarding steps to configure your website.',
+										'This completes the setup guide foundation only. Provider, authentication, and appearance configuration will be added in the remaining onboarding steps.',
 										'melipayamak-otp'
 									) }
 								</div>
@@ -304,7 +304,7 @@ export function SetupWizard( {
 							onClick={ finishWizard }
 							disabled={ isSaving }
 						>
-								{ __( 'Finish setup', 'melipayamak-otp' ) }
+								{ __( 'Finish guide', 'melipayamak-otp' ) }
 							</Button>
 						) : (
 							<Button
