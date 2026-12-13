@@ -46,6 +46,9 @@ test( 'opens only from the explicit setup entry point and resumes saved progress
 	await adminApp.getByRole( 'button', { name: 'Setup guide' } ).click();
 	const dialog = page.getByRole( 'dialog' );
 	await expect( dialog ).toBeVisible();
+	await expect(
+		dialog.getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
+	).toBeVisible();
 	await dialog.getByRole( 'button', { name: 'Skip setup' } ).click();
 	await expect( dialog ).toBeHidden();
 
