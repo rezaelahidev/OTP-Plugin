@@ -147,7 +147,8 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 			$table,
 			&$inserted_during_clear
 		): string {
-			if ( ! $inserted_during_clear && false !== strpos( $query, 'DELETE FROM ' . $table . ' WHERE id <= 2' ) ) {
+			$delete_prefix = 'DELETE FROM ' . $table . ' WHERE id <= 2';
+			if ( ! $inserted_during_clear && false !== strpos( $query, $delete_prefix ) ) {
 				$inserted_during_clear = true;
 				$this->insert_record( 'authentication.verification_failed' );
 			}
@@ -183,15 +184,15 @@ final class LoggingSecurityQualityTest extends WP_UnitTestCase {
 					', ',
 					array(
 						'UTC_TIMESTAMP()',
-					"'warning'",
-					"'authentication'",
-					"'authentication.request_blocked'",
-					"'otp'",
-					"'rate_limited'",
-					'NULL',
-					'NULL',
-					'NULL',
-					'NULL',
+						"'warning'",
+						"'authentication'",
+						"'authentication.request_blocked'",
+						"'otp'",
+						"'rate_limited'",
+						'NULL',
+						'NULL',
+						'NULL',
+						'NULL',
 				)
 				) . ')'
 			);
