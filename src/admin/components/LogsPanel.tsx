@@ -534,7 +534,7 @@ export function LogsPanel() {
 							( [ value, label ] ) => ( { value, label } )
 						),
 					] }
-					onChange={( value ) => updateFilter( 'category', value ) }
+					onChange={ ( value ) => updateFilter( 'category', value ) }
 				/>
 				<SelectControl
 					id="otp-logs-filter-event"
@@ -549,7 +549,7 @@ export function LogsPanel() {
 							( [ value, label ] ) => ( { value, label } )
 						),
 					] }
-					onChange={( value ) => updateFilter( 'event', value ) }
+					onChange={ ( value ) => updateFilter( 'event', value ) }
 				/>
 				{ usesJalaliCalendar ? (
 					<JalaliDatePicker
