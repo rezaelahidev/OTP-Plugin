@@ -468,7 +468,7 @@ export function UsageGuide( props: UsageGuideProps ) {
 							</p>
 							<p>
 								{ __(
-									'Styles controls the site-wide appearance. Block settings can override presentation for that block only. Authentication and security rules remain controlled by plugin settings.',
+									'Styles controls the site-wide appearance. Block attributes can override the template or visual options for that block; empty values inherit site-wide settings. Authentication and security rules remain controlled by plugin settings.',
 									'melipayamak-otp'
 								) }
 							</p>
