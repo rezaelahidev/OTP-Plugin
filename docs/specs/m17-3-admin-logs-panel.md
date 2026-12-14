@@ -209,3 +209,12 @@ The initial Logs panel implementation is complete. A focused consistency follow-
 - Keep the previous/next month buttons and month/year selectors on the same 38px control height.
 - Present the Logs filter controls in a modern bordered surface with grouped select/date rows and a visually distinct action area. Preserve the desktop two-column relationship (fields in the first column, actions in the second) and stack the action area responsively on narrow screens.
 - Cover RTL date order, select outside dismissal, equal calendar control heights, and responsive filter layout in Playwright.
+
+
+### M17.5 review follow-up — modal-based filter experience
+- The Logs page toolbar exposes a dedicated filter opener with a semantic Tabler filter icon and an accessible expanded/dialog state.
+- All filter controls are rendered inside a WordPress modal; the page no longer reserves persistent space for the filter form.
+- The modal follows the supplied Persian RTL reference: three selects in the first row, two date pickers below a divider, and a distinct bottom action surface with full-width Apply and Reset actions.
+- Apply and Reset actions include semantic Tabler icons. The opener displays a compact count of selected filters.
+- A valid Apply closes the modal and applies the selected filters. Invalid date ranges leave the modal open and preserve the existing validation feedback. Reset restores empty filters and closes the modal.
+- Existing labels are reused to avoid introducing translation debt. Playwright coverage exercises the modal opener, icon, modal fields, filtering/reset behavior, and both Jalali and Gregorian modes.
