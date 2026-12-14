@@ -175,7 +175,7 @@ final class Plugin {
 		$this->admin_page          = new AdminPage( $plugin_directory );
 		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings            = new Settings();
-		$this->setup_wizard        = new UsageGuide();
+		$this->usage_guide        = new UsageGuide();
 		$this->logging_schema = new LoggingSchema();
 		$this->logging_repository = new LoggingRepository();
 		$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
@@ -250,7 +250,7 @@ final class Plugin {
 		add_action( 'init', array( $this, 'load_text_domain' ) );
 		$this->admin_page->register();
 		$this->assets->register();
-		$this->setup_wizard->register();
+		$this->usage_guide->register();
 		$this->settings->register();
 		$this->logging_schema->register();
 		$this->logs_controller->register();
@@ -262,7 +262,7 @@ final class Plugin {
 		$this->authentication_embed_controller->register();
 		// Register onboarding before settings so it can distinguish a fresh install
 		// from an existing installation without overwriting existing options.
-		register_activation_hook( $this->plugin_file, array( $this->setup_wizard, 'activate' ) );
+		register_activation_hook( $this->plugin_file, array( $this->usage_guide, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
