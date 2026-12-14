@@ -2294,6 +2294,7 @@
 }
 
 @media (max-width: 600px) {
+
 	.otp-usage-guide__shortcode-control {
 		grid-template-columns: minmax(0, 1fr);
 	}
