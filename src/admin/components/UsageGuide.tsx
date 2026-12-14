@@ -39,15 +39,17 @@ function copyTextToClipboard( value: string ): void {
  * Provides a keyboard-accessible shortcode copy control with live feedback.
  */
 function ShortcodeCopyControl() {
-	const [ copyStatus, setCopyStatus ] = useState< 'idle' | 'copied' | 'error' >(
-		'idle'
-	);
+	const [ copyStatus, setCopyStatus ] = useState<
+		'idle' | 'copied' | 'error'
+	>( 'idle' );
 
 	async function copyShortcode(): Promise< void > {
 		try {
 			if ( navigator.clipboard?.writeText ) {
 				try {
-					await navigator.clipboard.writeText( AUTHENTICATION_SHORTCODE );
+					await navigator.clipboard.writeText(
+						AUTHENTICATION_SHORTCODE
+					);
 				} catch {
 					copyTextToClipboard( AUTHENTICATION_SHORTCODE );
 				}
@@ -70,15 +72,19 @@ function ShortcodeCopyControl() {
 			>
 				{ __( 'Copy shortcode', 'melipayamak-otp' ) }
 			</button>
-			<p className="otp-usage-guide__copy-status" role="status" aria-live="polite">
+			<p
+				className="otp-usage-guide__copy-status"
+				role="status"
+				aria-live="polite"
+			>
 				{ copyStatus === 'copied'
 					? __( 'Shortcode copied.', 'melipayamak-otp' )
 					: copyStatus === 'error'
-						? __(
+					? __(
 							'Copy failed. Select the shortcode text and copy it manually.',
 							'melipayamak-otp'
-						)
-						: '' }
+					  )
+					: '' }
 			</p>
 		</div>
 	);
@@ -335,7 +341,10 @@ export function UsageGuide( props: UsageGuideProps ) {
 			pages={ [
 				{
 					content: (
-						<div className="otp-usage-guide__page" dir={ direction }>
+						<div
+							className="otp-usage-guide__page"
+							dir={ direction }
+						>
 							<h1>
 								{ __(
 									'Welcome to MeliPayamak OTP',
@@ -354,8 +363,8 @@ export function UsageGuide( props: UsageGuideProps ) {
 								registrationEnabled={ registrationEnabled }
 								separateForms={ separateForms }
 								verificationMode={
-								settings.login_register.verification_mode
-							}
+									settings.login_register.verification_mode
+								}
 								otpLength={ settings.otp.length }
 							/>
 						</div>
@@ -363,7 +372,10 @@ export function UsageGuide( props: UsageGuideProps ) {
 				},
 				{
 					content: (
-						<div className="otp-usage-guide__page" dir={ direction }>
+						<div
+							className="otp-usage-guide__page"
+							dir={ direction }
+						>
 							<h1>
 								{ __(
 									'Add the form with the WordPress block editor',
@@ -373,27 +385,27 @@ export function UsageGuide( props: UsageGuideProps ) {
 							<ol className="otp-usage-guide__steps">
 								<li>
 									{ __(
-									'Create a new page or edit an existing page.',
-									'melipayamak-otp'
-								) }
+										'Create a new page or edit an existing page.',
+										'melipayamak-otp'
+									) }
 								</li>
 								<li>
 									{ __(
-									'Open the block inserter with the + button.',
-									'melipayamak-otp'
-								) }
+										'Open the block inserter with the + button.',
+										'melipayamak-otp'
+									) }
 								</li>
 								<li>
 									{ __(
-									'Search for the MeliPayamak authentication block and select it.',
-									'melipayamak-otp'
-								) }
+										'Search for the MeliPayamak authentication block and select it.',
+										'melipayamak-otp'
+									) }
 								</li>
 								<li>
 									{ __(
-									'Publish or update the page, then view it on your website.',
-									'melipayamak-otp'
-								) }
+										'Publish or update the page, then view it on your website.',
+										'melipayamak-otp'
+									) }
 								</li>
 							</ol>
 							<div
@@ -401,20 +413,36 @@ export function UsageGuide( props: UsageGuideProps ) {
 								aria-hidden="true"
 							>
 								<div className="otp-usage-guide__block-toolbar">
-									<span className="otp-usage-guide__block-plus">+</span>
-									<span>{ __( 'Add block', 'melipayamak-otp' ) }</span>
+									<span className="otp-usage-guide__block-plus">
+										+
+									</span>
+									<span>
+										{ __( 'Add block', 'melipayamak-otp' ) }
+									</span>
 								</div>
 								<div className="otp-usage-guide__block-search">
 									<span aria-hidden="true">⌕</span>
-									<span>{ __( 'Search blocks', 'melipayamak-otp' ) }</span>
+									<span>
+										{ __(
+											'Search blocks',
+											'melipayamak-otp'
+										) }
+									</span>
 								</div>
 								<div className="otp-usage-guide__block-result">
-									<span className="otp-usage-guide__block-symbol" aria-hidden="true">
+									<span
+										className="otp-usage-guide__block-symbol"
+										aria-hidden="true"
+									>
 										▦
 									</span>
 									<span>
-										<strong>ورود و ثبت‌نام ملی پیامک</strong>
-										<code dir="ltr">melipayamak-otp/authentication</code>
+										<strong>
+											ورود و ثبت‌نام ملی پیامک
+										</strong>
+										<code dir="ltr">
+											melipayamak-otp/authentication
+										</code>
 									</span>
 								</div>
 							</div>
@@ -429,7 +457,10 @@ export function UsageGuide( props: UsageGuideProps ) {
 				},
 				{
 					content: (
-						<div className="otp-usage-guide__page" dir={ direction }>
+						<div
+							className="otp-usage-guide__page"
+							dir={ direction }
+						>
 							<h1>
 								{ __(
 									'Add the form with a shortcode',
@@ -445,19 +476,22 @@ export function UsageGuide( props: UsageGuideProps ) {
 							<ShortcodeCopyControl />
 							<ol className="otp-usage-guide__steps">
 								<li>
-									{ __('Create a new page or edit an existing page.', 'melipayamak-otp') }
+									{ __(
+										'Create a new page or edit an existing page.',
+										'melipayamak-otp'
+									) }
 								</li>
 								<li>
 									{ __(
-									'Add a Shortcode block, paste the shortcode, and save or publish the page.',
-									'melipayamak-otp'
-								) }
+										'Add a Shortcode block, paste the shortcode, and save or publish the page.',
+										'melipayamak-otp'
+									) }
 								</li>
 								<li>
 									{ __(
-									'View the published page to confirm the form appears.',
-									'melipayamak-otp'
-								) }
+										'View the published page to confirm the form appears.',
+										'melipayamak-otp'
+									) }
 								</li>
 							</ol>
 							<p>
@@ -477,12 +511,15 @@ export function UsageGuide( props: UsageGuideProps ) {
 								type="button"
 								onClick={ onOpenStyles }
 							>
-								{ __('Open Styles settings', 'melipayamak-otp') }
+								{ __(
+									'Open Styles settings',
+									'melipayamak-otp'
+								) }
 							</button>
 						</div>
 					),
 				},
-			]
+			] }
 		/>
 	);
 }
