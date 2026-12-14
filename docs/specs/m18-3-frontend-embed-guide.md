@@ -40,7 +40,7 @@ Extend the first-use WordPress Guide with practical, accurate instructions for p
 - All new UI strings must use the `melipayamak-otp` text domain and have Persian translations in POT, PO, MO, and Jed JSON catalogs.
 - The block-inserter illustration must not be presented as a real interactive editor or accept input.
 - The guide must not submit authentication forms, call authentication endpoints, send OTPs/SMS, or change settings.
-- Explain the distinction only where useful: Styles controls site-wide appearance; block attributes can override presentation for that block. Authentication/security behavior remains controlled by plugin settings.
+- Explain the distinction only where useful: Styles controls site-wide appearance; block attributes can override the template or visual options for one block, while empty values inherit site-wide settings. Authentication/security behavior remains controlled by plugin settings.
 
 ## Tests
 
