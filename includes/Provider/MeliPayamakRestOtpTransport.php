@@ -42,6 +42,28 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	}
 
 	/**
+	 * Send the complete administrator-defined message through REST Send SMS.
+	 *
+	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
+	 * @param string $destination National-format recipient.
+	 * @param string $text Message after OTP substitution.
+	 * @return MeliPayamakTransportResult|WP_Error
+	 */
+	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
+		return $this->request(
+			'Send',
+			array(
+				'username' => $configuration->username(),
+				'password' => $configuration->password(),
+				'from'     => $configuration->sender(),
+				'to'       => $destination,
+				'text'     => $text,
+			),
+			false
+		);
+	}
+
+	/**
 	 * Send generated OTP content through the provider's SmartSMS REST operation.
 	 *
 	 * The official MeliPayamak PHP REST client uses POST form fields at

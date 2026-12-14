@@ -96,7 +96,19 @@ final class Settings {
 			return;
 		}
 		$version = $settings['schema_version'];
-		if ( 2 <= $version || 1 !== $version ) {
+		if ( 3 <= $version || ! in_array( $version, array( 1, 2 ), true ) ) {
+			return;
+		}
+
+		if ( 2 === $version ) {
+			$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] ) ? $settings['otp'] : array();
+			if ( isset( $otp['sender_mode'] ) && 'specific' === $otp['sender_mode'] ) {
+				$otp['sender_mode'] = 'default';
+			}
+			$otp['custom_message'] = isset( $otp['custom_message'] ) && is_string( $otp['custom_message'] ) ? $otp['custom_message'] : '';
+			$settings['otp'] = $otp;
+			$settings['schema_version'] = 3;
+			update_option( self::OPTION_NAME, $settings, false );
 			return;
 		}
 
@@ -145,7 +157,7 @@ final class Settings {
 			unset( $settings['provider']['delivery_method'] );
 		}
 		unset( $settings['general'] );
-		$settings['schema_version'] = 2;
+		$settings['schema_version'] = 3;
 
 		update_option( self::OPTION_NAME, $settings, false );
 	}
@@ -354,7 +366,7 @@ final class Settings {
 	 */
 	public static function defaults(): array {
 		return array(
-			'schema_version' => 2,
+			'schema_version' => 3,
 			'login_register' => array(
 				'template_id'            => 'basic',
 				'verification_mode'      => 'otp',
@@ -380,6 +392,7 @@ final class Settings {
 				'resend_delay_seconds' => 60,
 				'sender_mode'          => 'unconfigured',
 				'sender_line'          => '',
+				'custom_message'       => 'Your verification code is {{otp}}',
 				'smart_backup_lines'   => array( '', '', '' ),
 			),
 			'styles'         => array(
@@ -447,8 +460,8 @@ final class Settings {
 			return $error;
 		}
 
-		if ( 2 !== ( isset( $settings['schema_version'] ) ? $settings['schema_version'] : null ) ) {
-			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 2.', 'melipayamak-otp' ) );
+		if ( 3 !== ( isset( $settings['schema_version'] ) ? $settings['schema_version'] : null ) ) {
+			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 3.', 'melipayamak-otp' ) );
 		}
 
 		$login_register = $this->validate_group(
@@ -663,7 +676,7 @@ final class Settings {
 			return $error;
 		}
 
-		if ( ! in_array( $otp['sender_mode'], array( 'unconfigured', 'specific', 'service', 'smart', 'voice' ), true ) ) {
+		if ( ! in_array( $otp['sender_mode'], array( 'unconfigured', 'default', 'specific', 'service', 'smart', 'voice' ), true ) ) {
 			return $this->invalid_setting( 'otp.sender_mode', __( 'Choose an allowed sender mode.', 'melipayamak-otp' ) );
 		}
 
@@ -672,8 +685,16 @@ final class Settings {
 			return $otp['sender_line'];
 		}
 
-		if ( 'specific' === $otp['sender_mode'] && '' === trim( $otp['sender_line'] ) ) {
-			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for direct OTP delivery.', 'melipayamak-otp' ) );
+		if ( in_array( $otp['sender_mode'], array( 'default', 'specific' ), true ) && '' === trim( $otp['sender_line'] ) ) {
+			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for this delivery mode.', 'melipayamak-otp' ) );
+		}
+
+		if ( ! isset( $otp['custom_message'] ) || ! is_string( $otp['custom_message'] ) || strlen( $otp['custom_message'] ) > 4000 ) {
+			return $this->invalid_setting( 'otp.custom_message', __( 'Provide a message within the allowed length.', 'melipayamak-otp' ) );
+		}
+		$otp['custom_message'] = sanitize_textarea_field( $otp['custom_message'] );
+		if ( 'specific' === $otp['sender_mode'] && ( '' === trim( $otp['custom_message'] ) || false === strpos( $otp['custom_message'], '{{otp}}' ) ) ) {
+			return $this->invalid_setting( 'otp.custom_message', __( 'The custom message must contain the {{otp}} placeholder.', 'melipayamak-otp' ) );
 		}
 
 		if ( ! $this->is_list( $otp['smart_backup_lines'] ) || 3 !== count( $otp['smart_backup_lines'] ) ) {
@@ -780,7 +801,7 @@ final class Settings {
 		}
 
 		return array(
-			'schema_version' => 2,
+			'schema_version' => 3,
 			'login_register' => array(
 				'template_id'            => $login_register['template_id'],
 				'verification_mode'      => $login_register['verification_mode'],
@@ -799,6 +820,7 @@ final class Settings {
 				'resend_delay_seconds' => $otp['resend_delay_seconds'],
 				'sender_mode'          => $otp['sender_mode'],
 				'sender_line'          => $otp['sender_line'],
+				'custom_message'       => $otp['custom_message'],
 				'smart_backup_lines'   => $otp['smart_backup_lines'],
 			),
 			'provider'       => $provider,
