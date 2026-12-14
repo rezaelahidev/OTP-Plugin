@@ -1,19 +1,150 @@
 import { Guide } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import type { OtpSettings } from '../settings';
 
 type UsageGuideProps = {
 	isOpen: boolean;
 	direction: 'rtl' | 'ltr';
+	settings: Pick< OtpSettings, 'login_register' | 'advanced' | 'otp' >;
 	onFinish: () => void;
 };
+
+type AuthenticationDemoProps = {
+	direction: 'rtl' | 'ltr';
+	registrationEnabled: boolean;
+	separateForms: boolean;
+	verificationMode: OtpSettings['login_register']['verification_mode'];
+	otpLength: number;
+};
+
+/**
+ * A non-interactive preview of the Basic authentication template.
+ *
+ * The preview intentionally has no form, event handlers, or network integration.
+ */
+function AuthenticationDemo( {
+	direction,
+	registrationEnabled,
+	separateForms,
+	verificationMode,
+	otpLength,
+}: AuthenticationDemoProps ) {
+	const showsOtp = verificationMode !== 'password';
+	const showsPassword = verificationMode !== 'otp';
+
+	return (
+		<div className="otp-usage-demo" dir={ direction } data-template="basic">
+			<div
+				className="otp-usage-demo__card"
+				aria-hidden="true"
+			>
+				<div className="otp-usage-demo__brand">
+					<span className="otp-usage-demo__brand-mark">MP</span>
+					<span>MeliPayamak OTP</span>
+				</div>
+
+				{ separateForms && (
+					<div className="otp-usage-demo__tabs">
+						<span className="is-active">{ __( 'Sign in', 'melipayamak-otp' ) }</span>
+						<span>{ __( 'Create account', 'melipayamak-otp' ) }</span>
+					</div>
+				) }
+
+				{ ! separateForms && registrationEnabled && (
+					<p className="otp-usage-demo__mode-label">
+						{ __( 'One form handles sign-in and registration.', 'melipayamak-otp' ) }
+					</p>
+				) }
+
+				<div className={ `otp-usage-demo__stages${ showsOtp ? ' has-otp' : ' is-static' }` }>
+					<div className="otp-usage-demo__stage otp-usage-demo__stage--phone">
+						<p className="otp-usage-demo__stage-title">
+							{ __( 'Enter your mobile number to continue.', 'melipayamak-otp' ) }
+						</p>
+						<div className="otp-usage-demo__field">
+							<span>{ __( 'Mobile number', 'melipayamak-otp' ) }</span>
+							<strong dir="ltr">09•• ••• ••••</strong>
+						</div>
+						{ showsPassword && (
+							<>
+								<div className="otp-usage-demo__field">
+									<span>{ __( 'Password', 'melipayamak-otp' ) }</span>
+									<strong>••••••••</strong>
+								</div>
+								{ verificationMode === 'both' && (
+									<p className="otp-usage-demo__hint">
+										{ __( 'Use a password or continue with a code.', 'melipayamak-otp' ) }
+									</p>
+								) }
+							</>
+						) }
+						<div className="otp-usage-demo__submit">
+							{ verificationMode === 'password'
+								? __( 'Sign in', 'melipayamak-otp' )
+								: __( 'Send verification code', 'melipayamak-otp' ) }
+						</div>
+					</div>
+
+					{ showsOtp && (
+						<div className="otp-usage-demo__stage otp-usage-demo__stage--code">
+							<p className="otp-usage-demo__stage-title">
+								{ __( 'Enter the verification code sent to your phone.', 'melipayamak-otp' ) }
+							</p>
+							<span className="otp-usage-demo__field-label">
+								{ __( 'Verification code', 'melipayamak-otp' ) }
+							</span>
+							<div className="otp-usage-demo__digits" dir="ltr">
+								{ Array.from( { length: otpLength }, ( _, index ) => (
+									<span key={ index }>{ index < 2 ? '•' : '' }</span>
+								) ) }
+							</div>
+							<p className="otp-usage-demo__sent-to">
+								{ __( 'Code sent to', 'melipayamak-otp' ) } <bdi dir="ltr">09•• ••• ••••</bdi>
+							</p>
+							<div className="otp-usage-demo__change">
+								{ __( 'Change number', 'melipayamak-otp' ) }
+							</div>
+							<div className="otp-usage-demo__submit">
+								{ __( 'Verify and continue', 'melipayamak-otp' ) }
+							</div>
+						</div>
+					) }
+				</div>
+
+				{ ! registrationEnabled && (
+					<p className="otp-usage-demo__mode-label">
+						{ __( 'Registration is disabled.', 'melipayamak-otp' ) }
+					</p>
+				) }
+			</div>
+
+			<p className="otp-usage-demo__caption">
+				{ __( 'This is a preview of the Basic template.', 'melipayamak-otp' ) }
+				{ ' ' }
+				{ __( 'Preview only — no code is sent.', 'melipayamak-otp' ) }
+			</p>
+			<p className="screen-reader-text">
+				{ showsOtp
+					? __( 'The preview shows phone entry followed by a verification-code step.', 'melipayamak-otp' )
+					: __( 'The preview shows phone and password sign-in.', 'melipayamak-otp' ) }
+				{ registrationEnabled && separateForms
+					? ` ${ __( 'Login and registration are shown in separate tabs.', 'melipayamak-otp' ) }`
+					: '' }
+			</p>
+		</div>
+	);
+}
 
 /**
  * First-use introduction built on the same native Guide component used by WordPress.
  *
- * @param props Guide visibility, direction, and finish callback.
+ * @param props Guide visibility, direction, settings, and finish callback.
  */
 export function UsageGuide( props: UsageGuideProps ) {
-	const { isOpen, direction, onFinish } = props;
+	const { isOpen, direction, settings, onFinish } = props;
+	const registrationEnabled = settings.login_register.registration_enabled;
+	const separateForms =
+		registrationEnabled && settings.advanced.custom_fields.length > 0;
 
 	if ( ! isOpen ) {
 		return null;
@@ -40,12 +171,19 @@ export function UsageGuide( props: UsageGuideProps ) {
 									'melipayamak-otp'
 								) }
 							</h1>
-							<p>
+							<p className="otp-usage-guide__intro">
 								{ __(
 									'Your login and registration form is ready to be added to your website.',
 									'melipayamak-otp'
 								) }
 							</p>
+							<AuthenticationDemo
+								direction={ direction }
+								registrationEnabled={ registrationEnabled }
+								separateForms={ separateForms }
+								verificationMode={ settings.login_register.verification_mode }
+								otpLength={ settings.otp.length }
+							/>
 						</div>
 					),
 				},
