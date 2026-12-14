@@ -62,6 +62,11 @@ function AuthenticationDemo( {
 						{ __( 'One form handles sign-in and registration.', 'melipayamak-otp' ) }
 					</p>
 				) }
+				{ ! separateForms && registrationEnabled && verificationMode === 'password' && (
+					<div className="otp-usage-demo__register-link">
+						{ __( 'Create account', 'melipayamak-otp' ) }
+					</div>
+				) }
 
 				<div className={ `otp-usage-demo__stages${ showsOtp ? ' has-otp' : ' is-static' }` }>
 					<div className="otp-usage-demo__stage otp-usage-demo__stage--phone">
