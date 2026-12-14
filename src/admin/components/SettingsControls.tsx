@@ -111,7 +111,6 @@ type NumberControlProps = {
 	description?: string;
 };
 
-
 export function NumberControl( {
 	id,
 	label,
