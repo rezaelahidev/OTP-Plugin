@@ -15,7 +15,7 @@ Extend the first welcome page of the native WordPress usage guide with a concise
 ## Preview behavior
 - Show a compact Basic-style card with the same neutral surface, restrained blue accent, rounded controls, spacing hierarchy, and phone/OTP visual states as the frontend template.
 - If registration is enabled and custom registration fields exist, show Login and Create account tabs and a brief illustrative registration-field state. This mirrors the renderer's separate-form rule.
-- If registration is enabled and there are no custom fields, show the unified-form explanation; do not invent Login/Create account tabs.
+- If registration is enabled and there are no custom fields, show the unified-form explanation; do not invent Login/Create account tabs. In password-only mode, mirror the renderer's Create account action link.
 - If registration is disabled, show only the login experience and a short registration-disabled note.
 - Respect the active verification mode: `otp` shows phone entry then OTP cells; `password` shows phone/password sign-in only; `both` shows the optional password path and OTP continuation.
 - OTP cell count follows the validated current setting (4–8).
