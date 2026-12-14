@@ -87,7 +87,6 @@ final class PrivacySafeLoggerTest extends TestCase {
 				'status'    => 'https://private.example.test/',
 				'count'     => 99,
 				'batch'     => 4,
-				'status'    => 600,
 			)
 		);
 
