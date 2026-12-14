@@ -1314,6 +1314,66 @@
 			],
 			"Your login and registration form is ready to be added to your website.": [
 				"فرم ورود و ثبت‌نام شما آماده افزودن به وب‌سایت است."
+			],
+			"Sign in": [
+				"ورود"
+			],
+			"Create account": [
+				"ایجاد حساب کاربری"
+			],
+			"One form handles sign-in and registration.": [
+				"یک فرم برای ورود و ثبت‌نام استفاده می‌شود."
+			],
+			"Enter your mobile number to continue.": [
+				"برای ادامه، شماره موبایل خود را وارد کنید."
+			],
+			"Mobile number": [
+				"شماره موبایل"
+			],
+			"Additional registration details": [
+				"اطلاعات تکمیلی ثبت‌نام"
+			],
+			"Example details": [
+				"اطلاعات نمونه"
+			],
+			"Use a password or continue with a code.": [
+				"از گذرواژه استفاده کنید یا بدون آن با رمز یک‌بارمصرف ادامه دهید."
+			],
+			"Send verification code": [
+				"ارسال کد تأیید"
+			],
+			"Enter the verification code sent to your phone.": [
+				"کد تأییدی را که به تلفن همراهتان ارسال شده وارد کنید."
+			],
+			"Verification code": [
+				"کد تأیید"
+			],
+			"Code sent to": [
+				"کد به این شماره ارسال شد:"
+			],
+			"Change number": [
+				"تغییر شماره"
+			],
+			"Verify and continue": [
+				"تأیید و ادامه"
+			],
+			"Registration is disabled.": [
+				"ثبت‌نام غیرفعال است."
+			],
+			"This is a preview of the Basic template.": [
+				"این پیش‌نمایشی از قالب پایه است."
+			],
+			"Preview only — no code is sent.": [
+				"این فقط یک پیش‌نمایش است و هیچ کدی ارسال نمی‌شود."
+			],
+			"The preview shows phone entry followed by a verification-code step.": [
+				"این پیش‌نمایش، ورود شماره تلفن و سپس مرحله تأیید کد را نمایش می‌دهد."
+			],
+			"The preview shows phone and password sign-in.": [
+				"این پیش‌نمایش، ورود با شماره تلفن و گذرواژه را نمایش می‌دهد."
+			],
+			"Login and registration are shown in separate tabs.": [
+				"ورود و ثبت‌نام در زبانه‌های جداگانه نمایش داده می‌شوند."
 			]
 		}
 	}
