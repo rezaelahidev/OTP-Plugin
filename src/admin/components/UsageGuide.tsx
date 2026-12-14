@@ -6,11 +6,13 @@ type UsageGuideProps = {
 	isOpen: boolean;
 	direction: 'rtl' | 'ltr';
 	settings: Pick< OtpSettings, 'login_register' | 'advanced' | 'otp' >;
+	logoUrl?: string;
 	onFinish: () => void;
 };
 
 type AuthenticationDemoProps = {
 	direction: 'rtl' | 'ltr';
+	logoUrl?: string;
 	registrationEnabled: boolean;
 	separateForms: boolean;
 	verificationMode: OtpSettings['login_register']['verification_mode'];
@@ -24,6 +26,7 @@ type AuthenticationDemoProps = {
  */
 function AuthenticationDemo( {
 	direction,
+	logoUrl,
 	registrationEnabled,
 	separateForms,
 	verificationMode,
@@ -39,7 +42,11 @@ function AuthenticationDemo( {
 				aria-hidden="true"
 			>
 				<div className="otp-usage-demo__brand">
-					<span className="otp-usage-demo__brand-mark">MP</span>
+					{ logoUrl ? (
+						<img src={ logoUrl } alt="" />
+					) : (
+						<span className="otp-usage-demo__brand-mark">MP</span>
+					) }
 					<span>MeliPayamak OTP</span>
 				</div>
 
@@ -65,7 +72,7 @@ function AuthenticationDemo( {
 							<span>{ __( 'Mobile number', 'melipayamak-otp' ) }</span>
 							<strong dir="ltr">09•• ••• ••••</strong>
 						</div>
-						{ separateForms && showsOtp && (
+						{ separateForms && (
 							<div className="otp-usage-demo__field otp-usage-demo__registration-field">
 								<span>{ __( 'Additional registration details', 'melipayamak-otp' ) }</span>
 								<strong>{ __( 'Example details', 'melipayamak-otp' ) }</strong>
