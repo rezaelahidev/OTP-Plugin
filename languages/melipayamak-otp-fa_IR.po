@@ -2582,7 +2582,7 @@ msgstr "خطای پیش‌بینی‌نشده‌ای رخ داد. دوباره �
 #: src/admin/components/AdminShell.tsx
 #: build/index.js:1
 msgid "Setup guide"
-msgstr "راهنمای راه‌اندازی"
+msgstr "راهنمای استفاده"
 
 #: src/admin/components/SetupWizard.tsx
 #: build/index.js:1
