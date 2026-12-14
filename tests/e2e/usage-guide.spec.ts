@@ -150,7 +150,9 @@ test( 'explains Gutenberg and shortcode placement and opens Styles settings', as
 	await expect(
 		dialog.locator( '.otp-usage-guide__shortcode-control code' )
 	).toHaveText( '[melipayamak_otp_auth]' );
-	await dialog.getByRole( 'button', { name: 'Copy shortcode' } ).click();
+	const copyButton = dialog.getByRole( 'button', { name: 'Copy shortcode' } );
+	await copyButton.focus();
+	await page.keyboard.press( 'Enter' );
 	await expect(
 		dialog.getByRole( 'status' )
 	).toHaveText( 'Shortcode copied.' );
