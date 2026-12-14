@@ -337,7 +337,10 @@ export function UsageGuide( props: UsageGuideProps ) {
 					content: (
 						<div className="otp-usage-guide__page" dir={ direction }>
 							<h1>
-								{ __( 'Welcome to MeliPayamak OTP', 'melipayamak-otp' ) }
+								{ __(
+									'Welcome to MeliPayamak OTP',
+									'melipayamak-otp'
+								) }
 							</h1>
 							<p className="otp-usage-guide__intro">
 								{ __(
@@ -350,7 +353,9 @@ export function UsageGuide( props: UsageGuideProps ) {
 								logoUrl={ props.logoUrl }
 								registrationEnabled={ registrationEnabled }
 								separateForms={ separateForms }
-								verificationMode={ settings.login_register.verification_mode }
+								verificationMode={
+								settings.login_register.verification_mode
+							}
 								otpLength={ settings.otp.length }
 							/>
 						</div>
@@ -367,29 +372,46 @@ export function UsageGuide( props: UsageGuideProps ) {
 							</h1>
 							<ol className="otp-usage-guide__steps">
 								<li>
-									{ __('Create a new page or edit an existing page.', 'melipayamak-otp') }
+									{ __(
+									'Create a new page or edit an existing page.',
+									'melipayamak-otp'
+								) }
 								</li>
 								<li>
-									{ __('Open the block inserter with the + button.', 'melipayamak-otp') }
+									{ __(
+									'Open the block inserter with the + button.',
+									'melipayamak-otp'
+								) }
 								</li>
 								<li>
-									{ __('Search for the MeliPayamak authentication block and select it.', 'melipayamak-otp') }
+									{ __(
+									'Search for the MeliPayamak authentication block and select it.',
+									'melipayamak-otp'
+								) }
 								</li>
 								<li>
-									{ __('Publish or update the page, then view it on your website.', 'melipayamak-otp') }
+									{ __(
+									'Publish or update the page, then view it on your website.',
+									'melipayamak-otp'
+								) }
 								</li>
 							</ol>
-							<div className="otp-usage-guide__block-illustration" aria-hidden="true">
+							<div
+								className="otp-usage-guide__block-illustration"
+								aria-hidden="true"
+							>
 								<div className="otp-usage-guide__block-toolbar">
 									<span className="otp-usage-guide__block-plus">+</span>
-									<span>{ __('Add block', 'melipayamak-otp') }</span>
+									<span>{ __( 'Add block', 'melipayamak-otp' ) }</span>
 								</div>
 								<div className="otp-usage-guide__block-search">
 									<span aria-hidden="true">⌕</span>
-									<span>{ __('Search blocks', 'melipayamak-otp') }</span>
+									<span>{ __( 'Search blocks', 'melipayamak-otp' ) }</span>
 								</div>
 								<div className="otp-usage-guide__block-result">
-									<span className="otp-usage-guide__block-symbol">▦</span>
+									<span className="otp-usage-guide__block-symbol" aria-hidden="true">
+										▦
+									</span>
 									<span>
 										<strong>ورود و ثبت‌نام ملی پیامک</strong>
 										<code dir="ltr">melipayamak-otp/authentication</code>
@@ -397,7 +419,10 @@ export function UsageGuide( props: UsageGuideProps ) {
 								</div>
 							</div>
 							<p className="screen-reader-text">
-								{ __('The block is registered as melipayamak-otp/authentication.', 'melipayamak-otp') }
+								{ __(
+									'The block is registered as melipayamak-otp/authentication.',
+									'melipayamak-otp'
+								) }
 							</p>
 						</div>
 					),
@@ -406,10 +431,16 @@ export function UsageGuide( props: UsageGuideProps ) {
 					content: (
 						<div className="otp-usage-guide__page" dir={ direction }>
 							<h1>
-								{ __('Add the form with a shortcode', 'melipayamak-otp') }
+								{ __(
+									'Add the form with a shortcode',
+									'melipayamak-otp'
+								) }
 							</h1>
 							<p>
-								{ __('Use the shortcode in a Shortcode block or supported content area.', 'melipayamak-otp') }
+								{ __(
+									'Use the shortcode in a Shortcode block or supported content area.',
+									'melipayamak-otp'
+								) }
 							</p>
 							<ShortcodeCopyControl />
 							<ol className="otp-usage-guide__steps">
@@ -417,17 +448,29 @@ export function UsageGuide( props: UsageGuideProps ) {
 									{ __('Create a new page or edit an existing page.', 'melipayamak-otp') }
 								</li>
 								<li>
-									{ __('Add a Shortcode block, paste the shortcode, and save or publish the page.', 'melipayamak-otp') }
+									{ __(
+									'Add a Shortcode block, paste the shortcode, and save or publish the page.',
+									'melipayamak-otp'
+								) }
 								</li>
 								<li>
-									{ __('View the published page to confirm the form appears.', 'melipayamak-otp') }
+									{ __(
+									'View the published page to confirm the form appears.',
+									'melipayamak-otp'
+								) }
 								</li>
 							</ol>
 							<p>
-								{ __('The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected.', 'melipayamak-otp') }
+								{ __(
+									'The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected.',
+									'melipayamak-otp'
+								) }
 							</p>
 							<p>
-								{ __('Styles controls the site-wide appearance. Block settings can override presentation for that block only. Authentication and security rules remain controlled by plugin settings.', 'melipayamak-otp') }
+								{ __(
+									'Styles controls the site-wide appearance. Block settings can override presentation for that block only. Authentication and security rules remain controlled by plugin settings.',
+									'melipayamak-otp'
+								) }
 							</p>
 							<button
 								className="otp-usage-guide__styles-button"
