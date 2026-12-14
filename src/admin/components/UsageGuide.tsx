@@ -112,7 +112,7 @@ function AuthenticationDemo( props: AuthenticationDemoProps ) {
 						<div className="otp-usage-demo__register-link">
 							{ __( 'Create account', 'melipayamak-otp' ) }
 						</div>
-				) }
+					) }
 
 				<div className={ stagesClassName }>
 					<div className="otp-usage-demo__stage otp-usage-demo__stage--phone">
