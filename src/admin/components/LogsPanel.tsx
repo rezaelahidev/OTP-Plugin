@@ -579,12 +579,10 @@ export function LogsPanel() {
 						{ usesJalaliCalendar ? (
 							<JalaliDatePicker
 								id="otp-logs-filter-date-from"
-								label={
-									__(
-										'From date (Jalali)',
-										'melipayamak-otp'
-									)
-								}
+								label={ __(
+									'From date (Jalali)',
+									'melipayamak-otp'
+								) }
 								value={ dateInputs.date_from }
 								fallbackValue={ dateInputs.date_to }
 								onChange={ ( value ) =>
@@ -620,12 +618,10 @@ export function LogsPanel() {
 						{ usesJalaliCalendar ? (
 							<JalaliDatePicker
 								id="otp-logs-filter-date-to"
-								label={
-									__(
-										'To date (Jalali)',
-										'melipayamak-otp'
-									)
-								}
+								label={ __(
+									'To date (Jalali)',
+									'melipayamak-otp'
+								) }
 								value={ dateInputs.date_to }
 								fallbackValue={ dateInputs.date_from }
 								onChange={ ( value ) =>
