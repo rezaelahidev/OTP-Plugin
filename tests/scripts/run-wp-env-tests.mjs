@@ -77,6 +77,7 @@ let blockFixtureId = '';
 let logsSeeded = false;
 let originalEnvFile = null;
 let envFileExisted = false;
+let envFilePrepared = false;
 const envFileUrl = new URL( '../../.env', import.meta.url );
 
 try {
@@ -97,6 +98,7 @@ try {
 		.filter( ( line ) => ! line.startsWith( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=' ) );
 	envLines.push( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=1' );
 	await writeFile( envFileUrl, `${ envLines.filter( Boolean ).join( '\n' ) }\n`, 'utf8' );
+	envFilePrepared = true;
 	process.env.MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES = '1';
 
 	console.log( '\n[wp-env] Starting the isolated WordPress environment.' );
@@ -234,16 +236,18 @@ try {
 		}
 	}
 
-	try {
-		if ( envFileExisted ) {
+	if ( envFilePrepared ) {
+		try {
+			if ( envFileExisted ) {
 			await writeFile( envFileUrl, originalEnvFile ?? '', 'utf8' );
-		} else {
-			await unlink( envFileUrl );
-		}
-	} catch ( error ) {
-		if ( error.code !== 'ENOENT' ) {
-			console.error( 'Could not restore the temporary E2E environment file:', error );
-			process.exitCode = 1;
+			} else {
+				await unlink( envFileUrl );
+			}
+		} catch ( error ) {
+			if ( error.code !== 'ENOENT' ) {
+				console.error( 'Could not restore the temporary E2E environment file:', error );
+				process.exitCode = 1;
+			}
 		}
 	}
 }
