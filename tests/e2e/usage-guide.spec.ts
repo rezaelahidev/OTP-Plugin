@@ -59,6 +59,13 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	).toHaveCount( 0 );
 	await expect( demo.getByText( 'Mobile number' ) ).toBeVisible();
 	await expect( demo.getByText( 'Verification code' ) ).toHaveCount( 1 );
+	await expect( demo.locator( '.otp-usage-demo__card' ) ).toHaveAttribute( 'aria-hidden', 'true' );
+	await expect( demo.locator( '.screen-reader-text' ) ).toContainText(
+		'The preview shows phone entry followed by a verification-code step.'
+	);
+	await expect(
+		demo.locator( 'a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])' )
+	).toHaveCount( 0 );
 	expect( authenticationRequests ).toHaveLength( 0 );
 	await expect( page ).not.toHaveURL( /[?&]guide=1(?:&|$)/ );
 
@@ -91,6 +98,31 @@ test( 'supports routine visits and manual reopening', async ( {
 	await expect( dialog ).toBeHidden();
 } );
 
+
+
+test( 'keeps the Basic preview within a narrow viewport', async ( { page } ) => {
+	await page.setViewportSize( { width: 390, height: 844 } );
+	await signIn( page );
+	await page.goto(
+		new URL( '/wp-admin/admin.php?page=melipayamak-otp&guide=1', baseUrl ).href
+	);
+
+	const demo = page.getByRole( 'dialog' ).locator( '.otp-usage-demo' );
+	await expect( demo ).toBeVisible();
+	const dimensions = await demo.evaluate( ( element ) => {
+		const bounds = element.getBoundingClientRect();
+		return {
+			right: bounds.right,
+			viewportWidth: window.innerWidth,
+			documentWidth: document.documentElement.scrollWidth,
+		};
+	} );
+
+	expect( dimensions.right ).toBeLessThanOrEqual( dimensions.viewportWidth + 1 );
+	expect( dimensions.documentWidth ).toBeLessThanOrEqual(
+		dimensions.viewportWidth + 1
+	);
+} );
 
 test( 'keeps the preview still when reduced motion is requested', async ( {
 	page,
