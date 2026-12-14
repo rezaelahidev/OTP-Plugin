@@ -81,6 +81,22 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$this->assertSame( 0, $this->request_args['redirection'] );
 	}
 
+	public function test_custom_sms_uses_rest_send_operation_with_complete_text(): void {
+		$transport = new MeliPayamakRestOtpTransport();
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'specific' ) );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$result = $transport->send_custom_sms( $configuration, '09121234567', 'Your code is 654321' );
+		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
+		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/Send', $this->request_url );
+		$this->assertSame( array(
+			'username' => 'test-user',
+			'password' => 'test-api-key',
+			'from' => '50004001',
+			'to' => '09121234567',
+			'text' => 'Your code is 654321',
+		), json_decode( $this->request_args['body'], true ) );
+	}
+
 	public function test_smart_sms_uses_official_form_encoded_rest_operation_and_sender_order(): void {
 		$transport     = new MeliPayamakRestOtpTransport();
 		$configuration = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
@@ -320,7 +336,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		);
 		$settings['otp']['sender_mode'] = 'pattern' === $delivery_method
 			? 'service'
-			: ( 'smart' === $delivery_method ? 'smart' : 'specific' );
+			: ( 'smart' === $delivery_method ? 'smart' : ( 'specific' === $delivery_method ? 'specific' : 'default' ) );
 		$settings['otp']['smart_backup_lines'] = array( '50004001', '50004002', '50004003' );
 		$settings['provider'] = array(
 			'pattern_body_id'   => 'pattern' === $delivery_method ? 123 : 0,
@@ -330,6 +346,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 			),
 		);
 		$settings['otp']['sender_line'] = '50004001';
+		$settings['otp']['custom_message'] = 'Your code is {{otp}}';
 
 		return $settings;
 	}

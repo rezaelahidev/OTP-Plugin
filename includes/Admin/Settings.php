@@ -127,7 +127,7 @@ final class Settings {
 
 		if ( array_key_exists( 'delivery_method', $provider ) ) {
 			if ( 'direct_otp' === $provider['delivery_method'] ) {
-				$mode = 'specific';
+				$mode = 'default';
 			} elseif ( 'pattern' === $provider['delivery_method'] ) {
 				$mode = 'service';
 			} elseif ( 'unconfigured' !== $provider['delivery_method'] ) {
