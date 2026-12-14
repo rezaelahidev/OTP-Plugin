@@ -239,7 +239,7 @@ try {
 	if ( envFilePrepared ) {
 		try {
 			if ( envFileExisted ) {
-			await writeFile( envFileUrl, originalEnvFile ?? '', 'utf8' );
+				await writeFile( envFileUrl, originalEnvFile ?? '', 'utf8' );
 			} else {
 				await unlink( envFileUrl );
 			}
