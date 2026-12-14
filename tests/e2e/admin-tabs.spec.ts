@@ -659,7 +659,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
 
-	const filterDimensions = await logsPanel
+	const filterDimensions = await filtersDialog
 		.locator( '.otp-app__logs-filters' )
 		.evaluate( ( element ) => ( {
 			scrollWidth: element.scrollWidth,
