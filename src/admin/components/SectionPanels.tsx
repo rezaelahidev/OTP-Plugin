@@ -2540,7 +2540,7 @@ function CustomMessageControl( {
 				className="otp-app__field-label"
 				htmlFor="specific-custom-message"
 			>
-				{ __( 'Dedicated line', 'melipayamak-otp' ) }
+				{ __( 'Custom SMS message', 'melipayamak-otp' ) }
 			</label>
 			<textarea
 				ref={ textarea }

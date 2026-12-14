@@ -2721,12 +2721,17 @@ msgstr "پیام سفارشی باید شامل جای‌نگهدار {{otp}} ب
 #: src/admin/components/SectionPanels.tsx
 #: build/index.js:1
 msgid "Default"
-msgstr "پیش فرض"
+msgstr "رمز یکبارمصرف پیش‌فرض"
 
 #: src/admin/components/SectionPanels.tsx
 #: build/index.js:1
 msgid "Dedicated line"
 msgstr "خط اختصاصی"
+
+#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
+msgid "Custom SMS message"
+msgstr "متن پیامک سفارشی"
 
 #: src/admin/components/SectionPanels.tsx
 #: build/index.js:1
@@ -2746,4 +2751,4 @@ msgstr "ویرایشگر آزمایشی متغیرهای الگو در پنل آ
 #: src/admin/components/SectionPanels.tsx
 #: build/index.js:1
 msgid "Insert verification code"
-msgstr "درج کد تایید"
+msgstr "درج جای‌نگهدار رمز یکبارمصرف در محل نشانگر"

@@ -2777,6 +2777,10 @@ msgid "Dedicated line"
 msgstr ""
 
 #: build/index.js:1
+msgid "Custom SMS message"
+msgstr ""
+
+#: build/index.js:1
 msgid "Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending."
 msgstr ""
 
