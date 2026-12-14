@@ -94,12 +94,15 @@ describe( 'first-use Basic authentication preview', () => {
 	let container: HTMLDivElement;
 	let root: ReturnType< typeof createRoot >;
 
-	function renderGuide( settings = createSettings() ) {
+	function renderGuide(
+		settings = createSettings(),
+		direction: 'rtl' | 'ltr' = 'ltr'
+	) {
 		act( () => {
 			root.render(
 				<UsageGuide
 					isOpen
-					direction="ltr"
+					direction={ direction }
 					settings={ settings }
 					onFinish={ jest.fn() }
 				/>
@@ -203,6 +206,26 @@ describe( 'first-use Basic authentication preview', () => {
 			'Use a password or continue with a code.'
 		);
 		expect( demo.textContent ).toContain( 'Verification code' );
+	} );
+
+
+	it( 'preserves RTL direction for the preview container', () => {
+		const demo = renderGuide( createSettings(), 'rtl' );
+
+		expect( demo.getAttribute( 'dir' ) ).toBe( 'rtl' );
+	} );
+
+	it( 'provides a text alternative and hides decorative animation from assistive technology', () => {
+		const demo = renderGuide();
+
+		expect(
+			demo.querySelector( '.otp-usage-demo__card' )?.getAttribute(
+				'aria-hidden'
+			)
+		).toBe( 'true' );
+		expect( demo.querySelector( '.screen-reader-text' )?.textContent ).toContain(
+			'The preview shows phone entry followed by a verification-code step.'
+		);
 	} );
 
 	it( 'uses the configured OTP length in the visual code preview', () => {
