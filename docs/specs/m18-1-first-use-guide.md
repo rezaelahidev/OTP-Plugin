@@ -16,7 +16,7 @@ Introduce a short, informational first-use guide that explains how OTP-Plugin's 
 
 ## Scope boundaries
 - M18.1 owns activation detection, the one-time redirect, guide mounting, and a minimal welcome page.
-- M18.2 adds the short welcome copy and animated demonstration aligned with the Basic authentication template.
+- M18.2 adds the concise welcome copy and animated Basic-template demonstration; see `m18-2-basic-template-guide-demo.md`.
 - M18.3 adds the frontend placement instructions for the Gutenberg block and shortcode.
 - M18.4 completes navigation, dismissal, and revisit behavior.
 - M18.5 verifies the complete guide lifecycle, accessibility, localization, and documentation.
