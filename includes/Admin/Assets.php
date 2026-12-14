@@ -91,6 +91,7 @@ final class Assets {
 			array(
 				'bootstrap' => array(
 					'settings'               => Settings::get_settings(),
+					'usageGuide'             => true,
 					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
 					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
 					'logsUrl'                => rest_url( 'melipayamak-otp/v1/logs' ),

@@ -38,6 +38,28 @@
 	--otp-shadow-card: 0 5px 18px rgba(22, 34, 51, 0.04);
 }
 
+.otp-usage-guide__page {
+	max-width: 720px;
+	color: var(--otp-neutral-900);
+	font-family: var(--otp-font-sans, "IRANSans", Tahoma, Arial, sans-serif);
+	text-align: start;
+}
+
+.otp-usage-guide__page h1 {
+	margin: 0 0 var(--otp-space-3);
+	color: var(--otp-neutral-900);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.otp-usage-guide__page p {
+	margin: 0;
+	color: var(--otp-neutral-700);
+	font-size: 15px;
+	line-height: 1.9;
+}
+
 #otp-plugin-admin-app {
 	position: fixed;
 	z-index: 9990;

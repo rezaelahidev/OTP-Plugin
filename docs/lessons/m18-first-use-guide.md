@@ -1,0 +1,31 @@
+# M18 First-use Usage Guide Lessons
+
+## Product intent
+- Confirm whether the requested experience is a setup/configuration wizard or an informational usage guide before choosing architecture. Do not infer configuration work from the phrase "onboarding".
+- A usage guide must explain existing product behavior and must not mutate business settings, credentials, provider state, or authentication policy.
+- Keep the guide concise. Use separate pages only for distinct user learning goals: the form behavior demonstration and frontend placement instructions.
+
+## Activation lifecycle
+- Activation hooks run in the context of the user who activates the plugin. Store one-time redirect intent per user rather than globally so a different administrator is never redirected.
+- The activation callback is registered before the settings activation callback so a missing settings option can identify a genuinely fresh installation.
+- Consume a pending redirect marker before redirecting; use a fixed local destination and `wp_safe_redirect()`.
+- Do not launch the guide on ordinary settings visits, upgrades while active, or reactivation of an existing installation.
+- Do not use a persistent setup-progress state machine for a short informational guide.
+
+## WordPress-native UI
+- Prefer the native `@wordpress/components` `Guide` component used by the editor welcome experience.
+- Use the documented `pages` prop with page objects rather than a custom Modal/stepper or deprecated child composition.
+- Let WordPress own guide navigation, dialog focus management, keyboard behavior, and finish/dismiss behavior.
+- Keep custom CSS limited to guide page content; do not replace the native Guide layout or interaction model.
+
+## Design and accessibility
+- Follow the MeliPayamak UI Kit for plugin-owned content, but preserve native WordPress Guide presentation and semantics.
+- Use existing tokens, logical CSS properties, Persian localization, RTL/LTR support, and reduced-motion behavior for any custom demonstration.
+- An animated preview must be illustrative only, use synthetic data, and never call authentication REST endpoints or send SMS.
+- Test the actual Guide dialog and its inner content; checking only that a dialog node exists is insufficient.
+
+## Validation
+- Cover fresh activation, existing installation, one-time redirect consumption, manual reopen, and non-destructive guide interactions.
+- Update plugin hook-registration tests whenever adding/removing WordPress hooks.
+- Keep PHP, Jest, browser, and localization gates independent; a passing build does not imply the remaining jobs passed.
+- Synchronize POT, Persian PO/MO, and Jed catalogs whenever translatable source strings change.

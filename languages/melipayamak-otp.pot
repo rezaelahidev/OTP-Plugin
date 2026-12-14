@@ -2409,3 +2409,12 @@ msgstr ""
 #: src/admin/components/JalaliDatePicker.tsx
 msgid "Year"
 msgstr ""
+
+#: build/index.js src/admin/components/AdminShell.tsx
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Usage guide"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Your login and registration form is ready to be added to your website."
+msgstr ""
