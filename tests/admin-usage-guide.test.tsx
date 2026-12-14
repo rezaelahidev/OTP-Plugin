@@ -361,7 +361,8 @@ describe( 'first-use Basic authentication preview', () => {
 		).toBe( 'Copy failed. Select the shortcode text and copy it manually.' );
 		expect(
 			container.querySelector( '.otp-usage-guide__shortcode-control code' )
-		).toHaveTextContent( '[melipayamak_otp_auth]' );
+				?.textContent
+		).toBe( '[melipayamak_otp_auth]' );
 
 		if ( previousClipboard ) {
 			Object.defineProperty( navigator, 'clipboard', previousClipboard );
