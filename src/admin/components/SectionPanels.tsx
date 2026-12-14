@@ -812,36 +812,38 @@ export function SectionPanels( {
 							) }
 						</div>
 					) }
+					<SenderControls
+						errorFor={ ( name ) =>
+							getFieldError( fieldErrors, name )
+						}
+						idPrefix="general"
+						senderLine={ settings.otp.sender_line }
+						customMessage={ settings.otp.custom_message }
+						senderMode={ settings.otp.sender_mode }
+						smartBackupLines={ settings.otp.smart_backup_lines }
+						patternBodyId={ settings.provider.pattern_body_id }
+						experimentalPatternVariables={
+							experimentalPatternVariables
+						}
+						onCustomMessageChange={ ( customMessage ) =>
+							updateOtp( { custom_message: customMessage } )
+						}
+						onPatternBodyIdChange={ ( patternBodyId ) =>
+							updateProvider( { pattern_body_id: patternBodyId } )
+						}
+						onLineChange={ ( senderLine ) =>
+							updateOtp( { sender_line: senderLine } )
+						}
+						onModeChange={ setSenderMode }
+						onSmartLineChange={ ( index, value ) => {
+							const lines = [
+								...settings.otp.smart_backup_lines,
+							] as [ string, string, string ];
+							lines[ index ] = value;
+							updateOtp( { smart_backup_lines: lines } );
+						} }
+					/>
 				</SettingsCard>
-				<SenderControls
-					errorFor={ ( name ) => getFieldError( fieldErrors, name ) }
-					idPrefix="general"
-					senderLine={ settings.otp.sender_line }
-					customMessage={ settings.otp.custom_message }
-					senderMode={ settings.otp.sender_mode }
-					smartBackupLines={ settings.otp.smart_backup_lines }
-					patternBodyId={ settings.provider.pattern_body_id }
-					experimentalPatternVariables={
-						experimentalPatternVariables
-					}
-					onCustomMessageChange={ ( customMessage ) =>
-						updateOtp( { custom_message: customMessage } )
-					}
-					onPatternBodyIdChange={ ( patternBodyId ) =>
-						updateProvider( { pattern_body_id: patternBodyId } )
-					}
-					onLineChange={ ( senderLine ) =>
-						updateOtp( { sender_line: senderLine } )
-					}
-					onModeChange={ setSenderMode }
-					onSmartLineChange={ ( index, value ) => {
-						const lines = [
-							...settings.otp.smart_backup_lines,
-						] as [ string, string, string ];
-						lines[ index ] = value;
-						updateOtp( { smart_backup_lines: lines } );
-					} }
-				/>
 				{ experimentalProviderCard && (
 					<SettingsCard
 						title={ __(
@@ -2432,7 +2434,7 @@ function SenderControls( {
 	onSmartLineChange: ( index: 0 | 1 | 2, value: string ) => void;
 } ) {
 	return (
-		<SettingsCard title={ __( 'Sender mode', 'melipayamak-otp' ) }>
+		<>
 			<SelectControl
 				id={ `${ idPrefix }-sender-mode` }
 				label={ __( 'Sender mode', 'melipayamak-otp' ) }
@@ -2505,7 +2507,7 @@ function SenderControls( {
 					) }
 				</p>
 			) }
-		</SettingsCard>
+		</>
 	);
 }
 
