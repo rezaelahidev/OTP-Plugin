@@ -555,11 +555,11 @@ export function LogsPanel() {
 					onRequestClose={ () => setFiltersOpen( false ) }
 					className="otp-app__logs-filter-modal"
 				>
-				<div
+					<div
 						className="otp-app__logs-filters"
-					role="group"
-					aria-label={ __( 'Log filters', 'melipayamak-otp' ) }
-			>
+						role="group"
+						aria-label={ __( 'Log filters', 'melipayamak-otp' ) }
+					>
 					<div className="otp-app__logs-filter-fields">
 						<div className="otp-app__logs-filter-selects">
 							<SelectControl
@@ -722,10 +722,10 @@ export function LogsPanel() {
 						<Button
 							variant="primary"
 							className="button button-primary"
-							onClick={ () => {
-							if ( applyFilters() ) {
-								setFiltersOpen( false );
-							}
+								if ( applyFilters() ) {
+									setFiltersOpen( false );
+								}
+							} }
 						} }
 							disabled={ loading }
 						>
@@ -735,9 +735,9 @@ export function LogsPanel() {
 						<Button
 							variant="tertiary"
 							className="button otp-app__field-action"
-							onClick={ () => {
-							resetFilters();
-							setFiltersOpen( false );
+								resetFilters();
+								setFiltersOpen( false );
+							} }
 						} }
 							disabled={ loading }
 						>
