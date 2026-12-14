@@ -7,11 +7,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 
 type LogsTablerIconName = 'adjustments-horizontal' | 'check' | 'refresh';
 
-function LogsTablerIcon( {
-	name,
-}: {
-	name: LogsTablerIconName;
-} ) {
+function LogsTablerIcon( { name }: { name: LogsTablerIconName } ) {
 	return (
 		<span
 			aria-hidden="true"
@@ -619,10 +615,7 @@ export function LogsPanel() {
 								/>
 								<SelectControl
 									id="otp-logs-filter-event"
-									label={ __(
-										'Event',
-										'melipayamak-otp'
-									) }
+									label={ __( 'Event', 'melipayamak-otp' ) }
 									value={ filters.event }
 									options={ [
 										{
@@ -632,12 +625,12 @@ export function LogsPanel() {
 												'melipayamak-otp'
 											),
 										},
-										...Object.entries(
-											EVENT_LABELS
-										).map( ( [ value, label ] ) => ( {
-											value,
-											label,
-										} ) ),
+										...Object.entries( EVENT_LABELS ).map(
+											( [ value, label ] ) => ( {
+												value,
+												label,
+											} )
+										),
 									] }
 									onChange={ ( value ) =>
 										updateFilter( 'event', value )
@@ -678,8 +671,8 @@ export function LogsPanel() {
 											}
 											value={ dateInputs.date_from }
 											onChange={ ( event ) =>
-												setDateInputs( ( current ) =>
-													( {
+												setDateInputs(
+													( current ) => ( {
 														...current,
 														date_from:
 															event.target.value,
@@ -722,8 +715,8 @@ export function LogsPanel() {
 											}
 											value={ dateInputs.date_to }
 											onChange={ ( event ) =>
-												setDateInputs( ( current ) =>
-													( {
+												setDateInputs(
+													( current ) => ( {
 														...current,
 														date_to:
 															event.target.value,
