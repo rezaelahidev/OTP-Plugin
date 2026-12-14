@@ -497,8 +497,7 @@
 #otp-plugin-admin-app .otp-app__input-unit {
 	color: var(--otp-neutral-500);
 	font-size: 13px;
-}
-#otp-plugin-admin-app .otp-app__field-error {
+}#otp-plugin-admin-app .otp-app__field-error {
 	margin: var(--otp-space-1) 0 0;
 	color: var(--otp-danger-500);
 	font-size: 13px;
@@ -997,8 +996,7 @@
 	background: var(--otp-danger-50);
 	color: var(--otp-danger-800);
 }
-.components-modal__content .button.otp-app__button--danger:focus-visible {
-	outline: 2px solid var(--otp-danger-400);
+.components-modal__content .button.otp-app__button--danger:focus-visible {	outline: 2px solid var(--otp-danger-400);
 	outline-offset: 2px;
 	box-shadow: none;
 }
@@ -1497,8 +1495,7 @@
 	border-radius: 50px;
 	padding-inline: 28px;
 	background: var(--otp-brand-500);
-	box-shadow: var(--otp-shadow-button);
-	color: var(--otp-neutral-0);
+	box-shadow: none;	color: var(--otp-neutral-0);
 }
 
 .otp-app__logs-filter-actions .button.button-primary:hover:not(:disabled) {
