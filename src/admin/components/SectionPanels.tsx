@@ -164,9 +164,9 @@ export function SectionPanels( {
 	onResetAll,
 }: SectionPanelsProps ) {
 	const [ testRecipient, setTestRecipient ] = useState( '' );
-	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
-	const experimentalProviderCard = bootstrap?.experimentalProviderCard === true;
-	const experimentalPatternVariables = bootstrap?.experimentalPatternVariables === true;
+	const adminBootstrap = window.melipayamakOtpAdmin?.bootstrap;
+	const experimentalProviderCard = adminBootstrap?.experimentalProviderCard === true;
+	const experimentalPatternVariables = adminBootstrap?.experimentalPatternVariables === true;
 	const [ testSending, setTestSending ] = useState( false );
 	const [ testFeedback, setTestFeedback ] = useState( '' );
 	const patternVariablesLength = settings.provider.pattern_variables.length;
