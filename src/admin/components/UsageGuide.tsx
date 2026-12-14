@@ -65,6 +65,12 @@ function AuthenticationDemo( {
 							<span>{ __( 'Mobile number', 'melipayamak-otp' ) }</span>
 							<strong dir="ltr">09•• ••• ••••</strong>
 						</div>
+						{ separateForms && showsOtp && (
+							<div className="otp-usage-demo__field otp-usage-demo__registration-field">
+								<span>{ __( 'Additional registration details', 'melipayamak-otp' ) }</span>
+								<strong>Example details</strong>
+							</div>
+						) }
 						{ showsPassword && (
 							<>
 								<div className="otp-usage-demo__field">
@@ -93,7 +99,13 @@ function AuthenticationDemo( {
 							<span className="otp-usage-demo__field-label">
 								{ __( 'Verification code', 'melipayamak-otp' ) }
 							</span>
-							<div className="otp-usage-demo__digits" dir="ltr">
+							<div
+								className="otp-usage-demo__digits"
+								dir="ltr"
+								style={ {
+									gridTemplateColumns: `repeat(${ otpLength }, minmax(0, 1fr))`,
+								} }
+							>
 								{ Array.from( { length: otpLength }, ( _, index ) => (
 									<span key={ index }>{ index < 2 ? '•' : '' }</span>
 								) ) }
