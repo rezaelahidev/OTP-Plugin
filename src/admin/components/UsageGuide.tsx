@@ -24,7 +24,7 @@ function copyTextToClipboard( value: string ): void {
 	textarea.value = value;
 	textarea.setAttribute( 'readonly', '' );
 	textarea.style.position = 'fixed';
-	textarea.style.insetInlineStart = '-9999px';
+	textarea.style.left = '-9999px';
 	document.body.appendChild( textarea );
 	textarea.select();
 	const copied = document.execCommand( 'copy' );
