@@ -1901,6 +1901,13 @@
 	font-weight: 600;
 }
 
+.otp-usage-demo__register-link {
+	justify-self: center;
+	color: var(--otp-demo-accent, #1769aa);
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
 .otp-usage-demo__submit {
 	display: grid;
 	min-height: 3rem;
