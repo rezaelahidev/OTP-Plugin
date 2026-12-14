@@ -198,6 +198,7 @@ export function UsageGuide( props: UsageGuideProps ) {
 							</p>
 							<AuthenticationDemo
 								direction={ direction }
+								logoUrl={ props.logoUrl }
 								registrationEnabled={ registrationEnabled }
 								separateForms={ separateForms }
 								verificationMode={ settings.login_register.verification_mode }
