@@ -91,10 +91,7 @@ final class Assets {
 			array(
 				'bootstrap' => array(
 					'settings'               => Settings::get_settings(),
-					'setupWizard'            => array(
-						'state'    => SetupWizard::get_state(),
-						'endpoint' => rest_url( 'melipayamak-otp/v1/setup-wizard' ),
-					),
+					'usageGuide'             => true,
 					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
 					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
 					'logsUrl'                => rest_url( 'melipayamak-otp/v1/logs' ),
