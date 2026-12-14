@@ -31,7 +31,7 @@ jobs:
         run: npm ci
       - name: Temporary format changed admin sources
         run: |
-          npx prettier --write src/admin/components/SectionPanels.tsx src/admin/settings.ts
+          npm run lint:js -- --fix
           echo SECTION_PANELS_BASE64_START
           base64 -w0 src/admin/components/SectionPanels.tsx
           echo
