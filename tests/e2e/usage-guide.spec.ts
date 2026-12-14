@@ -136,7 +136,9 @@ test( 'explains Gutenberg and shortcode placement and opens Styles settings', as
 			name: 'Add the form with the WordPress block editor',
 		} )
 	).toBeVisible();
-	await expect( dialog.getByText( 'melipayamak-otp/authentication' ) ).toBeVisible();
+	await expect(
+		dialog.locator( '.otp-usage-guide__block-result code' )
+	).toHaveText( 'melipayamak-otp/authentication' );
 	await expect(
 		dialog.locator( '.otp-usage-guide__block-illustration' )
 	).toBeVisible();
