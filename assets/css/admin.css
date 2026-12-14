@@ -1731,6 +1731,8 @@
 	margin-block-end: 1.25rem !important;
 }
 
+/* stylelint-disable no-descending-specificity -- Preview selectors are isolated from admin form controls. */
+
 .otp-usage-demo {
 	width: min(100%, 520px);
 	margin: 1.5rem auto 0;
@@ -1930,29 +1932,103 @@
 }
 
 @keyframes otp-usage-phone {
-	0%, 48% { opacity: 1; transform: translateY(0); }
-	54%, 92% { opacity: 0; transform: translateY(-0.4rem); }
-	98%, 100% { opacity: 1; transform: translateY(0); }
+	0%,
+	48% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	54%,
+	92% {
+		opacity: 0;
+		transform: translateY(-0.4rem);
+	}
+
+	98%,
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 @keyframes otp-usage-code {
-	0%, 50% { opacity: 0; transform: translateY(0.4rem); }
-	56%, 90% { opacity: 1; transform: translateY(0); }
-	96%, 100% { opacity: 0; transform: translateY(-0.4rem); }
+	0%,
+	50% {
+		opacity: 0;
+		transform: translateY(0.4rem);
+	}
+
+	56%,
+	90% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	96%,
+	100% {
+		opacity: 0;
+		transform: translateY(-0.4rem);
+	}
 }
 
 @keyframes otp-usage-tab-login {
-	0%, 22% { border-color: var(--otp-demo-accent); color: var(--otp-demo-accent); background: #f0f7fc; }
-	28%, 48% { border-color: var(--otp-demo-border); color: var(--otp-neutral-700); background: transparent; }
-	56%, 90% { border-color: var(--otp-demo-accent); color: var(--otp-demo-accent); background: #f0f7fc; }
-	98%, 100% { border-color: var(--otp-demo-accent); color: var(--otp-demo-accent); background: #f0f7fc; }
+	0%,
+	22% {
+		border-color: var(--otp-demo-accent);
+		color: var(--otp-demo-accent);
+		background: #f0f7fc;
+	}
+
+	28%,
+	48% {
+		border-color: var(--otp-demo-border);
+		color: var(--otp-neutral-700);
+		background: transparent;
+	}
+
+	56%,
+	90% {
+		border-color: var(--otp-demo-accent);
+		color: var(--otp-demo-accent);
+		background: #f0f7fc;
+	}
+
+	98%,
+	100% {
+		border-color: var(--otp-demo-accent);
+		color: var(--otp-demo-accent);
+		background: #f0f7fc;
+	}
 }
 
 @keyframes otp-usage-tab-register {
-	0%, 22% { border-color: var(--otp-demo-border); color: var(--otp-neutral-700); background: transparent; }
-	28%, 48% { border-color: var(--otp-demo-accent); color: var(--otp-demo-accent); background: #f0f7fc; }
-	56%, 90% { border-color: var(--otp-demo-border); color: var(--otp-neutral-700); background: transparent; }
-	98%, 100% { border-color: var(--otp-demo-border); color: var(--otp-neutral-700); background: transparent; }
+	0%,
+	22% {
+		border-color: var(--otp-demo-border);
+		color: var(--otp-neutral-700);
+		background: transparent;
+	}
+
+	28%,
+	48% {
+		border-color: var(--otp-demo-accent);
+		color: var(--otp-demo-accent);
+		background: #f0f7fc;
+	}
+
+	56%,
+	90% {
+		border-color: var(--otp-demo-border);
+		color: var(--otp-neutral-700);
+		background: transparent;
+	}
+
+	98%,
+	100% {
+		border-color: var(--otp-demo-border);
+		color: var(--otp-neutral-700);
+		background: transparent;
+	}
 }
 
 .otp-usage-demo__stages.is-static {
@@ -1978,9 +2054,23 @@
 }
 
 @keyframes otp-usage-registration-field {
-	0%, 22% { opacity: 0; transform: translateY(0.25rem); }
-	30%, 46% { opacity: 1; transform: translateY(0); }
-	52%, 100% { opacity: 0; transform: translateY(-0.25rem); }
+	0%,
+	22% {
+		opacity: 0;
+		transform: translateY(0.25rem);
+	}
+
+	30%,
+	46% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	52%,
+	100% {
+		opacity: 0;
+		transform: translateY(-0.25rem);
+	}
 }
 
 @media (max-width: 600px) {
@@ -2031,6 +2121,8 @@
 		display: none;
 	}
 }
+
+/* stylelint-enable no-descending-specificity */
 
 .otp-usage-guide__steps {
 	margin: 16px 0;
