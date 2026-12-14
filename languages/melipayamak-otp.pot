@@ -2502,3 +2502,75 @@ msgstr ""
 #: build/index.js src/admin/components/UsageGuide.tsx
 msgid "An optional password can also be used for sign-in."
 msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add the form with the WordPress block editor"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Create a new page or edit an existing page."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Open the block inserter with the + button."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Search for the MeliPayamak authentication block and select it."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Publish or update the page, then view it on your website."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add block"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Search blocks"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "The block is registered as melipayamak-otp/authentication."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add the form with a shortcode"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Use the shortcode in a Shortcode block or supported content area."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Copy shortcode"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Shortcode copied."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Copy failed. Select the shortcode text and copy it manually."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add a Shortcode block, paste the shortcode, and save or publish the page."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "View the published page to confirm the form appears."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Styles controls the site-wide appearance. Block settings can override presentation for that block only. Authentication and security rules remain controlled by plugin settings."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Open Styles settings"
+msgstr ""
