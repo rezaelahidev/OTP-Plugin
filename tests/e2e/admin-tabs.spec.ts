@@ -647,6 +647,11 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect(
 		logsPanel.locator( '.otp-app__logs-filter-dates' )
 	).toHaveCSS( 'grid-row-start', '2' );
+
+	await severitySelect.focus();
+	await expect( severitySelect ).toBeFocused();
+	await logsPanel.locator( '.otp-app__logs-toolbar-copy h3' ).click();
+	await expect( severitySelect ).not.toBeFocused();
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
@@ -729,6 +734,48 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		throw new Error( 'Jalali weekday headers must be measurable.' );
 	}
 	expect( saturdayBox.x ).toBeGreaterThan( fridayBox.x );
+
+	const dayPositions = await fromCalendar
+		.locator( '.otp-app__jalali-calendar-days button[data-date]' )
+		.evaluateAll( ( buttons ) => {
+			const rows = new Map< number, Array< { date: string; x: number } > >();
+			buttons.forEach( ( button ) => {
+				const rect = button.getBoundingClientRect();
+				const row = Math.round( rect.y );
+				const dates = rows.get( row ) || [];
+				dates.push( {
+					date: button.getAttribute( 'data-date' ) || '',
+					x: rect.x,
+				} );
+				rows.set( row, dates );
+			} );
+			const row = Array.from( rows.values() ).find(
+				( dates ) => dates.length > 1
+			);
+			return ( row || [] )
+				.sort( ( first, second ) =>
+					first.date.localeCompare( second.date )
+				)
+				.map( ( date ) => date.x );
+		} );
+	expect( dayPositions.length ).toBeGreaterThan( 1 );
+	expect(
+		dayPositions.every(
+			( position, index ) =>
+				index === 0 || dayPositions[ index - 1 ] > position
+		)
+	).toBe( true );
+	const calendarHeader = fromCalendar.locator(
+		'.otp-app__jalali-calendar-header'
+	);
+	const controlHeights = await calendarHeader
+		.locator( 'button, select' )
+		.evaluateAll( ( controls ) =>
+			controls.map( ( control ) =>
+				Math.round( control.getBoundingClientRect().height )
+			)
+		);
+	expect( new Set( controlHeights ) ).toEqual( new Set( [ 38 ] ) );
 	await logsPanel.locator( '.otp-app__logs-toolbar-copy h3' ).click();
 	await expect( fromCalendar ).toHaveCount( 0 );
 	await fromDateTrigger.click();
