@@ -755,10 +755,7 @@ export function LogsPanel() {
 							<Button
 								variant="tertiary"
 								className="button otp-app__field-action"
-								onClick={ () => {
-									resetFilters();
-									setFiltersOpen( false );
-								} }
+								onClick={ resetFilters }
 								disabled={ loading }
 							>
 								<LogsTablerIcon name="refresh" />
