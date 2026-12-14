@@ -5,10 +5,7 @@ import { Button, Modal } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
 
-type LogsTablerIconName =
-	| 'adjustments-horizontal'
-	| 'check'
-	| 'refresh';
+type LogsTablerIconName = 'adjustments-horizontal' | 'check' | 'refresh';
 
 function LogsTablerIcon( {
 	name,
@@ -622,7 +619,10 @@ export function LogsPanel() {
 								/>
 								<SelectControl
 									id="otp-logs-filter-event"
-									label={ __( 'Event', 'melipayamak-otp' ) }
+									label={ __(
+										'Event',
+										'melipayamak-otp'
+									) }
 									value={ filters.event }
 									options={ [
 										{
