@@ -27,7 +27,6 @@ import {
 	SelectControl,
 	SettingsCard,
 	TextControl,
-	TextareaControl,
 	ToggleControl,
 } from './SettingsControls';
 import {
