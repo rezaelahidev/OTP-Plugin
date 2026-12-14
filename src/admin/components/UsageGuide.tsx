@@ -15,7 +15,7 @@ type AuthenticationDemoProps = {
 	logoUrl?: string;
 	registrationEnabled: boolean;
 	separateForms: boolean;
-	verificationMode: OtpSettings['login_register']['verification_mode'];
+	verificationMode: OtpSettings[ 'login_register' ][ 'verification_mode' ];
 	otpLength: number;
 };
 
@@ -23,6 +23,13 @@ type AuthenticationDemoProps = {
  * A non-interactive preview of the Basic authentication template.
  *
  * The preview intentionally has no form, event handlers, or network integration.
+ *
+ * @param root0.direction Text direction.
+ * @param root0.logoUrl Bundled plugin logo URL.
+ * @param root0.registrationEnabled Whether registration is enabled.
+ * @param root0.separateForms Whether registration uses a separate form.
+ * @param root0.verificationMode Active verification mode.
+ * @param root0.otpLength Configured OTP length.
  */
 function AuthenticationDemo( {
 	direction,
@@ -40,10 +47,7 @@ function AuthenticationDemo( {
 
 	return (
 		<div className="otp-usage-demo" dir={ direction } data-template="basic">
-			<div
-				className="otp-usage-demo__card"
-				aria-hidden="true"
-			>
+			<div className="otp-usage-demo__card" aria-hidden="true">
 				<div className="otp-usage-demo__brand">
 					{ logoUrl ? (
 						<img src={ logoUrl } alt="" />
@@ -55,52 +59,72 @@ function AuthenticationDemo( {
 
 				{ separateForms && (
 					<div className="otp-usage-demo__tabs">
-						<span className="is-active">{ __( 'Sign in', 'melipayamak-otp' ) }</span>
-						<span>{ __( 'Create account', 'melipayamak-otp' ) }</span>
+						<span className="is-active">
+							{ __( 'Sign in', 'melipayamak-otp' ) }
+						</span>
+						<span>
+							{ __( 'Create account', 'melipayamak-otp' ) }
+						</span>
 					</div>
 				) }
 
 				{ ! separateForms && registrationEnabled && (
 					<p className="otp-usage-demo__mode-label">
-						{ __( 'One form handles sign-in and registration.', 'melipayamak-otp' ) }
+						{ __(
+							'One form handles sign-in and registration.',
+							'melipayamak-otp'
+						) }
 					</p>
 				) }
 				{ ! separateForms &&
 					registrationEnabled &&
 					verificationMode === 'password' && (
-					<div className="otp-usage-demo__register-link">
-						{ __( 'Create account', 'melipayamak-otp' ) }
-					</div>
+						<div className="otp-usage-demo__register-link">
+							{ __( 'Create account', 'melipayamak-otp' ) }
+						</div>
 				) }
 
 				<div className={ stagesClassName }>
 					<div className="otp-usage-demo__stage otp-usage-demo__stage--phone">
 						<p className="otp-usage-demo__stage-title">
-							{ __( 'Enter your mobile number to continue.', 'melipayamak-otp' ) }
+							{ __(
+								'Enter your mobile number to continue.',
+								'melipayamak-otp'
+							) }
 						</p>
 						<div className="otp-usage-demo__field">
-							<span>{ __( 'Mobile number', 'melipayamak-otp' ) }</span>
+							<span>
+								{ __( 'Mobile number', 'melipayamak-otp' ) }
+							</span>
 							<strong dir="ltr">09•• ••• ••••</strong>
 						</div>
 						{ separateForms && (
-							<div
-								className="otp-usage-demo__field otp-usage-demo__registration-field"
-							>
+							<div className="otp-usage-demo__field otp-usage-demo__registration-field">
 								<span>
-									{ __( 'Additional registration details', 'melipayamak-otp' ) }
+									{ __(
+										'Additional registration details',
+										'melipayamak-otp'
+									) }
 								</span>
-								<strong>{ __( 'Example details', 'melipayamak-otp' ) }</strong>
+								<strong>
+									{ __( 'Example details', 'melipayamak-otp' ) }
+								</strong>
 							</div>
 						) }
 						{ showsPassword && (
 							<>
 								<div className="otp-usage-demo__field">
-									<span>{ __( 'Password', 'melipayamak-otp' ) }</span>
+									<span>
+										{ __( 'Password', 'melipayamak-otp' ) }
+									</span>
 									<strong>••••••••</strong>
 								</div>
 								{ verificationMode === 'both' && (
 									<p className="otp-usage-demo__hint">
-										{ __( 'Use a password or continue with a code.', 'melipayamak-otp' ) }
+										{ __(
+											'Use a password or continue with a code.',
+											'melipayamak-otp'
+										) }
 									</p>
 								) }
 							</>
@@ -108,7 +132,10 @@ function AuthenticationDemo( {
 						<div className="otp-usage-demo__submit">
 							{ verificationMode === 'password'
 								? __( 'Sign in', 'melipayamak-otp' )
-								: __( 'Send verification code', 'melipayamak-otp' ) }
+								: __(
+										'Send verification code',
+										'melipayamak-otp'
+								  ) }
 						</div>
 					</div>
 
@@ -130,9 +157,14 @@ function AuthenticationDemo( {
 									gridTemplateColumns: `repeat(${ otpLength }, minmax(0, 1fr))`,
 								} }
 							>
-								{ Array.from( { length: otpLength }, ( _, index ) => (
-									<span key={ index }>{ index < 2 ? '•' : '' }</span>
-								) ) }
+								{ Array.from(
+									{ length: otpLength },
+									( _, index ) => (
+										<span key={ index }>
+											{ index < 2 ? '•' : '' }
+										</span>
+									)
+								) }
 							</div>
 							<p className="otp-usage-demo__sent-to">
 								{ __( 'Code sent to', 'melipayamak-otp' ) }{ ' ' }
@@ -156,41 +188,47 @@ function AuthenticationDemo( {
 			</div>
 
 			<p className="otp-usage-demo__caption">
-				{ __( 'This is a preview of the Basic template.', 'melipayamak-otp' ) }
-				{ ' ' }
+				{ __(
+					'This is a preview of the Basic template.',
+					'melipayamak-otp'
+				) }{ ' ' }
 				{ __( 'Preview only — no code is sent.', 'melipayamak-otp' ) }
 			</p>
 			<p className="screen-reader-text">
-				{ showsOtp
-					? __(
-							'The preview shows phone entry followed by a verification-code step.',
-							'melipayamak-otp'
-						)
-					: __(
-							'The preview shows phone and password sign-in.',
-							'melipayamak-otp'
-						) }
-				{ verificationMode === 'both'
-					? ` ${ __(
-							'An optional password can also be used for sign-in.',
-							'melipayamak-otp'
-						) }`
-					: '' }
-				{ registrationEnabled && separateForms
-					? ` ${ __(
-							'Login and registration are shown in separate tabs.',
-							'melipayamak-otp'
-						) }`
-					: '' }
-				{ registrationEnabled && ! separateForms
-					? ` ${ __(
-							'One form handles sign-in and registration.',
-							'melipayamak-otp'
-						) }`
-					: '' }
-				{ ! registrationEnabled
-					? ` ${ __( 'Registration is disabled.', 'melipayamak-otp' ) }`
-					: '' }
+				{ [
+					showsOtp
+						? __(
+								'The preview shows phone entry followed by a verification-code step.',
+								'melipayamak-otp'
+							)
+						: __(
+								'The preview shows phone and password sign-in.',
+								'melipayamak-otp'
+							),
+					verificationMode === 'both'
+						? __(
+								'An optional password can also be used for sign-in.',
+								'melipayamak-otp'
+							)
+						: '',
+					registrationEnabled && separateForms
+						? __(
+								'Login and registration are shown in separate tabs.',
+								'melipayamak-otp'
+							)
+						: '',
+					registrationEnabled && ! separateForms
+						? __(
+								'One form handles sign-in and registration.',
+								'melipayamak-otp'
+							)
+						: '',
+					! registrationEnabled
+						? __( 'Registration is disabled.', 'melipayamak-otp' )
+						: '',
+				]
+					.filter( Boolean )
+					.join( ' ' ) }
 			</p>
 		</div>
 	);
