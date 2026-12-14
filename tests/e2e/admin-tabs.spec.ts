@@ -397,8 +397,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( saveButton ).toBeDisabled();
 	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toBeVisible();
 	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
-	const saveRequests: string[] = [];
-	page.on( 'request', ( request ) => {
+	const saveRequests: string[] = [];	page.on( 'request', ( request ) => {
 		if (
 			request.method() === 'POST' &&
 			new URL( request.url() ).pathname.endsWith(
@@ -647,6 +646,13 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect(
 		filtersDialog.getByRole( 'button', { name: 'Apply filters' } )
 	).toHaveClass( /button-primary/ );
+	const applyButton = filtersDialog.getByRole( 'button', {
+		name: 'Apply filters',
+	} );
+	await expect( applyButton ).toHaveCSS( 'min-height', '46px' );
+	await expect( applyButton ).toHaveCSS( 'border-radius', '50px' );
+	await expect( applyButton ).toHaveCSS( 'background-color', 'rgb(106, 200, 71)' );
+	await expect( applyButton ).toHaveCSS( 'box-shadow', 'none' );
 	await expect(
 		filtersDialog.getByRole( 'button', { name: 'Reset', exact: true } )
 	).toHaveClass( /otp-app__field-action/ );
@@ -797,8 +803,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			)
 		);
 	expect( new Set( controlHeights ) ).toEqual( new Set( [ 38 ] ) );
-	await filtersDialog.locator( 'h2' ).click();
-	await expect( fromCalendar ).toHaveCount( 0 );
+	await filtersDialog.locator( 'h2' ).click();	await expect( fromCalendar ).toHaveCount( 0 );
 	await fromDateTrigger.click();
 	await expect( fromCalendar ).toBeVisible();
 	await yearSelect.click();
