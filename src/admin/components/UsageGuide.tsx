@@ -24,27 +24,56 @@ type AuthenticationDemoProps = {
  *
  * The preview intentionally has no form, event handlers, or network integration.
  *
- * @param root0 Preview props.
- * @param root0.direction Text direction.
- * @param root0.logoUrl Bundled plugin logo URL.
- * @param root0.registrationEnabled Whether registration is enabled.
- * @param root0.separateForms Whether registration uses a separate form.
- * @param root0.verificationMode Active verification mode.
- * @param root0.otpLength Configured OTP length.
+ * @param props Preview presentation and authentication-policy values.
  */
-function AuthenticationDemo( {
-	direction,
-	logoUrl,
-	registrationEnabled,
-	separateForms,
-	verificationMode,
-	otpLength,
-}: AuthenticationDemoProps ) {
+function AuthenticationDemo( props: AuthenticationDemoProps ) {
+	const {
+		direction,
+		logoUrl,
+		registrationEnabled,
+		separateForms,
+		verificationMode,
+		otpLength,
+	} = props;
 	const showsOtp = verificationMode !== 'password';
 	const showsPassword = verificationMode !== 'otp';
 	const stagesClassName = showsOtp
 		? 'otp-usage-demo__stages has-otp'
 		: 'otp-usage-demo__stages is-static';
+	const screenReaderText = [
+		showsOtp
+			? __(
+					'The preview shows phone entry followed by a verification-code step.',
+					'melipayamak-otp'
+			  )
+			: __(
+					'The preview shows phone and password sign-in.',
+					'melipayamak-otp'
+			  ),
+		verificationMode === 'both'
+			? __(
+					'An optional password can also be used for sign-in.',
+					'melipayamak-otp'
+			  )
+			: '',
+		registrationEnabled && separateForms
+			? __(
+					'Login and registration are shown in separate tabs.',
+					'melipayamak-otp'
+			  )
+			: '',
+		registrationEnabled && ! separateForms
+			? __(
+					'One form handles sign-in and registration.',
+					'melipayamak-otp'
+			  )
+			: '',
+		! registrationEnabled
+			? __( 'Registration is disabled.', 'melipayamak-otp' )
+			: '',
+	]
+		.filter( Boolean )
+		.join( ' ' );
 
 	return (
 		<div className="otp-usage-demo" dir={ direction } data-template="basic">
@@ -108,7 +137,10 @@ function AuthenticationDemo( {
 									) }
 								</span>
 								<strong>
-									{ __( 'Example details', 'melipayamak-otp' ) }
+									{ __(
+										'Example details',
+										'melipayamak-otp'
+									) }
 								</strong>
 							</div>
 						) }
@@ -198,42 +230,7 @@ function AuthenticationDemo( {
 				) }{ ' ' }
 				{ __( 'Preview only — no code is sent.', 'melipayamak-otp' ) }
 			</p>
-			<p className="screen-reader-text">
-				{ [
-					showsOtp
-						? __(
-								'The preview shows phone entry followed by a verification-code step.',
-								'melipayamak-otp'
-							)
-						: __(
-								'The preview shows phone and password sign-in.',
-								'melipayamak-otp'
-							),
-					verificationMode === 'both'
-						? __(
-								'An optional password can also be used for sign-in.',
-								'melipayamak-otp'
-							)
-						: '',
-					registrationEnabled && separateForms
-						? __(
-								'Login and registration are shown in separate tabs.',
-								'melipayamak-otp'
-							)
-						: '',
-					registrationEnabled && ! separateForms
-						? __(
-								'One form handles sign-in and registration.',
-								'melipayamak-otp'
-							)
-						: '',
-					! registrationEnabled
-						? __( 'Registration is disabled.', 'melipayamak-otp' )
-						: '',
-				]
-					.filter( Boolean )
-					.join( ' ' ) }
-			</p>
+			<p className="screen-reader-text">{ screenReaderText }</p>
 		</div>
 	);
 }
