@@ -998,10 +998,12 @@
 	background: var(--otp-danger-50);
 	color: var(--otp-danger-800);
 }
-.components-modal__content .button.otp-app__button--danger:focus-visible {	outline: 2px solid var(--otp-danger-400);
+.components-modal__content .button.otp-app__button--danger:focus-visible {
+	outline: 2px solid var(--otp-danger-400);
 	outline-offset: 2px;
 	box-shadow: none;
 }
+
 .components-modal__content .button.otp-app__button--danger:disabled {
 	border-color: var(--otp-neutral-200);
 	background: var(--otp-neutral-50);
@@ -1251,7 +1253,7 @@
 	margin-bottom: 12px;
 }
 
-.otp-app__jalali-calendar-header button {
+.components-modal__content .otp-app__jalali-calendar-header button {
 	display: inline-grid;
 	flex: 0 0 38px;
 	place-items: center;
@@ -1292,7 +1294,7 @@
 	padding: 5px 0;
 }
 
-.otp-app__jalali-calendar-days button {
+.components-modal__content .otp-app__jalali-calendar-days button {
 	display: grid;
 	place-items: center;
 	min-width: 0;
@@ -1306,12 +1308,12 @@
 	cursor: pointer;
 }
 
-.otp-app__jalali-calendar-days button:hover {
+.components-modal__content .otp-app__jalali-calendar-days button:hover {
 	border-color: var(--otp-neutral-300);
 	background: var(--otp-neutral-50);
 }
 
-.otp-app__jalali-calendar-days button.is-selected {
+.components-modal__content .otp-app__jalali-calendar-days button.is-selected {
 	border-color: var(--otp-brand-500);
 	background: var(--otp-brand-500);
 	color: #fff;
@@ -1319,12 +1321,14 @@
 }
 
 .otp-app__jalali-date-trigger:focus-visible,
-.otp-app__jalali-calendar button:focus-visible {
+.components-modal__content .otp-app__jalali-calendar button:focus-visible {
 	outline: 2px solid var(--otp-brand-500);
 	outline-offset: 2px;
 }
 
-/* Locally bundled Tabler icons are shared by the admin shell and modal portals. */
+/* Locally bundled Tabler icons are shared by the admin shell and modal portals.
+ * Modal content is portaled, so these styles intentionally use global classes.
+ */
 .otp-app__logs-icon {
 	display: inline-block;
 	width: 18px;
@@ -1338,14 +1342,17 @@
 	-webkit-mask-repeat: no-repeat;
 	-webkit-mask-size: contain;
 }
+
 .otp-app__logs-icon--adjustments-horizontal {
 	mask-image: url(../icons/tabler/adjustments-horizontal.svg);
 	-webkit-mask-image: url(../icons/tabler/adjustments-horizontal.svg);
 }
+
 .otp-app__logs-icon--check {
 	mask-image: url(../icons/tabler/check.svg);
 	-webkit-mask-image: url(../icons/tabler/check.svg);
 }
+
 .otp-app__logs-icon--refresh {
 	mask-image: url(../icons/tabler/refresh.svg);
 	-webkit-mask-image: url(../icons/tabler/refresh.svg);
@@ -1377,6 +1384,10 @@
 	line-height: 1;
 }
 
+/* Portal selectors intentionally outrank neither app-root IDs nor admin rules.
+ * Keep this narrowly scoped exception for styles rendered outside the app root.
+ */
+/* stylelint-disable no-descending-specificity */
 .otp-app__logs-filter-modal .components-modal__content {
 	width: min(680px, calc(100vw - 32px));
 	max-width: 680px;
@@ -1558,6 +1569,7 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+/* stylelint-enable no-descending-specificity */
 
 #otp-plugin-admin-app .otp-app__logs-table-wrap {
 	width: 100%;
