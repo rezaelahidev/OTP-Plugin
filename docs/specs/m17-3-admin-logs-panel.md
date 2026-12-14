@@ -201,3 +201,11 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 ## M17.5 follow-up — shared admin control consistency
 
 The initial Logs panel implementation is complete. A focused consistency follow-up is tracked by [issue #86](https://github.com/rezaelahidev/OTP-Plugin/issues/86) under M17.5. It reuses the shared settings select control for Severity, Category, and Event, and aligns Logs actions with the established admin button patterns. This follow-up must preserve the date-picker behavior and all logging/API contracts documented above.
+
+
+### M17.5 review follow-up — calendar ordering and filter interaction
+- Render the Jalali weekday and date grids with explicit RTL direction. Within each calendar week, dates increase right-to-left to match the Saturday-first Persian week; verify the visual positions in a browser test rather than relying only on the container's inherited direction.
+- Shared select controls dismiss their focused native popup/focus state when a pointer interaction occurs outside the field. Register the document-level capture listener only while the control is focused and always remove it on blur/unmount.
+- Keep the previous/next month buttons and month/year selectors on the same 38px control height.
+- Present the Logs filter controls in a modern bordered surface with grouped select/date rows and a visually distinct action area. Preserve the desktop two-column relationship (fields in the first column, actions in the second) and stack the action area responsively on narrow screens.
+- Cover RTL date order, select outside dismissal, equal calendar control heights, and responsive filter layout in Playwright.
