@@ -34,6 +34,12 @@ async function signIn( page: import( '@playwright/test' ).Page ) {
 test( 'opens the native usage guide from the one-time activation destination', async ( {
 	page,
 } ) => {
+	const authenticationRequests: string[] = [];
+	page.on( 'request', ( request ) => {
+		if ( /\/auth\//.test( request.url() ) ) {
+			authenticationRequests.push( request.url() );
+		}
+	} );
 	await signIn( page );
 	await page.goto(
 		new URL( '/wp-admin/admin.php?page=melipayamak-otp&guide=1', baseUrl ).href
@@ -51,6 +57,7 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	await expect( demo.locator( 'form, input, button, select, textarea' ) ).toHaveCount( 0 );
 	await expect( demo.getByText( 'Mobile number' ) ).toBeVisible();
 	await expect( demo.getByText( 'Verification code' ) ).toHaveCount( 1 );
+	expect( authenticationRequests ).toHaveLength( 0 );
 	await expect( page ).not.toHaveURL( /[?&]guide=1(?:&|$)/ );
 
 	await dialog.getByRole( 'button', { name: 'Finish guide' } ).click();
