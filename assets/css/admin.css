@@ -1354,6 +1354,25 @@
 	padding: 28px 24px 24px;
 }
 
+.otp-app__logs-filter-modal .otp-app__select {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 48px;
+	border: 1px solid var(--otp-neutral-200, #e2e8f0);
+	border-radius: 8px;
+	padding: 11px 13px;
+	background: #fff;
+	color: var(--otp-neutral-900, #0f172a);
+	font: inherit;
+}
+
+.otp-app__logs-filter-modal .otp-app__select:focus {
+	border-color: var(--otp-color-accent, #2563eb);
+	outline: 0;
+	box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
 .otp-app__logs-filter-intro {
 	margin: 0 0 20px;
 	color: var(--otp-color-text-secondary, #64748b);
