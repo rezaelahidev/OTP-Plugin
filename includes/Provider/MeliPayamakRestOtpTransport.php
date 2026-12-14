@@ -51,13 +51,14 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
 		return $this->request(
-			'Send',
+			'SendSMS',
 			array(
 				'username' => $configuration->username(),
 				'password' => $configuration->password(),
 				'from'     => $configuration->sender(),
 				'to'       => $destination,
 				'text'     => $text,
+				'isFlash'  => false,
 			),
 			false
 		);

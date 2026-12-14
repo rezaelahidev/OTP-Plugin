@@ -87,13 +87,14 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
 		$result = $transport->send_custom_sms( $configuration, '09121234567', 'Your code is 654321' );
 		$this->assertInstanceOf( MeliPayamakTransportResult::class, $result );
-		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/Send', $this->request_url );
+		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/SendSMS', $this->request_url );
 		$this->assertSame( array(
 			'username' => 'test-user',
 			'password' => 'test-api-key',
 			'from' => '50004001',
 			'to' => '09121234567',
 			'text' => 'Your code is 654321',
+			'isFlash' => false,
 		), json_decode( $this->request_args['body'], true ) );
 	}
 
