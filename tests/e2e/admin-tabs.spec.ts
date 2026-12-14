@@ -150,9 +150,9 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 	await adminApp.locator( '#otp-tab-general' ).click();
 	const generalPanel = adminApp.locator( '#otp-panel-general' );
-	const senderMode = generalPanel.locator( '#otp-sender-mode' );
+	const senderMode = generalPanel.locator( '#general-sender-mode' );
 	await senderMode.selectOption( 'specific' );
-	await expect( generalPanel.locator( '#otp-sender-line' ) ).toBeVisible();
+	await expect( generalPanel.locator( '#general-sender-line' ) ).toBeVisible();
 	await expect( generalPanel.locator( '#specific-custom-message' ) ).toBeVisible();
 	const insertCodeButton = generalPanel.getByRole( 'button', { name: 'Insert verification code' } );
 	await expect( insertCodeButton ).toBeVisible();
@@ -161,9 +161,9 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 	await senderMode.selectOption( 'smart' );
 	const smartLineIds = [
-		'#otp-smart-backup-line-1',
-		'#otp-smart-backup-line-2',
-		'#otp-smart-backup-line-3',
+		'#general-smart-backup-line-1',
+		'#general-smart-backup-line-2',
+		'#general-smart-backup-line-3',
 	];
 	for ( const selector of smartLineIds ) {
 		await expect( generalPanel.locator( selector ) ).toBeVisible();
@@ -236,14 +236,13 @@ test( 'unified sender mode reveals the approved-pattern provider configuration',
 } ) => {
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
-	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
+	await adminApp.locator( '#general-sender-mode' ).selectOption( 'service' );
 
-	const providerCard = adminApp
+	const senderCard = adminApp
 		.locator( '#otp-panel-general .otp-app__card' )
-		.filter( { hasText: 'OTP delivery provider' } );
-	await expect( providerCard.locator( '#provider-pattern-body-id' ) ).toBeVisible();
-	await expect( providerCard.locator( '#provider-delivery-method' ) ).toHaveCount( 0 );
-	await expect( providerCard.locator( '.otp-app__description-list' ).last().locator( 'li' ) ).toHaveCount( 2 );
+		.filter( { hasText: 'Sender mode' } );
+	await expect( senderCard.locator( '#general-pattern-body-id' ) ).toBeVisible();
+	await expect( adminApp.locator( '#provider-delivery-method' ) ).toHaveCount( 0 );
 } );
 
 test( 'pattern arguments and registration custom fields share the repeatable field template', async ( {
@@ -251,7 +250,7 @@ test( 'pattern arguments and registration custom fields share the repeatable fie
 } ) => {
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
-	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
+	await adminApp.locator( '#general-sender-mode' ).selectOption( 'service' );
 
 	const patternArgument = adminApp.locator(
 		'#otp-panel-general fieldset.otp-app__repeatable'
@@ -281,9 +280,9 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 } ) => {
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
-	const senderMode = adminApp.locator( '#otp-sender-mode' );
+	const senderMode = adminApp.locator( '#general-sender-mode' );
 	await senderMode.selectOption( 'specific' );
-	await adminApp.locator( '#otp-sender-line' ).fill( '50004001' );
+	await adminApp.locator( '#general-sender-line' ).fill( '50004001' );
 	await expect( senderMode ).toHaveValue( 'specific' );
 
 	let successfulRequests = 0;
@@ -372,10 +371,10 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
 
-	const senderMode = adminApp.locator( '#otp-sender-mode' );
+	const senderMode = adminApp.locator( '#general-sender-mode' );
 	await senderMode.selectOption( 'smart' );
 	await expect( senderMode ).toHaveValue( 'smart' );
-	await adminApp.locator( '#otp-smart-backup-line-1' ).fill( '50004001' );
+	await adminApp.locator( '#general-smart-backup-line-1' ).fill( '50004001' );
 
 	// Establish a persisted non-default state without writing to the wp-env database.
 	await page.route(
