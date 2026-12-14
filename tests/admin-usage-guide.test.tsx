@@ -119,7 +119,7 @@ describe( 'first-use Basic authentication preview', () => {
 		container.remove();
 	} );
 
-	it( 'previews the unified Basic login and registration flow without a real form', () => {
+	it( 'previews the unified Basic flow without a real form', () => {
 		const demo = renderGuide();
 
 		expect( demo.getAttribute( 'data-template' ) ).toBe( 'basic' );
@@ -132,7 +132,7 @@ describe( 'first-use Basic authentication preview', () => {
 		expect( demo.querySelector( 'input, button, select, textarea' ) ).toBeNull();
 	} );
 
-	it( 'shows separate login and registration tabs only when custom fields require separate forms', () => {
+	it( 'shows separate tabs only when registration fields exist', () => {
 		const demo = renderGuide(
 			createSettings( {
 				advanced: {
@@ -174,7 +174,7 @@ describe( 'first-use Basic authentication preview', () => {
 
 
 
-	it( 'shows the unified registration action for password-only sites without custom fields', () => {
+	it( 'shows password-only registration without custom fields', () => {
 		const demo = renderGuide(
 			createSettings( {
 				login_register: {
@@ -184,12 +184,14 @@ describe( 'first-use Basic authentication preview', () => {
 			} )
 		);
 
-		expect( demo.querySelector( '.otp-usage-demo__register-link' ) ).not.toBeNull();
+		expect(
+			demo.querySelector( '.otp-usage-demo__register-link' )
+		).not.toBeNull();
 		expect( demo.textContent ).toContain( 'Create account' );
 		expect( demo.textContent ).not.toContain( 'Verification code' );
 	} );
 
-	it( 'shows both the optional password path and OTP continuation in combined mode', () => {
+	it( 'shows optional password and OTP in combined mode', () => {
 		const demo = renderGuide(
 			createSettings( {
 				login_register: { verification_mode: 'both' },
