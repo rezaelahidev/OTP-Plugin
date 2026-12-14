@@ -513,9 +513,9 @@ export function LogsPanel() {
 								{
 									value: '',
 									label: __(
-									'All severities',
-									'melipayamak-otp'
-								),
+										'All severities',
+										'melipayamak-otp'
+									),
 								},
 								{
 									value: 'info',
@@ -542,9 +542,9 @@ export function LogsPanel() {
 								{
 									value: '',
 									label: __(
-									'All categories',
-									'melipayamak-otp'
-								),
+										'All categories',
+										'melipayamak-otp'
+									),
 								},
 								...Object.entries( CATEGORY_LABELS ).map(
 									( [ value, label ] ) => ( { value, label } )
@@ -562,9 +562,9 @@ export function LogsPanel() {
 								{
 									value: '',
 									label: __(
-									'All events',
-									'melipayamak-otp'
-								),
+										'All events',
+										'melipayamak-otp'
+									),
 								},
 								...Object.entries( EVENT_LABELS ).map(
 									( [ value, label ] ) => ( { value, label } )
@@ -580,11 +580,11 @@ export function LogsPanel() {
 							<JalaliDatePicker
 								id="otp-logs-filter-date-from"
 								label={
-								__(
-									'From date (Jalali)',
-									'melipayamak-otp'
-								)
-							}
+									__(
+										'From date (Jalali)',
+										'melipayamak-otp'
+									)
+								}
 								value={ dateInputs.date_from }
 								fallbackValue={ dateInputs.date_to }
 								onChange={ ( value ) =>
@@ -598,9 +598,9 @@ export function LogsPanel() {
 							<label htmlFor="otp-logs-filter-date-from">
 								<span>
 									{ __(
-									'From date (Gregorian)',
-									'melipayamak-otp'
-								) }
+										'From date (Gregorian)',
+										'melipayamak-otp'
+									) }
 								</span>
 								<input
 									dir="ltr"
@@ -621,11 +621,11 @@ export function LogsPanel() {
 							<JalaliDatePicker
 								id="otp-logs-filter-date-to"
 								label={
-								__(
-									'To date (Jalali)',
-									'melipayamak-otp'
-								)
-							}
+									__(
+										'To date (Jalali)',
+										'melipayamak-otp'
+									)
+								}
 								value={ dateInputs.date_to }
 								fallbackValue={ dateInputs.date_from }
 								onChange={ ( value ) =>
@@ -639,9 +639,9 @@ export function LogsPanel() {
 							<label htmlFor="otp-logs-filter-date-to">
 								<span>
 									{ __(
-									'To date (Gregorian)',
-									'melipayamak-otp'
-								) }
+										'To date (Gregorian)',
+										'melipayamak-otp'
+									) }
 								</span>
 								<input
 									dir="ltr"
