@@ -2537,6 +2537,7 @@ msgid "A sender line is required for this delivery mode."
 msgstr "برای این روش ارسال، وارد کردن خط ارسال الزامی است."
 
 #: src/admin/settings.ts
+#: build/index.js:1
 msgid "A sender line is required."
 msgstr "وارد کردن خط ارسال الزامی است."
 
@@ -2546,33 +2547,41 @@ msgstr "متنی با طول مجاز وارد کنید."
 
 #: includes/Admin/Settings.php
 #: src/admin/settings.ts
+#: build/index.js:1
 msgid "The custom message must contain the {{otp}} placeholder."
 msgstr "پیام سفارشی باید شامل جای‌نگهدار {{otp}} باشد."
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Default OTP (SendOTP)"
 msgstr "رمز یکبارمصرف پیش‌فرض (SendOTP)"
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Custom SMS message"
 msgstr "متن پیامک سفارشی"
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Pattern variables (experimental)"
 msgstr "متغیرهای الگو (آزمایشی)"
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending."
 msgstr "ارسال پیامک سفارشی REST، متن کامل را با تنظیمات این فرستنده ارسال می‌کند و درست پیش از ارسال، جای‌نگهدار {{otp}} را با کد تولیدشده جایگزین می‌کند."
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Experimental pattern-variable editor is enabled in the experimental provider panel."
 msgstr "ویرایشگر آزمایشی متغیرهای الگو در پنل آزمایشی ارائه‌دهنده فعال است."
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Write the complete message. The {{otp}} placeholder is replaced with the generated code immediately before sending."
 msgstr "متن کامل پیامک را بنویسید. جای‌نگهدار {{otp}} درست پیش از ارسال با کد تولیدشده جایگزین می‌شود."
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Insert OTP placeholder at cursor"
 msgstr "درج جای‌نگهدار رمز یکبارمصرف در محل نشانگر"
