@@ -725,9 +725,10 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	);
 	const saturdayBox = await weekdayCells.first().boundingBox();
 	const fridayBox = await weekdayCells.last().boundingBox();
-	expect( saturdayBox ).not.toBeNull();
-	expect( fridayBox ).not.toBeNull();
-	expect( saturdayBox!.x ).toBeGreaterThan( fridayBox!.x );
+	if ( ! saturdayBox || ! fridayBox ) {
+		throw new Error( 'Jalali weekday headers must be measurable.' );
+	}
+	expect( saturdayBox.x ).toBeGreaterThan( fridayBox.x );
 	await logsPanel.locator( '.otp-app__logs-toolbar-copy h3' ).click();
 	await expect( fromCalendar ).toHaveCount( 0 );
 	await fromDateTrigger.click();

@@ -126,14 +126,17 @@ export function getJalaliCalendarMonth( value: string ): JalaliCalendarMonth {
 }
 
 /**
- * Supplies direct month/year selector options for the calendar header.
- *
- * @param value Gregorian ISO date identifying the visible Jalali month.
+ * Returns the current Jalali calendar year.
  */
 export function getCurrentJalaliYear(): number {
 	return getPersianDateParts( getLocalTodayIso() ).year;
 }
 
+/**
+ * Supplies direct month/year selector options for the calendar header.
+ *
+ * @param value Gregorian ISO date identifying the visible Jalali month.
+ */
 export function getJalaliCalendarNavigation(
 	value: string
 ): JalaliCalendarNavigation {

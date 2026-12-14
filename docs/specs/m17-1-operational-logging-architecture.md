@@ -111,7 +111,7 @@ The M17.5 review completed the producer mapping for the nullable metadata column
 
 | Field | Approved producer | Validation and meaning |
 |---|---|---|
-| `status_code` | `AuthenticationService` authentication failure events | Fixed WordPress response status for the known outcome: 400 for generic invalid/mode-disabled/verification failures, 429 for OTP-request throttling, and 503 for unavailable challenge/delivery outcomes. Password verification throttling retains its generic 400 response. The logger still accepts only integer values 100–599. |
+| `status_code` | `AuthenticationService` authentication failure events | Fixed WordPress response status for the known outcome: 400 for generic invalid/mode-disabled/verification failures, 429 for OTP-request throttling, and 503 for challenge creation or delivery failure. Verification failures, including an unavailable verification challenge, retain their generic 400 response. The logger still accepts only integer values 100–599. |
 | `status_label` | `LegacyPhoneMetadataMigrator::finalize_batch()` | Only `finalizing`, `needs_review`, or `completed`; remains null for unrelated events. |
 | `count` | Migration conflict and batch-completed events | Bounded aggregate number of affected or migrated candidates; no user IDs or per-user data. |
 | `batch` | Migration conflict and batch-completed events | 1-based finalization-batch ordinal for the current migration run, bounded to 1–1,000,000,000; increments across retries and resets only when a new migration starts. |
