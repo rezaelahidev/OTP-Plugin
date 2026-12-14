@@ -1341,6 +1341,7 @@
 #otp-plugin-admin-app .otp-app__logs-filter-selects {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-row: 1;
 	gap: 14px;
 	min-width: 0;
 }
@@ -1348,6 +1349,7 @@
 #otp-plugin-admin-app .otp-app__logs-filter-dates {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-row: 2;
 	gap: 14px;
 	min-width: 0;
 }
