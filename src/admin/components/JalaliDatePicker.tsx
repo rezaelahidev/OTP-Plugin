@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import {
 	formatJalaliDate,
 	formatJalaliDay,
+	getCurrentJalaliYear,
 	getJalaliCalendarMonth,
 	getJalaliCalendarMonthStart,
 	getJalaliCalendarNavigation,
@@ -54,13 +55,16 @@ export function JalaliDatePicker( {
 	// Re-centering this list after every selection can make the browser's open
 	// select popup retain an old option index and appear to change the value.
 	const [ yearOptions ] = useState(
-		() => getJalaliCalendarNavigation( value || getLocalTodayIso() ).years
+		() => getJalaliCalendarNavigation( getLocalTodayIso() ).years
 	);
+	const pickerRef = useRef< HTMLDivElement >( null );
 	const triggerRef = useRef< HTMLButtonElement >( null );
 	const previousMonthRef = useRef< HTMLButtonElement >( null );
 	const calendar = getJalaliCalendarMonth( viewDate );
 	const navigation = getJalaliCalendarNavigation( viewDate );
 	const weekdays = getJalaliWeekdayLabels();
+	const isLastMonthOfCurrentYear =
+		navigation.year >= getCurrentJalaliYear() && navigation.month === 12;
 
 	useEffect( () => {
 		if ( ! isOpen ) {
@@ -97,12 +101,26 @@ export function JalaliDatePicker( {
 				triggerRef.current?.focus();
 			}
 		};
+		const handleOutsidePointerDown = ( event: PointerEvent ) => {
+			if (
+				event.target instanceof Node &&
+				! pickerRef.current?.contains( event.target )
+			) {
+				setIsOpen( false );
+			}
+		};
 		document.addEventListener( 'keydown', handleKeyDown );
+		document.addEventListener( 'pointerdown', handleOutsidePointerDown, true );
 		document.addEventListener( 'scroll', updateCalendarPosition, true );
 		window.addEventListener( 'resize', updateCalendarPosition );
 
 		return () => {
 			document.removeEventListener( 'keydown', handleKeyDown );
+			document.removeEventListener(
+				'pointerdown',
+				handleOutsidePointerDown,
+				true
+			);
 			document.removeEventListener(
 				'scroll',
 				updateCalendarPosition,
@@ -133,7 +151,11 @@ export function JalaliDatePicker( {
 	}
 
 	return (
-		<div className="otp-app__jalali-date-picker" dir="rtl">
+		<div
+			ref={ pickerRef }
+			className="otp-app__jalali-date-picker"
+			dir="rtl"
+		>
 			<label htmlFor={ id }>{ label }</label>
 			<button
 				ref={ triggerRef }
@@ -239,6 +261,7 @@ export function JalaliDatePicker( {
 						<button
 							type="button"
 							aria-label={ __( 'Next month', 'melipayamak-otp' ) }
+							disabled={ isLastMonthOfCurrentYear }
 							onClick={ () =>
 								setViewDate(
 									shiftJalaliCalendarMonth( viewDate, 1 )
