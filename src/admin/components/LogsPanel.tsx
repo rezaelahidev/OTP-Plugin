@@ -606,12 +606,12 @@ export function LogsPanel() {
 												'melipayamak-otp'
 											),
 										},
-										...Object.entries( CATEGORY_LABELS ).map(
-											( [ value, label ] ) => ( {
-												value,
-												label,
-											} )
-										),
+										...Object.entries(
+											CATEGORY_LABELS
+										).map( ( [ value, label ] ) => ( {
+											value,
+											label,
+										} ) ),
 									] }
 									onChange={ ( value ) =>
 										updateFilter( 'category', value )
@@ -632,12 +632,12 @@ export function LogsPanel() {
 												'melipayamak-otp'
 											),
 										},
-										...Object.entries( EVENT_LABELS ).map(
-											( [ value, label ] ) => ( {
-												value,
-												label,
-											} )
-										),
+										...Object.entries(
+											EVENT_LABELS
+										).map( ( [ value, label ] ) => ( {
+											value,
+											label,
+										} ) ),
 									] }
 									onChange={ ( value ) =>
 										updateFilter( 'event', value )
@@ -678,10 +678,13 @@ export function LogsPanel() {
 											}
 											value={ dateInputs.date_from }
 											onChange={ ( event ) =>
-												setDateInputs( ( current ) => ( {
-													...current,
-													date_from: event.target.value,
-												} ) )
+												setDateInputs( ( current ) =>
+													( {
+														...current,
+														date_from:
+															event.target.value,
+													} )
+												)
 											}
 										/>
 									</label>
@@ -719,10 +722,13 @@ export function LogsPanel() {
 											}
 											value={ dateInputs.date_to }
 											onChange={ ( event ) =>
-												setDateInputs( ( current ) => ( {
-													...current,
-													date_to: event.target.value,
-												} ) )
+												setDateInputs( ( current ) =>
+													( {
+														...current,
+														date_to:
+															event.target.value,
+													} )
+												)
 											}
 										/>
 									</label>
