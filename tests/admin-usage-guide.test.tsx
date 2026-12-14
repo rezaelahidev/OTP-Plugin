@@ -281,6 +281,56 @@ describe( 'first-use Basic authentication preview', () => {
 		}
 	} );
 
+	it( 'uses the browser copy fallback when Clipboard API access fails', async () => {
+		const previousClipboard = Object.getOwnPropertyDescriptor(
+			navigator,
+			'clipboard'
+		);
+		const previousExecCommand = Object.getOwnPropertyDescriptor(
+			document,
+			'execCommand'
+		);
+		const writeText = jest
+			.fn()
+			.mockRejectedValue( new Error( 'Clipboard unavailable.' ) );
+		const execCommand = jest.fn().mockReturnValue( true );
+		Object.defineProperty( navigator, 'clipboard', {
+			configurable: true,
+			value: { writeText },
+		} );
+		Object.defineProperty( document, 'execCommand', {
+			configurable: true,
+			value: execCommand,
+		} );
+
+		renderGuide();
+		const copyButton = container.querySelector(
+			'.otp-usage-guide__copy-button'
+		) as HTMLButtonElement;
+
+		await act( async () => {
+			copyButton.click();
+			await Promise.resolve();
+		} );
+
+		expect( execCommand ).toHaveBeenCalledWith( 'copy' );
+		expect(
+			container.querySelector( '.otp-usage-guide__copy-status' )?.textContent
+		).toBe( 'Shortcode copied.' );
+		expect( document.querySelector( 'textarea' ) ).toBeNull();
+
+		if ( previousClipboard ) {
+			Object.defineProperty( navigator, 'clipboard', previousClipboard );
+		} else {
+			Reflect.deleteProperty( navigator, 'clipboard' );
+		}
+		if ( previousExecCommand ) {
+			Object.defineProperty( document, 'execCommand', previousExecCommand );
+		} else {
+			Reflect.deleteProperty( document, 'execCommand' );
+		}
+	} );
+
 	it( 'opens the Styles settings from the guide', () => {
 		const onOpenStyles = jest.fn();
 		renderGuide( createSettings(), 'ltr', onOpenStyles );
