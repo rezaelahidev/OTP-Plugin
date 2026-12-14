@@ -71,6 +71,6 @@ test( 'does not open on routine visits and can be reopened from plugin settings'
 	await expect(
 		dialog.getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
 	).toBeVisible();
-	await dialog.getByRole( 'button', { name: 'Finish' } ).click();
+	await dialog.getByRole( 'button', { name: 'Finish guide' } ).click();
 	await expect( dialog ).toBeHidden();
 } );
