@@ -215,7 +215,7 @@ describe( 'first-use Basic authentication preview', () => {
 		expect( demo.getAttribute( 'dir' ) ).toBe( 'rtl' );
 	} );
 
-	it( 'provides a text alternative and hides decorative animation from assistive technology', () => {
+	it( 'provides an accessible text alternative for the preview', () => {
 		const demo = renderGuide();
 
 		expect(
