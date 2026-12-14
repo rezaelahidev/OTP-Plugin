@@ -7,7 +7,7 @@
 
 declare( strict_types=1 );
 
-namespace Melipayamak\\Otp\\Admin;
+namespace Melipayamak\Otp\Admin;
 
 /**
  * Redirects the activating administrator to the plugin settings and opens the guide once.
