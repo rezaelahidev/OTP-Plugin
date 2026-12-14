@@ -722,11 +722,11 @@ export function LogsPanel() {
 						<Button
 							variant="primary"
 							className="button button-primary"
+							onClick={ () => {
 								if ( applyFilters() ) {
 									setFiltersOpen( false );
 								}
 							} }
-						} }
 							disabled={ loading }
 						>
 							<LogsTablerIcon name="check" />
@@ -735,10 +735,10 @@ export function LogsPanel() {
 						<Button
 							variant="tertiary"
 							className="button otp-app__field-action"
+							onClick={ () => {
 								resetFilters();
 								setFiltersOpen( false );
 							} }
-						} }
 							disabled={ loading }
 						>
 							<LogsTablerIcon name="refresh" />
