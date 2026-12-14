@@ -250,9 +250,8 @@ test( 'pattern arguments and registration custom fields share the repeatable fie
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 	await adminApp.locator( '#otp-tab-general' ).click();
+	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 
 	const patternArgument = adminApp.locator(
 		'#otp-panel-general fieldset.otp-app__repeatable'
