@@ -2305,3 +2305,11 @@
 }
 
 /* stylelint-enable no-descending-specificity */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.otp-usage-guide__copy-button,
+	.otp-usage-guide__styles-button {
+		transition: none;
+	}
+}
