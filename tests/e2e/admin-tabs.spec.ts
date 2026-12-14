@@ -678,6 +678,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( severitySelect ).toBeFocused();
 	await filtersDialog.locator( '.components-modal__header' ).click();
 	await expect( severitySelect ).not.toBeFocused();
+	await page.keyboard.press( 'Escape' );
+	await expect( filtersDialog ).toHaveCount( 0 );
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
