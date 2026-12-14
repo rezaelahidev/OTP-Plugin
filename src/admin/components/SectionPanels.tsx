@@ -83,7 +83,10 @@ type SectionPanelsProps = {
 
 const senderModeOptions = [
 	{ value: 'unconfigured', label: __( 'Not configured', 'melipayamak-otp' ) },
-	{ value: 'default', label: __( 'Default OTP (SendOTP)', 'melipayamak-otp' ) },
+	{
+		value: 'default',
+		label: __( 'Default OTP (SendOTP)', 'melipayamak-otp' ),
+	},
 	{ value: 'specific', label: __( 'Custom SMS message', 'melipayamak-otp' ) },
 	{
 		value: 'service',
@@ -165,8 +168,10 @@ export function SectionPanels( {
 }: SectionPanelsProps ) {
 	const [ testRecipient, setTestRecipient ] = useState( '' );
 	const adminBootstrap = window.melipayamakOtpAdmin?.bootstrap;
-	const experimentalProviderCard = adminBootstrap?.experimentalProviderCard === true;
-	const experimentalPatternVariables = adminBootstrap?.experimentalPatternVariables === true;
+	const experimentalProviderCard =
+		adminBootstrap?.experimentalProviderCard === true;
+	const experimentalPatternVariables =
+		adminBootstrap?.experimentalPatternVariables === true;
 	const [ testSending, setTestSending ] = useState( false );
 	const [ testFeedback, setTestFeedback ] = useState( '' );
 	const patternVariablesLength = settings.provider.pattern_variables.length;
@@ -215,7 +220,8 @@ export function SectionPanels( {
 		( ( settings.otp.sender_mode === 'default' &&
 			Boolean( settings.otp.sender_line.trim() ) ) ||
 			( settings.otp.sender_mode === 'specific' &&
-				Boolean( settings.otp.sender_line.trim() ) && settings.otp.custom_message.includes( '{{otp}}' ) ) ||
+				Boolean( settings.otp.sender_line.trim() ) &&
+				settings.otp.custom_message.includes( '{{otp}}' ) ) ||
 			( settings.otp.sender_mode === 'service' &&
 				hasValidPatternTestConfiguration ) ||
 			( settings.otp.sender_mode === 'smart' &&
@@ -815,112 +821,183 @@ export function SectionPanels( {
 					senderMode={ settings.otp.sender_mode }
 					smartBackupLines={ settings.otp.smart_backup_lines }
 					patternBodyId={ settings.provider.pattern_body_id }
-					experimentalPatternVariables={ experimentalPatternVariables }
-					onCustomMessageChange={ ( customMessage ) => updateOtp( { custom_message: customMessage } ) }
-					onPatternBodyIdChange={ ( patternBodyId ) => updateProvider( { pattern_body_id: patternBodyId } ) }
-					onLineChange={ ( senderLine ) => updateOtp( { sender_line: senderLine } ) }
+					experimentalPatternVariables={
+						experimentalPatternVariables
+					}
+					onCustomMessageChange={ ( customMessage ) =>
+						updateOtp( { custom_message: customMessage } )
+					}
+					onPatternBodyIdChange={ ( patternBodyId ) =>
+						updateProvider( { pattern_body_id: patternBodyId } )
+					}
+					onLineChange={ ( senderLine ) =>
+						updateOtp( { sender_line: senderLine } )
+					}
 					onModeChange={ setSenderMode }
-					onSmartLineChange={ ( index, value ) => { const lines = [ ...settings.otp.smart_backup_lines ] as [ string, string, string ]; lines[ index ] = value; updateOtp( { smart_backup_lines: lines } ); } }
+					onSmartLineChange={ ( index, value ) => {
+						const lines = [
+							...settings.otp.smart_backup_lines,
+						] as [ string, string, string ];
+						lines[ index ] = value;
+						updateOtp( { smart_backup_lines: lines } );
+					} }
 				/>
-				{ experimentalProviderCard && <SettingsCard
-					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
-					wide
-				>
-					{ settings.credentials.auth_model !==
-						'legacy_webservice' && (
-						<div className="otp-app__notice" role="status">
-							<ProviderDescriptionList
-								description={ __(
-									'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.',
-									'melipayamak-otp'
-								) }
-							/>
-						</div>
-					) }
+				{ experimentalProviderCard && (
+					<SettingsCard
+						title={ __(
+							'OTP delivery provider',
+							'melipayamak-otp'
+						) }
+						wide
+					>
+						{ settings.credentials.auth_model !==
+							'legacy_webservice' && (
+							<div className="otp-app__notice" role="status">
+								<ProviderDescriptionList
+									description={ __(
+										'Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.',
+										'melipayamak-otp'
+									) }
+								/>
+							</div>
+						) }
 
-					{ settings.otp.sender_mode === 'specific' && (
-						<div className="otp-app__notice">
-							<ProviderDescriptionList
-								description={ __(
-									'Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending.',
-									'melipayamak-otp'
-								) }
-							/>
-						</div>
-					) }
-					</SettingsCard> }
-				{ experimentalPatternVariables && <SettingsCard title={ __( 'Pattern variables (experimental)', 'melipayamak-otp' ) } wide>
-					{ settings.otp.sender_mode === 'service' && (
-						<>
-							<ProviderDescriptionList
-								description={ __(
-									'Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable.',
-									'melipayamak-otp'
-								) }
-							/>
-							{ settings.provider.pattern_variables.map(
-								( argument, index ) => (
-									<RepeatableFieldset
-										key={ index }
-										title={ sprintf(
-											/* translators: %1$d is the one-based position of this argument in the approved pattern. */ __(
-												'Pattern argument %1$d',
-												'melipayamak-otp'
-											),
-											index + 1
-										) }
-									>
-										<ProviderDescriptionList
-											description={ __(
-												'Parts are concatenated in order and sent as one pattern value.',
-												'melipayamak-otp'
+						{ settings.otp.sender_mode === 'specific' && (
+							<div className="otp-app__notice">
+								<ProviderDescriptionList
+									description={ __(
+										'Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending.',
+										'melipayamak-otp'
+									) }
+								/>
+							</div>
+						) }
+					</SettingsCard>
+				) }
+				{ experimentalPatternVariables && (
+					<SettingsCard
+						title={ __(
+							'Pattern variables (experimental)',
+							'melipayamak-otp'
+						) }
+						wide
+					>
+						{ settings.otp.sender_mode === 'service' && (
+							<>
+								<ProviderDescriptionList
+									description={ __(
+										'Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable.',
+										'melipayamak-otp'
+									) }
+								/>
+								{ settings.provider.pattern_variables.map(
+									( argument, index ) => (
+										<RepeatableFieldset
+											key={ index }
+											title={ sprintf(
+												/* translators: %1$d is the one-based position of this argument in the approved pattern. */ __(
+													'Pattern argument %1$d',
+													'melipayamak-otp'
+												),
+												index + 1
 											) }
-										/>
-										{ argument.parts.map(
-											( part, partIndex ) => {
-												const label =
-													patternVariableTypeOptions.find(
-														( option ) =>
-															option.value ===
-															part.type
-													)?.label || '';
-												let control: ReactNode;
-												if ( part.type === 'otp' ) {
-													control = (
-														<TextControl
-															id={ `provider-pattern-${ index }-${ partIndex }` }
-															label={ __(
-																'Generated OTP code',
-																'melipayamak-otp'
-															) }
-															value={ __(
-																'Generated by the authentication service',
-																'melipayamak-otp'
-															) }
-															onChange={ () =>
-																undefined
-															}
-															disabled
-														/>
-													);
-												} else if (
-													part.type === 'text'
-												) {
-													control = (
-														<>
+										>
+											<ProviderDescriptionList
+												description={ __(
+													'Parts are concatenated in order and sent as one pattern value.',
+													'melipayamak-otp'
+												) }
+											/>
+											{ argument.parts.map(
+												( part, partIndex ) => {
+													const label =
+														patternVariableTypeOptions.find(
+															( option ) =>
+																option.value ===
+																part.type
+														)?.label || '';
+													let control: ReactNode;
+													if ( part.type === 'otp' ) {
+														control = (
 															<TextControl
 																id={ `provider-pattern-${ index }-${ partIndex }` }
 																label={ __(
-																	'Fixed text value',
+																	'Generated OTP code',
+																	'melipayamak-otp'
+																) }
+																value={ __(
+																	'Generated by the authentication service',
+																	'melipayamak-otp'
+																) }
+																onChange={ () =>
+																	undefined
+																}
+																disabled
+															/>
+														);
+													} else if (
+														part.type === 'text'
+													) {
+														control = (
+															<>
+																<TextControl
+																	id={ `provider-pattern-${ index }-${ partIndex }` }
+																	label={ __(
+																		'Fixed text value',
+																		'melipayamak-otp'
+																	) }
+																	value={
+																		part.value
+																	}
+																	error={ getFieldError(
+																		fieldErrors,
+																		`provider.pattern_variables.${ index }.parts.${ partIndex }.value`
+																	) }
+																	onChange={ (
+																		value
+																	) =>
+																		updatePatternPart(
+																			index,
+																			partIndex,
+																			{
+																				value,
+																			}
+																		)
+																	}
+																/>
+															</>
+														);
+													} else if (
+														part.type ===
+														'user_custom_field'
+													) {
+														control = (
+															<SelectControl
+																id={ `provider-pattern-custom-${ index }-${ partIndex }` }
+																label={ __(
+																	'Registration custom field',
 																	'melipayamak-otp'
 																) }
 																value={
 																	part.value
 																}
-																error={ getFieldError(
-																	fieldErrors,
-																	`provider.pattern_variables.${ index }.parts.${ partIndex }.value`
-																) }
+																options={ [
+																	{
+																		value: '',
+																		label: __(
+																			'Choose a custom field',
+																			'melipayamak-otp'
+																		),
+																	},
+																	...settings.advanced.custom_fields.map(
+																		(
+																			field
+																		) => ( {
+																			value: field.key,
+																			label: field.label,
+																		} )
+																	),
+																] }
 																onChange={ (
 																	value
 																) =>
@@ -933,254 +1010,220 @@ export function SectionPanels( {
 																	)
 																}
 															/>
-														</>
-													);
-												} else if (
-													part.type ===
-													'user_custom_field'
-												) {
-													control = (
-														<SelectControl
-															id={ `provider-pattern-custom-${ index }-${ partIndex }` }
-															label={ __(
-																'Registration custom field',
-																'melipayamak-otp'
-															) }
-															value={ part.value }
-															options={ [
-																{
-																	value: '',
-																	label: __(
-																		'Choose a custom field',
+														);
+													} else {
+														control = (
+															<ProviderDescriptionList
+																description={ sprintf(
+																	/* translators: %s is the selected dynamic pattern variable type. */ __(
+																		'%s is resolved from WordPress when the OTP is sent.',
 																		'melipayamak-otp'
 																	),
-																},
-																...settings.advanced.custom_fields.map(
-																	(
-																		field
-																	) => ( {
-																		value: field.key,
-																		label: field.label,
-																	} )
-																),
-															] }
-															onChange={ (
-																value
-															) =>
-																updatePatternPart(
-																	index,
-																	partIndex,
-																	{ value }
-																)
-															}
-														/>
-													);
-												} else {
-													control = (
-														<ProviderDescriptionList
-															description={ sprintf(
-																/* translators: %s is the selected dynamic pattern variable type. */ __(
-																	'%s is resolved from WordPress when the OTP is sent.',
-																	'melipayamak-otp'
-																),
-																label
-															) }
-														/>
-													);
-												}
-												return (
-													<div
-														className="otp-app__field-grid"
-														key={ partIndex }
-													>
-														<SelectControl
-															id={ `provider-pattern-type-${ index }-${ partIndex }` }
-															label={ sprintf(
-																/* translators: %1$d is the one-based position of this part within a pattern argument. */ __(
-																	'Part %1$d type',
-																	'melipayamak-otp'
-																),
-																partIndex + 1
-															) }
-															value={ part.type }
-															options={
-																patternVariableTypeOptions
-															}
-															onChange={ (
-																value
-															) =>
-																updatePatternPartType(
-																	index,
-																	partIndex,
-																	value as PatternVariableType
-																)
-															}
-														/>
-														{ control }
-														<div className="otp-app__field-actions">
-															<button
-																className="button otp-app__field-action"
-																type="button"
-																disabled={
-																	partIndex ===
-																	0
+																	label
+																) }
+															/>
+														);
+													}
+													return (
+														<div
+															className="otp-app__field-grid"
+															key={ partIndex }
+														>
+															<SelectControl
+																id={ `provider-pattern-type-${ index }-${ partIndex }` }
+																label={ sprintf(
+																	/* translators: %1$d is the one-based position of this part within a pattern argument. */ __(
+																		'Part %1$d type',
+																		'melipayamak-otp'
+																	),
+																	partIndex +
+																		1
+																) }
+																value={
+																	part.type
 																}
-																onClick={ () =>
-																	movePatternPart(
+																options={
+																	patternVariableTypeOptions
+																}
+																onChange={ (
+																	value
+																) =>
+																	updatePatternPartType(
 																		index,
 																		partIndex,
-																		-1
+																		value as PatternVariableType
 																	)
 																}
-															>
-																{ __(
-																	'Move part up',
-																	'melipayamak-otp'
-																) }
-															</button>
-															<button
-																className="button otp-app__field-action"
-																type="button"
-																disabled={
-																	partIndex ===
-																	argument
-																		.parts
-																		.length -
-																		1
-																}
-																onClick={ () =>
-																	movePatternPart(
-																		index,
-																		partIndex,
-																		1
-																	)
-																}
-															>
-																{ __(
-																	'Move part down',
-																	'melipayamak-otp'
-																) }
-															</button>
-															{ argument.parts
-																.length > 1 && (
+															/>
+															{ control }
+															<div className="otp-app__field-actions">
 																<button
-																	className="button otp-app__field-action otp-app__button--danger"
+																	className="button otp-app__field-action"
 																	type="button"
+																	disabled={
+																		partIndex ===
+																		0
+																	}
 																	onClick={ () =>
-																		removePatternPart(
+																		movePatternPart(
 																			index,
-																			partIndex
+																			partIndex,
+																			-1
 																		)
 																	}
 																>
 																	{ __(
-																		'Remove part',
+																		'Move part up',
 																		'melipayamak-otp'
 																	) }
 																</button>
-															) }
+																<button
+																	className="button otp-app__field-action"
+																	type="button"
+																	disabled={
+																		partIndex ===
+																		argument
+																			.parts
+																			.length -
+																			1
+																	}
+																	onClick={ () =>
+																		movePatternPart(
+																			index,
+																			partIndex,
+																			1
+																		)
+																	}
+																>
+																	{ __(
+																		'Move part down',
+																		'melipayamak-otp'
+																	) }
+																</button>
+																{ argument.parts
+																	.length >
+																	1 && (
+																	<button
+																		className="button otp-app__field-action otp-app__button--danger"
+																		type="button"
+																		onClick={ () =>
+																			removePatternPart(
+																				index,
+																				partIndex
+																			)
+																		}
+																	>
+																		{ __(
+																			'Remove part',
+																			'melipayamak-otp'
+																		) }
+																	</button>
+																) }
+															</div>
 														</div>
-													</div>
-												);
-											}
-										) }
-										<div className="otp-app__field-actions">
-											<button
-												className="button otp-app__field-action otp-app__field-action--primary"
-												type="button"
-												disabled={
-													argument.parts.length >= 10
+													);
 												}
-												onClick={ () =>
-													addPatternPart( index )
-												}
-											>
-												{ __(
-													'Add part to this argument',
-													'melipayamak-otp'
-												) }
-											</button>
-											<button
-												className="button otp-app__field-action"
-												type="button"
-												disabled={ index === 0 }
-												onClick={ () =>
-													movePatternVariable(
-														index,
-														-1
-													)
-												}
-											>
-												{ __(
-													'Move argument up',
-													'melipayamak-otp'
-												) }
-											</button>
-											<button
-												className="button otp-app__field-action"
-												type="button"
-												disabled={
-													index ===
-													patternVariablesLength - 1
-												}
-												onClick={ () =>
-													movePatternVariable(
-														index,
-														1
-													)
-												}
-											>
-												{ __(
-													'Move argument down',
-													'melipayamak-otp'
-												) }
-											</button>
-											<button
-												className="button otp-app__button--danger"
-												type="button"
-												onClick={ () =>
-													removePatternVariable(
-														index
-													)
-												}
-											>
-												{ __(
-													'Remove argument',
-													'melipayamak-otp'
-												) }
-											</button>
-										</div>
-									</RepeatableFieldset>
-								)
-							) }
-							<button
-								className="button"
-								disabled={ patternVariablesLength >= 10 }
-								type="button"
-								onClick={ addPatternVariable }
-							>
-								{ __(
-									'Add pattern argument',
-									'melipayamak-otp'
+											) }
+											<div className="otp-app__field-actions">
+												<button
+													className="button otp-app__field-action otp-app__field-action--primary"
+													type="button"
+													disabled={
+														argument.parts.length >=
+														10
+													}
+													onClick={ () =>
+														addPatternPart( index )
+													}
+												>
+													{ __(
+														'Add part to this argument',
+														'melipayamak-otp'
+													) }
+												</button>
+												<button
+													className="button otp-app__field-action"
+													type="button"
+													disabled={ index === 0 }
+													onClick={ () =>
+														movePatternVariable(
+															index,
+															-1
+														)
+													}
+												>
+													{ __(
+														'Move argument up',
+														'melipayamak-otp'
+													) }
+												</button>
+												<button
+													className="button otp-app__field-action"
+													type="button"
+													disabled={
+														index ===
+														patternVariablesLength -
+															1
+													}
+													onClick={ () =>
+														movePatternVariable(
+															index,
+															1
+														)
+													}
+												>
+													{ __(
+														'Move argument down',
+														'melipayamak-otp'
+													) }
+												</button>
+												<button
+													className="button otp-app__button--danger"
+													type="button"
+													onClick={ () =>
+														removePatternVariable(
+															index
+														)
+													}
+												>
+													{ __(
+														'Remove argument',
+														'melipayamak-otp'
+													) }
+												</button>
+											</div>
+										</RepeatableFieldset>
+									)
 								) }
-							</button>
-							{ patternVariablesError && (
-								<p
-									className="otp-app__field-error"
-									role="alert"
+								<button
+									className="button"
+									disabled={ patternVariablesLength >= 10 }
+									type="button"
+									onClick={ addPatternVariable }
 								>
-									{ patternVariablesError }
-								</p>
-							) }
-							<ProviderDescriptionList
-								description={ __(
-									'Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons.',
-									'melipayamak-otp'
+									{ __(
+										'Add pattern argument',
+										'melipayamak-otp'
+									) }
+								</button>
+								{ patternVariablesError && (
+									<p
+										className="otp-app__field-error"
+										role="alert"
+									>
+										{ patternVariablesError }
+									</p>
 								) }
-							/>
-						</>
-					) }
-				</SettingsCard> }
+								<ProviderDescriptionList
+									description={ __(
+										'Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons.',
+										'melipayamak-otp'
+									) }
+								/>
+							</>
+						) }
+					</SettingsCard>
+				) }
 			</>
 		),
 		'login-register': (
@@ -2376,7 +2419,7 @@ function SenderControls( {
 }: {
 	idPrefix: string;
 	senderMode: SenderMode;
-senderLine: string;
+	senderLine: string;
 	customMessage: string;
 	patternBodyId: number;
 	experimentalPatternVariables: boolean;
@@ -2397,10 +2440,44 @@ senderLine: string;
 				value={ senderMode }
 				onChange={ onModeChange }
 			/>
-			{ ( senderMode === 'default' || senderMode === 'specific' ) && <TextControl error={ errorFor( 'otp.sender_line' ) } id={ `${ idPrefix }-sender-line` } label={ __( 'Sender line', 'melipayamak-otp' ) } value={ senderLine } onChange={ onLineChange } /> }
-			{ senderMode === 'specific' && <CustomMessageControl value={ customMessage } error={ errorFor( 'otp.custom_message' ) } onChange={ onCustomMessageChange } /> }
-			{ senderMode === 'service' && <NumberControl id={ `${ idPrefix }-pattern-body-id` } label={ __( 'Approved pattern body ID', 'melipayamak-otp' ) } min={ 1 } max={ 2147483647 } value={ patternBodyId } error={ errorFor( 'provider.pattern_body_id' ) } onChange={ onPatternBodyIdChange } /> }
-			{ senderMode === 'service' && experimentalPatternVariables && <p className="otp-app__field-description">{ __( 'Experimental pattern-variable editor is enabled in the experimental provider panel.', 'melipayamak-otp' ) }</p> }
+			{ ( senderMode === 'default' || senderMode === 'specific' ) && (
+				<TextControl
+					error={ errorFor( 'otp.sender_line' ) }
+					id={ `${ idPrefix }-sender-line` }
+					label={ __( 'Sender line', 'melipayamak-otp' ) }
+					value={ senderLine }
+					onChange={ onLineChange }
+				/>
+			) }
+			{ senderMode === 'specific' && (
+				<CustomMessageControl
+					value={ customMessage }
+					error={ errorFor( 'otp.custom_message' ) }
+					onChange={ onCustomMessageChange }
+				/>
+			) }
+			{ senderMode === 'service' && (
+				<NumberControl
+					id={ `${ idPrefix }-pattern-body-id` }
+					label={ __(
+						'Approved pattern body ID',
+						'melipayamak-otp'
+					) }
+					min={ 1 }
+					max={ 2147483647 }
+					value={ patternBodyId }
+					error={ errorFor( 'provider.pattern_body_id' ) }
+					onChange={ onPatternBodyIdChange }
+				/>
+			) }
+			{ senderMode === 'service' && experimentalPatternVariables && (
+				<p className="otp-app__field-description">
+					{ __(
+						'Experimental pattern-variable editor is enabled in the experimental provider panel.',
+						'melipayamak-otp'
+					) }
+				</p>
+			) }
 			{ senderMode === 'smart'
 				? smartBackupLines.map( ( line, index ) => (
 						<TextControl
@@ -2432,25 +2509,66 @@ senderLine: string;
 	);
 }
 
-function CustomMessageControl( { value, error, onChange }: { value: string; error?: string; onChange: ( value: string ) => void } ) {
+function CustomMessageControl( {
+	value,
+	error,
+	onChange,
+}: {
+	value: string;
+	error?: string;
+	onChange: ( value: string ) => void;
+} ) {
 	const textarea = useRef< HTMLTextAreaElement >( null );
 	function insertOtpPlaceholder() {
 		const element = textarea.current;
-		if ( ! element ) { onChange( `${ value }{{otp}}` ); return; }
+		if ( ! element ) {
+			onChange( `${ value }{{otp}}` );
+			return;
+		}
 		const start = element.selectionStart;
 		const end = element.selectionEnd;
-		const next = `${ value.slice( 0, start ) }{{otp}}${ value.slice( end ) }`;
+		const next = `${ value.slice( 0, start ) }{{otp}}${ value.slice(
+			end
+		) }`;
 		onChange( next );
 		element.focus();
 		element.setSelectionRange( start + 7, start + 7 );
 	}
 	return (
 		<div className="otp-app__field">
-			<label className="otp-app__field-label" htmlFor="specific-custom-message">{ __( 'Custom SMS message', 'melipayamak-otp' ) }</label>
-			<p className="otp-app__field-description">{ __( 'Write the complete message. The {{otp}} placeholder is replaced with the generated code immediately before sending.', 'melipayamak-otp' ) }</p>
-			<textarea ref={ textarea } id="specific-custom-message" className="otp-app__input otp-app__textarea" rows={ 5 } value={ value } onChange={ ( event ) => onChange( event.currentTarget.value ) } aria-invalid={ error ? true : undefined } />
-			<button type="button" className="button" onClick={ insertOtpPlaceholder }>{ __( 'Insert OTP placeholder at cursor', 'melipayamak-otp' ) }</button>
-			{ error && <p className="otp-app__field-error" role="alert">{ error }</p> }
+			<label
+				className="otp-app__field-label"
+				htmlFor="specific-custom-message"
+			>
+				{ __( 'Custom SMS message', 'melipayamak-otp' ) }
+			</label>
+			<p className="otp-app__field-description">
+				{ __(
+					'Write the complete message. The {{otp}} placeholder is replaced with the generated code immediately before sending.',
+					'melipayamak-otp'
+				) }
+			</p>
+			<textarea
+				ref={ textarea }
+				id="specific-custom-message"
+				className="otp-app__input otp-app__textarea"
+				rows={ 5 }
+				value={ value }
+				onChange={ ( event ) => onChange( event.currentTarget.value ) }
+				aria-invalid={ error ? true : undefined }
+			/>
+			<button
+				type="button"
+				className="button"
+				onClick={ insertOtpPlaceholder }
+			>
+				{ __( 'Insert OTP placeholder at cursor', 'melipayamak-otp' ) }
+			</button>
+			{ error && (
+				<p className="otp-app__field-error" role="alert">
+					{ error }
+				</p>
+			) }
 		</div>
 	);
 }

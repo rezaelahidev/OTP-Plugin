@@ -371,7 +371,9 @@ export function resetSettingsTab(
 			next.otp.sender_mode = defaults.otp.sender_mode;
 			next.otp.sender_line = defaults.otp.sender_line;
 			next.otp.custom_message = defaults.otp.custom_message;
-			next.otp.smart_backup_lines = [ ...defaults.otp.smart_backup_lines ];
+			next.otp.smart_backup_lines = [
+				...defaults.otp.smart_backup_lines,
+			];
 			next.credentials = {
 				auth_model: defaults.credentials.auth_model,
 				legacy_webservice: {
@@ -532,9 +534,14 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isNumber( settings.otp.expiry_seconds ) &&
 		isNumber( settings.otp.resend_delay_seconds ) &&
 		typeof settings.otp.sender_mode === 'string' &&
-		[ 'unconfigured', 'default', 'specific', 'service', 'smart', 'voice' ].includes(
-			settings.otp.sender_mode
-		) &&
+		[
+			'unconfigured',
+			'default',
+			'specific',
+			'service',
+			'smart',
+			'voice',
+		].includes( settings.otp.sender_mode ) &&
 		isString( settings.otp.sender_line ) &&
 		isString( settings.otp.custom_message ) &&
 		Array.isArray( settings.otp.smart_backup_lines ) &&
@@ -615,13 +622,20 @@ export function validateSettings(
 		[ 'default', 'specific' ].includes( settings.otp.sender_mode ) &&
 		! settings.otp.sender_line.trim()
 	) {
-		errors[ 'otp.sender_line' ] = __( 'A sender line is required.', 'melipayamak-otp' );
+		errors[ 'otp.sender_line' ] = __(
+			'A sender line is required.',
+			'melipayamak-otp'
+		);
 	}
 	if (
 		settings.otp.sender_mode === 'specific' &&
-		( ! settings.otp.custom_message.trim() || ! settings.otp.custom_message.includes( '{{otp}}' ) )
+		( ! settings.otp.custom_message.trim() ||
+			! settings.otp.custom_message.includes( '{{otp}}' ) )
 	) {
-		errors[ 'otp.custom_message' ] = __( 'The custom message must contain the {{otp}} placeholder.', 'melipayamak-otp' );
+		errors[ 'otp.custom_message' ] = __(
+			'The custom message must contain the {{otp}} placeholder.',
+			'melipayamak-otp'
+		);
 	}
 	if (
 		settings.otp.sender_mode === 'smart' &&

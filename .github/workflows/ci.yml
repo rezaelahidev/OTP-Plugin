@@ -29,17 +29,6 @@ jobs:
           cache: npm
       - name: Install JavaScript dependencies
         run: npm ci
-      - name: Temporary format changed admin sources
-        run: |
-          npm run lint:js -- --fix
-          echo SECTION_PANELS_BASE64_START
-          base64 -w0 src/admin/components/SectionPanels.tsx
-          echo
-          echo SECTION_PANELS_BASE64_END
-          echo ADMIN_SETTINGS_BASE64_START
-          base64 -w0 src/admin/settings.ts
-          echo
-          echo ADMIN_SETTINGS_BASE64_END
       - name: Lint M11 frontend assets
         run: npm run lint:js:legacy
       - name: Lint repository-wide JavaScript
