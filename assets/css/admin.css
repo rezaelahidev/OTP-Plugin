@@ -1725,3 +1725,276 @@
 		padding-inline: 25px 8px;
 	}
 }
+
+/* Basic authentication preview inside the native WordPress usage guide. */
+.otp-usage-guide__intro {
+	margin-block-end: 1.25rem !important;
+}
+
+.otp-usage-demo {
+	width: min(100%, 520px);
+	margin: 1.5rem auto 0;
+	color: var(--otp-neutral-900);
+	font-family: var(--otp-font-sans, "IRANSans", Tahoma, Arial, sans-serif);
+	text-align: start;
+}
+
+.otp-usage-demo__card {
+	--otp-demo-border: #d7dce2;
+	--otp-demo-accent: #1769aa;
+	width: 100%;
+	padding: clamp(1rem, 3vw, 1.75rem);
+	border: 1px solid var(--otp-demo-border);
+	border-radius: 0.85rem;
+	background: #fff;
+	box-shadow: 0 8px 28px rgb(16 24 40 / 7%);
+}
+
+.otp-usage-demo__brand {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+	margin-block-end: 1.25rem;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.otp-usage-demo__brand-mark {
+	display: inline-flex;
+	width: 2.4rem;
+	height: 2.4rem;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0.65rem;
+	background: var(--otp-demo-accent);
+	color: #fff;
+	font-size: 0.9rem;
+	font-weight: 800;
+}
+
+.otp-usage-demo__tabs {
+	display: flex;
+	gap: 0.5rem;
+	margin-block-end: 1rem;
+}
+
+.otp-usage-demo__tabs span {
+	flex: 1 1 0;
+	padding: 0.55rem 0.75rem;
+	border: 1px solid var(--otp-demo-border);
+	border-radius: 0.65rem;
+	color: var(--otp-neutral-700);
+	font-size: 0.875rem;
+	text-align: center;
+}
+
+.otp-usage-demo__tabs span:first-child {
+	border-color: var(--otp-demo-accent);
+	color: var(--otp-demo-accent);
+	animation: otp-usage-tab-login 9s ease-in-out infinite;
+}
+
+.otp-usage-demo__tabs span:last-child {
+	animation: otp-usage-tab-register 9s ease-in-out infinite;
+}
+
+.otp-usage-demo__mode-label {
+	margin: 0 0 1rem;
+	color: var(--otp-neutral-700);
+	font-size: 0.875rem;
+	text-align: center;
+}
+
+.otp-usage-demo__stages {
+	position: relative;
+	min-height: 270px;
+}
+
+.otp-usage-demo__stage {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	align-content: start;
+	gap: 0.85rem;
+	padding: 0.1rem;
+}
+
+.otp-usage-demo__stage--phone {
+	animation: otp-usage-phone 9s ease-in-out infinite;
+}
+
+.otp-usage-demo__stage--code {
+	opacity: 0;
+	animation: otp-usage-code 9s ease-in-out infinite;
+}
+
+.otp-usage-demo__stage-title {
+	margin: 0;
+	color: var(--otp-neutral-700);
+	font-size: 0.875rem;
+	line-height: 1.7;
+}
+
+.otp-usage-demo__field {
+	position: relative;
+	display: grid;
+	gap: 0.3rem;
+	min-height: 3.2rem;
+	padding: 0.4rem 0.75rem;
+	border: 1px solid var(--otp-demo-border);
+	border-radius: 0.65rem;
+	background: #fff;
+}
+
+.otp-usage-demo__field span,
+.otp-usage-demo__field-label {
+	color: var(--otp-neutral-600);
+	font-size: 0.75rem;
+}
+
+.otp-usage-demo__field strong {
+	color: var(--otp-neutral-900);
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+
+.otp-usage-demo__hint,
+.otp-usage-demo__sent-to {
+	margin: 0;
+	color: var(--otp-neutral-600);
+	font-size: 0.75rem;
+	line-height: 1.7;
+}
+
+.otp-usage-demo__digits {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 0.5rem;
+	width: min(100%, 22rem);
+	margin-inline: auto;
+}
+
+.otp-usage-demo__digits span {
+	display: grid;
+	min-width: 0;
+	min-height: 2.8rem;
+	place-items: center;
+	border: 1px solid var(--otp-demo-border);
+	border-radius: 0.55rem;
+	color: var(--otp-demo-accent);
+	font-size: 1.1rem;
+	font-weight: 700;
+}
+
+.otp-usage-demo__change {
+	justify-self: start;
+	color: var(--otp-demo-accent);
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+.otp-usage-demo__submit {
+	display: grid;
+	min-height: 3rem;
+	place-items: center;
+	padding: 0.6rem 1rem;
+	border-radius: 0.65rem;
+	background: var(--otp-demo-accent);
+	color: #fff;
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-align: center;
+}
+
+.otp-usage-demo__caption {
+	margin: 0.75rem 0 0;
+	color: var(--otp-neutral-600);
+	font-size: 0.75rem;
+	line-height: 1.7;
+	text-align: center;
+}
+
+@keyframes otp-usage-phone {
+	0%, 42% { opacity: 1; transform: translateY(0); }
+	49%, 91% { opacity: 0; transform: translateY(-0.4rem); }
+	98%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes otp-usage-code {
+	0%, 45% { opacity: 0; transform: translateY(0.4rem); }
+	53%, 88% { opacity: 1; transform: translateY(0); }
+	96%, 100% { opacity: 0; transform: translateY(-0.4rem); }
+}
+
+@keyframes otp-usage-tab-login {
+	0%, 42% { border-color: var(--otp-demo-accent); color: var(--otp-demo-accent); background: #f0f7fc; }
+	50%, 90% { border-color: var(--otp-demo-border); color: var(--otp-neutral-700); background: transparent; }
+	98%, 100% { border-color: var(--otp-demo-accent); color: var(--otp-demo-accent); background: #f0f7fc; }
+}
+
+@keyframes otp-usage-tab-register {
+	0%, 42% { border-color: var(--otp-demo-border); color: var(--otp-neutral-700); background: transparent; }
+	50%, 90% { border-color: var(--otp-demo-accent); color: var(--otp-demo-accent); background: #f0f7fc; }
+	98%, 100% { border-color: var(--otp-demo-border); color: var(--otp-neutral-700); background: transparent; }
+}
+
+.otp-usage-demo__stages.is-static {
+	min-height: 0;
+}
+
+.otp-usage-demo__stages.is-static .otp-usage-demo__stage {
+	position: relative;
+	inset: auto;
+	animation: none;
+	opacity: 1;
+	transform: none;
+}
+
+.otp-usage-demo__stages.is-static .otp-usage-demo__stage--code {
+	display: none;
+}
+
+@media (max-width: 600px) {
+	.otp-usage-demo__stages {
+		min-height: 290px;
+	}
+
+	.otp-usage-demo__digits {
+		gap: 0.3rem;
+	}
+
+	.otp-usage-demo__digits span {
+		min-height: 2.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.otp-usage-demo__stage,
+	.otp-usage-demo__tabs span {
+		animation: none !important;
+		transform: none !important;
+	}
+
+	.otp-usage-demo__stage--phone {
+		display: grid;
+		opacity: 1;
+	}
+
+	.otp-usage-demo__stage--code {
+		display: none;
+		opacity: 0;
+	}
+
+	.otp-usage-demo__tabs span:first-child {
+		border-color: var(--otp-demo-accent);
+		color: var(--otp-demo-accent);
+		background: #f0f7fc;
+	}
+
+	.otp-usage-demo__tabs span:last-child {
+		border-color: var(--otp-demo-border);
+		color: var(--otp-neutral-700);
+		background: transparent;
+	}
+}
