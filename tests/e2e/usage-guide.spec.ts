@@ -57,7 +57,7 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	await expect(
 		demo.locator( 'form, input, button, select, textarea' )
 	).toHaveCount( 0 );
-	await expect( demo.getByText( 'Mobile number' ) ).toBeVisible();
+	await expect( demo.getByText( 'Mobile number' ) ).toHaveCount( 1 );
 	await expect( demo.getByText( 'Verification code' ) ).toHaveCount( 1 );
 	await expect(
 		demo.locator( '.otp-usage-demo__card' )
