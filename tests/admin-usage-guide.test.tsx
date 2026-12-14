@@ -154,7 +154,7 @@ describe( 'first-use Basic authentication preview', () => {
 		expect( demo.textContent ).toContain( 'Create account' );
 	} );
 
-	it( 'reflects password-only mode and does not invent an OTP verification step', () => {
+	it( 'shows password-only mode without an OTP step', () => {
 		const demo = renderGuide(
 			createSettings( {
 				login_register: {
