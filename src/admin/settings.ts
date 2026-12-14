@@ -188,11 +188,6 @@ export interface OtpSettings {
 	};
 }
 
-export interface SetupWizardBootstrap {
-	state: import('./setupWizard').SetupWizardState;
-	endpoint: string;
-}
-
 export interface AdminBootstrap {
 	settings: OtpSettings;
 	saveUrl: string;
@@ -203,7 +198,7 @@ export interface AdminBootstrap {
 	locale?: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
-	setupWizard?: SetupWizardBootstrap;
+	usageGuide?: boolean;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
 }
