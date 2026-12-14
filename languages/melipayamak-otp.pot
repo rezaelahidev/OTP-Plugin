@@ -2499,3 +2499,6 @@ msgstr ""
 msgid "Login and registration are shown in separate tabs."
 msgstr ""
 
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "An optional password can also be used for sign-in."
+msgstr ""
