@@ -1,5 +1,5 @@
 {
-	"translation-revision-date": "2026-12-14T09:30:00+00:00",
+	"translation-revision-date": "2026-12-14T09:45:00+00:00",
 	"generator": "WP-CLI/3.0.1",
 	"source": "build/index.js",
 	"domain": "messages",
@@ -1426,11 +1426,11 @@
 			"The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected.": [
 				"بلوک و شورت‌کد از یک فرم احراز هویت مشترک استفاده می‌کنند. در صورت انتخاب‌نشدن قالب دیگری برای کل سایت، قالب پایه به‌طور پیش‌فرض استفاده می‌شود."
 			],
-			"Styles controls the site-wide appearance. Block settings can override presentation for that block only. Authentication and security rules remain controlled by plugin settings.": [
-				"بخش استایل‌ها ظاهر کلی سایت را کنترل می‌کند. تنظیمات بلوک می‌تواند ظاهر همان بلوک را بازنویسی کند. قواعد احراز هویت و امنیت همچنان از تنظیمات افزونه پیروی می‌کنند."
-			],
 			"Open Styles settings": [
 				"باز کردن تنظیمات استایل‌ها"
+			],
+			"Styles controls the site-wide appearance. Block attributes can override the template or visual options for that block; empty values inherit site-wide settings. Authentication and security rules remain controlled by plugin settings.": [
+				"بخش استایل‌ها ظاهر کلی سایت را کنترل می‌کند. ویژگی‌های بلوک می‌توانند قالب یا گزینه‌های ظاهری را فقط برای همان بلوک بازنویسی کنند؛ مقادیر خالی از تنظیمات سراسری سایت پیروی می‌کنند. قواعد احراز هویت و امنیت همچنان از تنظیمات افزونه پیروی می‌کنند."
 			]
 		}
 	}
