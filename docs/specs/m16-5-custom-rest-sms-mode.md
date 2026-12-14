@@ -22,7 +22,7 @@ The `specific` mode sends the administrator's complete message through the REST 
 - `provider.pattern_body_id` is rendered inside Sender Mode only for `service`.
 - The OTP Provider diagnostic/configuration card is experimental and hidden by default.
 - Pattern-variable controls are independently experimental and hidden by default.
-- The root WordPress `.env` flags are `MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD=1` and `MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=1`.
+- The plugin-root `.env` flags are `MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD=1` and `MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=1`.
 - The custom message OTP shortcut inserts `{{otp}}` at the current caret or replaces the selected text.
 
 ## Security and lifecycle

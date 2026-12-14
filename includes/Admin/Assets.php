@@ -145,7 +145,7 @@ final class Assets {
 	}
 
 	/**
-	 * Reads an explicit experimental flag from the PHP environment or WordPress root .env file.
+	 * Reads an explicit experimental flag from the PHP environment or plugin root .env file.
 	 *
 	 * @param string $name Environment variable name.
 	 * @return bool
@@ -155,7 +155,7 @@ final class Assets {
 		if ( false !== $value ) {
 			return '1' === trim( (string) $value );
 		}
-		$env_file = trailingslashit( ABSPATH ) . '.env';
+		$env_file = trailingslashit( $this->plugin_directory ) . '.env';
 		if ( ! is_readable( $env_file ) ) {
 			return false;
 		}
