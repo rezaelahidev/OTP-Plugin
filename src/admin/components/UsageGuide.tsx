@@ -22,7 +22,7 @@ export function UsageGuide( props: UsageGuideProps ) {
 	return (
 		<Guide
 			className="otp-usage-guide"
-			contentLabel={ __( 'Setup guide', 'melipayamak-otp' ) }
+			contentLabel={ __( 'Usage guide', 'melipayamak-otp' ) }
 			finishButtonText={ __( 'Finish guide', 'melipayamak-otp' ) }
 			nextButtonText={ __( 'Continue', 'melipayamak-otp' ) }
 			previousButtonText={ __( 'Back', 'melipayamak-otp' ) }
@@ -40,7 +40,12 @@ export function UsageGuide( props: UsageGuideProps ) {
 									'melipayamak-otp'
 								) }
 							</h1>
-							<p>{ __( 'Login/Register', 'melipayamak-otp' ) }</p>
+							<p>
+								{ __(
+									'Your login and registration form is ready to be added to your website.',
+									'melipayamak-otp'
+								) }
+							</p>
 						</div>
 					),
 				},
