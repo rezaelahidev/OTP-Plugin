@@ -674,7 +674,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 
 	await severitySelect.focus();
 	await expect( severitySelect ).toBeFocused();
-	await filtersDialog.locator( 'h2' ).click();
+	await filtersDialog.locator( '.components-modal__header' ).click();
 	await expect( severitySelect ).not.toBeFocused();
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
@@ -739,6 +739,11 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	} );
 	await expect( fromCalendar ).toBeVisible();
 	await expect( fromCalendar ).toHaveCSS( 'direction', 'rtl' );
+	await expect( fromDateTrigger ).toHaveCSS( 'min-height', '48px' );
+	await expect( fromCalendar ).toHaveCSS( 'background-color', 'rgb(255, 255, 255)' );
+	await expect(
+		fromCalendar.locator( '.otp-app__jalali-calendar-header button' ).first()
+	).toHaveCSS( 'height', '38px' );
 	const calendarSelectors = fromCalendar.locator(
 		'.otp-app__jalali-calendar-selectors select'
 	);
@@ -803,7 +808,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			)
 		);
 	expect( new Set( controlHeights ) ).toEqual( new Set( [ 38 ] ) );
-	await filtersDialog.locator( 'h2' ).click();	await expect( fromCalendar ).toHaveCount( 0 );
+	await filtersDialog.locator( '.components-modal__header' ).click();	await expect( fromCalendar ).toHaveCount( 0 );
 	await fromDateTrigger.click();
 	await expect( fromCalendar ).toBeVisible();
 	await yearSelect.click();
