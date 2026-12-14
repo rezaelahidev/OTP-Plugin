@@ -397,7 +397,6 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( saveButton ).toBeDisabled();
 	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toBeVisible();
 	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
-
 	const saveRequests: string[] = [];
 	page.on( 'request', ( request ) => {
 		if (
@@ -636,6 +635,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
 	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
 	await expect( filtersDialog.locator( '.otp-app__field' ) ).toHaveCount( 3 );
+	await expect( severitySelect ).toHaveCSS( 'min-height', '48px' );
+	await expect( severitySelect ).toHaveCSS( 'border-radius', '3px' );
+	await expect( severitySelect ).toHaveCSS( 'border-top-color', 'rgb(234, 239, 245)' );
+	await expect(
+		filtersDialog.locator( '.otp-app__field-label' ).first()
+	).toHaveCSS( 'color', 'rgb(71, 75, 83)' );
+	await expect(
+		filtersDialog.locator( '.otp-app__logs-filters' )
+	).toHaveCSS( 'box-shadow', 'none' );
 	await expect(
 		filtersDialog.getByRole( 'button', { name: 'Apply filters' } )
 	).toHaveClass( /button-primary/ );
@@ -797,8 +805,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( yearSelect ).toHaveValue( initialYear );
 	const currentYear = Number( initialYear );
 	await yearSelect.selectOption( String( currentYear ) );
-	await calendarSelectors.nth( 0 ).selectOption( '11' );
-	const nextMonthButton = fromCalendar.getByRole( 'button', {
+	await calendarSelectors.nth( 0 ).selectOption( '11' );	const nextMonthButton = fromCalendar.getByRole( 'button', {
 		name: 'Next month',
 	} );
 	await expect( nextMonthButton ).toBeEnabled();
