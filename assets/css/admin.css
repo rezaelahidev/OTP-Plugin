@@ -1193,13 +1193,18 @@
 .otp-app__jalali-date-picker {
 	position: relative;
 	display: grid;
-	gap: 7px;
+	gap: var(--otp-space-1);
 	min-width: 0;
+	font-family: var(--otp-font-sans);
 	font-weight: 500;
 }
 
 .otp-app__jalali-date-picker > label {
-	font-size: 12px;
+	margin-block-end: var(--otp-space-1);
+	color: var(--otp-neutral-900);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
 }
 
 .otp-app__jalali-date-trigger {
@@ -1255,9 +1260,9 @@
 	height: 38px;
 	min-height: 38px;
 	border: 1px solid var(--otp-neutral-200);
-	border-radius: 6px;
-	background: #fff;
-	color: inherit;
+	border-radius: var(--otp-radius-card);
+	background: var(--otp-neutral-0);
+	color: var(--otp-neutral-700);
 	font-size: 20px;
 	cursor: pointer;
 }
@@ -1294,9 +1299,9 @@
 	min-height: 34px;
 	padding: 0;
 	border: 1px solid transparent;
-	border-radius: 6px;
+	border-radius: var(--otp-radius-card);
 	background: transparent;
-	color: inherit;
+	color: var(--otp-neutral-900);
 	font: inherit;
 	cursor: pointer;
 }
@@ -1353,8 +1358,8 @@
 	gap: var(--otp-space-2);
 }
 
-.otp-app__logs-filter-opener svg,
-.otp-app__logs-filter-actions svg {
+.otp-app__logs-filter-opener .otp-app__logs-icon,
+.otp-app__logs-filter-actions .otp-app__logs-icon {
 	flex: 0 0 auto;
 }
 
