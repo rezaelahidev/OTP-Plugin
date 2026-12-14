@@ -456,8 +456,6 @@
 	color: var(--otp-neutral-900);
 }
 
-
-
 #otp-plugin-admin-app .otp-app__field-description {
 	margin: 0 0 var(--otp-space-2);
 	color: var(--otp-neutral-500);
@@ -1738,7 +1736,7 @@
 	margin-block-start: var(--otp-space-3);
 }
 
-#otp-plugin-admin-app .otp-app__custom-message-actions .button {
+#otp-plugin-admin-app .otp-app__custom-message-actions .button.button-secondary {
 	min-height: 40px;
 	border: 1px solid var(--otp-orange);
 	border-radius: 3px;
@@ -1747,8 +1745,8 @@
 	color: var(--otp-neutral-900);
 }
 
-#otp-plugin-admin-app .otp-app__custom-message-actions .button:hover,
-#otp-plugin-admin-app .otp-app__custom-message-actions .button:focus-visible {
+#otp-plugin-admin-app .otp-app__custom-message-actions .button.button-secondary:hover,
+#otp-plugin-admin-app .otp-app__custom-message-actions .button.button-secondary:focus-visible {
 	border-color: var(--otp-orange-hover);
 	background: var(--otp-orange-hover);
 	color: var(--otp-neutral-900);
