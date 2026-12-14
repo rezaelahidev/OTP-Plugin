@@ -96,7 +96,8 @@ describe( 'first-use Basic authentication preview', () => {
 
 	function renderGuide(
 		settings = createSettings(),
-		direction: 'rtl' | 'ltr' = 'ltr'
+		direction: 'rtl' | 'ltr' = 'ltr',
+		onOpenStyles = jest.fn()
 	) {
 		act( () => {
 			root.render(
@@ -105,6 +106,7 @@ describe( 'first-use Basic authentication preview', () => {
 					direction={ direction }
 					settings={ settings }
 					onFinish={ jest.fn() }
+					onOpenStyles={ onOpenStyles }
 				/>
 			);
 		} );
@@ -226,6 +228,70 @@ describe( 'first-use Basic authentication preview', () => {
 		expect( demo.querySelector( '.screen-reader-text' )?.textContent ).toContain(
 			'The preview shows phone entry followed by a verification-code step.'
 		);
+	} );
+
+	it( 'documents the registered block and shortcode interfaces', () => {
+		renderGuide();
+
+		expect( container.textContent ).toContain(
+			'melipayamak-otp/authentication'
+		);
+		expect( container.textContent ).toContain( '[melipayamak_otp_auth]' );
+		expect( container.textContent ).toContain(
+			'Add the form with the WordPress block editor'
+		);
+		expect( container.textContent ).toContain(
+			'Add the form with a shortcode'
+		);
+		expect(
+			container.querySelector( '.otp-usage-guide__block-illustration' )
+		).not.toBeNull();
+	} );
+
+	it( 'copies the shortcode and announces the result', async () => {
+		const previousClipboard = Object.getOwnPropertyDescriptor(
+			navigator,
+			'clipboard'
+		);
+		const writeText = jest.fn().mockResolvedValue( undefined );
+		Object.defineProperty( navigator, 'clipboard', {
+			configurable: true,
+			value: { writeText },
+		} );
+
+		renderGuide();
+		const copyButton = container.querySelector(
+			'.otp-usage-guide__copy-button'
+		) as HTMLButtonElement;
+
+		await act( async () => {
+			copyButton.click();
+			await Promise.resolve();
+		} );
+
+		expect( writeText ).toHaveBeenCalledWith( '[melipayamak_otp_auth]' );
+		expect(
+			container.querySelector( '.otp-usage-guide__copy-status' )?.textContent
+		).toBe( 'Shortcode copied.' );
+
+		if ( previousClipboard ) {
+			Object.defineProperty( navigator, 'clipboard', previousClipboard );
+		} else {
+			Reflect.deleteProperty( navigator, 'clipboard' );
+		}
+	} );
+
+	it( 'opens the Styles settings from the guide', () => {
+		const onOpenStyles = jest.fn();
+		renderGuide( createSettings(), 'ltr', onOpenStyles );
+
+		const stylesButton = container.querySelector(
+			'.otp-usage-guide__styles-button'
+		) as HTMLButtonElement;
+
+		act( () => stylesButton.click() );
+
+		expect( onOpenStyles ).toHaveBeenCalledTimes( 1 );
 	} );
 
 	it( 'uses the configured OTP length in the visual code preview', () => {
