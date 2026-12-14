@@ -174,7 +174,10 @@ function AuthenticationDemo( {
 								{ __( 'Change number', 'melipayamak-otp' ) }
 							</div>
 							<div className="otp-usage-demo__submit">
-								{ __( 'Verify and continue', 'melipayamak-otp' ) }
+								{ __(
+									'Verify and continue',
+									'melipayamak-otp'
+								) }
 							</div>
 						</div>
 					) }
@@ -281,7 +284,9 @@ export function UsageGuide( props: UsageGuideProps ) {
 								logoUrl={ props.logoUrl }
 								registrationEnabled={ registrationEnabled }
 								separateForms={ separateForms }
-								verificationMode={ settings.login_register.verification_mode }
+								verificationMode={
+									settings.login_register.verification_mode
+								}
 								otpLength={ settings.otp.length }
 							/>
 						</div>
