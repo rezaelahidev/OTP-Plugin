@@ -1577,6 +1577,7 @@
 	border: 1px solid var(--otp-neutral-200);
 	border-radius: 8px;
 }
+
 #otp-plugin-admin-app .otp-app__logs-table {
 	width: 100%;
 	min-width: 760px;
