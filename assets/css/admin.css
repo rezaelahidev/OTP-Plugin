@@ -1731,7 +1731,7 @@
 	margin-block-end: 1.25rem !important;
 }
 
-/* stylelint-disable no-descending-specificity -- Preview selectors are isolated from admin form controls. */
+/* stylelint-disable no-descending-specificity */
 
 .otp-usage-demo {
 	width: min(100%, 520px);
@@ -1932,6 +1932,7 @@
 }
 
 @keyframes otp-usage-phone {
+
 	0%,
 	48% {
 		opacity: 1;
@@ -1952,6 +1953,7 @@
 }
 
 @keyframes otp-usage-code {
+
 	0%,
 	50% {
 		opacity: 0;
@@ -1972,6 +1974,7 @@
 }
 
 @keyframes otp-usage-tab-login {
+
 	0%,
 	22% {
 		border-color: var(--otp-demo-accent);
@@ -2002,6 +2005,7 @@
 }
 
 @keyframes otp-usage-tab-register {
+
 	0%,
 	22% {
 		border-color: var(--otp-demo-border);
@@ -2054,6 +2058,7 @@
 }
 
 @keyframes otp-usage-registration-field {
+
 	0%,
 	22% {
 		opacity: 0;
@@ -2074,6 +2079,7 @@
 }
 
 @media (max-width: 600px) {
+
 	.otp-usage-demo__stages {
 		min-height: 380px;
 	}
@@ -2088,6 +2094,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.otp-usage-demo__stage,
 	.otp-usage-demo__tabs span,
 	.otp-usage-demo__registration-field {
