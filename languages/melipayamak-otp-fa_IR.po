@@ -2778,3 +2778,75 @@ msgstr "ورود و ثبت‌نام در زبانه‌های جداگانه نم
 #: build/index.js src/admin/components/UsageGuide.tsx
 msgid "An optional password can also be used for sign-in."
 msgstr "برای ورود می‌توانید از گذرواژه اختیاری نیز استفاده کنید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add the form with the WordPress block editor"
+msgstr "افزودن فرم با ویرایشگر بلوک وردپرس"
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Create a new page or edit an existing page."
+msgstr "یک برگه جدید ایجاد کنید یا برگه‌ای موجود را ویرایش کنید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Open the block inserter with the + button."
+msgstr "با دکمه + درج‌کننده بلوک را باز کنید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Search for the MeliPayamak authentication block and select it."
+msgstr "بلوک ورود و ثبت‌نام ملی پیامک را جست‌وجو و انتخاب کنید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Publish or update the page, then view it on your website."
+msgstr "برگه را منتشر یا به‌روزرسانی کنید و سپس آن را در وب‌سایت ببینید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add block"
+msgstr "افزودن بلوک"
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Search blocks"
+msgstr "جست‌وجوی بلوک‌ها"
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "The block is registered as melipayamak-otp/authentication."
+msgstr "نام ثبت‌شده بلوک: melipayamak-otp/authentication"
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add the form with a shortcode"
+msgstr "افزودن فرم با شورت‌کد"
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Use the shortcode in a Shortcode block or supported content area."
+msgstr "شورت‌کد را در بلوک «شورت‌کد» یا بخش محتوایی پشتیبانی‌شده قرار دهید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Copy shortcode"
+msgstr "کپی شورت‌کد"
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Shortcode copied."
+msgstr "شورت‌کد کپی شد."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Copy failed. Select the shortcode text and copy it manually."
+msgstr "کپی انجام نشد. متن شورت‌کد را انتخاب و به‌صورت دستی کپی کنید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Add a Shortcode block, paste the shortcode, and save or publish the page."
+msgstr "بلوک «شورت‌کد» را اضافه کنید، شورت‌کد را در آن قرار دهید و برگه را ذخیره یا منتشر کنید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "View the published page to confirm the form appears."
+msgstr "برگه منتشرشده را باز کنید و از نمایش فرم مطمئن شوید."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected."
+msgstr "بلوک و شورت‌کد از یک فرم احراز هویت مشترک استفاده می‌کنند. در صورت انتخاب‌نشدن قالب دیگری برای کل سایت، قالب پایه به‌طور پیش‌فرض استفاده می‌شود."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Styles controls the site-wide appearance. Block settings can override presentation for that block only. Authentication and security rules remain controlled by plugin settings."
+msgstr "بخش استایل‌ها ظاهر کلی سایت را کنترل می‌کند. تنظیمات بلوک می‌تواند ظاهر همان بلوک را بازنویسی کند. قواعد احراز هویت و امنیت همچنان از تنظیمات افزونه پیروی می‌کنند."
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Open Styles settings"
+msgstr "باز کردن تنظیمات استایل‌ها"
