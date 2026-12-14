@@ -1901,6 +1901,7 @@
 }
 
 @media (max-width: 360px) {
+
 	.components-modal__content .otp-app__jalali-calendar-selectors {
 		gap: 5px;
 	}
