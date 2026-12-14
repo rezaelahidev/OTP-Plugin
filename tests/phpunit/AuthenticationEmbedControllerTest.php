@@ -36,6 +36,7 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertFileExists( $plugin_directory . 'blocks/authentication/block.json' );
 		$block_metadata = json_decode( (string) file_get_contents( $plugin_directory . 'blocks/authentication/block.json' ), true );
 		$this->assertIsArray( $block_metadata );
+		$this->assertSame( 'melipayamak-otp/authentication', $block_metadata['name'] );
 		$this->assertContains( 'file:../../assets/css/fonts.css', $block_metadata['editorStyle'] );
 		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['editorStyle'] );
 		$this->assertArrayHasKey( 'background_color', $block_metadata['attributes'] );
@@ -55,6 +56,10 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
 		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
+		$guide_source = file_get_contents( $plugin_directory . 'src/admin/components/UsageGuide.tsx' );
+		$this->assertIsString( $guide_source );
+		$this->assertStringContainsString( 'melipayamak-otp/authentication', $guide_source );
+		$this->assertStringContainsString( '[melipayamak_otp_auth]', $guide_source );
 	}
 
 
