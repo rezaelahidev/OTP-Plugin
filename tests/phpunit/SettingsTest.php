@@ -63,8 +63,8 @@ final class SettingsTest extends TestCase {
 		Settings::maybe_upgrade();
 		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
 
-		$this->assertSame( 2, $migrated['schema_version'] );
-		$this->assertSame( 'specific', $migrated['otp']['sender_mode'] );
+		$this->assertSame( 3, $migrated['schema_version'] );
+		$this->assertSame( 'default', $migrated['otp']['sender_mode'] );
 		$this->assertSame( '50004001', $migrated['otp']['sender_line'] );
 		$this->assertArrayNotHasKey( 'general', $migrated );
 		$this->assertArrayNotHasKey( 'line_number', $migrated['login_register'] );
@@ -86,8 +86,24 @@ final class SettingsTest extends TestCase {
 		Settings::maybe_upgrade();
 		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
 
+		$this->assertSame( 3, $migrated['schema_version'] );
 		$this->assertSame( 'service', $migrated['otp']['sender_mode'] );
 		$this->assertSame( '30001234', $migrated['otp']['sender_line'] );
+	}
+
+	public function test_schema_v2_migration_renames_old_specific_direct_otp_to_default(): void {
+		$legacy = Settings::defaults();
+		$legacy['schema_version'] = 2;
+		$legacy['otp']['sender_mode'] = 'specific';
+		$legacy['otp']['sender_line'] = '50004001';
+		unset( $legacy['otp']['custom_message'] );
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+		Settings::maybe_upgrade();
+		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+		$this->assertSame( 3, $migrated['schema_version'] );
+		$this->assertSame( 'default', $migrated['otp']['sender_mode'] );
+		$this->assertSame( '50004001', $migrated['otp']['sender_line'] );
+		$this->assertSame( '', $migrated['otp']['custom_message'] );
 	}
 
 	public function test_legacy_logic_flags_do_not_select_a_sender_mode(): void {

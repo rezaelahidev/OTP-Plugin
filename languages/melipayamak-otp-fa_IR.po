@@ -2694,3 +2694,56 @@ msgstr "راهنمای استفاده"
 #: build/index.js src/admin/components/UsageGuide.tsx
 msgid "Your login and registration form is ready to be added to your website."
 msgstr "فرم ورود و ثبت‌نام شما آماده افزودن به وب‌سایت است."
+
+#: includes/Admin/Settings.php
+msgid "Schema version must be 3."
+msgstr "نسخه طرح‌واره باید ۳ باشد."
+
+#: includes/Admin/Settings.php
+msgid "A sender line is required for this delivery mode."
+msgstr "برای این روش ارسال، وارد کردن خط ارسال الزامی است."
+
+#: src/admin/settings.ts
+#: build/index.js:1
+msgid "A sender line is required."
+msgstr "وارد کردن خط ارسال الزامی است."
+
+#: includes/Admin/Settings.php
+msgid "Provide a message within the allowed length."
+msgstr "متنی با طول مجاز وارد کنید."
+
+#: includes/Admin/Settings.php
+#: src/admin/settings.ts
+#: build/index.js:1
+msgid "The custom message must contain the {{otp}} placeholder."
+msgstr "پیام سفارشی باید شامل جای‌نگهدار {{otp}} باشد."
+
+#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
+msgid "Default"
+msgstr "پیش فرض"
+
+#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
+msgid "Dedicated line"
+msgstr "خط اختصاصی"
+
+#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
+msgid "Pattern variables (experimental)"
+msgstr "متغیرهای الگو (آزمایشی)"
+
+#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
+msgid "Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending."
+msgstr "ارسال پیامک سفارشی REST، متن کامل را با تنظیمات این فرستنده ارسال می‌کند و درست پیش از ارسال، جای‌نگهدار {{otp}} را با کد تولیدشده جایگزین می‌کند."
+
+#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
+msgid "Experimental pattern-variable editor is enabled in the experimental provider panel."
+msgstr "ویرایشگر آزمایشی متغیرهای الگو در پنل آزمایشی ارائه‌دهنده فعال است."
+
+#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
+msgid "Insert verification code"
+msgstr "درج کد تایید"

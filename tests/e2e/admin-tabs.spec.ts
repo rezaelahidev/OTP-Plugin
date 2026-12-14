@@ -144,24 +144,29 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
-	for ( const controlId of [
-		'otp-sender-mode',
-		'fallback-bale',
-		'fallback-voice',
-	] ) {
+	for ( const controlId of [ 'fallback-bale', 'fallback-voice' ] ) {
 		await expect( otpPanel.locator( `#${ controlId }` ) ).toBeVisible();
 	}
-	await otpPanel.locator( '#otp-sender-mode' ).selectOption( 'specific' );
-	await expect( otpPanel.locator( '#otp-sender-line' ) ).toBeVisible();
 
-	await otpPanel.locator( '#otp-sender-mode' ).selectOption( 'smart' );
+	await adminApp.locator( '#otp-tab-general' ).click();
+	const generalPanel = adminApp.locator( '#otp-panel-general' );
+	const senderMode = generalPanel.locator( '#otp-sender-mode' );
+	await senderMode.selectOption( 'specific' );
+	await expect( generalPanel.locator( '#otp-sender-line' ) ).toBeVisible();
+	await expect( generalPanel.locator( '#specific-custom-message' ) ).toBeVisible();
+	const insertCodeButton = generalPanel.getByRole( 'button', { name: 'Insert verification code' } );
+	await expect( insertCodeButton ).toBeVisible();
+	await expect( insertCodeButton ).toHaveCSS( 'background-color', 'rgb(255, 185, 49)' );
+	await expect( insertCodeButton.locator( '..' ) ).toHaveCSS( 'margin-block-start', '12px' );
+
+	await senderMode.selectOption( 'smart' );
 	const smartLineIds = [
 		'#otp-smart-backup-line-1',
 		'#otp-smart-backup-line-2',
 		'#otp-smart-backup-line-3',
 	];
 	for ( const selector of smartLineIds ) {
-		await expect( otpPanel.locator( selector ) ).toBeVisible();
+		await expect( generalPanel.locator( selector ) ).toBeVisible();
 	}
 
 	for ( const viewport of [
@@ -172,7 +177,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await page.setViewportSize( viewport );
 		const fieldRects = await Promise.all(
 			smartLineIds.map( ( selector ) =>
-				otpPanel.locator( selector ).evaluate( ( input ) => {
+				generalPanel.locator( selector ).evaluate( ( input ) => {
 					const field = input.closest( '.otp-app__field' );
 					const rect = field?.getBoundingClientRect();
 					return rect
@@ -230,9 +235,8 @@ test( 'unified sender mode reveals the approved-pattern provider configuration',
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 	await adminApp.locator( '#otp-tab-general' ).click();
+	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 
 	const providerCard = adminApp
 		.locator( '#otp-panel-general .otp-app__card' )
@@ -277,7 +281,7 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	await adminApp.locator( '#otp-tab-general' ).click();
 	const senderMode = adminApp.locator( '#otp-sender-mode' );
 	await senderMode.selectOption( 'specific' );
 	await adminApp.locator( '#otp-sender-line' ).fill( '50004001' );
@@ -367,7 +371,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	await adminApp.locator( '#otp-tab-general' ).click();
 
 	const senderMode = adminApp.locator( '#otp-sender-mode' );
 	await senderMode.selectOption( 'smart' );
