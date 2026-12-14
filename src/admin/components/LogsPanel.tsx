@@ -520,7 +520,7 @@ export function LogsPanel() {
 					aria-expanded={ filtersOpen }
 				>
 					<LogsTablerIcon name="filter" />
-					<span>{ __( 'Filters', 'melipayamak-otp' ) }</span>
+					<span>{ __( 'Log filters', 'melipayamak-otp' ) }</span>
 					{ activeFilterCount > 0 && (
 						<span className="otp-app__logs-filter-count">
 							{ String( activeFilterCount ) }
@@ -551,16 +551,10 @@ export function LogsPanel() {
 
 			{ filtersOpen && (
 				<Modal
-					title={ __( 'Filter operational logs', 'melipayamak-otp' ) }
+					title={ __( 'Log filters', 'melipayamak-otp' ) }
 					onRequestClose={ () => setFiltersOpen( false ) }
 					className="otp-app__logs-filter-modal"
 				>
-					<p className="otp-app__logs-filter-intro">
-						{ __(
-							'Choose the log details and date range you want to review.',
-							'melipayamak-otp'
-						) }
-					</p>
 				<div
 						className="otp-app__logs-filters"
 					role="group"
