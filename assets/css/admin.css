@@ -586,7 +586,9 @@
 	border-radius: 999px;
 	background: var(--otp-neutral-200);
 	pointer-events: none;
-	transition: background-color 150ms ease-in-out, border-color 150ms ease-in-out;
+	transition:
+		background-color 150ms ease-in-out,
+		border-color 150ms ease-in-out;
 }
 
 #otp-plugin-admin-app .otp-app__switch-track::before {
@@ -2131,6 +2133,7 @@
 
 /* stylelint-enable no-descending-specificity */
 
+/* stylelint-disable no-descending-specificity */
 .otp-usage-guide__steps {
 	margin: 16px 0;
 	padding-inline-start: 1.5rem;
@@ -2299,3 +2302,5 @@
 		width: 100%;
 	}
 }
+
+/* stylelint-enable no-descending-specificity */
