@@ -168,6 +168,7 @@ export function JalaliDatePicker( {
 				className="otp-app__jalali-date-trigger"
 				aria-haspopup="dialog"
 				aria-expanded={ isOpen }
+				aria-controls={ id + '-calendar' }
 				aria-label={ label }
 				onClick={ toggleCalendar }
 			>
@@ -178,6 +179,7 @@ export function JalaliDatePicker( {
 			</button>
 			{ isOpen && (
 				<div
+					id={ id + '-calendar' }
 					className="otp-app__jalali-calendar"
 					role="dialog"
 					aria-label={ label }
@@ -275,7 +277,8 @@ export function JalaliDatePicker( {
 							›
 						</button>
 					</div>
-					<div className="otp-app__jalali-calendar-weekdays" dir="rtl">
+					<div className="otp-app__jalali-calendar-weekdays"
+						dir="rtl">
 						{ weekdays.map( ( weekday ) => (
 							<span key={ weekday }>{ weekday }</span>
 						) ) }
