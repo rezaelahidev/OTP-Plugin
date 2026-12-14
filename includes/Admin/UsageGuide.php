@@ -45,6 +45,7 @@ final class UsageGuide {
 	public function maybe_redirect_after_activation(): void {
 		if (
 			! is_admin() ||
+			( defined( 'REST_REQUEST' ) && REST_REQUEST ) ||
 			( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) ||
 			( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) ||
 			! current_user_can( 'manage_options' )
@@ -53,7 +54,10 @@ final class UsageGuide {
 		}
 
 		$user_id = get_current_user_id();
-		if ( $user_id < 1 || '1' !== (string) get_user_meta( $user_id, self::PENDING_META, true ) ) {
+		if (
+			$user_id < 1 ||
+			'1' !== (string) get_user_meta( $user_id, self::PENDING_META, true )
+		) {
 			return;
 		}
 
