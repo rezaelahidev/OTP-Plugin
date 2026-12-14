@@ -243,7 +243,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'challenge_unavailable',
-					'status'    => 503,
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -354,7 +354,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'password',
 					'reason'    => 'rate_limited',
-					'status'    => 429,
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();

@@ -110,7 +110,11 @@ export function JalaliDatePicker( {
 			}
 		};
 		document.addEventListener( 'keydown', handleKeyDown );
-		document.addEventListener( 'pointerdown', handleOutsidePointerDown, true );
+		document.addEventListener(
+			'pointerdown',
+			handleOutsidePointerDown,
+			true
+		);
 		document.addEventListener( 'scroll', updateCalendarPosition, true );
 		window.addEventListener( 'resize', updateCalendarPosition );
 

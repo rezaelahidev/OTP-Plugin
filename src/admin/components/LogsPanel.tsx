@@ -510,32 +510,60 @@ export function LogsPanel() {
 							label={ __( 'Severity', 'melipayamak-otp' ) }
 							value={ filters.severity }
 							options={ [
-								{ value: '', label: __( 'All severities', 'melipayamak-otp' ) },
-								{ value: 'info', label: __( 'Info', 'melipayamak-otp' ) },
-								{ value: 'warning', label: __( 'Warning', 'melipayamak-otp' ) },
-								{ value: 'error', label: __( 'Error', 'melipayamak-otp' ) },
+								{
+									value: '',
+									label: __( 'All severities', 'melipayamak-otp' ),
+								},
+								{
+									value: 'info',
+									label: __( 'Info', 'melipayamak-otp' ),
+								},
+								{
+									value: 'warning',
+									label: __( 'Warning', 'melipayamak-otp' ),
+								},
+								{
+									value: 'error',
+									label: __( 'Error', 'melipayamak-otp' ),
+								},
 							] }
-							onChange={ ( value ) => updateFilter( 'severity', value ) }
+							onChange={ ( value ) =>
+								updateFilter( 'severity', value )
+							}
 						/>
 						<SelectControl
 							id="otp-logs-filter-category"
 							label={ __( 'Category', 'melipayamak-otp' ) }
 							value={ filters.category }
 							options={ [
-								{ value: '', label: __( 'All categories', 'melipayamak-otp' ) },
-								...Object.entries( CATEGORY_LABELS ).map( ( [ value, label ] ) => ( { value, label } ) ),
+								{
+									value: '',
+									label: __( 'All categories', 'melipayamak-otp' ),
+								},
+								...Object.entries( CATEGORY_LABELS ).map(
+									( [ value, label ] ) => ( { value, label } )
+								),
 							] }
-							onChange={ ( value ) => updateFilter( 'category', value ) }
+							onChange={ ( value ) =>
+								updateFilter( 'category', value )
+							}
 						/>
 						<SelectControl
 							id="otp-logs-filter-event"
 							label={ __( 'Event', 'melipayamak-otp' ) }
 							value={ filters.event }
 							options={ [
-								{ value: '', label: __( 'All events', 'melipayamak-otp' ) },
-								...Object.entries( EVENT_LABELS ).map( ( [ value, label ] ) => ( { value, label } ) ),
+								{
+									value: '',
+									label: __( 'All events', 'melipayamak-otp' ),
+								},
+								...Object.entries( EVENT_LABELS ).map(
+									( [ value, label ] ) => ( { value, label } )
+								),
 							] }
-							onChange={ ( value ) => updateFilter( 'event', value ) }
+							onChange={ ( value ) =>
+								updateFilter( 'event', value )
+							}
 						/>
 					</div>
 					<div className="otp-app__logs-filter-dates">
@@ -545,18 +573,30 @@ export function LogsPanel() {
 								label={ __( 'From date (Jalali)', 'melipayamak-otp' ) }
 								value={ dateInputs.date_from }
 								fallbackValue={ dateInputs.date_to }
-								onChange={ ( value ) => setDateInputs( ( current ) => ( { ...current, date_from: value } ) ) }
+								onChange={ ( value ) =>
+									setDateInputs( ( current ) => ( {
+										...current,
+										date_from: value,
+									} ) )
+								}
 							/>
 						) : (
 							<label htmlFor="otp-logs-filter-date-from">
-								<span>{ __( 'From date (Gregorian)', 'melipayamak-otp' ) }</span>
+								<span>
+									{ __( 'From date (Gregorian)', 'melipayamak-otp' ) }
+								</span>
 								<input
 									dir="ltr"
 									id="otp-logs-filter-date-from"
 									type="date"
 									lang={ bootstrap?.siteLocale || 'en-US' }
 									value={ dateInputs.date_from }
-									onChange={ ( event ) => setDateInputs( ( current ) => ( { ...current, date_from: event.target.value } ) ) }
+									onChange={ ( event ) =>
+										setDateInputs( ( current ) => ( {
+											...current,
+											date_from: event.target.value,
+										} ) )
+									}
 								/>
 							</label>
 						) }
@@ -566,18 +606,30 @@ export function LogsPanel() {
 								label={ __( 'To date (Jalali)', 'melipayamak-otp' ) }
 								value={ dateInputs.date_to }
 								fallbackValue={ dateInputs.date_from }
-								onChange={ ( value ) => setDateInputs( ( current ) => ( { ...current, date_to: value } ) ) }
+								onChange={ ( value ) =>
+									setDateInputs( ( current ) => ( {
+										...current,
+										date_to: value,
+									} ) )
+								}
 							/>
 						) : (
 							<label htmlFor="otp-logs-filter-date-to">
-								<span>{ __( 'To date (Gregorian)', 'melipayamak-otp' ) }</span>
+								<span>
+									{ __( 'To date (Gregorian)', 'melipayamak-otp' ) }
+								</span>
 								<input
 									dir="ltr"
 									id="otp-logs-filter-date-to"
 									type="date"
 									lang={ bootstrap?.siteLocale || 'en-US' }
 									value={ dateInputs.date_to }
-									onChange={ ( event ) => setDateInputs( ( current ) => ( { ...current, date_to: event.target.value } ) ) }
+									onChange={ ( event ) =>
+										setDateInputs( ( current ) => ( {
+											...current,
+											date_to: event.target.value,
+										} ) )
+									}
 								/>
 							</label>
 						) }

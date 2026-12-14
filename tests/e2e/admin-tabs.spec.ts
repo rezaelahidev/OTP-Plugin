@@ -638,9 +638,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
 		)
 	).toBe( 2 );
-	await expect( logsPanel.locator( '.otp-app__logs-filter-actions' ) ).toHaveCSS( 'grid-column-start', '2' );
-	await expect( logsPanel.locator( '.otp-app__logs-filter-selects' ) ).toHaveCSS( 'grid-row-start', '1' );
-	await expect( logsPanel.locator( '.otp-app__logs-filter-dates' ) ).toHaveCSS( 'grid-row-start', '2' );
+	await expect(
+		logsPanel.locator( '.otp-app__logs-filter-actions' )
+	).toHaveCSS( 'grid-column-start', '2' );
+	await expect(
+		logsPanel.locator( '.otp-app__logs-filter-selects' )
+	).toHaveCSS( 'grid-row-start', '1' );
+	await expect(
+		logsPanel.locator( '.otp-app__logs-filter-dates' )
+	).toHaveCSS( 'grid-row-start', '2' );
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
@@ -709,8 +715,14 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const initialYearOptions = await yearSelect.locator( 'option' ).evaluateAll(
 		( options ) => options.map( ( option ) => ( option as HTMLOptionElement ).value )
 	);
-	expect( initialYearOptions.every( ( year ) => Number( year ) <= Number( initialYear ) ) ).toBe( true );
-	const weekdayCells = fromCalendar.locator( '.otp-app__jalali-calendar-weekdays span' );
+	expect(
+		initialYearOptions.every(
+			( year ) => Number( year ) <= Number( initialYear )
+		)
+	).toBe( true );
+	const weekdayCells = fromCalendar.locator(
+		'.otp-app__jalali-calendar-weekdays span'
+	);
 	const saturdayBox = await weekdayCells.first().boundingBox();
 	const fridayBox = await weekdayCells.last().boundingBox();
 	expect( saturdayBox ).not.toBeNull();
@@ -725,7 +737,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const currentYear = Number( initialYear );
 	await yearSelect.selectOption( String( currentYear ) );
 	await calendarSelectors.nth( 0 ).selectOption( '11' );
-	const nextMonthButton = fromCalendar.getByRole( 'button', { name: 'Next month' } );
+	const nextMonthButton = fromCalendar.getByRole( 'button', {
+		name: 'Next month',
+	} );
 	await expect( nextMonthButton ).toBeEnabled();
 	await nextMonthButton.click();
 	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );

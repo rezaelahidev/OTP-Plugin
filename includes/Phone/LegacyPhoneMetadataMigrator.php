@@ -279,7 +279,10 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		$state['status'] = 'finalizing';
-		$state['final_batch'] = min( 1000000000, max( 0, (int) ( $state['final_batch'] ?? 0 ) ) + 1 );
+		$state['final_batch'] = min(
+			1000000000,
+			max( 0, (int) ( $state['final_batch'] ?? 0 ) ) + 1
+		);
 		$batch_size      = $this->normalize_batch_size( $batch_size );
 		$query           = $this->database->prepare(
 			'SELECT user_id, phone_e164 FROM ' . $this->get_table_name() . ' WHERE status = %s AND user_id > %d ORDER BY user_id ASC LIMIT %d',
