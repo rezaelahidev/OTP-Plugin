@@ -84,9 +84,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const [ resetIntent, setResetIntent ] = useState< ResetIntent >( null );
 	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );
 	const [ usageGuideVisible, setUsageGuideVisible ] = useState(
-		() =>
-			new URLSearchParams( window.location.search ).get( 'guide' ) ===
-			'1'
+		() => new URLSearchParams( window.location.search ).get( 'guide' ) === '1'
 	);
 	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
