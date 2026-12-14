@@ -998,6 +998,7 @@
 	background: var(--otp-danger-50);
 	color: var(--otp-danger-800);
 }
+
 .components-modal__content .button.otp-app__button--danger:focus-visible {
 	outline: 2px solid var(--otp-danger-400);
 	outline-offset: 2px;
