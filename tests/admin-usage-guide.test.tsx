@@ -24,6 +24,27 @@ jest.mock( '@wordpress/components', () => ( {
 	),
 } ) );
 
+let previousActEnvironment: boolean | undefined;
+
+beforeAll( () => {
+	const environment = globalThis as typeof globalThis & {
+		IS_REACT_ACT_ENVIRONMENT?: boolean;
+	};
+	previousActEnvironment = environment.IS_REACT_ACT_ENVIRONMENT;
+	environment.IS_REACT_ACT_ENVIRONMENT = true;
+} );
+
+afterAll( () => {
+	const environment = globalThis as typeof globalThis & {
+		IS_REACT_ACT_ENVIRONMENT?: boolean;
+	};
+	if ( previousActEnvironment === undefined ) {
+		delete environment.IS_REACT_ACT_ENVIRONMENT;
+	} else {
+		environment.IS_REACT_ACT_ENVIRONMENT = previousActEnvironment;
+	}
+} );
+
 type GuideSettings = Pick<
 	OtpSettings,
 	'login_register' | 'advanced' | 'otp'
