@@ -390,7 +390,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 
 					<header className="otp-app__page-header">
 						<h1>{ activeTabLabel }</h1>
-						{ bootstrap?.usageGuide && (
+						{ bootstrapAvailable && bootstrap?.usageGuide && (
 							<Button
 								variant="secondary"
 								onClick={ () => setUsageGuideVisible( true ) }
