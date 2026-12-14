@@ -59,7 +59,9 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	).toHaveCount( 0 );
 	await expect( demo.getByText( 'Mobile number' ) ).toBeVisible();
 	await expect( demo.getByText( 'Verification code' ) ).toHaveCount( 1 );
-	await expect( demo.locator( '.otp-usage-demo__card' ) ).toHaveAttribute( 'aria-hidden', 'true' );
+	await expect(
+		demo.locator( '.otp-usage-demo__card' )
+	).toHaveAttribute( 'aria-hidden', 'true' );
 	await expect( demo.locator( '.screen-reader-text' ) ).toContainText(
 		'The preview shows phone entry followed by a verification-code step.'
 	);
