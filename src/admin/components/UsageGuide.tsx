@@ -68,7 +68,7 @@ function AuthenticationDemo( {
 						{ separateForms && showsOtp && (
 							<div className="otp-usage-demo__field otp-usage-demo__registration-field">
 								<span>{ __( 'Additional registration details', 'melipayamak-otp' ) }</span>
-								<strong>Example details</strong>
+								<strong>{ __( 'Example details', 'melipayamak-otp' ) }</strong>
 							</div>
 						) }
 						{ showsPassword && (
