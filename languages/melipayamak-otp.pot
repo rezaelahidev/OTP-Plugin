@@ -2410,11 +2410,11 @@ msgstr ""
 msgid "Year"
 msgstr ""
 
-#: src/admin/components/AdminShell.tsx
-#: src/admin/components/UsageGuide.tsx
+#: build/index.js src/admin/components/AdminShell.tsx
+#: build/index.js src/admin/components/UsageGuide.tsx
 msgid "Usage guide"
 msgstr ""
 
-#: src/admin/components/UsageGuide.tsx
+#: build/index.js src/admin/components/UsageGuide.tsx
 msgid "Your login and registration form is ready to be added to your website."
 msgstr ""
