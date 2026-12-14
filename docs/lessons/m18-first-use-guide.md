@@ -45,6 +45,6 @@
 - The guide must document the real interfaces from source: block name `melipayamak-otp/authentication` in `blocks/authentication/block.json` and shortcode `[melipayamak_otp_auth]` in the frontend controller.
 - A shortcode copy control must remain keyboard-operable and provide an `aria-live` result; keep the shortcode itself visible/selectable if copying is unavailable.
 - Use a small, decorative block-inserter illustration with equivalent screen-reader text rather than pretending the guide contains a live Gutenberg editor.
-- Keep site-wide Styles settings separate from per-block presentation overrides. Do not imply that embedding changes authentication or security policy.
+- Keep site-wide Styles settings separate from per-block overrides: block attributes can override the template or visual options for one block, while empty values inherit site-wide settings. Do not imply that embedding changes authentication or security policy.
 - Link to the real Styles tab through the admin shell's existing tab navigation; close the guide before changing tabs.
 - Verify guide identifiers against registered metadata and shortcode registration in tests so documentation cannot silently drift from the implementation.
