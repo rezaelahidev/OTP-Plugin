@@ -3,7 +3,7 @@
  */
 import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
-import { useState } from '@wordpress/element';
+import { useRef, useState } from '@wordpress/element';
 import { TabPanel } from '@wordpress/components';
 
 /**
@@ -27,6 +27,7 @@ import {
 	SelectControl,
 	SettingsCard,
 	TextControl,
+	TextareaControl,
 	ToggleControl,
 } from './SettingsControls';
 import {
@@ -83,7 +84,8 @@ type SectionPanelsProps = {
 
 const senderModeOptions = [
 	{ value: 'unconfigured', label: __( 'Not configured', 'melipayamak-otp' ) },
-	{ value: 'specific', label: __( 'Specific line', 'melipayamak-otp' ) },
+	{ value: 'default', label: __( 'Default OTP (SendOTP)', 'melipayamak-otp' ) },
+	{ value: 'specific', label: __( 'Custom SMS message', 'melipayamak-otp' ) },
 	{
 		value: 'service',
 		label: __( 'Service or shared line', 'melipayamak-otp' ),
@@ -163,6 +165,9 @@ export function SectionPanels( {
 	onResetAll,
 }: SectionPanelsProps ) {
 	const [ testRecipient, setTestRecipient ] = useState( '' );
+	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
+	const experimentalProviderCard = bootstrap?.experimentalProviderCard === true;
+	const experimentalPatternVariables = bootstrap?.experimentalPatternVariables === true;
 	const [ testSending, setTestSending ] = useState( false );
 	const [ testFeedback, setTestFeedback ] = useState( '' );
 	const patternVariablesLength = settings.provider.pattern_variables.length;
@@ -208,8 +213,10 @@ export function SectionPanels( {
 		settings.credentials.auth_model === 'legacy_webservice' &&
 		settings.credentials.legacy_webservice.username_configured &&
 		settings.credentials.legacy_webservice.password_configured &&
-		( ( settings.otp.sender_mode === 'specific' &&
+		( ( settings.otp.sender_mode === 'default' &&
 			Boolean( settings.otp.sender_line.trim() ) ) ||
+			( settings.otp.sender_mode === 'specific' &&
+				Boolean( settings.otp.sender_line.trim() ) && settings.otp.custom_message.includes( '{{otp}}' ) ) ||
 			( settings.otp.sender_mode === 'service' &&
 				hasValidPatternTestConfiguration ) ||
 			( settings.otp.sender_mode === 'smart' &&
@@ -532,6 +539,21 @@ export function SectionPanels( {
 		),
 		general: (
 			<>
+				<SenderControls
+					errorFor={ ( name ) => getFieldError( fieldErrors, name ) }
+					idPrefix="general"
+					senderLine={ settings.otp.sender_line }
+					customMessage={ settings.otp.custom_message }
+					senderMode={ settings.otp.sender_mode }
+					smartBackupLines={ settings.otp.smart_backup_lines }
+					patternBodyId={ settings.provider.pattern_body_id }
+					experimentalPatternVariables={ experimentalPatternVariables }
+					onCustomMessageChange={ ( customMessage ) => updateOtp( { custom_message: customMessage } ) }
+					onPatternBodyIdChange={ ( patternBodyId ) => updateProvider( { pattern_body_id: patternBodyId } ) }
+					onLineChange={ ( senderLine ) => updateOtp( { sender_line: senderLine } ) }
+					onModeChange={ setSenderMode }
+					onSmartLineChange={ ( index, value ) => { const lines = [ ...settings.otp.smart_backup_lines ] as [ string, string, string ]; lines[ index ] = value; updateOtp( { smart_backup_lines: lines } ); } }
+				/>
 				<SettingsCard
 					title={ __(
 						'MeliPayamak Authentication',
@@ -801,7 +823,7 @@ export function SectionPanels( {
 						</div>
 					) }
 				</SettingsCard>
-				<SettingsCard
+				{ experimentalProviderCard && <SettingsCard
 					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
 					wide
 				>
@@ -1178,7 +1200,7 @@ export function SectionPanels( {
 							/>
 						</>
 					) }
-				</SettingsCard>
+				</SettingsCard> }
 			</>
 		),
 		'login-register': (
@@ -1722,24 +1744,6 @@ export function SectionPanels( {
 						/>
 					</div>
 				</SettingsCard>
-				<SenderControls
-					errorFor={ ( name ) => getFieldError( fieldErrors, name ) }
-					idPrefix="otp"
-					senderLine={ settings.otp.sender_line }
-					senderMode={ settings.otp.sender_mode }
-					smartBackupLines={ settings.otp.smart_backup_lines }
-					onLineChange={ ( senderLine ) =>
-						updateOtp( { sender_line: senderLine } )
-					}
-					onModeChange={ setSenderMode }
-					onSmartLineChange={ ( index, value ) => {
-						const lines = [
-							...settings.otp.smart_backup_lines,
-						] as [ string, string, string ];
-						lines[ index ] = value;
-						updateOtp( { smart_backup_lines: lines } );
-					} }
-				/>
 				<SettingsCard
 					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
 				>
@@ -2379,7 +2383,12 @@ function SenderControls( {
 	idPrefix,
 	senderMode,
 	senderLine,
+	customMessage,
 	smartBackupLines,
+	patternBodyId,
+	experimentalPatternVariables,
+	onCustomMessageChange,
+	onPatternBodyIdChange,
 	errorFor,
 	onModeChange,
 	onLineChange,
@@ -2387,7 +2396,12 @@ function SenderControls( {
 }: {
 	idPrefix: string;
 	senderMode: SenderMode;
-	senderLine: string;
+senderLine: string;
+	customMessage: string;
+	patternBodyId: number;
+	experimentalPatternVariables: boolean;
+	onCustomMessageChange: ( value: string ) => void;
+	onPatternBodyIdChange: ( value: number ) => void;
 	smartBackupLines: [ string, string, string ];
 	errorFor: ( name: string ) => string | undefined;
 	onModeChange: ( value: string ) => void;
@@ -2395,7 +2409,7 @@ function SenderControls( {
 	onSmartLineChange: ( index: 0 | 1 | 2, value: string ) => void;
 } ) {
 	return (
-		<SettingsCard title={ __( 'Sender settings', 'melipayamak-otp' ) }>
+		<SettingsCard title={ __( 'Sender mode', 'melipayamak-otp' ) }>
 			<SelectControl
 				id={ `${ idPrefix }-sender-mode` }
 				label={ __( 'Sender mode', 'melipayamak-otp' ) }
@@ -2403,15 +2417,10 @@ function SenderControls( {
 				value={ senderMode }
 				onChange={ onModeChange }
 			/>
-			{ senderMode === 'specific' && (
-				<TextControl
-					error={ errorFor( 'otp.sender_line' ) }
-					id={ `${ idPrefix }-sender-line` }
-					label={ __( 'Sender line', 'melipayamak-otp' ) }
-					value={ senderLine }
-					onChange={ onLineChange }
-				/>
-			) }
+			{ ( senderMode === 'default' || senderMode === 'specific' ) && <TextControl error={ errorFor( 'otp.sender_line' ) } id={ `${ idPrefix }-sender-line` } label={ __( 'Sender line', 'melipayamak-otp' ) } value={ senderLine } onChange={ onLineChange } /> }
+			{ senderMode === 'specific' && <CustomMessageControl value={ customMessage } error={ errorFor( 'otp.custom_message' ) } onChange={ onCustomMessageChange } /> }
+			{ senderMode === 'service' && <NumberControl id={ `${ idPrefix }-pattern-body-id` } label={ __( 'Approved pattern body ID', 'melipayamak-otp' ) } min={ 1 } max={ 2147483647 } value={ patternBodyId } error={ errorFor( 'provider.pattern_body_id' ) } onChange={ onPatternBodyIdChange } /> }
+			{ senderMode === 'service' && experimentalPatternVariables && <p className="otp-app__field-description">{ __( 'Experimental pattern-variable editor is enabled in the experimental provider panel.', 'melipayamak-otp' ) }</p> }
 			{ senderMode === 'smart'
 				? smartBackupLines.map( ( line, index ) => (
 						<TextControl
@@ -2440,5 +2449,27 @@ function SenderControls( {
 				</p>
 			) }
 		</SettingsCard>
+	);
+}
+
+function CustomMessageControl( { value, error, onChange }: { value: string; error?: string; onChange: ( value: string ) => void } ) {
+	const textarea = useRef< HTMLTextAreaElement >( null );
+	function insertOtpPlaceholder() {
+		const element = textarea.current;
+		if ( ! element ) { onChange( `${ value }{{otp}}` ); return; }
+		const start = element.selectionStart;
+		const end = element.selectionEnd;
+		const next = `${ value.slice( 0, start ) }{{otp}}${ value.slice( end ) }`;
+		onChange( next );
+		window.requestAnimationFrame( () => { element.focus(); const position = start + 7; element.setSelectionRange( position, position ); } );
+	}
+	return (
+		<div className="otp-app__field">
+			<label className="otp-app__field-label" htmlFor="specific-custom-message">{ __( 'Custom SMS message', 'melipayamak-otp' ) }</label>
+			<p className="otp-app__field-description">{ __( 'Write the complete message. The {{otp}} placeholder is replaced with the generated code immediately before sending.', 'melipayamak-otp' ) }</p>
+			<textarea ref={ textarea } id="specific-custom-message" className="otp-app__input otp-app__textarea" rows={ 5 } value={ value } onChange={ ( event ) => onChange( event.currentTarget.value ) } aria-invalid={ error ? true : undefined } />
+			<button type="button" className="button" onClick={ insertOtpPlaceholder }>{ __( 'Insert OTP placeholder at cursor', 'melipayamak-otp' ) }</button>
+			{ error && <p className="otp-app__field-error" role="alert">{ error }</p> }
+		</div>
 	);
 }

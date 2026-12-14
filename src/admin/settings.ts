@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export type SenderMode =
 	| 'unconfigured'
+	| 'default'
 	| 'specific'
 	| 'service'
 	| 'smart'
@@ -115,7 +116,7 @@ export interface ClearCredentialProfiles {
 }
 
 export interface OtpSettings {
-	schema_version: 2;
+	schema_version: 3;
 	credentials: {
 		auth_model: AuthModel;
 		legacy_webservice: {
@@ -149,6 +150,7 @@ export interface OtpSettings {
 		resend_delay_seconds: number;
 		sender_mode: SenderMode;
 		sender_line: string;
+		custom_message: string;
 		smart_backup_lines: [ string, string, string ];
 	};
 	styles: {
@@ -200,6 +202,8 @@ export interface AdminBootstrap {
 	credentialsSaveAllowed: boolean;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
+	experimentalProviderCard?: boolean;
+	experimentalPatternVariables?: boolean;
 }
 
 export interface AdminOption {
@@ -216,7 +220,7 @@ declare global {
 }
 
 export const DEFAULT_SETTINGS: OtpSettings = {
-	schema_version: 2,
+	schema_version: 3,
 	credentials: {
 		auth_model: 'unconfigured',
 		legacy_webservice: {
@@ -250,6 +254,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		resend_delay_seconds: 60,
 		sender_mode: 'unconfigured',
 		sender_line: '',
+		custom_message: 'Your verification code is {{otp}}',
 		smart_backup_lines: [ '', '', '' ],
 	},
 	styles: {
@@ -439,7 +444,7 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		typeof candidate === 'number' && Number.isFinite( candidate );
 
 	return (
-		settings.schema_version === 2 &&
+		settings.schema_version === 3 &&
 		isRecord( settings.credentials ) &&
 		typeof settings.credentials.auth_model === 'string' &&
 		[
@@ -521,10 +526,11 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isNumber( settings.otp.expiry_seconds ) &&
 		isNumber( settings.otp.resend_delay_seconds ) &&
 		typeof settings.otp.sender_mode === 'string' &&
-		[ 'unconfigured', 'specific', 'service', 'smart', 'voice' ].includes(
+		[ 'unconfigured', 'default', 'specific', 'service', 'smart', 'voice' ].includes(
 			settings.otp.sender_mode
 		) &&
 		isString( settings.otp.sender_line ) &&
+		isString( settings.otp.custom_message ) &&
 		Array.isArray( settings.otp.smart_backup_lines ) &&
 		settings.otp.smart_backup_lines.length === 3 &&
 		settings.otp.smart_backup_lines.every( isString ) &&
@@ -598,6 +604,18 @@ export function validateSettings(
 			'Enter the approved pattern body ID.',
 			'melipayamak-otp'
 		);
+	}
+	if (
+		[ 'default', 'specific' ].includes( settings.otp.sender_mode ) &&
+		! settings.otp.sender_line.trim()
+	) {
+		errors[ 'otp.sender_line' ] = __( 'A sender line is required.', 'melipayamak-otp' );
+	}
+	if (
+		settings.otp.sender_mode === 'specific' &&
+		( ! settings.otp.custom_message.trim() || ! settings.otp.custom_message.includes( '{{otp}}' ) )
+	) {
+		errors[ 'otp.custom_message' ] = __( 'The custom message must contain the {{otp}} placeholder.', 'melipayamak-otp' );
 	}
 	if (
 		settings.otp.sender_mode === 'smart' &&
