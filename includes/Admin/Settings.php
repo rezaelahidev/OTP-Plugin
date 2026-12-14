@@ -77,7 +77,7 @@ final class Settings {
 	 * Migrates the version 1 settings contract to the unified sender contract.
 	 *
 	 * The previously active provider.delivery_method determines the migrated
-	 * sender mode: direct_otp becomes specific and pattern becomes service.
+	 * sender mode: direct_otp becomes default and pattern becomes service.
 	 * Missing, unconfigured, or unsupported provider methods fail closed to
 	 * unconfigured; version 1 otp.sender_mode was UI-only. A non-empty
 	 * otp.sender_line takes precedence over login_register.line_number.
@@ -360,7 +360,7 @@ final class Settings {
 	}
 
 	/**
-	 * Returns the schema version 2 defaults.
+	 * Returns the schema version 3 defaults.
 	 *
 	 * @return array Default settings.
 	 */

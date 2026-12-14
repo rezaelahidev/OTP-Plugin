@@ -5,7 +5,7 @@
 | Public mode | Adapter operation | Configuration |
 |---|---|---|
 | `default` | REST `SendOTP` | Sender line |
-| `specific` | REST `Send` | Sender line and complete custom message |
+| `specific` | REST `SendSMS` | Sender line and complete custom message |
 | `service` | REST `BaseServiceNumber` | Approved `bodyId` and ordered pattern arguments |
 | `smart` | SmartSMS REST operation | Three ordered sender lines |
 | `voice` | Voice SOAP operation | Legacy WebService credentials |

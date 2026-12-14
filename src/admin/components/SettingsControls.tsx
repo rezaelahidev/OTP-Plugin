@@ -112,16 +112,6 @@ type NumberControlProps = {
 };
 
 
-type TextareaControlProps = { id: string; label: string; value: string; onChange: ( value: string ) => void; description?: string; error?: string; rows?: number };
-
-export function TextareaControl( { id, label, value, onChange, description, error, rows = 5 }: TextareaControlProps ) {
-	return (
-		<SettingsField description={ description } error={ error } id={ id } label={ label }>
-			<textarea aria-describedby={ descriptionId( id, description, error ) } aria-invalid={ error ? true : undefined } className="otp-app__input otp-app__textarea" id={ id } rows={ rows } onChange={ ( event: ChangeEvent< HTMLTextAreaElement > ) => onChange( event.currentTarget.value ) } value={ value } />
-		</SettingsField>
-	);
-}
-
 export function NumberControl( {
 	id,
 	label,
