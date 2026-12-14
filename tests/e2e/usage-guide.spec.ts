@@ -46,7 +46,7 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	).toBeVisible();
 	await expect( page ).not.toHaveURL( /[?&]guide=1(?:&|$)/ );
 
-	await dialog.getByRole( 'button', { name: 'Finish' } ).click();
+	await dialog.getByRole( 'button', { name: 'Finish guide' } ).click();
 	await expect( dialog ).toBeHidden();
 
 	await page.reload();
@@ -65,7 +65,7 @@ test( 'does not open on routine visits and can be reopened from plugin settings'
 	await expect( adminApp ).toBeVisible( { timeout: 15000 } );
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 
-	await adminApp.getByRole( 'button', { name: 'Usage guide' } ).click();
+	await adminApp.getByRole( 'button', { name: 'Setup guide' } ).click();
 	const dialog = page.getByRole( 'dialog' );
 	await expect( dialog ).toBeVisible();
 	await expect(
