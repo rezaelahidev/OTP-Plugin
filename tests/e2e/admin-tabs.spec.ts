@@ -620,7 +620,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const filterOpener = logsPanel.getByRole( 'button', {
 		name: 'Log filters',
 	} );
-	await expect( filterOpener.locator( 'svg[aria-hidden="true"]' ) ).toBeVisible();
+	await expect(
+		filterOpener.locator( '.otp-app__logs-icon--adjustments-horizontal' )
+	).toBeVisible();
 	await expect(
 		page.getByRole( 'dialog', { name: 'Log filters' } )
 	).toHaveCount( 0 );
@@ -721,6 +723,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await severitySelect.selectOption( 'error' );
 	await categorySelect.selectOption( 'delivery' );
 	await eventSelect.selectOption( 'authentication.delivery_failed' );
+	await expect(
+		filtersDialog.locator( '.otp-app__logs-icon--check' )
+	).toBeVisible();
 	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
 	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
