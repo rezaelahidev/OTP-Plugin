@@ -722,6 +722,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
 	expect( requests[ 0 ]?.nonce ).toBeTruthy();
 
+	await filterOpener.click();
+	await expect( filtersDialog ).toBeVisible();
 	await severitySelect.selectOption( 'error' );
 	await categorySelect.selectOption( 'delivery' );
 	await eventSelect.selectOption( 'authentication.delivery_failed' );
