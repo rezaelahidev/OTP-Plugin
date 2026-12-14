@@ -29,8 +29,14 @@ type GuideSettings = Pick<
 	'login_register' | 'advanced' | 'otp'
 >;
 
+type GuideSettingsOverrides = {
+	login_register?: Partial< OtpSettings['login_register'] >;
+	advanced?: Partial< OtpSettings['advanced'] >;
+	otp?: Partial< OtpSettings['otp'] >;
+};
+
 const createSettings = (
-	overrides: Partial< GuideSettings > = {}
+	overrides: GuideSettingsOverrides = {}
 ): GuideSettings => ( {
 	login_register: {
 		template_id: 'basic',
@@ -143,6 +149,21 @@ describe( 'first-use Basic authentication preview', () => {
 		expect(
 			demo.querySelector( '.otp-usage-demo__stages.is-static' )
 		).not.toBeNull();
+	} );
+
+
+	it( 'shows both the optional password path and OTP continuation in combined mode', () => {
+		const demo = renderGuide(
+			createSettings( {
+				login_register: { verification_mode: 'both' },
+			} )
+		);
+
+		expect( demo.textContent ).toContain( 'Password' );
+		expect( demo.textContent ).toContain(
+			'Use a password or continue with a code.'
+		);
+		expect( demo.textContent ).toContain( 'Verification code' );
 	} );
 
 	it( 'uses the configured OTP length in the visual code preview', () => {
