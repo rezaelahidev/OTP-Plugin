@@ -46,17 +46,17 @@ The source audit identifies these producer values (these are implementation inpu
 
 | Event | Component values | Reason values | Status values | Numeric values |
 |---|---|---|---|---|
-| `authentication.request_blocked` | `otp` | `invalid_request`, `mode_disabled`, `rate_limited`, `challenge_unavailable` | — | — |
-| `authentication.delivery_failed` | `otp` | `delivery_indeterminate`, `delivery_rejected` | — | — |
-| `authentication.verification_failed` | `otp`, `password` | `invalid_request`, `challenge_unavailable`, `invalid_code`, `mode_or_input_invalid`, `rate_limited`, `invalid_credentials` | — | — |
+| `authentication.request_blocked` | `otp` | `invalid_request`, `mode_disabled`, `rate_limited`, `challenge_unavailable` | 400, 429, 503 (reason-specific) | — |
+| `authentication.delivery_failed` | `otp` | `delivery_indeterminate`, `delivery_rejected` | 503 | — |
+| `authentication.verification_failed` | `otp`, `password` | `invalid_request`, `challenge_unavailable`, `invalid_code`, `mode_or_input_invalid`, `rate_limited`, `invalid_credentials` | 400 | — |
 | `authentication.succeeded` | `authentication` | `verified_identity` | — | — |
 | `authentication.registration_succeeded` | `registration` | `verified_phone` | — | — |
 | `phone_identity.conflict` | `registration` | `identity_claim_conflict` | — | — |
-| `phone_migration.conflict` | `migration` | `duplicate_phone`, `identity_conflict` | — | `count` = duplicate + identity-conflict candidates |
-| `phone_migration.batch_completed` | `migration` | — | `finalizing`, `needs_review`, `completed` | `count` = migrated candidates |
+| `phone_migration.conflict` | `migration` | `duplicate_phone`, `identity_conflict` | — | `count` = duplicate + identity-conflict candidates; `batch` = finalization ordinal |
+| `phone_migration.batch_completed` | `migration` | — | `finalizing`, `needs_review`, `completed` | `count` = migrated candidates; `batch` = finalization ordinal |
 | `authentication.delivery_metadata_failed` (currently rejected) | `otp` | `receipt_persistence_failed` | — | — |
 
-The migrator may also transition through `scanning` and `ready` during its own scan workflow, but the currently observed `phone_migration.batch_completed` emission occurs after finalization and emits the finalization state. M17.2 must verify the live call sites again before freezing the enum map.
+The migrator may also transition through `scanning` and `ready` during its own scan workflow, but the `phone_migration.batch_completed` event is emitted after finalization and carries only the allowlisted finalization states. M17.5 confirms the live producer mapping and adds the bounded finalization ordinal to both migration aggregate events.
 
 The M17.5 review has now approved a concrete producer for `batch`: the legacy phone migrator supplies a 1-based finalization-batch sequence to its two migration aggregate events. The logger accepts it only for those events and only as an integer from 1 through 1,000,000,000. This supersedes the earlier audit observation that no producer supplied the field; it does not authorize batch values on unrelated events.
 
