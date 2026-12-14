@@ -2579,7 +2579,7 @@ msgid "An unexpected error occurred. Please try again."
 msgstr "خطای پیش‌بینی‌نشده‌ای رخ داد. دوباره تلاش کنید."
 
 #: src/admin/components/SetupWizard.tsx
-#: src/admin/components/AdminShell.tsx
+#: build/index.js src/admin/components/AdminShell.tsx
 #: build/index.js:1
 msgid "Setup guide"
 msgstr "راهنمای استفاده"
@@ -2686,11 +2686,11 @@ msgstr "این فقط زیرساخت راهنمای راه‌اندازی را �
 msgid "Finish guide"
 msgstr "پایان راهنما"
 
-#: src/admin/components/AdminShell.tsx
-#: src/admin/components/UsageGuide.tsx
+#: build/index.js src/admin/components/AdminShell.tsx
+#: build/index.js src/admin/components/UsageGuide.tsx
 msgid "Usage guide"
 msgstr "راهنمای استفاده"
 
-#: src/admin/components/UsageGuide.tsx
+#: build/index.js src/admin/components/UsageGuide.tsx
 msgid "Your login and registration form is ready to be added to your website."
 msgstr "فرم ورود و ثبت‌نام شما آماده افزودن به وب‌سایت است."
