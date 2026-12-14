@@ -331,6 +331,48 @@ describe( 'first-use Basic authentication preview', () => {
 		}
 	} );
 
+	it( 'announces when shortcode copying is unavailable', async () => {
+		const previousClipboard = Object.getOwnPropertyDescriptor(
+			navigator,
+			'clipboard'
+		);
+		const previousExecCommand = Object.getOwnPropertyDescriptor(
+			document,
+			'execCommand'
+		);
+		Reflect.deleteProperty( navigator, 'clipboard' );
+		Object.defineProperty( document, 'execCommand', {
+			configurable: true,
+			value: jest.fn().mockReturnValue( false ),
+		} );
+
+		renderGuide();
+		const copyButton = container.querySelector(
+			'.otp-usage-guide__copy-button'
+		) as HTMLButtonElement;
+
+		await act( async () => {
+			copyButton.click();
+			await Promise.resolve();
+		} );
+
+		expect(
+			container.querySelector( '.otp-usage-guide__copy-status' )?.textContent
+		).toBe( 'Copy failed. Select the shortcode text and copy it manually.' );
+		expect(
+			container.querySelector( '.otp-usage-guide__shortcode-control code' )
+		).toHaveTextContent( '[melipayamak_otp_auth]' );
+
+		if ( previousClipboard ) {
+			Object.defineProperty( navigator, 'clipboard', previousClipboard );
+		}
+		if ( previousExecCommand ) {
+			Object.defineProperty( document, 'execCommand', previousExecCommand );
+		} else {
+			Reflect.deleteProperty( document, 'execCommand' );
+		}
+	} );
+
 	it( 'opens the Styles settings from the guide', () => {
 		const onOpenStyles = jest.fn();
 		renderGuide( createSettings(), 'ltr', onOpenStyles );
