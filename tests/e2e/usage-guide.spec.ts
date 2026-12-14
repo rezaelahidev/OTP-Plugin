@@ -54,7 +54,9 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	const demo = dialog.locator( '.otp-usage-demo' );
 	await expect( demo ).toBeVisible();
 	await expect( demo ).toHaveAttribute( 'data-template', 'basic' );
-	await expect( demo.locator( 'form, input, button, select, textarea' ) ).toHaveCount( 0 );
+	await expect(
+		demo.locator( 'form, input, button, select, textarea' )
+	).toHaveCount( 0 );
 	await expect( demo.getByText( 'Mobile number' ) ).toBeVisible();
 	await expect( demo.getByText( 'Verification code' ) ).toHaveCount( 1 );
 	expect( authenticationRequests ).toHaveLength( 0 );
@@ -67,7 +69,7 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	await expect( dialog ).toHaveCount( 0 );
 } );
 
-test( 'does not open on routine visits and can be reopened from plugin settings', async ( {
+test( 'supports routine visits and manual reopening', async ( {
 	page,
 } ) => {
 	await signIn( page );
