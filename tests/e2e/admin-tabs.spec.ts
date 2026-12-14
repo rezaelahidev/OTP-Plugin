@@ -920,7 +920,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 						.length
 			)
 	).toBe( 1 );
-	await filtersDialog.getByRole( 'button', { name: 'Close' } ).click();
+	await details.getByRole( 'button', { name: 'Close' } ).click();
 	await expect( details ).toHaveCount( 0 );
 
 	const loadMoreButton = logsPanel.locator(
