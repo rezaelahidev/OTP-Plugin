@@ -2694,3 +2694,84 @@ msgstr "راهنمای استفاده"
 #: src/admin/components/UsageGuide.tsx
 msgid "Your login and registration form is ready to be added to your website."
 msgstr "فرم ورود و ثبت‌نام شما آماده افزودن به وب‌سایت است."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Sign in"
+msgstr "ورود"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Create account"
+msgstr "ایجاد حساب کاربری"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "One form handles sign-in and registration."
+msgstr "یک فرم برای ورود و ثبت‌نام استفاده می‌شود."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Enter your mobile number to continue."
+msgstr "برای ادامه، شماره موبایل خود را وارد کنید."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Mobile number"
+msgstr "شماره موبایل"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Additional registration details"
+msgstr "اطلاعات تکمیلی ثبت‌نام"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Example details"
+msgstr "اطلاعات نمونه"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Use a password or continue with a code."
+msgstr "از گذرواژه استفاده کنید یا بدون آن با رمز یک‌بارمصرف ادامه دهید."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Send verification code"
+msgstr "ارسال کد تأیید"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Enter the verification code sent to your phone."
+msgstr "کد تأییدی را که به تلفن همراهتان ارسال شده وارد کنید."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Verification code"
+msgstr "کد تأیید"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Code sent to"
+msgstr "کد به این شماره ارسال شد:"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Change number"
+msgstr "تغییر شماره"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Verify and continue"
+msgstr "تأیید و ادامه"
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Registration is disabled."
+msgstr "ثبت‌نام غیرفعال است."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "This is a preview of the Basic template."
+msgstr "این پیش‌نمایشی از قالب پایه است."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Preview only — no code is sent."
+msgstr "این فقط یک پیش‌نمایش است و هیچ کدی ارسال نمی‌شود."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "The preview shows phone entry followed by a verification-code step."
+msgstr "این پیش‌نمایش، ورود شماره تلفن و سپس مرحله تأیید کد را نمایش می‌دهد."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "The preview shows phone and password sign-in."
+msgstr "این پیش‌نمایش، ورود با شماره تلفن و گذرواژه را نمایش می‌دهد."
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Login and registration are shown in separate tabs."
+msgstr "ورود و ثبت‌نام در زبانه‌های جداگانه نمایش داده می‌شوند."
+
