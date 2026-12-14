@@ -1395,6 +1395,7 @@
 }
 
 @media (max-width: 782px) {
+
 	.otp-app__logs-filters {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1410,6 +1411,7 @@
 }
 
 @media (max-width: 480px) {
+
 	#otp-plugin-admin-app .otp-app__logs-filter-selects,
 	#otp-plugin-admin-app .otp-app__logs-filter-dates {
 		grid-template-columns: minmax(0, 1fr);
