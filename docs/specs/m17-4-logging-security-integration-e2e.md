@@ -25,7 +25,7 @@ Do not add keyword search, per-entry deletion, export, arbitrary context, new ev
 | Pagination and clear | Verify newest-first cursor behavior and preserve a record inserted after the clear high-water mark was captured. |
 | Retention and capacity | Verify cleanup remains bounded to 500 records per pass and schedules a continuation while work remains. |
 | Lifecycle | Verify disabling logging stops new writes without deleting history, and deactivation unschedules cleanup while retaining records. |
-| Browser experience | Retain real wp-env/Playwright coverage for persisted records, filtering, Jalali and Gregorian date inputs, detail dialog keyboard dismissal, RTL/LTR, responsive layout, and confirmed clear-all. |
+| Browser experience | Retain real wp-env/Playwright coverage for persisted records, filtering, Jalali and Gregorian date inputs, detail dialog keyboard dismissal, RTL/LTR, responsive layout, and confirmed clear-all. M17.5 adds Persian Saturday-first grid ordering, outside-pointer dismissal, no future Jalali years, and the current-year Esfand navigation limit. |
 | Network isolation | Keep browser tests restricted to the isolated local WordPress origin; do not make provider calls or external telemetry requests. |
 
 ## Test implementation notes

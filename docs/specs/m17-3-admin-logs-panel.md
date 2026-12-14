@@ -1,6 +1,6 @@
 # M17.3 — Professional WordPress Admin Logs Panel
 
-**Status:** Implemented and merged in [PR #84](https://github.com/rezaelahidev/OTP-Plugin/pull/84) on 2026-12-12. Required JavaScript, localization, and WordPress integration/E2E checks (PHP 8.3 and PHP 8.4) passed.
+**Status:** Implemented and merged in [PR #84](https://github.com/rezaelahidev/OTP-Plugin/pull/84) on 2026-12-12. Required JavaScript, localization, and WordPress integration/E2E checks (PHP 8.3 and PHP 8.4) passed. M17.5 review refinements are tracked and implemented in [PR #92](https://github.com/rezaelahidev/OTP-Plugin/pull/92).
 **Issue:** [#80](https://github.com/rezaelahidev/OTP-Plugin/issues/80)
 **Milestone:** M17 — Operational Logging & Admin Log Viewer
 **Depends on:** [M17.1 architecture](./m17-1-operational-logging-architecture.md), [M17.2 backend](./m17-2-structured-logging-backend.md), [admin settings panel](./admin-settings-panel.md), [M15.3 admin UI/UX](./m15-3-professional-admin-settings-ui.md), and [security quality gates](./security-quality-gates.md).
@@ -60,8 +60,9 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Severity select: All, Info, Warning, Error.
    - Category select: All plus categories from the fixed taxonomy.
    - Event select: All plus the fixed event identifiers, grouped or labelled by category where useful.
-   - Date range: use an actual calendar picker for each field. Read the WordPress **site locale** (`get_locale()`) separately from the current administrator's user locale: `fa_*` site locales display a Jalali/Solar Hijri calendar with Persian month/day navigation, direct month and year selectors, and previous/next month controls; other locales display a Gregorian calendar picker. The Jalali year selector exposes a navigable 21-year window centered on the currently displayed year, while the month selector exposes all twelve Persian month names. Both selections are normalized to Gregorian ISO `YYYY-MM-DD` before sending them to the backend; the REST contract, UTC filtering, and 31-day range validation remain unchanged. The current administrator's user locale continues to control timestamp presentation.
+   - Date range: use an actual calendar picker for each field. Read the WordPress **site locale** (`get_locale()`) separately from the current administrator's user locale: `fa_*` site locales display a Jalali/Solar Hijri calendar with Persian month/day navigation, direct month and year selectors, and previous/next month controls; other locales display a Gregorian calendar picker. The Jalali year selector exposes the latest 21-year window ending at the current Jalali year; it never offers future years. The month selector exposes all twelve Persian month names. The weekday grid starts with Saturday at the right-most column, and clicking or tapping outside an open picker closes it immediately. Forward month navigation may reach Esfand (month 12) of the current Jalali year but cannot advance into a future year. Both selections are normalized to Gregorian ISO `YYYY-MM-DD` before sending them to the backend; the REST contract, UTC filtering, and 31-day range validation remain unchanged. The current administrator's user locale continues to control timestamp presentation.
    - Apply and Reset filters actions.
+   - On desktop, use two columns: the first contains filter controls and the second contains actions. Place selects and actions on the first row, then date controls in the first column on the next row. Stack responsively on narrow screens.
    - No keyword input.
 
 3. **Log records**
