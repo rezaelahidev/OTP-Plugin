@@ -1374,6 +1374,9 @@
 			],
 			"Login and registration are shown in separate tabs.": [
 				"ورود و ثبت‌نام در زبانه‌های جداگانه نمایش داده می‌شوند."
+			],
+			"An optional password can also be used for sign-in.": [
+				"برای ورود می‌توانید از گذرواژه اختیاری نیز استفاده کنید."
 			]
 		}
 	}
