@@ -469,6 +469,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 				<UsageGuide
 					isOpen={ usageGuideVisible }
 					direction={ direction }
+					settings={ bootstrap!.settings }
 					onFinish={ () => setUsageGuideVisible( false ) }
 				/>
 			) }
