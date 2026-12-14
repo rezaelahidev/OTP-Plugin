@@ -457,27 +457,6 @@
 }
 
 
-#otp-plugin-admin-app .otp-app__custom-message-actions {
-	display: flex;
-	gap: var(--otp-space-2);
-	margin-block-start: var(--otp-space-3);
-}
-
-#otp-plugin-admin-app .otp-app__custom-message-actions .button {
-	min-height: 40px;
-	border: 1px solid var(--otp-orange);
-	border-radius: 3px;
-	padding-inline: 15px;
-	background: var(--otp-orange);
-	color: var(--otp-neutral-900);
-}
-
-#otp-plugin-admin-app .otp-app__custom-message-actions .button:hover,
-#otp-plugin-admin-app .otp-app__custom-message-actions .button:focus-visible {
-	border-color: var(--otp-orange-hover);
-	background: var(--otp-orange-hover);
-	color: var(--otp-neutral-900);
-}
 
 #otp-plugin-admin-app .otp-app__field-description {
 	margin: 0 0 var(--otp-space-2);
@@ -1749,4 +1728,28 @@
 	#otp-plugin-admin-app .otp-app__jalali-calendar-selectors select {
 		padding-inline: 25px 8px;
 	}
+}
+
+/* Custom message shortcut follows the shared WordPress button rules. */
+
+#otp-plugin-admin-app .otp-app__custom-message-actions {
+	display: flex;
+	gap: var(--otp-space-2);
+	margin-block-start: var(--otp-space-3);
+}
+
+#otp-plugin-admin-app .otp-app__custom-message-actions .button {
+	min-height: 40px;
+	border: 1px solid var(--otp-orange);
+	border-radius: 3px;
+	padding-inline: 15px;
+	background: var(--otp-orange);
+	color: var(--otp-neutral-900);
+}
+
+#otp-plugin-admin-app .otp-app__custom-message-actions .button:hover,
+#otp-plugin-admin-app .otp-app__custom-message-actions .button:focus-visible {
+	border-color: var(--otp-orange-hover);
+	background: var(--otp-orange-hover);
+	color: var(--otp-neutral-900);
 }
