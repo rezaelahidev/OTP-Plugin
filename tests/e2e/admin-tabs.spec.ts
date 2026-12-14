@@ -713,6 +713,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBe( 'delivery' );
 	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBe( 'authentication.delivery_failed' );
 
+	await expect( filtersDialog ).toHaveCount( 0 );
+	await filterOpener.click();
+	await expect( filtersDialog ).toBeVisible();
 	const fromDateTrigger = filtersDialog.getByRole( 'button', {
 		name: 'From date (Jalali)',
 	} );
@@ -852,6 +855,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		requests.at( -1 )?.url.searchParams.get( 'date_to' )
 	).toBe( selectedIsoDate );
 
+	await expect( filtersDialog ).toHaveCount( 0 );
+	await filterOpener.click();
 	await filtersDialog.getByRole( 'button', { name: 'Reset', exact: true } ).click();
 	await expect( severitySelect ).toHaveValue( '' );
 	await expect( categorySelect ).toHaveValue( '' );
