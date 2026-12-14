@@ -12,7 +12,7 @@ namespace Melipayamak\Otp;
 use Melipayamak\Otp\Admin\AdminPage;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
-use Melipayamak\Otp\Admin\SetupWizard;
+use Melipayamak\Otp\Admin\UsageGuide;
 use Melipayamak\Otp\Authentication\AuthenticationController;
 use Melipayamak\Otp\Authentication\AuthenticationSchema;
 use Melipayamak\Otp\Authentication\AuthenticationService;
@@ -78,9 +78,9 @@ final class Plugin {
 	private $settings;
 
 	/**
-	 * First-run onboarding lifecycle and REST contract.
+	 * First-use usage guide activation lifecycle.
 	 *
-	 * @var SetupWizard
+	 * @var UsageGuide
 	 */
 	private $usage_guide;
 
