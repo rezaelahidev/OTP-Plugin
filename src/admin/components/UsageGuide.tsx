@@ -24,6 +24,7 @@ type AuthenticationDemoProps = {
  *
  * The preview intentionally has no form, event handlers, or network integration.
  *
+ * @param root0 Preview props.
  * @param root0.direction Text direction.
  * @param root0.logoUrl Bundled plugin logo URL.
  * @param root0.registrationEnabled Whether registration is enabled.
