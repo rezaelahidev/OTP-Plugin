@@ -93,10 +93,10 @@ try {
 		}
 	}
 	const envLines = ( originalEnvFile ?? '' )
-		.split( /\\r?\\n/ )
+		.split( /\r?\n/ )
 		.filter( ( line ) => ! line.startsWith( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=' ) );
 	envLines.push( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=1' );
-	await writeFile( envFileUrl, `${ envLines.filter( Boolean ).join( '\\n' ) }\\n`, 'utf8' );
+	await writeFile( envFileUrl, `${ envLines.filter( Boolean ).join( '\n' ) }\n`, 'utf8' );
 	process.env.MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES = '1';
 
 	console.log( '\n[wp-env] Starting the isolated WordPress environment.' );
