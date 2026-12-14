@@ -1,4 +1,5 @@
 import { act } from 'react';
+import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { OtpSettings } from '../src/admin/settings';
 import { UsageGuide } from '../src/admin/components/UsageGuide';
@@ -13,7 +14,7 @@ jest.mock( '@wordpress/components', () => ( {
 		pages,
 	}: {
 		contentLabel: string;
-		pages: Array< { content: React.ReactNode } >;
+		pages: Array< { content: ReactNode } >;
 	} ) => (
 		<div role="dialog" aria-label={ contentLabel }>
 			{ pages.map( ( page, index ) => (
