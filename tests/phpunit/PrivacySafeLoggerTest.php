@@ -86,6 +86,8 @@ final class PrivacySafeLoggerTest extends TestCase {
 				'reason'    => 'raw-user-input',
 				'status'    => 'https://private.example.test/',
 				'count'     => 99,
+				'batch'     => 4,
+				'status'    => 600,
 			)
 		);
 

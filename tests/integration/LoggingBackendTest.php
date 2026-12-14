@@ -67,12 +67,54 @@ final class LoggingBackendTest extends WP_UnitTestCase {
 		$this->assertSame( 'info', $row->severity );
 		$this->assertSame( 'migration', $row->category );
 		$this->assertSame( '3', (string) $row->count );
-		$this->assertNull( $row->batch );
+		$this->assertSame( 44, (int) $row->batch );
 		$this->assertStringNotContainsString( '989123456789', serialize( $row ) );
 		$this->assertStringNotContainsString( 'synthetic-password', serialize( $row ) );
 		$this->assertStringNotContainsString( 'synthetic-token', serialize( $row ) );
 		$this->assertStringNotContainsString( 'private.example.test', serialize( $row ) );
 		$this->assertStringNotContainsString( 'synthetic-nested-secret', serialize( $row ) );
+	}
+
+	public function test_logger_persists_only_valid_http_like_status_codes(): void {
+		$logger = new PrivacySafeLogger( $this->repository );
+		$logger->log(
+			'authentication.delivery_failed',
+			array(
+				'component' => 'otp',
+				'reason'    => 'delivery_rejected',
+				'status'    => 503,
+				'batch'     => 7,
+			)
+		);
+		$row = $this->get_latest_row();
+		$this->assertSame( 503, (int) $row->status_code );
+		$this->assertNull( $row->status_label );
+		$this->assertNull( $row->batch );
+
+		$logger->log(
+			'authentication.delivery_failed',
+			array(
+				'component' => 'otp',
+				'reason'    => 'delivery_rejected',
+				'status'    => 600,
+			)
+		);
+		$row = $this->get_latest_row();
+		$this->assertNull( $row->status_code );
+
+		$logger->log(
+			'phone_migration.batch_completed',
+			array(
+				'component' => 'migration',
+				'status'    => 'completed',
+				'count'     => 1,
+				'batch'     => 1000000001,
+			)
+		);
+		$row = $this->get_latest_row();
+		$this->assertSame( 'completed', $row->status_label );
+		$this->assertSame( 1, (int) $row->count );
+		$this->assertNull( $row->batch );
 	}
 
 	public function test_disabled_logging_does_not_persist_records(): void {
