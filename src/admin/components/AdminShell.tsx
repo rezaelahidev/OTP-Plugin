@@ -470,6 +470,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					isOpen={ usageGuideVisible }
 					direction={ direction }
 					settings={ bootstrap!.settings }
+					logoUrl={ bootstrap?.pluginUrl ? `${ bootstrap.pluginUrl }assets/img/logo.svg` : undefined }
 					onFinish={ () => setUsageGuideVisible( false ) }
 				/>
 			) }
