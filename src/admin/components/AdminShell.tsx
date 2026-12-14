@@ -475,6 +475,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							: undefined
 					}
 					onFinish={ () => setUsageGuideVisible( false ) }
+					onOpenStyles={ () => {
+						setUsageGuideVisible( false );
+						activateTab( 'styles' );
+					} }
 				/>
 			) }
 			{ resetIntent && (
