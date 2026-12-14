@@ -2775,3 +2775,6 @@ msgstr "این پیش‌نمایش، ورود با شماره تلفن و گذر
 msgid "Login and registration are shown in separate tabs."
 msgstr "ورود و ثبت‌نام در زبانه‌های جداگانه نمایش داده می‌شوند."
 
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "An optional password can also be used for sign-in."
+msgstr "برای ورود می‌توانید از گذرواژه اختیاری نیز استفاده کنید."
