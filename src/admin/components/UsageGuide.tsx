@@ -1,4 +1,5 @@
 import { Guide } from '@wordpress/components';
+import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { OtpSettings } from '../settings';
 
@@ -8,7 +9,80 @@ type UsageGuideProps = {
 	settings: Pick< OtpSettings, 'login_register' | 'advanced' | 'otp' >;
 	logoUrl?: string;
 	onFinish: () => void;
+	onOpenStyles: () => void;
 };
+
+const AUTHENTICATION_SHORTCODE = '[melipayamak_otp_auth]';
+
+/**
+ * Copies text using the Clipboard API with a legacy browser fallback.
+ *
+ * @param value Text to copy.
+ */
+function copyTextToClipboard( value: string ): void {
+	const textarea = document.createElement( 'textarea' );
+	textarea.value = value;
+	textarea.setAttribute( 'readonly', '' );
+	textarea.style.position = 'fixed';
+	textarea.style.insetInlineStart = '-9999px';
+	document.body.appendChild( textarea );
+	textarea.select();
+	const copied = document.execCommand( 'copy' );
+	textarea.remove();
+
+	if ( ! copied ) {
+		throw new Error( 'Clipboard copy failed.' );
+	}
+}
+
+/**
+ * Provides a keyboard-accessible shortcode copy control with live feedback.
+ */
+function ShortcodeCopyControl() {
+	const [ copyStatus, setCopyStatus ] = useState< 'idle' | 'copied' | 'error' >(
+		'idle'
+	);
+
+	async function copyShortcode(): Promise< void > {
+		try {
+			if ( navigator.clipboard?.writeText ) {
+				try {
+					await navigator.clipboard.writeText( AUTHENTICATION_SHORTCODE );
+				} catch {
+					copyTextToClipboard( AUTHENTICATION_SHORTCODE );
+				}
+			} else {
+				copyTextToClipboard( AUTHENTICATION_SHORTCODE );
+			}
+			setCopyStatus( 'copied' );
+		} catch {
+			setCopyStatus( 'error' );
+		}
+	}
+
+	return (
+		<div className="otp-usage-guide__shortcode-control">
+			<code dir="ltr">{ AUTHENTICATION_SHORTCODE }</code>
+			<button
+				className="otp-usage-guide__copy-button"
+				type="button"
+				onClick={ copyShortcode }
+			>
+				{ __( 'Copy shortcode', 'melipayamak-otp' ) }
+			</button>
+			<p className="otp-usage-guide__copy-status" role="status" aria-live="polite">
+				{ copyStatus === 'copied'
+					? __( 'Shortcode copied.', 'melipayamak-otp' )
+					: copyStatus === 'error'
+						? __(
+							'Copy failed. Select the shortcode text and copy it manually.',
+							'melipayamak-otp'
+						)
+						: '' }
+			</p>
+		</div>
+	);
+}
 
 type AuthenticationDemoProps = {
 	direction: 'rtl' | 'ltr';
@@ -241,7 +315,7 @@ function AuthenticationDemo( props: AuthenticationDemoProps ) {
  * @param props Guide visibility, direction, settings, and finish callback.
  */
 export function UsageGuide( props: UsageGuideProps ) {
-	const { isOpen, direction, settings, onFinish } = props;
+	const { isOpen, direction, settings, onFinish, onOpenStyles } = props;
 	const registrationEnabled = settings.login_register.registration_enabled;
 	const separateForms =
 		registrationEnabled && settings.advanced.custom_fields.length > 0;
@@ -261,15 +335,9 @@ export function UsageGuide( props: UsageGuideProps ) {
 			pages={ [
 				{
 					content: (
-						<div
-							className="otp-usage-guide__page"
-							dir={ direction }
-						>
+						<div className="otp-usage-guide__page" dir={ direction }>
 							<h1>
-								{ __(
-									'Welcome to MeliPayamak OTP',
-									'melipayamak-otp'
-								) }
+								{ __( 'Welcome to MeliPayamak OTP', 'melipayamak-otp' ) }
 							</h1>
 							<p className="otp-usage-guide__intro">
 								{ __(
@@ -282,15 +350,96 @@ export function UsageGuide( props: UsageGuideProps ) {
 								logoUrl={ props.logoUrl }
 								registrationEnabled={ registrationEnabled }
 								separateForms={ separateForms }
-								verificationMode={
-									settings.login_register.verification_mode
-								}
+								verificationMode={ settings.login_register.verification_mode }
 								otpLength={ settings.otp.length }
 							/>
 						</div>
 					),
 				},
-			] }
+				{
+					content: (
+						<div className="otp-usage-guide__page" dir={ direction }>
+							<h1>
+								{ __(
+									'Add the form with the WordPress block editor',
+									'melipayamak-otp'
+								) }
+							</h1>
+							<ol className="otp-usage-guide__steps">
+								<li>
+									{ __('Create a new page or edit an existing page.', 'melipayamak-otp') }
+								</li>
+								<li>
+									{ __('Open the block inserter with the + button.', 'melipayamak-otp') }
+								</li>
+								<li>
+									{ __('Search for the MeliPayamak authentication block and select it.', 'melipayamak-otp') }
+								</li>
+								<li>
+									{ __('Publish or update the page, then view it on your website.', 'melipayamak-otp') }
+								</li>
+							</ol>
+							<div className="otp-usage-guide__block-illustration" aria-hidden="true">
+								<div className="otp-usage-guide__block-toolbar">
+									<span className="otp-usage-guide__block-plus">+</span>
+									<span>{ __('Add block', 'melipayamak-otp') }</span>
+								</div>
+								<div className="otp-usage-guide__block-search">
+									<span aria-hidden="true">⌕</span>
+									<span>{ __('Search blocks', 'melipayamak-otp') }</span>
+								</div>
+								<div className="otp-usage-guide__block-result">
+									<span className="otp-usage-guide__block-symbol">▦</span>
+									<span>
+										<strong>ورود و ثبت‌نام ملی پیامک</strong>
+										<code dir="ltr">melipayamak-otp/authentication</code>
+									</span>
+								</div>
+							</div>
+							<p className="screen-reader-text">
+								{ __('The block is registered as melipayamak-otp/authentication.', 'melipayamak-otp') }
+							</p>
+						</div>
+					),
+				},
+				{
+					content: (
+						<div className="otp-usage-guide__page" dir={ direction }>
+							<h1>
+								{ __('Add the form with a shortcode', 'melipayamak-otp') }
+							</h1>
+							<p>
+								{ __('Use the shortcode in a Shortcode block or supported content area.', 'melipayamak-otp') }
+							</p>
+							<ShortcodeCopyControl />
+							<ol className="otp-usage-guide__steps">
+								<li>
+									{ __('Create a new page or edit an existing page.', 'melipayamak-otp') }
+								</li>
+								<li>
+									{ __('Add a Shortcode block, paste the shortcode, and save or publish the page.', 'melipayamak-otp') }
+								</li>
+								<li>
+									{ __('View the published page to confirm the form appears.', 'melipayamak-otp') }
+								</li>
+							</ol>
+							<p>
+								{ __('The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected.', 'melipayamak-otp') }
+							</p>
+							<p>
+								{ __('Styles controls the site-wide appearance. Block settings can override presentation for that block only. Authentication and security rules remain controlled by plugin settings.', 'melipayamak-otp') }
+							</p>
+							<button
+								className="otp-usage-guide__styles-button"
+								type="button"
+								onClick={ onOpenStyles }
+							>
+								{ __('Open Styles settings', 'melipayamak-otp') }
+							</button>
+						</div>
+					),
+				},
+			]
 		/>
 	);
 }
