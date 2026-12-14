@@ -170,7 +170,7 @@ export function LogsPanel() {
 		setFilters( ( current ) => ( { ...current, [ field ]: value } ) );
 	}
 
-	function applyFilters() {
+	function applyFilters(): boolean {
 		const nextFilters = {
 			...filters,
 			date_from: dateInputs.date_from,
@@ -183,7 +183,7 @@ export function LogsPanel() {
 					'melipayamak-otp'
 				)
 			);
-			return;
+			return false;
 		}
 
 		setFilterError( '' );
@@ -191,6 +191,7 @@ export function LogsPanel() {
 		setStaleNotice( '' );
 		setFilters( nextFilters );
 		setAppliedFilters( nextFilters );
+		return true;
 	}
 
 	function resetFilters() {
@@ -727,7 +728,11 @@ export function LogsPanel() {
 						<Button
 							variant="primary"
 							className="button button-primary"
-							onClick={ applyFilters }
+							onClick={ () => {
+							if ( applyFilters() ) {
+								setFiltersOpen( false );
+							}
+						} }
 							disabled={ loading }
 						>
 							<LogsTablerIcon name="check" />
@@ -736,7 +741,10 @@ export function LogsPanel() {
 						<Button
 							variant="tertiary"
 							className="button otp-app__field-action"
-							onClick={ resetFilters }
+							onClick={ () => {
+							resetFilters();
+							setFiltersOpen( false );
+						} }
 							disabled={ loading }
 						>
 							<LogsTablerIcon name="refresh" />
