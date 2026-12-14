@@ -5,30 +5,21 @@ import { Button, Modal } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
 
-type LogsTablerIconName = 'filter' | 'check' | 'refresh';
+type LogsTablerIconName =
+	| 'adjustments-horizontal'
+	| 'check'
+	| 'refresh';
 
-function LogsTablerIcon( { name }: { name: LogsTablerIconName } ) {
-	const paths: Record< LogsTablerIconName, string > = {
-		filter: 'M4 4h16l-6.5 7.5v5l-3 2v-7L4 4z',
-		check: 'M5 12l4 4L19 6',
-		refresh: 'M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.5-2L20 12M4 12l2.9 5a7 7 0 0 0 11.5-2',
-	};
-
+function LogsTablerIcon( {
+	name,
+}: {
+	name: LogsTablerIconName;
+} ) {
 	return (
-		<svg
+		<span
 			aria-hidden="true"
-			focusable="false"
-			width="18"
-			height="18"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="1.8"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-		>
-			<path d={ paths[ name ] } />
-		</svg>
+			className={ `otp-app__logs-icon otp-app__logs-icon--${ name }` }
+		/>
 	);
 }
 
@@ -519,7 +510,7 @@ export function LogsPanel() {
 					aria-haspopup="dialog"
 					aria-expanded={ filtersOpen }
 				>
-					<LogsTablerIcon name="filter" />
+					<LogsTablerIcon name="adjustments-horizontal" />
 					<span>{ __( 'Log filters', 'melipayamak-otp' ) }</span>
 					{ activeFilterCount > 0 && (
 						<span className="otp-app__logs-filter-count">
@@ -564,7 +555,10 @@ export function LogsPanel() {
 							<div className="otp-app__logs-filter-selects">
 								<SelectControl
 									id="otp-logs-filter-severity"
-									label={ __( 'Severity', 'melipayamak-otp' ) }
+									label={ __(
+										'Severity',
+										'melipayamak-otp'
+									) }
 									value={ filters.severity }
 									options={ [
 										{
@@ -576,15 +570,24 @@ export function LogsPanel() {
 										},
 										{
 											value: 'info',
-											label: __( 'Info', 'melipayamak-otp' ),
+											label: __(
+												'Info',
+												'melipayamak-otp'
+											),
 										},
 										{
 											value: 'warning',
-											label: __( 'Warning', 'melipayamak-otp' ),
+											label: __(
+												'Warning',
+												'melipayamak-otp'
+											),
 										},
 										{
 											value: 'error',
-											label: __( 'Error', 'melipayamak-otp' ),
+											label: __(
+												'Error',
+												'melipayamak-otp'
+											),
 										},
 									] }
 									onChange={ ( value ) =>
@@ -593,7 +596,10 @@ export function LogsPanel() {
 								/>
 								<SelectControl
 									id="otp-logs-filter-category"
-									label={ __( 'Category', 'melipayamak-otp' ) }
+									label={ __(
+										'Category',
+										'melipayamak-otp'
+									) }
 									value={ filters.category }
 									options={ [
 										{
@@ -604,7 +610,10 @@ export function LogsPanel() {
 											),
 										},
 										...Object.entries( CATEGORY_LABELS ).map(
-											( [ value, label ] ) => ( { value, label } )
+											( [ value, label ] ) => ( {
+												value,
+												label,
+											} )
 										),
 									] }
 									onChange={ ( value ) =>
@@ -624,7 +633,10 @@ export function LogsPanel() {
 											),
 										},
 										...Object.entries( EVENT_LABELS ).map(
-											( [ value, label ] ) => ( { value, label } )
+											( [ value, label ] ) => ( {
+												value,
+												label,
+											} )
 										),
 									] }
 									onChange={ ( value ) =>
@@ -661,7 +673,9 @@ export function LogsPanel() {
 											dir="ltr"
 											id="otp-logs-filter-date-from"
 											type="date"
-											lang={ bootstrap?.siteLocale || 'en-US' }
+											lang={
+												bootstrap?.siteLocale || 'en-US'
+											}
 											value={ dateInputs.date_from }
 											onChange={ ( event ) =>
 												setDateInputs( ( current ) => ( {
@@ -700,7 +714,9 @@ export function LogsPanel() {
 											dir="ltr"
 											id="otp-logs-filter-date-to"
 											type="date"
-											lang={ bootstrap?.siteLocale || 'en-US' }
+											lang={
+												bootstrap?.siteLocale || 'en-US'
+											}
 											value={ dateInputs.date_to }
 											onChange={ ( event ) =>
 												setDateInputs( ( current ) => ( {
@@ -713,7 +729,10 @@ export function LogsPanel() {
 								) }
 							</div>
 							{ filterError && (
-								<p className="otp-app__field-error" role="alert">
+								<p
+									className="otp-app__field-error"
+									role="alert"
+								>
 									{ filterError }
 								</p>
 							) }
@@ -730,7 +749,9 @@ export function LogsPanel() {
 								disabled={ loading }
 							>
 								<LogsTablerIcon name="check" />
-								<span>{ __( 'Apply filters', 'melipayamak-otp' ) }</span>
+								<span>
+									{ __( 'Apply filters', 'melipayamak-otp' ) }
+								</span>
 							</Button>
 							<Button
 								variant="tertiary"
@@ -742,7 +763,9 @@ export function LogsPanel() {
 								disabled={ loading }
 							>
 								<LogsTablerIcon name="refresh" />
-								<span>{ __( 'Reset', 'melipayamak-otp' ) }</span>
+								<span>
+									{ __( 'Reset', 'melipayamak-otp' ) }
+								</span>
 							</Button>
 						</div>
 					</div>
