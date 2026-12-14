@@ -9,12 +9,12 @@ type UsageGuideProps = {
 
 /**
  * First-use introduction built on the same native Guide component used by WordPress.
+ *
+ * @param props Guide visibility, direction, and finish callback.
  */
-export function UsageGuide( {
-	isOpen,
-	direction,
-	onFinish,
-}: UsageGuideProps ) {
+export function UsageGuide( props: UsageGuideProps ) {
+	const { isOpen, direction, onFinish } = props;
+
 	if ( ! isOpen ) {
 		return null;
 	}
@@ -30,16 +30,17 @@ export function UsageGuide( {
 			pages={ [
 				{
 					content: (
-						<div className="otp-usage-guide__page" dir={ direction }>
+						<div
+							className="otp-usage-guide__page"
+							dir={ direction }
+						>
 							<h1>
-								{ __( 'Welcome to MeliPayamak OTP', 'melipayamak-otp' ) }
-							</h1>
-							<p>
 								{ __(
-									'Login/Register',
+									'Welcome to MeliPayamak OTP',
 									'melipayamak-otp'
 								) }
-							</p>
+							</h1>
+							<p>{ __( 'Login/Register', 'melipayamak-otp' ) }</p>
 						</div>
 					),
 				},
