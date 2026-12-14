@@ -82,7 +82,7 @@ final class Plugin {
 	 *
 	 * @var SetupWizard
 	 */
-	private $setup_wizard;
+	private $usage_guide;
 
 	/**
 	 * Phone identity schema lifecycle.
@@ -175,7 +175,7 @@ final class Plugin {
 		$this->admin_page          = new AdminPage( $plugin_directory );
 		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings            = new Settings();
-		$this->setup_wizard        = new SetupWizard();
+		$this->setup_wizard        = new UsageGuide();
 		$this->logging_schema = new LoggingSchema();
 		$this->logging_repository = new LoggingRepository();
 		$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
