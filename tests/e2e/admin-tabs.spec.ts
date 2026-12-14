@@ -619,38 +619,41 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
-	const severitySelect = logsPanel.locator( '#otp-logs-filter-severity' );
-	const categorySelect = logsPanel.locator( '#otp-logs-filter-category' );
-	const eventSelect = logsPanel.locator( '#otp-logs-filter-event' );
+	await logsPanel.getByRole( 'button', { name: 'Log filters' } ).click();
+	const filtersDialog = page.getByRole( 'dialog', { name: 'Log filters' } );
+	await expect( filtersDialog ).toBeVisible();
+	const severitySelect = filtersDialog.locator( '#otp-logs-filter-severity' );
+	const categorySelect = filtersDialog.locator( '#otp-logs-filter-category' );
+	const eventSelect = filtersDialog.locator( '#otp-logs-filter-event' );
 	await expect( severitySelect ).toHaveClass( /otp-app__select/ );
 	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
 	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
 	await expect( logsPanel.locator( '.otp-app__field' ) ).toHaveCount( 3 );
 	await expect(
-		logsPanel.getByRole( 'button', { name: 'Apply filters' } )
+		filtersDialog.getByRole( 'button', { name: 'Apply filters' } )
 	).toHaveClass( /button-primary/ );
 	await expect(
-		logsPanel.getByRole( 'button', { name: 'Reset', exact: true } )
+		filtersDialog.getByRole( 'button', { name: 'Reset', exact: true } )
 	).toHaveClass( /otp-app__field-action/ );
-	const filterGrid = logsPanel.locator( '.otp-app__logs-filters' );
+	const filterGrid = filtersDialog.locator( '.otp-app__logs-filters' );
 	await expect.poll( async () =>
 		filterGrid.evaluate( ( element ) =>
 			getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
 		)
-	).toBe( 2 );
+	).toBe( 1 );
 	await expect(
-		logsPanel.locator( '.otp-app__logs-filter-actions' )
-	).toHaveCSS( 'grid-column-start', '2' );
+		filtersDialog.locator( '.otp-app__logs-filter-actions' )
+	).toHaveCSS( 'grid-column-start', 'auto' );
 	await expect(
-		logsPanel.locator( '.otp-app__logs-filter-selects' )
-	).toHaveCSS( 'grid-row-start', '1' );
+		filtersDialog.locator( '.otp-app__logs-filter-selects' )
+	).toHaveCSS( 'grid-row-start', 'auto' );
 	await expect(
-		logsPanel.locator( '.otp-app__logs-filter-dates' )
-	).toHaveCSS( 'grid-row-start', '2' );
+		filtersDialog.locator( '.otp-app__logs-filter-dates' )
+	).toHaveCSS( 'grid-row-start', 'auto' );
 
 	await severitySelect.focus();
 	await expect( severitySelect ).toBeFocused();
-	await logsPanel.locator( '.otp-app__logs-toolbar-copy h3' ).click();
+	await filtersDialog.locator( 'h2' ).click();
 	await expect( severitySelect ).not.toBeFocused();
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
@@ -697,7 +700,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await severitySelect.selectOption( 'error' );
 	await categorySelect.selectOption( 'delivery' );
 	await eventSelect.selectOption( 'authentication.delivery_failed' );
-	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
 	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
 	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBe( 'delivery' );
@@ -776,7 +779,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			)
 		);
 	expect( new Set( controlHeights ) ).toEqual( new Set( [ 38 ] ) );
-	await logsPanel.locator( '.otp-app__logs-toolbar-copy h3' ).click();
+	await filtersDialog.locator( 'h2' ).click();
 	await expect( fromCalendar ).toHaveCount( 0 );
 	await fromDateTrigger.click();
 	await expect( fromCalendar ).toBeVisible();
@@ -833,7 +836,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		.locator( `[data-date="${ selectedIsoDate }"]` )
 		.click();
 
-	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 3 );
 	expect(
 		requests.at( -1 )?.url.searchParams.get( 'date_from' )
@@ -842,15 +845,15 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		requests.at( -1 )?.url.searchParams.get( 'date_to' )
 	).toBe( selectedIsoDate );
 
-	await logsPanel.getByRole( 'button', { name: 'Reset', exact: true } ).click();
+	await filtersDialog.getByRole( 'button', { name: 'Reset', exact: true } ).click();
 	await expect( severitySelect ).toHaveValue( '' );
 	await expect( categorySelect ).toHaveValue( '' );
 	await expect( eventSelect ).toHaveValue( '' );
 	await expect(
-		logsPanel.locator( '.otp-app__jalali-date-trigger' ).nth( 0 )
+		filtersDialog.locator( '.otp-app__jalali-date-trigger' ).nth( 0 )
 	).toContainText( '—' );
 	await expect(
-		logsPanel.locator( '.otp-app__jalali-date-trigger' ).nth( 1 )
+		filtersDialog.locator( '.otp-app__jalali-date-trigger' ).nth( 1 )
 	).toContainText( '—' );
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 4 );
 	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
@@ -940,23 +943,26 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await logsPanel.getByRole( 'button', { name: 'Log filters' } ).click();
+	const filtersDialog = page.getByRole( 'dialog', { name: 'Log filters' } );
+	await expect( filtersDialog ).toBeVisible();
 
 	await expect( logsPanel ).toHaveCSS( 'direction', 'ltr' );
-	await expect( logsPanel.locator( '#otp-logs-filter-severity' ) ).toHaveClass( /otp-app__select/ );
-	await expect( logsPanel.locator( '#otp-logs-filter-category' ) ).toHaveClass( /otp-app__select/ );
-	await expect( logsPanel.locator( '#otp-logs-filter-event' ) ).toHaveClass( /otp-app__select/ );
-	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
+	await expect( filtersDialog.locator( '#otp-logs-filter-severity' ) ).toHaveClass( /otp-app__select/ );
+	await expect( filtersDialog.locator( '#otp-logs-filter-category' ) ).toHaveClass( /otp-app__select/ );
+	await expect( filtersDialog.locator( '#otp-logs-filter-event' ) ).toHaveClass( /otp-app__select/ );
+	await expect( filtersDialog.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
 	await expect(
-		logsPanel.locator( 'input[type="date"]' ).first()
+		filtersDialog.locator( 'input[type="date"]' ).first()
 	).toHaveAttribute( 'lang', 'en-US' );
 	await expect(
-		logsPanel.locator( '.otp-app__jalali-date-picker' )
+		filtersDialog.locator( '.otp-app__jalali-date-picker' )
 	).toHaveCount( 0 );
 	await expect(
-		logsPanel.getByLabel( 'From date (Gregorian)' )
+		filtersDialog.getByLabel( 'From date (Gregorian)' )
 	).toBeVisible();
 	await expect(
-		logsPanel.getByLabel( 'To date (Gregorian)' )
+		filtersDialog.getByLabel( 'To date (Gregorian)' )
 	).toBeVisible();
 
 	await logsPanel
@@ -965,7 +971,7 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	await logsPanel
 		.getByLabel( 'To date (Gregorian)' )
 		.fill( '2026-12-12' );
-	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
 	expect( requests.at( -1 )?.searchParams.get( 'date_from' ) ).toBe(
 		'2026-12-01'
