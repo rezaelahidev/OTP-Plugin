@@ -1815,7 +1815,7 @@
 
 .otp-usage-demo__stages {
 	position: relative;
-	min-height: 270px;
+	min-height: 360px;
 }
 
 .otp-usage-demo__stage {
@@ -1910,7 +1910,7 @@
 
 .otp-usage-demo__submit {
 	display: grid;
-	min-height: 3rem;
+	min-height: 3.25rem;
 	place-items: center;
 	padding: 0.6rem 1rem;
 	border-radius: 0.65rem;
@@ -1985,7 +1985,7 @@
 
 @media (max-width: 600px) {
 	.otp-usage-demo__stages {
-		min-height: 290px;
+		min-height: 380px;
 	}
 
 	.otp-usage-demo__digits {
@@ -1993,7 +1993,7 @@
 	}
 
 	.otp-usage-demo__digits span {
-		min-height: 2.5rem;
+		min-height: 2.75rem;
 	}
 }
 
