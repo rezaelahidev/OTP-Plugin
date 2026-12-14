@@ -852,9 +852,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		)
 	);
 	await expect( calendarSelectors.nth( 1 ).locator( 'option:checked' ) ).not.toContainText( /[,٬]/ );
-	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'border-radius', '9px' );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'border-radius', '3px' );
 	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'appearance', 'none' );
-	await expect( calendarSelectors.nth( 1 ) ).toHaveCSS( 'border-radius', '9px' );
+	await expect( calendarSelectors.nth( 1 ) ).toHaveCSS( 'border-radius', '3px' );
 	const fromDay = fromCalendar
 		.locator( '.otp-app__jalali-calendar-day' )
 		.first();
