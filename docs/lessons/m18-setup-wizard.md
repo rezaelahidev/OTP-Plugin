@@ -1,29 +1,31 @@
-# M18 Setup Wizard Lessons
+# M18 First-use Usage Guide Lessons
 
-## Lifecycle and upgrade safety
-- Do not infer a fresh installation from the absence of the new onboarding option alone. Existing plugin installations upgraded while active will not run the activation hook; default missing onboarding state to a non-launching status.
-- On activation, register the onboarding callback before the existing settings callback so the settings option can distinguish fresh installation from reactivation.
-- Never reset business settings to make a first-run flow appear. Keep onboarding state in a separate non-autoloaded option.
-- Do not redirect administrators away from the screen they activated the plugin from. Use a non-blocking entry notice and open the wizard when they visit the plugin page.
-- Keep Save and exit distinct from Skip: exiting must preserve in_progress and the current step for resumption; Skip must explicitly suppress automatic re-entry.
+## Product intent
+- Confirm whether the requested experience is a setup/configuration wizard or an informational usage guide before choosing architecture. Do not infer configuration work from the phrase "onboarding".
+- A usage guide must explain existing product behavior and must not mutate business settings, credentials, provider state, or authentication policy.
+- Keep the guide concise. Use separate pages only for distinct user learning goals: the form behavior demonstration and frontend placement instructions.
 
-## State and security
-- Persist only the small, allowlisted lifecycle contract: status, current step, completed steps, and update timestamp.
-- Never place provider credentials or business settings in onboarding state, URLs, browser storage, or logs.
-- Protect read and write REST routes with both manage_options and the WordPress REST nonce. A nonce alone is not authorization.
-- Normalize corrupted stored state defensively; filter arrays by validating each value rather than passing untrusted nested values to string-comparison helpers.
-- Validate all client-submitted enum values server-side even when the UI only exposes known steps.
+## Activation lifecycle
+- Activation hooks run in the context of the user who activates the plugin. Store one-time redirect intent per user rather than globally so a different administrator is never redirected.
+- The activation callback is registered before the settings activation callback so a missing settings option can identify a genuinely fresh installation.
+- Consume a pending redirect marker before redirecting; use a fixed local destination and `wp_safe_redirect()`.
+- Do not launch the guide on ordinary settings visits, upgrades while active, or reactivation of an existing installation.
+- Do not use a persistent setup-progress state machine for a short informational guide.
 
-## Shared UI and accessibility
-- Use the cross-plugin MeliPayamak UI Kit as the visual source of truth, while preserving the plugin's existing admin shell and scoped CSS boundaries.
-- Keep card, field, spacing, typography, color, radius, shadow, and motion decisions token-based. Avoid a one-off wizard visual language.
-- Preserve RTL/LTR through logical properties and inherited direction. Test long Persian labels and narrow widths.
-- A dialog needs managed focus and keyboard semantics; prefer the WordPress Modal primitive over a hand-built dialog wrapper.
-- WordPress Modal renders through a portal outside the admin app root. Keep wizard selectors globally namespaced to the wizard classes rather than relying on an admin-root ancestor selector; the stylesheet itself must still be enqueued only on the plugin admin page.
-- Respect reduced-motion preferences and keep progress feedback available to assistive technology.
+## WordPress-native UI
+- Prefer the native `@wordpress/components` `Guide` component used by the editor welcome experience.
+- Use the documented `pages` prop with page objects rather than a custom Modal/stepper or deprecated child composition.
+- Let WordPress own guide navigation, dialog focus management, keyboard behavior, and finish/dismiss behavior.
+- Keep custom CSS limited to guide page content; do not replace the native Guide layout or interaction model.
+
+## Design and accessibility
+- Follow the MeliPayamak UI Kit for plugin-owned content, but preserve native WordPress Guide presentation and semantics.
+- Use existing tokens, logical CSS properties, Persian localization, RTL/LTR support, and reduced-motion behavior for any custom demonstration.
+- An animated preview must be illustrative only, use synthetic data, and never call authentication REST endpoints or send SMS.
+- Test the actual Guide dialog and its inner content; checking only that a dialog node exists is insufficient.
 
 ## Validation
-- Update plugin hook-registration tests whenever adding a new WordPress lifecycle or admin hook.
-- Add both client step-contract tests and PHP lifecycle tests. Verify fresh install, existing install, and non-destructive reactivation separately.
-- Localization is a CI gate: every new extracted string must have an exact source reference and Persian translation in the canonical PO catalog; keep the compiled MO and generated Jed assets synchronized.
-- The CI workflow has independent JavaScript, WordPress/PHP, and localization jobs. A passing build or Jest suite does not imply the remaining jobs passed.
+- Cover fresh activation, existing installation, one-time redirect consumption, manual reopen, and non-destructive guide interactions.
+- Update plugin hook-registration tests whenever adding/removing WordPress hooks.
+- Keep PHP, Jest, browser, and localization gates independent; a passing build does not imply the remaining jobs passed.
+- Synchronize POT, Persian PO/MO, and Jed catalogs whenever translatable source strings change.
