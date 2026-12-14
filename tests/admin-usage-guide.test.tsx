@@ -173,6 +173,22 @@ describe( 'first-use Basic authentication preview', () => {
 	} );
 
 
+
+	it( 'shows the unified registration action for password-only sites without custom fields', () => {
+		const demo = renderGuide(
+			createSettings( {
+				login_register: {
+					verification_mode: 'password',
+					registration_enabled: true,
+				},
+			} )
+		);
+
+		expect( demo.querySelector( '.otp-usage-demo__register-link' ) ).not.toBeNull();
+		expect( demo.textContent ).toContain( 'Create account' );
+		expect( demo.textContent ).not.toContain( 'Verification code' );
+	} );
+
 	it( 'shows both the optional password path and OTP continuation in combined mode', () => {
 		const demo = renderGuide(
 			createSettings( {
