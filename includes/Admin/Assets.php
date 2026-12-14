@@ -103,8 +103,6 @@ final class Assets {
 					'pageOptions'            => $this->get_page_options(),
 					'experimentalProviderCard' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' ),
 					'experimentalPatternVariables' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' ),
-					'experimentalProviderCard' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' ),
-					'experimentalPatternVariables' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' ),
 				),
 			)
 		);

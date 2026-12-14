@@ -254,7 +254,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		resend_delay_seconds: 60,
 		sender_mode: 'unconfigured',
 		sender_line: '',
-		custom_message: 'Your verification code is {{otp}}',
+		custom_message: 'کد تأیید شما: {{otp}}',
 		smart_backup_lines: [ '', '', '' ],
 	},
 	styles: {

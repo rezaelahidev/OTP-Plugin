@@ -60,7 +60,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'text'     => $text,
 				'isFlash'  => false,
 			),
-			false
+			false,
+			true
 		);
 	}
 
@@ -192,9 +193,15 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @param bool   $require_long_receipt Whether this operation requires a 16-digit receipt.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
-	private function request( string $operation, array $body, bool $require_long_receipt ) {
-		$json_body = wp_json_encode( $body );
-		if ( ! is_string( $json_body ) ) {
+	private function request( string $operation, array $body, bool $require_long_receipt, bool $form_encoded = false ) {
+		if ( $form_encoded ) {
+			$request_body = http_build_query( $body, '', '&', PHP_QUERY_RFC3986 );
+			$content_type = 'application/x-www-form-urlencoded; charset=utf-8';
+		} else {
+			$request_body = wp_json_encode( $body );
+			$content_type = 'application/json; charset=utf-8';
+		}
+		if ( ! is_string( $request_body ) ) {
 			return $this->delivery_error( 'request_encoding_failed' );
 		}
 
@@ -209,9 +216,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'limit_response_size' => 16384,
 				'headers'             => array(
 					'Accept'       => 'application/json',
-					'Content-Type' => 'application/json; charset=utf-8',
+					'Content-Type' => $content_type,
 				),
-				'body'                => $json_body,
+				'body'                => $request_body,
 			)
 		);
 
