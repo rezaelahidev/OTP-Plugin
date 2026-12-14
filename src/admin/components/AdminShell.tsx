@@ -394,7 +394,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 								variant="secondary"
 								onClick={ () => setUsageGuideVisible( true ) }
 							>
-								{ __( 'Usage guide', 'melipayamak-otp' ) }
+								{ __( 'Setup guide', 'melipayamak-otp' ) }
 							</Button>
 						) }
 					</header>
