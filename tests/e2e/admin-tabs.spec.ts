@@ -900,6 +900,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBeNull();
 	expect( requests.at( -1 )?.url.searchParams.get( 'date_from' ) ).toBeNull();
 	expect( requests.at( -1 )?.url.searchParams.get( 'date_to' ) ).toBeNull();
+	await page.keyboard.press( 'Escape' );
+	await expect( filtersDialog ).toHaveCount( 0 );
 
 	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
 	const details = page.getByRole( 'dialog' );
