@@ -27,6 +27,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Install JavaScript dependencies
+        run: npm ci
       - name: Temporary format changed admin sources
         run: |
           npx prettier --write src/admin/components/SectionPanels.tsx src/admin/settings.ts
@@ -38,8 +40,6 @@ jobs:
           base64 -w0 src/admin/settings.ts
           echo
           echo ADMIN_SETTINGS_BASE64_END
-      - name: Install JavaScript dependencies
-        run: npm ci
       - name: Lint M11 frontend assets
         run: npm run lint:js:legacy
       - name: Lint repository-wide JavaScript
