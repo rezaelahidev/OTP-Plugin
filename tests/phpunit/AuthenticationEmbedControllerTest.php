@@ -32,9 +32,15 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$controller->register_shortcode();
 
 		$this->assertCount( 1, $GLOBALS['otp_test_registered_blocks'] );
-		$this->assertSame( $plugin_directory . 'blocks/authentication', $GLOBALS['otp_test_registered_blocks'][0][0] );
+		$this->assertSame(
+			$plugin_directory . 'blocks/authentication',
+			$GLOBALS['otp_test_registered_blocks'][0][0]
+		);
 		$this->assertFileExists( $plugin_directory . 'blocks/authentication/block.json' );
-		$block_metadata = json_decode( (string) file_get_contents( $plugin_directory . 'blocks/authentication/block.json' ), true );
+		$block_metadata = json_decode(
+			(string) file_get_contents( $plugin_directory . 'blocks/authentication/block.json' ),
+			true
+		);
 		$this->assertIsArray( $block_metadata );
 		$this->assertSame( 'melipayamak-otp/authentication', $block_metadata['name'] );
 		$this->assertContains( 'file:../../assets/css/fonts.css', $block_metadata['editorStyle'] );
@@ -47,7 +53,9 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertArrayHasKey( 'site_name', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'site_name_position', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'terms_page_id', $block_metadata['attributes'] );
-		$editor_script = file_get_contents( $plugin_directory . 'blocks/authentication/index.js' );
+		$editor_script = file_get_contents(
+			$plugin_directory . 'blocks/authentication/index.js'
+		);
 		$this->assertIsString( $editor_script );
 		$this->assertStringContainsString( 'function AuthenticationBlockEdit', $editor_script );
 		$this->assertStringContainsString( "group: 'settings'", $editor_script );
@@ -56,12 +64,13 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
 		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
-		$guide_source = file_get_contents( $plugin_directory . 'src/admin/components/UsageGuide.tsx' );
+		$guide_source = file_get_contents(
+			$plugin_directory . 'src/admin/components/UsageGuide.tsx'
+		);
 		$this->assertIsString( $guide_source );
 		$this->assertStringContainsString( 'melipayamak-otp/authentication', $guide_source );
 		$this->assertStringContainsString( '[melipayamak_otp_auth]', $guide_source );
 	}
-
 
 	public function test_advanced_shortcode_attributes_override_site_presentation_settings(): void {
 		$settings = Settings::defaults();
