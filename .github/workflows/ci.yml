@@ -104,26 +104,5 @@ jobs:
           php wp-cli.phar --info
           chmod +x wp-cli.phar
           sudo mv wp-cli.phar /usr/local/bin/wp
-      - name: Temporary compile updated Persian localization assets
-        run: |
-          npm run build
-          wp i18n make-pot . /tmp/melipayamak-otp-audit.pot --slug=melipayamak-otp --domain=melipayamak-otp --include=otp-plugin.php,includes,build,assets/js,blocks --exclude=vendor,node_modules,tests
-          cp /tmp/melipayamak-otp-audit.pot languages/melipayamak-otp.pot
-          msgfmt --check --check-format -o languages/melipayamak-otp-fa_IR.mo languages/melipayamak-otp-fa_IR.po
-          wp i18n make-json languages/melipayamak-otp-fa_IR.po languages --domain=melipayamak-otp
-          for file in languages/melipayamak-otp-fa_IR-*.json; do
-            echo "LOCALE_JSON_FILE:$file"
-            base64 -w0 "$file"
-            echo
-            echo "LOCALE_JSON_END:$file"
-          done
-          echo LOCALE_MO_START
-          base64 -w0 languages/melipayamak-otp-fa_IR.mo
-          echo
-          echo LOCALE_MO_END
-          echo LOCALE_POT_START
-          base64 -w0 languages/melipayamak-otp.pot
-          echo
-          echo LOCALE_POT_END
       - name: Extract localization sources and validate Persian catalog
         run: npm run i18n:check
