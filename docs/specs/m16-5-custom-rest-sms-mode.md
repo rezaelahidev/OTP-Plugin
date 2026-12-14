@@ -14,7 +14,7 @@
 
 ## Custom REST SMS mode
 
-The `specific` mode sends the administrator's complete message through the REST Send SMS operation. `otp.custom_message` must contain the `{{otp}}` token. The gateway replaces every token with the generated challenge code immediately before dispatch. It does not call `BaseServiceNumber` and does not use a pattern body ID.
+The `specific` mode sends the administrator's complete message through REST `SendSMS` using form-encoded request fields, including `isFlash=false`. `otp.custom_message` must contain the `{{otp}}` token. The gateway replaces every token with the generated challenge code immediately before dispatch. It does not call `BaseServiceNumber` and does not use a pattern body ID.
 
 ## Admin settings ownership
 

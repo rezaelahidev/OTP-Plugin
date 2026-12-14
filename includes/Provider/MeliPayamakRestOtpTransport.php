@@ -281,8 +281,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	/**
 	 * Checks whether a short numeric value is a documented error for this operation.
 	 *
-	 * Direct OTP documents explicit numeric error values; pattern receipts are
-	 * separately required to be longer than 15 digits.
+	 * Direct OTP and SendSMS document explicit numeric error values; pattern
+	 * receipts are separately required to be longer than 15 digits.
 	 *
 	 * @param string $operation Provider operation.
 	 * @param string $code Provider response value.
@@ -290,7 +290,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	private function is_known_provider_error( string $operation, string $code ): bool {
 		$common = array( '0', '2', '7', '10', '11', '12', '18', '19', '-108', '-109', '-110', '-111', '-112' );
-		$method = 'SendOTP' === $operation
+		$method = in_array( $operation, array( 'SendOTP', 'SendSMS' ), true )
 			? array( '3', '4', '5', '6', '9', '14', '15', '16', '17', '-100' )
 			: ( 'BaseServiceNumber' === $operation ? array( '-10', '-6', '-5', '-4', '-3', '-2', '-1', '6' ) : array() );
 
@@ -345,7 +345,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 		);
 
 		$code_map = $common;
-		if ( 'SendOTP' === $operation ) {
+		if ( in_array( $operation, array( 'SendOTP', 'SendSMS' ), true ) ) {
 			$code_map = array_merge( $code_map, $direct );
 		} elseif ( 'BaseServiceNumber' === $operation ) {
 			$code_map = array_merge( $code_map, $pattern );

@@ -487,7 +487,15 @@ final class Settings {
 
 		$otp = $this->validate_group(
 			$settings['otp'],
-			array( 'length', 'expiry_seconds', 'resend_delay_seconds', 'sender_mode', 'sender_line', 'custom_message', 'smart_backup_lines' ),
+			array(
+				'length',
+				'expiry_seconds',
+				'resend_delay_seconds',
+				'sender_mode',
+				'sender_line',
+				'custom_message',
+				'smart_backup_lines',
+			),
 			'otp'
 		);
 
@@ -689,11 +697,18 @@ final class Settings {
 			return $this->invalid_setting( 'otp.sender_line', __( 'A sender line is required for this delivery mode.', 'melipayamak-otp' ) );
 		}
 
-		if ( ! isset( $otp['custom_message'] ) || ! is_string( $otp['custom_message'] ) || strlen( $otp['custom_message'] ) > 4000 ) {
+		if (
+			! isset( $otp['custom_message'] ) ||
+			! is_string( $otp['custom_message'] ) ||
+			strlen( $otp['custom_message'] ) > 4000
+		) {
 			return $this->invalid_setting( 'otp.custom_message', __( 'Provide a message within the allowed length.', 'melipayamak-otp' ) );
 		}
 		$otp['custom_message'] = sanitize_textarea_field( $otp['custom_message'] );
-		if ( 'specific' === $otp['sender_mode'] && ( '' === trim( $otp['custom_message'] ) || false === strpos( $otp['custom_message'], '{{otp}}' ) ) ) {
+		if (
+			'specific' === $otp['sender_mode'] &&
+			( '' === trim( $otp['custom_message'] ) || false === strpos( $otp['custom_message'], '{{otp}}' ) )
+		) {
 			return $this->invalid_setting( 'otp.custom_message', __( 'The custom message must contain the {{otp}} placeholder.', 'melipayamak-otp' ) );
 		}
 

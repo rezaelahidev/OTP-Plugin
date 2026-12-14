@@ -175,7 +175,13 @@ final class MeliPayamakProviderConfiguration {
 			$message = isset( $otp['custom_message'] ) && is_string( $otp['custom_message'] )
 				? $otp['custom_message']
 				: '';
-			if ( '' === trim( $message ) || strlen( $message ) > 4000 || false === strpos( $message, '{{otp}}' ) || '' === $sender || strlen( $sender ) > 32 ) {
+			if (
+				'' === trim( $message ) ||
+				strlen( $message ) > 4000 ||
+				false === strpos( $message, '{{otp}}' ) ||
+				'' === $sender ||
+				strlen( $sender ) > 32
+			) {
 				return null;
 			}
 			return new self( $mode, $username, $password, $sender, 0, array(), array(), array(), $message );
