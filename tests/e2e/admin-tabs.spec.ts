@@ -628,7 +628,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( severitySelect ).toHaveClass( /otp-app__select/ );
 	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
 	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
-	await expect( logsPanel.locator( '.otp-app__field' ) ).toHaveCount( 3 );
+	await expect( filtersDialog.locator( '.otp-app__field' ) ).toHaveCount( 3 );
 	await expect(
 		filtersDialog.getByRole( 'button', { name: 'Apply filters' } )
 	).toHaveClass( /button-primary/ );
@@ -706,11 +706,11 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBe( 'delivery' );
 	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBe( 'authentication.delivery_failed' );
 
-	const fromDateTrigger = logsPanel.getByRole( 'button', {
+	const fromDateTrigger = filtersDialog.getByRole( 'button', {
 		name: 'From date (Jalali)',
 	} );
 	await fromDateTrigger.click();
-	const fromCalendar = logsPanel.getByRole( 'dialog', {
+	const fromCalendar = filtersDialog.getByRole( 'dialog', {
 		name: 'From date (Jalali)',
 	} );
 	await expect( fromCalendar ).toBeVisible();
@@ -825,11 +825,11 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( selectedIsoDate ).toMatch( /^\d{4}-\d{2}-\d{2}$/ );
 	await fromDay.click();
 
-	const toDateTrigger = logsPanel.getByRole( 'button', {
+	const toDateTrigger = filtersDialog.getByRole( 'button', {
 		name: 'To date (Jalali)',
 	} );
 	await toDateTrigger.click();
-	const toCalendar = logsPanel.getByRole( 'dialog', {
+	const toCalendar = filtersDialog.getByRole( 'dialog', {
 		name: 'To date (Jalali)',
 	} );
 	await toCalendar
@@ -965,10 +965,10 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 		filtersDialog.getByLabel( 'To date (Gregorian)' )
 	).toBeVisible();
 
-	await logsPanel
+	await filtersDialog
 		.getByLabel( 'From date (Gregorian)' )
 		.fill( '2026-12-01' );
-	await logsPanel
+	await filtersDialog
 		.getByLabel( 'To date (Gregorian)' )
 		.fill( '2026-12-12' );
 	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
