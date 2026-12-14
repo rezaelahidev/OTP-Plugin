@@ -211,10 +211,13 @@ The initial Logs panel implementation is complete. A focused consistency follow-
 - Cover RTL date order, select outside dismissal, equal calendar control heights, and responsive filter layout in Playwright.
 
 
-### M17.5 review follow-up — modal-based filter experience
+### M17.5 review follow-up — modal-based filter experience and UI Kit alignment
 - The Logs page toolbar exposes a dedicated filter opener with a semantic Tabler filter icon and an accessible expanded/dialog state.
 - All filter controls are rendered inside a WordPress modal; the page no longer reserves persistent space for the filter form.
-- The modal follows the supplied Persian RTL reference: three selects in the first row, two date pickers below a divider, and a distinct bottom action surface with full-width Apply and Reset actions.
-- Apply and Reset actions include semantic Tabler icons. The opener displays a compact count of selected filters.
+- The modal follows the supplied Persian RTL reference: three selects in the first row, two date pickers below a divider, and a distinct bottom action area with full-width Apply and Reset actions.
+- Use the Melipayamak UI Kit as the visual source of truth and the existing OTP admin controls as the component source of truth. Do not invent a separate Logs-only visual language or introduce unrelated accent colors, radii, shadows, typography, or spacing.
+- Compose the filter modal from the existing admin form and button patterns: neutral-200 field borders, 48px controls with the established 3px input radius and 13px/15px padding, neutral-900 labels, brand-green focus treatment, brand-green pill CTA, and compact neutral secondary action. Use the existing spacing, card-shadow, brand, and neutral tokens.
+- The modal itself is the white surface; do not nest another bordered/shadowed card inside it. Keep the date separator subtle and use the shared field spacing. The modal title and body typography follow the admin shell's IRANSans stack and heading/text colors.
+- The opener displays a compact brand-green count of selected filters. Apply and Reset retain semantic Tabler icons.
 - A valid Apply closes the modal and applies the selected filters. Invalid date ranges leave the modal open and preserve the existing validation feedback. Reset restores empty filters and closes the modal.
-- Existing labels are reused to avoid introducing translation debt. Playwright coverage exercises the modal opener, icon, modal fields, filtering/reset behavior, and both Jalali and Gregorian modes.
+- Existing labels are reused to avoid introducing translation debt. Playwright coverage exercises the modal opener, icon, modal fields, filtering/reset behavior, Jalali/Gregorian modes, and the shared design-token values.
