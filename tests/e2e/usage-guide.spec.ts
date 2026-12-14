@@ -60,7 +60,9 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	await expect(
 		demo.locator( '.otp-usage-demo__stage--phone .otp-usage-demo__field' )
 	).toHaveCount( 1 );
-	await expect( demo.getByText( 'Verification code' ) ).toHaveCount( 1 );
+	await expect(
+		demo.locator( '.otp-usage-demo__stage--code .otp-usage-demo__digits' )
+	).toHaveCount( 1 );
 	await expect(
 		demo.locator( '.otp-usage-demo__card' )
 	).toHaveAttribute( 'aria-hidden', 'true' );
