@@ -1760,6 +1760,13 @@
 	font-weight: 700;
 }
 
+.otp-usage-demo__brand img {
+	display: block;
+	max-width: min(100%, 7rem);
+	max-height: 2.4rem;
+	object-fit: contain;
+}
+
 .otp-usage-demo__brand-mark {
 	display: inline-flex;
 	width: 2.4rem;
