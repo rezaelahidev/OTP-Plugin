@@ -619,7 +619,14 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
-	await logsPanel.getByRole( 'button', { name: 'Log filters' } ).click();
+	const filterOpener = logsPanel.getByRole( 'button', {
+		name: 'Log filters',
+	} );
+	await expect( filterOpener.locator( 'svg[aria-hidden="true"]' ) ).toBeVisible();
+	await expect(
+		page.getByRole( 'dialog', { name: 'Log filters' } )
+	).toHaveCount( 0 );
+	await filterOpener.click();
 	const filtersDialog = page.getByRole( 'dialog', { name: 'Log filters' } );
 	await expect( filtersDialog ).toBeVisible();
 	const severitySelect = filtersDialog.locator( '#otp-logs-filter-severity' );
