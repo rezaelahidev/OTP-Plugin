@@ -848,7 +848,9 @@ export function SectionPanels( {
 							/>
 						</div>
 					) }
-					{ experimentalPatternVariables && settings.otp.sender_mode === 'service' && (
+					</SettingsCard> }
+				{ experimentalPatternVariables && <SettingsCard title={ __( 'Pattern variables (experimental)', 'melipayamak-otp' ) } wide>
+					{ settings.otp.sender_mode === 'service' && (
 						<>
 							<ProviderDescriptionList
 								description={ __(
