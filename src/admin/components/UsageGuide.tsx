@@ -34,6 +34,9 @@ function AuthenticationDemo( {
 }: AuthenticationDemoProps ) {
 	const showsOtp = verificationMode !== 'password';
 	const showsPassword = verificationMode !== 'otp';
+	const stagesClassName = showsOtp
+		? 'otp-usage-demo__stages has-otp'
+		: 'otp-usage-demo__stages is-static';
 
 	return (
 		<div className="otp-usage-demo" dir={ direction } data-template="basic">
@@ -70,9 +73,7 @@ function AuthenticationDemo( {
 					</div>
 				) }
 
-				<div
-					className={ `otp-usage-demo__stages${ showsOtp ? ' has-otp' : ' is-static' }` }
-				>
+				<div className={ stagesClassName }>
 					<div className="otp-usage-demo__stage otp-usage-demo__stage--phone">
 						<p className="otp-usage-demo__stage-title">
 							{ __( 'Enter your mobile number to continue.', 'melipayamak-otp' ) }
