@@ -102,6 +102,69 @@ test( 'supports routine visits and manual reopening', async ( {
 
 
 
+test( 'explains Gutenberg and shortcode placement and opens Styles settings', async ( {
+	page,
+} ) => {
+	await page.addInitScript( () => {
+		Object.defineProperty( navigator, 'clipboard', {
+			configurable: true,
+			value: {
+				writeText: async ( value: string ) => {
+					(
+						window as Window & {
+							__otpCopiedShortcode?: string;
+						}
+					).__otpCopiedShortcode = value;
+				},
+			},
+		} );
+	} );
+	await signIn( page );
+	await page.goto(
+		new URL( '/wp-admin/admin.php?page=melipayamak-otp&guide=1', baseUrl ).href
+	);
+
+	const dialog = page.getByRole( 'dialog' );
+	await expect( dialog ).toBeVisible();
+	await dialog.getByRole( 'button', { name: 'Continue' } ).click();
+	await expect(
+		dialog.getByRole( 'heading', {
+			name: 'Add the form with the WordPress block editor',
+		} )
+	).toBeVisible();
+	await expect( dialog.getByText( 'melipayamak-otp/authentication' ) ).toBeVisible();
+	await expect(
+		dialog.locator( '.otp-usage-guide__block-illustration' )
+	).toBeVisible();
+
+	await dialog.getByRole( 'button', { name: 'Continue' } ).click();
+	await expect(
+		dialog.getByRole( 'heading', { name: 'Add the form with a shortcode' } )
+	).toBeVisible();
+	await expect(
+		dialog.locator( '.otp-usage-guide__shortcode-control code' )
+	).toHaveText( '[melipayamak_otp_auth]' );
+	await dialog.getByRole( 'button', { name: 'Copy shortcode' } ).click();
+	await expect(
+		dialog.getByRole( 'status' )
+	).toHaveText( 'Shortcode copied.' );
+	expect(
+		await page.evaluate(
+			() =>
+				(
+					window as Window & {
+						__otpCopiedShortcode?: string;
+					}
+				).__otpCopiedShortcode
+		)
+	).toBe( '[melipayamak_otp_auth]' );
+
+	await dialog.getByRole( 'button', { name: 'Open Styles settings' } ).click();
+	await expect( dialog ).toBeHidden();
+	await expect( page ).toHaveURL( /#styles$/ );
+	await expect( page.getByRole( 'heading', { name: 'Styles', exact: true } ) ).toBeVisible();
+} );
+
 test( 'keeps the Basic preview within a narrow viewport', async ( { page } ) => {
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await signIn( page );
