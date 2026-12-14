@@ -22,10 +22,10 @@ export function UsageGuide( {
 	return (
 		<Guide
 			className="otp-usage-guide"
-			contentLabel={ __( 'MeliPayamak OTP usage guide', 'melipayamak-otp' ) }
-			finishButtonText={ __( 'Finish', 'melipayamak-otp' ) }
-			nextButtonText={ __( 'Next', 'melipayamak-otp' ) }
-			previousButtonText={ __( 'Previous', 'melipayamak-otp' ) }
+			contentLabel={ __( 'Setup guide', 'melipayamak-otp' ) }
+			finishButtonText={ __( 'Finish guide', 'melipayamak-otp' ) }
+			nextButtonText={ __( 'Continue', 'melipayamak-otp' ) }
+			previousButtonText={ __( 'Back', 'melipayamak-otp' ) }
 			onFinish={ onFinish }
 			pages={ [
 				{
@@ -36,7 +36,7 @@ export function UsageGuide( {
 							</h1>
 							<p>
 								{ __(
-									'Your login and registration form is ready to be added to your website. This short guide shows how it works and how to display it on a page.',
+									'Login/Register',
 									'melipayamak-otp'
 								) }
 							</p>
