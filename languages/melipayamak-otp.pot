@@ -2418,3 +2418,84 @@ msgstr ""
 #: src/admin/components/UsageGuide.tsx
 msgid "Your login and registration form is ready to be added to your website."
 msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Sign in"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Create account"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "One form handles sign-in and registration."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Enter your mobile number to continue."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Mobile number"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Additional registration details"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Example details"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Use a password or continue with a code."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Send verification code"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Enter the verification code sent to your phone."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Verification code"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Code sent to"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Change number"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Verify and continue"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Registration is disabled."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "This is a preview of the Basic template."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Preview only — no code is sent."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "The preview shows phone entry followed by a verification-code step."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "The preview shows phone and password sign-in."
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx
+msgid "Login and registration are shown in separate tabs."
+msgstr ""
+
