@@ -133,7 +133,7 @@ final class AssetsTest extends TestCase {
 	public function test_experimental_flags_are_read_independently_from_plugin_root_env(): void {
 		file_put_contents(
 			$this->plugin_directory . '.env',
-			"MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD=1\\nMELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=0\\n"
+			"MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD=1\nMELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=0\n"
 		);
 		$assets = new Assets( $this->plugin_directory, 'https://example.test/plugin/' );
 		$assets->enqueue( 'toplevel_page_melipayamak-otp' );
