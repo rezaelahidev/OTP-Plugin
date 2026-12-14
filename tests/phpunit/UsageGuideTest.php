@@ -19,10 +19,8 @@ final class UsageGuideTest extends TestCase {
 	}
 
 	public function test_fresh_activation_schedules_the_guide_for_the_activating_user(): void {
-		$user_id = self::factory()->user->create(
-			array(
-				'role' => 'administrator',
-			)
+		$user_id = wp_insert_user(
+			array( 'user_login' => 'guide-admin-' . wp_generate_password( 8, false ), 'user_pass' => wp_generate_password( 16 ), 'role' => 'administrator' )
 		);
 		wp_set_current_user( $user_id );
 
@@ -36,10 +34,8 @@ final class UsageGuideTest extends TestCase {
 	}
 
 	public function test_existing_installation_does_not_schedule_the_guide(): void {
-		$user_id = self::factory()->user->create(
-			array(
-				'role' => 'administrator',
-			)
+		$user_id = wp_insert_user(
+			array( 'user_login' => 'guide-admin-' . wp_generate_password( 8, false ), 'user_pass' => wp_generate_password( 16 ), 'role' => 'administrator' )
 		);
 		wp_set_current_user( $user_id );
 		update_option(
