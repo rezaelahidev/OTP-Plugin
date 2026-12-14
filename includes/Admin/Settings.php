@@ -487,7 +487,7 @@ final class Settings {
 
 		$otp = $this->validate_group(
 			$settings['otp'],
-			array( 'length', 'expiry_seconds', 'resend_delay_seconds', 'sender_mode', 'sender_line', 'smart_backup_lines' ),
+			array( 'length', 'expiry_seconds', 'resend_delay_seconds', 'sender_mode', 'sender_line', 'custom_message', 'smart_backup_lines' ),
 			'otp'
 		);
 

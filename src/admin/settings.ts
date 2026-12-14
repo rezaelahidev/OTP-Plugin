@@ -368,6 +368,10 @@ export function resetSettingsTab(
 
 	switch ( tabId ) {
 		case 'general':
+			next.otp.sender_mode = defaults.otp.sender_mode;
+			next.otp.sender_line = defaults.otp.sender_line;
+			next.otp.custom_message = defaults.otp.custom_message;
+			next.otp.smart_backup_lines = [ ...defaults.otp.smart_backup_lines ];
 			next.credentials = {
 				auth_model: defaults.credentials.auth_model,
 				legacy_webservice: {
@@ -396,7 +400,9 @@ export function resetSettingsTab(
 			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
 		case 'otp-settings':
-			next.otp = cloneSettings( defaults ).otp;
+			next.otp.length = defaults.otp.length;
+			next.otp.expiry_seconds = defaults.otp.expiry_seconds;
+			next.otp.resend_delay_seconds = defaults.otp.resend_delay_seconds;
 			next.login_register.fallback_bale_enabled =
 				defaults.login_register.fallback_bale_enabled;
 			next.login_register.fallback_voice_enabled =

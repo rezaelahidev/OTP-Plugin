@@ -539,21 +539,6 @@ export function SectionPanels( {
 		),
 		general: (
 			<>
-				<SenderControls
-					errorFor={ ( name ) => getFieldError( fieldErrors, name ) }
-					idPrefix="general"
-					senderLine={ settings.otp.sender_line }
-					customMessage={ settings.otp.custom_message }
-					senderMode={ settings.otp.sender_mode }
-					smartBackupLines={ settings.otp.smart_backup_lines }
-					patternBodyId={ settings.provider.pattern_body_id }
-					experimentalPatternVariables={ experimentalPatternVariables }
-					onCustomMessageChange={ ( customMessage ) => updateOtp( { custom_message: customMessage } ) }
-					onPatternBodyIdChange={ ( patternBodyId ) => updateProvider( { pattern_body_id: patternBodyId } ) }
-					onLineChange={ ( senderLine ) => updateOtp( { sender_line: senderLine } ) }
-					onModeChange={ setSenderMode }
-					onSmartLineChange={ ( index, value ) => { const lines = [ ...settings.otp.smart_backup_lines ] as [ string, string, string ]; lines[ index ] = value; updateOtp( { smart_backup_lines: lines } ); } }
-				/>
 				<SettingsCard
 					title={ __(
 						'MeliPayamak Authentication',
@@ -823,6 +808,21 @@ export function SectionPanels( {
 						</div>
 					) }
 				</SettingsCard>
+				<SenderControls
+					errorFor={ ( name ) => getFieldError( fieldErrors, name ) }
+					idPrefix="general"
+					senderLine={ settings.otp.sender_line }
+					customMessage={ settings.otp.custom_message }
+					senderMode={ settings.otp.sender_mode }
+					smartBackupLines={ settings.otp.smart_backup_lines }
+					patternBodyId={ settings.provider.pattern_body_id }
+					experimentalPatternVariables={ experimentalPatternVariables }
+					onCustomMessageChange={ ( customMessage ) => updateOtp( { custom_message: customMessage } ) }
+					onPatternBodyIdChange={ ( patternBodyId ) => updateProvider( { pattern_body_id: patternBodyId } ) }
+					onLineChange={ ( senderLine ) => updateOtp( { sender_line: senderLine } ) }
+					onModeChange={ setSenderMode }
+					onSmartLineChange={ ( index, value ) => { const lines = [ ...settings.otp.smart_backup_lines ] as [ string, string, string ]; lines[ index ] = value; updateOtp( { smart_backup_lines: lines } ); } }
+				/>
 				{ experimentalProviderCard && <SettingsCard
 					title={ __( 'OTP delivery provider', 'melipayamak-otp' ) }
 					wide
@@ -839,38 +839,17 @@ export function SectionPanels( {
 						</div>
 					) }
 
-					{ settings.otp.sender_mode === 'service' && (
-						<NumberControl
-							id="provider-pattern-body-id"
-							label={ __(
-								'Approved pattern body ID',
-								'melipayamak-otp'
-							) }
-							min={ 1 }
-							max={ 2147483647 }
-							value={ settings.provider.pattern_body_id }
-							error={ getFieldError(
-								fieldErrors,
-								'provider.pattern_body_id'
-							) }
-							onChange={ ( patternBodyId ) =>
-								updateProvider( {
-									pattern_body_id: patternBodyId,
-								} )
-							}
-						/>
-					) }
 					{ settings.otp.sender_mode === 'specific' && (
 						<div className="otp-app__notice">
 							<ProviderDescriptionList
 								description={ __(
-									'The direct OTP operation requires the Legacy WebService profile and a sender line. Set Sender mode to Specific line in OTP settings and enter the sender line there.',
+									'Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending.',
 									'melipayamak-otp'
 								) }
 							/>
 						</div>
 					) }
-					{ settings.otp.sender_mode === 'service' && (
+					{ experimentalPatternVariables && settings.otp.sender_mode === 'service' && (
 						<>
 							<ProviderDescriptionList
 								description={ __(
@@ -2461,7 +2440,8 @@ function CustomMessageControl( { value, error, onChange }: { value: string; erro
 		const end = element.selectionEnd;
 		const next = `${ value.slice( 0, start ) }{{otp}}${ value.slice( end ) }`;
 		onChange( next );
-		window.requestAnimationFrame( () => { element.focus(); const position = start + 7; element.setSelectionRange( position, position ); } );
+		element.focus();
+		element.setSelectionRange( start + 7, start + 7 );
 	}
 	return (
 		<div className="otp-app__field">

@@ -103,6 +103,8 @@ final class Assets {
 					'pageOptions'            => $this->get_page_options(),
 					'experimentalProviderCard' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' ),
 					'experimentalPatternVariables' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' ),
+					'experimentalProviderCard' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' ),
+					'experimentalPatternVariables' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' ),
 				),
 			)
 		);
@@ -142,6 +144,37 @@ final class Assets {
 			'melipayamak-otp',
 			$this->plugin_directory . 'languages'
 		);
+	}
+
+	/**
+	 * Reads an explicit experimental flag from the PHP environment or WordPress root .env file.
+	 *
+	 * @param string $name Environment variable name.
+	 * @return bool
+	 */
+	private function experimental_flag( string $name ): bool {
+		$value = getenv( $name );
+		if ( false !== $value ) {
+			return '1' === trim( (string) $value );
+		}
+		$env_file = trailingslashit( ABSPATH ) . '.env';
+		if ( ! is_readable( $env_file ) ) {
+			return false;
+		}
+		$lines = file( $env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES );
+		if ( ! is_array( $lines ) ) {
+			return false;
+		}
+		foreach ( $lines as $line ) {
+			$parts = explode( '=', $line, 2 );
+			if ( 2 !== count( $parts ) || $name !== trim( $parts[0] ) ) {
+				continue;
+			}
+			$flag = trim( $parts[1] );
+			$flag = trim( $flag, "\\\"'" );
+			return '1' === $flag;
+		}
+		return false;
 	}
 
 	/**
