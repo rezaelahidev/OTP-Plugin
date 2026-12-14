@@ -146,8 +146,17 @@ function AuthenticationDemo( {
 				{ showsOtp
 					? __( 'The preview shows phone entry followed by a verification-code step.', 'melipayamak-otp' )
 					: __( 'The preview shows phone and password sign-in.', 'melipayamak-otp' ) }
+				{ verificationMode === 'both'
+					? ` ${ __( 'An optional password can also be used for sign-in.', 'melipayamak-otp' ) }`
+					: '' }
 				{ registrationEnabled && separateForms
 					? ` ${ __( 'Login and registration are shown in separate tabs.', 'melipayamak-otp' ) }`
+					: '' }
+				{ registrationEnabled && ! separateForms
+					? ` ${ __( 'One form handles sign-in and registration.', 'melipayamak-otp' ) }`
+					: '' }
+				{ ! registrationEnabled
+					? ` ${ __( 'Registration is disabled.', 'melipayamak-otp' ) }`
 					: '' }
 			</p>
 		</div>
