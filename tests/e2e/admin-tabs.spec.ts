@@ -813,7 +813,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			)
 		);
 	expect( new Set( controlHeights ) ).toEqual( new Set( [ 38 ] ) );
-	await filtersDialog.locator( '.components-modal__header' ).click();	await expect( fromCalendar ).toHaveCount( 0 );
+	await filtersDialog.locator( '.components-modal__header' ).click();
+	await expect( fromCalendar ).toHaveCount( 0 );
 	await fromDateTrigger.click();
 	await expect( fromCalendar ).toBeVisible();
 	await yearSelect.click();
