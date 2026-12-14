@@ -1,62 +1,64 @@
-# M18.1 — First-Run Setup Wizard Foundation
+# M18.1 — First-use Usage Guide Foundation
 
 ## Status
 Implementation specification for issue #87.
 
 ## Goal
-Offer a resumable, administrator-only guided setup to a genuinely fresh OTP-Plugin installation. This issue establishes lifecycle, state persistence, step navigation, and shared UI contracts. Provider, authentication, and appearance configuration are implemented by M18.2–M18.4.
+Introduce a short, informational first-use guide that explains how OTP-Plugin's login/registration experience works and how to place it on the frontend. This is not a setup wizard and must never configure the plugin.
 
 ## User journey
-1. Plugin activation initializes onboarding state only when the plugin settings option does not yet exist.
-2. An administrator sees a non-blocking WordPress admin notice linking to the plugin's setup guide. The link opens the wizard through an explicit setup query flag; routine visits to settings are never blocked. A persistent Setup guide action also allows deliberate restart/revisit.
-3. The wizard presents the shared step sequence: Welcome → SMS Provider → Authentication → Appearance → Review & Finish.
-4. Back/Continue navigation persists the current step and completed-step markers through an authenticated REST endpoint.
-5. Save and exit closes the current view but leaves onboarding in_progress, so the administrator resumes at the same step on the next visit.
-6. Skip changes status to skipped, suppressing automatic re-entry. The persistent Setup guide action deliberately restarts onboarding from Welcome.
-7. Finish changes status to completed and suppresses automatic re-entry. In M18.1 this completes only the guide foundation, not the plugin's actual provider/authentication/appearance configuration; later M18 issues replace the placeholders. The Setup guide action can deliberately restart it.
+1. An administrator activates OTP-Plugin on a genuinely fresh installation.
+2. The activation callback records a one-time redirect marker for the activating administrator only. It does not initialize or change business settings.
+3. On the next admin request, the guide lifecycle redirects that administrator to `admin.php?page=melipayamak-otp&guide=1`.
+4. The plugin settings page consumes the one-time query flag and opens the native WordPress `Guide` component automatically.
+5. The guide uses the `Guide` component's `pages` API so its pages follow the same native welcome-guide interaction used by the WordPress Site Editor.
+6. The administrator can finish/dismiss the guide and reopen it later through the persistent **Usage guide** action in plugin settings.
 
-## State contract
-Persist onboarding separately from melipayamak_otp_settings in the non-autoloaded option melipayamak_otp_setup_wizard.
+## Scope boundaries
+- M18.1 owns activation detection, the one-time redirect, guide mounting, and a minimal welcome page.
+- M18.2 adds the short welcome copy and animated demonstration aligned with the Basic authentication template.
+- M18.3 adds the frontend placement instructions for the Gutenberg block and shortcode.
+- M18.4 completes navigation, dismissal, and revisit behavior.
+- M18.5 verifies the complete guide lifecycle, accessibility, localization, and documentation.
+- The guide does not collect credentials, configure providers/sender modes, change authentication policy, modify appearance, validate setup, or persist setup progress/completion.
 
-| Field | Contract |
-|---|---|
-| status | in_progress, skipped, or completed |
-| current_step | welcome, provider, authentication, appearance, or review |
-| completed_steps | Unique supported step IDs only |
-| updated_at | Unix timestamp |
+## Activation and compatibility
+- Register the guide activation callback before `Settings::activate()` so it can distinguish a fresh install by checking whether `melipayamak_otp_settings` already exists.
+- Store the pending redirect marker in user meta for the activating administrator; do not use a site-wide transient that could redirect a different administrator.
+- On `admin_init`, redirect only when the current user owns the pending marker, can manage plugin settings, and is in a normal admin request (not AJAX or cron).
+- Use a fixed local admin destination and `wp_safe_redirect()`; never accept a redirect URL from request input.
+- Consume the marker before redirecting so it cannot loop.
+- Existing installations, upgrades while active, and reactivation with existing settings must not be forced into the guide.
+- The `guide=1` query flag is consumed by the React settings page and removed from browser history after opening.
 
-The public state contains no credentials, provider secrets, or business settings. State reads normalize invalid persisted values. State writes accept only the documented fields and enumerated values.
+## Native WordPress component
+- Use `Guide` from `@wordpress/components`, with its `pages`, `contentLabel`, `onFinish`, and native navigation controls.
+- Do not implement a custom Modal, wizard stepper, progress bar, bespoke focus manager, or parallel keyboard navigation.
+- Keep the guide content localized and apply the user's RTL/LTR direction to page content.
+- Preserve the native component's accessibility, focus handling, keyboard behavior, and dismissal model.
 
-## Lifecycle and compatibility
-- Register the onboarding activation callback before the existing settings activation callback. This lets activation distinguish a fresh install (settings option absent) from an existing install (settings option present).
-- Existing installations are marked skipped when they activate/re-activate after this feature is installed; existing settings remain untouched.
-- An installation updated while already active has no onboarding option and safely defaults to skipped; it is not misclassified as a fresh install.
-- Activation never overwrites an existing onboarding state.
-- The wizard never resets or writes the business settings option in this foundation issue.
+## Design system
+- Follow `rezaelahidev/melipayamak-ui-kit` as the shared visual source of truth; do not edit the UI Kit repository.
+- Read `AI-HANDOFF.md`, `styles/tokens.css`, `styles/components.css`, and `tokens/tokens.json` before adding custom styles.
+- Prefer native WordPress Guide styling. Keep any plugin-specific content styles minimal, token-based, and namespaced to `.otp-usage-guide`.
+- Preserve the existing OTP-Plugin admin shell, Persian localization, RTL/LTR support, and responsive behavior.
 
-## Security
-- REST route: /wp-json/melipayamak-otp/v1/setup-wizard.
-- Both read and write operations require manage_options and a valid WordPress REST cookie nonce.
-- Validate status, step IDs, and completed-step values against allowlists.
-- Use same-origin requests with the REST nonce; do not put state in query parameters or browser storage.
-- The wizard contract intentionally excludes credential fields. Later steps must keep credentials in the existing protected settings/credential save flow.
-
-## Presentation and design system
-- Shared design source: rezaelahidev/melipayamak-ui-kit.
-- Follow AI-HANDOFF.md, styles/tokens.css, styles/components.css, and tokens/tokens.json.
-- Reuse the existing OTP admin shell and its tokenized brand palette, spacing, typography, focus treatment, and responsive patterns. The wizard card uses the shared MeliPayamak white-card treatment, restrained radius/shadow, green primary action, and neutral canvas.
-- Keep styles namespaced to wizard-specific classes and enqueue them only with the OTP admin assets. WordPress Modal renders through a portal outside the admin app root, so selectors must not depend on an #otp-plugin-admin-app ancestor. Do not edit the UI Kit or leak styles into unrelated WordPress screens.
-- Preserve Persian translations, locale-aware RTL/LTR direction, keyboard focus management, semantic step navigation, and reduced-motion behavior.
-- Do not copy UI Kit font files; continue using the plugin's existing font assets and license constraints.
+## Security and non-destructive behavior
+- Activation markers are user-scoped and consumed once.
+- Require the administrator capability for the redirect and the plugin settings page.
+- The guide does not use a REST endpoint or browser storage for setup state.
+- Opening, navigating, finishing, or reopening the guide must not write `melipayamak_otp_settings`, credentials, provider configuration, or authentication settings.
 
 ## Verification matrix
 | Area | Required coverage |
 |---|---|
-| Lifecycle | Fresh activation starts; existing settings remain unchanged; reactivation does not overwrite state |
-| Persistence | Current step and completed steps survive reload; save-and-exit resumes |
-| Status | Skip suppresses automatic entry; complete suppresses automatic entry; deliberate restart works |
-| Security | Unauthorized and invalid-nonce requests are rejected; unsupported values are rejected |
-| UI | Step order, boundaries, progress, keyboard navigation, focus, RTL/LTR, responsive layout, and reduced motion |
-| Regression | Existing admin settings and settings persistence remain unchanged |
+| Activation | Fresh activation records a marker for the activating administrator |
+| Existing installs | Existing settings prevent the activation marker |
+| Redirect | Only the matching administrator is redirected; marker is consumed once |
+| UI | `Guide` renders only for the explicit activation flag or manual open |
+| Native behavior | Finish/dismiss uses the WordPress Guide callback and built-in controls |
+| Safety | No business settings or credentials are changed |
+| Localization | New strings use the plugin text domain and Persian catalogs |
+| Regression | Existing admin settings and frontend authentication behavior remain unchanged |
 
-Automated tests must not send live SMS. Run all repository CI gates defined in .github/workflows/ci.yml; report exact results and do not claim unexecuted local checks passed.
+Automated tests must not send live SMS. Run every repository CI gate in `.github/workflows/ci.yml`; report exact results and do not claim unrun checks passed.
