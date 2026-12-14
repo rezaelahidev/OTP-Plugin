@@ -7,10 +7,10 @@
 
 declare( strict_types=1 );
 
-namespace Melipayamak\\Otp\\Tests;
+namespace Melipayamak\Otp\Tests;
 
-use Melipayamak\\Otp\\Admin\\UsageGuide;
-use PHPUnit\\Framework\\TestCase;
+use Melipayamak\Otp\Admin\UsageGuide;
+use PHPUnit\Framework\TestCase;
 
 final class UsageGuideTest extends TestCase {
 	protected function setUp(): void {
