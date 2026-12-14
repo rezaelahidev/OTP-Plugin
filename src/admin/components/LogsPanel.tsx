@@ -730,7 +730,7 @@ export function LogsPanel() {
 							disabled={ loading }
 						>
 							<LogsTablerIcon name="check" />
-						<span>{ __( 'Apply filters', 'melipayamak-otp' ) }</span>
+							<span>{ __( 'Apply filters', 'melipayamak-otp' ) }</span>
 						</Button>
 						<Button
 							variant="tertiary"
@@ -742,11 +742,10 @@ export function LogsPanel() {
 							disabled={ loading }
 						>
 							<LogsTablerIcon name="refresh" />
-						<span>{ __( 'Reset', 'melipayamak-otp' ) }</span>
+							<span>{ __( 'Reset', 'melipayamak-otp' ) }</span>
 						</Button>
 					</div>
-			</div>
-
+					</div>
 				</Modal>
 			) }
 
