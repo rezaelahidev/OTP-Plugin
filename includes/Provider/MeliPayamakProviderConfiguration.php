@@ -34,7 +34,8 @@ final class MeliPayamakProviderConfiguration {
 		private int $body_id,
 		private array $variables,
 		private array $custom_fields,
-		private array $smart_senders = array()
+		private array $smart_senders = array(),
+		private string $custom_message = ''
 	) {}
 
 	/**
@@ -75,11 +76,16 @@ final class MeliPayamakProviderConfiguration {
 		$sender_mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] )
 			? $otp['sender_mode']
 			: 'unconfigured';
-		$mode = 'specific' === $sender_mode
-			? 'direct_otp'
-			: ( 'service' === $sender_mode ? 'pattern' : ( 'smart' === $sender_mode ? 'smart' : 'unconfigured' ) );
+		$mode_map = array(
+			'default'  => 'direct_otp',
+			'specific' => 'custom_sms',
+			'service'  => 'pattern',
+			'smart'    => 'smart',
+			'voice'    => 'voice',
+		);
+		$mode = isset( $mode_map[ $sender_mode ] ) ? $mode_map[ $sender_mode ] : 'unconfigured';
 
-		if ( ! in_array( $sender_mode, array( 'specific', 'service', 'smart' ), true ) ) {
+		if ( ! in_array( $sender_mode, array( 'default', 'specific', 'service', 'smart', 'voice' ), true ) ) {
 			return null;
 		}
 
@@ -100,6 +106,18 @@ final class MeliPayamakProviderConfiguration {
 			strlen( $password ) > 4096
 		) {
 			return null;
+		}
+
+		if ( 'voice' === $mode ) {
+			return new self(
+				$mode,
+				$username,
+				$password,
+				'',
+				0,
+				array(),
+				array()
+			);
 		}
 
 		if ( 'smart' === $mode ) {
@@ -151,6 +169,22 @@ final class MeliPayamakProviderConfiguration {
 				array(),
 				array()
 			);
+		}
+
+		if ( 'custom_sms' === $mode ) {
+			$message = isset( $otp['custom_message'] ) && is_string( $otp['custom_message'] )
+				? $otp['custom_message']
+				: '';
+			if (
+				'' === trim( $message ) ||
+				strlen( $message ) > 4000 ||
+				false === strpos( $message, '{{otp}}' ) ||
+				'' === $sender ||
+				strlen( $sender ) > 32
+			) {
+				return null;
+			}
+			return new self( $mode, $username, $password, $sender, 0, array(), array(), array(), $message );
 		}
 
 		$body_id = isset( $provider['pattern_body_id'] ) && is_int( $provider['pattern_body_id'] )
@@ -297,5 +331,10 @@ final class MeliPayamakProviderConfiguration {
 	 */
 	public function variables(): array {
 		return $this->variables;
+	}
+
+	/** Returns the administrator-defined SMS body with its OTP token. */
+	public function custom_message(): string {
+		return $this->custom_message;
 	}
 }

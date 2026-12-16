@@ -42,6 +42,30 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	}
 
 	/**
+	 * Send the complete administrator-defined message through REST Send SMS.
+	 *
+	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
+	 * @param string $destination National-format recipient.
+	 * @param string $text Message after OTP substitution.
+	 * @return MeliPayamakTransportResult|WP_Error
+	 */
+	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
+		return $this->request(
+			'SendSMS',
+			array(
+				'username' => $configuration->username(),
+				'password' => $configuration->password(),
+				'from'     => $configuration->sender(),
+				'to'       => $destination,
+				'text'     => $text,
+				'isFlash'  => false,
+			),
+			false,
+			true
+		);
+	}
+
+	/**
 	 * Send generated OTP content through the provider's SmartSMS REST operation.
 	 *
 	 * The official MeliPayamak PHP REST client uses POST form fields at
@@ -165,13 +189,20 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * Execute and normalize one provider operation without exposing provider details.
 	 *
 	 * @param string $operation Fixed provider operation name.
-	 * @param array  $body JSON request parameters.
+	 * @param array  $body Provider request parameters.
+	 * @param bool   $form_encoded Send form-encoded parameters instead of JSON.
 	 * @param bool   $require_long_receipt Whether this operation requires a 16-digit receipt.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
-	private function request( string $operation, array $body, bool $require_long_receipt ) {
-		$json_body = wp_json_encode( $body );
-		if ( ! is_string( $json_body ) ) {
+	private function request( string $operation, array $body, bool $require_long_receipt, bool $form_encoded = false ) {
+		if ( $form_encoded ) {
+			$request_body = http_build_query( $body, '', '&', PHP_QUERY_RFC3986 );
+			$content_type = 'application/x-www-form-urlencoded; charset=utf-8';
+		} else {
+			$request_body = wp_json_encode( $body );
+			$content_type = 'application/json; charset=utf-8';
+		}
+		if ( ! is_string( $request_body ) ) {
 			return $this->delivery_error( 'request_encoding_failed' );
 		}
 
@@ -186,9 +217,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 				'limit_response_size' => 16384,
 				'headers'             => array(
 					'Accept'       => 'application/json',
-					'Content-Type' => 'application/json; charset=utf-8',
+					'Content-Type' => $content_type,
 				),
-				'body'                => $json_body,
+				'body'                => $request_body,
 			)
 		);
 
@@ -250,8 +281,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	/**
 	 * Checks whether a short numeric value is a documented error for this operation.
 	 *
-	 * Direct OTP documents explicit numeric error values; pattern receipts are
-	 * separately required to be longer than 15 digits.
+	 * Direct OTP and SendSMS document explicit numeric error values; pattern
+	 * receipts are separately required to be longer than 15 digits.
 	 *
 	 * @param string $operation Provider operation.
 	 * @param string $code Provider response value.
@@ -259,7 +290,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 */
 	private function is_known_provider_error( string $operation, string $code ): bool {
 		$common = array( '0', '2', '7', '10', '11', '12', '18', '19', '-108', '-109', '-110', '-111', '-112' );
-		$method = 'SendOTP' === $operation
+		$method = in_array( $operation, array( 'SendOTP', 'SendSMS' ), true )
 			? array( '3', '4', '5', '6', '9', '14', '15', '16', '17', '-100' )
 			: ( 'BaseServiceNumber' === $operation ? array( '-10', '-6', '-5', '-4', '-3', '-2', '-1', '6' ) : array() );
 
@@ -314,7 +345,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 		);
 
 		$code_map = $common;
-		if ( 'SendOTP' === $operation ) {
+		if ( in_array( $operation, array( 'SendOTP', 'SendSMS' ), true ) ) {
 			$code_map = array_merge( $code_map, $direct );
 		} elseif ( 'BaseServiceNumber' === $operation ) {
 			$code_map = array_merge( $code_map, $pattern );
