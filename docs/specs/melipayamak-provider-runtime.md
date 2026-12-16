@@ -4,6 +4,73 @@
 
 This specification defines the production OTP provider adapter, its settings contract, and its integration with the existing authentication application service. The provider is an infrastructure adapter; authentication policy and OTP challenge lifecycle remain owned by the authentication service.
 
+## M16.8 final five-mode contract (authoritative)
+
+This section is the current production contract and supersedes any earlier mode mapping or transport summary elsewhere in this document. The operation-specific details below remain useful where they agree with this section.
+
+| Canonical `otp.sender_mode` | Internal gateway mode | Provider operation | Required configuration |
+|---|---|---|---|
+| `unconfigured` | No gateway | None | None |
+| `default` | `direct_otp` | REST `SendOTP` | Legacy WebService credentials and `otp.sender_line` |
+| `specific` | `custom_sms` | REST `SendSMS` | Legacy WebService credentials, `otp.sender_line`, and `otp.custom_message` containing `{{otp}}` |
+| `service` | `pattern` | REST `BaseServiceNumber` | Legacy WebService credentials, positive `provider.pattern_body_id`, ordered `provider.pattern_variables` containing an OTP part |
+| `smart` | `smart` | SmartSMS REST `/api/Smartsms/Send` | Legacy WebService credentials and exactly three ordered `otp.smart_backup_lines` values; primary required |
+| `voice` | `voice` | Voice SOAP `SendVoiceOtp` | Legacy WebService credentials; no sender line |
+
+All configured modes require `credentials.auth_model=legacy_webservice`. The Console REST/Auth Token profile is not interchangeable. Provider selection and credentials are read only from the private server-side settings option.
+
+### Default — REST SendOTP
+
+- Fixed endpoint: `https://rest.payamak-panel.com/api/SendSMS/SendOTP`.
+- JSON POST containing `username`, `password`, `from`, `to`, and generated `code`.
+- Requires the canonical sender line; provider message text is fixed.
+
+### Specific — REST SendSMS
+
+- Fixed endpoint: `https://rest.payamak-panel.com/api/SendSMS/SendSMS`.
+- Form-encoded POST containing `username`, `password`, `from`, `to`, complete `text`, and `isFlash=false`.
+- `otp.custom_message` must contain at least one `{{otp}}`. The gateway replaces every occurrence immediately before dispatch.
+- This is not the pattern operation: it does not use `bodyId` or pattern variables. The browser/test endpoint cannot supply arbitrary message text; it uses the saved message.
+
+### Service — REST BaseServiceNumber
+
+- Fixed endpoint: `https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber`.
+- JSON POST with `username`, `password`, `to`, integer `bodyId`, and ordered `text` arguments.
+- Pattern argument groups retain their order; parts within a group are joined with a single space; groups are joined with semicolons. At least one OTP part is required.
+- The approved variable allowlist is `otp`, `text`, `user_login`, `user_display_name`, `user_first_name`, `user_last_name`, `user_nickname`, `user_role`, `user_custom_field`, `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `site_name`, and `site_description`.
+- User and site values are resolved server-side. No arbitrary user-meta key or browser-supplied profile data is accepted. Missing user-context values use the documented `-` fallback. No sender line is required.
+
+### Smart — SmartSMS REST
+
+- Fixed endpoint: `https://rest.payamak-panel.com/api/Smartsms/Send`.
+- Form-encoded POST fields: `username`, `password`, `to`, `text`, `from`, `fromSupportOne`, and `fromSupportTwo`.
+- The three configured sender values are passed in this exact order. The primary is required; fallback values may be blank in plugin settings, but provider acceptance of blank fallbacks is not confirmed by the reviewed SDK contract.
+- The adapter requires the shared REST `RetStatus`/`Value` response envelope. This is a compatibility assumption because the SDK does not document a Smart-specific decoder; do not describe it as a separately verified Smart response contract.
+
+### Voice — SOAP SendVoiceOtp
+
+- Fixed HTTPS SOAP endpoint: `https://api.payamak-panel.com/post/Voice.asmx`.
+- The SDK confirms the four request fields: username, password, recipient, and generated code. No sender line is passed.
+- TLS verification, bounded timeout/response size, XML escaping, and redirects disabled are required.
+- The SDK confirms the method and result element, but the live WSDL/result catalogue was not independently verified. Unknown results and SOAP faults remain indeterminate; do not expand error mapping without authoritative evidence.
+
+### Shared transport and authentication rules
+
+- `MeliPayamakOtpTransport` exposes separate REST operations for default, specific, service, and smart. Voice is injected through the separate `MeliPayamakVoiceOtpTransport` SOAP contract.
+- REST calls use fixed HTTPS URLs, verified TLS, redirects disabled, a 15-second timeout, and a 16 KiB response limit. Default and Service use JSON; Specific and Smart use form encoding.
+- REST acceptance requires a JSON object with `RetStatus=1` and a numeric `Value`. Service additionally requires its documented long record ID. A provider receipt means accepted by the provider, not delivered to the handset.
+- Network failures, non-200 responses, malformed responses, and unknown outcomes are not automatically retried. Rejected or indeterminate delivery invalidates the newly created challenge and returns a generic public error.
+- The administrator test route is capability- and nonce-protected, accepts only a recipient, generates the test code server-side, uses the currently selected configured mode, and applies a 60-second per-administrator cooldown. It is an explicit live operation and is never called by automated tests.
+- Login, registration, and resend use the same gateway. AuthenticationService owns OTP/challenge policy; provider transports do not.
+
+### Schema and experimental flags
+
+The current settings schema is version 3. Version-1 `provider.delivery_method=direct_otp` migrates to `default`, and `pattern` migrates to `service`; the old `login_register.line_number` is used only if `otp.sender_line` is empty. Version-2 `otp.sender_mode=specific` migrates to `default` because it represented Direct OTP before custom REST SMS was introduced. The migration initializes `otp.custom_message` if missing. Unknown/newer versions remain untouched.
+
+The plugin-root `.env` flags `MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD` and `MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES` control admin presentation only. They are independent, default off, and only the exact value `1` enables each. Neither flag selects a sender mode or activates provider delivery. The Service `bodyId` field is not gated by the pattern-variable flag.
+
+No shared sender-line enumeration or selector is supported. M16.3 / #61 remains not planned. The `provider.pattern_variant` setting is retained for compatibility and ignored by runtime dispatch, which always uses REST `BaseServiceNumber`.
+
 ## Delivery boundary
 
 The authentication application service continues to depend only on `OtpDeliveryGateway`. The configured MeliPayamak gateway returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status; the unconfigured fallback may return `WP_Error`, which the application service normalizes to a rejection. The provider adapter lives under `Melipayamak\\Otp\\Provider` and is composed in `Plugin`; provider HTTP behavior does not belong in authentication controllers or domain services. An accepted result may carry a provider receipt ID; the application persists it in the existing challenge row's nullable `provider_receipt_id` column as internal metadata. Its retention follows the challenge row lifecycle.
