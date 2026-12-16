@@ -83,7 +83,7 @@ The default-branch code search and source inspection covered `login-line-number`
 | `login_register.line_number` | Version-1 migration and migration fixtures/tests; historical specifications | Retain for safe upgrade of existing settings; do not restore to active schema/UI |
 | `provider.delivery_method` | Version-1 migration and migration fixtures/tests; historical specifications | Retain migration read path; no active selector |
 | `general.send_voice_logic`, `general.smart_sms_logic` | Version-1 migration/test fixtures and historical documents | Retain only as old-option migration inputs; no active setting/runtime consumer |
-| `SmartSMSLogic`, `SendVoiceLogic` | Historical documentation, migration comments, and old generated gettext catalog entries | No active PHP/TS UI consumer found; keep historical context, remove stale catalog entries only through the normal extraction pipeline |
+| `SmartSMSLogic`, `SendVoiceLogic` | Historical documentation, migration comments, and obsolete PO/POT/MO message IDs | No active PHP/TS UI consumer found. The orphaned hash-specific Jed JSON for the old admin bundle was deleted; remaining gettext IDs are harmless historical catalog entries and are reconciled by the standard extraction pipeline |
 | `provider.pattern_variant` | Retained settings type/default/validation and compatibility tests; runtime does not read it | Retain for existing saved settings; no method-variant UI or runtime selection |
 | Provider-specific Composer dependencies | None found; runtime dependency is libphonenumber, with standard development/test tooling | No dependency removal justified |
 
