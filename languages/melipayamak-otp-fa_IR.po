@@ -2797,3 +2797,24 @@ msgstr "ویرایشگر آزمایشی متغیرهای الگو در پنل آ
 #: build/index.js:1
 msgid "Insert verification code"
 msgstr "درج جای‌نگهدار رمز یکبارمصرف در محل نشانگر"
+
+
+#: src/admin/components/UsageGuide.tsx:26
+#: build/index.js:1
+msgid "Finish guide"
+msgstr "پایان راهنما"
+
+#: src/admin/components/UsageGuide.tsx:27
+#: build/index.js:1
+msgid "Continue"
+msgstr "ادامه"
+
+#: src/admin/components/UsageGuide.tsx:28
+#: build/index.js:1
+msgid "Back"
+msgstr "بازگشت"
+
+#: src/admin/components/UsageGuide.tsx:39
+#: build/index.js:1
+msgid "Welcome to MeliPayamak OTP"
+msgstr "به ملی پیامک OTP خوش آمدید"
