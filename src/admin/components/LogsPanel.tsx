@@ -9,10 +9,13 @@ import { useEffect, useRef, useState } from '@wordpress/element';
  * Internal dependencies.
  */
 import { JalaliDatePicker } from './JalaliDatePicker';
+import { LogsTablerIcon } from './LogsTablerIcon';
+import { SelectControl } from './SettingsControls';
 import {
 	buildLogsUrl,
 	CATEGORY_LABELS,
 	COMPONENT_LABELS,
+	DEFAULT_LOG_PAGE_SIZE,
 	EMPTY_FILTERS,
 	EVENT_LABELS,
 	formatLogDate,
@@ -44,6 +47,7 @@ export function LogsPanel() {
 	} );
 	const [ appliedFilters, setAppliedFilters ] =
 		useState< LogFilters >( EMPTY_FILTERS );
+	const [ pageSize, setPageSize ] = useState( DEFAULT_LOG_PAGE_SIZE );
 	const [ records, setRecords ] = useState< LogRecord[] >( [] );
 	const [ hasMore, setHasMore ] = useState( false );
 	const [ nextCursor, setNextCursor ] = useState< number | null >( null );
@@ -58,6 +62,12 @@ export function LogsPanel() {
 		null
 	);
 	const [ clearDialogOpen, setClearDialogOpen ] = useState( false );
+	const [ filtersOpen, setFiltersOpen ] = useState( false );
+	const activeFilterCount =
+		Object.values( appliedFilters ).filter( Boolean ).length;
+	const canResetFilters =
+		activeFilterCount > 0 ||
+		Object.values( { ...filters, ...dateInputs } ).some( Boolean );
 	const requestSequence = useRef( 0 );
 
 	useEffect( () => {
@@ -85,7 +95,12 @@ export function LogsPanel() {
 			}
 			try {
 				const response = await fetch(
-					buildLogsUrl( bootstrap.logsUrl, appliedFilters, null ),
+					buildLogsUrl(
+						bootstrap.logsUrl,
+						appliedFilters,
+						null,
+						pageSize
+					),
 					{
 						method: 'GET',
 						cache: 'no-store',
@@ -128,13 +143,13 @@ export function LogsPanel() {
 		return () => {
 			active = false;
 		};
-	}, [ appliedFilters, bootstrap?.logsUrl, bootstrap?.nonce ] );
+	}, [ appliedFilters, bootstrap?.logsUrl, bootstrap?.nonce, pageSize ] );
 
 	function updateFilter( field: keyof LogFilters, value: string ) {
 		setFilters( ( current ) => ( { ...current, [ field ]: value } ) );
 	}
 
-	function applyFilters() {
+	function applyFilters(): boolean {
 		const nextFilters = {
 			...filters,
 			date_from: dateInputs.date_from,
@@ -147,7 +162,7 @@ export function LogsPanel() {
 					'melipayamak-otp'
 				)
 			);
-			return;
+			return false;
 		}
 
 		setFilterError( '' );
@@ -155,6 +170,7 @@ export function LogsPanel() {
 		setStaleNotice( '' );
 		setFilters( nextFilters );
 		setAppliedFilters( nextFilters );
+		return true;
 	}
 
 	function resetFilters() {
@@ -182,7 +198,12 @@ export function LogsPanel() {
 		setStaleNotice( '' );
 		try {
 			const response = await fetch(
-				buildLogsUrl( bootstrap.logsUrl, appliedFilters, nextCursor ),
+				buildLogsUrl(
+					bootstrap.logsUrl,
+					appliedFilters,
+					nextCursor,
+					pageSize
+				),
 				{
 					method: 'GET',
 					cache: 'no-store',
@@ -416,6 +437,7 @@ export function LogsPanel() {
 										<td className="otp-app__logs-row-action">
 											<Button
 												variant="tertiary"
+												className="button otp-app__field-action"
 												onClick={ () =>
 													setSelectedRecord( record )
 												}
@@ -442,6 +464,7 @@ export function LogsPanel() {
 						{ hasMore && (
 							<Button
 								variant="secondary"
+								className="button otp-app__field-action otp-app__logs-load-more"
 								isBusy={ loadingMore }
 								disabled={ loadingMore }
 								onClick={ () => void loadMore() }
@@ -462,26 +485,57 @@ export function LogsPanel() {
 	return (
 		<div className="otp-app__logs">
 			<div className="otp-app__logs-toolbar">
-				<div className="otp-app__logs-toolbar-copy">
-					<h3>
-						{ __( 'Operational log history', 'melipayamak-otp' ) }
-					</h3>
-					<p>
-						{ __(
-							'Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service.',
-							'melipayamak-otp'
+				<SelectControl
+					id="otp-logs-page-size"
+					disabled={ clearing }
+					label={ __( 'Rows per page', 'melipayamak-otp' ) }
+					value={ String( pageSize ) }
+					options={ [ DEFAULT_LOG_PAGE_SIZE, 50, 100 ].map(
+						( size ) => ( {
+							value: String( size ),
+							label: String( size ),
+						} )
+					) }
+					onChange={ ( value ) => setPageSize( Number( value ) ) }
+				/>
+				<div className="otp-app__logs-toolbar-actions">
+					<Button
+						variant="secondary"
+						className="button otp-app__field-action otp-app__logs-icon-button"
+						onClick={ () => setFiltersOpen( true ) }
+						aria-haspopup="dialog"
+						aria-expanded={ filtersOpen }
+					>
+						<LogsTablerIcon name="adjustments-horizontal" />
+						<span>{ __( 'Log filters', 'melipayamak-otp' ) }</span>
+						{ activeFilterCount > 0 && (
+							<span className="otp-app__logs-filter-count">
+								{ String( activeFilterCount ) }
+							</span>
 						) }
-					</p>
+					</Button>
+					<Button
+						variant="secondary"
+						className="button otp-app__field-action otp-app__logs-icon-button"
+						disabled={ ! canResetFilters || clearing }
+						onClick={ resetFilters }
+					>
+						<LogsTablerIcon name="refresh" />
+						<span>{ __( 'Reset', 'melipayamak-otp' ) }</span>
+					</Button>
+					<Button
+						variant="secondary"
+						isDestructive
+						disabled={ loading || loadingMore || clearing }
+						onClick={ () => setClearDialogOpen( true ) }
+						className="button otp-app__button--danger otp-app__logs-icon-button"
+					>
+						<LogsTablerIcon name="trash" />
+						<span>
+							{ __( 'Clear all logs', 'melipayamak-otp' ) }
+						</span>
+					</Button>
 				</div>
-				<Button
-					variant="secondary"
-					isDestructive
-					disabled={ loading || loadingMore || clearing }
-					onClick={ () => setClearDialogOpen( true ) }
-					className="button otp-app__button--danger"
-				>
-					{ __( 'Clear all logs', 'melipayamak-otp' ) }
-				</Button>
 			</div>
 
 			{ success && (
@@ -495,170 +549,247 @@ export function LogsPanel() {
 				</div>
 			) }
 
-			<div
-				className="otp-app__logs-filters"
-				role="group"
-				aria-label={ __( 'Log filters', 'melipayamak-otp' ) }
-			>
-				<label htmlFor="otp-logs-filter-severity">
-					<span>{ __( 'Severity', 'melipayamak-otp' ) }</span>
-					<select
-						id="otp-logs-filter-severity"
-						value={ filters.severity }
-						onChange={ ( event ) =>
-							updateFilter( 'severity', event.target.value )
-						}
+			{ filtersOpen && (
+				<Modal
+					title={ __( 'Log filters', 'melipayamak-otp' ) }
+					onRequestClose={ () => setFiltersOpen( false ) }
+					className="otp-app__logs-filter-modal"
+				>
+					<div
+						className="otp-app__logs-filters"
+						role="group"
+						aria-label={ __( 'Log filters', 'melipayamak-otp' ) }
 					>
-						<option value="">
-							{ __( 'All severities', 'melipayamak-otp' ) }
-						</option>
-						<option value="info">
-							{ __( 'Info', 'melipayamak-otp' ) }
-						</option>
-						<option value="warning">
-							{ __( 'Warning', 'melipayamak-otp' ) }
-						</option>
-						<option value="error">
-							{ __( 'Error', 'melipayamak-otp' ) }
-						</option>
-					</select>
-				</label>
-				<label htmlFor="otp-logs-filter-category">
-					<span>{ __( 'Category', 'melipayamak-otp' ) }</span>
-					<select
-						id="otp-logs-filter-category"
-						value={ filters.category }
-						onChange={ ( event ) =>
-							updateFilter( 'category', event.target.value )
-						}
-					>
-						<option value="">
-							{ __( 'All categories', 'melipayamak-otp' ) }
-						</option>
-						{ Object.entries( CATEGORY_LABELS ).map(
-							( [ value, label ] ) => (
-								<option key={ value } value={ value }>
-									{ label }
-								</option>
-							)
-						) }
-					</select>
-				</label>
-				<label htmlFor="otp-logs-filter-event">
-					<span>{ __( 'Event', 'melipayamak-otp' ) }</span>
-					<select
-						id="otp-logs-filter-event"
-						value={ filters.event }
-						onChange={ ( event ) =>
-							updateFilter( 'event', event.target.value )
-						}
-					>
-						<option value="">
-							{ __( 'All events', 'melipayamak-otp' ) }
-						</option>
-						{ Object.entries( EVENT_LABELS ).map(
-							( [ value, label ] ) => (
-								<option key={ value } value={ value }>
-									{ label }
-								</option>
-							)
-						) }
-					</select>
-				</label>
-				{ usesJalaliCalendar ? (
-					<JalaliDatePicker
-						id="otp-logs-filter-date-from"
-						label={ __( 'From date (Jalali)', 'melipayamak-otp' ) }
-						value={ dateInputs.date_from }
-						fallbackValue={ dateInputs.date_to }
-						onChange={ ( value ) =>
-							setDateInputs( ( current ) => ( {
-								...current,
-								date_from: value,
-							} ) )
-						}
-					/>
-				) : (
-					<label htmlFor="otp-logs-filter-date-from">
-						<span>
-							{ __( 'From date (Gregorian)', 'melipayamak-otp' ) }
-						</span>
-						<input
-							dir="ltr"
-							id="otp-logs-filter-date-from"
-							type="date"
-							lang={ bootstrap?.siteLocale || 'en-US' }
-							value={ dateInputs.date_from }
-							onChange={ ( event ) =>
-								setDateInputs( ( current ) => ( {
-									...current,
-									date_from: event.target.value,
-								} ) )
-							}
-						/>
-					</label>
-				) }
-				{ usesJalaliCalendar ? (
-					<JalaliDatePicker
-						id="otp-logs-filter-date-to"
-						label={ __( 'To date (Jalali)', 'melipayamak-otp' ) }
-						value={ dateInputs.date_to }
-						fallbackValue={ dateInputs.date_from }
-						onChange={ ( value ) =>
-							setDateInputs( ( current ) => ( {
-								...current,
-								date_to: value,
-							} ) )
-						}
-					/>
-				) : (
-					<label htmlFor="otp-logs-filter-date-to">
-						<span>
-							{ __( 'To date (Gregorian)', 'melipayamak-otp' ) }
-						</span>
-						<input
-							dir="ltr"
-							id="otp-logs-filter-date-to"
-							type="date"
-							lang={ bootstrap?.siteLocale || 'en-US' }
-							value={ dateInputs.date_to }
-							onChange={ ( event ) =>
-								setDateInputs( ( current ) => ( {
-									...current,
-									date_to: event.target.value,
-								} ) )
-							}
-						/>
-					</label>
-				) }
-				<div className="otp-app__logs-filter-actions">
-					<Button
-						variant="primary"
-						onClick={ applyFilters }
-						disabled={ loading }
-					>
-						{ __( 'Apply filters', 'melipayamak-otp' ) }
-					</Button>
-					<Button
-						variant="tertiary"
-						onClick={ resetFilters }
-						disabled={ loading }
-					>
-						{ __( 'Reset', 'melipayamak-otp' ) }
-					</Button>
-				</div>
-				{ filterError && (
-					<p className="otp-app__field-error" role="alert">
-						{ filterError }
-					</p>
-				) }
-			</div>
+						<div className="otp-app__logs-filter-fields">
+							<div className="otp-app__logs-filter-selects">
+								<SelectControl
+									id="otp-logs-filter-severity"
+									label={ __(
+										'Severity',
+										'melipayamak-otp'
+									) }
+									value={ filters.severity }
+									options={ [
+										{
+											value: '',
+											label: __(
+												'All severities',
+												'melipayamak-otp'
+											),
+										},
+										{
+											value: 'info',
+											label: __(
+												'Info',
+												'melipayamak-otp'
+											),
+										},
+										{
+											value: 'warning',
+											label: __(
+												'Warning',
+												'melipayamak-otp'
+											),
+										},
+										{
+											value: 'error',
+											label: __(
+												'Error',
+												'melipayamak-otp'
+											),
+										},
+									] }
+									onChange={ ( value ) =>
+										updateFilter( 'severity', value )
+									}
+								/>
+								<SelectControl
+									id="otp-logs-filter-category"
+									label={ __(
+										'Category',
+										'melipayamak-otp'
+									) }
+									value={ filters.category }
+									options={ [
+										{
+											value: '',
+											label: __(
+												'All categories',
+												'melipayamak-otp'
+											),
+										},
+										...Object.entries(
+											CATEGORY_LABELS
+										).map( ( [ value, label ] ) => ( {
+											value,
+											label,
+										} ) ),
+									] }
+									onChange={ ( value ) =>
+										updateFilter( 'category', value )
+									}
+								/>
+								<SelectControl
+									id="otp-logs-filter-event"
+									label={ __( 'Event', 'melipayamak-otp' ) }
+									value={ filters.event }
+									options={ [
+										{
+											value: '',
+											label: __(
+												'All events',
+												'melipayamak-otp'
+											),
+										},
+										...Object.entries( EVENT_LABELS ).map(
+											( [ value, label ] ) => ( {
+												value,
+												label,
+											} )
+										),
+									] }
+									onChange={ ( value ) =>
+										updateFilter( 'event', value )
+									}
+								/>
+							</div>
+							<div className="otp-app__logs-filter-dates">
+								{ usesJalaliCalendar ? (
+									<JalaliDatePicker
+										id="otp-logs-filter-date-from"
+										label={ __(
+											'From date (Jalali)',
+											'melipayamak-otp'
+										) }
+										value={ dateInputs.date_from }
+										fallbackValue={ dateInputs.date_to }
+										onChange={ ( value ) =>
+											setDateInputs( ( current ) => ( {
+												...current,
+												date_from: value,
+											} ) )
+										}
+									/>
+								) : (
+									<label htmlFor="otp-logs-filter-date-from">
+										<span>
+											{ __(
+												'From date (Gregorian)',
+												'melipayamak-otp'
+											) }
+										</span>
+										<input
+											dir="ltr"
+											id="otp-logs-filter-date-from"
+											type="date"
+											lang={
+												bootstrap?.siteLocale || 'en-US'
+											}
+											value={ dateInputs.date_from }
+											onChange={ ( event ) =>
+												setDateInputs(
+													( current ) => ( {
+														...current,
+														date_from:
+															event.target.value,
+													} )
+												)
+											}
+										/>
+									</label>
+								) }
+								{ usesJalaliCalendar ? (
+									<JalaliDatePicker
+										id="otp-logs-filter-date-to"
+										label={ __(
+											'To date (Jalali)',
+											'melipayamak-otp'
+										) }
+										value={ dateInputs.date_to }
+										fallbackValue={ dateInputs.date_from }
+										onChange={ ( value ) =>
+											setDateInputs( ( current ) => ( {
+												...current,
+												date_to: value,
+											} ) )
+										}
+									/>
+								) : (
+									<label htmlFor="otp-logs-filter-date-to">
+										<span>
+											{ __(
+												'To date (Gregorian)',
+												'melipayamak-otp'
+											) }
+										</span>
+										<input
+											dir="ltr"
+											id="otp-logs-filter-date-to"
+											type="date"
+											lang={
+												bootstrap?.siteLocale || 'en-US'
+											}
+											value={ dateInputs.date_to }
+											onChange={ ( event ) =>
+												setDateInputs(
+													( current ) => ( {
+														...current,
+														date_to:
+															event.target.value,
+													} )
+												)
+											}
+										/>
+									</label>
+								) }
+							</div>
+							{ filterError && (
+								<p
+									className="otp-app__field-error"
+									role="alert"
+								>
+									{ filterError }
+								</p>
+							) }
+						</div>
+						<div className="otp-app__logs-filter-actions">
+							<Button
+								variant="primary"
+								className="button button-primary"
+								onClick={ () => {
+									if ( applyFilters() ) {
+										setFiltersOpen( false );
+									}
+								} }
+								disabled={ loading }
+							>
+								<LogsTablerIcon name="check" />
+								<span>
+									{ __( 'Apply filters', 'melipayamak-otp' ) }
+								</span>
+							</Button>
+							<Button
+								variant="tertiary"
+								className="button otp-app__field-action"
+								onClick={ resetFilters }
+								disabled={ loading }
+							>
+								<LogsTablerIcon name="refresh" />
+								<span>
+									{ __( 'Reset', 'melipayamak-otp' ) }
+								</span>
+							</Button>
+						</div>
+					</div>
+				</Modal>
+			) }
 
 			{ error && (
 				<div className="otp-app__error-notice" role="alert">
 					<p>{ error }</p>
 					<Button
 						variant="secondary"
+						className="button otp-app__field-action"
 						onClick={ () =>
 							setAppliedFilters( { ...appliedFilters } )
 						}

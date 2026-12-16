@@ -1,6 +1,6 @@
 # M17.4 — Logging Security, Integration & E2E Quality Gates
 
-**Status:** Implementation in progress  
+**Status:** Completed and merged in [PR #85](https://github.com/rezaelahidev/OTP-Plugin/pull/85) on 2026-12-13.  
 **Issue:** [#81](https://github.com/rezaelahidev/OTP-Plugin/issues/81)  
 **Milestone:** M17 — Operational Logging & Admin Log Viewer  
 **Depends on:** M17.1 architecture, M17.2 structured backend, and M17.3 Logs administration panel.
@@ -25,7 +25,7 @@ Do not add keyword search, per-entry deletion, export, arbitrary context, new ev
 | Pagination and clear | Verify newest-first cursor behavior and preserve a record inserted after the clear high-water mark was captured. |
 | Retention and capacity | Verify cleanup remains bounded to 500 records per pass and schedules a continuation while work remains. |
 | Lifecycle | Verify disabling logging stops new writes without deleting history, and deactivation unschedules cleanup while retaining records. |
-| Browser experience | Retain real wp-env/Playwright coverage for persisted records, filtering, Jalali and Gregorian date inputs, detail dialog keyboard dismissal, RTL/LTR, responsive layout, and confirmed clear-all. |
+| Browser experience | Retain real wp-env/Playwright coverage for persisted records, filtering, Jalali and Gregorian date inputs, detail dialog keyboard dismissal, RTL/LTR, responsive layout, and confirmed clear-all. M17.5 adds Persian Saturday-first grid ordering, outside-pointer dismissal, no future Jalali years, and the current-year Esfand navigation limit. |
 | Network isolation | Keep browser tests restricted to the isolated local WordPress origin; do not make provider calls or external telemetry requests. |
 
 ## Test implementation notes
@@ -39,4 +39,4 @@ Do not add keyword search, per-entry deletion, export, arbitrary context, new ev
 
 ## Validation status
 
-Pending final PR-head CI. Record the exact PHPUnit, PHPCS, JavaScript, localization, wp-env, and Playwright results here after the workflow completes. Do not claim checks passed until GitHub reports their results.
+PR #85 was merged after all required GitHub checks completed successfully on its final PR head (2026-12-13): JavaScript quality, localization quality, and WordPress integration/E2E on PHP 8.3 and PHP 8.4. The merged check-run results are the validation evidence for this milestone.

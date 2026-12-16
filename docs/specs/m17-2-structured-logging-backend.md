@@ -1,6 +1,6 @@
 # M17.2 — Structured Logging & Log Management Backend
 
-**Status:** Implementation submitted for review  
+**Status:** Implemented and merged in [PR #83](https://github.com/rezaelahidev/OTP-Plugin/pull/83) on 2026-12-12.  
 **Issue:** [#79](https://github.com/rezaelahidev/OTP-Plugin/issues/79)  
 **Architecture:** [M17.1 approved design](m17-1-operational-logging-architecture.md)
 
@@ -9,6 +9,7 @@
 - Added a versioned, site-prefixed `melipayamak_otp_logs` table with the fixed M17.1 columns and indexes.
 - Added a dedicated repository for inserts, newest-first cursor pagination, validated filters, bounded retention cleanup, capacity trimming, and high-water clear.
 - Reworked `PrivacySafeLogger` around an immutable event taxonomy. Category and severity are code-owned; component, reason, and migration state are event-specific enums.
+- Completed the M17.5 producer contract for nullable metadata: authentication failure events pass their fixed HTTP-like response status, while migration aggregate events pass bounded counts and a monotonic 1-based finalization-batch ordinal. Migration state labels remain restricted to the known lifecycle values.
 - Added the reviewed `authentication.delivery_metadata_failed` event with only `component=otp` and `reason=receipt_persistence_failed`.
 - Preserved the existing `melipayamak_otp_log_event` action arguments and PHP `error_log()` diagnostic sink.
 - Added administrator-only `GET /melipayamak-otp/v1/logs` and `DELETE /melipayamak-otp/v1/logs` routes with `manage_options` and REST nonce checks.
@@ -26,7 +27,7 @@
 
 ## Security and data contract
 
-The database schema has no message, serialized context, request, or arbitrary metadata column. Only the fixed event DTO is inserted. Unknown event names and event-specific enum values are discarded. Numeric values are bounded. The repository returns only the fixed DTO fields.
+The database schema has no message, serialized context, request, or arbitrary metadata column. Only the fixed event DTO is inserted. Unknown event names and event-specific enum values are discarded. Numeric values are bounded, and the batch ordinal is accepted only for the two migration aggregate events. Authentication status codes are emitted only from fixed known response outcomes. The repository returns only the fixed DTO fields.
 
 No OTP, password/hash, API credential, token, provider receipt, phone number, email, user ID, IP address, challenge/session identifier, URL, exception text, stack trace, request payload, or arbitrary nested context is persisted.
 
@@ -49,4 +50,4 @@ The database remains site-local. No external logging service, remote telemetry, 
 
 - Isolated PHPUnit coverage was expanded for disabled-by-default behavior, unknown events, enum rejection, the new event, secret omission, and database failure isolation.
 - WordPress integration coverage was added for schema creation, persistence, pagination, retention/capacity cleanup, high-water clear, and REST authorization/filter validation.
-- CI is the authoritative runtime validation for this branch; any failures will be corrected before the PR is marked ready.
+- PR #83's required GitHub checks completed successfully: JavaScript quality, localization quality, and WordPress integration/E2E on PHP 8.3 and PHP 8.4 (2026-12-12).

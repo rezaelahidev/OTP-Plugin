@@ -101,6 +101,7 @@ export function getJalaliCalendarMonth( value: string ): JalaliCalendarMonth {
 	const firstTimestamp = Date.parse( firstDay + 'T00:00:00.000Z' );
 	const nextTimestamp = Date.parse( nextMonth + 'T00:00:00.000Z' );
 	const dayCount = Math.round( ( nextTimestamp - firstTimestamp ) / DAY_MS );
+	// Persian weeks begin on Saturday; the RTL grid places the first cell at the right.
 	const weekdayOffset = ( new Date( firstTimestamp ).getUTCDay() + 1 ) % 7;
 	const dates = Array.from( { length: 42 }, ( _, index ) => {
 		const day = index - weekdayOffset;
@@ -125,6 +126,13 @@ export function getJalaliCalendarMonth( value: string ): JalaliCalendarMonth {
 }
 
 /**
+ * Returns the current Jalali calendar year.
+ */
+export function getCurrentJalaliYear(): number {
+	return getPersianDateParts( getLocalTodayIso() ).year;
+}
+
+/**
  * Supplies direct month/year selector options for the calendar header.
  *
  * @param value Gregorian ISO date identifying the visible Jalali month.
@@ -133,6 +141,7 @@ export function getJalaliCalendarNavigation(
 	value: string
 ): JalaliCalendarNavigation {
 	const { year, month } = getPersianDateParts( value );
+	const currentYear = getCurrentJalaliYear();
 	const months = Array.from( { length: 12 }, ( _, index ) => {
 		const monthNumber = index + 1;
 		const monthStart = getJalaliCalendarMonthStart( year, monthNumber );
@@ -149,7 +158,10 @@ export function getJalaliCalendarNavigation(
 		year,
 		month,
 		months,
-		years: Array.from( { length: 21 }, ( _, index ) => year - 10 + index ),
+		years: Array.from(
+			{ length: 21 },
+			( _, index ) => currentYear - 20 + index
+		),
 	};
 }
 

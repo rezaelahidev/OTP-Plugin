@@ -1,0 +1,10 @@
+# Generated or bulky artifacts; keep source, tests, and design/spec docs indexed.
+build/
+vendor/
+node_modules/
+test-results/
+playwright-report/
+scratch/
+languages/*.mo
+languages/*.pot
+languages/*.json

@@ -21,8 +21,8 @@ final class PrivacySafeLogger {
 		'authentication.succeeded' => array( 'category' => 'authentication', 'severity' => 'info', 'components' => array( 'authentication' ), 'reasons' => array( 'verified_identity' ) ),
 		'authentication.registration_succeeded' => array( 'category' => 'authentication', 'severity' => 'info', 'components' => array( 'registration' ), 'reasons' => array( 'verified_phone' ) ),
 		'phone_identity.conflict' => array( 'category' => 'identity', 'severity' => 'warning', 'components' => array( 'registration' ), 'reasons' => array( 'identity_claim_conflict' ) ),
-		'phone_migration.conflict' => array( 'category' => 'migration', 'severity' => 'warning', 'components' => array( 'migration' ), 'reasons' => array( 'duplicate_phone', 'identity_conflict' ), 'count' => true ),
-		'phone_migration.batch_completed' => array( 'category' => 'migration', 'severity' => 'info', 'components' => array( 'migration' ), 'status_labels' => array( 'finalizing', 'needs_review', 'completed' ), 'count' => true ),
+		'phone_migration.conflict' => array( 'category' => 'migration', 'severity' => 'warning', 'components' => array( 'migration' ), 'reasons' => array( 'duplicate_phone', 'identity_conflict' ), 'count' => true, 'batch' => true ),
+		'phone_migration.batch_completed' => array( 'category' => 'migration', 'severity' => 'info', 'components' => array( 'migration' ), 'status_labels' => array( 'finalizing', 'needs_review', 'completed' ), 'count' => true, 'batch' => true ),
 		'authentication.delivery_metadata_failed' => array( 'category' => 'delivery', 'severity' => 'error', 'components' => array( 'otp' ), 'reasons' => array( 'receipt_persistence_failed' ) ),
 	);
 
@@ -68,6 +68,9 @@ final class PrivacySafeLogger {
 		if ( ! empty( $definition['count'] ) && isset( $context['count'] ) && is_int( $context['count'] ) && 0 <= $context['count'] && 1000000000 >= $context['count'] ) {
 			$safe_context['count'] = $context['count'];
 		}
+		if ( ! empty( $definition['batch'] ) && isset( $context['batch'] ) && is_int( $context['batch'] ) && 1 <= $context['batch'] && 1000000000 >= $context['batch'] ) {
+			$safe_context['batch'] = $context['batch'];
+		}
 
 		// Preserve the established hook contract and the local PHP diagnostic sink.
 		do_action( 'melipayamak_otp_log_event', $event, $safe_context );
@@ -89,7 +92,7 @@ final class PrivacySafeLogger {
 			'status_code' => isset( $safe_context['status'] ) && is_int( $safe_context['status'] ) ? $safe_context['status'] : null,
 			'status_label' => isset( $safe_context['status'] ) && is_string( $safe_context['status'] ) ? $safe_context['status'] : null,
 			'count' => isset( $safe_context['count'] ) ? $safe_context['count'] : null,
-			'batch' => null,
+			'batch' => isset( $safe_context['batch'] ) ? $safe_context['batch'] : null,
 		);
 		try {
 			if ( $this->repository->insert( $record ) ) {

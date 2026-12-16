@@ -342,6 +342,22 @@ final class LegacyPhoneMetadataMigratorTest extends TestCase {
 		);
 		$this->assertNotEmpty( $log_events );
 		$this->assertSame( 'phone_migration.conflict', $log_events[0][1][0] );
+		$this->assertSame( 1, $log_events[0][1][1]['batch'] );
+		$completed_events = array_values(
+			array_filter(
+				$log_events,
+				static function ( array $action ): bool {
+					return 'phone_migration.batch_completed' === $action[1][0];
+				}
+			)
+		);
+		$completed_batches = array_map(
+			static function ( array $action ): int {
+				return (int) $action[1][1]['batch'];
+			},
+			$completed_events
+		);
+		$this->assertSame( array( 1, 2, 3, 4 ), $completed_batches );
 		$this->assertStringNotContainsString( '09123456789', serialize( $log_events ) );
 
 		$GLOBALS['otp_test_user_meta'][1]['billing_phone'] = array( '09123456787' );

@@ -1,6 +1,6 @@
 # M17.3 — Professional WordPress Admin Logs Panel
 
-**Status:** Implementation in PR #84; validation is tracked by the PR checks
+**Status:** Implemented and merged in [PR #84](https://github.com/rezaelahidev/OTP-Plugin/pull/84) on 2026-12-12. Required JavaScript, localization, and WordPress integration/E2E checks (PHP 8.3 and PHP 8.4) passed. M17.5 review refinements are tracked and implemented in [PR #92](https://github.com/rezaelahidev/OTP-Plugin/pull/92).
 **Issue:** [#80](https://github.com/rezaelahidev/OTP-Plugin/issues/80)
 **Milestone:** M17 — Operational Logging & Admin Log Viewer
 **Depends on:** [M17.1 architecture](./m17-1-operational-logging-architecture.md), [M17.2 backend](./m17-2-structured-logging-backend.md), [admin settings panel](./admin-settings-panel.md), [M15.3 admin UI/UX](./m15-3-professional-admin-settings-ui.md), and [security quality gates](./security-quality-gates.md).
@@ -60,8 +60,9 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Severity select: All, Info, Warning, Error.
    - Category select: All plus categories from the fixed taxonomy.
    - Event select: All plus the fixed event identifiers, grouped or labelled by category where useful.
-   - Date range: use an actual calendar picker for each field. Read the WordPress **site locale** (`get_locale()`) separately from the current administrator's user locale: `fa_*` site locales display a Jalali/Solar Hijri calendar with Persian month/day navigation, direct month and year selectors, and previous/next month controls; other locales display a Gregorian calendar picker. The Jalali year selector exposes a navigable 21-year window centered on the currently displayed year, while the month selector exposes all twelve Persian month names. Both selections are normalized to Gregorian ISO `YYYY-MM-DD` before sending them to the backend; the REST contract, UTC filtering, and 31-day range validation remain unchanged. The current administrator's user locale continues to control timestamp presentation.
+   - Date range: use an actual calendar picker for each field. Read the WordPress **site locale** (`get_locale()`) separately from the current administrator's user locale: `fa_*` site locales display a Jalali/Solar Hijri calendar with Persian month/day navigation, direct month and year selectors, and previous/next month controls; other locales display a Gregorian calendar picker. The Jalali year selector exposes the latest 21-year window ending at the current Jalali year; it never offers future years. The month selector exposes all twelve Persian month names. The weekday grid starts with Saturday at the right-most column, and clicking or tapping outside an open picker closes it immediately. Forward month navigation may reach Esfand (month 12) of the current Jalali year but cannot advance into a future year. Both selections are normalized to Gregorian ISO `YYYY-MM-DD` before sending them to the backend; the REST contract, UTC filtering, and 31-day range validation remain unchanged. The current administrator's user locale continues to control timestamp presentation.
    - Apply and Reset filters actions.
+   - On desktop, use two columns: the first contains filter controls and the second contains actions. Place selects and actions on the first row, then date controls in the first column on the next row. Stack responsively on narrow screens.
    - No keyword input.
 
 3. **Log records**
@@ -77,10 +78,10 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Provide a clear close action, focus management, Escape handling, and an accessible dialog name/description.
 
 5. **Pagination**
-   - Default to 25 records and request no more than 100.
+   - Default to 20 records and offer 20, 50, or 100 rows per page.
    - Use `next_cursor` as `before_id`; never use offset pagination or load all records.
    - A Load more action appends the next page without discarding already displayed records.
-   - Changing filters resets the cursor and replaces the result set.
+   - Changing filters or rows per page resets the cursor and replaces the result set.
    - Prevent duplicate/in-flight requests and ignore stale responses from superseded filter requests.
 
 6. **Clear all**
@@ -195,3 +196,28 @@ Run the repository's full JavaScript lint/typecheck/build/unit suite, localizati
 - The admin main panel is a scroll container. An absolutely positioned calendar can be visually present but remain underneath the main panel's hit-testing layer, making its day buttons impossible to click in browser tests.
 - Position the open calendar with viewport coordinates from the trigger's `getBoundingClientRect()`, use `position: fixed`, and recompute on captured document scroll and window resize. Remove the position when the popover closes. Keep the date value as a Gregorian ISO string.
 - Browser coverage opens the native year select and asserts its value is unchanged before selecting a different year; this protects against click-to-open accidentally committing the highlighted option.
+
+
+## M17.5 follow-up — shared admin control consistency
+
+The initial Logs panel implementation is complete. A focused consistency follow-up is tracked by [issue #86](https://github.com/rezaelahidev/OTP-Plugin/issues/86) under M17.5. It reuses the shared settings select control for Severity, Category, and Event, and aligns Logs actions with the established admin button patterns. This follow-up must preserve the date-picker behavior and all logging/API contracts documented above.
+
+
+### M17.5 review follow-up — calendar ordering and filter interaction
+- Render the Jalali weekday and date grids with explicit RTL direction. Within each calendar week, dates increase right-to-left to match the Saturday-first Persian week; verify the visual positions in a browser test rather than relying only on the container's inherited direction.
+- Shared select controls dismiss their focused native popup/focus state when a pointer interaction occurs outside the field. Register the document-level capture listener only while the control is focused and always remove it on blur/unmount.
+- Keep the previous/next month buttons and month/year selectors on the same 38px control height.
+- Present the Logs filter controls in a modern bordered surface with grouped select/date rows and a visually distinct action area. Preserve the desktop two-column relationship (fields in the first column, actions in the second) and stack the action area responsively on narrow screens.
+- Cover RTL date order, select outside dismissal, equal calendar control heights, and responsive filter layout in Playwright.
+
+
+### M17.5 review follow-up — modal-based filter experience and UI Kit alignment
+- The Logs page toolbar exposes a dedicated filter opener with a semantic Tabler filter icon and an accessible expanded/dialog state.
+- All filter controls are rendered inside a WordPress modal; the page no longer reserves persistent space for the filter form.
+- The modal follows the supplied Persian RTL reference: three selects in the first row, two date pickers below a divider, and a distinct bottom action area with full-width Apply and Reset actions.
+- Use the Melipayamak UI Kit as the visual source of truth and the existing OTP admin controls as the component source of truth. Do not invent a separate Logs-only visual language or introduce unrelated accent colors, radii, shadows, typography, or spacing.
+- Compose the filter modal from the existing admin form and button patterns: neutral-200 field borders, 48px controls with the established 3px input radius and 13px/15px padding, neutral-900 labels, brand-green focus treatment, brand-green pill CTA, and compact neutral secondary action. Use the existing spacing, card-shadow, brand, and neutral tokens.
+- The modal itself is the white surface; do not nest another bordered/shadowed card inside it. Keep the date separator subtle and use the shared field spacing. The modal title and body typography follow the admin shell's IRANSans stack and heading/text colors.
+- The opener displays a compact brand-green count of selected filters. Apply and Reset retain semantic Tabler icons.
+- A valid Apply closes the modal and applies the selected filters. Invalid date ranges leave the modal open and preserve the existing validation feedback. Reset restores empty filters and closes the modal.
+- Existing labels are reused to avoid introducing translation debt. Playwright coverage exercises the modal opener, icon, modal fields, filtering/reset behavior, Jalali/Gregorian modes, and the shared design-token values.

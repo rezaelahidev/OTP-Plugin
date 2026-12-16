@@ -3,10 +3,19 @@
  */
 
 import { __ } from '@wordpress/i18n';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import {
+	createPortal,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from '@wordpress/element';
+
+import { LogsTablerIcon } from './LogsTablerIcon';
 import {
 	formatJalaliDate,
 	formatJalaliDay,
+	getCurrentJalaliYear,
 	getJalaliCalendarMonth,
 	getJalaliCalendarMonthStart,
 	getJalaliCalendarNavigation,
@@ -21,12 +30,6 @@ type JalaliDatePickerProps = {
 	value: string;
 	fallbackValue?: string;
 	onChange: ( value: string ) => void;
-};
-
-type CalendarPosition = {
-	top: number;
-	left: number;
-	width: number;
 };
 
 /**
@@ -48,67 +51,105 @@ export function JalaliDatePicker( {
 }: JalaliDatePickerProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ viewDate, setViewDate ] = useState( value || getLocalTodayIso() );
-	const [ calendarPosition, setCalendarPosition ] =
-		useState< CalendarPosition | null >( null );
 	// Keep the native select option order stable while the user changes years.
 	// Re-centering this list after every selection can make the browser's open
 	// select popup retain an old option index and appear to change the value.
 	const [ yearOptions ] = useState(
-		() => getJalaliCalendarNavigation( value || getLocalTodayIso() ).years
+		() => getJalaliCalendarNavigation( getLocalTodayIso() ).years
 	);
+	const pickerRef = useRef< HTMLDivElement >( null );
+	const calendarRef = useRef< HTMLDivElement >( null );
 	const triggerRef = useRef< HTMLButtonElement >( null );
 	const previousMonthRef = useRef< HTMLButtonElement >( null );
-	const calendar = getJalaliCalendarMonth( viewDate );
-	const navigation = getJalaliCalendarNavigation( viewDate );
-	const weekdays = getJalaliWeekdayLabels();
+	const [ calendarPosition, setCalendarPosition ] = useState( {
+		top: 0,
+		left: 0,
+		width: 0,
+	} );
+	const calendar = useMemo(
+		() => getJalaliCalendarMonth( viewDate ),
+		[ viewDate ]
+	);
+	const navigation = useMemo(
+		() => getJalaliCalendarNavigation( viewDate ),
+		[ viewDate ]
+	);
+	const weekdays = useMemo( () => getJalaliWeekdayLabels(), [] );
+	const isLastMonthOfCurrentYear =
+		navigation.year >= getCurrentJalaliYear() && navigation.month === 12;
 
 	useEffect( () => {
 		if ( ! isOpen ) {
-			setCalendarPosition( null );
 			return;
 		}
 
-		const updateCalendarPosition = () => {
+		previousMonthRef.current?.focus( { preventScroll: true } );
+		const updatePosition = () => {
 			const trigger = triggerRef.current?.getBoundingClientRect();
 			if ( ! trigger ) {
 				return;
 			}
-
-			const width = Math.min( 320, window.innerWidth - 48 );
-			const left = Math.max(
-				24,
-				Math.min(
-					trigger.right - width,
-					window.innerWidth - width - 24
-				)
+			const width = Math.min(
+				Math.max( trigger.width, 290 ),
+				window.innerWidth - 16
 			);
-			setCalendarPosition( {
-				top: trigger.bottom + 6,
-				left,
+			const height =
+				calendarRef.current?.getBoundingClientRect().height ?? 340;
+			const top =
+				trigger.bottom + height + 8 <= window.innerHeight
+					? trigger.bottom + 8
+					: Math.max( 8, trigger.top - height - 8 );
+			const position = {
+				top,
+				left: Math.max(
+					8,
+					Math.min(
+						trigger.right - width,
+						window.innerWidth - width - 8
+					)
+				),
 				width,
-			} );
+			};
+			setCalendarPosition( ( current ) =>
+				current.top === position.top &&
+				current.left === position.left &&
+				current.width === position.width
+					? current
+					: position
+			);
 		};
+		updatePosition();
 
-		updateCalendarPosition();
-		previousMonthRef.current?.focus();
+		const picker = calendarRef.current;
 		const handleKeyDown = ( event: KeyboardEvent ) => {
-			if ( event.key === 'Escape' ) {
-				setIsOpen( false );
-				triggerRef.current?.focus();
+			if ( event.key === 'Escape' && ! event.defaultPrevented ) {
+				// Let the first Escape dismiss the picker before the modal.
+				event.preventDefault();
+				event.stopPropagation();
+				closeCalendar();
 			}
 		};
-		document.addEventListener( 'keydown', handleKeyDown );
-		document.addEventListener( 'scroll', updateCalendarPosition, true );
-		window.addEventListener( 'resize', updateCalendarPosition );
+		// Let the click land before collapsing the calendar shifts nearby controls.
+		const handleOutsideClick = ( event: MouseEvent ) => {
+			if (
+				event.target instanceof Node &&
+				! pickerRef.current?.contains( event.target ) &&
+				! picker?.contains( event.target )
+			) {
+				setIsOpen( false );
+			}
+		};
+
+		document.addEventListener( 'keydown', handleKeyDown, true );
+		document.addEventListener( 'click', handleOutsideClick, true );
+		document.addEventListener( 'scroll', updatePosition, true );
+		window.addEventListener( 'resize', updatePosition );
 
 		return () => {
-			document.removeEventListener( 'keydown', handleKeyDown );
-			document.removeEventListener(
-				'scroll',
-				updateCalendarPosition,
-				true
-			);
-			window.removeEventListener( 'resize', updateCalendarPosition );
+			document.removeEventListener( 'keydown', handleKeyDown, true );
+			document.removeEventListener( 'click', handleOutsideClick, true );
+			document.removeEventListener( 'scroll', updatePosition, true );
+			window.removeEventListener( 'resize', updatePosition );
 		};
 	}, [ isOpen ] );
 
@@ -121,7 +162,7 @@ export function JalaliDatePicker( {
 
 	function closeCalendar() {
 		setIsOpen( false );
-		triggerRef.current?.focus();
+		triggerRef.current?.focus( { preventScroll: true } );
 	}
 
 	function changeMonth( month: number ) {
@@ -133,7 +174,11 @@ export function JalaliDatePicker( {
 	}
 
 	return (
-		<div className="otp-app__jalali-date-picker" dir="rtl">
+		<div
+			ref={ pickerRef }
+			className="otp-app__jalali-date-picker"
+			dir="rtl"
+		>
 			<label htmlFor={ id }>{ label }</label>
 			<button
 				ref={ triggerRef }
@@ -142,148 +187,178 @@ export function JalaliDatePicker( {
 				className="otp-app__jalali-date-trigger"
 				aria-haspopup="dialog"
 				aria-expanded={ isOpen }
+				aria-controls={ id + '-calendar' }
 				aria-label={ label }
 				onClick={ toggleCalendar }
 			>
 				<span>{ value ? formatJalaliDate( value ) : '—' }</span>
-				<span aria-hidden="true" className="otp-app__jalali-date-icon">
-					▦
-				</span>
+				<LogsTablerIcon name="calendar" />
 			</button>
-			{ isOpen && (
-				<div
-					className="otp-app__jalali-calendar"
-					role="dialog"
-					aria-label={ label }
-					style={
-						calendarPosition
-							? {
-									top: calendarPosition.top,
-									left: calendarPosition.left,
-									width: calendarPosition.width,
-							  }
-							: undefined
-					}
-				>
-					<div className="otp-app__jalali-calendar-header">
-						<button
-							type="button"
-							ref={ previousMonthRef }
-							aria-label={ __(
-								'Previous month',
-								'melipayamak-otp'
-							) }
-							onClick={ () =>
-								setViewDate(
-									shiftJalaliCalendarMonth( viewDate, -1 )
-								)
-							}
+			{ isOpen &&
+				createPortal(
+					<div className="otp-app__logs-filter-modal">
+						<div
+							ref={ calendarRef }
+							id={ id + '-calendar' }
+							className="otp-app__jalali-calendar"
+							dir="rtl"
+							role="dialog"
+							aria-label={ label }
+							style={ { ...calendarPosition, direction: 'rtl' } }
 						>
-							‹
-						</button>
-						<div className="otp-app__jalali-calendar-selectors">
-							<label htmlFor={ id + '-month' }>
-								<span className="screen-reader-text">
-									{ __( 'Month', 'melipayamak-otp' ) }
-								</span>
-								<select
-									id={ id + '-month' }
-									aria-label={ __(
-										'Month',
-										'melipayamak-otp'
-									) }
-									value={ navigation.month }
-									onChange={ ( event ) =>
-										changeMonth(
-											Number( event.target.value )
-										)
-									}
-								>
-									{ navigation.months.map( ( month ) => (
-										<option
-											key={ month.value }
-											value={ month.value }
-										>
-											{ month.label }
-										</option>
-									) ) }
-								</select>
-							</label>
-							<label htmlFor={ id + '-year' }>
-								<span className="screen-reader-text">
-									{ __( 'Year', 'melipayamak-otp' ) }
-								</span>
-								<select
-									id={ id + '-year' }
-									aria-label={ __(
-										'Year',
-										'melipayamak-otp'
-									) }
-									value={ navigation.year }
-									onChange={ ( event ) =>
-										changeYear(
-											Number( event.target.value )
-										)
-									}
-								>
-									{ yearOptions.map( ( year ) => (
-										<option key={ year } value={ year }>
-											{ new Intl.NumberFormat( 'fa-IR', {
-												useGrouping: false,
-											} ).format( year ) }
-										</option>
-									) ) }
-								</select>
-							</label>
-						</div>
-						<button
-							type="button"
-							aria-label={ __( 'Next month', 'melipayamak-otp' ) }
-							onClick={ () =>
-								setViewDate(
-									shiftJalaliCalendarMonth( viewDate, 1 )
-								)
-							}
-						>
-							›
-						</button>
-					</div>
-					<div className="otp-app__jalali-calendar-weekdays">
-						{ weekdays.map( ( weekday ) => (
-							<span key={ weekday }>{ weekday }</span>
-						) ) }
-					</div>
-					<div className="otp-app__jalali-calendar-days">
-						{ calendar.dates.map( ( date, index ) =>
-							date ? (
+							<div
+								className="otp-app__jalali-calendar-header"
+								dir="rtl"
+								style={ { direction: 'rtl' } }
+							>
 								<button
-									key={ date }
 									type="button"
-									className={
-										value === date
-											? 'otp-app__jalali-calendar-day is-selected'
-											: 'otp-app__jalali-calendar-day'
+									ref={ previousMonthRef }
+									aria-label={ __(
+										'Previous month',
+										'melipayamak-otp'
+									) }
+									onClick={ () =>
+										setViewDate(
+											shiftJalaliCalendarMonth(
+												viewDate,
+												-1
+											)
+										)
 									}
-									data-date={ date }
-									aria-label={ formatJalaliDate( date ) }
-									aria-pressed={ value === date }
-									onClick={ () => {
-										onChange( date );
-										closeCalendar();
-									} }
 								>
-									{ formatJalaliDay( date ) }
+									<LogsTablerIcon name="chevron-right" />
 								</button>
-							) : (
-								<span
-									key={ `empty-${ index }` }
-									aria-hidden="true"
-								/>
-							)
-						) }
-					</div>
-				</div>
-			) }
+								<div className="otp-app__jalali-calendar-selectors">
+									<label htmlFor={ id + '-month' }>
+										<span className="screen-reader-text">
+											{ __( 'Month', 'melipayamak-otp' ) }
+										</span>
+										<select
+											id={ id + '-month' }
+											aria-label={ __(
+												'Month',
+												'melipayamak-otp'
+											) }
+											value={ navigation.month }
+											onChange={ ( event ) =>
+												changeMonth(
+													Number( event.target.value )
+												)
+											}
+										>
+											{ navigation.months.map(
+												( month ) => (
+													<option
+														key={ month.value }
+														value={ month.value }
+													>
+														{ month.label }
+													</option>
+												)
+											) }
+										</select>
+									</label>
+									<label htmlFor={ id + '-year' }>
+										<span className="screen-reader-text">
+											{ __( 'Year', 'melipayamak-otp' ) }
+										</span>
+										<select
+											id={ id + '-year' }
+											aria-label={ __(
+												'Year',
+												'melipayamak-otp'
+											) }
+											value={ navigation.year }
+											onChange={ ( event ) =>
+												changeYear(
+													Number( event.target.value )
+												)
+											}
+										>
+											{ yearOptions.map( ( year ) => (
+												<option
+													key={ year }
+													value={ year }
+												>
+													{ new Intl.NumberFormat(
+														'fa-IR',
+														{
+															useGrouping: false,
+														}
+													).format( year ) }
+												</option>
+											) ) }
+										</select>
+									</label>
+								</div>
+								<button
+									type="button"
+									aria-label={ __(
+										'Next month',
+										'melipayamak-otp'
+									) }
+									disabled={ isLastMonthOfCurrentYear }
+									onClick={ () =>
+										setViewDate(
+											shiftJalaliCalendarMonth(
+												viewDate,
+												1
+											)
+										)
+									}
+								>
+									<LogsTablerIcon name="chevron-left" />
+								</button>
+							</div>
+							<div
+								className="otp-app__jalali-calendar-weekdays"
+								dir="rtl"
+								style={ { direction: 'rtl' } }
+							>
+								{ weekdays.map( ( weekday ) => (
+									<span key={ weekday }>{ weekday }</span>
+								) ) }
+							</div>
+							<div
+								className="otp-app__jalali-calendar-days"
+								dir="rtl"
+								style={ { direction: 'rtl' } }
+							>
+								{ calendar.dates.map( ( date, index ) =>
+									date ? (
+										<button
+											key={ date }
+											type="button"
+											className={
+												value === date
+													? 'otp-app__jalali-calendar-day is-selected'
+													: 'otp-app__jalali-calendar-day'
+											}
+											data-date={ date }
+											aria-label={ formatJalaliDate(
+												date
+											) }
+											aria-pressed={ value === date }
+											onClick={ () => {
+												onChange( date );
+												closeCalendar();
+											} }
+										>
+											{ formatJalaliDay( date ) }
+										</button>
+									) : (
+										<span
+											key={ `empty-${ index }` }
+											aria-hidden="true"
+										/>
+									)
+								) }
+							</div>
+						</div>
+					</div>,
+					document.body
+				) }
 		</div>
 	);
 }

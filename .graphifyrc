@@ -1,0 +1,4 @@
+# Bound the context returned by graph queries; override per query when needed.
+query_budget=1500
+query_depth=2
+demote_docs=true

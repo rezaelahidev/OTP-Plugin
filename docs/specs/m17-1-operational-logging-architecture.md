@@ -1,8 +1,9 @@
 # M17.1 — Operational Logging Storage, Retention & Management Architecture
 
-**Status:** Architecture proposal for issue [#78](https://github.com/rezaelahidev/OTP-Plugin/issues/78)  
+**Status:** Approved architecture; specification merged in [PR #82](https://github.com/rezaelahidev/OTP-Plugin/pull/82). Backend implementation delivered by [PR #83](https://github.com/rezaelahidev/OTP-Plugin/pull/83).  
+**Issue:** [#78](https://github.com/rezaelahidev/OTP-Plugin/issues/78)  
 **Milestone:** M17 — Operational Logging & Admin Log Viewer  
-**Scope:** Design only. This document does not implement storage, routes, UI, scheduled jobs, or runtime logger changes.
+**Scope:** Architecture decision record and implementation contract. Runtime storage and backend behavior are delivered by M17.2; the Logs interface and security verification are tracked by M17.3 and M17.4.
 
 ## 1. Executive decision
 
@@ -45,19 +46,19 @@ The source audit identifies these producer values (these are implementation inpu
 
 | Event | Component values | Reason values | Status values | Numeric values |
 |---|---|---|---|---|
-| `authentication.request_blocked` | `otp` | `invalid_request`, `mode_disabled`, `rate_limited`, `challenge_unavailable` | — | — |
-| `authentication.delivery_failed` | `otp` | `delivery_indeterminate`, `delivery_rejected` | — | — |
-| `authentication.verification_failed` | `otp`, `password` | `invalid_request`, `challenge_unavailable`, `invalid_code`, `mode_or_input_invalid`, `rate_limited`, `invalid_credentials` | — | — |
+| `authentication.request_blocked` | `otp` | `invalid_request`, `mode_disabled`, `rate_limited`, `challenge_unavailable` | 400, 429, 503 (reason-specific) | — |
+| `authentication.delivery_failed` | `otp` | `delivery_indeterminate`, `delivery_rejected` | 503 | — |
+| `authentication.verification_failed` | `otp`, `password` | `invalid_request`, `challenge_unavailable`, `invalid_code`, `mode_or_input_invalid`, `rate_limited`, `invalid_credentials` | 400 | — |
 | `authentication.succeeded` | `authentication` | `verified_identity` | — | — |
 | `authentication.registration_succeeded` | `registration` | `verified_phone` | — | — |
 | `phone_identity.conflict` | `registration` | `identity_claim_conflict` | — | — |
-| `phone_migration.conflict` | `migration` | `duplicate_phone`, `identity_conflict` | — | `count` = duplicate + identity-conflict candidates |
-| `phone_migration.batch_completed` | `migration` | — | `finalizing`, `needs_review`, `completed` | `count` = migrated candidates |
+| `phone_migration.conflict` | `migration` | `duplicate_phone`, `identity_conflict` | — | `count` = duplicate + identity-conflict candidates; `batch` = finalization ordinal |
+| `phone_migration.batch_completed` | `migration` | — | `finalizing`, `needs_review`, `completed` | `count` = migrated candidates; `batch` = finalization ordinal |
 | `authentication.delivery_metadata_failed` (currently rejected) | `otp` | `receipt_persistence_failed` | — | — |
 
-The migrator may also transition through `scanning` and `ready` during its own scan workflow, but the currently observed `phone_migration.batch_completed` emission occurs after finalization and emits the finalization state. M17.2 must verify the live call sites again before freezing the enum map.
+The migrator may also transition through `scanning` and `ready` during its own scan workflow, but the `phone_migration.batch_completed` event is emitted after finalization and carries only the allowlisted finalization states. M17.5 confirms the live producer mapping and adds the bounded finalization ordinal to both migration aggregate events.
 
-The current `batch` context key is accepted by the logger but no producer was found supplying it. Keep it out of persisted records until a reviewed producer actually needs it; do not create data fields just because the generic sanitizer currently permits them.
+The M17.5 review has now approved a concrete producer for `batch`: the legacy phone migrator supplies a 1-based finalization-batch sequence to its two migration aggregate events. The logger accepts it only for those events and only as an integer from 1 through 1,000,000,000. This supersedes the earlier audit observation that no producer supplied the field; it does not authorize batch values on unrelated events.
 
 ### Audit findings to resolve in implementation
 
@@ -103,6 +104,19 @@ Do not add a generic `context`, `message`, `details`, `request`, or `metadata` c
 - For `phone_migration.batch_completed`, allow only the known state labels produced by the migrator; never accept arbitrary status strings.
 - Unknown events, unknown context keys, invalid enum values, invalid types, and out-of-range numbers are discarded before both persistence and existing emission.
 - Severity mapping is deterministic and centrally defined. Producers cannot downgrade or upgrade severity.
+
+### M17.5 producer contract reconciliation
+
+The M17.5 review completed the producer mapping for the nullable metadata columns without changing the record schema or REST DTO:
+
+| Field | Approved producer | Validation and meaning |
+|---|---|---|
+| `status_code` | `AuthenticationService` authentication failure events | Fixed WordPress response status for the known outcome: 400 for generic invalid/mode-disabled/verification failures, 429 for OTP-request throttling, and 503 for challenge creation or delivery failure. Verification failures, including an unavailable verification challenge, retain their generic 400 response. The logger still accepts only integer values 100–599. |
+| `status_label` | `LegacyPhoneMetadataMigrator::finalize_batch()` | Only `finalizing`, `needs_review`, or `completed`; remains null for unrelated events. |
+| `count` | Migration conflict and batch-completed events | Bounded aggregate number of affected or migrated candidates; no user IDs or per-user data. |
+| `batch` | Migration conflict and batch-completed events | 1-based finalization-batch ordinal for the current migration run, bounded to 1–1,000,000,000; increments across retries and resets only when a new migration starts. |
+
+The migration conflict and batch-completed records emitted during one finalization call carry the same batch ordinal. The batch field is not populated for authentication events or other event types. All fields remain nullable when an event has no meaningful value for them.
 
 ## 5. Privacy and security contract
 
@@ -213,9 +227,9 @@ The route contract is design guidance for M17.2/M17.3; route registration is not
 
 Required synthetic canaries include a phone number, OTP, password, API token, provider receipt, URL, IP address, user/challenge identifiers, exception message, and arbitrary nested payload. Assertions must inspect the persisted row and every externally observable logging surface, not only the in-memory event action.
 
-## 12. Decisions requiring confirmation
+## 12. Confirmed policy implemented
 
-The architecture is internally consistent, but these product-policy defaults should be confirmed before M17.2 implements them:
+The M17.1 policy was accepted and implemented by M17.2 (issue [#79](https://github.com/rezaelahidev/OTP-Plugin/issues/79), [PR #83](https://github.com/rezaelahidev/OTP-Plugin/pull/83)):
 
 1. Retention: 30 days.
 2. Maximum: 10,000 records per site.
@@ -223,4 +237,4 @@ The architecture is internally consistent, but these product-policy defaults sho
 4. Severity taxonomy: info / warning / error, with fixed event-to-severity mapping.
 5. Clear operation: clear all rows up to a high-water ID, preserving events created during the clear.
 
-No code-level implementation is authorized by this architecture document. Changes to the event taxonomy or retention policy beyond the decisions above require explicit review.
+These are implemented contracts, not pending confirmations. Changes to the event taxonomy or retention policy beyond the approved decisions require explicit review.

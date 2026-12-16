@@ -131,6 +131,7 @@ final class LegacyPhoneMetadataMigrator {
 			'status'       => 'scanning',
 			'cursor'       => 0,
 			'final_cursor' => 0,
+			'final_batch'  => 0,
 			'source_keys'  => $validated_keys,
 			'started_at'   => gmdate( 'Y-m-d H:i:s' ),
 		);
@@ -278,6 +279,10 @@ final class LegacyPhoneMetadataMigrator {
 		}
 
 		$state['status'] = 'finalizing';
+		$state['final_batch'] = min(
+			1000000000,
+			max( 0, (int) ( $state['final_batch'] ?? 0 ) ) + 1
+		);
 		$batch_size      = $this->normalize_batch_size( $batch_size );
 		$query           = $this->database->prepare(
 			'SELECT user_id, phone_e164 FROM ' . $this->get_table_name() . ' WHERE status = %s AND user_id > %d ORDER BY user_id ASC LIMIT %d',
@@ -382,6 +387,7 @@ final class LegacyPhoneMetadataMigrator {
 					'component' => 'migration',
 					'reason'    => 0 < $counts['duplicate'] ? 'duplicate_phone' : 'identity_conflict',
 					'count'     => $counts['duplicate'] + $counts['identity_conflict'],
+					'batch'     => (int) $state['final_batch'],
 				)
 			);
 		}
@@ -391,6 +397,7 @@ final class LegacyPhoneMetadataMigrator {
 				'component' => 'migration',
 				'status'    => $state['status'],
 				'count'     => $counts['migrated'],
+				'batch'     => (int) $state['final_batch'],
 			)
 		);
 

@@ -2799,24 +2799,3 @@ msgstr ""
 #: build/index.js:1
 msgid "A sender line is required."
 msgstr ""
-
-
-#: src/admin/components/UsageGuide.tsx:26
-#: build/index.js:1
-msgid "Finish guide"
-msgstr ""
-
-#: src/admin/components/UsageGuide.tsx:27
-#: build/index.js:1
-msgid "Continue"
-msgstr ""
-
-#: src/admin/components/UsageGuide.tsx:28
-#: build/index.js:1
-msgid "Back"
-msgstr ""
-
-#: src/admin/components/UsageGuide.tsx:39
-#: build/index.js:1
-msgid "Welcome to MeliPayamak OTP"
-msgstr ""

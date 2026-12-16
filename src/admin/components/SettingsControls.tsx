@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from '@wordpress/element';
 import type { ChangeEvent, ReactNode } from 'react';
 
 type FieldProps = {
@@ -181,31 +182,67 @@ export function SelectControl( {
 	error,
 	disabled = false,
 }: SelectControlProps ) {
+	const fieldRef = useRef< HTMLDivElement >( null );
+	const selectRef = useRef< HTMLSelectElement >( null );
+	const [ isFocused, setIsFocused ] = useState( false );
+
+	useEffect( () => {
+		if ( ! isFocused ) {
+			return;
+		}
+
+		const handleOutsidePointerDown = ( event: PointerEvent ) => {
+			if (
+				event.target instanceof Node &&
+				! fieldRef.current?.contains( event.target )
+			) {
+				selectRef.current?.blur();
+			}
+		};
+
+		document.addEventListener(
+			'pointerdown',
+			handleOutsidePointerDown,
+			true
+		);
+		return () =>
+			document.removeEventListener(
+				'pointerdown',
+				handleOutsidePointerDown,
+				true
+			);
+	}, [ isFocused ] );
+
 	return (
-		<SettingsField
-			description={ description }
-			error={ error }
-			id={ id }
-			label={ label }
-		>
-			<select
-				aria-describedby={ descriptionId( id, description, error ) }
-				aria-invalid={ error ? true : undefined }
-				className="otp-app__select"
-				disabled={ disabled }
+		<div ref={ fieldRef }>
+			<SettingsField
+				description={ description }
+				error={ error }
 				id={ id }
-				onChange={ ( event: ChangeEvent< HTMLSelectElement > ) =>
-					onChange( event.currentTarget.value )
-				}
-				value={ value }
+				label={ label }
 			>
-				{ options.map( ( option ) => (
-					<option key={ option.value } value={ option.value }>
-						{ option.label }
-					</option>
-				) ) }
-			</select>
-		</SettingsField>
+				<select
+					ref={ selectRef }
+					aria-describedby={ descriptionId( id, description, error ) }
+					aria-invalid={ error ? true : undefined }
+					className="otp-app__select"
+					disabled={ disabled }
+					id={ id }
+					onBlur={ () => setIsFocused( false ) }
+					onChange={ ( event: ChangeEvent< HTMLSelectElement > ) =>
+						onChange( event.currentTarget.value )
+					}
+					onFocus={ () => setIsFocused( true ) }
+					value={ value }
+				>
+					{ options.map( ( option ) => (
+						<option key={ option.value } value={ option.value }>
+							{ option.label }
+						</option>
+					) ) }
+				</select>
+			</SettingsField>
+		</div>
 	);
 }
 

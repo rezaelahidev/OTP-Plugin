@@ -33,6 +33,15 @@ test.beforeEach( async ( { page } ) => {
 	} );
 } );
 
+function isLogsRestUrl( url: URL ): boolean {
+	const logsRoute = '/melipayamak-otp/v1/logs';
+
+	return url.origin === baseUrl.origin && (
+		url.pathname === '/wp-json' + logsRoute ||
+		url.searchParams.get( 'rest_route' ) === logsRoute
+	);
+}
+
 async function overrideWordPressSiteLocale(
 	page: import( '@playwright/test' ).Page,
 	locale: string
@@ -399,9 +408,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( saveButton ).toBeDisabled();
 	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toBeVisible();
 	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
-
-	const saveRequests: string[] = [];
-	page.on( 'request', ( request ) => {
+	const saveRequests: string[] = [];	page.on( 'request', ( request ) => {
 		if (
 			request.method() === 'POST' &&
 			new URL( request.url() ).pathname.endsWith(
@@ -555,7 +562,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await overrideWordPressSiteLocale( page, 'fa-IR' );
 	const requests: Array<{ method: string; url: URL; nonce: string | undefined }> = [];
 	await page.route(
-		'**/wp-json/melipayamak-otp/v1/logs**',
+		isLogsRestUrl,
 		async ( route ) => {
 			const request = route.request();
 			const url = new URL( request.url() );
@@ -566,6 +573,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			} );
 
 			if ( request.method() === 'DELETE' ) {
+				await new Promise( ( resolve ) => setTimeout( resolve, 150 ) );
 				await route.fulfill( {
 					status: 200,
 					contentType: 'application/json',
@@ -575,6 +583,9 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 			}
 
 			const secondPage = url.searchParams.get( 'before_id' ) === '100';
+			if ( secondPage ) {
+				await new Promise( ( resolve ) => setTimeout( resolve, 150 ) );
+			}
 			const item = secondPage
 				? {
 						id: 99,
@@ -617,9 +628,130 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	const filterOpener = logsPanel.getByRole( 'button', {
+		name: 'Log filters',
+	} );
+	const toolbarReset = logsPanel.getByRole( 'button', { name: 'Reset', exact: true } );
+	for ( const direction of [ 'ltr', 'rtl' ] ) {
+		await logsPanel.evaluate( ( element, dir ) => element.setAttribute( 'dir', dir ), direction );
+		const pageSizeBox = await logsPanel.getByRole( 'combobox', { name: 'Rows per page' } ).boundingBox();
+		const filterBox = await filterOpener.boundingBox();
+		if ( ! pageSizeBox || ! filterBox ) {
+			throw new Error( 'Both Logs toolbar controls must be measurable.' );
+		}
+		expect( pageSizeBox.x + pageSizeBox.width ).toBeLessThan( filterBox.x );
+	}
+	await logsPanel.evaluate( ( element ) => element.removeAttribute( 'dir' ) );
+	await expect( toolbarReset ).toBeDisabled();
+	await expect( filterOpener ).toHaveCSS( 'align-items', 'center' );
+	await expect(
+		adminApp.getByRole( 'heading', { name: 'Operational log history', exact: true } )
+	).toHaveCount( 1 );
+	await expect(
+		filterOpener.locator( '.otp-app__logs-icon--adjustments-horizontal' )
+	).toBeVisible();
+	await expect(
+		page.getByRole( 'dialog', { name: 'Log filters' } )
+	).toHaveCount( 0 );
+	await filterOpener.click();
+	const filtersDialog = page.getByRole( 'dialog', { name: 'Log filters' } );
+	await expect( filtersDialog ).toBeVisible();
+	const severitySelect = filtersDialog.locator( '#otp-logs-filter-severity' );
+	const categorySelect = filtersDialog.locator( '#otp-logs-filter-category' );
+	const eventSelect = filtersDialog.locator( '#otp-logs-filter-event' );
+	await expect( severitySelect ).toHaveClass( /otp-app__select/ );
+	await expect( categorySelect ).toHaveClass( /otp-app__select/ );
+	await expect( eventSelect ).toHaveClass( /otp-app__select/ );
+	await expect( filtersDialog.locator( '.otp-app__field' ) ).toHaveCount( 3 );
+	await expect( severitySelect ).toHaveCSS( 'min-height', '48px' );
+	await expect( severitySelect ).toHaveCSS( 'border-radius', '3px' );
+	await expect( severitySelect ).toHaveCSS( 'border-top-color', 'rgb(234, 239, 245)' );
+	await expect(
+		filtersDialog.locator( '.otp-app__field-label' ).first()
+	).toHaveCSS( 'color', 'rgb(71, 75, 83)' );
+	await expect(
+		filtersDialog.locator( '.otp-app__logs-filters' )
+	).toHaveCSS( 'box-shadow', 'none' );
+	await expect(
+		filtersDialog.getByRole( 'button', { name: 'Apply filters' } )
+	).toHaveClass( /button-primary/ );
+	const applyButton = filtersDialog.getByRole( 'button', {
+		name: 'Apply filters',
+	} );
+	await expect( applyButton ).toHaveCSS( 'min-height', '46px' );
+	await expect( applyButton ).toHaveCSS( 'border-radius', '50px' );
+	await expect( applyButton ).toHaveCSS( 'background-color', 'rgb(106, 200, 71)' );
+	const resetButton = filtersDialog.getByRole( 'button', {
+		name: 'Reset',
+		exact: true,
+	} );
+	await expect( resetButton ).toHaveClass( /otp-app__field-action/ );
+	await expect( resetButton ).toHaveCSS( 'min-height', '46px' );
+	const actionLayout = await filtersDialog
+		.locator( '.otp-app__logs-filter-actions' )
+		.evaluate( ( element ) => {
+			const actions = Array.from( element.querySelectorAll( 'button' ) );
+			return {
+				width: ( element as HTMLElement ).clientWidth,
+				buttons: actions.map( ( button ) => ( {
+					width: button.offsetWidth,
+					top: button.offsetTop,
+					height: button.offsetHeight,
+				} ) ),
+			};
+		} );
+	expect( actionLayout.buttons ).toHaveLength( 2 );
+	expect( actionLayout.buttons[ 0 ].width ).toBe( actionLayout.width );
+	expect( actionLayout.buttons[ 1 ].width ).toBe( actionLayout.width );
+	expect(
+		actionLayout.buttons[ 0 ].top + actionLayout.buttons[ 0 ].height
+	).toBeLessThan( actionLayout.buttons[ 1 ].top );
+	await expect(
+		resetButton.locator( '.otp-app__logs-icon--refresh' )
+	).toBeVisible();
+	const filterGrid = filtersDialog.locator( '.otp-app__logs-filters' );
+	await expect.poll( async () =>
+		filterGrid.evaluate( ( element ) =>
+			getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
+		)
+	).toBe( 1 );
+	await expect(
+		filtersDialog.locator( '.otp-app__logs-filter-actions' )
+	).toHaveCSS( 'grid-column-start', 'auto' );
+	await expect(
+		filtersDialog.locator( '.otp-app__logs-filter-selects' )
+	).toHaveCSS( 'grid-row-start', 'auto' );
+	await expect(
+		filtersDialog.locator( '.otp-app__logs-filter-dates' )
+	).toHaveCSS( 'grid-row-start', 'auto' );
+
+	await severitySelect.focus();
+	await expect( severitySelect ).toBeFocused();
+	await filtersDialog.locator( '.components-modal__header' ).click();
+	await expect( severitySelect ).not.toBeFocused();
 	await page.setViewportSize( { width: 390, height: 844 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await logsPanel.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
+
+	const applyBox = await applyButton.boundingBox();
+	const resetBox = await resetButton.boundingBox();
+	if ( ! applyBox || ! resetBox ) {
+		throw new Error( 'Both filter actions must be measurable.' );
+	}
+	expect( applyBox.y + applyBox.height ).toBeLessThan( resetBox.y );
+	expect( applyBox.width ).toBe( resetBox.width );
+
+	const filterDimensions = await filtersDialog
+		.locator( '.otp-app__logs-filters' )
+		.evaluate( ( element ) => ( {
+			scrollWidth: element.scrollWidth,
+			clientWidth: element.clientWidth,
+		} ) );
+	expect( filterDimensions.scrollWidth ).toBeLessThanOrEqual(
+		filterDimensions.clientWidth
+	);
+	await filtersDialog.getByRole( 'button', { name: 'Close' } ).click();
+	await expect( filtersDialog ).toHaveCount( 0 );
 	expect(
 		await logsPanel.evaluate( ( element ) => getComputedStyle( element ).direction )
 	).toBe( 'rtl' );
@@ -636,24 +768,98 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'OTP delivery failed' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'Clear all logs' } )
+	).toHaveClass( /otp-app__button--danger/ );
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'View details' } )
+	).toHaveClass( /otp-app__field-action/ );
+	await expect(
+		logsPanel.getByRole( 'button', { name: 'Load more' } )
+	).toHaveClass( /otp-app__field-action/ );
 	await expect( logsPanel.locator( 'input[type="search"]' ) ).toHaveCount( 0 );
 	await expect( logsPanel.getByRole( 'button', { name: 'Delete' } ) ).toHaveCount( 0 );
 	expect( requests[ 0 ]?.nonce ).toBeTruthy();
+	const rowsPerPage = logsPanel.getByRole( 'combobox', {
+		name: 'Rows per page',
+	} );
+	await expect( rowsPerPage ).toHaveValue( '20' );
+	expect( requests[ 0 ]?.url.searchParams.get( 'page_size' ) ).toBe( '20' );
+	await expect( rowsPerPage.locator( 'option' ) ).toHaveText( [
+		'20',
+		'50',
+		'100',
+	] );
 
-	await logsPanel.getByLabel( 'Severity' ).selectOption( 'error' );
-	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await filterOpener.click();
+	await expect( filtersDialog ).toBeVisible();
+	await severitySelect.selectOption( 'error' );
+	await categorySelect.selectOption( 'delivery' );
+	await eventSelect.selectOption( 'authentication.delivery_failed' );
+	await expect(
+		filtersDialog.locator( '.otp-app__logs-icon--check' )
+	).toBeVisible();
+	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
-	expect( requests[ requests.length - 1 ]?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBe( 'error' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBe( 'delivery' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBe( 'authentication.delivery_failed' );
 
-	const fromDateTrigger = logsPanel.getByRole( 'button', {
+	await expect( toolbarReset ).toBeEnabled();
+	const filterCount = filterOpener.locator( '.otp-app__logs-filter-count' );
+	await expect( filterCount ).toHaveText( '3' );
+	await expect( filterCount ).toHaveCSS( 'align-items', 'center' );
+	await toolbarReset.click();
+	await expect( filterCount ).toHaveCount( 0 );
+	await expect.poll( () => requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
+	await expect( filtersDialog ).toHaveCount( 0 );
+	await filterOpener.click();
+	await expect( filtersDialog ).toBeVisible();
+	const fromDateTrigger = filtersDialog.getByRole( 'button', {
 		name: 'From date (Jalali)',
 	} );
+	const modalScrollHeight = await filtersDialog.locator( '.components-modal__content' ).evaluate(
+		( element ) => element.scrollHeight
+	);
 	await fromDateTrigger.click();
-	const fromCalendar = logsPanel.getByRole( 'dialog', {
+	const fromCalendar = page.getByRole( 'dialog', {
 		name: 'From date (Jalali)',
 	} );
 	await expect( fromCalendar ).toBeVisible();
+	await expect( fromCalendar ).toHaveCSS( 'position', 'fixed' );
+	await expect( filtersDialog.locator( '.components-modal__content' ) ).toHaveJSProperty(
+		'scrollHeight',
+		modalScrollHeight
+	);
+	await expect( fromDateTrigger ).toHaveAttribute( 'aria-expanded', 'true' );
+	await expect(
+		fromDateTrigger.locator( '.otp-app__logs-icon--calendar' )
+	).toHaveCSS( 'mask-image', /^url\(/ );
+	await page.keyboard.press( 'Escape' );
+	await expect( fromCalendar ).toHaveCount( 0 );
+	await expect( filtersDialog ).toBeVisible();
+	await expect( fromDateTrigger ).toBeFocused();
+	await fromDateTrigger.press( 'Enter' );
+	await expect( fromCalendar ).toBeVisible();
+	const toDateTrigger = filtersDialog.getByRole( 'button', {
+		name: 'To date (Jalali)',
+	} );
+	const toCalendar = page.getByRole( 'dialog', {
+		name: 'To date (Jalali)',
+	} );
+	await page.keyboard.press( 'Escape' );
+	await toDateTrigger.click();
+	await expect( fromCalendar ).toHaveCount( 0 );
+	await expect( toCalendar ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+	await fromDateTrigger.click();
+	await expect( toCalendar ).toHaveCount( 0 );
 	await expect( fromCalendar ).toHaveCSS( 'direction', 'rtl' );
+	await expect( fromDateTrigger ).toHaveCSS( 'min-height', '48px' );
+	await expect( fromCalendar ).toHaveCSS( 'background-color', 'rgb(255, 255, 255)' );
+	await expect(
+		fromCalendar.locator( '.otp-app__jalali-calendar-header button' ).first()
+	).toHaveCSS( 'height', '38px' );
 	const calendarSelectors = fromCalendar.locator(
 		'.otp-app__jalali-calendar-selectors select'
 	);
@@ -662,26 +868,101 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const initialYearOptions = await yearSelect.locator( 'option' ).evaluateAll(
 		( options ) => options.map( ( option ) => ( option as HTMLOptionElement ).value )
 	);
+	expect(
+		initialYearOptions.every(
+			( year ) => Number( year ) <= Number( initialYear )
+		)
+	).toBe( true );
+	const weekdayCells = fromCalendar.locator(
+		'.otp-app__jalali-calendar-weekdays span'
+	);
+	const saturdayBox = await weekdayCells.first().boundingBox();
+	const fridayBox = await weekdayCells.last().boundingBox();
+	if ( ! saturdayBox || ! fridayBox ) {
+		throw new Error( 'Jalali weekday headers must be measurable.' );
+	}
+	expect( saturdayBox.x ).toBeGreaterThan( fridayBox.x );
+
+	const dayPositions = await fromCalendar
+		.locator( '.otp-app__jalali-calendar-days button[data-date]' )
+		.evaluateAll( ( buttons ) => {
+			const rows = new Map< number, Array< { date: string; x: number } > >();
+			buttons.forEach( ( button ) => {
+				const rect = button.getBoundingClientRect();
+				const row = Math.round( rect.y );
+				const dates = rows.get( row ) || [];
+				dates.push( {
+					date: button.getAttribute( 'data-date' ) || '',
+					x: rect.x,
+				} );
+				rows.set( row, dates );
+			} );
+			const row = Array.from( rows.values() ).find(
+				( dates ) => dates.length > 1
+			);
+			return ( row || [] )
+				.sort( ( first, second ) =>
+					first.date.localeCompare( second.date )
+				)
+				.map( ( date ) => date.x );
+		} );
+	expect( dayPositions.length ).toBeGreaterThan( 1 );
+	expect(
+		dayPositions.every(
+			( position, index ) =>
+				index === 0 || dayPositions[ index - 1 ] > position
+		)
+	).toBe( true );
+	const calendarHeader = fromCalendar.locator(
+		'.otp-app__jalali-calendar-header'
+	);
+	const controlHeights = await calendarHeader
+		.locator( 'button, select' )
+		.evaluateAll( ( controls ) =>
+			controls.map( ( control ) =>
+				Math.round( control.getBoundingClientRect().height )
+			)
+		);
+	expect( new Set( controlHeights ) ).toEqual( new Set( [ 38 ] ) );
+	await filtersDialog.locator( '.components-modal__header' ).click();
+	await expect( fromCalendar ).toHaveCount( 0 );
+	await fromDateTrigger.click();
+	await expect( fromCalendar ).toBeVisible();
 	await yearSelect.click();
 	await expect( yearSelect ).toHaveValue( initialYear );
+	const currentYear = Number( initialYear );
+	await yearSelect.selectOption( String( currentYear ) );
+	await calendarSelectors.nth( 0 ).selectOption( '11' );
+	const nextMonthButton = fromCalendar.getByRole( 'button', {
+		name: 'Next month',
+	} );
+	await expect( nextMonthButton ).toBeEnabled();
+	await nextMonthButton.click();
+	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );
+	await expect( nextMonthButton ).toBeDisabled();
+	const previousYear = String( currentYear - 1 );
+	await yearSelect.selectOption( previousYear );
 	await calendarSelectors.nth( 0 ).selectOption( '12' );
-	await yearSelect.selectOption( '1404' );
-	await expect( yearSelect ).toHaveValue( '1404' );
+	await expect( yearSelect ).toHaveValue( previousYear );
 	await expect(
 		await yearSelect.locator( 'option' ).evaluateAll(
 			( options ) => options.map( ( option ) => ( option as HTMLOptionElement ).value )
 		)
 	).toEqual( initialYearOptions );
 	await yearSelect.click();
-	await expect( yearSelect ).toHaveValue( '1404' );
+	await expect( yearSelect ).toHaveValue( previousYear );
 	await expect( calendarSelectors.nth( 0 ) ).toHaveValue( '12' );
 	await expect(
 		calendarSelectors.nth( 1 ).locator( 'option:checked' )
-	).toHaveText( '۱۴۰۴' );
+	).toHaveText(
+		new Intl.NumberFormat( 'fa-IR', { useGrouping: false } ).format(
+			Number( previousYear )
+		)
+	);
 	await expect( calendarSelectors.nth( 1 ).locator( 'option:checked' ) ).not.toContainText( /[,٬]/ );
-	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'border-radius', '9px' );
+	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'border-radius', '3px' );
 	await expect( calendarSelectors.nth( 0 ) ).toHaveCSS( 'appearance', 'none' );
-	await expect( calendarSelectors.nth( 1 ) ).toHaveCSS( 'border-radius', '9px' );
+	await expect( calendarSelectors.nth( 1 ) ).toHaveCSS( 'border-radius', '3px' );
 	const fromDay = fromCalendar
 		.locator( '.otp-app__jalali-calendar-day' )
 		.first();
@@ -689,25 +970,40 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( selectedIsoDate ).toMatch( /^\d{4}-\d{2}-\d{2}$/ );
 	await fromDay.click();
 
-	const toDateTrigger = logsPanel.getByRole( 'button', {
-		name: 'To date (Jalali)',
-	} );
 	await toDateTrigger.click();
-	const toCalendar = logsPanel.getByRole( 'dialog', {
-		name: 'To date (Jalali)',
-	} );
 	await toCalendar
 		.locator( `[data-date="${ selectedIsoDate }"]` )
 		.click();
 
-	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
-	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 3 );
+	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 4 );
 	expect(
 		requests.at( -1 )?.url.searchParams.get( 'date_from' )
 	).toBe( selectedIsoDate );
 	expect(
 		requests.at( -1 )?.url.searchParams.get( 'date_to' )
 	).toBe( selectedIsoDate );
+
+	await expect( filtersDialog ).toHaveCount( 0 );
+	await filterOpener.click();
+	await filtersDialog.getByRole( 'button', { name: 'Reset', exact: true } ).click();
+	await expect( severitySelect ).toHaveValue( '' );
+	await expect( categorySelect ).toHaveValue( '' );
+	await expect( eventSelect ).toHaveValue( '' );
+	await expect(
+		filtersDialog.locator( '.otp-app__jalali-date-trigger' ).nth( 0 )
+	).toContainText( '—' );
+	await expect(
+		filtersDialog.locator( '.otp-app__jalali-date-trigger' ).nth( 1 )
+	).toContainText( '—' );
+	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 5 );
+	expect( requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_from' ) ).toBeNull();
+	expect( requests.at( -1 )?.url.searchParams.get( 'date_to' ) ).toBeNull();
+	await filtersDialog.getByRole( 'button', { name: 'Close' } ).click();
+	await expect( filtersDialog ).toHaveCount( 0 );
 
 	await logsPanel.getByRole( 'button', { name: 'View details' } ).click();
 	const details = page.getByRole( 'dialog' );
@@ -726,17 +1022,49 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 						.length
 			)
 	).toBe( 1 );
-	await page.keyboard.press( 'Escape' );
+	await details.getByRole( 'button', { name: 'Close' } ).click();
 	await expect( details ).toHaveCount( 0 );
 
-	await logsPanel.getByRole( 'button', { name: 'Load more' } ).click();
+	const loadMoreButton = logsPanel.locator(
+		'.otp-app__logs-pagination button'
+	);
+	await loadMoreButton.click();
+	await expect( loadMoreButton ).toBeDisabled();
+	await expect( loadMoreButton ).toContainText( 'Loading…' );
 	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
 	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBe( '100' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'page_size' ) ).toBe( '20' );
+
+	await rowsPerPage.selectOption( '50' );
+	await expect.poll( () => requests.at( -1 )?.url.searchParams.get( 'page_size' ) ).toBe( '50' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBeNull();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'OTP delivery failed' ) ).toBeVisible();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toHaveCount( 0 );
+	await loadMoreButton.click();
+	await expect( logsPanel.getByRole( 'table' ).getByText( 'Verification failed' ) ).toBeVisible();
+	expect( requests.at( -1 )?.url.searchParams.get( 'before_id' ) ).toBe( '100' );
+	expect( requests.at( -1 )?.url.searchParams.get( 'page_size' ) ).toBe( '50' );
 
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
-	const confirmation = page.getByRole( 'dialog' );
+	let confirmation = page.getByRole( 'dialog' );
 	await expect( confirmation ).toBeVisible();
-	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
+	await expect(
+		confirmation.getByRole( 'button', { name: 'Cancel' } )
+	).toHaveClass( /otp-app__button--neutral/ );
+	await confirmation.getByRole( 'button', { name: 'Cancel' } ).click();
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await expect(
+		confirmation.getByRole( 'button', { name: 'Confirm clear all' } )
+	).toHaveClass( /otp-app__button--danger/ );
+	const confirmClearButton = confirmation.locator(
+		'.otp-app__button--danger'
+	);
+	await confirmClearButton.click();
+	await expect( confirmClearButton ).toBeDisabled();
+	await expect( confirmation.getByRole( 'button', { name: 'Clearing…' } ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 	expect( requests[ requests.length - 1 ]?.method ).toBe( 'DELETE' );
@@ -752,7 +1080,7 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	await overrideWordPressSiteLocale( page, 'en-US' );
 	const requests: URL[] = [];
 	await page.route(
-		'**/wp-json/melipayamak-otp/v1/logs**',
+		isLogsRestUrl,
 		async ( route ) => {
 			requests.push( new URL( route.request().url() ) );
 			await route.fulfill( {
@@ -769,28 +1097,35 @@ test( 'Logs date filters use Gregorian pickers for an English site locale', asyn
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-logs' ).click();
 	const logsPanel = adminApp.locator( '#otp-panel-logs' );
+	await logsPanel.getByRole( 'button', { name: 'Log filters' } ).click();
+	const filtersDialog = page.getByRole( 'dialog', { name: 'Log filters' } );
+	await expect( filtersDialog ).toBeVisible();
 
-	await expect( logsPanel.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
+	await expect( logsPanel ).toHaveCSS( 'direction', 'ltr' );
+	await expect( filtersDialog.locator( '#otp-logs-filter-severity' ) ).toHaveClass( /otp-app__select/ );
+	await expect( filtersDialog.locator( '#otp-logs-filter-category' ) ).toHaveClass( /otp-app__select/ );
+	await expect( filtersDialog.locator( '#otp-logs-filter-event' ) ).toHaveClass( /otp-app__select/ );
+	await expect( filtersDialog.locator( 'input[type="date"]' ) ).toHaveCount( 2 );
 	await expect(
-		logsPanel.locator( 'input[type="date"]' ).first()
+		filtersDialog.locator( 'input[type="date"]' ).first()
 	).toHaveAttribute( 'lang', 'en-US' );
 	await expect(
-		logsPanel.locator( '.otp-app__jalali-date-picker' )
+		filtersDialog.locator( '.otp-app__jalali-date-picker' )
 	).toHaveCount( 0 );
 	await expect(
-		logsPanel.getByLabel( 'From date (Gregorian)' )
+		filtersDialog.getByLabel( 'From date (Gregorian)' )
 	).toBeVisible();
 	await expect(
-		logsPanel.getByLabel( 'To date (Gregorian)' )
+		filtersDialog.getByLabel( 'To date (Gregorian)' )
 	).toBeVisible();
 
-	await logsPanel
+	await filtersDialog
 		.getByLabel( 'From date (Gregorian)' )
 		.fill( '2026-12-01' );
-	await logsPanel
+	await filtersDialog
 		.getByLabel( 'To date (Gregorian)' )
 		.fill( '2026-12-12' );
-	await logsPanel.getByRole( 'button', { name: 'Apply filters' } ).click();
+	await filtersDialog.getByRole( 'button', { name: 'Apply filters' } ).click();
 	await expect.poll( () => requests.length ).toBeGreaterThanOrEqual( 2 );
 	expect( requests.at( -1 )?.searchParams.get( 'date_from' ) ).toBe(
 		'2026-12-01'
@@ -812,8 +1147,15 @@ test( 'Logs tab reads and clears a persisted record through real WordPress REST'
 	await expect( logsPanel.getByRole( 'button', { name: 'Clear all logs' } ) ).toBeEnabled();
 
 	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
-	const confirmation = page.getByRole( 'dialog' );
+	let confirmation = page.getByRole( 'dialog' );
 	await expect( confirmation ).toBeVisible();
+	await expect( confirmation.getByRole( 'button', { name: 'Cancel' } ) ).toHaveClass( /otp-app__button--neutral/ );
+	await confirmation.getByRole( 'button', { name: 'Cancel' } ).click();
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+	await logsPanel.getByRole( 'button', { name: 'Clear all logs' } ).click();
+	confirmation = page.getByRole( 'dialog' );
+	await expect( confirmation ).toBeVisible();
+	await expect( confirmation.getByRole( 'button', { name: 'Confirm clear all' } ) ).toHaveClass( /otp-app__button--danger/ );
 	await confirmation.getByRole( 'button', { name: 'Confirm clear all' } ).click();
 
 	await expect( logsPanel.getByText( 'Operational logs were cleared successfully.' ) ).toBeVisible();
@@ -826,7 +1168,7 @@ test( 'Logs tab shows a generic error and recovers on retry', async ( {
 } ) => {
 	let attempts = 0;
 	await page.route(
-		'**/wp-json/melipayamak-otp/v1/logs**',
+		isLogsRestUrl,
 		async ( route ) => {
 			attempts += 1;
 			if ( attempts === 1 ) {
@@ -874,7 +1216,7 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 } ) => {
 	let pageRequests = 0;
 	await page.route(
-		'**/wp-json/melipayamak-otp/v1/logs**',
+		isLogsRestUrl,
 		async ( route ) => {
 			const url = new URL( route.request().url() );
 			if ( url.searchParams.has( 'before_id' ) ) {

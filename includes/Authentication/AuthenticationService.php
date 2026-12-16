@@ -84,6 +84,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'invalid_request',
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -99,6 +100,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'mode_disabled',
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -115,6 +117,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'rate_limited',
+					'status'    => 429,
 				)
 			);
 			return new WP_Error( 'otp_rate_limited', __( 'Please wait before requesting another code.', 'melipayamak-otp' ), array( 'status' => 429 ) );
@@ -155,6 +158,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'challenge_unavailable',
+					'status'    => 503,
 				)
 			);
 			return new WP_Error( 'otp_challenge_unavailable', __( 'A verification challenge could not be created.', 'melipayamak-otp' ), array( 'status' => 503 ) );
@@ -179,6 +183,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => $reason,
+					'status'    => 503,
 				)
 			);
 			$this->challenges->delete( $id );
@@ -224,6 +229,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'invalid_request',
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -237,6 +243,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'challenge_unavailable',
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -260,6 +267,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'otp',
 					'reason'    => 'invalid_code',
+					'status'    => 400,
 				)
 			);
 			$this->challenges->record_failed_attempt( $challenge_id, (int) $settings['login_register']['max_failed_attempts'] );
@@ -315,6 +323,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'password',
 					'reason'    => 'mode_or_input_invalid',
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -327,6 +336,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'password',
 					'reason'    => 'invalid_request',
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -344,6 +354,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'password',
 					'reason'    => 'rate_limited',
+					'status'    => 400,
 				)
 			);
 			return $this->generic_failure();
@@ -358,6 +369,7 @@ final class AuthenticationService {
 				array(
 					'component' => 'password',
 					'reason'    => 'invalid_credentials',
+					'status'    => 400,
 				)
 			);
 			$lockout_seconds = (int) $settings['login_register']['lockout_minutes'] * 60;
