@@ -347,6 +347,55 @@ test( 'shares the phone and otp interaction flow across every template', async (
 	expect( requestCount ).toBe( 5 );
 } );
 
+test( 'routes login and registration OTP requests through the same provider-independent endpoint in every template', async ( { page } ) => {
+	const requests: Array< Record< string, unknown > > = [];
+	const templates = [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requests.push( route.request().postDataJSON() );
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'unified-sender-' + requests.length,
+				expires_in: 300,
+				resend_after: 0,
+			} ),
+		} );
+	} );
+
+	for ( const template of templates ) {
+		requests.length = 0;
+		await loadAuthenticationPage(
+			page,
+			createMarkup( { template, customFields: true } )
+		);
+
+		const loginPanel = page.locator( '[data-auth-panel="login"]' );
+		await loginPanel.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+		const loginResend = loginPanel.getByRole( 'button', { name: 'ارسال مجدد رمز' } );
+		await expect( loginResend ).toBeEnabled();
+		await loginResend.click();
+		await expect( loginResend ).toBeEnabled();
+
+		await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
+		const registrationPanel = page.locator( '[data-auth-panel="registration"]' );
+		await registrationPanel.getByLabel( 'Display name' ).fill( 'Example User' );
+		await registrationPanel.getByLabel( 'شماره تلفن همراه' ).fill( '09123456788' );
+		const registrationResend = registrationPanel.getByRole( 'button', { name: 'ارسال مجدد رمز' } );
+		await expect( registrationResend ).toBeEnabled();
+		await registrationResend.click();
+
+		await expect.poll( () => requests, { message: template } ).toEqual( [
+			{ phone: '09123456789', purpose: 'login' },
+			{ phone: '09123456789', purpose: 'login' },
+			{ phone: '09123456788', purpose: 'registration' },
+			{ phone: '09123456788', purpose: 'registration' },
+		] );
+		await expect( registrationResend ).toBeEnabled();
+	}
+} );
+
 test( 'supports keyboard navigation and deletion between OTP digit cells', async ( { page } ) => {
 	await page.route( '**/auth/otp/request', ( route ) =>
 		route.fulfill( {
