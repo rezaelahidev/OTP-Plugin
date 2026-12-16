@@ -101,7 +101,7 @@ describe( 'operational logs viewer helpers', () => {
 			buildLogsUrl( '/wp-json/melipayamak-otp/v1/logs', filters, 500 ),
 			window.location.origin
 		);
-		expect( url.searchParams.get( 'page_size' ) ).toBe( '25' );
+		expect( url.searchParams.get( 'page_size' ) ).toBe( '20' );
 		expect( url.searchParams.get( 'severity' ) ).toBe( 'error' );
 		expect( url.searchParams.get( 'category' ) ).toBe( 'delivery' );
 		expect( url.searchParams.get( 'event' ) ).toBe(
