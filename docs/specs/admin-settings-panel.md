@@ -1,5 +1,7 @@
 # OTP Admin Settings Panel — Requirements Specification
 
+> **M16.8 current-state addendum:** The current sender configuration is schema v3 with five modes: `default` → REST SendOTP, `specific` → REST SendSMS with configured `{{otp}}` message substitution, `service` → REST BaseServiceNumber, `smart` → SmartSMS REST, and `voice` → Voice SOAP. Sender configuration is owned by General; the canonical selector is `otp.sender_mode`. The plugin-root experimental flags control presentation only. The Test action is explicit, capability/nonce protected, rate-limited, and uses the selected saved mode. See [MeliPayamak provider runtime](./melipayamak-provider-runtime.md) and [M16.2 unified sender settings](./m16-2-unified-sender-settings.md) for the authoritative runtime and migration contracts. The original sections below are historical snapshots, not current UI/runtime requirements.
+
 > **Scope history:** Sections 1–8 record the original settings-only approval and its exclusions at that point in the project. The later MeliPayamak provider runtime extension supersedes the earlier statements that OTP delivery, provider API calls, and the Test tab send action are inactive. The current behavior and security contract are defined in [MeliPayamak provider runtime](./melipayamak-provider-runtime.md) and the runtime extension at the end of this document.
 
 
@@ -7,7 +9,7 @@
 
 - Specification ID: `otp-admin-settings-panel`
 - Project: OTP-Plugin
-- Status: approved; implementation in progress
+- Status: implemented; historical baseline superseded by M16
 - Version: 1.2
 - Date: 2026-11-28
 - Target branch: `feat/otp-admin-settings`
@@ -275,7 +277,7 @@ This document records the original settings-only scope. The later provider integ
 
 ## M14 pattern argument editor extension
 
-The approved-pattern editor models each provider argument as an ordered group containing one or more parts. Administrators can add, remove, and reorder arguments and their parts independently. Parts concatenate directly without automatic spaces or separators; the outer argument groups remain the semicolon-delimited values sent to the provider. The editor keeps the OTP type available for every part, and every OTP part receives the same generated challenge code.
+The approved-pattern editor models each provider argument as an ordered group containing one or more parts. Administrators can add, remove, and reorder arguments and their parts independently. Parts within each group are joined with a single space to form one provider argument; the outer argument groups remain the semicolon-delimited values sent to the provider. The editor keeps the OTP type available for every part, and every OTP part receives the same generated challenge code.
 
 The selectable variable types are limited to: `otp`, `text`, `user_login`, `user_display_name`, `user_first_name`, `user_last_name`, `user_nickname`, `user_role`, `user_custom_field`, `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `site_name`, and `site_description`. Types outside this list are rejected by the server.
 
