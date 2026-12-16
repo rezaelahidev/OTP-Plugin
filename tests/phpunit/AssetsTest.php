@@ -151,4 +151,32 @@ final class AssetsTest extends TestCase {
 		$this->assertSame( array(), $GLOBALS['otp_test_scripts'] );
 	}
 
+
+	public function test_experimental_flags_cover_all_independent_combinations_and_require_explicit_one(): void {
+		$cases = array(
+			array( '0', '0', false, false ),
+			array( '1', '0', true, false ),
+			array( '0', '1', false, true ),
+			array( '1', '1', true, true ),
+			array( 'true', 'yes', false, false ),
+		);
+
+		foreach ( $cases as $case ) {
+			list( $provider_flag, $pattern_flag, $expected_provider, $expected_pattern ) = $case;
+			file_put_contents(
+				$this->plugin_directory . '.env',
+				"MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD={$provider_flag}\\n"
+				. "MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES={$pattern_flag}\\n"
+			);
+			melipayamak_otp_test_reset_state();
+
+			$assets = new Assets( $this->plugin_directory, 'https://example.test/plugin/' );
+			$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+			$bootstrap = $GLOBALS['otp_test_localized_scripts'][0][2]['bootstrap'];
+
+			$this->assertSame( $expected_provider, $bootstrap['experimentalProviderCard'] );
+			$this->assertSame( $expected_pattern, $bootstrap['experimentalPatternVariables'] );
+		}
+	}
+
 }
