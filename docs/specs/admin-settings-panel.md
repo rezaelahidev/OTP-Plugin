@@ -1,5 +1,7 @@
 # OTP Admin Settings Panel — Requirements Specification
 
+> **M16.8 current-state addendum:** The current sender configuration is schema v3 with five modes: `default` → REST SendOTP, `specific` → REST SendSMS with configured `{{otp}}` message substitution, `service` → REST BaseServiceNumber, `smart` → SmartSMS REST, and `voice` → Voice SOAP. Sender configuration is owned by General; the canonical selector is `otp.sender_mode`. The plugin-root experimental flags control presentation only. The Test action is explicit, capability/nonce protected, rate-limited, and uses the selected saved mode. See [MeliPayamak provider runtime](./melipayamak-provider-runtime.md) and [M16.2 unified sender settings](./m16-2-unified-sender-settings.md) for the authoritative runtime and migration contracts. The original sections below are historical snapshots, not current UI/runtime requirements.
+
 > **Scope history:** Sections 1–8 record the original settings-only approval and its exclusions at that point in the project. The later MeliPayamak provider runtime extension supersedes the earlier statements that OTP delivery, provider API calls, and the Test tab send action are inactive. The current behavior and security contract are defined in [MeliPayamak provider runtime](./melipayamak-provider-runtime.md) and the runtime extension at the end of this document.
 
 
