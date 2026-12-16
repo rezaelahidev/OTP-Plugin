@@ -165,8 +165,8 @@ final class AssetsTest extends TestCase {
 			list( $provider_flag, $pattern_flag, $expected_provider, $expected_pattern ) = $case;
 			file_put_contents(
 				$this->plugin_directory . '.env',
-				"MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD={$provider_flag}\\n"
-				. "MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES={$pattern_flag}\\n"
+				"MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD={$provider_flag}\n"
+				. "MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES={$pattern_flag}\n"
 			);
 			melipayamak_otp_test_reset_state();
 
