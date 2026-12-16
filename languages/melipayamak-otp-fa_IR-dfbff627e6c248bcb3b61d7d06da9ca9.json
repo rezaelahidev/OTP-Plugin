@@ -1,5 +1,5 @@
 {
-  "translation-revision-date": "2026-12-06T09:13:36+00:00",
+  "translation-revision-date": "2026-12-08T12:20:00+00:00",
   "generator": "WP-CLI/3.0.1",
   "source": "build/index.js",
   "domain": "messages",
@@ -1057,11 +1057,11 @@
       "Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service.": [
         "رویدادهای پالایش‌شده از نظر حریم خصوصی را که در این وردپرس ذخیره شده‌اند بررسی کنید. رکوردها به‌صورت محلی ذخیره می‌شوند و هرگز به سرویس گزارش‌دهی راه دور ارسال نمی‌شوند."
       ],
-      "Rows per page": [
-        "ردیف در هر صفحه"
-      ],
       "Clear all logs": [
         "پاک کردن همه گزارش‌ها"
+      ],
+      "Rows per page": [
+        "تعداد ردیف‌ها در هر صفحه"
       ],
       "Log filters": [
         "فیلترهای گزارش"
@@ -1236,6 +1236,114 @@
       ],
       "MeliPayamak OTP": [
         "ملی پیامک OTP"
+      ],
+      "Welcome to MeliPayamak OTP": [
+        "به ملی پیامک OTP خوش آمدید"
+      ],
+      "Let’s prepare your authentication setup in a few clear steps. You can leave at any time and continue later.": [
+        "بیایید راه‌اندازی احراز هویت را در چند مرحله روشن آماده کنیم. هر زمان بخواهید می‌توانید خارج شوید و بعداً ادامه دهید."
+      ],
+      "SMS provider": [
+        "ارائه‌دهنده پیامک"
+      ],
+      "Connect your SMS provider and choose how verification messages will be delivered.": [
+        "سرویس پیامکی خود را متصل کنید و روش ارسال پیام‌های تأیید را انتخاب کنید."
+      ],
+      "Choose the login and registration experience for your website.": [
+        "تجربه ورود و ثبت‌نام وب‌سایت خود را انتخاب کنید."
+      ],
+      "Appearance": [
+        "ظاهر"
+      ],
+      "Set the essential appearance of your authentication form.": [
+        "ظاهر اصلی فرم احراز هویت را تنظیم کنید."
+      ],
+      "Review and finish": [
+        "بازبینی و پایان"
+      ],
+      "Setup progress could not be saved. Please try again.": [
+        "پیشرفت راه‌اندازی ذخیره نشد. دوباره تلاش کنید."
+      ],
+      "An unexpected error occurred. Please try again.": [
+        "خطای پیش‌بینی‌نشده‌ای رخ داد. دوباره تلاش کنید."
+      ],
+      "Setup guide": [
+        "راهنمای استفاده"
+      ],
+      "MeliPayamak OTP · Setup": [
+        "ملی پیامک OTP · راه‌اندازی"
+      ],
+      "Save progress and exit setup": [
+        "ذخیره پیشرفت و خروج از راه‌اندازی"
+      ],
+      "Save and exit": [
+        "ذخیره و خروج"
+      ],
+      "Setup progress": [
+        "پیشرفت راه‌اندازی"
+      ],
+      "Setup steps": [
+        "مراحل راه‌اندازی"
+      ],
+      "Step": [
+        "مرحله"
+      ],
+      "Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged.": [
+        "گزینه‌های پیکربندی این مرحله در به‌روزرسانی بعدی راه‌اندازی در دسترس خواهند بود. تنظیمات فعلی شما بدون تغییر می‌مانند."
+      ],
+      "This guided setup will help you prepare the provider, authentication method, and form appearance without changing settings until you choose to save them.": [
+        "این راهنمای گام‌به‌گام به شما کمک می‌کند سرویس‌دهنده، روش احراز هویت و ظاهر فرم را آماده کنید؛ تا زمانی که ذخیره را انتخاب نکنید، تنظیمات تغییر نمی‌کنند."
+      ],
+      "Skip setup": [
+        "رد کردن راه‌اندازی"
+      ],
+      "Back": [
+        "بازگشت"
+      ],
+      "Continue": [
+        "ادامه"
+      ],
+      "Review the onboarding guide and finish this introduction.": [
+        "راهنمای راه‌اندازی را بازبینی و این مقدمه را به پایان برسانید."
+      ],
+      "This completes the setup guide foundation only. Provider, authentication, and appearance configuration will be added in the remaining onboarding steps.": [
+        "این فقط زیرساخت راهنمای راه‌اندازی را تکمیل می‌کند. پیکربندی سرویس‌دهنده پیامک، احراز هویت و ظاهر در مراحل بعدی راه‌اندازی اضافه خواهند شد."
+      ],
+      "Finish guide": [
+        "پایان راهنما"
+      ],
+      "Usage guide": [
+        "راهنمای استفاده"
+      ],
+      "Your login and registration form is ready to be added to your website.": [
+        "فرم ورود و ثبت‌نام شما آماده افزودن به وب‌سایت است."
+      ],
+      "A sender line is required.": [
+        "وارد کردن خط ارسال الزامی است."
+      ],
+      "The custom message must contain the {{otp}} placeholder.": [
+        "پیام سفارشی باید شامل جای‌نگهدار {{otp}} باشد."
+      ],
+      "Pattern variables (experimental)": [
+        "متغیرهای الگو (آزمایشی)"
+      ],
+      "Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending.": [
+        "ارسال پیامک سفارشی REST، متن کامل را با تنظیمات این فرستنده ارسال می‌کند و درست پیش از ارسال، جای‌نگهدار {{otp}} را با کد تولیدشده جایگزین می‌کند."
+      ],
+      "Experimental pattern-variable editor is enabled in the experimental provider panel.": [
+        "ویرایشگر آزمایشی متغیرهای الگو در پنل آزمایشی ارائه‌دهنده فعال است."
+      ],
+      "Default": [
+        "پیش فرض"
+      ],
+      "Dedicated line": [
+        "خط اختصاصی"
+      ],
+      "Insert verification code": [
+        "درج کد تایید"
+      ],
+      "Custom SMS message": [
+        "متن پیامک سفارشی"
       ]
     }
   }
