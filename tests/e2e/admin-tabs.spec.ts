@@ -687,15 +687,25 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	} );
 	await expect( resetButton ).toHaveClass( /otp-app__field-action/ );
 	await expect( resetButton ).toHaveCSS( 'min-height', '46px' );
-	const desktopActions = await filtersDialog.locator( '.otp-app__logs-filter-actions' ).boundingBox();
-	const desktopApply = await applyButton.boundingBox();
-	const desktopReset = await resetButton.boundingBox();
-	if ( ! desktopActions || ! desktopApply || ! desktopReset ) {
-		throw new Error( 'Filter actions must be measurable.' );
-	}
-	expect( desktopApply.width ).toBe( desktopActions.width );
-	expect( desktopReset.width ).toBe( desktopActions.width );
-	expect( desktopApply.y + desktopApply.height ).toBeLessThan( desktopReset.y );
+	const actionLayout = await filtersDialog
+		.locator( '.otp-app__logs-filter-actions' )
+		.evaluate( ( element ) => {
+			const actions = Array.from( element.querySelectorAll( 'button' ) );
+			return {
+				width: ( element as HTMLElement ).clientWidth,
+				buttons: actions.map( ( button ) => ( {
+					width: button.offsetWidth,
+					top: button.offsetTop,
+					height: button.offsetHeight,
+				} ) ),
+			};
+		} );
+	expect( actionLayout.buttons ).toHaveLength( 2 );
+	expect( actionLayout.buttons[ 0 ].width ).toBe( actionLayout.width );
+	expect( actionLayout.buttons[ 1 ].width ).toBe( actionLayout.width );
+	expect(
+		actionLayout.buttons[ 0 ].top + actionLayout.buttons[ 0 ].height
+	).toBeLessThan( actionLayout.buttons[ 1 ].top );
 	await expect(
 		resetButton.locator( '.otp-app__logs-icon--refresh' )
 	).toBeVisible();
@@ -812,7 +822,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		( element ) => element.scrollHeight
 	);
 	await fromDateTrigger.click();
-	const fromCalendar = filtersDialog.getByRole( 'dialog', {
+	const fromCalendar = page.getByRole( 'dialog', {
 		name: 'From date (Jalali)',
 	} );
 	await expect( fromCalendar ).toBeVisible();
@@ -834,7 +844,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const toDateTrigger = filtersDialog.getByRole( 'button', {
 		name: 'To date (Jalali)',
 	} );
-	const toCalendar = filtersDialog.getByRole( 'dialog', {
+	const toCalendar = page.getByRole( 'dialog', {
 		name: 'To date (Jalali)',
 	} );
 	await page.keyboard.press( 'Escape' );
