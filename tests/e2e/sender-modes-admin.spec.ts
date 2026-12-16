@@ -183,10 +183,12 @@ test( 'experimental provider controls are gated, sender settings persist, and th
 		'**/wp-admin/admin.php?page=melipayamak-otp',
 		async ( route ) => {
 			const response = await route.fetch();
-			const html = ( await response.text() ).replace(
-				/"siteLocale":"[^"]+"/,
-				'"siteLocale":"fa-IR"'
-			);
+			let html = await response.text();
+			html = html.replace( /dir="ltr"/, 'dir="rtl"' );
+			html = html.replace( /lang="[^"]+"/, 'lang="fa-IR"' );
+			html = html.replace( /"siteLocale":"[^"]+"/, '"siteLocale":"fa-IR"' );
+			expect( html ).toContain( 'dir="rtl"' );
+			expect( html ).toContain( 'lang="fa-IR"' );
 			expect( html ).toContain( '"siteLocale":"fa-IR"' );
 			await route.fulfill( { response, body: html } );
 		}
