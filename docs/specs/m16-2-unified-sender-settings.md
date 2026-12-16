@@ -1,67 +1,69 @@
-# M16.2 — Unified OTP sender settings (schema v2)
+---
+milestone: 16
+issue: 60
+title: M16.2 — Unified OTP sender settings (historical schema-v2 contract)
+status: superseded-by-m16-8
+---
 
-This specification is the current settings contract for M16.2. It supersedes the version 1 sender-selection fields documented in the original admin settings specification.
+# M16.2 — Unified OTP sender settings (historical schema-v2 contract)
 
-## Canonical configuration
+> **Status:** This document records the M16.2 implementation decision and its schema-v2 state. It is not the current runtime contract. M16.8 reconciles the final five-mode behavior and the schema-v3 migration below. The current source of truth is [MeliPayamak provider runtime](./melipayamak-provider-runtime.md), [M16.5 custom REST SMS](./m16-5-custom-rest-sms-mode.md), and [M16.6 authentication integration](./m16-6-unified-sender-auth-integration.md).
+
+## Historical M16.2 decision
+
+M16.2 established one persisted sender selector and removed the separate legacy selectors:
 
 - `otp.sender_mode` is the only sender-strategy selector.
-- `otp.sender_line` is the only configured sender-line value.
-- `provider` contains pattern-specific data only: `pattern_body_id`, the retained legacy `pattern_variant`, and ordered `pattern_variables`.
-- `login_register` no longer contains `line_number`.
-- There is no `provider.delivery_method` selector and no `general.send_voice_logic` or `general.smart_sms_logic` setting group.
+- `otp.sender_line` is the canonical single sender-line value used by the direct/default and custom-message modes.
+- `provider` owns approved-pattern data.
+- `login_register.line_number`, `provider.delivery_method`, and the old `general.send_voice_logic` / `general.smart_sms_logic` settings were removed from the active settings model.
+- SmartSMS and Voice were deferred at this milestone and were subsequently implemented by M16.4 and M16.5.
 
-| Sender mode | Existing provider operation | Sender-line requirement |
+The M16.2 implementation initially mapped the former direct OTP selection to `specific` and the pattern selection to `service`. That public mapping was later refined by M16.5: the direct OTP operation is now `default`, while `specific` is a distinct REST SendSMS custom-message mode.
+
+## Historical schema-v1 migration
+
+The migration runs before runtime provider bootstrap and before admin settings are read. It updates only recognized version-1 settings and is idempotent.
+
+1. Previous `provider.delivery_method=direct_otp` maps to the then-current direct mode; `pattern` maps to `service`.
+2. Missing, unconfigured, or unsupported provider methods fail closed to `unconfigured`; the version-1 `otp.sender_mode` was UI-only and is never promoted into an active delivery mode.
+3. A non-empty `otp.sender_line` takes precedence. If empty, the string value from `login_register.line_number` is copied, preserving leading zeroes.
+4. The legacy line field, provider method selector, and obsolete General flags are removed from the migrated option.
+5. The final migration writes schema version 3 (the intermediate schema-v2 contract was subsequently extended by M16.5).
+
+Unknown or newer schema versions are left untouched. Migration does not change credentials or issue network requests.
+
+## Current schema-v3 compatibility addendum (M16.8)
+
+The production settings schema is **version 3**. The two in-place migrations are:
+
+- **Version 1 → 3:** derive the active mode from the provider operation that was actually used: `direct_otp` → `default`; `pattern` → `service`; missing/unconfigured/unsupported → `unconfigured`. Preserve a non-empty `otp.sender_line`, otherwise copy the old `login_register.line_number`. Remove the obsolete line field, `provider.delivery_method`, and old `general` group.
+- **Version 2 → 3:** the old `otp.sender_mode=specific` meant Direct OTP. It is rewritten to `default`, `otp.custom_message` is initialized to an empty string when absent, and the schema version becomes 3.
+
+The version-2 migration is essential because the final meaning of `specific` is REST `SendSMS`, not Direct OTP. The migration preserves the previously configured operation. Unknown/newer versions remain untouched, and the migration is idempotent.
+
+## Final five-mode contract
+
+| Canonical `otp.sender_mode` | Provider operation | Required configuration |
 |---|---|---|
-| `unconfigured` | None | None |
-| `specific` | Direct OTP (`SendOTP`) | Required |
-| `service` | Approved pattern (`BaseServiceNumber`) | Not required |
-| `smart` | Deferred to M16.4 | Not consumed by the current gateway |
-| `voice` | Deferred to M16.5 | Not consumed by the current gateway |
+| `unconfigured` | No delivery | None |
+| `default` | REST `SendOTP` | Legacy WebService credentials and `otp.sender_line` |
+| `specific` | REST `SendSMS` | Legacy WebService credentials, `otp.sender_line`, and `otp.custom_message` containing `{{otp}}` |
+| `service` | REST `BaseServiceNumber` | Legacy WebService credentials, positive `provider.pattern_body_id`, ordered `provider.pattern_variables` containing at least one OTP part |
+| `smart` | SmartSMS REST | Legacy WebService credentials and three ordered sender values; the primary is required, fallbacks may be blank |
+| `voice` | Voice SOAP `SendVoiceOtp` | Legacy WebService credentials; no sender line |
 
-Smart and Voice are accepted as sender-mode values so their configuration can be added in their own approved issues. The current provider adapter fails closed for those modes; selecting either does not send an SMS or voice call in M16.2.
+No shared sender-line enumeration or selector is supported. M16.3 / #61 remains not planned. The `provider.pattern_variant` setting is a retained compatibility field; runtime dispatch always uses REST `BaseServiceNumber` and does not expose a method-variant choice.
 
-## Schema version 2
+## Experimental admin flags
 
-The canonical settings object has these top-level groups:
+The plugin-root `.env` flags control presentation only:
 
-- `schema_version`
-- `login_register`
-- `otp`
-- `provider`
-- `styles`
-- `woocommerce`
-- `logs`
-- `advanced`
-- `credentials`
+- `MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD`
+- `MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES`
 
-The existing credential profiles, secret persistence, credential redaction, unrelated settings, OTP challenge lifecycle, and authentication security boundaries remain unchanged.
+They are independent, default off, and enabled only by the exact value `1`. They do not select or activate a sender mode. The service `bodyId` control remains available independently of the experimental pattern-variable editor.
 
-## Version 1 migration
+## Security and verification
 
-The migration runs before runtime provider bootstrap and before admin settings are read. It updates only a recognized version 1 option, writes version 2 once, and is idempotent.
-
-1. If the previous `provider.delivery_method` was `direct_otp`, set `otp.sender_mode=specific`.
-2. If it was `pattern`, set `otp.sender_mode=service`.
-3. If the previous provider method was `unconfigured`, absent, or unsupported, use `unconfigured`. The version 1 `otp.sender_mode` was not consumed by the production runtime and is never promoted into an active delivery mode.
-4. Preserve a non-empty `otp.sender_line`. If it is empty, copy the string value from `login_register.line_number`. This preserves leading zeroes.
-5. Remove `login_register.line_number`, `provider.delivery_method`, and the obsolete `general` flags/group.
-6. Set `schema_version=2`.
-
-This precedence preserves the operation the runtime actually used before migration, not an unused UI preference. The canonical sender line wins when both old and current line fields contain values.
-
-Unknown or newer schema versions are left untouched. Migration does not change credentials, issue network requests, or send messages.
-
-## Validation and runtime boundary
-
-- Server validation rejects missing/unsupported sender modes.
-- `specific` requires a non-empty bounded `otp.sender_line`.
-- `service` requires a valid positive pattern body ID and at least one OTP placeholder; it does not require a sender line.
-- Other sender modes do not activate the existing Direct OTP or Pattern transport.
-- The provider configuration maps `specific` to Direct OTP and `service` to Pattern internally. No second persisted delivery selector is retained.
-- Browser bootstrap and REST responses continue to expose only credential-configured booleans, never credential values.
-
-## Verification coverage
-
-Automated tests cover version 1 direct/pattern migration, precedence when both line values exist, fallback to the legacy line, idempotence, obsolete flags not activating a sender mode, server-side sender-mode validation, Direct OTP sender-line requirements, Pattern without a sender line, and provider fail-closed behavior for modes not implemented yet.
-
-All provider tests use fixtures/mocked HTTP. No live SMS or voice requests are part of CI.
+Provider selection and all credentials remain server-side. Browser requests do not submit sender mode, sender lines, body IDs, credentials, or provider payloads. The authentication service owns challenge policy and lifecycle; the provider adapter owns transport details. All automated provider tests use fake transports or intercepted WordPress HTTP requests. No live SMS or Voice call is permitted in CI.
