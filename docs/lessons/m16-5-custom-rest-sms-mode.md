@@ -1,3 +1,10 @@
+---
+milestone: 16
+issue: 63
+title: M16.5 follow-up — Custom REST SMS mode lessons
+status: accepted
+---
+
 # M16.5 follow-up implementation lessons
 
 - Do not overload the legacy `specific` label: the previous Direct OTP operation is now `default`, while `specific` is a distinct REST Send SMS operation.
