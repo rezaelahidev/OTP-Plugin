@@ -153,24 +153,29 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
-	for ( const controlId of [
-		'otp-sender-mode',
-		'fallback-bale',
-		'fallback-voice',
-	] ) {
+	for ( const controlId of [ 'fallback-bale', 'fallback-voice' ] ) {
 		await expect( otpPanel.locator( `#${ controlId }` ) ).toBeVisible();
 	}
-	await otpPanel.locator( '#otp-sender-mode' ).selectOption( 'specific' );
-	await expect( otpPanel.locator( '#otp-sender-line' ) ).toBeVisible();
 
-	await otpPanel.locator( '#otp-sender-mode' ).selectOption( 'smart' );
+	await adminApp.locator( '#otp-tab-general' ).click();
+	const generalPanel = adminApp.locator( '#otp-panel-general' );
+	const senderMode = generalPanel.locator( '#general-sender-mode' );
+	await senderMode.selectOption( 'specific' );
+	await expect( generalPanel.locator( '#general-sender-line' ) ).toBeVisible();
+	await expect( generalPanel.locator( '#specific-custom-message' ) ).toBeVisible();
+	const insertCodeButton = generalPanel.getByRole( 'button', { name: 'Insert verification code' } );
+	await expect( insertCodeButton ).toBeVisible();
+	await expect( insertCodeButton ).toHaveCSS( 'background-color', 'rgb(255, 185, 49)' );
+	await expect( insertCodeButton.locator( '..' ) ).toHaveCSS( 'margin-block-start', '12px' );
+
+	await senderMode.selectOption( 'smart' );
 	const smartLineIds = [
-		'#otp-smart-backup-line-1',
-		'#otp-smart-backup-line-2',
-		'#otp-smart-backup-line-3',
+		'#general-smart-backup-line-1',
+		'#general-smart-backup-line-2',
+		'#general-smart-backup-line-3',
 	];
 	for ( const selector of smartLineIds ) {
-		await expect( otpPanel.locator( selector ) ).toBeVisible();
+		await expect( generalPanel.locator( selector ) ).toBeVisible();
 	}
 
 	for ( const viewport of [
@@ -181,7 +186,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await page.setViewportSize( viewport );
 		const fieldRects = await Promise.all(
 			smartLineIds.map( ( selector ) =>
-				otpPanel.locator( selector ).evaluate( ( input ) => {
+				generalPanel.locator( selector ).evaluate( ( input ) => {
 					const field = input.closest( '.otp-app__field' );
 					const rect = field?.getBoundingClientRect();
 					return rect
@@ -239,25 +244,22 @@ test( 'unified sender mode reveals the approved-pattern provider configuration',
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 	await adminApp.locator( '#otp-tab-general' ).click();
+	await adminApp.locator( '#general-sender-mode' ).selectOption( 'service' );
 
-	const providerCard = adminApp
+	const senderCard = adminApp
 		.locator( '#otp-panel-general .otp-app__card' )
-		.filter( { hasText: 'OTP delivery provider' } );
-	await expect( providerCard.locator( '#provider-pattern-body-id' ) ).toBeVisible();
-	await expect( providerCard.locator( '#provider-delivery-method' ) ).toHaveCount( 0 );
-	await expect( providerCard.locator( '.otp-app__description-list' ).last().locator( 'li' ) ).toHaveCount( 2 );
+		.filter( { hasText: 'Sender mode' } );
+	await expect( senderCard.locator( '#general-pattern-body-id' ) ).toBeVisible();
+	await expect( adminApp.locator( '#provider-delivery-method' ) ).toHaveCount( 0 );
 } );
 
 test( 'pattern arguments and registration custom fields share the repeatable field template', async ( {
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	await adminApp.locator( '#otp-sender-mode' ).selectOption( 'service' );
 	await adminApp.locator( '#otp-tab-general' ).click();
+	await adminApp.locator( '#general-sender-mode' ).selectOption( 'service' );
 
 	const patternArgument = adminApp.locator(
 		'#otp-panel-general fieldset.otp-app__repeatable'
@@ -286,10 +288,10 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
-	const senderMode = adminApp.locator( '#otp-sender-mode' );
+	await adminApp.locator( '#otp-tab-general' ).click();
+	const senderMode = adminApp.locator( '#general-sender-mode' );
 	await senderMode.selectOption( 'specific' );
-	await adminApp.locator( '#otp-sender-line' ).fill( '50004001' );
+	await adminApp.locator( '#general-sender-line' ).fill( '50004001' );
 	await expect( senderMode ).toHaveValue( 'specific' );
 
 	let successfulRequests = 0;
@@ -376,12 +378,12 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	page,
 } ) => {
 	const adminApp = await openAdminSettings( page );
-	await adminApp.locator( '#otp-tab-otp-settings' ).click();
+	await adminApp.locator( '#otp-tab-general' ).click();
 
-	const senderMode = adminApp.locator( '#otp-sender-mode' );
+	const senderMode = adminApp.locator( '#general-sender-mode' );
 	await senderMode.selectOption( 'smart' );
 	await expect( senderMode ).toHaveValue( 'smart' );
-	await adminApp.locator( '#otp-smart-backup-line-1' ).fill( '50004001' );
+	await adminApp.locator( '#general-smart-backup-line-1' ).fill( '50004001' );
 
 	// Establish a persisted non-default state without writing to the wp-env database.
 	await page.route(
@@ -676,7 +678,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const applyButton = filtersDialog.getByRole( 'button', {
 		name: 'Apply filters',
 	} );
-	await expect( applyButton ).toHaveCSS( 'min-height', '36px' );
+	await expect( applyButton ).toHaveCSS( 'min-height', '46px' );
 	await expect( applyButton ).toHaveCSS( 'border-radius', '50px' );
 	await expect( applyButton ).toHaveCSS( 'background-color', 'rgb(106, 200, 71)' );
 	const resetButton = filtersDialog.getByRole( 'button', {
@@ -684,7 +686,16 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		exact: true,
 	} );
 	await expect( resetButton ).toHaveClass( /otp-app__field-action/ );
-	await expect( resetButton ).toHaveCSS( 'min-height', '36px' );
+	await expect( resetButton ).toHaveCSS( 'min-height', '46px' );
+	const desktopActions = await filtersDialog.locator( '.otp-app__logs-filter-actions' ).boundingBox();
+	const desktopApply = await applyButton.boundingBox();
+	const desktopReset = await resetButton.boundingBox();
+	if ( ! desktopActions || ! desktopApply || ! desktopReset ) {
+		throw new Error( 'Filter actions must be measurable.' );
+	}
+	expect( desktopApply.width ).toBe( desktopActions.width );
+	expect( desktopReset.width ).toBe( desktopActions.width );
+	expect( desktopApply.y + desktopApply.height ).toBeLessThan( desktopReset.y );
 	await expect(
 		resetButton.locator( '.otp-app__logs-icon--refresh' )
 	).toBeVisible();
@@ -717,10 +728,8 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	if ( ! applyBox || ! resetBox ) {
 		throw new Error( 'Both filter actions must be measurable.' );
 	}
-	expect( applyBox.y ).toBe( resetBox.y );
-	const leftAction = applyBox.x < resetBox.x ? applyBox : resetBox;
-	const rightAction = leftAction === applyBox ? resetBox : applyBox;
-	expect( leftAction.x + leftAction.width ).toBeLessThan( rightAction.x );
+	expect( applyBox.y + applyBox.height ).toBeLessThan( resetBox.y );
+	expect( applyBox.width ).toBe( resetBox.width );
 
 	const filterDimensions = await filtersDialog
 		.locator( '.otp-app__logs-filters' )
@@ -799,11 +808,19 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const fromDateTrigger = filtersDialog.getByRole( 'button', {
 		name: 'From date (Jalali)',
 	} );
+	const modalScrollHeight = await filtersDialog.locator( '.components-modal__content' ).evaluate(
+		( element ) => element.scrollHeight
+	);
 	await fromDateTrigger.click();
 	const fromCalendar = filtersDialog.getByRole( 'dialog', {
 		name: 'From date (Jalali)',
 	} );
 	await expect( fromCalendar ).toBeVisible();
+	await expect( fromCalendar ).toHaveCSS( 'position', 'fixed' );
+	await expect( filtersDialog.locator( '.components-modal__content' ) ).toHaveJSProperty(
+		'scrollHeight',
+		modalScrollHeight
+	);
 	await expect( fromDateTrigger ).toHaveAttribute( 'aria-expanded', 'true' );
 	await expect(
 		fromDateTrigger.locator( '.otp-app__logs-icon--calendar' )
@@ -820,9 +837,11 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const toCalendar = filtersDialog.getByRole( 'dialog', {
 		name: 'To date (Jalali)',
 	} );
+	await page.keyboard.press( 'Escape' );
 	await toDateTrigger.click();
 	await expect( fromCalendar ).toHaveCount( 0 );
 	await expect( toCalendar ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
 	await fromDateTrigger.click();
 	await expect( toCalendar ).toHaveCount( 0 );
 	await expect( fromCalendar ).toHaveCSS( 'direction', 'rtl' );
