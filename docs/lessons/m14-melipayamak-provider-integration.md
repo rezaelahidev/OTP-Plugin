@@ -34,7 +34,7 @@ scope: direct OTP and approved-pattern REST delivery
 
 ## Dynamic pattern-variable resolution
 
-- Model each provider argument as an ordered group of parts: `{ parts: [{ type, value }] }`. Parts concatenate directly without inserted separators; outer groups remain the semicolon-delimited provider arguments. Add/remove/reorder controls exist at both group and part level.
+- Model each provider argument as an ordered group of parts: `{ parts: [{ type, value }] }`. Parts within each group are joined with a single space to form one provider argument; outer groups remain the semicolon-delimited provider arguments. Add/remove/reorder controls exist at both group and part level.
 - Keep the variable allowlist exact: `otp`, `text`, `user_login`, `user_display_name`, `user_first_name`, `user_last_name`, `user_nickname`, `user_role`, `user_custom_field`, `user_billing_first_name`, `user_billing_last_name`, `user_billing_company`, `site_name`, and `site_description`. Do not reintroduce phone, email, address, URL, ID, date, locale, timezone, or unrelated fields.
 - OTP remains selectable in every part selector. Every OTP part, including repeated parts within one group or across groups, receives the same generated challenge code.
 - Fixed text has no per-part link toggle. Automatically recognize relative paths with or without a leading slash and optional query strings; reject schemes, protocol-relative URLs, domain-like `letter-dot-letter` sequences, controls, and semicolons. Preserve Persian/Unicode plain text. Legacy `is_link` input is tolerated but ignored and omitted from normalized settings.

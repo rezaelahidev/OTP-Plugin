@@ -1,5 +1,7 @@
 # M11.6 — Authentication Reference Audit and Implementation Mapping
 
+> **Historical snapshot:** This audit predates the M15.5 Occasion/Yalda template. The plugin now has five presentation templates: Basic, Digikala, Snapp, Tapsi, and Occasion. The shared renderer/authentication contract remains the same; use [authentication templates](../specs/authentication-templates.md) for the current inventory.
+
 **Audit date:** 2026-12-01  
 **Status:** Public-route audit updated; rendered customer login interfaces remain partially inaccessible. This document does not claim pixel-perfect parity.  
 **Safety boundary:** No personal data was submitted, no OTP was requested, and no account was accessed.

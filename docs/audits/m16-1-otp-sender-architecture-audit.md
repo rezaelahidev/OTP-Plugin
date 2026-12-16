@@ -2,11 +2,13 @@
 milestone: 16
 issue: 59
 title: M16.1 — OTP Sender Architecture & API Contract Audit
-status: discovery-complete-pending-user-review
+status: historical-discovery-snapshot-superseded-by-m16-8
 scope: read-only repository and external API discovery
 ---
 
 # M16.1 — OTP Sender Architecture & API Contract Audit
+
+> **Historical snapshot — superseded:** This audit accurately described the pre-M16.2 repository state when it was written. Its findings about schema version 1, active legacy controls, two supported operations, and missing SmartSMS/Voice runtime are no longer current. M16.2–M16.7 implemented the unified schema-v3 five-mode runtime. For current behavior, use [M16.8 final sender review](m16-8-final-sender-review.md) and [the provider runtime contract](../specs/melipayamak-provider-runtime.md). This file is retained as historical discovery evidence; do not use its old inventory as an implementation checklist.
 
 ## 1. Executive findings
 

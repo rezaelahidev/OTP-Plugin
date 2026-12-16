@@ -4,7 +4,7 @@
 **Source language:** English  
 **Target locale:** Persian (`fa_IR`)  
 **Canonical text domain:** `melipayamak-otp`  
-**Status:** Initial repository audit; implementation gaps and safe pipeline are documented below.
+**Status:** Historical initial audit; the current CI localization pipeline is implemented and enforced.
 
 ## 1. Executive findings
 
@@ -179,7 +179,7 @@ The frontend resend countdown formats its display-only number with the active do
 - [ ] Verify phone numbers, OTP values, passwords, and email addresses remain readable in mixed-direction text.
 - [ ] Verify free-form Persian and Latin registration values use automatic direction.
 - [ ] Verify labels, hints, validation messages, and screen-reader status announcements remain in the selected locale.
-- [ ] Verify all four templates at narrow and wide viewport sizes.
+- [ ] Verify all five templates at narrow and wide viewport sizes.
 - [ ] Verify keyboard navigation and visible focus in both directions.
 - [ ] Use locale-aware Persian numerals for user-facing numeric presentation such as the resend countdown, while keeping phone numbers, OTP values, passwords, email addresses, REST payloads, and identifiers unchanged.
 - [ ] Preserve canonical phone normalization, REST contracts, and administrator-entered content.

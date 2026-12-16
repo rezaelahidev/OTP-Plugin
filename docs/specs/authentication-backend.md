@@ -54,25 +54,25 @@ The routes intentionally have public permission callbacks because visitors must 
 
 ## Delivery boundary and provider integration
 
-`OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`. The configured provider returns the provider-independent `OtpDeliveryResult` with `accepted`, `rejected`, or `indeterminate` status and an optional receipt ID, which is persisted only in the existing challenge row's internal `provider_receipt_id` column. The unconfigured fallback may return `WP_Error`, which `AuthenticationService` normalizes to a rejection.
+`OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`. The configured provider returns provider-independent `OtpDeliveryResult` outcomes (`accepted`, `rejected`, or `indeterminate`) and an optional receipt ID, which is persisted only in the existing challenge row's internal `provider_receipt_id` column. The unconfigured fallback may return `WP_Error`, which `AuthenticationService` normalizes to a rejection.
 
-The private sender mode selects one of five provider operations.
+The private `otp.sender_mode` setting selects one of five operations:
 
-- `default` uses REST SendOTP with the configured sender line and generated code.
-- `specific` uses REST SendSMS with the configured sender line and full message after replacing `{{otp}}`.
-- `service` uses REST BaseServiceNumber with the approved body ID and ordered, semicolon-delimited pattern arguments.
-- `smart` uses REST SmartSMS with ordered primary and fallback sender values.
-- `voice` uses the isolated SendVoiceOtp SOAP operation.
+- `default`: REST `SendOTP` with the configured sender line and generated code.
+- `specific`: REST `SendSMS` with the configured sender line and full `otp.custom_message` after replacing every `{{otp}}` occurrence.
+- `service`: REST `BaseServiceNumber` with the approved body ID and ordered, semicolon-delimited pattern arguments.
+- `smart`: SmartSMS REST with the configured primary and fallback sender values.
+- `voice`: the isolated `SendVoiceOtp` SOAP operation; no sender line is passed.
 
-See [M16.6 sender integration](m16-6-unified-sender-auth-integration.md) and the [provider runtime specification](melipayamak-provider-runtime.md).
+All configured modes require the Legacy WebService credential profile. The Console REST/Auth Token profile is not interchangeable. The browser never submits a provider mode, sender line, body ID, credentials, or raw provider payload. See [M16.6 sender integration](m16-6-unified-sender-auth-integration.md), [M16.8 final sender settings/migration](m16-2-unified-sender-settings.md), and the [provider runtime specification](melipayamak-provider-runtime.md) for operation and migration details.
 
 For authenticated existing identities, `AuthenticationService` passes the verified identity's WordPress `user_id` to the delivery gateway as server-side context. New registration requests without an existing verified identity pass no user ID. This context is not accepted from REST/browser input and is used only by the provider's allowlisted pattern-variable resolver. User/site values are resolved at send time; absent user-profile values resolve to the non-empty `-` fallback so the REST request never depends on undocumented empty pattern arguments. The resolver may read core WordPress user properties, configured OTP-Plugin registration custom fields, explicitly supported WooCommerce billing metadata, and approved site options only; arbitrary user meta, password/session/token data, and credentials are excluded. Dynamic values are sanitized and semicolons are replaced before serialization so user-controlled content cannot inject extra pattern arguments.
 
 The authentication service remains responsible for challenge creation, code hashing, expiry, attempt limits, resend cooldown, account policy, and failed-delivery cleanup. Each provider adapter validates its own response before returning an accepted delivery. Definitive rejection and indeterminate outcomes both invalidate the new challenge and return a generic error; ambiguous sends are never retried automatically. Provider failures never expose response bodies or credentials. OTP values are numeric strings without leading zeroes because the direct provider operation expects a numeric code.
 
-The administrator test endpoint is separate from public authentication routes. It requires `manage_options` and a WordPress REST nonce, normalizes the recipient, applies a per-administrator cooldown, generates the test code server-side, and sends through the same provider gateway. It does not accept arbitrary message text and is never called automatically.
+The administrator test endpoint is separate from public authentication routes. It requires `manage_options` and a WordPress REST nonce, normalizes the recipient, applies a per-administrator cooldown, generates the test code server-side, and sends through the same provider gateway using the saved sender mode. It does not accept arbitrary message text and is never called automatically. This is an explicit live provider action and may incur charges.
 
-Automated tests must inject a fake transport or intercept the WordPress HTTP API; they must never contact MeliPayamak or send a real SMS.
+Automated tests must inject fake transports or intercept the WordPress HTTP API; they must never contact MeliPayamak or send a real SMS/Voice request.
 
 ## Security notes
 

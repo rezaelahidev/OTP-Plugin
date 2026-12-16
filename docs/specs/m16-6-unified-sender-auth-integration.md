@@ -2,7 +2,7 @@
 milestone: 16
 issue: 64
 title: "M16.6 — Unified Sender Integration Across Authentication Workflows"
-status: in-review
+status: complete
 ---
 
 # M16.6 — Unified Sender Integration Across Authentication Workflows
@@ -15,26 +15,26 @@ Make the canonical `otp.sender_mode` selection authoritative for every OTP reque
 
 Retain the existing provider-independent `OtpDeliveryGateway` boundary and the single `MeliPayamakOtpDeliveryGateway` dispatcher. Do not introduce a second provider registry or duplicate mode-selection logic in controllers, forms, or templates.
 
-- `Settings` owns the persisted schema and credential redaction.
+- `Settings` owns the persisted schema, validation, migration, and credential redaction.
 - `MeliPayamakProviderConfiguration::from_settings()` validates the private configuration and maps the canonical sender mode.
 - `Plugin` is the composition root and injects the REST transport and the isolated Voice SOAP transport.
 - `MeliPayamakOtpDeliveryGateway` dispatches the selected operation and normalizes provider results.
 - `AuthenticationService` owns identity policy, OTP generation, challenge persistence, throttling, verification, resend eligibility, and failed-delivery cleanup.
 - `AuthenticationController` is a thin REST adapter. The browser and renderer never choose a provider.
 
-## Supported mode contract
+## Final supported mode contract
 
 | `otp.sender_mode` | Runtime operation | Required mode-specific values |
 |---|---|---|
 | `default` | REST SendOTP | `otp.sender_line` |
 | `specific` | REST SendSMS | `otp.sender_line` and `otp.custom_message` containing `{{otp}}` |
-| `service` | BaseServiceNumber Pattern | `provider.pattern_body_id`, ordered pattern arguments containing an OTP part. See the M16.5 follow-up for experimental editor behavior |
-| `smart` | SmartSMS REST | Three ordered `otp.smart_backup_lines` values; the primary value is required |
-| `voice` | Voice SOAP | No sender line; Legacy WebService credentials |
+| `service` | REST BaseServiceNumber | `provider.pattern_body_id`, ordered pattern arguments containing an OTP part |
+| `smart` | SmartSMS REST | Three ordered `otp.smart_backup_lines` values; primary is required |
+| `voice` | Voice SOAP SendVoiceOtp | No sender line; Legacy WebService credentials |
 
-Specific mode substitutes every `{{otp}}` occurrence in the full message at delivery time. Its configuration does not consume a pattern body ID. Settings schema v3 migrates version 2 Direct OTP `specific` values to `default` before the gateway reads the private settings. See the [M16.5 follow-up](m16-5-custom-rest-sms-mode.md) for the sender settings contract.
+`unconfigured` is the disabled state. All modes require the Legacy WebService credential profile. The Console REST/Auth Token profile is not interchangeable. Specific mode substitutes every `{{otp}}` occurrence in the full message at delivery time. Its configuration does not consume a pattern body ID.
 
-All modes use the selected Legacy WebService credential profile. The Console REST/Auth Token profile is not substituted.
+Schema version 3 is the current settings contract. Version-1 active provider method values migrate to `default` or `service`; version-2 `specific` (which meant Direct OTP before custom SMS) migrates to `default`. See [M16.2 unified sender settings](m16-2-unified-sender-settings.md) for the full migration contract.
 
 ## Authentication workflow
 
@@ -44,10 +44,10 @@ All modes use the selected Legacy WebService credential profile. The Console RES
 4. The injected `OtpDeliveryGateway` receives the canonical phone, generated code, and verified user context when available.
 5. The configured provider gateway dispatches exactly one operation according to the validated server-side mode.
 6. Accepted receipt metadata is retained only on the challenge record. Rejected or indeterminate delivery deletes the newly created challenge and returns a generic error; no automatic retry is attempted.
-7. Resend repeats the same request route with the current form purpose, and therefore uses the same server-side configuration.
+7. Resend repeats the same request route with the current form purpose and therefore uses the same server-side configuration.
 8. Verification and account creation remain independent of provider-specific classes.
 
-The same composition is used by the capability- and nonce-protected administrator test action. It accepts a recipient only and never accepts arbitrary provider or message parameters.
+The same composition is used by the capability- and nonce-protected administrator test action. It accepts a recipient only, generates the test code server-side, and uses the currently selected configured sender mode.
 
 ## Form variants
 
@@ -65,21 +65,21 @@ The Basic, DigiKala, Snapp, Tapsi, and Occasion templates use the shared rendere
 | Acceptance criterion | Implementation/evidence |
 |---|---|
 | All form variants share the canonical mode | Shared renderer/controller plus browser test across all five templates |
-| SendOTP, SendSMS, BaseServiceNumber, SmartSMS, and Voice resolve correctly | Server-side provider configuration and gateway integration test |
-| Login and registration use the selected mode | Integration test exercises both purposes for every mode |
+| SendOTP, SendSMS, BaseServiceNumber, SmartSMS, and Voice resolve correctly | Server-side provider configuration and gateway integration tests |
+| Login and registration use the selected mode | Authentication service integration test exercises both purposes for every mode |
 | Resend retains mode and purpose | Service and browser tests exercise resend for both purposes |
-| Challenge lifecycle remains provider-independent | Existing AuthenticationService lifecycle suite plus accepted receipt assertions |
+| Challenge lifecycle remains provider-independent | AuthenticationService lifecycle suite and accepted/rejected/indeterminate result assertions |
 | Invalid configuration fails closed | Provider configuration tests and unavailable-gateway fallback in Plugin |
 | No form hardcodes or submits provider selection | Browser payload assertions and repository search |
-| No active legacy sender setting/service dependency | M16.2 schema/migration; remaining legacy names are migration/history documentation only |
+| No active legacy sender setting/service dependency | M16.2 migration; remaining legacy names are migration or historical documentation only |
 
 ## Security and operational constraints
 
 - No live SMS or Voice request in automated tests.
 - Credentials, OTPs, full phone numbers, and raw provider payloads are not added to logs or public errors.
 - Provider errors remain normalized to `OtpDeliveryResult`; ambiguous outcomes do not trigger automatic retries.
-- No changes to `melipayamak-agents`; it remains the external engineering team and source of reusable guidance.
+- No changes to `rezaelahidev/melipayamak-agents`; it remains the external engineering team and source of reusable guidance.
 
-## Review status
+## Completion
 
-Implementation and focused regression coverage are prepared on the dedicated M16.6 branch. CI and independent review results must be recorded before this specification is marked complete.
+M16.6 implementation and integration coverage were merged. M16.7 adds the final five-mode admin/feature-flag/RTL/persistence regression coverage.
