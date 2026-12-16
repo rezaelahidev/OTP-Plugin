@@ -2553,7 +2553,7 @@ function CustomMessageControl( {
 				onChange={ ( event ) => onChange( event.currentTarget.value ) }
 				aria-invalid={ error ? true : undefined }
 			/>
-			<div className="otp-app__custom-message-actions">
+			<div className="otp-app__custom-message-actions otp-app__panel-actions">
 				<button
 					type="button"
 					className="button button-secondary"
