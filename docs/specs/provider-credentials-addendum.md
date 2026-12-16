@@ -1,11 +1,13 @@
 # MeliPayamak Credential Profiles — Specification Addendum
 
+> **Current runtime note:** This addendum records the original credential-storage decision. The production OTP sender currently uses only the Legacy WebService profile; the Console REST/Auth Token profile remains stored separately and is not interchangeable. The five sender modes and runtime behavior are defined in [MeliPayamak provider runtime](./melipayamak-provider-runtime.md).
+
 ## Document control
 
 - Specification ID: `otp-melipayamak-credential-profiles`
 - Project: OTP-Plugin
 - Parent specification: [Admin Settings Panel](./admin-settings-panel.md), version 1.1
-- Status: approved; implementation in progress
+- Status: historical credential-profile decision; implemented
 - Version: 1.0
 - Date: 2026-11-28
 - Target branch: `feat/otp-admin-settings`
