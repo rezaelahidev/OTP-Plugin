@@ -1,3 +1,5 @@
+> **Historical snapshot:** This document records the M15.3 admin presentation decisions. Its sender-related field ownership and references to legacy sender lines/toggles predate M16 and are superseded by the schema-v3 five-mode contract. Current sender fields live in General and are defined by [M16.8 provider runtime](./melipayamak-provider-runtime.md); do not reintroduce legacy line fields or sender toggles from this document.
+
 # M15.3 — Professional Admin Settings UI/UX
 
 ## Objective
