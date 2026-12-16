@@ -2,7 +2,7 @@
 milestone: 16
 issue: 64
 title: "M16.6 — Unified Sender Integration Lessons"
-status: active
+status: accepted
 ---
 
 # M16.6 — Unified Sender Integration Lessons
