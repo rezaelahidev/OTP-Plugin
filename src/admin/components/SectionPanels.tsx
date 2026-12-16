@@ -3,7 +3,7 @@
  */
 import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
-import { useRef, useState } from '@wordpress/element';
+import { useLayoutEffect, useRef, useState } from '@wordpress/element';
 import { TabPanel } from '@wordpress/components';
 
 /**
@@ -2521,6 +2521,19 @@ function CustomMessageControl( {
 	onChange: ( value: string ) => void;
 } ) {
 	const textarea = useRef< HTMLTextAreaElement >( null );
+	const pendingSelection = useRef< number | null >( null );
+
+	useLayoutEffect( () => {
+		if ( null === pendingSelection.current || ! textarea.current ) {
+			return;
+		}
+
+		const cursor = pendingSelection.current;
+		pendingSelection.current = null;
+		textarea.current.focus();
+		textarea.current.setSelectionRange( cursor, cursor );
+	}, [ value ] );
+
 	function insertOtpPlaceholder() {
 		const element = textarea.current;
 		if ( ! element ) {
@@ -2532,9 +2545,8 @@ function CustomMessageControl( {
 		const next = `${ value.slice( 0, start ) }{{otp}}${ value.slice(
 			end
 		) }`;
+		pendingSelection.current = start + 7;
 		onChange( next );
-		element.focus();
-		element.setSelectionRange( start + 7, start + 7 );
 	}
 	return (
 		<div className="otp-app__field">

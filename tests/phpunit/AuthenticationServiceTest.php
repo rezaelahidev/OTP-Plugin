@@ -225,6 +225,18 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertStringNotContainsString( 'test_timeout', $result->get_error_message() );
 	}
 
+	public function test_rejected_delivery_invalidates_challenge_and_returns_generic_error(): void {
+		$this->delivery->fail = true;
+
+		$result = $this->service->request_otp( '09123456789', '192.0.2.12' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'otp_delivery_unavailable', $result->get_error_code() );
+		$this->assertSame( 503, $result->get_error_data()['status'] );
+		$this->assertSame( array(), $this->database->challenges );
+		$this->assertStringNotContainsString( 'delivery_failed', $result->get_error_message() );
+	}
+
 	public function test_otp_login_requires_a_verified_identity_and_sets_a_wordpress_session(): void {
 		$this->add_verified_user( 15, '+989123456789', 'strong-password-123' );
 		$challenge = $this->service->request_otp( '09123456789', '192.0.2.10' );
