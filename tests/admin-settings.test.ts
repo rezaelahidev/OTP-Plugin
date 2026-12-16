@@ -74,6 +74,19 @@ describe( 'OTP admin settings draft state', () => {
 		] );
 	} );
 
+	it( 'requires a sender line and OTP placeholder for custom REST SMS mode', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.otp.sender_mode = 'specific';
+		settings.otp.sender_line = '50004001';
+		settings.otp.custom_message = 'Your code is {{otp}}';
+		expect( validateSettings( settings ) ).toEqual( {} );
+		settings.otp.custom_message = 'No placeholder';
+		expect( validateSettings( settings ) ).toHaveProperty( [ 'otp.custom_message' ] );
+		settings.otp.custom_message = 'Your code is {{otp}}';
+		settings.otp.sender_line = '';
+		expect( validateSettings( settings ) ).toHaveProperty( [ 'otp.sender_line' ] );
+	} );
+
 	it( 'requires the primary sender line when Smart delivery is selected', () => {
 		const settings = cloneSettings( DEFAULT_SETTINGS );
 		settings.otp.sender_mode = 'smart';
@@ -178,6 +191,7 @@ describe( 'OTP admin settings draft state', () => {
 
 		const general = resetSettingsTab( initial, 'general' );
 		expect( general.provider ).toEqual( DEFAULT_SETTINGS.provider );
+		expect( general.otp.sender_line ).toBe( '' );
 
 		const login = resetSettingsTab( initial, 'login-register' );
 		expect( login.advanced.custom_fields ).toEqual( [] );
@@ -187,7 +201,7 @@ describe( 'OTP admin settings draft state', () => {
 		expect( login.login_register.fallback_bale_enabled ).toBe( true );
 
 		const otp = resetSettingsTab( initial, 'otp-settings' );
-		expect( otp.otp.sender_line ).toBe( '' );
+		expect( otp.otp.sender_line ).toBe( '30001234' );
 		expect( otp.login_register.fallback_bale_enabled ).toBe( false );
 		expect( otp.advanced.custom_fields ).toEqual( initial.advanced.custom_fields );
 		expect( otp.advanced.webhook_enabled ).toBe( true );

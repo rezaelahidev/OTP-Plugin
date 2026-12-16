@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 
 export type SenderMode =
 	| 'unconfigured'
+	| 'default'
 	| 'specific'
 	| 'service'
 	| 'smart'
@@ -115,7 +116,7 @@ export interface ClearCredentialProfiles {
 }
 
 export interface OtpSettings {
-	schema_version: 2;
+	schema_version: 3;
 	credentials: {
 		auth_model: AuthModel;
 		legacy_webservice: {
@@ -149,6 +150,7 @@ export interface OtpSettings {
 		resend_delay_seconds: number;
 		sender_mode: SenderMode;
 		sender_line: string;
+		custom_message: string;
 		smart_backup_lines: [ string, string, string ];
 	};
 	styles: {
@@ -198,8 +200,11 @@ export interface AdminBootstrap {
 	locale?: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
+	usageGuide?: boolean;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
+	experimentalProviderCard?: boolean;
+	experimentalPatternVariables?: boolean;
 }
 
 export interface AdminOption {
@@ -216,7 +221,7 @@ declare global {
 }
 
 export const DEFAULT_SETTINGS: OtpSettings = {
-	schema_version: 2,
+	schema_version: 3,
 	credentials: {
 		auth_model: 'unconfigured',
 		legacy_webservice: {
@@ -250,6 +255,7 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		resend_delay_seconds: 60,
 		sender_mode: 'unconfigured',
 		sender_line: '',
+		custom_message: 'کد تأیید شما: {{otp}}',
 		smart_backup_lines: [ '', '', '' ],
 	},
 	styles: {
@@ -363,6 +369,12 @@ export function resetSettingsTab(
 
 	switch ( tabId ) {
 		case 'general':
+			next.otp.sender_mode = defaults.otp.sender_mode;
+			next.otp.sender_line = defaults.otp.sender_line;
+			next.otp.custom_message = defaults.otp.custom_message;
+			next.otp.smart_backup_lines = [
+				...defaults.otp.smart_backup_lines,
+			];
 			next.credentials = {
 				auth_model: defaults.credentials.auth_model,
 				legacy_webservice: {
@@ -391,7 +403,9 @@ export function resetSettingsTab(
 			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
 		case 'otp-settings':
-			next.otp = cloneSettings( defaults ).otp;
+			next.otp.length = defaults.otp.length;
+			next.otp.expiry_seconds = defaults.otp.expiry_seconds;
+			next.otp.resend_delay_seconds = defaults.otp.resend_delay_seconds;
 			next.login_register.fallback_bale_enabled =
 				defaults.login_register.fallback_bale_enabled;
 			next.login_register.fallback_voice_enabled =
@@ -439,7 +453,7 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		typeof candidate === 'number' && Number.isFinite( candidate );
 
 	return (
-		settings.schema_version === 2 &&
+		settings.schema_version === 3 &&
 		isRecord( settings.credentials ) &&
 		typeof settings.credentials.auth_model === 'string' &&
 		[
@@ -521,10 +535,16 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isNumber( settings.otp.expiry_seconds ) &&
 		isNumber( settings.otp.resend_delay_seconds ) &&
 		typeof settings.otp.sender_mode === 'string' &&
-		[ 'unconfigured', 'specific', 'service', 'smart', 'voice' ].includes(
-			settings.otp.sender_mode
-		) &&
+		[
+			'unconfigured',
+			'default',
+			'specific',
+			'service',
+			'smart',
+			'voice',
+		].includes( settings.otp.sender_mode ) &&
 		isString( settings.otp.sender_line ) &&
+		isString( settings.otp.custom_message ) &&
 		Array.isArray( settings.otp.smart_backup_lines ) &&
 		settings.otp.smart_backup_lines.length === 3 &&
 		settings.otp.smart_backup_lines.every( isString ) &&
@@ -596,6 +616,25 @@ export function validateSettings(
 	) {
 		errors[ 'provider.pattern_body_id' ] = __(
 			'Enter the approved pattern body ID.',
+			'melipayamak-otp'
+		);
+	}
+	if (
+		[ 'default', 'specific' ].includes( settings.otp.sender_mode ) &&
+		! settings.otp.sender_line.trim()
+	) {
+		errors[ 'otp.sender_line' ] = __(
+			'A sender line is required.',
+			'melipayamak-otp'
+		);
+	}
+	if (
+		settings.otp.sender_mode === 'specific' &&
+		( ! settings.otp.custom_message.trim() ||
+			! settings.otp.custom_message.includes( '{{otp}}' ) )
+	) {
+		errors[ 'otp.custom_message' ] = __(
+			'The custom message must contain the {{otp}} placeholder.',
 			'melipayamak-otp'
 		);
 	}

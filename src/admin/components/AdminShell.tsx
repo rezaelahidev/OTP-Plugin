@@ -33,6 +33,7 @@ import {
 import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
+import { UsageGuide } from './UsageGuide';
 
 type TextDirection = 'ltr' | 'rtl';
 
@@ -82,6 +83,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const [ mobilePanelVisible, setMobilePanelVisible ] = useState( false );
 	const [ resetIntent, setResetIntent ] = useState< ResetIntent >( null );
 	const [ saveNotice, setSaveNotice ] = useState< SaveNotice | null >( null );
+	const [ usageGuideVisible, setUsageGuideVisible ] = useState(
+		() =>
+			new URLSearchParams( window.location.search ).get( 'guide' ) === '1'
+	);
 	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
@@ -90,6 +95,18 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		clearProfiles
 	);
 	const dirty = isSettingsDirty( state ) || credentialsDirty;
+
+	useEffect( () => {
+		const url = new URL( window.location.href );
+		if ( url.searchParams.get( 'guide' ) === '1' ) {
+			url.searchParams.delete( 'guide' );
+			window.history.replaceState(
+				null,
+				'',
+				`${ url.pathname }${ url.search }${ url.hash }`
+			);
+		}
+	}, [] );
 
 	useEffect( () => {
 		const onHashChange = () => {
@@ -373,6 +390,14 @@ export function AdminShell( { direction }: AdminShellProps ) {
 
 					<header className="otp-app__page-header">
 						<h1>{ activeTabLabel }</h1>
+						{ bootstrap?.usageGuide && (
+							<Button
+								variant="secondary"
+								onClick={ () => setUsageGuideVisible( true ) }
+							>
+								{ __( 'Usage guide', 'melipayamak-otp' ) }
+							</Button>
+						) }
 					</header>
 
 					<nav
@@ -439,6 +464,13 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					/>
 				</main>
 			</div>
+			{ bootstrap?.usageGuide && (
+				<UsageGuide
+					isOpen={ usageGuideVisible }
+					direction={ direction }
+					onFinish={ () => setUsageGuideVisible( false ) }
+				/>
+			) }
 			{ resetIntent && (
 				<Modal
 					title={ __( 'Reset all', 'melipayamak-otp' ) }
