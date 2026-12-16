@@ -12,6 +12,7 @@
 	--otp-neutral-500: #85878d;
 	--otp-neutral-700: #5e6168;
 	--otp-neutral-900: #474b53;
+	--otp-code-bg: #3b4354;
 	--otp-sidebar-bg: #1e1e1e;
 	--otp-sidebar-border: #3c434a;
 	--otp-sidebar-text: #c3c4c7;
@@ -1163,7 +1164,6 @@
 
 #otp-plugin-admin-app .otp-app__logs-toolbar,
 #otp-plugin-admin-app .otp-app__logs-pagination,
-.otp-app__logs-filter-actions,
 #otp-plugin-admin-app .otp-app__logs-dialog-actions {
 	display: flex;
 	align-items: center;
@@ -1172,12 +1172,29 @@
 	flex-wrap: wrap;
 }
 
-#otp-plugin-admin-app .otp-app__logs-toolbar-copy {
-	flex: 1 1 320px;
-	min-width: 0;
+#otp-plugin-admin-app .otp-app__logs-toolbar:dir(rtl) {
+	flex-direction: row-reverse;
 }
 
-#otp-plugin-admin-app .otp-app__logs-toolbar-copy h3,
+#otp-plugin-admin-app .otp-app__logs-toolbar > .otp-app__field {
+	margin: 0;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: var(--otp-space-2);
+	margin-inline-start: auto;
+}
+
+#otp-plugin-admin-app .otp-app__logs-toolbar-actions:dir(rtl) {
+	justify-content: flex-start;
+	margin-inline-start: 0;
+	margin-inline-end: auto;
+}
+
 #otp-plugin-admin-app .otp-app__logs-empty h4 {
 	margin: 0 0 6px;
 	font-size: 15px;
@@ -1185,7 +1202,6 @@
 }
 
 :where(
-#otp-plugin-admin-app .otp-app__logs-toolbar-copy p,
 #otp-plugin-admin-app .otp-app__logs-empty p,
 #otp-plugin-admin-app .otp-app__logs-pagination p
 ) {
@@ -1228,20 +1244,14 @@
 	cursor: pointer;
 }
 
-.otp-app__jalali-date-icon {
-	margin-inline-start: 10px;
-	color: var(--otp-neutral-500);
-	font-size: 18px;
-}
-
 .otp-app__jalali-calendar {
-	position: fixed;
-	z-index: 100001;
-	width: min(320px, calc(100vw - 48px));
-	padding: 12px;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	padding: var(--otp-space-2);
 	border: 1px solid var(--otp-neutral-200);
 	border-radius: var(--otp-radius-card);
-	background: #fff;
+	background: var(--otp-neutral-0);
 	box-shadow: var(--otp-shadow-card);
 	direction: rtl;
 }
@@ -1359,30 +1369,50 @@
 	-webkit-mask-image: url(../icons/tabler/refresh.svg);
 }
 
-.otp-app__logs-filter-opener {
-	display: inline-flex;
-	min-height: 40px;
-	align-items: center;
-	gap: var(--otp-space-2);
+.otp-app__logs-icon--calendar {
+	mask-image: url(../icons/tabler/calendar.svg);
+	-webkit-mask-image: url(../icons/tabler/calendar.svg);
 }
 
-.otp-app__logs-filter-opener .otp-app__logs-icon,
-.otp-app__logs-filter-actions .otp-app__logs-icon {
-	flex: 0 0 auto;
+.otp-app__logs-icon--chevron-left {
+	mask-image: url(../icons/tabler/chevron-left.svg);
+	-webkit-mask-image: url(../icons/tabler/chevron-left.svg);
+}
+
+.otp-app__logs-icon--chevron-right {
+	mask-image: url(../icons/tabler/chevron-right.svg);
+	-webkit-mask-image: url(../icons/tabler/chevron-right.svg);
+}
+
+.otp-app__logs-icon--trash {
+	mask-image: url(../icons/tabler/trash.svg);
+	-webkit-mask-image: url(../icons/tabler/trash.svg);
+}
+
+#otp-plugin-admin-app .button.otp-app__logs-icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--otp-space-2);
+	line-height: 1.4;
 }
 
 .otp-app__logs-filter-count {
-	display: inline-grid;
-	min-width: 20px;
-	height: 20px;
-	place-items: center;
-	padding-inline: 5px;
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-inline-size: 20px;
+	min-block-size: 20px;
+	padding-inline: var(--otp-space-1);
 	border-radius: 999px;
-	background: var(--otp-brand-500);
-	color: var(--otp-neutral-0);
+	background: var(--otp-brand-100);
+	color: var(--otp-neutral-900);
 	font-size: 11px;
 	font-weight: 700;
 	line-height: 1;
+	font-variant-numeric: tabular-nums;
 }
 
 /* Portal selectors intentionally outrank neither app-root IDs nor admin rules.
@@ -1439,6 +1469,7 @@
 .otp-app__logs-filter-dates {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
 	gap: var(--otp-space-4);
 	min-width: 0;
 	padding-block-start: var(--otp-space-5);
@@ -1495,8 +1526,9 @@
 }
 
 .otp-app__logs-filter-actions {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
 	gap: var(--otp-space-3);
 	margin: 0;
 	padding-block-start: var(--otp-space-5);
@@ -1505,15 +1537,15 @@
 
 .otp-app__logs-filter-actions .button {
 	display: inline-flex;
-	width: 100%;
-	min-height: 40px;
+	height: auto;
+	min-height: 36px;
 	align-items: center;
 	justify-content: center;
 	gap: var(--otp-space-2);
 	margin: 0;
 	border: 1px solid var(--otp-neutral-300);
 	border-radius: var(--otp-radius-card);
-	padding-inline: var(--otp-space-4);
+	padding: var(--otp-space-1) var(--otp-space-3);
 	background: var(--otp-neutral-0);
 	color: var(--otp-neutral-700);
 	font-family: var(--otp-font-sans);
@@ -1535,19 +1567,17 @@
 }
 
 .otp-app__logs-filter-actions .button.button-primary {
-	min-height: 46px;
 	border-color: var(--otp-brand-500);
 	border-radius: 50px;
-	padding-inline: 28px;
 	background: var(--otp-brand-500);
 	box-shadow: none;
-	color: var(--otp-neutral-0);
+	color: var(--otp-code-bg);
 }
 
 .otp-app__logs-filter-actions .button.button-primary:hover:not(:disabled) {
 	border-color: var(--otp-brand-600);
-	background: var(--otp-brand-600);
-	color: var(--otp-neutral-0);
+	background: var(--otp-brand-100);
+	color: var(--otp-code-bg);
 }
 
 .otp-app__logs-filter-actions .button:disabled {
@@ -1565,7 +1595,13 @@
 		padding: var(--otp-space-5) var(--otp-space-4);
 	}
 
-	.otp-app__logs-filter-selects,
+	.otp-app__logs-filter-selects {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 680px) {
+
 	.otp-app__logs-filter-dates {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1672,6 +1708,11 @@
 
 #otp-plugin-admin-app .otp-app__logs-pagination {
 	padding-top: 4px;
+}
+
+#otp-plugin-admin-app .button.otp-app__logs-load-more {
+	border-color: var(--otp-brand-500);
+	background: var(--otp-brand-100);
 }
 
 #otp-plugin-admin-app .otp-app__logs-state,
@@ -1845,7 +1886,7 @@
 }
 
 .components-modal__content .otp-app__jalali-calendar-selectors label:last-child {
-	flex: 0 0 92px;
+	flex: 0 0 76px;
 }
 
 .components-modal__content .otp-app__jalali-calendar-selectors label::after {
@@ -1868,7 +1909,7 @@
 	height: 38px;
 	min-height: 38px;
 	margin: 0;
-	padding: 0 30px 0 12px;
+	padding: 0 24px 0 6px;
 	border: 1px solid var(--otp-neutral-200);
 	border-radius: var(--otp-radius-card);
 	background: var(--otp-neutral-0);

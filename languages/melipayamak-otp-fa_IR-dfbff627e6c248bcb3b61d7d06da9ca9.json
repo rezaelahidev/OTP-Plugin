@@ -1057,6 +1057,9 @@
       "Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service.": [
         "رویدادهای پالایش‌شده از نظر حریم خصوصی را که در این وردپرس ذخیره شده‌اند بررسی کنید. رکوردها به‌صورت محلی ذخیره می‌شوند و هرگز به سرویس گزارش‌دهی راه دور ارسال نمی‌شوند."
       ],
+      "Rows per page": [
+        "ردیف در هر صفحه"
+      ],
       "Clear all logs": [
         "پاک کردن همه گزارش‌ها"
       ],

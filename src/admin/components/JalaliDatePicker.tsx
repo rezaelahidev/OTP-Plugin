@@ -4,6 +4,8 @@
 
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
+
+import { LogsTablerIcon } from './LogsTablerIcon';
 import {
 	formatJalaliDate,
 	formatJalaliDay,
@@ -22,12 +24,6 @@ type JalaliDatePickerProps = {
 	value: string;
 	fallbackValue?: string;
 	onChange: ( value: string ) => void;
-};
-
-type CalendarPosition = {
-	top: number;
-	left: number;
-	width: number;
 };
 
 /**
@@ -49,8 +45,6 @@ export function JalaliDatePicker( {
 }: JalaliDatePickerProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ viewDate, setViewDate ] = useState( value || getLocalTodayIso() );
-	const [ calendarPosition, setCalendarPosition ] =
-		useState< CalendarPosition | null >( null );
 	// Keep the native select option order stable while the user changes years.
 	// Re-centering this list after every selection can make the browser's open
 	// select popup retain an old option index and appear to change the value.
@@ -68,69 +62,36 @@ export function JalaliDatePicker( {
 
 	useEffect( () => {
 		if ( ! isOpen ) {
-			setCalendarPosition( null );
 			return;
 		}
 
-		const updateCalendarPosition = () => {
-			const trigger = triggerRef.current?.getBoundingClientRect();
-			if ( ! trigger ) {
-				return;
-			}
-
-			const width = Math.min( 320, window.innerWidth - 48 );
-			const left = Math.max(
-				24,
-				Math.min(
-					trigger.right - width,
-					window.innerWidth - width - 24
-				)
-			);
-			setCalendarPosition( {
-				top: trigger.bottom + 6,
-				left,
-				width,
-			} );
-		};
-
-		updateCalendarPosition();
 		previousMonthRef.current?.focus();
+
+		const picker = pickerRef.current;
 		const handleKeyDown = ( event: KeyboardEvent ) => {
-			if ( event.key === 'Escape' ) {
-				setIsOpen( false );
-				triggerRef.current?.focus();
+			if ( event.key === 'Escape' && ! event.defaultPrevented ) {
+				// Let the first Escape dismiss the picker before the modal.
+				event.preventDefault();
+				event.stopPropagation();
+				closeCalendar();
 			}
 		};
-		const handleOutsidePointerDown = ( event: PointerEvent ) => {
+		// Let the click land before collapsing the calendar shifts nearby controls.
+		const handleOutsideClick = ( event: MouseEvent ) => {
 			if (
 				event.target instanceof Node &&
-				! pickerRef.current?.contains( event.target )
+				! picker?.contains( event.target )
 			) {
 				setIsOpen( false );
 			}
 		};
-		document.addEventListener( 'keydown', handleKeyDown );
-		document.addEventListener(
-			'pointerdown',
-			handleOutsidePointerDown,
-			true
-		);
-		document.addEventListener( 'scroll', updateCalendarPosition, true );
-		window.addEventListener( 'resize', updateCalendarPosition );
+
+		picker?.addEventListener( 'keydown', handleKeyDown );
+		document.addEventListener( 'click', handleOutsideClick, true );
 
 		return () => {
-			document.removeEventListener( 'keydown', handleKeyDown );
-			document.removeEventListener(
-				'pointerdown',
-				handleOutsidePointerDown,
-				true
-			);
-			document.removeEventListener(
-				'scroll',
-				updateCalendarPosition,
-				true
-			);
-			window.removeEventListener( 'resize', updateCalendarPosition );
+			picker?.removeEventListener( 'keydown', handleKeyDown );
+			document.removeEventListener( 'click', handleOutsideClick, true );
 		};
 	}, [ isOpen ] );
 
@@ -173,9 +134,7 @@ export function JalaliDatePicker( {
 				onClick={ toggleCalendar }
 			>
 				<span>{ value ? formatJalaliDate( value ) : '—' }</span>
-				<span aria-hidden="true" className="otp-app__jalali-date-icon">
-					▦
-				</span>
+				<LogsTablerIcon name="calendar" />
 			</button>
 			{ isOpen && (
 				<div
@@ -183,15 +142,6 @@ export function JalaliDatePicker( {
 					className="otp-app__jalali-calendar"
 					role="dialog"
 					aria-label={ label }
-					style={
-						calendarPosition
-							? {
-									top: calendarPosition.top,
-									left: calendarPosition.left,
-									width: calendarPosition.width,
-							  }
-							: undefined
-					}
 				>
 					<div className="otp-app__jalali-calendar-header">
 						<button
@@ -207,7 +157,7 @@ export function JalaliDatePicker( {
 								)
 							}
 						>
-							‹
+							<LogsTablerIcon name="chevron-right" />
 						</button>
 						<div className="otp-app__jalali-calendar-selectors">
 							<label htmlFor={ id + '-month' }>
@@ -274,7 +224,7 @@ export function JalaliDatePicker( {
 								)
 							}
 						>
-							›
+							<LogsTablerIcon name="chevron-left" />
 						</button>
 					</div>
 					<div

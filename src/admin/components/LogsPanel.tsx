@@ -5,26 +5,17 @@ import { Button, Modal } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useRef, useState } from '@wordpress/element';
 
-type LogsTablerIconName = 'adjustments-horizontal' | 'check' | 'refresh';
-
-function LogsTablerIcon( { name }: { name: LogsTablerIconName } ) {
-	return (
-		<span
-			aria-hidden="true"
-			className={ `otp-app__logs-icon otp-app__logs-icon--${ name }` }
-		/>
-	);
-}
-
 /**
  * Internal dependencies.
  */
 import { JalaliDatePicker } from './JalaliDatePicker';
+import { LogsTablerIcon } from './LogsTablerIcon';
 import { SelectControl } from './SettingsControls';
 import {
 	buildLogsUrl,
 	CATEGORY_LABELS,
 	COMPONENT_LABELS,
+	DEFAULT_LOG_PAGE_SIZE,
 	EMPTY_FILTERS,
 	EVENT_LABELS,
 	formatLogDate,
@@ -56,6 +47,7 @@ export function LogsPanel() {
 	} );
 	const [ appliedFilters, setAppliedFilters ] =
 		useState< LogFilters >( EMPTY_FILTERS );
+	const [ pageSize, setPageSize ] = useState( DEFAULT_LOG_PAGE_SIZE );
 	const [ records, setRecords ] = useState< LogRecord[] >( [] );
 	const [ hasMore, setHasMore ] = useState( false );
 	const [ nextCursor, setNextCursor ] = useState< number | null >( null );
@@ -71,13 +63,11 @@ export function LogsPanel() {
 	);
 	const [ clearDialogOpen, setClearDialogOpen ] = useState( false );
 	const [ filtersOpen, setFiltersOpen ] = useState( false );
-	const activeFilterCount = [
-		filters.severity,
-		filters.category,
-		filters.event,
-		dateInputs.date_from,
-		dateInputs.date_to,
-	].filter( Boolean ).length;
+	const activeFilterCount =
+		Object.values( appliedFilters ).filter( Boolean ).length;
+	const canResetFilters =
+		activeFilterCount > 0 ||
+		Object.values( { ...filters, ...dateInputs } ).some( Boolean );
 	const requestSequence = useRef( 0 );
 
 	useEffect( () => {
@@ -105,7 +95,12 @@ export function LogsPanel() {
 			}
 			try {
 				const response = await fetch(
-					buildLogsUrl( bootstrap.logsUrl, appliedFilters, null ),
+					buildLogsUrl(
+						bootstrap.logsUrl,
+						appliedFilters,
+						null,
+						pageSize
+					),
 					{
 						method: 'GET',
 						cache: 'no-store',
@@ -148,7 +143,7 @@ export function LogsPanel() {
 		return () => {
 			active = false;
 		};
-	}, [ appliedFilters, bootstrap?.logsUrl, bootstrap?.nonce ] );
+	}, [ appliedFilters, bootstrap?.logsUrl, bootstrap?.nonce, pageSize ] );
 
 	function updateFilter( field: keyof LogFilters, value: string ) {
 		setFilters( ( current ) => ( { ...current, [ field ]: value } ) );
@@ -203,7 +198,12 @@ export function LogsPanel() {
 		setStaleNotice( '' );
 		try {
 			const response = await fetch(
-				buildLogsUrl( bootstrap.logsUrl, appliedFilters, nextCursor ),
+				buildLogsUrl(
+					bootstrap.logsUrl,
+					appliedFilters,
+					nextCursor,
+					pageSize
+				),
 				{
 					method: 'GET',
 					cache: 'no-store',
@@ -464,7 +464,7 @@ export function LogsPanel() {
 						{ hasMore && (
 							<Button
 								variant="secondary"
-								className="button otp-app__field-action"
+								className="button otp-app__field-action otp-app__logs-load-more"
 								isBusy={ loadingMore }
 								disabled={ loadingMore }
 								onClick={ () => void loadMore() }
@@ -485,41 +485,57 @@ export function LogsPanel() {
 	return (
 		<div className="otp-app__logs">
 			<div className="otp-app__logs-toolbar">
-				<div className="otp-app__logs-toolbar-copy">
-					<h3>
-						{ __( 'Operational log history', 'melipayamak-otp' ) }
-					</h3>
-					<p>
-						{ __(
-							'Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service.',
-							'melipayamak-otp'
-						) }
-					</p>
-				</div>
-				<Button
-					variant="secondary"
-					className="button otp-app__logs-filter-opener"
-					onClick={ () => setFiltersOpen( true ) }
-					aria-haspopup="dialog"
-					aria-expanded={ filtersOpen }
-				>
-					<LogsTablerIcon name="adjustments-horizontal" />
-					<span>{ __( 'Log filters', 'melipayamak-otp' ) }</span>
-					{ activeFilterCount > 0 && (
-						<span className="otp-app__logs-filter-count">
-							{ String( activeFilterCount ) }
-						</span>
+				<SelectControl
+					id="otp-logs-page-size"
+					disabled={ clearing }
+					label={ __( 'Rows per page', 'melipayamak-otp' ) }
+					value={ String( pageSize ) }
+					options={ [ DEFAULT_LOG_PAGE_SIZE, 50, 100 ].map(
+						( size ) => ( {
+							value: String( size ),
+							label: String( size ),
+						} )
 					) }
-				</Button>
-				<Button
-					variant="secondary"
-					isDestructive
-					disabled={ loading || loadingMore || clearing }
-					onClick={ () => setClearDialogOpen( true ) }
-					className="button otp-app__button--danger"
-				>
-					{ __( 'Clear all logs', 'melipayamak-otp' ) }
-				</Button>
+					onChange={ ( value ) => setPageSize( Number( value ) ) }
+				/>
+				<div className="otp-app__logs-toolbar-actions">
+					<Button
+						variant="secondary"
+						className="button otp-app__field-action otp-app__logs-icon-button"
+						onClick={ () => setFiltersOpen( true ) }
+						aria-haspopup="dialog"
+						aria-expanded={ filtersOpen }
+					>
+						<LogsTablerIcon name="adjustments-horizontal" />
+						<span>{ __( 'Log filters', 'melipayamak-otp' ) }</span>
+						{ activeFilterCount > 0 && (
+							<span className="otp-app__logs-filter-count">
+								{ String( activeFilterCount ) }
+							</span>
+						) }
+					</Button>
+					<Button
+						variant="secondary"
+						className="button otp-app__field-action otp-app__logs-icon-button"
+						disabled={ ! canResetFilters || clearing }
+						onClick={ resetFilters }
+					>
+						<LogsTablerIcon name="refresh" />
+						<span>{ __( 'Reset', 'melipayamak-otp' ) }</span>
+					</Button>
+					<Button
+						variant="secondary"
+						isDestructive
+						disabled={ loading || loadingMore || clearing }
+						onClick={ () => setClearDialogOpen( true ) }
+						className="button otp-app__button--danger otp-app__logs-icon-button"
+					>
+						<LogsTablerIcon name="trash" />
+						<span>
+							{ __( 'Clear all logs', 'melipayamak-otp' ) }
+						</span>
+					</Button>
+				</div>
 			</div>
 
 			{ success && (

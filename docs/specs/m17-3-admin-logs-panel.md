@@ -78,10 +78,10 @@ These are intentional constraints from the approved M17.1 data/privacy architect
    - Provide a clear close action, focus management, Escape handling, and an accessible dialog name/description.
 
 5. **Pagination**
-   - Default to 25 records and request no more than 100.
+   - Default to 20 records and offer 20, 50, or 100 rows per page.
    - Use `next_cursor` as `before_id`; never use offset pagination or load all records.
    - A Load more action appends the next page without discarding already displayed records.
-   - Changing filters resets the cursor and replaces the result set.
+   - Changing filters or rows per page resets the cursor and replaces the result set.
    - Prevent duplicate/in-flight requests and ignore stale responses from superseded filter requests.
 
 6. **Clear all**

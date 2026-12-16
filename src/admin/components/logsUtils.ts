@@ -334,13 +334,16 @@ export function isValidDateRange( filters: LogFilters ): boolean {
 	);
 }
 
+export const DEFAULT_LOG_PAGE_SIZE = 20;
+
 export function buildLogsUrl(
 	baseUrl: string,
 	filters: LogFilters,
-	cursor: number | null
+	cursor: number | null,
+	pageSize = DEFAULT_LOG_PAGE_SIZE
 ): string {
 	const url = new URL( baseUrl, window.location.origin );
-	url.searchParams.set( 'page_size', '25' );
+	url.searchParams.set( 'page_size', String( pageSize ) );
 	if ( filters.severity ) {
 		url.searchParams.set( 'severity', filters.severity );
 	}

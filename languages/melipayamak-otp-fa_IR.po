@@ -2127,6 +2127,11 @@ msgstr "هر دو تاریخ را انتخاب کنید و مطمئن شوید �
 
 #: src/admin/components/LogsPanel.tsx
 #: build/index.js:1
+msgid "Rows per page"
+msgstr "ردیف در هر صفحه"
+
+#: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Clear all logs"
 msgstr "پاک کردن همه گزارش‌ها"
 

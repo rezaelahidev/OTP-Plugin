@@ -2087,6 +2087,10 @@ msgid "Choose both dates and ensure the range is no longer than 31 days."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+msgid "Rows per page"
+msgstr ""
+
+#: src/admin/components/LogsPanel.tsx
 msgid "Clear all logs"
 msgstr ""
 
