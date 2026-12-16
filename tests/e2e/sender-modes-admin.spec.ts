@@ -184,8 +184,14 @@ test( 'experimental provider controls are gated, sender settings persist, and th
 		async ( route ) => {
 			const response = await route.fetch();
 			let html = await response.text();
-			html = html.replace( /dir="ltr"/, 'dir="rtl"' );
-			html = html.replace( /lang="[^"]+"/, 'lang="fa-IR"' );
+			html = html.replace(
+				/(<div\\s+id="otp-plugin-admin-app"\\s+dir=")ltr(")/,
+				'$1rtl$2'
+			);
+			html = html.replace(
+				/(<div\\s+id="otp-plugin-admin-app"[\\s\\S]*?\\s+lang=")[^"]+(")/,
+				'$1fa-IR$2'
+			);
 			html = html.replace( /"siteLocale":"[^"]+"/, '"siteLocale":"fa-IR"' );
 			expect( html ).toContain( 'dir="rtl"' );
 			expect( html ).toContain( 'lang="fa-IR"' );
