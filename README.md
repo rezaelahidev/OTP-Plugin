@@ -75,7 +75,7 @@ Settings schema version 3 migrates recognized older installations in place. Vers
 - A block or shortcode can hide registration for one instance, but cannot re-enable it when disabled globally. Authentication and security policy remains controlled by plugin admin settings and the backend.
 - Multiple instances on one page receive unique control IDs, isolated CSS variables, and independent JavaScript state.
 
-See [authentication embeds](docs/specs/authentication-embeds.md), [admin settings](docs/specs/admin-settings-panel.md), [provider runtime](docs/specs/melipayamak-provider-runtime.md), [authentication backend](docs/specs/authentication-backend.md), and [phone identity](docs/specs/phone-identity-contract.md) for detailed contracts.
+See the [M16.8 final sender review](docs/audits/m16-8-final-sender-review.md), [M16.8 implementation lessons](docs/lessons/m16-8-final-sender-review.md), [authentication embeds](docs/specs/authentication-embeds.md), [admin settings](docs/specs/admin-settings-panel.md), [provider runtime](docs/specs/melipayamak-provider-runtime.md), [authentication backend](docs/specs/authentication-backend.md), and [phone identity](docs/specs/phone-identity-contract.md) for detailed contracts.
 
 ## Requirements and setup
 
