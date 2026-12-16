@@ -83,6 +83,13 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 			);
 		}
 
+		if ( 'custom_sms' === $this->configuration->mode() ) {
+			$message = str_replace( '{{otp}}', $code, $this->configuration->custom_message() );
+			return $this->normalize_transport_result(
+				$this->transport->send_custom_sms( $this->configuration, $destination, $message )
+			);
+		}
+
 		if ( 'smart' === $this->configuration->mode() ) {
 			$senders = $this->configuration->smart_senders();
 

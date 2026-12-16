@@ -1,9 +1,21 @@
 # Copyright (C) 2026 Melipayamak
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
-msgstr "Content-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\nLanguage-Team: LANGUAGE <LL@li.org>\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nMIME-Version: 1.0\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nPOT-Creation-Date: 2026-12-06T09:13:34+00:00\nProject-Id-Version: MeliPayamak OTP 0.1.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/melipayamak-otp\nX-Domain: melipayamak-otp\nX-Generator: WP-CLI 3.0.1\n"
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-14T08:01:19+00:00\n"
+"Project-Id-Version: MeliPayamak OTP 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/melipayamak-otp\n"
+"X-Domain: melipayamak-otp\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:1
+#: includes/Frontend/AuthenticationFormRenderer.php:562
 msgid " سایت خواهد بود."
 msgstr ""
 
@@ -14,6 +26,7 @@ msgid "%s is resolved from WordPress when the OTP is sent."
 msgstr ""
 
 #: includes/Admin/Settings.php:1260
+#: includes/Admin/Settings.php:1382
 msgid "A custom field label is required."
 msgstr ""
 
@@ -54,6 +67,7 @@ msgid "A preview of the dashboard sections planned for this plugin."
 msgstr ""
 
 #: includes/Admin/Settings.php:186
+#: includes/Admin/Settings.php:276
 msgid "A profile cannot be cleared and updated in the same request."
 msgstr ""
 
@@ -85,11 +99,13 @@ msgstr ""
 
 #: blocks/authentication/index.js:1
 #: build/index.js:1
+#: blocks/authentication/index.js:291
 msgid "Above logo"
 msgstr ""
 
 #: blocks/authentication/index.js:263
 #: build/index.js:1
+#: blocks/authentication/index.js:369
 msgid "Accent and button color"
 msgstr ""
 
@@ -139,6 +155,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:1
 #: build/index.js:1
+#: blocks/authentication/index.js:287
 msgid "After logo"
 msgstr ""
 
@@ -152,6 +169,7 @@ msgstr ""
 
 #: includes/Admin/Settings.php:870
 #: build/index.js:1
+#: includes/Admin/Settings.php:985
 msgid "An approved pattern must contain at least one OTP placeholder."
 msgstr ""
 
@@ -181,6 +199,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:247
 #: build/index.js:1
+#: blocks/authentication/index.js:353
 msgid "Background color"
 msgstr ""
 
@@ -202,6 +221,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:364
 #: build/index.js:1
+#: blocks/authentication/index.js:474
 msgid "Base font size"
 msgstr ""
 
@@ -211,16 +231,19 @@ msgstr ""
 
 #: blocks/authentication/index.js:30
 #: build/index.js:1
+#: blocks/authentication/index.js:29
 msgid "Basic"
 msgstr ""
 
 #: blocks/authentication/index.js:1
 #: build/index.js:1
+#: blocks/authentication/index.js:283
 msgid "Before logo"
 msgstr ""
 
 #: blocks/authentication/index.js:1
 #: build/index.js:1
+#: blocks/authentication/index.js:295
 msgid "Below logo"
 msgstr ""
 
@@ -229,11 +252,13 @@ msgid "Billing phone metadata compatibility"
 msgstr ""
 
 #: blocks/authentication/index.js:44
+#: blocks/authentication/index.js:47
 msgid "Blue"
 msgstr ""
 
 #: blocks/authentication/index.js:280
 #: build/index.js:1
+#: blocks/authentication/index.js:388
 msgid "Border radius"
 msgstr ""
 
@@ -243,6 +268,8 @@ msgstr ""
 
 #: blocks/authentication/index.js:330
 #: build/index.js:1
+#: blocks/authentication/index.js:254
+#: blocks/authentication/index.js:438
 msgid "Center"
 msgstr ""
 
@@ -259,6 +286,7 @@ msgid "Checkbox"
 msgstr ""
 
 #: includes/Admin/Settings.php:1306
+#: includes/Admin/Settings.php:1428
 msgid "Choice text cannot be empty."
 msgstr ""
 
@@ -267,6 +295,7 @@ msgid "Choice"
 msgstr ""
 
 #: includes/Admin/Settings.php:1291
+#: includes/Admin/Settings.php:1413
 msgid "Choices are only allowed for select fields."
 msgstr ""
 
@@ -279,6 +308,7 @@ msgid "Choose a local Media Library image. A per-instance logo ID overrides this
 msgstr ""
 
 #: includes/Admin/Settings.php:1414
+#: includes/Admin/Settings.php:1540
 msgid "Choose a local page destination."
 msgstr ""
 
@@ -291,6 +321,7 @@ msgid "Choose a sender mode when you are ready to configure a line. No provider 
 msgstr ""
 
 #: includes/Admin/Settings.php:897
+#: includes/Admin/Settings.php:1011
 msgid "Choose a supported credential profile."
 msgstr ""
 
@@ -299,15 +330,18 @@ msgid "Choose a supported OTP delivery method."
 msgstr ""
 
 #: includes/Admin/Settings.php:826
+#: includes/Admin/Settings.php:948
 msgid "Choose a supported pattern variable type and provide a string value."
 msgstr ""
 
 #: blocks/authentication/index.js:123
+#: blocks/authentication/index.js:156
 msgid "Choose a template or inherit the site-wide template."
 msgstr ""
 
 #: includes/Admin/Settings.php:629
 #: build/index.js:1
+#: includes/Admin/Settings.php:736
 msgid "Choose a valid image from the media library."
 msgstr ""
 
@@ -316,27 +350,33 @@ msgid "Choose a valid local page destination."
 msgstr ""
 
 #: includes/Admin/Settings.php:1
+#: includes/Admin/Settings.php:783
 msgid "Choose a valid site-name position."
 msgstr ""
 
 #: includes/Admin/Settings.php:486
+#: includes/Admin/Settings.php:581
 msgid "Choose an allowed authentication model."
 msgstr ""
 
 #: includes/Admin/Settings.php:1279
+#: includes/Admin/Settings.php:1401
 msgid "Choose an allowed custom field type."
 msgstr ""
 
 #: includes/Admin/Settings.php:674
+#: includes/Admin/Settings.php:796
 msgid "Choose an allowed legacy form style."
 msgstr ""
 
 #: includes/Admin/Settings.php:600
+#: includes/Admin/Settings.php:688
 msgid "Choose an allowed sender mode."
 msgstr ""
 
 #: includes/Admin/Settings.php:859
 #: build/index.js:1
+#: includes/Admin/Settings.php:974
 msgid "Choose an available registration custom field."
 msgstr ""
 
@@ -345,10 +385,12 @@ msgid "Choose an eligible role"
 msgstr ""
 
 #: includes/Admin/Settings.php:1418
+#: includes/Admin/Settings.php:1550
 msgid "Choose an existing local WordPress page."
 msgstr ""
 
 #: includes/Admin/Settings.php:570
+#: includes/Admin/Settings.php:658
 msgid "Choose an installed role other than administrator."
 msgstr ""
 
@@ -357,23 +399,28 @@ msgid "Choose image"
 msgstr ""
 
 #: blocks/authentication/index.js:184
+#: blocks/authentication/index.js:219
 msgid "Choose instance logo"
 msgstr ""
 
 #: includes/Admin/Settings.php:669
+#: includes/Admin/Settings.php:776
 msgid "Choose left, center, or right alignment."
 msgstr ""
 
 #: includes/Admin/Settings.php:1
+#: includes/Admin/Settings.php:780
 msgid "Choose left, center, or right logo alignment."
 msgstr ""
 
 #: includes/Admin/Settings.php:554
 #: build/index.js:1
+#: includes/Admin/Settings.php:647
 msgid "Choose one of the available authentication templates."
 msgstr ""
 
 #: includes/Admin/Settings.php:543
+#: includes/Admin/Settings.php:636
 msgid "Choose OTP, password, or both verification methods."
 msgstr ""
 
@@ -386,6 +433,7 @@ msgid "Clear this credential profile? The change will remain unsaved until you c
 msgstr ""
 
 #: blocks/authentication/index.js:248
+#: blocks/authentication/index.js:354
 msgid "Clear to inherit the theme or template background."
 msgstr ""
 
@@ -394,6 +442,7 @@ msgid "Code timing and security"
 msgstr ""
 
 #: blocks/authentication/index.js:239
+#: blocks/authentication/index.js:345
 msgid "Colors"
 msgstr ""
 
@@ -422,10 +471,12 @@ msgid "Console REST Auth Token"
 msgstr ""
 
 #: blocks/authentication/index.js:210
+#: blocks/authentication/index.js:314
 msgid "Copyright and attribution"
 msgstr ""
 
 #: blocks/authentication/index.js:215
+#: blocks/authentication/index.js:319
 msgid "Copyright visibility"
 msgstr ""
 
@@ -434,6 +485,7 @@ msgid "Credential changes are unavailable because this site is not using HTTPS a
 msgstr ""
 
 #: includes/Admin/Settings.php:903
+#: includes/Admin/Settings.php:1017
 msgid "Credential fields must be an object."
 msgstr ""
 
@@ -442,10 +494,12 @@ msgid "Credential profiles may be stored, but they are unverified. No connection
 msgstr ""
 
 #: includes/Admin/Settings.php:919
+#: includes/Admin/Settings.php:1033
 msgid "Credential text exceeds the allowed length or has an invalid type."
 msgstr ""
 
 #: includes/Admin/Settings.php:892
+#: includes/Admin/Settings.php:1006
 msgid "Credential updates must be an object."
 msgstr ""
 
@@ -478,6 +532,7 @@ msgid "Custom login path"
 msgstr ""
 
 #: blocks/authentication/index.js:47
+#: blocks/authentication/index.js:50
 msgid "Dark"
 msgstr ""
 
@@ -515,6 +570,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:32
 #: build/index.js:1
+#: blocks/authentication/index.js:31
 msgid "Digikala-inspired"
 msgstr ""
 
@@ -536,6 +592,7 @@ msgstr ""
 
 #: includes/Admin/Settings.php:862
 #: build/index.js:1
+#: includes/Admin/Settings.php:977
 msgid "Dynamic pattern variables do not accept a custom value."
 msgstr ""
 
@@ -544,14 +601,17 @@ msgid "Each custom field key must be unique."
 msgstr ""
 
 #: includes/Admin/Settings.php:1248
+#: includes/Admin/Settings.php:1370
 msgid "Each custom field must be an object."
 msgstr ""
 
 #: includes/Admin/Settings.php:810
+#: includes/Admin/Settings.php:932
 msgid "Each pattern argument must be an object."
 msgstr ""
 
 #: includes/Admin/Settings.php:818
+#: includes/Admin/Settings.php:940
 msgid "Each pattern argument must contain between one and ten ordered parts."
 msgstr ""
 
@@ -606,6 +666,7 @@ msgstr ""
 #. translators: 1: minimum value, 2: maximum value.
 #: includes/Admin/Settings.php:1396
 #, php-format
+#: includes/Admin/Settings.php:1518
 msgid "Enter a whole number from %1$d to %2$d."
 msgstr ""
 
@@ -614,6 +675,7 @@ msgid "Enter a whole number within the allowed range."
 msgstr ""
 
 #: includes/Admin/Settings.php:644
+#: includes/Admin/Settings.php:751
 msgid "Enter an empty value or a valid three- or six-digit hexadecimal color."
 msgstr ""
 
@@ -622,6 +684,7 @@ msgid "Enter an Iranian mobile number, for example 09121234567."
 msgstr ""
 
 #: includes/Admin/Settings.php:873
+#: includes/Admin/Settings.php:988
 msgid "Enter the approved pattern body ID before selecting pattern delivery."
 msgstr ""
 
@@ -643,11 +706,13 @@ msgstr ""
 
 #: blocks/authentication/index.js:269
 #: build/index.js:1
+#: blocks/authentication/index.js:375
 msgid "Field and border color"
 msgstr ""
 
 #: blocks/authentication/index.js:349
 #: build/index.js:1
+#: blocks/authentication/index.js:459
 msgid "Field spacing"
 msgstr ""
 
@@ -656,6 +721,8 @@ msgid "Field type"
 msgstr ""
 
 #: includes/Admin/Settings.php:842
+#: includes/Admin/Settings.php:960
+#: includes/Admin/Settings.php:963
 msgid "Fixed text must be non-empty and cannot contain semicolons."
 msgstr ""
 
@@ -669,15 +736,18 @@ msgstr ""
 
 #: blocks/authentication/index.js:318
 #: build/index.js:1
+#: blocks/authentication/index.js:426
 msgid "Form alignment"
 msgstr ""
 
 #: blocks/authentication/index.js:117
+#: blocks/authentication/index.js:150
 msgid "Form and registration"
 msgstr ""
 
 #: blocks/authentication/index.js:302
 #: build/index.js:1
+#: blocks/authentication/index.js:410
 msgid "Form width"
 msgstr ""
 
@@ -698,18 +768,22 @@ msgid "Generated OTP code"
 msgstr ""
 
 #: blocks/authentication/index.js:46
+#: blocks/authentication/index.js:49
 msgid "Green"
 msgstr ""
 
 #: blocks/authentication/index.js:41
+#: blocks/authentication/index.js:44
 msgid "Hide"
 msgstr ""
 
 #: blocks/authentication/index.js:221
+#: blocks/authentication/index.js:325
 msgid "Instance copyright text"
 msgstr ""
 
 #: blocks/authentication/index.js:1
+#: blocks/authentication/index.js:265
 msgid "Instance site name"
 msgstr ""
 
@@ -722,6 +796,7 @@ msgid "Label"
 msgstr ""
 
 #: blocks/authentication/index.js:275
+#: blocks/authentication/index.js:383
 msgid "Layout and shape"
 msgstr ""
 
@@ -738,10 +813,12 @@ msgid "Leave blank to keep the saved username."
 msgstr ""
 
 #: blocks/authentication/index.js:1
+#: blocks/authentication/index.js:266
 msgid "Leave empty to inherit the site-wide name."
 msgstr ""
 
 #: blocks/authentication/index.js:222
+#: blocks/authentication/index.js:326
 msgid "Leave empty to use the site-wide copyright text."
 msgstr ""
 
@@ -751,6 +828,8 @@ msgstr ""
 
 #: blocks/authentication/index.js:326
 #: build/index.js:1
+#: blocks/authentication/index.js:250
+#: blocks/authentication/index.js:434
 msgid "Left"
 msgstr ""
 
@@ -759,6 +838,7 @@ msgid "Legacy WebService"
 msgstr ""
 
 #: blocks/authentication/index.js:49
+#: blocks/authentication/index.js:52
 msgid "Light gray"
 msgstr ""
 
@@ -788,14 +868,17 @@ msgstr ""
 
 #: blocks/authentication/index.js:1
 #: build/index.js:1
+#: blocks/authentication/index.js:242
 msgid "Logo alignment"
 msgstr ""
 
 #: blocks/authentication/index.js:146
+#: blocks/authentication/index.js:181
 msgid "Logo and branding"
 msgstr ""
 
 #: blocks/authentication/index.js:151
+#: blocks/authentication/index.js:186
 msgid "Logo visibility"
 msgstr ""
 
@@ -812,6 +895,7 @@ msgid "Machine key"
 msgstr ""
 
 #: includes/Admin/Settings.php:1273
+#: includes/Admin/Settings.php:1395
 msgid "Machine keys must be unique."
 msgstr ""
 
@@ -836,6 +920,8 @@ msgstr ""
 #: includes/Admin/AdminPage.php:46
 #: includes/Admin/AdminPage.php:47
 #: build/index.js:1
+#: includes/Admin/AdminPage.php:60
+#: includes/Admin/AdminPage.php:61
 msgid "MeliPayamak OTP"
 msgstr ""
 
@@ -919,10 +1005,12 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 #: blocks/authentication/index.js
 #: build/index.js:1
+#: blocks/authentication/index.js:37
 msgid "Occasion-based (Yalda)"
 msgstr ""
 
 #: includes/Logging/LogsController.php
+#: includes/Logging/LogsController.php:146
 msgid "One or more log filters are invalid."
 msgstr ""
 
@@ -947,10 +1035,13 @@ msgid "Operational logging"
 msgstr ""
 
 #: includes/Logging/LogsController.php
+#: includes/Logging/LogsController.php:151
 msgid "Operational logs are temporarily unavailable."
 msgstr ""
 
 #: includes/Logging/LogsController.php
+#: includes/Logging/LogsController.php:139
+#: build/index.js:1
 msgid "Operational logs could not be cleared. Please try again."
 msgstr ""
 
@@ -999,6 +1090,7 @@ msgid "OTP Settings"
 msgstr ""
 
 #: blocks/authentication/index.js:152
+#: blocks/authentication/index.js:187
 msgid "Override the logo visibility configured in plugin settings."
 msgstr ""
 
@@ -1027,6 +1119,7 @@ msgid "Pattern argument %1$d"
 msgstr ""
 
 #: includes/Admin/Settings.php:788
+#: includes/Admin/Settings.php:910
 msgid "Pattern body ID must be a positive integer."
 msgstr ""
 
@@ -1063,39 +1156,49 @@ msgid "Please wait before sending another test code."
 msgstr ""
 
 #: includes/Admin/Settings.php:936
+#: includes/Admin/Settings.php:1050
 msgid "Profile clear flags must be an object."
 msgstr ""
 
 #: includes/Admin/Settings.php:1375
+#: includes/Admin/Settings.php:1497
 msgid "Provide a valid HTTP or HTTPS URL."
 msgstr ""
 
 #: includes/Admin/Settings.php:1264
+#: includes/Admin/Settings.php:1386
 msgid "Provide a valid machine key."
 msgstr ""
 
 #: includes/Admin/Settings.php:1358
+#: includes/Admin/Settings.php:1480
 msgid "Provide a valid URL no longer than 2048 characters."
 msgstr ""
 
 #: includes/Admin/Settings.php:796
+#: includes/Admin/Settings.php:918
 msgid "Provide between one and ten ordered pattern variables."
 msgstr ""
 
 #: includes/Admin/Settings.php:613
+#: includes/Admin/Settings.php:716
 msgid "Provide exactly three backup line values."
 msgstr ""
 
 #: includes/Admin/Settings.php:1222
+#: includes/Admin/Settings.php:1344
 msgid "Provide no more than 20 custom fields."
 msgstr ""
 
 #: includes/Admin/Settings.php:1287
+#: includes/Admin/Settings.php:1409
 msgid "Provide no more than 50 select choices."
 msgstr ""
 
 #: includes/Admin/Settings.php:1337
 #: includes/Admin/Settings.php:1343
+#: includes/Admin/Settings.php:1459
+#: includes/Admin/Settings.php:1465
 msgid "Provide text within the allowed length."
 msgstr ""
 
@@ -1108,6 +1211,7 @@ msgid "Recipient phone number"
 msgstr ""
 
 #: blocks/authentication/index.js:45
+#: blocks/authentication/index.js:48
 msgid "Red"
 msgstr ""
 
@@ -1132,6 +1236,7 @@ msgid "Registration details are invalid."
 msgstr ""
 
 #: blocks/authentication/index.js:132
+#: blocks/authentication/index.js:165
 msgid "Registration form"
 msgstr ""
 
@@ -1168,6 +1273,7 @@ msgid "Remove part"
 msgstr ""
 
 #: blocks/authentication/index.js:180
+#: blocks/authentication/index.js:215
 msgid "Replace instance logo"
 msgstr ""
 
@@ -1191,11 +1297,14 @@ msgstr ""
 msgid "Reset all"
 msgstr ""
 
+#: build/index.js:1
 msgid "Reset this tab"
 msgstr ""
 
 #: blocks/authentication/index.js:334
 #: build/index.js:1
+#: blocks/authentication/index.js:258
+#: blocks/authentication/index.js:442
 msgid "Right"
 msgstr ""
 
@@ -1240,6 +1349,7 @@ msgid "Select a logo"
 msgstr ""
 
 #: includes/Admin/Settings.php:1310
+#: includes/Admin/Settings.php:1432
 msgid "Select choices must be unique."
 msgstr ""
 
@@ -1248,6 +1358,7 @@ msgid "Select choices"
 msgstr ""
 
 #: includes/Admin/Settings.php:1295
+#: includes/Admin/Settings.php:1417
 msgid "Select fields require at least one choice."
 msgstr ""
 
@@ -1312,6 +1423,7 @@ msgid "Settings could not be loaded because the admin bootstrap is unavailable o
 msgstr ""
 
 #: includes/Admin/Settings.php:240
+#: includes/Admin/Settings.php:330
 msgid "Settings could not be saved. Please try again."
 msgstr ""
 
@@ -1336,6 +1448,7 @@ msgid "Show logo by default"
 msgstr ""
 
 #: blocks/authentication/index.js:40
+#: blocks/authentication/index.js:43
 msgid "Show"
 msgstr ""
 
@@ -1353,6 +1466,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:1
 #: build/index.js:1
+#: blocks/authentication/index.js:275
 msgid "Site-name position"
 msgstr ""
 
@@ -1378,6 +1492,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:35
 #: build/index.js:1
+#: blocks/authentication/index.js:34
 msgid "Snapp-inspired"
 msgstr ""
 
@@ -1414,11 +1529,13 @@ msgid "Styles"
 msgstr ""
 
 #: includes/Admin/Settings.php:149
+#: includes/Admin/Settings.php:239
 msgid "Submit the complete settings object as a JSON object."
 msgstr ""
 
 #: blocks/authentication/index.js:36
 #: build/index.js:1
+#: blocks/authentication/index.js:35
 msgid "Tapsi-inspired"
 msgstr ""
 
@@ -1427,6 +1544,7 @@ msgid "Template and branding"
 msgstr ""
 
 #: blocks/authentication/index.js:122
+#: blocks/authentication/index.js:155
 msgid "Template"
 msgstr ""
 
@@ -1436,6 +1554,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:1
 #: build/index.js:1
+#: blocks/authentication/index.js:302
 msgid "Terms and conditions page"
 msgstr ""
 
@@ -1453,6 +1572,7 @@ msgstr ""
 
 #: blocks/authentication/index.js:257
 #: build/index.js:1
+#: blocks/authentication/index.js:363
 msgid "Text color"
 msgstr ""
 
@@ -1461,10 +1581,12 @@ msgid "Text"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:69
+#: includes/Admin/AdminPage.php:83
 msgid "The admin interface assets are not built yet. Run npm install and npm run build in the plugin directory."
 msgstr ""
 
 #: blocks/authentication/index.js:105
+#: blocks/authentication/index.js:136
 msgid "The authentication preview is unavailable in this editor context."
 msgstr ""
 
@@ -1474,6 +1596,7 @@ msgstr ""
 
 #: includes/Admin/Settings.php:837
 #: build/index.js:1
+#: includes/Admin/Settings.php:955
 msgid "The OTP placeholder value must remain empty."
 msgstr ""
 
@@ -1482,6 +1605,8 @@ msgid "The phone number or verification details are invalid. Please try again."
 msgstr ""
 
 #: includes/Admin/Settings.php:129
+#: includes/Admin/Settings.php:219
+#: includes/Logging/LogsController.php:59
 msgid "The REST nonce is missing or invalid. Refresh the page and try again."
 msgstr ""
 
@@ -1494,6 +1619,7 @@ msgid "The security token is invalid. Refresh the page and try again."
 msgstr ""
 
 #: includes/Admin/Settings.php:632
+#: includes/Admin/Settings.php:739
 msgid "The selected logo must be an image attachment from this site."
 msgstr ""
 
@@ -1514,10 +1640,12 @@ msgid "The settings could not be saved. Try again."
 msgstr ""
 
 #: includes/Provider/MeliPayamakRestOtpTransport.php:229
+#: includes/Provider/MeliPayamakRestOtpTransport.php:358
 msgid "The SMS provider could not accept the verification message."
 msgstr ""
 
 #: blocks/authentication/index.js:281
+#: blocks/authentication/index.js:389
 msgid "The template radius is used when this value is reset."
 msgstr ""
 
@@ -1546,6 +1674,7 @@ msgid "These preferences are stored only. No WooCommerce hooks or checkout behav
 msgstr ""
 
 #: includes/Admin/Settings.php:1269
+#: includes/Admin/Settings.php:1391
 msgid "This machine key is invalid or reserved."
 msgstr ""
 
@@ -1558,18 +1687,24 @@ msgid "This profile will be cleared when you save settings."
 msgstr ""
 
 #: includes/Admin/Settings.php:1207
+#: includes/Admin/Settings.php:732
+#: includes/Admin/Settings.php:1329
+#: build/index.js:1
 msgid "This setting is required."
 msgstr ""
 
 #: includes/Admin/Settings.php:1182
+#: includes/Admin/Settings.php:1304
 msgid "This settings group must be an object."
 msgstr ""
 
 #: includes/Admin/Settings.php:664
+#: includes/Admin/Settings.php:771
 msgid "This value is outside the supported presentation range."
 msgstr ""
 
 #: includes/Admin/Settings.php:658
+#: includes/Admin/Settings.php:765
 msgid "This value must be an integer."
 msgstr ""
 
@@ -1578,6 +1713,11 @@ msgstr ""
 #: includes/Admin/Settings.php:683
 #: includes/Admin/Settings.php:949
 #: includes/Admin/Settings.php:1283
+#: includes/Admin/Settings.php:609
+#: includes/Admin/Settings.php:631
+#: includes/Admin/Settings.php:805
+#: includes/Admin/Settings.php:1063
+#: includes/Admin/Settings.php:1405
 msgid "This value must be true or false."
 msgstr ""
 
@@ -1598,6 +1738,7 @@ msgid "Treat this text as a relative link"
 msgstr ""
 
 #: blocks/authentication/index.js:344
+#: blocks/authentication/index.js:454
 msgid "Typography and spacing"
 msgstr ""
 
@@ -1610,10 +1751,12 @@ msgid "Undo staged clear"
 msgstr ""
 
 #: includes/Admin/Settings.php:911
+#: includes/Admin/Settings.php:1025
 msgid "Unknown credential field."
 msgstr ""
 
 #: includes/Admin/Settings.php:1201
+#: includes/Admin/Settings.php:1323
 msgid "Unknown setting key."
 msgstr ""
 
@@ -1639,32 +1782,44 @@ msgid "Use a unique key starting with a lowercase letter and containing only low
 msgstr ""
 
 #: includes/Admin/Settings.php:197
+#: includes/Admin/Settings.php:287
 msgid "Use HTTPS to save or clear credentials. For local development, set the WordPress environment type to local or configure the site host to resolve only to localhost or loopback addresses."
 msgstr ""
 
 #: blocks/authentication/index.js:373
+#: blocks/authentication/index.js:483
 msgid "Use site default font size"
 msgstr ""
 
 #: blocks/authentication/index.js:358
+#: blocks/authentication/index.js:468
 msgid "Use site default spacing"
 msgstr ""
 
 #: blocks/authentication/index.js:29
 #: blocks/authentication/index.js:39
 #: blocks/authentication/index.js:322
+#: blocks/authentication/index.js:28
+#: blocks/authentication/index.js:42
+#: blocks/authentication/index.js:118
+#: blocks/authentication/index.js:246
+#: blocks/authentication/index.js:279
+#: blocks/authentication/index.js:430
 msgid "Use site default"
 msgstr ""
 
 #: blocks/authentication/index.js:203
+#: blocks/authentication/index.js:238
 msgid "Use site logo"
 msgstr ""
 
 #: blocks/authentication/index.js:296
+#: blocks/authentication/index.js:404
 msgid "Use template default radius"
 msgstr ""
 
 #: blocks/authentication/index.js:315
+#: blocks/authentication/index.js:423
 msgid "Use template width"
 msgstr ""
 
@@ -1741,6 +1896,7 @@ msgid "Webhook"
 msgstr ""
 
 #: blocks/authentication/index.js:48
+#: blocks/authentication/index.js:51
 msgid "White"
 msgstr ""
 
@@ -1769,14 +1925,17 @@ msgid "WooCommerce settings"
 msgstr ""
 
 #: includes/Admin/AdminPage.php:61
+#: includes/Admin/AdminPage.php:75
 msgid "You are not allowed to access this page."
 msgstr ""
 
 #: includes/Logging/LogsController.php
+#: includes/Logging/LogsController.php:56
 msgid "You are not allowed to manage operational logs."
 msgstr ""
 
 #: includes/Admin/Settings.php:121
+#: includes/Admin/Settings.php:211
 msgid "You are not allowed to manage OTP settings."
 msgstr ""
 
@@ -1785,6 +1944,7 @@ msgid "You are not allowed to test SMS delivery."
 msgstr ""
 
 #: blocks/authentication/index.js:133
+#: blocks/authentication/index.js:166
 msgid "You can hide registration here. The site-wide setting can still disable it globally."
 msgstr ""
 
@@ -1795,55 +1955,76 @@ msgstr ""
 #: includes/Frontend/AuthenticationFormRenderer.php:307
 #: includes/Frontend/AuthenticationFormRenderer.php:368
 #: assets/js/authentication-form.js:153
+#: includes/Frontend/AuthenticationFormRenderer.php:415
 msgid "ادامه"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:427
 msgid "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:447
 msgid "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:547
 msgid "ارسال شد."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:416
+#: includes/Frontend/AuthenticationFormRenderer.php:552
+#: assets/js/authentication-form.js:162
+#: assets/js/authentication-form.js:241
 msgid "ارسال کد"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:316
 #: assets/js/authentication-form.js:192
+#: includes/Frontend/AuthenticationFormRenderer.php:481
+#: assets/js/authentication-form.js:351
 msgid "ارسال مجدد تا"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:315
 #: includes/Frontend/AuthenticationFormRenderer.php:369
 #: assets/js/authentication-form.js:188
+#: includes/Frontend/AuthenticationFormRenderer.php:480
+#: includes/Frontend/AuthenticationFormRenderer.php:564
+#: assets/js/authentication-form.js:347
 msgid "ارسال مجدد رمز"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:463
 msgid "اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید."
 msgstr ""
 
 #: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php:422
+#: assets/js/authentication-form.js:312
+#: assets/js/authentication-form.js:528
 msgid "اعتبار این کد به پایان رسیده است."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:107
+#: includes/Frontend/AuthenticationFormRenderer.php:173
 msgid "انتخاب نوع حساب کاربری"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:313
 #: assets/js/authentication-form.js:292
 #: assets/js/authentication-form.js:303
+#: includes/Frontend/AuthenticationFormRenderer.php:426
+#: assets/js/authentication-form.js:480
 msgid "انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید."
 msgstr ""
 
 #: assets/js/authentication-form.js:418
+#: assets/js/authentication-form.js:725
 msgid "انجام درخواست ممکن نشد."
 msgstr ""
 
@@ -1851,29 +2032,41 @@ msgstr ""
 #: includes/Frontend/AuthenticationFormRenderer.php:308
 #: includes/Frontend/AuthenticationFormRenderer.php:368
 #: assets/js/authentication-form.js:163
+#: includes/Frontend/AuthenticationFormRenderer.php:175
+#: includes/Frontend/AuthenticationFormRenderer.php:418
+#: includes/Frontend/AuthenticationFormRenderer.php:552
+#: assets/js/authentication-form.js:247
 msgid "ایجاد حساب کاربری"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:311
 #: assets/js/authentication-form.js:365
 #: assets/js/authentication-form.js:385
+#: includes/Frontend/AuthenticationFormRenderer.php:424
+#: assets/js/authentication-form.js:613
+#: assets/js/authentication-form.js:665
 msgid "با موفقیت وارد حساب کاربری خود شدید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:317
 #: assets/js/authentication-form.js:522
+#: includes/Frontend/AuthenticationFormRenderer.php:482
+#: assets/js/authentication-form.js:920
 msgid "بازگشت به ورود"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:451
 msgid "برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:358
+#: includes/Frontend/AuthenticationFormRenderer.php:534
 msgid "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:431
 msgid "پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید."
 msgstr ""
 
@@ -1883,28 +2076,38 @@ msgid "تأیید رمز یک‌بارمصرف"
 msgstr ""
 
 #: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php:419
+#: assets/js/authentication-form.js:243
 msgid "تأیید"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:122
 #: includes/Frontend/AuthenticationFormRenderer.php:318
 #: assets/js/authentication-form.js:529
+#: includes/Frontend/AuthenticationFormRenderer.php:188
+#: includes/Frontend/AuthenticationFormRenderer.php:483
+#: assets/js/authentication-form.js:927
 msgid "تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:548
 msgid "تغییر شماره"
 msgstr ""
 
 #: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php:421
+#: assets/js/authentication-form.js:308
 msgid "ثانیه مانده تا پایان اعتبار این کد."
 msgstr ""
 
 #: assets/js/authentication-form.js:194
+#: assets/js/authentication-form.js:353
 msgid "ثانیه"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:1
+#: includes/Frontend/AuthenticationFormRenderer.php:554
 msgid "ثبت نام به منزله پذیرش "
 msgstr ""
 
@@ -1913,28 +2116,37 @@ msgid "ثبت نام به منزله پذیرش قوانین و مقررات س�
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:459
 msgid "ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:312
 #: assets/js/authentication-form.js:358
+#: includes/Frontend/AuthenticationFormRenderer.php:425
+#: assets/js/authentication-form.js:606
 msgid "حساب کاربری شما با موفقیت ایجاد شد و وارد شدید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:443
 msgid "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:439
 msgid "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:542
+#, php-format
 msgid "رقم %d از %d کد تأیید"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:310
 #: assets/js/authentication-form.js:330
+#: includes/Frontend/AuthenticationFormRenderer.php:423
+#: assets/js/authentication-form.js:578
 msgid "رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید."
 msgstr ""
 
@@ -1943,6 +2155,7 @@ msgid "رمز یک‌بارمصرف"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:435
 msgid "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
 msgstr ""
 
@@ -1951,10 +2164,12 @@ msgid "شماره تلفن همراه"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:475
 msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:519
 msgid "شماره موبایل"
 msgstr ""
 
@@ -1962,57 +2177,77 @@ msgstr ""
 #: includes/Frontend/AuthenticationFormRenderer.php:86
 #: includes/Frontend/AuthenticationFormRenderer.php:169
 #: build/index.js:1
+#: includes/Frontend/AuthenticationFormRenderer.php:98
+#: includes/Frontend/AuthenticationFormRenderer.php:273
 msgid "قدرت‌گرفته از ملی پیامک"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:1
+#: includes/Frontend/AuthenticationFormRenderer.php:557
+#: includes/Frontend/AuthenticationFormRenderer.php:560
 msgid "قوانین و مقررات"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:547
 msgid "کد تأیید به شماره"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:539
 msgid "کد تأیید"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:455
 msgid "گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:355
+#: includes/Frontend/AuthenticationFormRenderer.php:531
 msgid "گذرواژه"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:314
 #: assets/js/authentication-form.js:246
+#: includes/Frontend/AuthenticationFormRenderer.php:479
+#: assets/js/authentication-form.js:409
 msgid "لطفاً این فیلد را بررسی کنید."
 msgstr ""
 
 #: assets/js/authentication-form.js
+#: includes/Frontend/AuthenticationFormRenderer.php:420
+#: assets/js/authentication-form.js:697
 msgid "لطفاً کد تأیید را کامل وارد کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:471
 msgid "مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:79
 #: includes/Frontend/AuthenticationFormRenderer.php:98
 #: includes/Frontend/AuthenticationFormRenderer.php:102
+#: includes/Frontend/AuthenticationFormRenderer.php:91
+#: includes/Frontend/AuthenticationFormRenderer.php:165
 msgid "ملی پیامک"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:108
+#: includes/Frontend/AuthenticationFormRenderer.php:174
+#: includes/Frontend/AuthenticationFormRenderer.php:417
+#: assets/js/authentication-form.js:161
 msgid "ورود"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:399
+#: includes/Frontend/AuthenticationFormRenderer.php:595
 msgid "یک گزینه را انتخاب کنید"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php
+#: includes/Frontend/AuthenticationFormRenderer.php:467
 msgid "یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید."
 msgstr ""
 
@@ -2027,114 +2262,142 @@ msgid "ورود و ثبت‌نام ملی پیامک"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Actions"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "All categories"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "All events"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "All severities"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Apply filters"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Authentication"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Authentication mode disabled"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Authentication mode or input invalid"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Authentication request blocked"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Authentication succeeded"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Batch"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Category"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Category / event"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Challenge unavailable"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Choose both dates and ensure the range is no longer than 31 days."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Clear all logs"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Clear all operational logs?"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Clearing…"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Component"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Confirm clear all"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Count"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Date and time"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Delivery"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Delivery metadata could not be saved"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Delivery outcome could not be determined"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Duplicate phone candidate"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Error"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Event"
 msgstr ""
 
@@ -2143,166 +2406,207 @@ msgid "From date (UTC)"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Identity"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Identity claim conflict"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Identity conflict"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Info"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Invalid credentials"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Invalid request"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Invalid verification code"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Load more"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Loading operational logs…"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Loading…"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Log filters"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Log record details"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Migration"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "No additional safe context"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "No log records found"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "No operational events have been recorded yet. Enable privacy-safe operational logs to record future events."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "No records match the selected filters. Adjust the filters and try again."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "OTP delivery failed"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Operational log history"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Operational logs are temporarily unavailable. Please try again."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Operational logs were cleared successfully."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Phone identity conflict"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Phone migration batch completed"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Phone migration conflict"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Provider receipt could not be saved"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Provider rejected the delivery request"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Rate limited"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Reason"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Record ID"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Registration succeeded"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Reset"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Retry"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Review privacy-filtered events retained on this WordPress site. Records are stored locally and are never sent to a remote reporting service."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Severity"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Showing"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Status"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Status code"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Summary"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "The log service is unavailable. Refresh this page and try again."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "The server returned an invalid log response."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "This permanently clears all records that exist when the operation begins. It does not change the logging preference or stop future events from being recorded."
 msgstr ""
 
@@ -2311,69 +2615,84 @@ msgid "To date (UTC)"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Verification failed"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Verified identity"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Verified phone"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "View details"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Warning"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Your administrator session or security nonce has expired. Refresh this page and try again."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "records"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Completed"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Finalizing"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Needs review"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "OTP"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Password"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Registration"
 msgstr ""
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention."
 msgstr ""
 
 #: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing."
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "Previously loaded records remain visible. Some older records may be missing until you retry."
 msgstr ""
-#: build/index.js:1
 msgid "From date (Jalali)"
 msgstr ""
 
@@ -2385,28 +2704,33 @@ msgstr ""
 msgid "Enter valid Jalali dates in YYYY/MM/DD format for both fields."
 msgstr ""
 
-
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "From date (Gregorian)"
 msgstr ""
 
 #: src/admin/components/LogsPanel.tsx
+#: build/index.js:1
 msgid "To date (Gregorian)"
 msgstr ""
 
 #: src/admin/components/JalaliDatePicker.tsx
+#: build/index.js:1
 msgid "Previous month"
 msgstr ""
 
 #: src/admin/components/JalaliDatePicker.tsx
+#: build/index.js:1
 msgid "Next month"
 msgstr ""
 
 #: src/admin/components/JalaliDatePicker.tsx
+#: build/index.js:1
 msgid "Month"
 msgstr ""
 
 #: src/admin/components/JalaliDatePicker.tsx
+#: build/index.js:1
 msgid "Year"
 msgstr ""
 
@@ -2417,4 +2741,82 @@ msgstr ""
 
 #: build/index.js src/admin/components/UsageGuide.tsx
 msgid "Your login and registration form is ready to be added to your website."
+msgstr ""
+
+#: includes/Admin/Settings.php:464
+msgid "Schema version must be 3."
+msgstr ""
+
+#: includes/Admin/Settings.php:697
+msgid "A sender line is required for this delivery mode."
+msgstr ""
+
+#: includes/Admin/Settings.php:705
+msgid "Provide a message within the allowed length."
+msgstr ""
+
+#: includes/Admin/Settings.php:712
+#: build/index.js:1
+msgid "The custom message must contain the {{otp}} placeholder."
+msgstr ""
+
+#: includes/Provider/MeliPayamakSoapVoiceOtpTransport.php:165
+msgid "The voice verification provider could not confirm the request."
+msgstr ""
+
+#: build/index.js:1
+msgid "Previously loaded records remain visible. Some older records may be missing until you retry."
+msgstr ""
+
+#: build/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dedicated line"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom SMS message"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pattern variables (experimental)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Experimental pattern-variable editor is enabled in the experimental provider panel."
+msgstr ""
+
+#: build/index.js:1
+msgid "Insert verification code"
+msgstr ""
+
+#: build/index.js:1
+msgid "A sender line is required."
+msgstr ""
+
+
+#: src/admin/components/UsageGuide.tsx:26
+#: build/index.js:1
+msgid "Finish guide"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx:27
+#: build/index.js:1
+msgid "Continue"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx:28
+#: build/index.js:1
+msgid "Back"
+msgstr ""
+
+#: src/admin/components/UsageGuide.tsx:39
+#: build/index.js:1
+msgid "Welcome to MeliPayamak OTP"
 msgstr ""

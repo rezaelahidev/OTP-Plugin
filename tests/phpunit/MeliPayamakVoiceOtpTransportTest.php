@@ -199,6 +199,10 @@ final class MeliPayamakVoiceTransportFixture implements MeliPayamakVoiceOtpTrans
 }
 
 final class MeliPayamakUnusedSmsTransportFixture implements MeliPayamakOtpTransport {
+	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
+		return new WP_Error( 'unexpected_sms_operation', 'Unexpected SMS operation.' );
+	}
+
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
 		return new WP_Error( 'unexpected_sms_operation', 'Unexpected SMS operation.' );
 	}

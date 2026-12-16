@@ -27,7 +27,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
-	public function test_direct_configuration_requires_credentials_and_sender(): void {
+	public function test_default_configuration_requires_credentials_and_sender(): void {
 		$settings = $this->valid_direct_settings();
 		unset( $settings['credentials']['legacy_webservice']['password'] );
 
@@ -36,6 +36,19 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		$settings = $this->valid_direct_settings();
 		$settings['otp']['sender_line'] = '';
 
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
+	public function test_specific_custom_sms_configuration_requires_sender_and_otp_placeholder(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'specific';
+		$settings['otp']['custom_message'] = "Your code is {{otp}}\\nThanks";
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$this->assertSame( 'custom_sms', $configuration->mode() );
+		$this->assertSame( $settings['otp']['custom_message'], $configuration->custom_message() );
+
+		$settings['otp']['custom_message'] = 'Missing token';
 		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
 	}
 
@@ -165,6 +178,31 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 			array( '654321', '50004001', '50004002', '50004003' ),
 			$transport->variables
 		);
+	}
+
+	public function test_gateway_routes_default_mode_to_direct_otp(): void {
+		$settings = $this->valid_direct_settings();
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway = new MeliPayamakOtpDeliveryGateway( $configuration, $transport, new MeliPayamakRecipientFormatter() );
+		$result = $gateway->deliver( '+989121234567', '654321' );
+		$this->assertTrue( $result->is_accepted() );
+		$this->assertSame( 'direct', $transport->method );
+		$this->assertSame( '654321', $transport->code );
+	}
+
+	public function test_gateway_substitutes_otp_into_custom_sms_text(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'specific';
+		$settings['otp']['custom_message'] = "Code: {{otp}}\\nAgain: {{otp}}";
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$transport = new MeliPayamakProviderTransportFixture();
+		$gateway = new MeliPayamakOtpDeliveryGateway( $configuration, $transport, new MeliPayamakRecipientFormatter() );
+		$result = $gateway->deliver( '+989121234567', '654321' );
+		$this->assertTrue( $result->is_accepted() );
+		$this->assertSame( array( "Code: 654321\\nAgain: 654321" ), $transport->variables );
 	}
 
 	public function test_gateway_routes_direct_otp_with_the_configured_sender_and_generated_code(): void {
@@ -497,7 +535,7 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 					'password' => 'fixture-api-key',
 				),
 			),
-			'otp' => array( 'sender_mode' => 'specific', 'sender_line' => '50004001' ),
+			'otp' => array( 'sender_mode' => 'default', 'sender_line' => '50004001', 'custom_message' => 'Your code is {{otp}}' ),
 			'provider' => array(),
 		);
 	}
@@ -509,6 +547,14 @@ final class MeliPayamakProviderTransportFixture implements MeliPayamakOtpTranspo
 	public $method;
 	public $code;
 	public $configuration;
+
+	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
+		$this->method = 'custom';
+		$this->destination = $destination;
+		$this->variables = array( $text );
+		$this->configuration = $configuration;
+		return true;
+	}
 
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
 		$this->method        = 'direct';
@@ -543,6 +589,10 @@ final class MeliPayamakProviderTransportFixture implements MeliPayamakOtpTranspo
 }
 
 final class MeliPayamakReceiptTransportFixture implements MeliPayamakOtpTransport {
+	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
+		return new MeliPayamakTransportResult( '5084123456789012345' );
+	}
+
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
 		return new MeliPayamakTransportResult( '5084123456789012345' );
 	}
@@ -565,6 +615,10 @@ final class MeliPayamakReceiptTransportFixture implements MeliPayamakOtpTranspor
 
 
 final class MeliPayamakIndeterminateTransportFixture implements MeliPayamakOtpTransport {
+	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
+		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
+	}
+
 	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
 		return new WP_Error( 'melipayamak_transport_failed', 'Transport unavailable.' );
 	}
