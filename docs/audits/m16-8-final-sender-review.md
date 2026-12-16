@@ -2,7 +2,7 @@
 milestone: 16
 issue: 66
 title: M16.8 — Final Sender Documentation, Legacy Audit & Independent Review
-status: review-complete-pending-ci
+status: documentation-complete-independent-review-pending-ci
 reviewed_base: caadf0381efd9081411c7e642a6341bc1ad55ee2
 ---
 
@@ -124,6 +124,12 @@ PR #102 was merged into `main` on 2026-12-16 after the user confirmed all CI che
 4. **WordPress release matrix:** PHP 8.3/8.4 is covered; a matrix across supported WordPress releases is not currently present.
 5. **Admin test wording:** the provider test controller's user-facing copy still says “SMS” even when the selected mode is Voice. Delivery behavior is correct through the shared gateway, but the copy is not mode-neutral; track a small localization-aware UX follow-up rather than changing the provider contract here.
 
-## 10. Final review decision
+## 10. Independent reviewer execution status
 
-The final five-mode architecture, schema-v3 migration, provider isolation, and security boundaries are consistent with the reviewed implementation. No safe obsolete runtime dependency or migration path can be removed in this issue. Documentation reconciliation and the repository legacy audit are complete. Final merge readiness is gated on CI for this PR and user review; this PR must not be merged without explicit user authorization.
+The canonical `master-orchestrator` and `code-reviewer` definitions in `rezaelahidev/melipayamak-agents` were read and followed as process guidance. The implementation and this preliminary review were performed in the current assistant session. This environment does not expose a separate Codex/Claude Code/GitHub Copilot agent-spawn or independent reviewer session, so this assessment must **not** be represented as an independent Code Reviewer sign-off.
+
+A distinct Code Reviewer must inspect the integrated PR diff read-only, with findings and recommendation recorded before this issue can meet its independent-review acceptance criterion. The PR is therefore created as a draft. Do not mark the independent-review gate complete based solely on this preliminary review.
+
+## 11. Final review decision
+
+The preliminary source review found the final five-mode architecture, schema-v3 migration, provider isolation, and security boundaries consistent with the implementation. No safe obsolete runtime dependency or migration path can be removed in this issue. Documentation reconciliation and the repository legacy audit are complete. Independent Code Reviewer assessment and CI for this PR remain outstanding; user review/approval is required before merge.
