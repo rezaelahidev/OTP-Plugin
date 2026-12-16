@@ -31,7 +31,7 @@ Phone, password, and text/email/phone registration inputs keep their explicit as
 
 ## Delivery and rollout boundary
 
-The current production composition root still uses UnavailableOtpDeliveryGateway. Rendering a form does not enable message delivery and does not make a provider request. OTP requests will return the backend's delivery-unavailable response until a delivery adapter is separately authorized and configured.
+All templates use the same OTP request route for login, registration, and resend. WordPress validates the private sender configuration and dispatches through the shared delivery gateway. Invalid configuration uses the delivery-unavailable fallback. See [M16.6 sender integration](m16-6-unified-sender-auth-integration.md) for the five-mode mapping.
 
 M11.6 owns the presentation template collection. M11.8 owns the Gutenberg block and shortcode integration. The renderer is exposed from the plugin composition root for those later entry points to reuse.
 

@@ -17,6 +17,12 @@ use Melipayamak\Otp\Authentication\OtpDeliveryResult;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentityService;
 use Melipayamak\Otp\Phone\PhoneNumberNormalizer;
+use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakOtpTransport;
+use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
+use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
+use Melipayamak\Otp\Provider\MeliPayamakTransportResult;
+use Melipayamak\Otp\Provider\MeliPayamakVoiceOtpTransport;
 use PHPUnit\Framework\TestCase;
 use WP_Error;
 
@@ -492,4 +498,174 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertSame( 429, $blocked->get_error_data()['status'] );
 	}
 
+	public function test_every_sender_mode_uses_the_same_delivery_path_for_login_and_registration(): void {
+		$mode_operations = array(
+			'default'  => array( 'configuration' => 'direct_otp', 'operation' => 'direct' ),
+			'specific' => array( 'configuration' => 'custom_sms', 'operation' => 'custom' ),
+			'service'  => array( 'configuration' => 'pattern', 'operation' => 'pattern' ),
+			'smart'    => array( 'configuration' => 'smart', 'operation' => 'smart' ),
+			'voice'    => array( 'configuration' => 'voice', 'operation' => 'voice' ),
+		);
+
+		$index = 0;
+		foreach ( $mode_operations as $mode => $expected ) {
+			++$index;
+			$settings = Settings::defaults();
+			$settings['credentials'] = array(
+				'auth_model'        => 'legacy_webservice',
+				'legacy_webservice' => array(
+					'username' => 'fixture-user',
+					'password' => 'fixture-api-key',
+				),
+			);
+			$settings['otp']['sender_mode'] = $mode;
+			$settings['otp']['sender_line'] = '50004001';
+
+			if ( 'specific' === $mode ) {
+				$settings['otp']['custom_message'] = 'Your login code is {{otp}}.';
+			} elseif ( 'service' === $mode ) {
+				$settings['provider']['pattern_body_id'] = 321;
+				$settings['provider']['pattern_variables'] = array(
+					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+				);
+			} elseif ( 'smart' === $mode ) {
+				$settings['otp']['smart_backup_lines'] = array( '50004001', '50004002', '50004003' );
+			}
+
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+			$configuration = MeliPayamakProviderConfiguration::from_settings( get_option( 'melipayamak_otp_settings' ) );
+			$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration, $mode );
+			$this->assertSame( $expected['configuration'], $configuration->mode(), $mode );
+
+			$transport = new FakeUnifiedSenderProviderTransport();
+			$gateway = new MeliPayamakOtpDeliveryGateway(
+				$configuration,
+				$transport,
+				new MeliPayamakRecipientFormatter(),
+				null,
+				$transport
+			);
+			$service = new AuthenticationService(
+				new PhoneIdentityService( new PhoneNumberNormalizer(), $this->repository ),
+				new OtpChallengeRepository( $this->database ),
+				$gateway
+			);
+
+			$login_phone = sprintf( '09123456%03d', 700 + ( $index * 2 ) - 1 );
+			$registration_phone = sprintf( '09123456%03d', 700 + ( $index * 2 ) );
+			$login_e164 = '+98' . substr( $login_phone, 1 );
+			$this->repository->claim_unverified( 100 + $index, $login_e164 );
+			$this->repository->mark_verified( 100 + $index, $login_e164 );
+
+			$login = $service->request_otp( $login_phone, '192.0.2.' . ( 70 + $index ), 'login' );
+			$this->assertIsArray( $login, $mode . ' login request should be accepted' );
+			$this->assertTrue( $login['accepted'], $mode . ' login request should be accepted' );
+
+			$registration = $service->request_otp( $registration_phone, '198.51.100.' . ( 70 + $index ), 'registration' );
+			$this->assertIsArray( $registration, $mode . ' registration request should be accepted' );
+			$this->assertTrue( $registration['accepted'], $mode . ' registration request should be accepted' );
+
+			// Age the saved challenges past the cooldown without delaying the test.
+			$this->database->challenges[ $login['challenge_id'] ]->created_at = gmdate( 'Y-m-d H:i:s', time() - 300 );
+			$this->database->challenges[ $registration['challenge_id'] ]->created_at = gmdate( 'Y-m-d H:i:s', time() - 300 );
+
+			$login_resend = $service->request_otp( $login_phone, '192.0.2.' . ( 70 + $index ), 'login' );
+			$registration_resend = $service->request_otp( $registration_phone, '198.51.100.' . ( 70 + $index ), 'registration' );
+			$this->assertIsArray( $login_resend );
+			$this->assertIsArray( $registration_resend );
+			$this->assertNotSame( $login['challenge_id'], $login_resend['challenge_id'] );
+			$this->assertNotSame( $registration['challenge_id'], $registration_resend['challenge_id'] );
+			$this->assertCount( 4, $transport->calls, $mode );
+
+			$requests = array(
+				array( $login, 'login', $login_phone ),
+				array( $registration, 'registration', $registration_phone ),
+				array( $login_resend, 'login', $login_phone ),
+				array( $registration_resend, 'registration', $registration_phone ),
+			);
+			foreach ( $requests as $call_index => list( $result, $purpose, $destination ) ) {
+				$call = $transport->calls[ $call_index ];
+				$challenge = $this->database->challenges[ $result['challenge_id'] ];
+				$this->assertTrue( $result['accepted'], $mode );
+				$this->assertSame( $purpose, $challenge->purpose, $mode );
+				$this->assertSame( '5084123456789012345', $challenge->provider_receipt_id, $mode );
+				$this->assertSame( $expected['operation'], $call['operation'], $mode );
+				$this->assertSame( $destination, $call['destination'], $mode );
+
+				if ( 'specific' === $mode ) {
+					$this->assertMatchesRegularExpression( '/^Your login code is [0-9]{6}\.$/D', $call['content'] );
+					$this->assertSame( 0, $call['body_id'] );
+				} else {
+					$this->assertMatchesRegularExpression( '/^[0-9]{6}$/D', $call['content'], $mode );
+				}
+				if ( 'service' === $mode ) {
+					$this->assertSame( 321, $call['body_id'] );
+					$this->assertSame( array( $call['content'] ), $call['variables'] );
+				}
+				if ( 'smart' === $mode ) {
+					$this->assertSame( array( '50004001', '50004002', '50004003' ), $call['sender_lines'] );
+				}
+			}
+			$expected_sender = in_array( $mode, array( 'default', 'specific' ), true ) ? '50004001' : '';
+			$this->assertSame( $expected_sender, $configuration->sender(), $mode );
+		}
+	}
+}
+
+/**
+ * Deterministic transport fixture shared by all configured sender modes.
+ * It records the selected operation without making any network request.
+ */
+final class FakeUnifiedSenderProviderTransport implements MeliPayamakOtpTransport, MeliPayamakVoiceOtpTransport {
+	public array $calls = array();
+
+	public function send_direct_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
+		return $this->record( 'direct', $destination, $code, array( 'sender' => $configuration->sender() ) );
+	}
+
+	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
+		return $this->record( 'custom', $destination, $text, array( 'body_id' => $configuration->body_id() ) );
+	}
+
+	public function send_smart_sms(
+		MeliPayamakProviderConfiguration $configuration,
+		string $destination,
+		string $text,
+		string $from,
+		string $from_support_one,
+		string $from_support_two
+	) {
+		return $this->record(
+			'smart',
+			$destination,
+			$text,
+			array( 'sender_lines' => array( $from, $from_support_one, $from_support_two ) )
+		);
+	}
+
+	public function send_pattern( MeliPayamakProviderConfiguration $configuration, string $destination, array $ordered_variables ) {
+		return $this->record(
+			'pattern',
+			$destination,
+			isset( $ordered_variables[0] ) ? (string) $ordered_variables[0] : '',
+			array( 'body_id' => $configuration->body_id(), 'variables' => $ordered_variables )
+		);
+	}
+
+	public function send_voice_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
+		return $this->record( 'voice', $destination, $code );
+	}
+
+	private function record( string $operation, string $destination, string $content, array $extra = array() ): MeliPayamakTransportResult {
+		$this->calls[] = array_merge(
+			array(
+				'operation'   => $operation,
+				'destination' => $destination,
+				'content'     => $content,
+			),
+			$extra
+		);
+
+		return new MeliPayamakTransportResult( '5084123456789012345' );
+	}
 }

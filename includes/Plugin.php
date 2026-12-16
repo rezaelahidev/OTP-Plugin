@@ -23,6 +23,7 @@ use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
 use Melipayamak\Otp\Provider\MeliPayamakRestOtpTransport;
 use Melipayamak\Otp\Provider\MeliPayamakProviderTestController;
+use Melipayamak\Otp\Provider\MeliPayamakSoapVoiceOtpTransport;
 use Melipayamak\Otp\Phone\LegacyPhoneMetadataMigrator;
 use Melipayamak\Otp\Phone\PhoneIdentityRepository;
 use Melipayamak\Otp\Phone\PhoneIdentitySchema;
@@ -211,7 +212,9 @@ final class Plugin {
 			: new MeliPayamakOtpDeliveryGateway(
 				$provider_configuration,
 				new MeliPayamakRestOtpTransport(),
-				new MeliPayamakRecipientFormatter()
+				new MeliPayamakRecipientFormatter(),
+				null,
+				new MeliPayamakSoapVoiceOtpTransport()
 			);
 
 		$this->provider_test_controller = new MeliPayamakProviderTestController( $delivery_gateway );
