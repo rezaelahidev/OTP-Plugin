@@ -185,11 +185,11 @@ test( 'experimental provider controls are gated, sender settings persist, and th
 			const response = await route.fetch();
 			let html = await response.text();
 			html = html.replace(
-				/(<div\\s+id="otp-plugin-admin-app"\\s+dir=")ltr(")/,
+				/(<div\s+id="otp-plugin-admin-app"\s+dir=")ltr(")/,
 				'$1rtl$2'
 			);
 			html = html.replace(
-				/(<div\\s+id="otp-plugin-admin-app"[\\s\\S]*?\\s+lang=")[^"]+(")/,
+				/(<div\s+id="otp-plugin-admin-app"[\s\S]*?\s+lang=")[^"]+(")/,
 				'$1fa-IR$2'
 			);
 			html = html.replace( /"siteLocale":"[^"]+"/, '"siteLocale":"fa-IR"' );
