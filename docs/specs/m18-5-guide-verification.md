@@ -1,7 +1,7 @@
 # M18.5 — First-use guide integration and verification
 
 ## Status
-Implementation and final regression coverage are in the M18.4–M18.5 implementation PR for issues #90 and #91. Do not close the issues or mark this specification complete until the required CI jobs pass.
+Implementation and final regression coverage are in [PR #104](https://github.com/rezaelahidev/OTP-Plugin/pull/104) for issues #90 and #91. Do not close the issues or mark this specification complete until the required CI jobs pass.
 
 ## Verification scope
 Verify the whole informational guide as one feature while preserving the M18.1–M18.3 contracts:
