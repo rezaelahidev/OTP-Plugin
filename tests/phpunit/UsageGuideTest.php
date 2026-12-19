@@ -30,6 +30,7 @@ final class UsageGuideTest extends TestCase {
 			'1',
 			get_user_meta( $user_id, '_melipayamak_otp_usage_guide_pending', true )
 		);
+		$this->assertFalse( get_option( 'melipayamak_otp_settings', false ) );
 	}
 
 	public function test_existing_installation_preserves_settings_and_does_not_schedule_the_guide(): void {
@@ -75,6 +76,7 @@ final class UsageGuideTest extends TestCase {
 			$redirect_url
 		);
 		$this->assertSame( '', get_user_meta( $user_id, '_melipayamak_otp_usage_guide_pending', true ) );
+		$this->assertFalse( get_option( 'melipayamak_otp_settings', false ) );
 	}
 
 	public function test_does_not_redirect_a_different_user_or_user_without_admin_capability(): void {
