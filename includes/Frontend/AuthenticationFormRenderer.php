@@ -408,9 +408,9 @@ final class AuthenticationFormRenderer {
 	 * Registers the shared frontend assets before Elementor resolves widget dependencies.
 	 */
 	public function register_assets(): void {
-		$fonts_path = dirname( \\MELI_OTP_FILE ) . '/assets/css/fonts.css';
-		$style_path = dirname( \\MELI_OTP_FILE ) . '/assets/css/authentication-form.css';
-		$script_path = dirname( \\MELI_OTP_FILE ) . '/assets/js/authentication-form.js';
+		$fonts_path = dirname( \MELI_OTP_FILE ) . '/assets/css/fonts.css';
+		$style_path = dirname( \MELI_OTP_FILE ) . '/assets/css/authentication-form.css';
+		$script_path = dirname( \MELI_OTP_FILE ) . '/assets/js/authentication-form.js';
 
 		wp_register_style(
 			'melipayamak-otp-fonts',
