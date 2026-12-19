@@ -1,7 +1,7 @@
 # M18.3 — Frontend form placement guide
 
 ## Status
-Implementation is in PR #100. Keep issue #89 open until the PR is merged and its required validation is complete.
+Implemented and merged in [PR #100](https://github.com/rezaelahidev/OTP-Plugin/pull/100). Issue #89 is complete.
 
 ## Goal
 

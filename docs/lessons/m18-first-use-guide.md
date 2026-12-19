@@ -48,3 +48,18 @@
 - Keep site-wide Styles settings separate from per-block overrides: block attributes can override the template or visual options for one block, while empty values inherit site-wide settings. Do not imply that embedding changes authentication or security policy.
 - Link to the real Styles tab through the admin shell's existing tab navigation; close the guide before changing tabs.
 - Verify guide identifiers against registered metadata and shortcode registration in tests so documentation cannot silently drift from the implementation.
+
+
+## M18.4 — Navigation, dismissal, and revisit
+- The activation marker is already the minimum persistent state: it is scoped to the activating user and deleted before redirect. Do not add a second dismissed/completed flag when the guide never auto-opens again after that one-time redirect.
+- Keep the native WordPress Guide mounted only while visible. Unmounting on dismissal naturally resets its page index; manual reopening therefore starts at the welcome page without custom page-index state.
+- Test the complete close/reopen journey in a browser, including native Escape handling and focus restoration to the persistent Usage guide trigger.
+- Assert guide interactions do not issue settings-save requests and leave the normalized settings bootstrap unchanged.
+- Treat the Styles navigation action separately from guide completion: close first, then activate the existing Styles tab without mutating its values.
+
+## M18.5 — Integration verification
+- Verify the lifecycle at the layer that owns it: activation/one-time user marker in PHPUnit, native dialog and focus behavior in Playwright, preview policy and copy behavior in Jest.
+- A manually constructed `guide=1` URL is useful for UI tests but does not replace activation lifecycle tests. Keep fresh-install and existing-installation assertions in the WordPress integration suite.
+- Compare the settings bootstrap before and after the guide journey and watch for settings-save, authentication, and provider requests. The guide is read-only and informational.
+- Keep README and milestone specifications aligned with the actual merged block, shortcode, native Guide behavior, and activation lifecycle.
+- A disabled GitHub Actions workflow is a release blocker, not a passing CI result.

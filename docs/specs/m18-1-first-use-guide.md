@@ -1,7 +1,7 @@
 # M18.1 — First-use Usage Guide Foundation
 
 ## Status
-Implementation specification for issue #87.
+Implemented and merged in [PR #94](https://github.com/rezaelahidev/OTP-Plugin/pull/94). Issue #87 is complete. The activation lifecycle and native Guide shell are verified by the M18.5 coverage work in issue #91.
 
 ## Goal
 Introduce a short, informational first-use guide that explains how OTP-Plugin's login/registration experience works and how to place it on the frontend. This is not a setup wizard and must never configure the plugin.

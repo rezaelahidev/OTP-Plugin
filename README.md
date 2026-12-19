@@ -65,6 +65,12 @@ Login, registration, verification, and resend use the same delivery path. Public
 
 Settings schema version 3 migrates recognized older installations in place. Version-1 `provider.delivery_method=direct_otp` becomes `default`; `pattern` becomes `service`. The old Login/Register sender line is used only when the canonical sender line is empty. Version-2 `otp.sender_mode=specific` (which meant Direct OTP before custom SMS was introduced) becomes `default`. The migration initializes the custom message field when absent and does not activate Specific mode. Unknown/newer schema versions are left untouched.
 
+## First-use usage guide
+
+On a genuinely fresh plugin activation, the activating administrator is redirected once to the OTP-Plugin settings page and the native WordPress usage guide opens. The guide is informational, not a setup wizard: it demonstrates the Basic login/registration experience and explains how to add the shared frontend form with the Gutenberg block or `[melipayamak_otp_auth]` shortcode. It does not configure providers, credentials, sender modes, authentication policy, or appearance.
+
+Use the **Usage guide** action in the settings-page header to reopen it at any time. Dismissing or finishing the guide does not change plugin settings. The guide follows the current WordPress user's language/direction, supports reduced motion, and uses the native WordPress Guide navigation and dismissal behavior.
+
 ## Embedding the authentication form
 
 - Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its inspector exposes native **Settings** and **Styles** tabs for per-instance presentation overrides. The plugin admin **Styles** tab configures shared frontend defaults (template, branding, logo, copyright, colors, radius, width, spacing, font size, and alignment); explicit block/shortcode values override those defaults.
