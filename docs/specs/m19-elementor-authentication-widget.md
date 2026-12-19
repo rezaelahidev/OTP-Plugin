@@ -62,7 +62,7 @@ For every presentation property:
 
 The shared renderer remains the normalization and security boundary. Elementor must pass only allowlisted presentation values to it. An Elementor setting must never enable registration when the administrator has disabled it globally.
 
-Responsive values for width, spacing, and font size are scoped to the Elementor widget instance. They must not leak to other widgets, block/shortcode instances, the theme, or wp-admin.
+Responsive values for width, spacing, and font size are scoped to the Elementor widget instance. A zero value at the desktop breakpoint inherits the saved site/template default; an unset or zero tablet/mobile value inherits the effective desktop value. They must not leak to other widgets, block/shortcode instances, the theme, or wp-admin.
 
 ## Architecture and lifecycle
 
