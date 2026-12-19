@@ -39,3 +39,12 @@
 - Use CSS keyframes for a short looping explanation; honor reduced motion with a stable phone-entry frame and a text alternative for assistive technology.
 - Keep the welcome preview visually Basic even if a different site-wide template is selected: the guide demonstrates the safe default, not the site's current styling overrides.
 - Synchronize POT, PO/MO, and the build Jed catalog; the admin bundle is the source for guide strings in the build/index.js Jed file.
+
+## M18.3 — Frontend placement guidance
+
+- The guide must document the real interfaces from source: block name `melipayamak-otp/authentication` in `blocks/authentication/block.json` and shortcode `[melipayamak_otp_auth]` in the frontend controller.
+- A shortcode copy control must remain keyboard-operable and provide an `aria-live` result; keep the shortcode itself visible/selectable if copying is unavailable.
+- Use a small, decorative block-inserter illustration with equivalent screen-reader text rather than pretending the guide contains a live Gutenberg editor.
+- Keep site-wide Styles settings separate from per-block overrides: block attributes can override the template or visual options for one block, while empty values inherit site-wide settings. Do not imply that embedding changes authentication or security policy.
+- Link to the real Styles tab through the admin shell's existing tab navigation; close the guide before changing tabs.
+- Verify guide identifiers against registered metadata and shortcode registration in tests so documentation cannot silently drift from the implementation.

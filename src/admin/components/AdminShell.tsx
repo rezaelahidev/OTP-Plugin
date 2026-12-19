@@ -474,6 +474,10 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							? `${ bootstrap.pluginUrl }assets/img/logo.svg`
 							: undefined
 					}
+					onOpenStyles={ () => {
+						setUsageGuideVisible( false );
+						activateTab( 'styles' );
+					} }
 					onFinish={ () => setUsageGuideVisible( false ) }
 				/>
 			) }
