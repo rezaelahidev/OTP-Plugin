@@ -2918,42 +2918,42 @@ msgstr "ورود و ثبت‌نام ملی پیامک"
 msgid "Authentication form"
 msgstr "فرم احراز هویت"
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:90
+#: includes/Frontend/ElementorAuthenticationWidget.php:91
 msgid "The site-wide setting remains authoritative and can disable registration globally."
 msgstr "تنظیم سراسری سایت همچنان مرجع اصلی است و می‌تواند ثبت‌نام را به‌طور کلی غیرفعال کند."
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:107
+#: includes/Frontend/ElementorAuthenticationWidget.php:110
 msgid "Instance logo"
 msgstr "لوگوی اختصاصی این نمونه"
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:111
+#: includes/Frontend/ElementorAuthenticationWidget.php:115
 msgid "Choose an image for this widget only. Leave empty to inherit the site logo."
 msgstr "تصویری را فقط برای این ابزارک انتخاب کنید. برای استفاده از لوگوی سایت، این گزینه را خالی بگذارید."
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:138
+#: includes/Frontend/ElementorAuthenticationWidget.php:145
 msgid "Leave empty to inherit the configured site name or WordPress site title."
 msgstr "برای استفاده از نام تنظیم‌شده سایت یا عنوان سایت وردپرس، این گزینه را خالی بگذارید."
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:186
+#: includes/Frontend/ElementorAuthenticationWidget.php:195
 msgid "Leave empty to inherit the site-wide copyright text."
 msgstr "برای استفاده از متن کپی‌رایت سراسری سایت، این گزینه را خالی بگذارید."
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:195
+#: includes/Frontend/ElementorAuthenticationWidget.php:204
 msgid "Form appearance"
 msgstr "نمایش فرم"
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:226
+#: includes/Frontend/ElementorAuthenticationWidget.php:235
 msgid "Use -1 to inherit the selected template radius."
 msgstr "برای استفاده از شعاع گوشه قالب انتخاب‌شده، مقدار ۱- را انتخاب کنید."
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:238
+#: includes/Frontend/ElementorAuthenticationWidget.php:248
 msgid "Use 0 to inherit the template width. Responsive overrides apply to this widget instance."
 msgstr "برای استفاده از عرض قالب مقدار ۰ را انتخاب کنید. مقادیر واکنش‌گرا فقط روی همین ابزارک اعمال می‌شوند."
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:250
+#: includes/Frontend/ElementorAuthenticationWidget.php:262
 msgid "Use 0 to inherit the site-wide spacing."
 msgstr "برای استفاده از فاصله‌گذاری سراسری سایت مقدار ۰ را انتخاب کنید."
 
-#: includes/Frontend/ElementorAuthenticationWidget.php:262
+#: includes/Frontend/ElementorAuthenticationWidget.php:274
 msgid "Use 0 to inherit the site-wide font size."
 msgstr "برای استفاده از اندازه قلم سراسری سایت مقدار ۰ را انتخاب کنید."
