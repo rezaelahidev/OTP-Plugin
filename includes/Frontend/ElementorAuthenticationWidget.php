@@ -87,7 +87,10 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => '',
 				'options' => $this->visibility_options(),
-				'description' => __( 'The site-wide setting remains authoritative and can disable registration globally.', 'melipayamak-otp' ),
+				'description' => __(
+					'The site-wide setting remains authoritative and can disable registration globally.',
+					'melipayamak-otp'
+				),
 			)
 		);
 
@@ -108,7 +111,10 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 				'type'       => Controls_Manager::MEDIA,
 				'default'    => array( 'url' => '' ),
 				'media_type' => 'image',
-				'description' => __( 'Choose an image for this widget only. Leave empty to inherit the site logo.', 'melipayamak-otp' ),
+				'description' => __(
+					'Choose an image for this widget only. Leave empty to inherit the site logo.',
+					'melipayamak-otp'
+				),
 			)
 		);
 
@@ -135,7 +141,10 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 				'default'     => '',
 				'maxlength'   => 100,
 				'label_block' => true,
-				'description' => __( 'Leave empty to inherit the configured site name or WordPress site title.', 'melipayamak-otp' ),
+				'description' => __(
+					'Leave empty to inherit the configured site name or WordPress site title.',
+					'melipayamak-otp'
+				),
 			)
 		);
 
@@ -235,7 +244,10 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 1000 ) ),
 				'default'    => array( 'size' => 0, 'unit' => 'px' ),
-				'description' => __( 'Use 0 to inherit the template width. Responsive overrides apply to this widget instance.', 'melipayamak-otp' ),
+				'description' => __(
+					'Use 0 to inherit the template width. Responsive overrides apply to this widget instance.',
+					'melipayamak-otp'
+				),
 			)
 		);
 
@@ -306,13 +318,21 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		);
 
 		foreach ( $scalar_controls as $control ) {
-			if ( isset( $settings[ $control ] ) && is_scalar( $settings[ $control ] ) && '' !== (string) $settings[ $control ] ) {
+			if (
+				isset( $settings[ $control ] )
+				&& is_scalar( $settings[ $control ] )
+				&& '' !== (string) $settings[ $control ]
+			) {
 				$attributes[ $control ] = (string) $settings[ $control ];
 			}
 		}
 
 		$logo = isset( $settings['logo_id'] ) && is_array( $settings['logo_id'] ) ? $settings['logo_id'] : array();
-		$logo_id = isset( $logo['id'] ) ? absint( $logo['id'] ) : ( isset( $settings['logo_id'] ) && is_numeric( $settings['logo_id'] ) ? absint( $settings['logo_id'] ) : 0 );
+		$logo_id = isset( $logo['id'] )
+			? absint( $logo['id'] )
+			: ( isset( $settings['logo_id'] ) && is_numeric( $settings['logo_id'] )
+				? absint( $settings['logo_id'] )
+				: 0 );
 		if ( $logo_id > 0 ) {
 			$attributes['logo_id'] = $logo_id;
 			if ( empty( $attributes['logo_visibility'] ) ) {
@@ -330,11 +350,13 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$is_editor = isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode();
 
 		if ( $is_editor ) {
-			echo '<div class="mp-otp-elementor-preview" inert aria-hidden="true">' . $markup . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer returns escaped, trusted form markup.
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer returns escaped, trusted form markup.
+			echo '<div class="mp-otp-elementor-preview" inert aria-hidden="true">' . $markup . '</div>';
 			return;
 		}
 
-		echo $markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer returns escaped, trusted form markup.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer returns escaped, trusted form markup.
+		echo $markup;
 	}
 
 	/**
@@ -436,12 +458,12 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 
 				$number = (int) round( (float) $value );
 				$number = min( $property[2], max( $property[1], $number ) );
-				$unit = '--mp-otp-width' === $property[0] ? 'px' : 'px';
-				$declarations[] = $property[0] . ':' . $number . $unit . ' !important';
+				$declarations[] = $property[0] . ':' . $number . 'px !important';
 			}
 
 			if ( ! empty( $declarations ) ) {
-				$css .= '@media (max-width:' . (int) $max_width . 'px){.elementor-element-' . $widget_id . ' .mp-otp-auth{' . implode( ';', $declarations ) . '}}';
+				$selector = '.elementor-element-' . $widget_id . ' .mp-otp-auth';
+				$css .= '@media (max-width:' . (int) $max_width . 'px){' . $selector . '{' . implode( ';', $declarations ) . '}}';
 			}
 		}
 
