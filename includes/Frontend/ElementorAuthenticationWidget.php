@@ -358,7 +358,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 				'post_status' => 'publish',
 				'sort_column' => 'post_title',
 				'sort_order'  => 'ASC',
-				'number'      => 100,
+				'number'      => 0,
 			)
 		);
 
