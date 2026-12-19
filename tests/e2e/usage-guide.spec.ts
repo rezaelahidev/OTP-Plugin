@@ -82,7 +82,7 @@ test( 'opens the native usage guide from the one-time activation destination', a
 	await expect( dialog ).toHaveCount( 0 );
 } );
 
-test( 'supports routine visits and manual reopening', async ( {
+test( 'supports routine visits, dismissal, and reopening at the welcome page', async ( {
 	page,
 } ) => {
 	await signIn( page );
@@ -94,14 +94,55 @@ test( 'supports routine visits and manual reopening', async ( {
 	await expect( adminApp ).toBeVisible( { timeout: 15000 } );
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 
-	await adminApp.getByRole( 'button', { name: 'Usage guide' } ).click();
+	const settingsBefore = await page.evaluate( () =>
+		JSON.stringify( window.melipayamakOtpAdmin?.bootstrap?.settings )
+	);
+	const settingsRequests: string[] = [];
+	page.on( 'request', ( request ) => {
+		if ( /\/settings(?:\?|$)/.test( new URL( request.url() ).pathname ) ) {
+			settingsRequests.push( request.url() );
+		}
+	} );
+
+	const reopenButton = adminApp.getByRole( 'button', { name: 'Usage guide' } );
+	await reopenButton.click();
 	const dialog = page.getByRole( 'dialog' );
 	await expect( dialog ).toBeVisible();
 	await expect(
 		dialog.getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
 	).toBeVisible();
+
+	// Dismiss through the native Guide/Modal keyboard behavior.
+	await page.keyboard.press( 'Escape' );
+	await expect( dialog ).toBeHidden();
+	await expect( reopenButton ).toBeFocused();
+
+	// Reopening must create a fresh guide session, not resume the last page.
+	await reopenButton.click();
+	await expect( dialog ).toBeVisible();
+	await expect(
+		dialog.getByRole( 'heading', { name: 'Welcome to MeliPayamak OTP' } )
+	).toBeVisible();
+	await dialog.getByRole( 'button', { name: 'Continue' } ).click();
+	await expect(
+		dialog.getByRole( 'heading', {
+			name: 'Add the form with the WordPress block editor',
+		} )
+	).toBeVisible();
+	await dialog.getByRole( 'button', { name: 'Continue' } ).click();
+	await expect(
+		dialog.getByRole( 'heading', { name: 'Add the form with a shortcode' } )
+	).toBeVisible();
 	await dialog.getByRole( 'button', { name: 'Finish guide' } ).click();
 	await expect( dialog ).toBeHidden();
+
+	await page.reload();
+	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
+	const settingsAfter = await page.evaluate( () =>
+		JSON.stringify( window.melipayamakOtpAdmin?.bootstrap?.settings )
+	);
+	expect( settingsAfter ).toBe( settingsBefore );
+	expect( settingsRequests ).toHaveLength( 0 );
 } );
 
 
