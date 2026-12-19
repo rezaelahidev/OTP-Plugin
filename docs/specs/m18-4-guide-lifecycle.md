@@ -1,7 +1,7 @@
 # M18.4 — Guide navigation, dismissal, and revisit lifecycle
 
 ## Status
-Implementation and lifecycle regression coverage are in the M18.4 implementation PR for issue #90. Close issue #90 only after its required CI checks pass.
+Implementation and lifecycle regression coverage are in [PR #104](https://github.com/rezaelahidev/OTP-Plugin/pull/104) for issue #90. Keep the issue open until merge and required CI checks pass.
 
 ## Goal
 Complete the informational first-use guide experience using the native WordPress `@wordpress/components` `Guide` component. Administrators can move through the welcome/demo and frontend-placement pages, dismiss the guide, and reopen it later from the settings screen.
