@@ -45,7 +45,7 @@ final class ElementorIntegrationTest extends TestCase {
 			$this->markTestSkipped( 'This test covers the Elementor-inactive environment.' );
 		}
 
-		$integration = new ElementorIntegration( 'https://example.test/plugins/otp' );
+		$integration = new ElementorIntegration( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) );
 		$integration->register_widget( new \stdClass() );
 
 		$this->assertFalse( class_exists( '\\Melipayamak\\Otp\\Frontend\\ElementorAuthenticationWidget', false ) );
