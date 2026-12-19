@@ -48,3 +48,11 @@
 - Keep site-wide Styles settings separate from per-block overrides: block attributes can override the template or visual options for one block, while empty values inherit site-wide settings. Do not imply that embedding changes authentication or security policy.
 - Link to the real Styles tab through the admin shell's existing tab navigation; close the guide before changing tabs.
 - Verify guide identifiers against registered metadata and shortcode registration in tests so documentation cannot silently drift from the implementation.
+
+
+## M18.4 — Navigation, dismissal, and revisit
+- The activation marker is already the minimum persistent state: it is scoped to the activating user and deleted before redirect. Do not add a second dismissed/completed flag when the guide never auto-opens again after that one-time redirect.
+- Keep the native WordPress Guide mounted only while visible. Unmounting on dismissal naturally resets its page index; manual reopening therefore starts at the welcome page without custom page-index state.
+- Test the complete close/reopen journey in a browser, including native Escape handling and focus restoration to the persistent Usage guide trigger.
+- Assert guide interactions do not issue settings-save requests and leave the normalized settings bootstrap unchanged.
+- Treat the Styles navigation action separately from guide completion: close first, then activate the existing Styles tab without mutating its values.
