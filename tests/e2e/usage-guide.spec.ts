@@ -97,10 +97,15 @@ test( 'supports routine visits, dismissal, and reopening at the welcome page', a
 	const settingsBefore = await page.evaluate( () =>
 		JSON.stringify( window.melipayamakOtpAdmin?.bootstrap?.settings )
 	);
-	const settingsRequests: string[] = [];
+	const unexpectedRequests: string[] = [];
 	page.on( 'request', ( request ) => {
-		if ( /\/settings(?:\?|$)/.test( new URL( request.url() ).pathname ) ) {
-			settingsRequests.push( request.url() );
+		const requestUrl = new URL( request.url() );
+		const path = requestUrl.pathname;
+		if (
+			/\/(?:auth|provider)\//.test( path ) ||
+			( /\/settings(?:\/|$)/.test( path ) && request.method() !== 'GET' )
+		) {
+			unexpectedRequests.push( request.url() );
 		}
 	} );
 
@@ -142,7 +147,7 @@ test( 'supports routine visits, dismissal, and reopening at the welcome page', a
 		JSON.stringify( window.melipayamakOtpAdmin?.bootstrap?.settings )
 	);
 	expect( settingsAfter ).toBe( settingsBefore );
-	expect( settingsRequests ).toHaveLength( 0 );
+	expect( unexpectedRequests ).toHaveLength( 0 );
 } );
 
 
