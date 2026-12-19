@@ -49,6 +49,7 @@ final class PluginTest extends TestCase {
 				'rest_api_init',
 				'init',
 				'init',
+				'elementor/widgets/register',
 			),
 			$registered_hooks
 		);
