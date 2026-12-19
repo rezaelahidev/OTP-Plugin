@@ -20,17 +20,20 @@ use Elementor\Widget_Base;
  */
 final class ElementorAuthenticationWidget extends Widget_Base {
 
-	/** @var AuthenticationFormRenderer */
-	private $renderer;
+	/** @var AuthenticationFormRenderer|null Shared service survives Elementor-created widget instances. */
+	private static $shared_renderer;
 
 	/**
-	 * Injects the shared renderer after Elementor constructs the widget using
-	 * its native constructor signature.
+	 * Provides the shared renderer to every widget instance Elementor creates.
+	 *
+	 * Elementor may construct a fresh widget instance from its stored widget
+	 * class after registration, so instance-only dependency injection is not
+	 * reliable across editor and frontend rendering lifecycles.
 	 *
 	 * @param AuthenticationFormRenderer $renderer Shared authentication renderer.
 	 */
-	public function set_renderer( AuthenticationFormRenderer $renderer ): void {
-		$this->renderer = $renderer;
+	public static function set_shared_renderer( AuthenticationFormRenderer $renderer ): void {
+		self::$shared_renderer = $renderer;
 	}
 
 	public function get_name(): string {
@@ -347,11 +350,11 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$attributes['spacing'] = $this->control_number( $settings, 'spacing', 0, 0, 48 );
 		$attributes['font_size'] = $this->control_number( $settings, 'font_size', 0, 0, 24 );
 
-		if ( ! $this->renderer instanceof AuthenticationFormRenderer ) {
+		if ( ! self::$shared_renderer instanceof AuthenticationFormRenderer ) {
 			return;
 		}
 
-		$markup = $this->renderer->render( $attributes );
+		$markup = self::$shared_renderer->render( $attributes );
 		$this->add_responsive_instance_styles( $settings );
 		$is_editor = false;
 		if ( class_exists( '\\Elementor\\Plugin' ) && isset( \Elementor\Plugin::$instance ) ) {
