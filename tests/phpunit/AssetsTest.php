@@ -117,6 +117,7 @@ final class AssetsTest extends TestCase {
 			$GLOBALS['otp_test_translations'][0]
 		);
 		$localized_data = $GLOBALS['otp_test_localized_scripts'][0][2]['bootstrap'];
+		$this->assertSame( 'https://example.test/plugin/', $localized_data['pluginUrl'] );
 		$this->assertFalse( $localized_data['credentialsSaveAllowed'] );
 		$this->assertFalse( $localized_data['experimentalProviderCard'] );
 		$this->assertFalse( $localized_data['experimentalPatternVariables'] );

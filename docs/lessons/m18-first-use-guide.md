@@ -29,3 +29,13 @@
 - Update plugin hook-registration tests whenever adding/removing WordPress hooks.
 - Keep PHP, Jest, browser, and localization gates independent; a passing build does not imply the remaining jobs passed.
 - Synchronize POT, Persian PO/MO, and Jed catalogs whenever translatable source strings change.
+
+## Basic-template guide preview (M18.2)
+- Derive the preview from the normalized settings already available to the admin app; do not create a second source of authentication policy.
+- Mirror the renderer's unified-versus-separate form rule: custom registration fields are what cause separate Login/Create account tabs.
+- Mirror the active verification mode and configured OTP length. A password-only site must not be shown an OTP verification screen.
+- Keep the preview decorative and inert. A visually realistic preview must not contain a real form or controls that can submit, and must never call authentication routes.
+- Use masked synthetic examples only. Do not read or expose actual users, saved credentials, phone numbers, or OTP values.
+- Use CSS keyframes for a short looping explanation; honor reduced motion with a stable phone-entry frame and a text alternative for assistive technology.
+- Keep the welcome preview visually Basic even if a different site-wide template is selected: the guide demonstrates the safe default, not the site's current styling overrides.
+- Synchronize POT, PO/MO, and the build Jed catalog; the admin bundle is the source for guide strings in the build/index.js Jed file.

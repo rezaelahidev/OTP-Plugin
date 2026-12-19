@@ -2799,3 +2799,87 @@ msgstr ""
 #: build/index.js:1
 msgid "A sender line is required."
 msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Sign in"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Create account"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "One form handles sign-in and registration."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Enter your mobile number to continue."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Mobile number"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Additional registration details"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Example details"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Use a password or continue with a code."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Send verification code"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Enter the verification code sent to your phone."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Verification code"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Code sent to"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Change number"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Verify and continue"
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Registration is disabled."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "This is a preview of the Basic template."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Preview only — no code is sent."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "The preview shows phone entry followed by a verification-code step."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "The preview shows phone and password sign-in."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "Login and registration are shown in separate tabs."
+msgstr ""
+
+#: build/index.js src/admin/components/UsageGuide.tsx
+msgid "An optional password can also be used for sign-in."
+msgstr ""
