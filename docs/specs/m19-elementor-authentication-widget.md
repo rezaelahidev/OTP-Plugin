@@ -18,6 +18,20 @@ Expose the existing MeliPayamak authentication form as a native Elementor widget
 - UI design system: [`rezaelahidev/melipayamak-ui-kit`](https://github.com/rezaelahidev/melipayamak-ui-kit), the single source of truth for brand tokens and UI patterns.
 - Product specifications, code, tests, lessons, and user documentation remain in this repository.
 
+## Engineering workflow and responsibility allocation
+
+This feature follows the shared [Melipayamak Agents](https://github.com/rezaelahidev/melipayamak-agents) feature-delivery workflow. The task-specific responsibilities are:
+
+- **Master Orchestrator:** coordinate scope, approvals, handoffs, and delivery.
+- **Software Architect:** define the optional Elementor adapter boundary and preserve the shared-renderer dependency.
+- **WordPress Engineer:** own Elementor hook registration, widget lifecycle, WordPress APIs, and compatibility behavior.
+- **Product Designer / Presentation & View Engineer:** map the existing embed experience into Elementor's native Content and Style control groups without creating a competing design system.
+- **Security Engineer:** review the authentication trust boundary, preview isolation, input normalization, and admin-controlled policy.
+- **Test Engineer:** own optional-dependency, regression, preview, responsive, RTL/LTR, and localization test coverage.
+- **Code Reviewer:** independently review the integrated diff and evidence; implementation ownership does not confer review approval.
+
+Applicable active skills: Feature Implementation, WordPress Engineering Quality, Architecture Quality, Clean Code Engineering, Secure Code Review, and Test Design. Melipayamak API/platform expertise is not required because this adapter does not alter provider contracts or delivery behavior.
+
 ## Existing implementation contract
 
 The dynamic Gutenberg block (`melipayamak-otp/authentication`) and shortcode (`[melipayamak_otp_auth]`) delegate to `AuthenticationFormRenderer`. Elementor is a third delivery adapter only. It must not duplicate form markup, authentication state, REST requests, field validation, authentication policy, challenge handling, rate limits, or provider delivery.
