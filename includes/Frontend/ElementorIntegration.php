@@ -35,7 +35,7 @@ final class ElementorIntegration {
 	 */
 	public function register_widget( $widgets_manager ): void {
 		if (
-			! class_exists( '\\\\Elementor\\\\Widget_Base' )
+			! class_exists( '\\Elementor\\Widget_Base' )
 			|| ! is_object( $widgets_manager )
 			|| ! method_exists( $widgets_manager, 'register' )
 		) {
