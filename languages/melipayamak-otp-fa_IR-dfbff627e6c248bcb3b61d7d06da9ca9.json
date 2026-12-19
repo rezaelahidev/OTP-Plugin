@@ -1237,9 +1237,6 @@
       "MeliPayamak OTP": [
         "ملی پیامک OTP"
       ],
-      "Welcome to MeliPayamak OTP": [
-        "به ملی پیامک OTP خوش آمدید"
-      ],
       "Let’s prepare your authentication setup in a few clear steps. You can leave at any time and continue later.": [
         "بیایید راه‌اندازی احراز هویت را در چند مرحله روشن آماده کنیم. هر زمان بخواهید می‌توانید خارج شوید و بعداً ادامه دهید."
       ],
@@ -1267,12 +1264,6 @@
       "An unexpected error occurred. Please try again.": [
         "خطای پیش‌بینی‌نشده‌ای رخ داد. دوباره تلاش کنید."
       ],
-      "Setup guide": [
-        "راهنمای استفاده"
-      ],
-      "MeliPayamak OTP · Setup": [
-        "ملی پیامک OTP · راه‌اندازی"
-      ],
       "Save progress and exit setup": [
         "ذخیره پیشرفت و خروج از راه‌اندازی"
       ],
@@ -1291,9 +1282,6 @@
       "Configuration options for this step will be available in the next onboarding update. Your existing settings remain unchanged.": [
         "گزینه‌های پیکربندی این مرحله در به‌روزرسانی بعدی راه‌اندازی در دسترس خواهند بود. تنظیمات فعلی شما بدون تغییر می‌مانند."
       ],
-      "This guided setup will help you prepare the provider, authentication method, and form appearance without changing settings until you choose to save them.": [
-        "این راهنمای گام‌به‌گام به شما کمک می‌کند سرویس‌دهنده، روش احراز هویت و ظاهر فرم را آماده کنید؛ تا زمانی که ذخیره را انتخاب نکنید، تنظیمات تغییر نمی‌کنند."
-      ],
       "Skip setup": [
         "رد کردن راه‌اندازی"
       ],
@@ -1302,21 +1290,6 @@
       ],
       "Continue": [
         "ادامه"
-      ],
-      "Review the onboarding guide and finish this introduction.": [
-        "راهنمای راه‌اندازی را بازبینی و این مقدمه را به پایان برسانید."
-      ],
-      "This completes the setup guide foundation only. Provider, authentication, and appearance configuration will be added in the remaining onboarding steps.": [
-        "این فقط زیرساخت راهنمای راه‌اندازی را تکمیل می‌کند. پیکربندی سرویس‌دهنده پیامک، احراز هویت و ظاهر در مراحل بعدی راه‌اندازی اضافه خواهند شد."
-      ],
-      "Finish guide": [
-        "پایان راهنما"
-      ],
-      "Usage guide": [
-        "راهنمای استفاده"
-      ],
-      "Your login and registration form is ready to be added to your website.": [
-        "فرم ورود و ثبت‌نام شما آماده افزودن به وب‌سایت است."
       ],
       "A sender line is required.": [
         "وارد کردن خط ارسال الزامی است."
@@ -1395,9 +1368,6 @@
       ],
       "Preview only — no code is sent.": [
         "این فقط یک پیش‌نمایش است و هیچ کدی ارسال نمی‌شود."
-      ],
-      "The preview shows phone entry followed by a verification-code step.": [
-        "این پیش‌نمایش، ورود شماره تلفن و سپس مرحله تأیید کد را نمایش می‌دهد."
       ],
       "The preview shows phone and password sign-in.": [
         "این پیش‌نمایش، ورود با شماره تلفن و گذرواژه را نمایش می‌دهد."

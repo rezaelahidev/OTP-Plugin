@@ -200,8 +200,6 @@ export interface AdminBootstrap {
 	locale?: string;
 	nonce: string;
 	credentialsSaveAllowed: boolean;
-	usageGuide?: boolean;
-	pluginUrl?: string;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
 	experimentalProviderCard?: boolean;

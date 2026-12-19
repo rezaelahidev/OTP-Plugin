@@ -64,12 +64,6 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		$this->assertIsCallable( $GLOBALS['otp_test_registered_blocks'][0][1]['render_callback'] );
 		$this->assertArrayHasKey( 'melipayamak_otp_auth', $GLOBALS['otp_test_shortcodes'] );
 		$this->assertIsCallable( $GLOBALS['otp_test_shortcodes']['melipayamak_otp_auth'] );
-		$guide_source = file_get_contents(
-			$plugin_directory . 'src/admin/components/UsageGuide.tsx'
-		);
-		$this->assertIsString( $guide_source );
-		$this->assertStringContainsString( 'melipayamak-otp/authentication', $guide_source );
-		$this->assertStringContainsString( '[melipayamak_otp_auth]', $guide_source );
 	}
 
 	public function test_advanced_shortcode_attributes_override_site_presentation_settings(): void {
