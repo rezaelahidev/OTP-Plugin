@@ -1,5 +1,8 @@
 # M18.3 — Frontend form placement guide
 
+## Status
+Implementation is in PR #100. Keep issue #89 open until the PR is merged and its required validation is complete.
+
 ## Goal
 
 Extend the first-use WordPress Guide with practical, accurate instructions for placing the shared OTP authentication form on a frontend page. The guide must explain the two supported embedding methods without changing the authentication renderer or site configuration.
