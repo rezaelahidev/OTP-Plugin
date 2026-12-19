@@ -158,3 +158,16 @@ Frontend CSS and JavaScript are enqueued only when a form is rendered. CSS custo
 - No credentials or OTP values are embedded in saved block attributes or shortcode content.
 - No provider API requests or SMS messages are sent by the embed integration.
 - If the block API is unavailable, block registration exits safely; shortcode registration remains independent.
+
+
+## Elementor integration
+
+Elementor is an optional third delivery adapter for the shared authentication form. The native **MeliPayamak Login/Register** widget is registered in Elementor's General category only when Elementor's widget API is available. The widget delegates rendering to the same `AuthenticationFormRenderer` used by the dynamic Gutenberg block and shortcode; it does not duplicate form markup, authentication behavior, validation, REST calls, or provider delivery.
+
+The Elementor Content tab exposes the complete existing embed settings: template, registration visibility, logo visibility and instance image, logo alignment, site name and position, terms page, copyright visibility and text. The Style tab exposes background, text, accent/button, and border colors; border radius; responsive form width, field spacing, and base font size; and form alignment. These map to the same allowlisted renderer attributes and documented ranges in this specification.
+
+Configuration precedence is identical: explicit widget presentation values override site-wide presentation defaults; empty/reset values inherit the saved site-wide setting; plugin/template defaults apply only when neither is available. The administrator's authentication/security policy remains authoritative. In particular, Elementor cannot enable registration when it is disabled globally or change verification mode, roles, custom fields, OTP lifetime, resend/rate limits, provider settings, endpoints, or credentials.
+
+Responsive width, spacing, and font-size overrides are emitted as validated CSS custom properties scoped to the Elementor element ID. They must not leak to other widgets, Gutenberg blocks, shortcodes, theme styles, or wp-admin. The widget's editor preview is inert and hidden from assistive technology; editing or previewing must not trigger authentication, OTP generation, SMS/voice delivery, login/registration, or settings mutations.
+
+When Elementor is inactive or its widget API is unavailable, no Elementor class is loaded and plugin startup, Gutenberg, and shortcode behavior remain unaffected. Elementor's server-side render lifecycle updates the preview when controls change. See [M19 Elementor widget specification](m19-elementor-authentication-widget.md) for the full control and verification contract.
