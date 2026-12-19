@@ -226,7 +226,10 @@ final class Plugin {
 		);
 		$this->authentication_controller       = new AuthenticationController( $authentication_service );
 		$this->authentication_form_renderer    = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
-		$this->authentication_embed_controller = new AuthenticationEmbedController( $this->authentication_form_renderer, $plugin_directory );
+		$this->authentication_embed_controller = new AuthenticationEmbedController(
+			$this->authentication_form_renderer,
+			$plugin_directory
+		);
 		$this->elementor_integration = new ElementorIntegration( plugin_dir_url( $plugin_file ) );
 	}
 
