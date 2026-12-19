@@ -347,7 +347,12 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 
 		$markup = $this->renderer->render( $attributes );
 		$this->add_responsive_instance_styles( $settings );
-		$is_editor = isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode();
+		$is_editor = false;
+		if ( class_exists( '\\Elementor\\Plugin' ) && isset( \Elementor\Plugin::$instance ) ) {
+			$elementor = \Elementor\Plugin::$instance;
+			$is_editor = ( isset( $elementor->editor ) && $elementor->editor->is_edit_mode() )
+				|| ( isset( $elementor->preview ) && method_exists( $elementor->preview, 'is_preview_mode' ) && $elementor->preview->is_preview_mode() );
+		}
 
 		if ( $is_editor ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer returns escaped, trusted form markup.
