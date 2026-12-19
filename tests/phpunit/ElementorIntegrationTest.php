@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Tests;
 
+use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
 use Melipayamak\Otp\Frontend\ElementorIntegration;
 use PHPUnit\Framework\TestCase;
 
@@ -32,7 +33,7 @@ final class ElementorIntegrationTest extends TestCase {
 			}
 		};
 
-		$integration = new ElementorIntegration( 'https://example.test/plugins/otp' );
+		$integration = new ElementorIntegration( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) );
 		$integration->register_widget( $widgets_manager );
 
 		$this->assertSame( array(), $widgets_manager->widgets );
