@@ -1,0 +1,44 @@
+<?php
+/**
+ * Registers the optional Elementor authentication widget.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare(strict_types=1);
+
+namespace Melipayamak\Otp\Frontend;
+
+/**
+ * Keeps Elementor optional and isolates its API behind a delivery adapter.
+ */
+final class ElementorIntegration {
+
+	/** @var string */
+	private $plugin_url;
+
+	public function __construct( string $plugin_url ) {
+		$this->plugin_url = trailingslashit( $plugin_url );
+	}
+
+	/**
+	 * Hooks into Elementor only when its widget manager is available.
+	 */
+	public function register(): void {
+		add_action( 'elementor/widgets/register', array( $this, 'register_widget' ) );
+	}
+
+	/**
+	 * Registers the widget without loading Elementor classes when Elementor is inactive.
+	 *
+	 * @param mixed $widgets_manager Elementor widget manager.
+	 */
+	public function register_widget( $widgets_manager ): void {
+		if ( ! class_exists( '\\Elementor\\Widget_Base' ) || ! is_object( $widgets_manager ) || ! method_exists( $widgets_manager, 'register' ) ) {
+			return;
+		}
+
+		require_once __DIR__ . '/ElementorAuthenticationWidget.php';
+		$widgets_manager->register( new ElementorAuthenticationWidget( $this->plugin_url ) );
+	}
+}
