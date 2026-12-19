@@ -14,11 +14,11 @@ namespace Melipayamak\Otp\Frontend;
  */
 final class ElementorIntegration {
 
-	/** @var string */
-	private $plugin_url;
+	/** @var AuthenticationFormRenderer */
+	private $renderer;
 
-	public function __construct( string $plugin_url ) {
-		$this->plugin_url = trailingslashit( $plugin_url );
+	public function __construct( AuthenticationFormRenderer $renderer ) {
+		$this->renderer = $renderer;
 	}
 
 	/**
@@ -43,6 +43,8 @@ final class ElementorIntegration {
 		}
 
 		require_once __DIR__ . '/ElementorAuthenticationWidget.php';
-		$widgets_manager->register( new ElementorAuthenticationWidget( $this->plugin_url ) );
+		$widget = new ElementorAuthenticationWidget();
+		$widget->set_renderer( $this->renderer );
+		$widgets_manager->register( $widget );
 	}
 }
