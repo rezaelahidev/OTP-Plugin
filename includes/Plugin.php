@@ -230,7 +230,7 @@ final class Plugin {
 			$this->authentication_form_renderer,
 			$plugin_directory
 		);
-		$this->elementor_integration = new ElementorIntegration( plugin_dir_url( $plugin_file ) );
+		$this->elementor_integration = new ElementorIntegration( $this->authentication_form_renderer );
 	}
 
 	/**
