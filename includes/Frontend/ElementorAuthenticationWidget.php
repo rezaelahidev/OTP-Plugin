@@ -350,7 +350,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$is_editor = false;
 		if ( class_exists( '\\Elementor\\Plugin' ) && isset( \Elementor\Plugin::$instance ) ) {
 			$elementor = \Elementor\Plugin::$instance;
-			$is_editor = ( isset( $elementor->editor ) && $elementor->editor->is_edit_mode() )
+			$is_editor = ( isset( $elementor->editor ) && method_exists( $elementor->editor, 'is_edit_mode' ) && $elementor->editor->is_edit_mode() )
 				|| ( isset( $elementor->preview ) && method_exists( $elementor->preview, 'is_preview_mode' ) && $elementor->preview->is_preview_mode() );
 		}
 
