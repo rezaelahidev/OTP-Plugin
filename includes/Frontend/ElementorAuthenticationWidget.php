@@ -48,27 +48,6 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		return 'eicon-lock-user';
 	}
 
-	/**
-	 * Declares the shared stylesheet required by this widget.
-	 *
-	 * Elementor enqueues dependencies before rendering the widget in both the
-	 * editor preview and the published frontend.
-	 *
-	 * @return array
-	 */
-	public function get_style_depends(): array {
-		return array( 'melipayamak-otp-authentication' );
-	}
-
-	/**
-	 * Declares the shared authentication behavior script.
-	 *
-	 * @return array
-	 */
-	public function get_script_depends(): array {
-		return array( 'melipayamak-otp-authentication' );
-	}
-
 	public function get_categories(): array {
 		return array( 'general' );
 	}
