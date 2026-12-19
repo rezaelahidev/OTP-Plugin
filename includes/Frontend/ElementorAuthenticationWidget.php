@@ -52,6 +52,24 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		return array( 'general' );
 	}
 
+	/**
+	 * Declares the shared form styles so Elementor loads them in its preview canvas.
+	 *
+	 * @return array
+	 */
+	public function get_style_depends(): array {
+		return array( 'melipayamak-otp-fonts', 'melipayamak-otp-authentication' );
+	}
+
+	/**
+	 * Declares the shared form behavior script as an Elementor widget dependency.
+	 *
+	 * @return array
+	 */
+	public function get_script_depends(): array {
+		return array( 'melipayamak-otp-authentication' );
+	}
+
 	public function get_keywords(): array {
 		return array( 'melipayamak', 'otp', 'login', 'register', 'authentication' );
 	}
