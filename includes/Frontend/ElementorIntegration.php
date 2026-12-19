@@ -34,7 +34,11 @@ final class ElementorIntegration {
 	 * @param mixed $widgets_manager Elementor widget manager.
 	 */
 	public function register_widget( $widgets_manager ): void {
-		if ( ! class_exists( '\\Elementor\\Widget_Base' ) || ! is_object( $widgets_manager ) || ! method_exists( $widgets_manager, 'register' ) ) {
+		if (
+			! class_exists( '\\\\Elementor\\\\Widget_Base' )
+			|| ! is_object( $widgets_manager )
+			|| ! method_exists( $widgets_manager, 'register' )
+		) {
 			return;
 		}
 
