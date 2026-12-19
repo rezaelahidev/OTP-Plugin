@@ -24,11 +24,13 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 	private $renderer;
 
 	/**
-	 * @param string $plugin_url Plugin base URL.
+	 * Injects the shared renderer after Elementor constructs the widget using
+	 * its native constructor signature.
+	 *
+	 * @param AuthenticationFormRenderer $renderer Shared authentication renderer.
 	 */
-	public function __construct( string $plugin_url ) {
-		$this->renderer = new AuthenticationFormRenderer( $plugin_url );
-		parent::__construct();
+	public function set_renderer( AuthenticationFormRenderer $renderer ): void {
+		$this->renderer = $renderer;
 	}
 
 	public function get_name(): string {
@@ -344,6 +346,10 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$attributes['content_width'] = $this->control_number( $settings, 'content_width', 0, 0, 1000 );
 		$attributes['spacing'] = $this->control_number( $settings, 'spacing', 0, 0, 48 );
 		$attributes['font_size'] = $this->control_number( $settings, 'font_size', 0, 0, 24 );
+
+		if ( ! $this->renderer instanceof AuthenticationFormRenderer ) {
+			return;
+		}
 
 		$markup = $this->renderer->render( $attributes );
 		$this->add_responsive_instance_styles( $settings );
