@@ -43,8 +43,7 @@ final class ElementorIntegration {
 		}
 
 		require_once __DIR__ . '/ElementorAuthenticationWidget.php';
-		$widget = new ElementorAuthenticationWidget();
-		$widget->set_renderer( $this->renderer );
-		$widgets_manager->register( $widget );
+		ElementorAuthenticationWidget::set_shared_renderer( $this->renderer );
+		$widgets_manager->register( new ElementorAuthenticationWidget() );
 	}
 }
