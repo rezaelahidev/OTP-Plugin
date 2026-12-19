@@ -21,6 +21,8 @@ final class AssetsTest extends TestCase {
 
 	protected function setUp(): void {
 		melipayamak_otp_test_reset_state();
+		putenv( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' );
+		putenv( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' );
 
 		$temporary_directory = tempnam( sys_get_temp_dir(), 'otp-plugin-' );
 		unlink( $temporary_directory );
@@ -54,6 +56,11 @@ final class AssetsTest extends TestCase {
 	}
 
 	protected function tearDown(): void {
+		if ( file_exists( $this->plugin_directory . '.env' ) ) {
+			unlink( $this->plugin_directory . '.env' );
+		}
+		putenv( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' );
+		putenv( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' );
 		foreach ( array( 'index.asset.php', 'index.js', 'index.css' ) as $file ) {
 			unlink( $this->plugin_directory . 'build/' . $file );
 		}
@@ -112,6 +119,8 @@ final class AssetsTest extends TestCase {
 		$localized_data = $GLOBALS['otp_test_localized_scripts'][0][2]['bootstrap'];
 		$this->assertSame( 'https://example.test/plugin/', $localized_data['pluginUrl'] );
 		$this->assertFalse( $localized_data['credentialsSaveAllowed'] );
+		$this->assertFalse( $localized_data['experimentalProviderCard'] );
+		$this->assertFalse( $localized_data['experimentalPatternVariables'] );
 		$this->assertIsBool( $localized_data['credentialsSaveAllowed'] );
 		$this->assertSame( array( 'subscriber', 'editor' ), array_column( $localized_data['roleOptions'], 'value' ) );
 		$this->assertSame(
@@ -122,6 +131,18 @@ final class AssetsTest extends TestCase {
 		$this->assertStringNotContainsString( 'synthetic-private-password', serialize( $localized_data ) );
 	}
 
+	public function test_experimental_flags_are_read_independently_from_plugin_root_env(): void {
+		file_put_contents(
+			$this->plugin_directory . '.env',
+			"MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD=1\nMELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES=0\n"
+		);
+		$assets = new Assets( $this->plugin_directory, 'https://example.test/plugin/' );
+		$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+		$localized_data = $GLOBALS['otp_test_localized_scripts'][0][2]['bootstrap'];
+		$this->assertTrue( $localized_data['experimentalProviderCard'] );
+		$this->assertFalse( $localized_data['experimentalPatternVariables'] );
+	}
+
 	public function test_media_library_is_not_enqueued_when_built_admin_assets_are_missing(): void {
 		$assets = new Assets( sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'otp-plugin-missing-assets' . DIRECTORY_SEPARATOR, 'https://example.test/plugin/' );
 
@@ -129,6 +150,34 @@ final class AssetsTest extends TestCase {
 
 		$this->assertFalse( $GLOBALS['otp_test_media_enqueued'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_scripts'] );
+	}
+
+
+	public function test_experimental_flags_cover_all_independent_combinations_and_require_explicit_one(): void {
+		$cases = array(
+			array( '0', '0', false, false ),
+			array( '1', '0', true, false ),
+			array( '0', '1', false, true ),
+			array( '1', '1', true, true ),
+			array( 'true', 'yes', false, false ),
+		);
+
+		foreach ( $cases as $case ) {
+			list( $provider_flag, $pattern_flag, $expected_provider, $expected_pattern ) = $case;
+			file_put_contents(
+				$this->plugin_directory . '.env',
+				"MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD={$provider_flag}\n"
+				. "MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES={$pattern_flag}\n"
+			);
+			melipayamak_otp_test_reset_state();
+
+			$assets = new Assets( $this->plugin_directory, 'https://example.test/plugin/' );
+			$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+			$bootstrap = $GLOBALS['otp_test_localized_scripts'][0][2]['bootstrap'];
+
+			$this->assertSame( $expected_provider, $bootstrap['experimentalProviderCard'] );
+			$this->assertSame( $expected_pattern, $bootstrap['experimentalPatternVariables'] );
+		}
 	}
 
 }
