@@ -325,9 +325,8 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$attributes['spacing'] = $this->control_number( $settings, 'spacing', 0, 0, 48 );
 		$attributes['font_size'] = $this->control_number( $settings, 'font_size', 0, 0, 24 );
 
-		$this->add_responsive_instance_styles( $settings );
-
 		$markup = $this->renderer->render( $attributes );
+		$this->add_responsive_instance_styles( $settings );
 		$is_editor = isset( \Elementor\Plugin::$instance->editor ) && \Elementor\Plugin::$instance->editor->is_edit_mode();
 
 		if ( $is_editor ) {
