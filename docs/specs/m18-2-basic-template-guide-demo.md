@@ -1,7 +1,7 @@
 # M18.2 — Basic Authentication Preview in the First-Use Guide
 
 ## Status
-Implementation specification for issue #88.
+Implemented and merged in [PR #99](https://github.com/rezaelahidev/OTP-Plugin/pull/99). The implementation and verification work for issue #88 is complete; issue #88 is closed.
 
 ## Goal
 Extend the first welcome page of the native WordPress usage guide with a concise introduction and a deterministic animated preview of the Basic login/registration template. The preview explains existing frontend behavior; it is not a real authentication form.
@@ -40,6 +40,7 @@ Extend the first welcome page of the native WordPress usage guide with a concise
 - Playwright verifies the preview appears on the welcome page, has the Basic template identity, does not call authentication routes, and disables animation for reduced-motion users.
 - Existing frontend authentication browser tests remain unchanged and continue to validate the real Basic template.
 - Automated tests use synthetic values and never send SMS.
+- PR #99 CI passed JavaScript quality, localization, and WordPress integration/E2E on PHP 8.3 and PHP 8.4.
 
 ## Scope boundary
-M18.2 adds only the welcome-page preview. Frontend publishing instructions remain in issue #89. Do not add a configuration step or change authentication settings/runtime behavior.
+M18.2 adds only the welcome-page preview. Frontend publishing instructions are covered separately by issue #89 and M18.3. Do not add a configuration step or change authentication settings/runtime behavior.

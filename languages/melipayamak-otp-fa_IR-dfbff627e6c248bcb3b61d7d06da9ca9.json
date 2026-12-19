@@ -1407,8 +1407,61 @@
       ],
       "An optional password can also be used for sign-in.": [
         "برای ورود می‌توانید از گذرواژه اختیاری نیز استفاده کنید."
+      ],
+      "Add the form with the WordPress block editor": [
+        "افزودن فرم با ویرایشگر بلوک وردپرس"
+      ],
+      "Create a new page or edit an existing page.": [
+        "یک برگه جدید ایجاد کنید یا برگه‌ای موجود را ویرایش کنید."
+      ],
+      "Open the block inserter with the + button.": [
+        "با دکمه + درج‌کننده بلوک را باز کنید."
+      ],
+      "Search for the MeliPayamak authentication block and select it.": [
+        "بلوک ورود و ثبت‌نام ملی پیامک را جست‌وجو و انتخاب کنید."
+      ],
+      "Publish or update the page, then view it on your website.": [
+        "برگه را منتشر یا به‌روزرسانی کنید و سپس آن را در وب‌سایت ببینید."
+      ],
+      "Add block": [
+        "افزودن بلوک"
+      ],
+      "Search blocks": [
+        "جست‌وجوی بلوک‌ها"
+      ],
+      "The block is registered as melipayamak-otp/authentication.": [
+        "نام ثبت‌شده بلوک: melipayamak-otp/authentication"
+      ],
+      "Add the form with a shortcode": [
+        "افزودن فرم با شورت‌کد"
+      ],
+      "Use the shortcode in a Shortcode block or supported content area.": [
+        "شورت‌کد را در بلوک «شورت‌کد» یا بخش محتوایی پشتیبانی‌شده قرار دهید."
+      ],
+      "Copy shortcode": [
+        "کپی شورت‌کد"
+      ],
+      "Shortcode copied.": [
+        "شورت‌کد کپی شد."
+      ],
+      "Copy failed. Select the shortcode text and copy it manually.": [
+        "کپی انجام نشد. متن شورت‌کد را انتخاب و به‌صورت دستی کپی کنید."
+      ],
+      "Add a Shortcode block, paste the shortcode, and save or publish the page.": [
+        "بلوک «شورت‌کد» را اضافه کنید، شورت‌کد را در آن قرار دهید و برگه را ذخیره یا منتشر کنید."
+      ],
+      "View the published page to confirm the form appears.": [
+        "برگه منتشرشده را باز کنید و از نمایش فرم مطمئن شوید."
+      ],
+      "The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected.": [
+        "بلوک و شورت‌کد از یک فرم احراز هویت مشترک استفاده می‌کنند. در صورت انتخاب‌نشدن قالب دیگری برای کل سایت، قالب پایه به‌طور پیش‌فرض استفاده می‌شود."
+      ],
+      "Open Styles settings": [
+        "باز کردن تنظیمات استایل‌ها"
+      ],
+      "Styles controls the site-wide appearance. Block attributes can override the template or visual options for that block; empty values inherit site-wide settings. Authentication and security rules remain controlled by plugin settings.": [
+        "بخش استایل‌ها ظاهر کلی سایت را کنترل می‌کند. ویژگی‌های بلوک می‌توانند قالب یا گزینه‌های ظاهری را فقط برای همان بلوک بازنویسی کنند؛ مقادیر خالی از تنظیمات سراسری سایت پیروی می‌کنند. قواعد احراز هویت و امنیت همچنان از تنظیمات افزونه پیروی می‌کنند."
       ]
-
     }
   }
 }
