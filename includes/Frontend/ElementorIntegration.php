@@ -25,6 +25,9 @@ final class ElementorIntegration {
 	 * Hooks into Elementor only when its widget manager is available.
 	 */
 	public function register(): void {
+		// Elementor resolves widget dependencies before calling render(). Register
+		// the shared handles during plugin boot so its editor canvas can enqueue them.
+		$this->renderer->register_assets();
 		add_action( 'elementor/widgets/register', array( $this, 'register_widget' ) );
 	}
 
