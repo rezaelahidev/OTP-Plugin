@@ -404,10 +404,43 @@ final class AuthenticationFormRenderer {
 	/**
 	 * Enqueues frontend assets only when a form is rendered.
 	 */
+	/**
+	 * Registers the shared frontend assets before Elementor resolves widget dependencies.
+	 */
+	public function register_assets(): void {
+		$fonts_path = dirname( \\MELI_OTP_FILE ) . '/assets/css/fonts.css';
+		$style_path = dirname( \\MELI_OTP_FILE ) . '/assets/css/authentication-form.css';
+		$script_path = dirname( \\MELI_OTP_FILE ) . '/assets/js/authentication-form.js';
+
+		wp_register_style(
+			'melipayamak-otp-fonts',
+			$this->plugin_url . 'assets/css/fonts.css',
+			array(),
+			file_exists( $fonts_path ) ? (string) filemtime( $fonts_path ) : null
+		);
+		wp_register_style(
+			'melipayamak-otp-authentication',
+			$this->plugin_url . 'assets/css/authentication-form.css',
+			array( 'melipayamak-otp-fonts' ),
+			file_exists( $style_path ) ? (string) filemtime( $style_path ) : null
+		);
+		wp_register_script(
+			'melipayamak-otp-authentication',
+			$this->plugin_url . 'assets/js/authentication-form.js',
+			array( 'wp-i18n' ),
+			file_exists( $script_path ) ? (string) filemtime( $script_path ) : null,
+			true
+		);
+	}
+
+	/**
+	 * Enqueues the shared frontend assets and attaches their localized strings.
+	 */
 	private function enqueue_assets(): void {
-		wp_enqueue_style( 'melipayamak-otp-fonts', $this->plugin_url . 'assets/css/fonts.css', array(), filemtime( dirname( \MELI_OTP_FILE ) . '/assets/css/fonts.css' ) );
-		wp_enqueue_style( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/css/authentication-form.css', array( 'melipayamak-otp-fonts' ), filemtime( dirname( \MELI_OTP_FILE ) . '/assets/css/authentication-form.css' ) );
-		wp_enqueue_script( 'melipayamak-otp-authentication', $this->plugin_url . 'assets/js/authentication-form.js', array( 'wp-i18n' ), filemtime( dirname( \MELI_OTP_FILE ) . '/assets/js/authentication-form.js' ), true );
+		$this->register_assets();
+		wp_enqueue_style( 'melipayamak-otp-fonts' );
+		wp_enqueue_style( 'melipayamak-otp-authentication' );
+		wp_enqueue_script( 'melipayamak-otp-authentication' );
 		wp_localize_script(
 			'melipayamak-otp-authentication',
 			'melipayamakOtpAuth',
@@ -424,58 +457,19 @@ final class AuthenticationFormRenderer {
 				'login_success'        => __( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' ),
 				'registration_success' => __( 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.', 'melipayamak-otp' ),
 				'request_error'        => __( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'network_error' => __(
-					'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
-					'melipayamak-otp'
-				),
-				'invalid_server_response' => __(
-					'پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید.',
-					'melipayamak-otp'
-				),
-				'authentication_service_unavailable' => __(
-					'سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.',
-					'melipayamak-otp'
-				),
-				'otp_rate_limited' => __(
-					'درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید.',
-					'melipayamak-otp'
-				),
-				'otp_challenge_unavailable' => __(
-					'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.',
-					'melipayamak-otp'
-				),
-				'otp_delivery_unavailable' => __(
-					'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.',
-					'melipayamak-otp'
-				),
-				'registration_password_required' => __(
-					'برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید.',
-					'melipayamak-otp'
-				),
-				'registration_password_invalid' => __(
-					'گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد.',
-					'melipayamak-otp'
-				),
-				'registration_role_unavailable' => __(
-					'ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید.',
-					'melipayamak-otp'
-				),
-				'registration_fields_invalid' => __(
-					'اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید.',
-					'melipayamak-otp'
-				),
-				'registration_field_unknown' => __(
-					'یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید.',
-					'melipayamak-otp'
-				),
-				'registration_field_invalid' => __(
-					'مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید.',
-					'melipayamak-otp'
-				),
-				'authentication_failed' => __(
-					'شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید.',
-					'melipayamak-otp'
-				),
+				'network_error' => __( 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'invalid_server_response' => __( 'پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'authentication_service_unavailable' => __( 'سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'otp_rate_limited' => __( 'درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید.', 'melipayamak-otp' ),
+				'otp_challenge_unavailable' => __( 'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'otp_delivery_unavailable' => __( 'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'registration_password_required' => __( 'برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید.', 'melipayamak-otp' ),
+				'registration_password_invalid' => __( 'گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد.', 'melipayamak-otp' ),
+				'registration_role_unavailable' => __( 'ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'registration_fields_invalid' => __( 'اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید.', 'melipayamak-otp' ),
+				'registration_field_unknown' => __( 'یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'registration_field_invalid' => __( 'مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید.', 'melipayamak-otp' ),
+				'authentication_failed' => __( 'شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید.', 'melipayamak-otp' ),
 				'field_error'          => __( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' ),
 				'resend_code'          => __( 'ارسال مجدد رمز', 'melipayamak-otp' ),
 				'resend_in'            => __( 'ارسال مجدد تا', 'melipayamak-otp' ),
@@ -487,7 +481,6 @@ final class AuthenticationFormRenderer {
 			wp_set_script_translations( 'melipayamak-otp-authentication', 'melipayamak-otp' );
 		}
 	}
-
 	/**
 	 * Renders one form, keeping custom fields exclusive to registration.
 	 *
