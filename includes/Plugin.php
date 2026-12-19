@@ -12,7 +12,6 @@ namespace Melipayamak\Otp;
 use Melipayamak\Otp\Admin\AdminPage;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
-use Melipayamak\Otp\Admin\UsageGuide;
 use Melipayamak\Otp\Authentication\AuthenticationController;
 use Melipayamak\Otp\Authentication\AuthenticationSchema;
 use Melipayamak\Otp\Authentication\AuthenticationService;
@@ -77,13 +76,6 @@ final class Plugin {
 	 * @var Settings
 	 */
 	private $settings;
-
-	/**
-	 * First-use usage guide activation lifecycle.
-	 *
-	 * @var UsageGuide
-	 */
-	private $usage_guide;
 
 	/**
 	 * Phone identity schema lifecycle.
@@ -176,7 +168,6 @@ final class Plugin {
 		$this->admin_page          = new AdminPage( $plugin_directory );
 		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings            = new Settings();
-		$this->usage_guide        = new UsageGuide();
 		$this->logging_schema = new LoggingSchema();
 		$this->logging_repository = new LoggingRepository();
 		$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
@@ -253,7 +244,6 @@ final class Plugin {
 		add_action( 'init', array( $this, 'load_text_domain' ) );
 		$this->admin_page->register();
 		$this->assets->register();
-		$this->usage_guide->register();
 		$this->settings->register();
 		$this->logging_schema->register();
 		$this->logs_controller->register();
@@ -263,9 +253,6 @@ final class Plugin {
 		$this->authentication_controller->register();
 		$this->provider_test_controller->register();
 		$this->authentication_embed_controller->register();
-		// Register onboarding before settings so it can distinguish a fresh install
-		// from an existing installation without overwriting existing options.
-		register_activation_hook( $this->plugin_file, array( $this->usage_guide, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );

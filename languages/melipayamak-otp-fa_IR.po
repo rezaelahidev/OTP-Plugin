@@ -2743,17 +2743,6 @@ msgstr "ماه"
 msgid "Year"
 msgstr "سال"
 
-#: build/index.js
-#: src/admin/components/AdminShell.tsx
-#: src/admin/components/UsageGuide.tsx
-msgid "Usage guide"
-msgstr "راهنمای استفاده"
-
-#: build/index.js
-#: src/admin/components/UsageGuide.tsx
-msgid "Your login and registration form is ready to be added to your website."
-msgstr "فرم ورود و ثبت‌نام شما آماده افزودن به وب‌سایت است."
-
 #: includes/Admin/Settings.php:464
 msgid "Schema version must be 3."
 msgstr "نسخه طرح‌واره باید ۳ باشد."
@@ -2802,27 +2791,6 @@ msgstr "ویرایشگر آزمایشی متغیرهای الگو در پنل آ
 #: build/index.js:1
 msgid "Insert verification code"
 msgstr "درج جای‌نگهدار رمز یکبارمصرف در محل نشانگر"
-
-
-#: src/admin/components/UsageGuide.tsx:26
-#: build/index.js:1
-msgid "Finish guide"
-msgstr "پایان راهنما"
-
-#: src/admin/components/UsageGuide.tsx:27
-#: build/index.js:1
-msgid "Continue"
-msgstr "ادامه"
-
-#: src/admin/components/UsageGuide.tsx:28
-#: build/index.js:1
-msgid "Back"
-msgstr "بازگشت"
-
-#: src/admin/components/UsageGuide.tsx:39
-#: build/index.js:1
-msgid "Welcome to MeliPayamak OTP"
-msgstr "به ملی پیامک OTP خوش آمدید"
 
 #: includes/Frontend/AuthenticationFormRenderer.php
 msgid "Seconds"
@@ -2875,12 +2843,6 @@ msgid "An unexpected error occurred. Please try again."
 msgstr "خطای پیش‌بینی‌نشده‌ای رخ داد. دوباره تلاش کنید."
 
 #: src/admin/components/SetupWizard.tsx
-#: build/index.js src/admin/components/AdminShell.tsx
-#: build/index.js:1
-msgid "Setup guide"
-msgstr "راهنمای استفاده"
-
-#: src/admin/components/SetupWizard.tsx
 #: build/index.js:1
 msgid "MeliPayamak OTP · Setup"
 msgstr "ملی پیامک OTP · راه‌اندازی"
@@ -2917,21 +2879,12 @@ msgstr "گزینه‌های پیکربندی این مرحله در به‌رو�
 
 #: src/admin/components/SetupWizard.tsx
 #: build/index.js:1
-msgid "This guided setup will help you prepare the provider, authentication method, and form appearance without changing settings until you choose to save them."
-msgstr "این راهنمای گام‌به‌گام به شما کمک می‌کند سرویس‌دهنده، روش احراز هویت و ظاهر فرم را آماده کنید؛ تا زمانی که ذخیره را انتخاب نکنید، تنظیمات تغییر نمی‌کنند."
-
-#: src/admin/components/SetupWizard.tsx
-#: build/index.js:1
 msgid "Skip setup"
 msgstr "رد کردن راه‌اندازی"
 
 #: includes/Admin/SetupWizard.php
 msgid "MeliPayamak OTP is ready. %s to begin the initial setup."
 msgstr "افزونه ملی پیامک OTP آماده است. برای شروع راه‌اندازی اولیه %s."
-
-#: includes/Admin/SetupWizard.php
-msgid "Open the setup guide"
-msgstr "باز کردن راهنمای راه‌اندازی"
 
 #: includes/Admin/SetupWizard.php
 msgid "You are not allowed to manage setup."
@@ -2956,169 +2909,3 @@ msgstr "پیشرفت راه‌اندازی شامل فیلدی پشتیبانی�
 #: includes/Admin/SetupWizard.php
 msgid "Complete every setup step before finishing the wizard."
 msgstr "پیش از پایان راه‌اندازی، همه مراحل را تکمیل کنید."
-
-#: src/admin/components/SetupWizard.tsx
-#: build/index.js:1
-msgid "Review the onboarding guide and finish this introduction."
-msgstr "راهنمای راه‌اندازی را بازبینی و این مقدمه را به پایان برسانید."
-
-#: src/admin/components/SetupWizard.tsx
-#: build/index.js:1
-msgid "This completes the setup guide foundation only. Provider, authentication, and appearance configuration will be added in the remaining onboarding steps."
-msgstr "این فقط زیرساخت راهنمای راه‌اندازی را تکمیل می‌کند. پیکربندی سرویس‌دهنده پیامک، احراز هویت و ظاهر در مراحل بعدی راه‌اندازی اضافه خواهند شد."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Sign in"
-msgstr "ورود"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Create account"
-msgstr "ایجاد حساب کاربری"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "One form handles sign-in and registration."
-msgstr "یک فرم برای ورود و ثبت‌نام استفاده می‌شود."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Enter your mobile number to continue."
-msgstr "برای ادامه، شماره موبایل خود را وارد کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Mobile number"
-msgstr "شماره موبایل"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Additional registration details"
-msgstr "اطلاعات تکمیلی ثبت‌نام"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Example details"
-msgstr "اطلاعات نمونه"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Use a password or continue with a code."
-msgstr "از گذرواژه استفاده کنید یا بدون آن با رمز یک‌بارمصرف ادامه دهید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Send verification code"
-msgstr "ارسال کد تأیید"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Enter the verification code sent to your phone."
-msgstr "کد تأییدی را که به تلفن همراهتان ارسال شده وارد کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Verification code"
-msgstr "کد تأیید"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Code sent to"
-msgstr "کد به این شماره ارسال شد:"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Change number"
-msgstr "تغییر شماره"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Verify and continue"
-msgstr "تأیید و ادامه"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Registration is disabled."
-msgstr "ثبت‌نام غیرفعال است."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "This is a preview of the Basic template."
-msgstr "این پیش‌نمایشی از قالب پایه است."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Preview only — no code is sent."
-msgstr "این فقط یک پیش‌نمایش است و هیچ کدی ارسال نمی‌شود."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "The preview shows phone entry followed by a verification-code step."
-msgstr "این پیش‌نمایش، ورود شماره تلفن و سپس مرحله تأیید کد را نمایش می‌دهد."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "The preview shows phone and password sign-in."
-msgstr "این پیش‌نمایش، ورود با شماره تلفن و گذرواژه را نمایش می‌دهد."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Login and registration are shown in separate tabs."
-msgstr "ورود و ثبت‌نام در زبانه‌های جداگانه نمایش داده می‌شوند."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "An optional password can also be used for sign-in."
-msgstr "برای ورود می‌توانید از گذرواژه اختیاری نیز استفاده کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Add the form with the WordPress block editor"
-msgstr "افزودن فرم با ویرایشگر بلوک وردپرس"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Create a new page or edit an existing page."
-msgstr "یک برگه جدید ایجاد کنید یا برگه‌ای موجود را ویرایش کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Open the block inserter with the + button."
-msgstr "با دکمه + درج‌کننده بلوک را باز کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Search for the MeliPayamak authentication block and select it."
-msgstr "بلوک ورود و ثبت‌نام ملی پیامک را جست‌وجو و انتخاب کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Publish or update the page, then view it on your website."
-msgstr "برگه را منتشر یا به‌روزرسانی کنید و سپس آن را در وب‌سایت ببینید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Add block"
-msgstr "افزودن بلوک"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Search blocks"
-msgstr "جست‌وجوی بلوک‌ها"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "The block is registered as melipayamak-otp/authentication."
-msgstr "نام ثبت‌شده بلوک: melipayamak-otp/authentication"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Add the form with a shortcode"
-msgstr "افزودن فرم با شورت‌کد"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Use the shortcode in a Shortcode block or supported content area."
-msgstr "شورت‌کد را در بلوک «شورت‌کد» یا بخش محتوایی پشتیبانی‌شده قرار دهید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Copy shortcode"
-msgstr "کپی شورت‌کد"
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Shortcode copied."
-msgstr "شورت‌کد کپی شد."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Copy failed. Select the shortcode text and copy it manually."
-msgstr "کپی انجام نشد. متن شورت‌کد را انتخاب و به‌صورت دستی کپی کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Add a Shortcode block, paste the shortcode, and save or publish the page."
-msgstr "بلوک «شورت‌کد» را اضافه کنید، شورت‌کد را در آن قرار دهید و برگه را ذخیره یا منتشر کنید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "View the published page to confirm the form appears."
-msgstr "برگه منتشرشده را باز کنید و از نمایش فرم مطمئن شوید."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "The block and shortcode use the same authentication form. The Basic template is used by default unless another site-wide template is selected."
-msgstr "بلوک و شورت‌کد از یک فرم احراز هویت مشترک استفاده می‌کنند. در صورت انتخاب‌نشدن قالب دیگری برای کل سایت، قالب پایه به‌طور پیش‌فرض استفاده می‌شود."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Styles controls the site-wide appearance. Block attributes can override the template or visual options for that block; empty values inherit site-wide settings. Authentication and security rules remain controlled by plugin settings."
-msgstr "بخش استایل‌ها ظاهر کلی سایت را کنترل می‌کند. ویژگی‌های بلوک می‌توانند قالب یا گزینه‌های ظاهری را فقط برای همان بلوک بازنویسی کنند؛ مقادیر خالی از تنظیمات سراسری سایت پیروی می‌کنند. قواعد احراز هویت و امنیت همچنان از تنظیمات افزونه پیروی می‌کنند."
-
-#: build/index.js src/admin/components/UsageGuide.tsx
-msgid "Open Styles settings"
-msgstr "باز کردن تنظیمات استایل‌ها"
