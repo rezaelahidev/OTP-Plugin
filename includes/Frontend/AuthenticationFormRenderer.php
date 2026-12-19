@@ -437,7 +437,7 @@ final class AuthenticationFormRenderer {
 	 * Enqueues the shared frontend assets and attaches their localized strings.
 	 */
 	private function enqueue_assets(): void {
-		$this->register_assets();
+		// Handles are registered on wp_enqueue_scripts before embed rendering.
 		wp_enqueue_style( 'melipayamak-otp-fonts' );
 		wp_enqueue_style( 'melipayamak-otp-authentication' );
 		wp_enqueue_script( 'melipayamak-otp-authentication' );
