@@ -56,3 +56,10 @@
 - Test the complete close/reopen journey in a browser, including native Escape handling and focus restoration to the persistent Usage guide trigger.
 - Assert guide interactions do not issue settings-save requests and leave the normalized settings bootstrap unchanged.
 - Treat the Styles navigation action separately from guide completion: close first, then activate the existing Styles tab without mutating its values.
+
+## M18.5 — Integration verification
+- Verify the lifecycle at the layer that owns it: activation/one-time user marker in PHPUnit, native dialog and focus behavior in Playwright, preview policy and copy behavior in Jest.
+- A manually constructed `guide=1` URL is useful for UI tests but does not replace activation lifecycle tests. Keep fresh-install and existing-installation assertions in the WordPress integration suite.
+- Compare the settings bootstrap before and after the guide journey and watch for settings-save, authentication, and provider requests. The guide is read-only and informational.
+- Keep README and milestone specifications aligned with the actual merged block, shortcode, native Guide behavior, and activation lifecycle.
+- A disabled GitHub Actions workflow is a release blocker, not a passing CI result.
