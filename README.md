@@ -67,7 +67,7 @@ Settings schema version 3 migrates recognized older installations in place. Vers
 
 ## Embedding the authentication form
 
-- Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its inspector exposes native **Settings** and **Styles** tabs for per-instance presentation overrides. The plugin admin **Styles** tab configures shared frontend defaults (template, branding, logo, copyright, colors, radius, width, spacing, font size, and alignment); explicit block/shortcode values override those defaults.
+- Add the **MeliPayamak Login/Register** block in the WordPress block editor. Its inspector exposes native **Settings** and **Styles** tabs for per-instance presentation overrides. The plugin admin **Styles** tab configures shared frontend defaults (template, logo visibility/image/alignment, site name/position, terms page, copyright, colors, radius, width, spacing, font size, and form alignment); explicit block/shortcode/Elementor values override those defaults.
 - Or use the shortcode: `[melipayamak_otp_auth]`.
 - In Elementor, add the **MeliPayamak Login/Register** widget from the **General** category. Elementor is optional; the widget appears only when Elementor is active.
 - Elementor exposes the complete existing embed customization surface: template, registration visibility, logo visibility/image/alignment, site name/position, terms page, copyright visibility/text, background/text/accent/border colors, border radius, form width, field spacing, font size, and form alignment. Width, spacing, and font size support responsive overrides.
