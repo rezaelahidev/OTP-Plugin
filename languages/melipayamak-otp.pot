@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T08:01:19+00:00\n"
+"POT-Creation-Date: 2026-12-19T13:00:00+00:00\\n"
 "Project-Id-Version: MeliPayamak OTP 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/melipayamak-otp\n"
 "X-Domain: melipayamak-otp\n"
@@ -2789,4 +2789,52 @@ msgstr ""
 
 #: build/index.js:1
 msgid "A sender line is required."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:39
+msgid "MeliPayamak Login/Register"
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:61
+msgid "Authentication form"
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:90
+msgid "The site-wide setting remains authoritative and can disable registration globally."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:107
+msgid "Instance logo"
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:111
+msgid "Choose an image for this widget only. Leave empty to inherit the site logo."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:138
+msgid "Leave empty to inherit the configured site name or WordPress site title."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:186
+msgid "Leave empty to inherit the site-wide copyright text."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:195
+msgid "Form appearance"
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:226
+msgid "Use -1 to inherit the selected template radius."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:238
+msgid "Use 0 to inherit the template width. Responsive overrides apply to this widget instance."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:250
+msgid "Use 0 to inherit the site-wide spacing."
+msgstr ""
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:262
+msgid "Use 0 to inherit the site-wide font size."
 msgstr ""
