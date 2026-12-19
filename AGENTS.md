@@ -4,21 +4,26 @@ This repository is a consumer of the shared Melipayamak engineering team and UI 
 
 ## Canonical sources
 
-- **Engineering team, workflows, skills, governance:** `../melipayamak-agents/`
-  - Start with `AGENTS.md` and `agents/master-orchestrator.md` for substantive engineering work.
+- **Engineering team, workflows, skills, governance:** [`rezaelahidev/melipayamak-agents`](https://github.com/rezaelahidev/melipayamak-agents) (a separate, peer repository; never vendor or copy it into this product).
+  - For every substantive task, directly activate its Master Orchestrator by reading the external repository's `AGENTS.md` and `agents/master-orchestrator.md`; let that team select the workflow, specialists, and active skills.
   - Select the smallest task team and only the active skills whose triggers match the task. Do not load every agent, skill, workflow, or governance document by default.
-- **UI design system (single source of truth):** `../../themes/themes-melipayamak/melipayamak-ui-kit/`
+- **UI design system (single source of truth):** [`rezaelahidev/melipayamak-ui-kit`](https://github.com/rezaelahidev/melipayamak-ui-kit).
   - `AI-HANDOFF.md`: implementation contract and acceptance guidance.
   - `tokens/tokens.json` and `styles/tokens.css`: canonical design tokens.
   - `index.html` and `styles/components.css`: component patterns and examples.
   - `SOURCE-MAP.md`: provenance and source details.
 
-These are workspace-relative paths from this plugin root. Their current absolute locations are:
+## Mandatory delegation to the shared engineering team
 
-- `../melipayamak-agents/`
-- `../../themes/themes-melipayamak/melipayamak-ui-kit/`
+This repository is the product being changed; `melipayamak-agents` is the separate engineering team that must perform and coordinate substantive work.
 
-If either path is unavailable, report that and proceed only with clearly identified repository-local evidence; do not silently treat a local copy as canonical.
+1. Address the [Melipayamak Agents repository](https://github.com/rezaelahidev/melipayamak-agents) directly. Start with its `AGENTS.md` and `agents/master-orchestrator.md`; do not treat a sibling path, copied agent directory, or local instructions as a replacement for the canonical repository.
+2. Let the Master Orchestrator select the appropriate workflow and specialist team, including discovery/specification, WordPress engineering, architecture, security, testing, and independent review as the task requires.
+3. Codex, Claude Code, and GitHub Copilot are supported execution providers, not substitutes for the shared team or its governance. Apply the team's provider-specific entry points when available.
+4. If the team repository cannot be accessed or its required instructions cannot be loaded, report the blocker. Do not claim that the team was invoked, and do not silently bypass its workflow.
+5. Keep all OTP-Plugin implementation, tests, specifications, lessons, and product documentation in this repository. Do not modify the separate agents repository or UI kit unless the user explicitly authorizes that repository as a target.
+
+The UI kit is independently maintained at [`rezaelahidev/melipayamak-ui-kit`](https://github.com/rezaelahidev/melipayamak-ui-kit). If the canonical repository cannot be accessed, report that and do not silently substitute a copied or guessed design system.
 
 ## Context and skill selection
 
