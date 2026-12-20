@@ -5,7 +5,8 @@
  */
 #otp-plugin-admin-app,
 .otp-app__logs-filter-modal,
-.otp-app__logs-modal {
+.otp-app__logs-modal,
+.otp-app__reset-modal {
 	--otp-brand-50: var(--mp-brand-50);
 	--otp-brand-100: var(--mp-brand-100);
 	--otp-brand-500: var(--mp-brand-500);
@@ -725,7 +726,7 @@
 	}
 
 	#otp-plugin-admin-app .otp-app__brand {
-		margin-block-end: 20px;
+		margin-block-end: var(--mp-space-5);
 	}
 
 	#otp-plugin-admin-app .otp-app__tablist {
@@ -908,7 +909,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__breadcrumbs li + li::before {
-	margin-inline-end: 8px;
+	margin-inline-end: var(--mp-space-2);
 	color: var(--otp-neutral-300);
 	content: "/";
 }
@@ -1105,7 +1106,7 @@
 	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: var(--mp-space-2);
-	margin-block-start: 8px;
+	margin-block-start: var(--mp-space-2);
 }
 
 /* Modal actions reuse the plugin's shared danger and neutral tokens. */
@@ -1131,11 +1132,15 @@
 	font-family: var(--otp-font-sans);
 }
 
-.components-modal__screen-overlay {
+.otp-app__logs-filter-modal,
+.otp-app__logs-modal,
+.otp-app__reset-modal {
 	font-family: var(--otp-font-sans);
 }
 
-.components-modal__header .components-modal__header-heading {
+.otp-app__logs-filter-modal .components-modal__header-heading,
+.otp-app__logs-modal .components-modal__header-heading,
+.otp-app__reset-modal .components-modal__header-heading {
 	font-family: var(--otp-font-sans);
 }
 
