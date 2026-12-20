@@ -35,6 +35,7 @@ use Melipayamak\Otp\Logging\LoggingRepository;
 use Melipayamak\Otp\Logging\LogsController;
 use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
 use Melipayamak\Otp\Frontend\ElementorIntegration;
+use Melipayamak\Otp\WooCommerce\WooCommerceIntegration;
 
 /**
  * Boots plugin components and registers their WordPress hooks.
@@ -140,6 +141,13 @@ final class Plugin {
 	 * @var ElementorIntegration
 	 */
 	private $elementor_integration;
+
+	/**
+	 * Optional WooCommerce integration context.
+	 *
+	 * @var WooCommerceIntegration|null
+	 */
+	private $woocommerce_integration;
 
 	/**
 	 * Privacy-conscious operational logger shared by backend services.
@@ -266,11 +274,67 @@ final class Plugin {
 		$this->provider_test_controller->register();
 		$this->authentication_embed_controller->register();
 		$this->elementor_integration->register();
+		$this->register_woocommerce_bootstrap();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
 		register_activation_hook( $this->plugin_file, array( $this->phone_identity_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->authentication_schema, 'maybe_upgrade' ) );
 		register_activation_hook( $this->plugin_file, array( $this->logging_schema, 'maybe_upgrade' ) );
 		register_deactivation_hook( $this->plugin_file, array( $this->logging_schema, 'deactivate' ) );
+	}
+
+	/**
+	 * Schedules the optional WooCommerce bootstrap only when a feature is enabled.
+	 */
+	private function register_woocommerce_bootstrap(): void {
+		$settings = get_option( 'melipayamak_otp_settings', array() );
+		if ( ! is_array( $settings ) || ! isset( $settings['woocommerce'] ) || ! is_array( $settings['woocommerce'] ) ) {
+			return;
+		}
+
+		$woocommerce_settings = $settings['woocommerce'];
+		if ( true !== ( $woocommerce_settings['checkout_enabled'] ?? false ) && true !== ( $woocommerce_settings['billing_phone_compatibility'] ?? false ) ) {
+			return;
+		}
+
+		add_action( 'plugins_loaded', array( $this, 'initialize_woocommerce_integration' ) );
+	}
+
+	/**
+	 * Initializes WooCommerce integration after all plugins have loaded.
+	 *
+	 * WooCommerce is optional. Do not autoload or instantiate its adapter until
+	 * both its public class and factory function are available.
+	 */
+	public function initialize_woocommerce_integration(): void {
+		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'WC' ) ) {
+			return;
+		}
+
+		$woocommerce = WC();
+		if ( ! is_object( $woocommerce ) ) {
+			return;
+		}
+
+		$settings = get_option( 'melipayamak_otp_settings', array() );
+		if ( ! is_array( $settings ) || ! isset( $settings['woocommerce'] ) || ! is_array( $settings['woocommerce'] ) ) {
+			return;
+		}
+
+		$woocommerce_settings = $settings['woocommerce'];
+		if ( true !== ( $woocommerce_settings['checkout_enabled'] ?? false ) && true !== ( $woocommerce_settings['billing_phone_compatibility'] ?? false ) ) {
+			return;
+		}
+
+		$this->woocommerce_integration = new WooCommerceIntegration( $woocommerce_settings );
+	}
+
+	/**
+	 * Returns the initialized optional WooCommerce integration context.
+	 *
+	 * @return WooCommerceIntegration|null WooCommerce integration context.
+	 */
+	public function get_woocommerce_integration(): ?WooCommerceIntegration {
+		return $this->woocommerce_integration;
 	}
 
 	/**
