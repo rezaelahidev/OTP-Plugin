@@ -52,6 +52,32 @@ final class PhoneIdentityService {
 	}
 
 	/**
+	 * Returns the canonical phone number for a user's verified identity.
+	 *
+	 * This lookup is intended for integrations that need an authoritative
+	 * identity belonging to the current account; unverified records are hidden.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @return string|null Verified E.164 phone number when available.
+	 */
+	public function find_verified_phone_for_user( int $user_id ): ?string {
+		$identity = $this->repository->find_verified_by_user( $user_id );
+
+		if (
+			null === $identity
+			|| ! isset( $identity->verified_at )
+			|| null === $identity->verified_at
+			|| ! isset( $identity->phone_e164 )
+			|| ! is_string( $identity->phone_e164 )
+			|| 1 !== preg_match( '/^\\+[1-9][0-9]{1,14}$/D', $identity->phone_e164 )
+		) {
+			return null;
+		}
+
+		return $identity->phone_e164;
+	}
+
+	/**
 	 * Claims a normalized number as an unverified identity.
 	 *
 	 * @param int   $user_id WordPress user ID.

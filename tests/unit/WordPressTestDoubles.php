@@ -333,6 +333,12 @@ if ( ! function_exists( 'add_query_arg' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_current_user_id' ) ) {
+	function get_current_user_id(): int {
+		return (int) ( $GLOBALS['otp_test_current_user_id'] ?? 0 );
+	}
+}
+
 if ( ! function_exists( 'is_user_logged_in' ) ) {
 	function is_user_logged_in(): bool {
 		return ! empty( $GLOBALS['otp_test_user_logged_in'] );
@@ -632,6 +638,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_unique_id'] = 0;
 	$GLOBALS['otp_test_is_rtl'] = false;
 	$GLOBALS['otp_test_user_logged_in'] = false;
+	$GLOBALS['otp_test_current_user_id'] = 0;
 	$GLOBALS['otp_test_is_checkout'] = false;
 	$GLOBALS['otp_test_account_url'] = 'https://example.test/my-account/';
 	$GLOBALS['otp_test_registered_blocks'] = array();
