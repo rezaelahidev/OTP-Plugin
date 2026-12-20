@@ -113,7 +113,7 @@ The WordPress plugin must remain installable without a sibling checkout, network
 The snapshot must:
 - Contain only the UI Kit custom-property declarations needed by the plugin; exclude `@font-face` and all component/element selectors.
 - Be generated from the UI Kit source, not manually edited in OTP-Plugin.
-- Use an app-root selector (not a global `:root`) for admin-only tokens.
+- Use plugin-owned root selectors (not a global `:root`) for admin-only tokens. Include explicitly named plugin modal portal roots when those portals render outside the admin app DOM.
 - Record the upstream UI Kit commit SHA and source file in a small header/metadata comment.
 - Be refreshable deterministically when the UI Kit changes. A later automation/CI check may compare generated output to the pinned source revision; do not add a new build dependency unless existing project tooling can perform the check simply.
 - Never bundle or redistribute additional font files as part of this token snapshot.
@@ -121,7 +121,7 @@ The snapshot must:
 ### Runtime loading and aliases
 
 - Enqueue the token snapshot only on the plugin admin page, before the built admin stylesheet, using the existing `Assets` class and page/capability guards.
-- Keep token variables scoped under `#otp-plugin-admin-app`.
+- Keep token variables scoped under `#otp-plugin-admin-app` and explicitly named plugin-owned portal roots; never expose them on generic WordPress modal or document selectors.
 - Initially preserve `--otp-*` names as aliases to matching `--mp-*` values. This minimizes churn and allows the CSS selectors/layout to remain unchanged.
 - For unmatched OTP-specific variables, retain their explicit definitions and add a comment explaining why the UI Kit has no equivalent.
 - Do not load `styles/components.css`, do not add remote CSS/font requests, and do not enqueue the token file on unrelated admin screens or frontend pages.
@@ -183,7 +183,7 @@ This section supplements the existing agent workflow for this milestone; it does
 
 Implemented on `feat/m20-2-shared-design-tokens`.
 
-- Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`.
+- Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`. Its variables are scoped to the admin app and the plugin's explicitly classed logs modal portals, never to generic WordPress modal selectors.
 - Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app`.
 - Enqueued the snapshot only on the plugin admin page, behind the existing page-hook and `manage_options` checks, and made it a stylesheet dependency of the admin bundle.
 - Replaced duplicated shared color, spacing, radius, and button-shadow values in the admin token block with aliases to the generated `--mp-*` values. Existing `--otp-*` consumers remain intact.
