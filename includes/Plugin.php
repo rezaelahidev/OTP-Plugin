@@ -292,11 +292,22 @@ final class Plugin {
 		}
 
 		$woocommerce_settings = $settings['woocommerce'];
-		if ( true !== ( $woocommerce_settings['checkout_enabled'] ?? false ) && true !== ( $woocommerce_settings['billing_phone_compatibility'] ?? false ) ) {
+		if ( ! $this->has_enabled_woocommerce_feature( $woocommerce_settings ) ) {
 			return;
 		}
 
 		add_action( 'plugins_loaded', array( $this, 'initialize_woocommerce_integration' ) );
+	}
+
+	/**
+	 * Checks whether either independently configurable WooCommerce feature is enabled.
+	 *
+	 * @param array $settings Persisted WooCommerce settings.
+	 * @return bool Whether a WooCommerce feature should be bootstrapped.
+	 */
+	private function has_enabled_woocommerce_feature( array $settings ): bool {
+		return true === ( $settings['checkout_enabled'] ?? false )
+			|| true === ( $settings['billing_phone_compatibility'] ?? false );
 	}
 
 	/**
@@ -321,7 +332,7 @@ final class Plugin {
 		}
 
 		$woocommerce_settings = $settings['woocommerce'];
-		if ( true !== ( $woocommerce_settings['checkout_enabled'] ?? false ) && true !== ( $woocommerce_settings['billing_phone_compatibility'] ?? false ) ) {
+		if ( ! $this->has_enabled_woocommerce_feature( $woocommerce_settings ) ) {
 			return;
 		}
 
@@ -342,7 +353,7 @@ final class Plugin {
 		}
 
 		$woocommerce_settings = $settings['woocommerce'];
-		if ( true !== ( $woocommerce_settings['checkout_enabled'] ?? false ) && true !== ( $woocommerce_settings['billing_phone_compatibility'] ?? false ) ) {
+		if ( ! $this->has_enabled_woocommerce_feature( $woocommerce_settings ) ) {
 			return;
 		}
 
