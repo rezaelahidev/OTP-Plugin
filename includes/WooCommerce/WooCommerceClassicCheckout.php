@@ -7,9 +7,9 @@
 
 declare( strict_types=1 );
 
-namespace Melipayamak\\Otp\\WooCommerce;
+namespace Melipayamak\Otp\WooCommerce;
 
-use Melipayamak\\Otp\\Frontend\\AuthenticationFormRenderer;
+use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
 
 /**
  * Enforces the optional login-before-classic-checkout policy.
@@ -132,7 +132,7 @@ final class WooCommerceClassicCheckout {
 		}
 
 		$post = get_post();
-		return $post instanceof WP_Post && has_shortcode( (string) $post->post_content, 'woocommerce_checkout' );
+		return $post instanceof \\WP_Post && has_shortcode( (string) $post->post_content, 'woocommerce_checkout' );
 	}
 
 	/**
