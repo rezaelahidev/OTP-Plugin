@@ -324,11 +324,6 @@ final class Plugin {
 			return;
 		}
 
-		$woocommerce = WC();
-		if ( ! is_object( $woocommerce ) ) {
-			return;
-		}
-
 		$settings = get_option( 'melipayamak_otp_settings', array() );
 		if ( ! is_array( $settings ) || ! isset( $settings['woocommerce'] ) || ! is_array( $settings['woocommerce'] ) ) {
 			return;
