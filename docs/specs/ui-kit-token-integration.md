@@ -183,7 +183,7 @@ This section supplements the existing agent workflow for this milestone; it does
 
 Implemented on `feat/m20-2-shared-design-tokens`.
 
-- Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`. Its variables are scoped to the admin app and the plugin's explicitly classed logs modal portals, never to generic WordPress modal selectors.
+- Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`. Its variables are scoped to the admin app and the plugin's explicitly classed plugin modal portals, never to generic WordPress modal selectors.
 - Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app` plus explicitly classed logs modal portal roots.
 - Enqueued the snapshot only on the plugin admin page, behind the existing page-hook and `manage_options` checks, and made it a stylesheet dependency of the admin bundle.
 - Replaced duplicated shared color, spacing, radius, and button-shadow values in the admin token block with aliases to the generated `--mp-*` values. Existing `--otp-*` consumers remain intact.
@@ -230,3 +230,8 @@ No settings structure, card ordering, control order, interaction, persistence, p
 - [x] All mapped CSS values resolve to tokens generated from the pinned UI Kit source.
 - [x] Plugin-owned modal portals have explicit token scopes.
 - [ ] CSS/PHP lint and visual RTL/LTR browser comparisons have not yet been run in this session.
+
+
+### M20.2 modal-scope correction
+
+A source audit found the admin `Reset all` confirmation modal is also rendered through a WordPress portal. It now has an explicit `otp-app__reset-modal` root so the generated UI Kit tokens, legacy aliases, and bundled font variable resolve without relying on global `:root` declarations. Modal font styling is applied to the plugin-owned modal roots and headings rather than the generic WordPress modal overlay. All plugin-owned admin `Modal` instances are now covered: logs filters, log details, clear logs, and reset confirmation.
