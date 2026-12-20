@@ -78,7 +78,29 @@ final class WooCommerceBillingPhoneCompatibilityTest extends TestCase {
 		return array(
 			'different phone' => array( '+442071838750' ),
 			'formatted phone' => array( '0912 123 4567' ),
-			'whitespace phone' => array( '   ' ),
+		);
+	}
+
+	/**
+	 * @dataProvider empty_billing_phone_values
+	 */
+	public function test_empty_billing_phone_values_can_be_prefilled( $billing_phone ): void {
+		$adapter = $this->create_adapter_with_identity(
+			(object) array(
+				'user_id' => 42,
+				'phone_e164' => '+989121234567',
+				'verified_at' => '2026-12-01 10:00:00',
+			)
+		);
+
+		$this->assertSame( '+989121234567', $adapter->prefill_empty_billing_phone( $billing_phone, $this->create_customer( 42 ) ) );
+	}
+
+	public static function empty_billing_phone_values(): array {
+		return array(
+			'empty string' => array( '' ),
+			'null value' => array( null ),
+			'whitespace' => array( '   ' ),
 		);
 	}
 
