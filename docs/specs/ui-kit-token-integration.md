@@ -177,3 +177,34 @@ This section supplements the existing agent workflow for this milestone; it does
 - [x] Layout, behavior, authentication UI, and editor-preview boundaries recorded.
 - [x] Existing Codex/agent guidance reviewed; no duplicate generic instruction file required.
 - [ ] Runtime screenshot baseline captured in the current environment (not available in this audit; defer to browser verification).
+
+
+## 10. M20.2 implementation record
+
+Implemented on `feat/m20-2-shared-design-tokens`.
+
+- Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`.
+- Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app`.
+- Enqueued the snapshot only on the plugin admin page, behind the existing page-hook and `manage_options` checks, and made it a stylesheet dependency of the admin bundle.
+- Replaced duplicated shared color, spacing, radius, and button-shadow values in the admin token block with aliases to the generated `--mp-*` values. Existing `--otp-*` consumers remain intact.
+- Scoped the admin font-family custom property in `assets/css/fonts.css` to the plugin root. The existing locally bundled font-face definitions and locale-specific loading remain unchanged.
+- Kept the current 3px control radius, card shadow, dark WordPress navigation colors, orange hover state, and non-500 danger shades as plugin-specific values because replacing them would either change the current appearance or invent unsupported semantic tokens.
+- Added the generated stylesheet to the CSS lint target.
+
+Regeneration command (from the OTP-Plugin repository root, with the UI Kit checked out locally):
+
+```sh
+node scripts/generate-ui-kit-tokens.mjs ../melipayamak-ui-kit/styles/tokens.css d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4
+```
+
+The token snapshot is intentionally independent of font assets and `styles/components.css`. It must be refreshed when the pinned upstream token source changes. The plugin does not fetch the UI Kit at runtime.
+
+### M20.2 verification status
+
+- [x] Generated snapshot contains only UI Kit custom properties and has an app-root selector.
+- [x] Snapshot records the exact upstream source revision.
+- [x] Existing shared token aliases point to canonical `--mp-*` values.
+- [x] WordPress-specific values without equivalents remain explicitly local.
+- [x] Token stylesheet is only enqueued on the guarded OTP admin screen.
+- [x] CSS lint target includes the generated token stylesheet.
+- [ ] PHP/JS/CSS lint and WordPress runtime/browser checks have not yet been run in this session.
