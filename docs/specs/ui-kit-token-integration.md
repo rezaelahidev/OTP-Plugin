@@ -36,9 +36,9 @@ The following groups exist in `tokens/tokens.json` and are represented in `style
 | Accent colors | blue, red, orange, aqua, violet | Existing named accent colors; semantic meaning must be assessed before mapping |
 | Code colors | background, foreground, comment, string, number, keyword | Code samples only |
 | Font families | sans, mono | Shared typography |
-| Font weights | 300, 400, 500, 700 | Shared typography |
+| Font weights | 300, 400, 500, 700 | Present in `tokens.json`; `styles/tokens.css` does not export CSS custom properties for these values. Keep existing numeric `font-weight` declarations unchanged unless a generated JSON adapter is explicitly approved. |
 | Font sizes | xs, sm, body, md, lg, h3, h2, h1, display, apiTitle | Shared type scale |
-| Line heights | tight 1.5, heading 1.7, body 2 | Shared typography |
+| Line heights | tight 1.5, heading 1.7, body 2 | Present in `tokens.json`; `styles/tokens.css` does not export CSS custom properties for these values. Keep existing `line-height` declarations unchanged. |
 | Spacing | 0 and 1–12 (4, 8, 12, 15, 20, 25, 30, 40, 50, 60, 80, 120px) | Shared spacing scale |
 | Radius | input 3px, card 5px, pill 50px, circle 999px | Shared shape scale |
 | Shadows | button, card, cardHover, floating | Shared elevation |
@@ -184,10 +184,10 @@ This section supplements the existing agent workflow for this milestone; it does
 Implemented on `feat/m20-2-shared-design-tokens`.
 
 - Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`. Its variables are scoped to the admin app and the plugin's explicitly classed logs modal portals, never to generic WordPress modal selectors.
-- Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app`.
+- Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app` plus explicitly classed logs modal portal roots.
 - Enqueued the snapshot only on the plugin admin page, behind the existing page-hook and `manage_options` checks, and made it a stylesheet dependency of the admin bundle.
 - Replaced duplicated shared color, spacing, radius, and button-shadow values in the admin token block with aliases to the generated `--mp-*` values. Existing `--otp-*` consumers remain intact.
-- Scoped the admin font-family custom property in `assets/css/fonts.css` to the plugin root. The existing locally bundled font-face definitions and locale-specific loading remain unchanged.
+- Scoped the admin font-family custom property in `assets/css/fonts.css` to the plugin root and explicitly classed logs modal portal roots. The existing locally bundled font-face definitions and locale-specific loading remain unchanged.
 - Kept the current 3px control radius, card shadow, dark WordPress navigation colors, orange hover state, and non-500 danger shades as plugin-specific values because replacing them would either change the current appearance or invent unsupported semantic tokens.
 - Added the generated stylesheet to the CSS lint target.
 
@@ -201,7 +201,7 @@ The token snapshot is intentionally independent of font assets and `styles/compo
 
 ### M20.2 verification status
 
-- [x] Generated snapshot contains only UI Kit custom properties and has an app-root selector.
+- [x] Generated snapshot contains only UI Kit custom properties and uses plugin-owned admin/modal root selectors.
 - [x] Snapshot records the exact upstream source revision.
 - [x] Existing shared token aliases point to canonical `--mp-*` values.
 - [x] WordPress-specific values without equivalents remain explicitly local.
