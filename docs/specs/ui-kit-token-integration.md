@@ -184,10 +184,10 @@ This section supplements the existing agent workflow for this milestone; it does
 Implemented on `feat/m20-2-shared-design-tokens`.
 
 - Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`. Its variables are scoped to the admin app and the plugin's explicitly classed plugin modal portals, never to generic WordPress modal selectors.
-- Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app` plus explicitly classed logs modal portal roots.
+- Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app` plus explicitly classed logs and reset modal portal roots.
 - Enqueued the snapshot only on the plugin admin page, behind the existing page-hook and `manage_options` checks, and made it a stylesheet dependency of the admin bundle.
 - Replaced duplicated shared color, spacing, radius, and button-shadow values in the admin token block with aliases to the generated `--mp-*` values. Existing `--otp-*` consumers remain intact.
-- Scoped the admin font-family custom property in `assets/css/fonts.css` to the plugin root and explicitly classed logs modal portal roots. The existing locally bundled font-face definitions and locale-specific loading remain unchanged.
+- Scoped the admin font-family custom property in `assets/css/fonts.css` to the plugin root and explicitly classed logs and reset modal portal roots. The existing locally bundled font-face definitions and locale-specific loading remain unchanged.
 - Kept the current 3px control radius, card shadow, dark WordPress navigation colors, orange hover state, and non-500 danger shades as plugin-specific values because replacing them would either change the current appearance or invent unsupported semantic tokens.
 - Added the generated stylesheet to the CSS lint target.
 
