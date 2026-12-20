@@ -10,7 +10,7 @@
  * global selectors, and component styles are intentionally excluded.
  */
 
-#otp-plugin-admin-app {
+#otp-plugin-admin-app,\n.otp-app__logs-filter-modal,\n.otp-app__logs-modal {
 	--mp-brand-50: #f3fbf4;
 	--mp-brand-100: #ecf7e8;
 	--mp-brand-500: #6ac847;
