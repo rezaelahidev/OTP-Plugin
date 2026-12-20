@@ -1,20 +1,25 @@
-:root {
-	--otp-brand-50: #f3fbf4;
-	--otp-brand-100: #ecf7e8;
-	--otp-brand-500: #6ac847;
-	--otp-brand-600: #5ebe56;
-	--otp-orange: var(--mp-orange, #ffb931);
+/*
+ * Shared values alias the generated Melipayamak UI Kit tokens.
+ * Keep unmatched WordPress shell and semantic-state values local; the UI Kit
+ * does not define equivalent tokens for these roles.
+ */
+#otp-plugin-admin-app {
+	--otp-brand-50: var(--mp-brand-50);
+	--otp-brand-100: var(--mp-brand-100);
+	--otp-brand-500: var(--mp-brand-500);
+	--otp-brand-600: var(--mp-brand-600);
+	--otp-orange: var(--mp-orange);
 	--otp-orange-hover: #e5a323;
-	--otp-neutral-0: #fff;
-	--otp-neutral-50: #f7f9fc;
-	--otp-neutral-75: #f5f8fc;
-	--otp-neutral-200: #eaeff5;
-	--otp-neutral-300: #d1d4de;
-	--otp-neutral-400: #949494;
-	--otp-neutral-500: #85878d;
-	--otp-neutral-700: #5e6168;
-	--otp-neutral-900: #474b53;
-	--otp-code-bg: #3b4354;
+	--otp-neutral-0: var(--mp-neutral-0);
+	--otp-neutral-50: var(--mp-neutral-50);
+	--otp-neutral-75: var(--mp-neutral-75);
+	--otp-neutral-200: var(--mp-neutral-200);
+	--otp-neutral-300: var(--mp-neutral-300);
+	--otp-neutral-400: var(--mp-neutral-400);
+	--otp-neutral-500: var(--mp-neutral-500);
+	--otp-neutral-700: var(--mp-neutral-700);
+	--otp-neutral-900: var(--mp-neutral-900);
+	--otp-code-bg: var(--mp-code-bg);
 	--otp-sidebar-bg: #1e1e1e;
 	--otp-sidebar-border: #3c434a;
 	--otp-sidebar-text: #c3c4c7;
@@ -25,22 +30,24 @@
 	--otp-danger-200: #ffc9c9;
 	--otp-danger-300: #ffa8a8;
 	--otp-danger-400: #ff8787;
-	--otp-danger-500: #ff5e5e;
+	--otp-danger-500: var(--mp-red);
 	--otp-danger-600: #e25050;
 	--otp-danger-700: #c44141;
 	--otp-danger-800: #a73232;
 	--otp-danger-900: #8a2424;
-	--otp-space-1: 4px;
-	--otp-space-2: 8px;
-	--otp-space-3: 12px;
-	--otp-space-4: 15px;
-	--otp-space-5: 20px;
-	--otp-space-6: 25px;
-	--otp-space-7: 30px;
-	--otp-radius-card: 3px;
-	--otp-radius-pill: 50px;
+	--otp-space-1: var(--mp-space-1);
+	--otp-space-2: var(--mp-space-2);
+	--otp-space-3: var(--mp-space-3);
+	--otp-space-4: var(--mp-space-4);
+	--otp-space-5: var(--mp-space-5);
+	--otp-space-6: var(--mp-space-6);
+	--otp-space-7: var(--mp-space-7);
+	/* Preserve the current 3px control radius until M20.3 reviews surfaces individually. */
+	--otp-radius-card: var(--mp-radius-input);
+	--otp-radius-pill: var(--mp-radius-pill);
+	/* The existing admin card shadow has no equivalent in the UI Kit. */
 	--otp-shadow-card: 0 5px 18px rgba(22, 34, 51, 0.04);
-	--otp-shadow-button: 0 2px 5px rgba(255, 255, 255, 0.25), 0 5px 15px rgba(106, 200, 71, 0.35);
+	--otp-shadow-button: var(--mp-shadow-button);
 }
 
 #otp-plugin-admin-app {
