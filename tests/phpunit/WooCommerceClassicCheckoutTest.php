@@ -34,6 +34,20 @@ final class WooCommerceClassicCheckoutTest extends TestCase {
 		$this->assertSame( array(), $GLOBALS['otp_test_actions'] );
 	}
 
+	public function test_force_login_disabled_preserves_guest_checkout_behavior(): void {
+		$integration = new WooCommerceIntegration(
+			array(
+				'checkout_enabled' => true,
+				'force_login_before_checkout' => false,
+			)
+		);
+		$adapter = new WooCommerceClassicCheckout( $integration, new AuthenticationFormRenderer( 'https://example.test/plugin' ) );
+
+		$adapter->register();
+
+		$this->assertSame( array(), $GLOBALS['otp_test_actions'] );
+	}
+
 	public function test_guest_enforcement_registers_classic_checkout_hooks_only_when_both_flags_are_enabled(): void {
 		$integration = new WooCommerceIntegration(
 			array(
