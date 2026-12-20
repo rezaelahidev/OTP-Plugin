@@ -65,6 +65,8 @@ final class PhoneIdentityService {
 
 		if (
 			null === $identity
+			|| ! isset( $identity->verified_at )
+			|| null === $identity->verified_at
 			|| ! isset( $identity->phone_e164 )
 			|| ! is_string( $identity->phone_e164 )
 			|| 1 !== preg_match( '/^\\+[1-9][0-9]{1,14}$/D', $identity->phone_e164 )
