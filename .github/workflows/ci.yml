@@ -71,6 +71,10 @@ jobs:
           coverage: none
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Run isolated PHP unit tests
+        run: composer run phpunit:unit
+      - name: Run PHP coding standards
+        run: composer run phpcs
       - name: Install JavaScript dependencies
         run: npm ci
       - name: Install Chromium for WordPress E2E tests
