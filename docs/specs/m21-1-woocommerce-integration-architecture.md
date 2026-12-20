@@ -2,9 +2,9 @@
 
 ## Status and scope
 
-This document defines the implementation contract for the existing WooCommerce settings in OTP-Plugin. It is a research deliverable for [issue #125](https://github.com/rezaelahidev/OTP-Plugin/issues/125).
+This document defines the architecture and implementation contract for the existing WooCommerce settings in OTP-Plugin. The initial architecture research was completed in [issue #125](https://github.com/rezaelahidev/OTP-Plugin/issues/125); runtime implementation and regression coverage were delivered by M21.2–M21.6.
 
-This issue does not register WooCommerce hooks, change authentication behavior, synchronize customer data, or alter the admin UI. Runtime work belongs to the dependent M21 issues and must preserve the existing settings keys, defaults, and layout.
+The architecture keeps WooCommerce-specific behavior in optional adapters and preserves the existing settings keys, defaults, core authentication boundaries, and admin layout. This document records both the original design constraints and the implementation/compatibility status after M21.
 
 ## Repository findings
 
