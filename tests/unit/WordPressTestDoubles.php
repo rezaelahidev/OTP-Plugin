@@ -79,6 +79,13 @@ if ( ! function_exists( 'plugin_dir_url' ) ) {
 	}
 }
 
+if ( ! function_exists( 'add_filter' ) ) {
+	function add_filter( string $hook, $callback, int $priority = 10, int $accepted_args = 1 ): bool {
+		$GLOBALS['otp_test_filters'][] = array( $hook, $callback, $priority, $accepted_args );
+		return true;
+	}
+}
+
 if ( ! function_exists( 'add_action' ) ) {
 	function add_action( string $hook, $callback ): void {
 		$GLOBALS['otp_test_actions'][] = array( $hook, $callback );
@@ -305,6 +312,24 @@ if ( ! function_exists( 'is_wp_error' ) ) {
 if ( ! function_exists( '__' ) ) {
 	function __( string $text, string $domain = 'default' ): string {
 		return $text;
+	}
+}
+
+if ( ! function_exists( 'is_checkout' ) ) {
+	function is_checkout(): bool {
+		return ! empty( $GLOBALS['otp_test_is_checkout'] );
+	}
+}
+
+if ( ! function_exists( 'wc_get_page_permalink' ) ) {
+	function wc_get_page_permalink( string $page ): string {
+		return 'myaccount' === $page ? $GLOBALS['otp_test_account_url'] : '';
+	}
+}
+
+if ( ! function_exists( 'add_query_arg' ) ) {
+	function add_query_arg( string $key, string $value, string $url ): string {
+		return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . rawurlencode( $key ) . '=' . rawurlencode( $value );
 	}
 }
 
@@ -578,6 +603,7 @@ if ( ! function_exists( 'add_shortcode' ) ) {
 
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
+	$GLOBALS['otp_test_filters']      = array();
 	$GLOBALS['otp_test_fired_actions'] = array();
 	$GLOBALS['otp_test_transients'] = array();
 	$GLOBALS['otp_test_users'] = array();
@@ -606,6 +632,8 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_unique_id'] = 0;
 	$GLOBALS['otp_test_is_rtl'] = false;
 	$GLOBALS['otp_test_user_logged_in'] = false;
+	$GLOBALS['otp_test_is_checkout'] = false;
+	$GLOBALS['otp_test_account_url'] = 'https://example.test/my-account/';
 	$GLOBALS['otp_test_registered_blocks'] = array();
 	$GLOBALS['otp_test_shortcodes'] = array();
 	$GLOBALS['otp_test_scripts']      = array();
