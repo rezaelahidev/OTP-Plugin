@@ -1,0 +1,377 @@
+{
+  "sourceRepository": "https://github.com/rezaelahidev/melipayamak-ui-kit",
+  "canonicalRevision": "d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4",
+  "localRevision": "bbda235a106d66a0d45719e97b4ddee1450b9e12",
+  "sourceEntry": "/home/rezaelahidev/Desktop/Sites/otp/wp-content/themes/themes-melipayamak/melipayamak-ui-kit/index.html",
+  "sourceHashes": {
+    "index.html": "53fbd07c64690701bf5464e530579b35c6af33b519a8ea9e33fad076dc187818",
+    "AI-HANDOFF.md": "c70567b3df4590e84601f5cfd0139c12f2aea6ae51ad161b3e1f426de835c066",
+    "tokens/tokens.json": "958f10efb914da064d5265a71c4a4e9f43e10fc44e21723378203435ce0e744e",
+    "styles/tokens.css": "3802aed3193a458542d81e1f833db3e81d7bdeadeffffac2b9574c8fe9380f23",
+    "styles/components.css": "8511be10526b7b1604e362692dfde936628cc971a0b30dd59ec49b7dc8725dd1",
+    "scripts/demo.js": "a2d75530f0c8a7b606ae3d7d33a96be24552e2850cd96ae84737890c2c7da76e"
+  },
+  "capturedAt": "2026-12-20T07:30:03.901Z",
+  "browser": "159.0.8154.6",
+  "direction": "rtl",
+  "fonts": {
+    "status": "loaded",
+    "body": "IRANSans, Tahoma, Arial, sans-serif"
+  },
+  "pageErrors": [],
+  "captures": [
+    {
+      "file": "foundations-1440.png",
+      "selector": "#foundations",
+      "state": "default",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "b4ea46d892914d7f2d21ceb703e59326aef0d43b5d0728bea5d528f82c0f4fc5"
+    },
+    {
+      "file": "buttons-1440.png",
+      "selector": "#buttons",
+      "state": "default",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "cb8c267bbe611807881796cff5e42b8006ed29f16d26f3ca2f1244aedb7d068c"
+    },
+    {
+      "file": "forms-1440.png",
+      "selector": "#forms",
+      "state": "default",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "c853828b4f2d4abf9c373e2ab3b919fc83813e334f53bc82305ca6f6b57449c5"
+    },
+    {
+      "file": "cards-1440.png",
+      "selector": "#cards",
+      "state": "default",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "4613f71fd448055eaebcb7f3964b7226ca8aa6f37a3d809f922eb8c60b6d6c5f"
+    },
+    {
+      "file": "tables-1440.png",
+      "selector": "#tables",
+      "state": "default",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "e88aeed2ae2134066b9f599715642773eb0b13ba7ada132d4049d5d8cfa24be5"
+    },
+    {
+      "file": "navigation-1440.png",
+      "selector": "#navigation",
+      "state": "default",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "052c96840c2f5369f71db901592a562057d03cbcfad4e25eae75206853140074"
+    },
+    {
+      "file": "foundations-1280.png",
+      "selector": "#foundations",
+      "state": "default",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "sha256": "b8b44744a6e4be125e6e564879e9f7862e30a366bb1cb2cfdbdaa78943ecb4f0"
+    },
+    {
+      "file": "buttons-1280.png",
+      "selector": "#buttons",
+      "state": "default",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "sha256": "90fcf9d4bc5a3f0d34fde2f8cb787fd4ecb8baf960a43271af49726ead458916"
+    },
+    {
+      "file": "forms-1280.png",
+      "selector": "#forms",
+      "state": "default",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "sha256": "64318c1bf82a6fc47caeef0e5b54a9b464ef6c9651cc7e15134ce6562c9955fa"
+    },
+    {
+      "file": "cards-1280.png",
+      "selector": "#cards",
+      "state": "default",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "sha256": "1710061462103e8ba246c63151c5b2cf7cd46bc6c24cfc104551d44d4cfd4b99"
+    },
+    {
+      "file": "tables-1280.png",
+      "selector": "#tables",
+      "state": "default",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "sha256": "5a71920e8ff7c2642733d1596f09766bd40d4c8257e4281a59ccb1d99424b4f9"
+    },
+    {
+      "file": "navigation-1280.png",
+      "selector": "#navigation",
+      "state": "default",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "sha256": "dde70eb3df2475679129fb111aa207456a9eb37d9d1fca1220c113525264045f"
+    },
+    {
+      "file": "foundations-768.png",
+      "selector": "#foundations",
+      "state": "default",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "sha256": "3d6e8d47ef9b932fc99b8e2cdc7f096e2dab5f3b02323a742923e69dbf91e03b"
+    },
+    {
+      "file": "buttons-768.png",
+      "selector": "#buttons",
+      "state": "default",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "sha256": "fdf1e233fcbb48d36a4a45c36d594012dbed9f776358b150e65441305af67b26"
+    },
+    {
+      "file": "forms-768.png",
+      "selector": "#forms",
+      "state": "default",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "sha256": "adcdef4dc248e7d90c52b990f4bbaa3cc90e03e2c64910187b56a0a9c7f35bce"
+    },
+    {
+      "file": "cards-768.png",
+      "selector": "#cards",
+      "state": "default",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "sha256": "74cc21c37de7e6ab5f9c86e0b715804fd10e5958e525d6ee01a2ab390ffe1f63"
+    },
+    {
+      "file": "tables-768.png",
+      "selector": "#tables",
+      "state": "default",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "sha256": "e57d84c2610e773bd5ea4f08152ec3d1d6bf4a4756ec26094b584586f6565aae"
+    },
+    {
+      "file": "navigation-768.png",
+      "selector": "#navigation",
+      "state": "default",
+      "viewport": {
+        "width": 768,
+        "height": 1000
+      },
+      "sha256": "4be895ed4ebeed476eaedd1f434e70cd0dcc1c8df418b52ac0f3ab26e8f9478f"
+    },
+    {
+      "file": "foundations-390.png",
+      "selector": "#foundations",
+      "state": "default",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "sha256": "fe30aba86581a0dc788e4c7cb5bb71f47a2d7bb4d81298a3ea0a9ef7001e9f62"
+    },
+    {
+      "file": "buttons-390.png",
+      "selector": "#buttons",
+      "state": "default",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "sha256": "9ff1ab0efb021a3926864d0138ecc4ba0981f75b70e3b772b8f3a109acff1de0"
+    },
+    {
+      "file": "forms-390.png",
+      "selector": "#forms",
+      "state": "default",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "sha256": "1e2ff57aa67364c8d60b4f4455a165ed86ef80e3403405ee5a29c59c8c654ee1"
+    },
+    {
+      "file": "cards-390.png",
+      "selector": "#cards",
+      "state": "default",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "sha256": "51198e6319e7c1cc27e684e09c0098763cbb7342bd482448ccb4574d6dfd6afa"
+    },
+    {
+      "file": "tables-390.png",
+      "selector": "#tables",
+      "state": "default",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "sha256": "1df15a6c17a1c06677b1c5a7d566890ff14a7c617ae6532e92926ffba0486ef3"
+    },
+    {
+      "file": "navigation-390.png",
+      "selector": "#navigation",
+      "state": "default",
+      "viewport": {
+        "width": 390,
+        "height": 1000
+      },
+      "sha256": "427b5215b151c88dee6cc7084d024418201ffb22fb98c3dfdf6b0f83baa1a49d"
+    },
+    {
+      "file": "foundations-360.png",
+      "selector": "#foundations",
+      "state": "default",
+      "viewport": {
+        "width": 360,
+        "height": 1000
+      },
+      "sha256": "abedde2b5a60546901d31acb40b7406d0f2fcf7e26c047232f599dc52f96a133"
+    },
+    {
+      "file": "buttons-360.png",
+      "selector": "#buttons",
+      "state": "default",
+      "viewport": {
+        "width": 360,
+        "height": 1000
+      },
+      "sha256": "d1b7c0b3fca9887a1d71c55cfeb5be34a695e702ecd4b4a9fd032c8cc1a6ad89"
+    },
+    {
+      "file": "forms-360.png",
+      "selector": "#forms",
+      "state": "default",
+      "viewport": {
+        "width": 360,
+        "height": 1000
+      },
+      "sha256": "1577efc483206a66a6efdf22613dcfbc24ff1fbaa4eeb2450524bf5ee5b62969"
+    },
+    {
+      "file": "cards-360.png",
+      "selector": "#cards",
+      "state": "default",
+      "viewport": {
+        "width": 360,
+        "height": 1000
+      },
+      "sha256": "5583aa1d8dcc17652a29d7c53c4c21b5f7839dde5fe84a849d49dc4c77190b24"
+    },
+    {
+      "file": "tables-360.png",
+      "selector": "#tables",
+      "state": "default",
+      "viewport": {
+        "width": 360,
+        "height": 1000
+      },
+      "sha256": "e9c3893d164963768e22209db857ab30d6728486f281125afa5c760983ff2835"
+    },
+    {
+      "file": "navigation-360.png",
+      "selector": "#navigation",
+      "state": "default",
+      "viewport": {
+        "width": 360,
+        "height": 1000
+      },
+      "sha256": "5ea70a4df00ec4f3dc451dcc0bb934c325c78f39e9448fd984fe8b35e9cb7e37"
+    },
+    {
+      "file": "primary-hover-1440.png",
+      "selector": "#buttons",
+      "state": "hover",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "47fd7eafeebd173f2304c647a612cb1ddb7029c73f0d58b43ceac0368e0c0616",
+      "interactionTarget": "#buttons .mp-btn--primary:not(.mp-btn--sm)"
+    },
+    {
+      "file": "outline-hover-1440.png",
+      "selector": "#buttons",
+      "state": "hover",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "67a8b0d39f7e37ac521af4a65ebb0483c0b67da4a136fad77057b8b449fb05a3",
+      "interactionTarget": "#buttons .mp-btn--outline"
+    },
+    {
+      "file": "card-hover-1440.png",
+      "selector": "#cards",
+      "state": "hover",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "be26223ac553f35947c08015b92f7d97444916d5808834434ff3780c0b56a5ad",
+      "interactionTarget": "#cards .mp-card:first-child"
+    },
+    {
+      "file": "buttons-focus-1440.png",
+      "selector": "#buttons",
+      "state": "keyboard focus on primary",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "ab6177381a7415ba57312b952ebc36fb00780d31121f4f750e28ed4a9b82a270"
+    },
+    {
+      "file": "forms-focus-1440.png",
+      "selector": "#forms",
+      "state": "text input focus",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "sha256": "4ee2ab9c39b69371abd8d798194980e9682bb9c25a92edac7bd3c997156727cc"
+    }
+  ]
+}

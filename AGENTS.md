@@ -55,6 +55,10 @@ The UI kit is independently maintained at [`rezaelahidev/melipayamak-ui-kit`](ht
 - Preserve the kit's Persian/RTL conventions wherever applicable, while respecting the actual plugin surface and accessibility requirements.
 - Do not duplicate the kit's full token catalog or component styles in agent instructions. Reference the canonical files above.
 
+## UI design-system task entry point
+
+For milestone 10 / M20 token alignment, start with [`docs/design-system/README.md`](docs/design-system/README.md). It links the preparation requirements, canonical source reading order, UI-kit screenshot gallery and provenance manifest, coverage obligations, and verification boundaries. Screenshots are references from the UI Kit, not proof of OTP runtime alignment.
+
 ## Project-specific pointers
 
 - Runtime entry: `otp-plugin.php`; PHP implementation: `includes/`.
