@@ -21,20 +21,19 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	}
 
 	/**
-	 * Disabled settings must not schedule an integration bootstrap callback.
+	 * Disabled features must not schedule an integration bootstrap callback.
 	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
 	 */
 	public function test_disabled_features_do_not_register_a_bootstrap_hook(): void {
-		$settings = Settings::defaults();
-		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = Settings::defaults();
 
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 		$plugin->register();
 
 		$this->assertNull( $plugin->get_woocommerce_integration() );
-		$this->assertFalse( $this->has_woocommerce_bootstrap_callback() );
+		$this->assertNull( $this->woocommerce_init_callback() );
 	}
 
 	/**
@@ -51,9 +50,8 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 		$plugin->register();
 
-		$callback = $this->woocommerce_bootstrap_callback();
+		$callback = $this->woocommerce_init_callback();
 		$this->assertNotNull( $callback );
-
 		call_user_func( $callback );
 
 		$this->assertNull( $plugin->get_woocommerce_integration() );
@@ -74,16 +72,43 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 		$plugin->register();
-		$bootstrap_callback = $this->woocommerce_bootstrap_callback();
+		$callback = $this->woocommerce_init_callback();
 
-		$this->assertNotNull( $bootstrap_callback );
-		call_user_func( $bootstrap_callback );
+		$this->assertNotNull( $callback );
+		call_user_func( $callback );
 		$this->assertNull( $plugin->get_woocommerce_integration() );
-		$this->assertNull( $this->woocommerce_init_callback() );
 	}
 
 	/**
-	 * A present WooCommerce factory without an initialized runtime is inactive.
+	 * The WooCommerce factory is not called before WooCommerce's init lifecycle.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_woocommerce_factory_is_not_called_before_woocommerce_init(): void {
+		eval( 'namespace { class WooCommerce {} }' );
+		eval( 'namespace { function WC() { $GLOBALS["otp_test_wc_factory_calls"]++; return new \\stdClass(); } }' );
+		$GLOBALS['otp_test_wc_factory_calls'] = 0;
+
+		$settings = Settings::defaults();
+		$settings['woocommerce']['checkout_enabled'] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+		$plugin->register();
+
+		$this->assertSame( 0, $GLOBALS['otp_test_wc_factory_calls'] );
+
+		$callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $callback );
+		call_user_func( $callback );
+
+		$this->assertSame( 1, $GLOBALS['otp_test_wc_factory_calls'] );
+		$this->assertNotNull( $plugin->get_woocommerce_integration() );
+	}
+
+	/**
+	 * A WooCommerce factory that returns no runtime object is treated as inactive.
 	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
@@ -98,12 +123,12 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 		$plugin->register();
-		$bootstrap_callback = $this->woocommerce_bootstrap_callback();
 
-		$this->assertNotNull( $bootstrap_callback );
-		call_user_func( $bootstrap_callback );
+		$callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $callback );
+		call_user_func( $callback );
+
 		$this->assertNull( $plugin->get_woocommerce_integration() );
-		$this->assertNull( $this->woocommerce_init_callback() );
 	}
 
 	/**
@@ -125,15 +150,9 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 		$plugin->register();
 
-		$callback = $this->woocommerce_bootstrap_callback();
+		$callback = $this->woocommerce_init_callback();
 		$this->assertNotNull( $callback );
-
 		call_user_func( $callback );
-		$this->assertNull( $plugin->get_woocommerce_integration() );
-
-		$woocommerce_init_callback = $this->woocommerce_init_callback();
-		$this->assertNotNull( $woocommerce_init_callback );
-		call_user_func( $woocommerce_init_callback );
 
 		$integration = $plugin->get_woocommerce_integration();
 		$this->assertNotNull( $integration );
@@ -163,7 +182,7 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 		$plugin->register();
 
-		$this->assertFalse( $this->has_woocommerce_bootstrap_callback() );
+		$this->assertNull( $this->woocommerce_init_callback() );
 	}
 
 	/**
@@ -184,13 +203,9 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 		$plugin->register();
 
-		$bootstrap_callback = $this->woocommerce_bootstrap_callback();
-		$this->assertNotNull( $bootstrap_callback );
-		call_user_func( $bootstrap_callback );
-
-		$woocommerce_init_callback = $this->woocommerce_init_callback();
-		$this->assertNotNull( $woocommerce_init_callback );
-		call_user_func( $woocommerce_init_callback );
+		$callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $callback );
+		call_user_func( $callback );
 
 		$integration = $plugin->get_woocommerce_integration();
 		$this->assertNotNull( $integration );
@@ -206,15 +221,6 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	}
 
 	/**
-	 * Returns whether the plugin scheduled its WooCommerce bootstrap callback.
-	 *
-	 * @return bool Whether the callback exists.
-	 */
-	private function has_woocommerce_bootstrap_callback(): bool {
-		return null !== $this->woocommerce_bootstrap_callback();
-	}
-
-	/**
 	 * Finds the callback scheduled for WooCommerce's initialized lifecycle.
 	 *
 	 * @return callable|null Callback when registered.
@@ -226,26 +232,6 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 				&& is_array( $action[1] )
 				&& isset( $action[1][1] )
 				&& 'load_woocommerce_integration' === $action[1][1]
-			) {
-				return $action[1];
-			}
-		}
-
-		return null;
-	}
-
-	/**
-	 * Finds the plugin's WooCommerce bootstrap callback.
-	 *
-	 * @return callable|null Callback when registered.
-	 */
-	private function woocommerce_bootstrap_callback() {
-		foreach ( $GLOBALS['otp_test_actions'] as $action ) {
-			if (
-				'plugins_loaded' === $action[0]
-				&& is_array( $action[1] )
-				&& isset( $action[1][1] )
-				&& 'initialize_woocommerce_integration' === $action[1][1]
 			) {
 				return $action[1];
 			}
