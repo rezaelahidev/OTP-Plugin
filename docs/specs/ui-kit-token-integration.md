@@ -208,3 +208,25 @@ The token snapshot is intentionally independent of font assets and `styles/compo
 - [x] Token stylesheet is only enqueued on the guarded OTP admin screen.
 - [x] CSS lint target includes the generated token stylesheet.
 - [ ] PHP/JS/CSS lint and WordPress runtime/browser checks have not yet been run in this session.
+
+
+## 11. M20.3 implementation record
+
+Implemented on `feat/m20-3-admin-token-alignment`, stacked on M20.2.
+
+- Replaced exact UI Kit palette matches in existing admin declarations with canonical variables: neutral 0, neutral 50, neutral 200, neutral 900, and brand 500.
+- Mapped exact UI Kit font-size matches to the existing `--mp-fs-*` scale. Values without a direct equivalent (for example 11px, 15px, 19px, 23px, 25px, and 30px) remain unchanged.
+- Mapped exact spacing values in existing margin, padding, and gap declarations to `--mp-space-*` values without changing their computed dimensions.
+- Mapped exact 3px, 50px, and 999px radii to UI Kit input, pill, and circle tokens. Existing generic 3px control radius remains unchanged; card surfaces are not increased to 5px.
+- Mapped existing 150ms/200ms transition durations and `ease-in-out` values to the UI Kit motion variables where the complete source value matched.
+- Left 600 font weights, line heights, non-palette status colors, WordPress focus colors, custom shadows, and non-matching dimensions unchanged. The UI Kit JSON includes font-weight and line-height values, but its CSS token file does not currently export them as custom properties.
+- Added explicit `otp-app__logs-modal` classes to the log-details and clear-log modal roots. The generated tokens, legacy aliases, and local font-family variable are now also available to the plugin's explicitly classed modal portals. This fixes the inheritance boundary without exposing tokens through generic WordPress modal selectors.
+
+No settings structure, card ordering, control order, interaction, persistence, permission, or authentication-form UI was changed.
+
+### M20.3 verification status
+
+- [x] Only exact values with an existing CSS token equivalent were replaced.
+- [x] All mapped CSS values resolve to tokens generated from the pinned UI Kit source.
+- [x] Plugin-owned modal portals have explicit token scopes.
+- [ ] CSS/PHP lint and visual RTL/LTR browser comparisons have not yet been run in this session.
