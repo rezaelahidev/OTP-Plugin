@@ -59,7 +59,7 @@ const output = `/**
  * global selectors, and component styles are intentionally excluded.
  */
 
-#otp-plugin-admin-app {
+#otp-plugin-admin-app,\n.otp-app__logs-filter-modal,\n.otp-app__logs-modal {
 ${ tokenBlock }
 }
 `;
