@@ -325,6 +325,27 @@ final class Plugin {
 			return;
 		}
 
+		add_action( 'woocommerce_init', array( $this, 'load_woocommerce_integration' ) );
+	}
+
+	/**
+	 * Loads the integration context after WooCommerce has completed initialization.
+	 */
+	public function load_woocommerce_integration(): void {
+		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'WC' ) || ! is_object( WC() ) ) {
+			return;
+		}
+
+		$settings = get_option( 'melipayamak_otp_settings', array() );
+		if ( ! is_array( $settings ) || ! isset( $settings['woocommerce'] ) || ! is_array( $settings['woocommerce'] ) ) {
+			return;
+		}
+
+		$woocommerce_settings = $settings['woocommerce'];
+		if ( true !== ( $woocommerce_settings['checkout_enabled'] ?? false ) && true !== ( $woocommerce_settings['billing_phone_compatibility'] ?? false ) ) {
+			return;
+		}
+
 		$this->woocommerce_integration = new WooCommerceIntegration( $woocommerce_settings );
 	}
 
