@@ -2838,3 +2838,15 @@ msgstr ""
 #: includes/Frontend/ElementorAuthenticationWidget.php:274
 msgid "Use 0 to inherit the site-wide font size."
 msgstr ""
+
+#: includes/WooCommerce/WooCommerceClassicCheckout.php
+msgid "Please sign in before placing your order."
+msgstr ""
+
+#: includes/WooCommerce/WooCommerceCheckoutBlock.php
+msgid "Sign in is required before you can place your order."
+msgstr ""
+
+#: includes/WooCommerce/WooCommerceCheckoutBlock.php
+msgid "Sign in"
+msgstr ""
