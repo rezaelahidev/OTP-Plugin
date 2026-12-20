@@ -804,6 +804,7 @@ export function LogsPanel() {
 				<Modal
 					title={ __( 'Log record details', 'melipayamak-otp' ) }
 					onRequestClose={ () => setSelectedRecord( null ) }
+					className="otp-app__logs-modal"
 				>
 					<dl className="otp-app__logs-details">
 						<div className="otp-app__logs-detail">
@@ -920,6 +921,7 @@ export function LogsPanel() {
 					onRequestClose={ () =>
 						! clearing && setClearDialogOpen( false )
 					}
+					className="otp-app__logs-modal"
 				>
 					<p>
 						{ __(
