@@ -32,6 +32,7 @@
 
 #otp-plugin-admin-app,
 .otp-app__logs-filter-modal,
-.otp-app__logs-modal {
+.otp-app__logs-modal,
+.otp-app__reset-modal {
 	--otp-font-sans: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
 }
