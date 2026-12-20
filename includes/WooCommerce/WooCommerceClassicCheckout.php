@@ -155,7 +155,7 @@ final class WooCommerceClassicCheckout {
 		}
 
 		$post = get_post();
-		return $post instanceof \\WP_Post && has_shortcode( (string) $post->post_content, 'woocommerce_checkout' );
+		return $post instanceof \WP_Post && has_shortcode( (string) $post->post_content, 'woocommerce_checkout' );
 	}
 
 	/**
