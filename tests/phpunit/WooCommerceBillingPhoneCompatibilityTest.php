@@ -22,6 +22,8 @@ final class WooCommerceBillingPhoneCompatibilityTest extends TestCase {
 		melipayamak_otp_test_reset_state();
 		$GLOBALS['otp_test_user_logged_in'] = true;
 		$GLOBALS['otp_test_current_user_id'] = 42;
+		$GLOBALS['otp_test_is_checkout'] = true;
+		$_POST = array();
 	}
 
 	public function test_disabled_setting_does_not_register_billing_phone_filter(): void {
@@ -45,6 +47,8 @@ final class WooCommerceBillingPhoneCompatibilityTest extends TestCase {
 
 		$this->assertSame( 'woocommerce_customer_get_billing_phone', $GLOBALS['otp_test_filters'][0][0] );
 		$this->assertSame( 2, $GLOBALS['otp_test_filters'][0][3] );
+		$this->assertSame( 'rest_request_before_callbacks', $GLOBALS['otp_test_filters'][1][0] );
+		$this->assertSame( 3, $GLOBALS['otp_test_filters'][1][3] );
 	}
 
 	public function test_empty_billing_phone_is_prefilled_from_current_users_verified_identity(): void {
@@ -116,6 +120,37 @@ final class WooCommerceBillingPhoneCompatibilityTest extends TestCase {
 		$this->assertSame( '', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
 	}
 
+	public function test_classic_checkout_does_not_replace_an_explicitly_submitted_empty_phone(): void {
+		$_POST['billing_phone'] = '';
+		$adapter = $this->create_adapter_with_identity(
+			(object) array(
+				'user_id' => 42,
+				'phone_e164' => '+989121234567',
+				'verified_at' => '2026-12-01 10:00:00',
+			)
+		);
+
+		$this->assertSame( '', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
+	}
+
+	public function test_checkout_block_initial_get_can_prefill_but_update_requests_do_not(): void {
+		$GLOBALS['otp_test_is_checkout'] = false;
+		$adapter = $this->create_adapter_with_identity(
+			(object) array(
+				'user_id' => 42,
+				'phone_e164' => '+989121234567',
+				'verified_at' => '2026-12-01 10:00:00',
+			)
+		);
+		$get_request = $this->create_request( '/wc/store/v1/checkout', 'GET' );
+		$adapter->capture_store_api_checkout_read( null, null, $get_request );
+		$this->assertSame( '+989121234567', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
+
+		$put_request = $this->create_request( '/wc/store/v1/checkout', 'PUT' );
+		$adapter->capture_store_api_checkout_read( null, null, $put_request );
+		$this->assertSame( '', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
+	}
+
 	public function test_guest_customer_does_not_receive_a_verified_phone_prefill(): void {
 		$GLOBALS['otp_test_user_logged_in'] = false;
 		$adapter = $this->create_adapter_with_identity(
@@ -182,6 +217,26 @@ final class WooCommerceBillingPhoneCompatibilityTest extends TestCase {
 			new PhoneNumberNormalizer(),
 			new PhoneIdentityRepository( $database )
 		);
+	}
+
+	private function create_request( string $route, string $method ) {
+		return new class( $route, $method ) {
+			private $route;
+			private $method;
+
+			public function __construct( string $route, string $method ) {
+				$this->route = $route;
+				$this->method = $method;
+			}
+
+			public function get_route(): string {
+				return $this->route;
+			}
+
+			public function get_method(): string {
+				return $this->method;
+			}
+		};
 	}
 
 	private function create_customer( int $user_id ) {
