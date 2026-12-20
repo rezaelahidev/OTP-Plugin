@@ -96,6 +96,56 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	}
 
 	/**
+	 * The force-login option alone must not activate checkout integration.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_force_login_alone_does_not_schedule_the_bootstrap(): void {
+		$settings = Settings::defaults();
+		$settings['woocommerce']['force_login_before_checkout'] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+		$plugin->register();
+
+		$this->assertFalse( $this->has_woocommerce_bootstrap_callback() );
+	}
+
+	/**
+	 * Billing-phone compatibility can initialize without checkout integration.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_billing_phone_compatibility_bootstraps_independently(): void {
+		eval( 'namespace { class WooCommerce {} }' );
+		eval( 'namespace { function WC() { return new \\stdClass(); } }' );
+
+		$settings = Settings::defaults();
+		$settings['woocommerce']['billing_phone_compatibility'] = true;
+		$settings['woocommerce']['force_login_before_checkout'] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+		$plugin->register();
+
+		$bootstrap_callback = $this->woocommerce_bootstrap_callback();
+		$this->assertNotNull( $bootstrap_callback );
+		call_user_func( $bootstrap_callback );
+
+		$woocommerce_init_callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $woocommerce_init_callback );
+		call_user_func( $woocommerce_init_callback );
+
+		$integration = $plugin->get_woocommerce_integration();
+		$this->assertNotNull( $integration );
+		$this->assertFalse( $integration->is_checkout_enabled() );
+		$this->assertTrue( $integration->is_billing_phone_compatibility_enabled() );
+		$this->assertFalse( $integration->is_force_login_before_checkout_enabled() );
+	}
+
+	/**
 	 * Returns whether the plugin scheduled its WooCommerce bootstrap callback.
 	 *
 	 * @return bool Whether the callback exists.
