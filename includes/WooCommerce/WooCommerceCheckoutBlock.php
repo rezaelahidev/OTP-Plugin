@@ -37,8 +37,18 @@ final class WooCommerceCheckoutBlock {
 			return;
 		}
 
-		add_filter( 'rest_request_before_callbacks', array( $this, 'require_authenticated_store_api_checkout' ), 10, 3 );
-		add_filter( 'render_block', array( $this, 'render_checkout_login_notice' ), 10, 3 );
+		add_filter(
+			'rest_request_before_callbacks',
+			array( $this, 'require_authenticated_store_api_checkout' ),
+			10,
+			3
+		);
+		add_filter(
+			'render_block',
+			array( $this, 'render_checkout_login_notice' ),
+			10,
+			3
+		);
 	}
 
 	/**
@@ -69,7 +79,11 @@ final class WooCommerceCheckoutBlock {
 		$route  = $request->get_route();
 		$method = strtoupper( (string) $request->get_method() );
 
-		if ( ! is_string( $route ) || '/wc/store/v1/checkout' !== rtrim( $route, '/' ) || 'POST' !== $method ) {
+		if (
+			! is_string( $route )
+			|| '/wc/store/v1/checkout' !== rtrim( $route, '/' )
+			|| 'POST' !== $method
+		) {
 			return $response;
 		}
 
