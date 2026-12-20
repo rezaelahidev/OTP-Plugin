@@ -30,6 +30,8 @@
 	font-display: swap;
 }
 
-#otp-plugin-admin-app {
+#otp-plugin-admin-app,
+.otp-app__logs-filter-modal,
+.otp-app__logs-modal {
 	--otp-font-sans: "Melipayamak OTP IRANSans", tahoma, arial, sans-serif;
 }
