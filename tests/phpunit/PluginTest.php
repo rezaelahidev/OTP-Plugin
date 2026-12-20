@@ -49,9 +49,21 @@ final class PluginTest extends TestCase {
 				'rest_api_init',
 				'init',
 				'init',
+				'wp_enqueue_scripts',
+				'elementor/widgets/register',
 			),
 			$registered_hooks
 		);
+
+		$enqueue_action = array_values(
+			array_filter(
+				$GLOBALS['otp_test_actions'],
+				static function ( array $action ): bool {
+					return 'wp_enqueue_scripts' === $action[0];
+				}
+			)
+		)[0];
+		$this->assertSame( 'register_assets', $enqueue_action[1][1] );
 
 		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
 		$this->assertCount( 5, $GLOBALS['otp_test_activation_hooks'] );

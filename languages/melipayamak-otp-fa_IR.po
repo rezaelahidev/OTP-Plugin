@@ -7,8 +7,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T07:17:32+00:00\n"
-"PO-Revision-Date: 2026-12-08T12:20:00+00:00\n"
+"POT-Creation-Date: 2026-12-19T13:00:00+00:00\n"
+"PO-Revision-Date: 2026-12-19T13:00:00+00:00\n"
 "Language: fa_IR\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
@@ -2909,3 +2909,51 @@ msgstr "پیشرفت راه‌اندازی شامل فیلدی پشتیبانی�
 #: includes/Admin/SetupWizard.php
 msgid "Complete every setup step before finishing the wizard."
 msgstr "پیش از پایان راه‌اندازی، همه مراحل را تکمیل کنید."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:39
+msgid "MeliPayamak Login/Register"
+msgstr "ورود و ثبت‌نام ملی پیامک"
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:61
+msgid "Authentication form"
+msgstr "فرم احراز هویت"
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:91
+msgid "The site-wide setting remains authoritative and can disable registration globally."
+msgstr "تنظیم سراسری سایت همچنان مرجع اصلی است و می‌تواند ثبت‌نام را به‌طور کلی غیرفعال کند."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:110
+msgid "Instance logo"
+msgstr "لوگوی اختصاصی این نمونه"
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:115
+msgid "Choose an image for this widget only. Leave empty to inherit the site logo."
+msgstr "تصویری را فقط برای این ابزارک انتخاب کنید. برای استفاده از لوگوی سایت، این گزینه را خالی بگذارید."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:145
+msgid "Leave empty to inherit the configured site name or WordPress site title."
+msgstr "برای استفاده از نام تنظیم‌شده سایت یا عنوان سایت وردپرس، این گزینه را خالی بگذارید."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:195
+msgid "Leave empty to inherit the site-wide copyright text."
+msgstr "برای استفاده از متن کپی‌رایت سراسری سایت، این گزینه را خالی بگذارید."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:204
+msgid "Form appearance"
+msgstr "نمایش فرم"
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:235
+msgid "Use -1 to inherit the selected template radius."
+msgstr "برای استفاده از شعاع گوشه قالب انتخاب‌شده، مقدار ۱- را انتخاب کنید."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:248
+msgid "Use 0 to inherit the template width. Responsive overrides apply to this widget instance."
+msgstr "برای استفاده از عرض قالب مقدار ۰ را انتخاب کنید. مقادیر واکنش‌گرا فقط روی همین ابزارک اعمال می‌شوند."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:262
+msgid "Use 0 to inherit the site-wide spacing."
+msgstr "برای استفاده از فاصله‌گذاری سراسری سایت مقدار ۰ را انتخاب کنید."
+
+#: includes/Frontend/ElementorAuthenticationWidget.php:274
+msgid "Use 0 to inherit the site-wide font size."
+msgstr "برای استفاده از اندازه قلم سراسری سایت مقدار ۰ را انتخاب کنید."
