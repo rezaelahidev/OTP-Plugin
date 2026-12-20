@@ -72,6 +72,27 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		$this->assertSame( 401, $response->get_error_data()['status'] );
 	}
 
+	public function test_guest_store_api_rejection_does_not_mutate_cart_or_session(): void {
+		$GLOBALS['otp_test_woocommerce_cart'] = array(
+			'items' => array( array( 'product_id' => 23, 'quantity' => 1 ) ),
+			'total' => '49.00',
+		);
+		$GLOBALS['otp_test_woocommerce_session'] = array(
+			'customer_id' => 0,
+			'checkout_state' => 'contact',
+		);
+		$cart_before = $GLOBALS['otp_test_woocommerce_cart'];
+		$session_before = $GLOBALS['otp_test_woocommerce_session'];
+		$adapter = $this->create_enabled_adapter();
+		$request = $this->create_request( '/wc/store/v1/checkout', 'POST' );
+
+		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
+
+		$this->assertInstanceOf( \\WP_Error::class, $response );
+		$this->assertSame( $cart_before, $GLOBALS['otp_test_woocommerce_cart'] );
+		$this->assertSame( $session_before, $GLOBALS['otp_test_woocommerce_session'] );
+	}
+
 	public function test_existing_rest_short_circuit_response_is_preserved(): void {
 		$adapter = $this->create_enabled_adapter();
 		$request = $this->create_request( '/wc/store/v1/checkout', 'POST' );
