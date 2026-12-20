@@ -140,6 +140,13 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$this->assertTrue( $integration->is_checkout_enabled() );
 		$this->assertFalse( $integration->is_billing_phone_compatibility_enabled() );
 		$this->assertTrue( $integration->is_force_login_before_checkout_enabled() );
+
+		$actions = array_column( $GLOBALS['otp_test_actions'], 0 );
+		$filters = array_column( $GLOBALS['otp_test_filters'], 0 );
+		$this->assertContains( 'template_redirect', $actions );
+		$this->assertContains( 'woocommerce_after_checkout_validation', $actions );
+		$this->assertContains( 'rest_request_before_callbacks', $filters );
+		$this->assertContains( 'render_block', $filters );
 	}
 
 	/**
@@ -190,6 +197,12 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$this->assertFalse( $integration->is_checkout_enabled() );
 		$this->assertTrue( $integration->is_billing_phone_compatibility_enabled() );
 		$this->assertFalse( $integration->is_force_login_before_checkout_enabled() );
+
+		$actions = array_column( $GLOBALS['otp_test_actions'], 0 );
+		$filters = array_column( $GLOBALS['otp_test_filters'], 0 );
+		$this->assertNotContains( 'template_redirect', $actions );
+		$this->assertNotContains( 'woocommerce_after_checkout_validation', $actions );
+		$this->assertContains( 'woocommerce_customer_get_billing_phone', $filters );
 	}
 
 	/**
