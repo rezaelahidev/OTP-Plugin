@@ -5,7 +5,8 @@
  */
 #otp-plugin-admin-app,
 .otp-app__logs-filter-modal,
-.otp-app__logs-modal {
+.otp-app__logs-modal,
+.otp-app__reset-modal {
 	--otp-brand-50: var(--mp-brand-50);
 	--otp-brand-100: var(--mp-brand-100);
 	--otp-brand-500: var(--mp-brand-500);
@@ -1131,11 +1132,15 @@
 	font-family: var(--otp-font-sans);
 }
 
-.components-modal__screen-overlay {
+.otp-app__logs-filter-modal,
+.otp-app__logs-modal,
+.otp-app__reset-modal {
 	font-family: var(--otp-font-sans);
 }
 
-.components-modal__header .components-modal__header-heading {
+.otp-app__logs-filter-modal .components-modal__header-heading,
+.otp-app__logs-modal .components-modal__header-heading,
+.otp-app__reset-modal .components-modal__header-heading {
 	font-family: var(--otp-font-sans);
 }
 
