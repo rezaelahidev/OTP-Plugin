@@ -443,6 +443,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 				<Modal
 					title={ __( 'Reset all', 'melipayamak-otp' ) }
 					onRequestClose={ () => setResetIntent( null ) }
+					className="otp-app__reset-modal"
 					isDismissible
 				>
 					<div className="otp-app__reset-modal-content">
