@@ -10,10 +10,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [ sourceFile, sourceRevision, outputFile = 'assets/css/ui-kit-tokens.css' ] =
-	process.argv.slice( 2 );
+const [
+	sourceFile,
+	sourceRevision,
+	outputFile = 'assets/css/ui-kit-tokens.css',
+] = process.argv.slice( 2 );
 
-if ( ! sourceFile || ! sourceRevision || ! /^[a-f0-9]{40}$/i.test( sourceRevision ) ) {
+if (
+	! sourceFile ||
+	! sourceRevision ||
+	! /^[a-f0-9]{40}$/i.test( sourceRevision )
+) {
 	console.error(
 		'Usage: node scripts/generate-ui-kit-tokens.mjs <tokens.css> <40-character-source-commit-sha> [output.css]'
 	);
@@ -69,4 +76,6 @@ ${ tokenBlock }
 const destination = path.resolve( outputFile );
 fs.mkdirSync( path.dirname( destination ), { recursive: true } );
 fs.writeFileSync( destination, output );
-console.log( `Generated ${ declarations.length } UI Kit tokens in ${ destination }` );
+console.log(
+	`Generated ${ declarations.length } UI Kit tokens in ${ destination }`
+);
