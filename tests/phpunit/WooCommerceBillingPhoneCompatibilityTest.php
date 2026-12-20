@@ -149,6 +149,10 @@ final class WooCommerceBillingPhoneCompatibilityTest extends TestCase {
 		$put_request = $this->create_request( '/wc/store/v1/checkout', 'PUT' );
 		$adapter->capture_store_api_checkout_read( null, null, $put_request );
 		$this->assertSame( '', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
+
+		$post_request = $this->create_request( '/wc/store/v1/checkout', 'POST' );
+		$adapter->capture_store_api_checkout_read( null, null, $post_request );
+		$this->assertSame( '', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
 	}
 
 	public function test_guest_customer_does_not_receive_a_verified_phone_prefill(): void {
