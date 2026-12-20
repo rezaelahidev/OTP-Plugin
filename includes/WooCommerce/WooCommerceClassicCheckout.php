@@ -49,6 +49,8 @@ final class WooCommerceClassicCheckout {
 
 		add_action( 'template_redirect', array( $this, 'redirect_guest_from_classic_checkout' ), 5 );
 		add_action( 'woocommerce_before_customer_login_form', array( $this, 'render_checkout_authentication_form' ), 5 );
+		add_action( 'woocommerce_login_form_end', array( $this, 'render_checkout_login_redirect_field' ), 20 );
+		add_action( 'woocommerce_register_form_end', array( $this, 'render_checkout_login_redirect_field' ), 20 );
 		add_action( 'woocommerce_after_checkout_validation', array( $this, 'validate_classic_checkout_customer' ), 10, 2 );
 	}
 
@@ -100,6 +102,26 @@ final class WooCommerceClassicCheckout {
 		}
 
 		echo $this->renderer->render( $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer returns escaped, trusted form markup.
+	}
+
+	/**
+	 * Keeps WooCommerce's native login and registration forms on the checkout return path.
+	 *
+	 * @return void
+	 */
+	public function render_checkout_login_redirect_field(): void {
+		if (
+			! isset( $_GET[ self::LOGIN_QUERY_ARG ] )
+			|| ! is_string( $_GET[ self::LOGIN_QUERY_ARG ] )
+			|| '1' !== sanitize_text_field( wp_unslash( $_GET[ self::LOGIN_QUERY_ARG ] ) )
+		) {
+			return;
+		}
+
+		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';
+		if ( is_string( $checkout_url ) && '' !== $checkout_url ) {
+			echo '<input type="hidden" name="redirect" value="' . esc_url( $checkout_url ) . '" />';
+		}
 	}
 
 	/**
