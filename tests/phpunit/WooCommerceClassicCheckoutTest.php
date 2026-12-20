@@ -62,6 +62,8 @@ final class WooCommerceClassicCheckoutTest extends TestCase {
 		$hooks = array_column( $GLOBALS['otp_test_actions'], 0 );
 		$this->assertContains( 'template_redirect', $hooks );
 		$this->assertContains( 'woocommerce_before_customer_login_form', $hooks );
+		$this->assertContains( 'woocommerce_login_form_end', $hooks );
+		$this->assertContains( 'woocommerce_register_form_end', $hooks );
 		$this->assertContains( 'woocommerce_after_checkout_validation', $hooks );
 	}
 
