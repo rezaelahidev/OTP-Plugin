@@ -88,6 +88,41 @@ final class WooCommerceClassicCheckoutTest extends TestCase {
 		$this->assertArrayHasKey( 'melipayamak_otp_login_required', $errors->messages );
 	}
 
+	public function test_guest_validation_does_not_mutate_cart_or_customer_session(): void {
+		$GLOBALS['otp_test_woocommerce_cart'] = array(
+			'items' => array( array( 'product_id' => 17, 'quantity' => 2 ) ),
+			'total' => '125.00',
+		);
+		$GLOBALS['otp_test_woocommerce_session'] = array(
+			'customer_id' => 42,
+			'checkout_state' => 'address',
+		);
+		$cart_before = $GLOBALS['otp_test_woocommerce_cart'];
+		$session_before = $GLOBALS['otp_test_woocommerce_session'];
+		$adapter = new WooCommerceClassicCheckout(
+			new WooCommerceIntegration(
+				array(
+					'checkout_enabled' => true,
+					'force_login_before_checkout' => true,
+				)
+			),
+			new AuthenticationFormRenderer( 'https://example.test/plugin' )
+		);
+		$errors = new class() {
+			public $messages = array();
+
+			public function add( string $code, string $message ): void {
+				$this->messages[ $code ] = $message;
+			}
+		};
+
+		$adapter->validate_classic_checkout_customer( array(), $errors );
+
+		$this->assertSame( $cart_before, $GLOBALS['otp_test_woocommerce_cart'] );
+		$this->assertSame( $session_before, $GLOBALS['otp_test_woocommerce_session'] );
+		$this->assertArrayHasKey( 'melipayamak_otp_login_required', $errors->messages );
+	}
+
 	public function test_authenticated_customer_is_not_blocked_by_classic_checkout_validation(): void {
 		$GLOBALS['otp_test_user_logged_in'] = true;
 		$integration = new WooCommerceIntegration(
