@@ -103,7 +103,10 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$this->assertNotNull( $bootstrap_callback );
 		call_user_func( $bootstrap_callback );
 		$this->assertNull( $plugin->get_woocommerce_integration() );
-		$this->assertNotNull( $this->woocommerce_init_callback() );
+		$woocommerce_init_callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $woocommerce_init_callback );
+		call_user_func( $woocommerce_init_callback );
+		$this->assertNull( $plugin->get_woocommerce_integration() );
 	}
 
 	/**
