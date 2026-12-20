@@ -85,7 +85,12 @@ final class ElementorActiveIntegrationTest extends TestCase {
 			array(
 				'template' => 'snapp',
 				'registration_visibility' => 'hide',
-				'logo_visibility' => 'hide',
+				'logo_visibility' => 'show',
+				'logo_id' => array( 'id' => 91 ),
+				'logo_alignment' => 'right',
+				'site_name' => 'Widget Brand',
+				'site_name_position' => 'above',
+				'terms_page_id' => '55',
 				'copyright_visibility' => 'show',
 				'copyright_text' => 'Widget copyright',
 				'background_color' => '#f8fafc',
@@ -99,6 +104,8 @@ final class ElementorActiveIntegrationTest extends TestCase {
 				'font_size' => array( 'size' => 18 ),
 			)
 		);
+
+		$GLOBALS['otp_test_image_attachments'][91] = true;
 
 		ElementorPlugin::$instance = (object) array(
 			'editor' => new class() {
@@ -116,6 +123,11 @@ final class ElementorActiveIntegrationTest extends TestCase {
 		$this->assertStringContainsString( ' inert aria-hidden="true"', $html );
 		$this->assertStringContainsString( 'data-template-id="snapp"', $html );
 		$this->assertStringContainsString( 'mp-otp-auth--align-right', $html );
+		$this->assertStringContainsString( 'mp-otp-auth__brand--align-right', $html );
+		$this->assertStringContainsString( 'src="https://example.test/media/91.png"', $html );
+		$this->assertStringContainsString( '<span class="mp-otp-auth__site-name">Widget Brand</span>', $html );
+		$this->assertStringContainsString( 'data-site-name-position="above"', $html );
+		$this->assertStringContainsString( 'href="https://example.test/terms/?page_id=55" target="_blank" rel="noopener noreferrer"', $html );
 		$this->assertStringContainsString( '--mp-otp-bg:#f8fafc', $html );
 		$this->assertStringContainsString( '--mp-otp-text:#202833', $html );
 		$this->assertStringContainsString( '--mp-otp-accent:#1769aa', $html );
