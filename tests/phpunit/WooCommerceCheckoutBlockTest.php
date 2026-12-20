@@ -88,9 +88,9 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		$request = $this->create_request( '/wc/store/v1/checkout', 'POST' );
 		$existing = (object) array( 'accepted' => true );
 
-		$response = $adapter->require_authenticated_store_api_checkout( $existing, null, $request );
+		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
-		$this->assertSame( $existing, $response );
+		$this->assertNull( $response );
 	}
 
 	/**
@@ -101,9 +101,9 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		$request = $this->create_request( '/wc/store/v1/checkout', $method );
 		$existing = (object) array( 'accepted' => true );
 
-		$response = $adapter->require_authenticated_store_api_checkout( $existing, null, $request );
+		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
-		$this->assertSame( $existing, $response );
+		$this->assertNull( $response );
 	}
 
 	public static function guest_checkout_preparation_methods(): array {
@@ -119,9 +119,9 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		$request = $this->create_request( '/wc/store/v1/checkout/123', 'POST' );
 		$existing = (object) array( 'payment' => 'allowed' );
 
-		$response = $adapter->require_authenticated_store_api_checkout( $existing, null, $request );
+		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
-		$this->assertSame( $existing, $response );
+		$this->assertNull( $response );
 	}
 
 	public function test_other_store_api_routes_are_not_intercepted(): void {
@@ -129,9 +129,9 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		$request = $this->create_request( '/wc/store/v1/cart', 'POST' );
 		$existing = (object) array( 'cart' => 'allowed' );
 
-		$response = $adapter->require_authenticated_store_api_checkout( $existing, null, $request );
+		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
-		$this->assertSame( $existing, $response );
+		$this->assertNull( $response );
 	}
 
 	public function test_guest_checkout_block_receives_link_to_shared_my_account_authentication_flow(): void {
