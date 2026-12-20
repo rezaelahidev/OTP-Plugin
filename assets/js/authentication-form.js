@@ -447,6 +447,15 @@
 			this.bind();
 		}
 
+		redirectAfterAuthentication() {
+			const redirectUrl = this.root.dataset.authRedirectUrl;
+			if ( redirectUrl ) {
+				window.location.assign( redirectUrl );
+				return;
+			}
+			window.location.reload();
+		}
+
 		async request( endpoint, payload ) {
 			let response;
 			try {
@@ -616,7 +625,7 @@
 							)
 					  );
 			this.view.showMessage( successMessage );
-			window.location.reload();
+			this.redirectAfterAuthentication();
 		}
 
 		async autoRequestOtp() {
@@ -668,7 +677,7 @@
 					)
 				);
 				this.view.showMessage( loginSuccess );
-				window.location.reload();
+				this.redirectAfterAuthentication();
 				return;
 			}
 			if ( ! this.model.challengeId ) {
