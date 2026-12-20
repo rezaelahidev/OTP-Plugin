@@ -68,7 +68,8 @@ const output = `/**
 
 #otp-plugin-admin-app,
 .otp-app__logs-filter-modal,
-.otp-app__logs-modal {
+.otp-app__logs-modal,
+.otp-app__reset-modal {
 ${ tokenBlock }
 }
 `;
