@@ -184,10 +184,10 @@ This section supplements the existing agent workflow for this milestone; it does
 Implemented on `feat/m20-2-shared-design-tokens`.
 
 - Added `assets/css/ui-kit-tokens.css`, a generated snapshot of the canonical UI Kit `styles/tokens.css` declarations, pinned to upstream commit `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`. Its variables are scoped to the admin app and the plugin's explicitly classed plugin modal portals, never to generic WordPress modal selectors.
-- Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app` plus explicitly classed logs modal portal roots.
+- Added `scripts/generate-ui-kit-tokens.mjs` so the snapshot can be regenerated from a local UI Kit checkout without adding a runtime dependency or copying component styles. The generator extracts only `--mp-*` declarations from the source `:root` block and scopes them to `#otp-plugin-admin-app` plus explicitly classed logs and reset modal portal roots.
 - Enqueued the snapshot only on the plugin admin page, behind the existing page-hook and `manage_options` checks, and made it a stylesheet dependency of the admin bundle.
 - Replaced duplicated shared color, spacing, radius, and button-shadow values in the admin token block with aliases to the generated `--mp-*` values. Existing `--otp-*` consumers remain intact.
-- Scoped the admin font-family custom property in `assets/css/fonts.css` to the plugin root and explicitly classed logs modal portal roots. The existing locally bundled font-face definitions and locale-specific loading remain unchanged.
+- Scoped the admin font-family custom property in `assets/css/fonts.css` to the plugin root and explicitly classed logs and reset modal portal roots. The existing locally bundled font-face definitions and locale-specific loading remain unchanged.
 - Kept the current 3px control radius, card shadow, dark WordPress navigation colors, orange hover state, and non-500 danger shades as plugin-specific values because replacing them would either change the current appearance or invent unsupported semantic tokens.
 - Added the generated stylesheet to the CSS lint target.
 
@@ -235,3 +235,8 @@ No settings structure, card ordering, control order, interaction, persistence, p
 ### M20.2 modal-scope correction
 
 A source audit found the admin `Reset all` confirmation modal is also rendered through a WordPress portal. It now has an explicit `otp-app__reset-modal` root so the generated UI Kit tokens, legacy aliases, and bundled font variable resolve without relying on global `:root` declarations. Modal font styling is applied to the plugin-owned modal roots and headings rather than the generic WordPress modal overlay. All plugin-owned admin `Modal` instances are now covered: logs filters, log details, clear logs, and reset confirmation.
+
+
+### M20.3 exhaustive CSS token coverage audit
+
+A complete declaration scan of `assets/css/admin.css` found three exact spacing-token matches that the first alignment pass had missed: the mobile sidebar brand bottom margin (20px), breadcrumb separator inline margin (8px), and modal-action top margin (8px). All three now use `--mp-space-5` or `--mp-space-2` without changing their computed values. A follow-up scan found no remaining hardcoded declarations in this stylesheet for values with exact UI Kit equivalents across the available spacing scale, font-size scale, radius scale, motion tokens, or palette values. Values without exact equivalents remain intentionally unchanged and documented above.
