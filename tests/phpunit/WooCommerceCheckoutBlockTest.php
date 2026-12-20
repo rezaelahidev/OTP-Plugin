@@ -97,8 +97,6 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 	public function test_guest_checkout_preparation_requests_remain_available( string $method ): void {
 		$adapter  = $this->create_enabled_adapter();
 		$request = $this->create_request( '/wc/store/v1/checkout', $method );
-		$existing = (object) array( 'accepted' => true );
-
 		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
 		$this->assertNull( $response );
