@@ -7,12 +7,12 @@
 
 declare( strict_types=1 );
 
-namespace Melipayamak\\Otp\\Tests;
+namespace Melipayamak\Otp\Tests;
 
-use Melipayamak\\Otp\\Frontend\\AuthenticationFormRenderer;
-use Melipayamak\\Otp\\WooCommerce\\WooCommerceClassicCheckout;
-use Melipayamak\\Otp\\WooCommerce\\WooCommerceIntegration;
-use PHPUnit\\Framework\\TestCase;
+use Melipayamak\Otp\Frontend\AuthenticationFormRenderer;
+use Melipayamak\Otp\WooCommerce\WooCommerceClassicCheckout;
+use Melipayamak\Otp\WooCommerce\WooCommerceIntegration;
+use PHPUnit\Framework\TestCase;
 
 final class WooCommerceClassicCheckoutTest extends TestCase {
 
