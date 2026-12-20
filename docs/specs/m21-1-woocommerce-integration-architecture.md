@@ -2,9 +2,9 @@
 
 ## Status and scope
 
-This document defines the implementation contract for the existing WooCommerce settings in OTP-Plugin. It is a research deliverable for [issue #125](https://github.com/rezaelahidev/OTP-Plugin/issues/125).
+This document defines the architecture and implementation contract for the existing WooCommerce settings in OTP-Plugin. The initial architecture research was completed in [issue #125](https://github.com/rezaelahidev/OTP-Plugin/issues/125); runtime implementation and regression coverage were delivered by M21.2–M21.6.
 
-This issue does not register WooCommerce hooks, change authentication behavior, synchronize customer data, or alter the admin UI. Runtime work belongs to the dependent M21 issues and must preserve the existing settings keys, defaults, and layout.
+The architecture keeps WooCommerce-specific behavior in optional adapters and preserves the existing settings keys, defaults, core authentication boundaries, and admin layout. This document records both the original design constraints and the implementation/compatibility status after M21.
 
 ## Repository findings
 
@@ -26,14 +26,14 @@ No new setting is required by M21. Existing option names, types, defaults, and p
 - `AuthenticationService` owns OTP challenge lifecycle, identity policy, verification, registration, and WordPress session creation. It is not a WooCommerce service.
 - `PhoneIdentityService` centralizes phone normalization and identity operations. `PhoneIdentityRepository` persists the authoritative identity.
 - A phone identity is canonical E.164 and has an explicit verification state. The repository enforces unique ownership. Legacy metadata is not proof of phone ownership.
-- WooCommerce behavior is currently absent. The core authentication and identity services must remain usable when WooCommerce is not installed or active.
+- WooCommerce-specific behavior is implemented in optional adapters under `includes/WooCommerce/`. The core authentication and identity services remain usable when WooCommerce is not installed or active. Runtime bootstrap and feature registration are covered by M21.2/M21.6 tests.
 - Existing dynamic pattern variables can read supported WooCommerce billing profile fields, but that does not make `billing_phone` an authenticated identity source.
 
 ### Declared platform support
 
 The plugin header declares WordPress 7.1.5+ and PHP 8.3+. Composer also requires PHP 8.3. Existing CI covers PHP 8.3 and 8.4 with the current production WordPress release.
 
-The repository does **not** currently declare a supported WooCommerce version range, nor does it run a WooCommerce integration matrix. Therefore, the project must not claim general WooCommerce compatibility until M21 adds and passes explicit WooCommerce test coverage.
+The repository does **not** currently declare a supported WooCommerce version range and does not run a real WooCommerce integration matrix. M21 adds adapter-level unit coverage using test doubles, but that is not a real WooCommerce compatibility matrix. The project must not claim general WooCommerce compatibility until real WooCommerce releases are installed and the relevant checkout, Store API, cart/session, and payment lifecycle paths pass integration tests.
 
 The Checkout Block Additional Checkout Fields API documented by WooCommerce requires WooCommerce 8.9.0+. If a future implementation uses that API, 8.9.0 is its minimum API version; this is not, by itself, proof that every M21 feature supports all WooCommerce 8.9+ releases. The implementation issues must record the exact tested minimum and current stable version in CI and documentation.
 
@@ -114,7 +114,7 @@ The exact Store API hook/API chosen for the guest guard must be verified against
 
 ## Compatibility and test matrix
 
-The implementation must establish an explicit WooCommerce support range before release. At minimum, CI should cover:
+The implementation must establish an explicit WooCommerce support range before claiming compatibility. The current M21.6 CI adds PHPUnit and PHPCS to PHP 8.3/8.4 jobs, but does not install WooCommerce; the adapter tests use controlled test doubles. At minimum, a future real-runtime matrix must cover:
 
 | Dimension | Required coverage |
 |---|---|
