@@ -80,6 +80,7 @@ final class WooCommerceClassicCheckout {
 		if (
 			is_user_logged_in()
 			|| ! isset( $_GET[ self::LOGIN_QUERY_ARG ] )
+			|| ! is_string( $_GET[ self::LOGIN_QUERY_ARG ] )
 			|| '1' !== sanitize_text_field( wp_unslash( $_GET[ self::LOGIN_QUERY_ARG ] ) )
 		) {
 			return;
