@@ -66,8 +66,8 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	 * @preserveGlobalState disabled
 	 */
 	public function test_available_woocommerce_initializes_enabled_features(): void {
-		eval( 'class WooCommerce {}' );
-		eval( 'function WC() { return new \\stdClass(); }' );
+		eval( 'namespace { class WooCommerce {} }' );
+		eval( 'namespace { function WC() { return new \\stdClass(); } }' );
 
 		$settings = Settings::defaults();
 		$settings['woocommerce']['checkout_enabled'] = true;
@@ -82,6 +82,11 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$this->assertNotNull( $callback );
 
 		call_user_func( $callback );
+		$this->assertNull( $plugin->get_woocommerce_integration() );
+
+		$woocommerce_init_callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $woocommerce_init_callback );
+		call_user_func( $woocommerce_init_callback );
 
 		$integration = $plugin->get_woocommerce_integration();
 		$this->assertNotNull( $integration );
@@ -97,6 +102,26 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	 */
 	private function has_woocommerce_bootstrap_callback(): bool {
 		return null !== $this->woocommerce_bootstrap_callback();
+	}
+
+	/**
+	 * Finds the callback scheduled for WooCommerce's initialized lifecycle.
+	 *
+	 * @return callable|null Callback when registered.
+	 */
+	private function woocommerce_init_callback() {
+		foreach ( $GLOBALS['otp_test_actions'] as $action ) {
+			if (
+				'woocommerce_init' === $action[0]
+				&& is_array( $action[1] )
+				&& isset( $action[1][1] )
+				&& 'load_woocommerce_integration' === $action[1][1]
+			) {
+				return $action[1];
+			}
+		}
+
+		return null;
 	}
 
 	/**
