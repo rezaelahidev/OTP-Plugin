@@ -42,7 +42,7 @@ When woocommerce.billing_phone_compatibility is false, the adapter registers no 
 
 ## Automated coverage
 
-Unit coverage verifies feature gating, current-user/customer ownership checks, verified-only lookup, non-destructive behavior for populated billing fields, guest behavior, and post-registration verified prefill. M21.6 must exercise these paths against real supported WooCommerce versions for classic checkout, customer account forms, and Checkout Block / Store API.
+Unit coverage verifies feature gating, current-user/customer ownership checks, verified-only lookup, non-destructive behavior for populated billing fields, guest behavior, and post-registration verified prefill. M21.6 must exercise these paths against real supported WooCommerce versions for classic checkout and Checkout Block / Store API.
 
 ## Implementation boundary
 
