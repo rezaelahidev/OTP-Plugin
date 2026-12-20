@@ -2957,3 +2957,15 @@ msgstr "برای استفاده از فاصله‌گذاری سراسری سای
 #: includes/Frontend/ElementorAuthenticationWidget.php:274
 msgid "Use 0 to inherit the site-wide font size."
 msgstr "برای استفاده از اندازه قلم سراسری سایت مقدار ۰ را انتخاب کنید."
+
+#: includes/WooCommerce/WooCommerceClassicCheckout.php
+msgid "Please sign in before placing your order."
+msgstr "لطفاً پیش از ثبت سفارش وارد حساب کاربری خود شوید."
+
+#: includes/WooCommerce/WooCommerceCheckoutBlock.php
+msgid "Sign in is required before you can place your order."
+msgstr "برای ثبت سفارش، ابتدا باید وارد حساب کاربری خود شوید."
+
+#: includes/WooCommerce/WooCommerceCheckoutBlock.php
+msgid "Sign in"
+msgstr "ورود"
