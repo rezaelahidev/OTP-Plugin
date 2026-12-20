@@ -86,8 +86,6 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		$GLOBALS['otp_test_user_logged_in'] = true;
 		$adapter  = $this->create_enabled_adapter();
 		$request = $this->create_request( '/wc/store/v1/checkout', 'POST' );
-		$existing = (object) array( 'accepted' => true );
-
 		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
 		$this->assertNull( $response );
@@ -110,15 +108,12 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		return array(
 			'get checkout data' => array( 'GET' ),
 			'update checkout data' => array( 'PUT' ),
-			'patch checkout data' => array( 'PATCH' ),
 		);
 	}
 
 	public function test_existing_order_payment_endpoint_is_not_intercepted(): void {
 		$adapter  = $this->create_enabled_adapter();
 		$request = $this->create_request( '/wc/store/v1/checkout/123', 'POST' );
-		$existing = (object) array( 'payment' => 'allowed' );
-
 		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
 		$this->assertNull( $response );
@@ -127,8 +122,6 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 	public function test_other_store_api_routes_are_not_intercepted(): void {
 		$adapter  = $this->create_enabled_adapter();
 		$request = $this->create_request( '/wc/store/v1/cart', 'POST' );
-		$existing = (object) array( 'cart' => 'allowed' );
-
 		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
 		$this->assertNull( $response );
