@@ -23,6 +23,9 @@ final class WooCommerceBillingPhoneCompatibility {
 	/** @var PhoneIdentityService */
 	private $identity_service;
 
+	/** @var bool Whether the current request is a Store API checkout read. */
+	private $store_api_checkout_read = false;
+
 	/**
 	 * Creates the billing-phone compatibility adapter.
 	 *
@@ -48,6 +51,41 @@ final class WooCommerceBillingPhoneCompatibility {
 			10,
 			2
 		);
+		add_filter(
+			'rest_request_before_callbacks',
+			array( $this, 'capture_store_api_checkout_read' ),
+			10,
+			3
+		);
+	}
+
+	/**
+	 * Detects the Checkout Block's initial Store API read request.
+	 *
+	 * Updates and order-submission requests are deliberately excluded so an
+	 * explicitly submitted empty billing phone is not replaced during writes.
+	 *
+	 * @param mixed $response Existing REST response or error.
+	 * @param mixed $handler Matched REST route handler.
+	 * @param mixed $request Current REST request.
+	 * @return mixed Existing REST response.
+	 */
+	public function capture_store_api_checkout_read( $response, $handler, $request ) {
+		unset( $handler );
+		$this->store_api_checkout_read = false;
+
+		if (
+			is_object( $request )
+			&& is_callable( array( $request, 'get_route' ) )
+			&& is_callable( array( $request, 'get_method' ) )
+			&& is_string( $request->get_route() )
+			&& '/wc/store/v1/checkout' === rtrim( $request->get_route(), '/' )
+			&& 'GET' === strtoupper( (string) $request->get_method() )
+		) {
+			$this->store_api_checkout_read = true;
+		}
+
+		return $response;
 	}
 
 	/**
@@ -69,6 +107,15 @@ final class WooCommerceBillingPhoneCompatibility {
 
 		$user_id = (int) $customer->get_id();
 		if ( $user_id < 1 || $user_id !== (int) get_current_user_id() ) {
+			return $billing_phone;
+		}
+
+		$is_classic_checkout = function_exists( 'is_checkout' ) && is_checkout();
+		if ( ! $is_classic_checkout && ! $this->store_api_checkout_read ) {
+			return $billing_phone;
+		}
+
+		if ( $is_classic_checkout && isset( $_POST['billing_phone'] ) ) {
 			return $billing_phone;
 		}
 
