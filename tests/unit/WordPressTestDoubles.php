@@ -79,6 +79,13 @@ if ( ! function_exists( 'plugin_dir_url' ) ) {
 	}
 }
 
+if ( ! function_exists( 'add_filter' ) ) {
+	function add_filter( string $hook, $callback, int $priority = 10, int $accepted_args = 1 ): bool {
+		$GLOBALS['otp_test_filters'][] = array( $hook, $callback, $priority, $accepted_args );
+		return true;
+	}
+}
+
 if ( ! function_exists( 'add_action' ) ) {
 	function add_action( string $hook, $callback ): void {
 		$GLOBALS['otp_test_actions'][] = array( $hook, $callback );
@@ -578,6 +585,7 @@ if ( ! function_exists( 'add_shortcode' ) ) {
 
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
+	$GLOBALS['otp_test_filters']      = array();
 	$GLOBALS['otp_test_fired_actions'] = array();
 	$GLOBALS['otp_test_transients'] = array();
 	$GLOBALS['otp_test_users'] = array();
