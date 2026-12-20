@@ -3,7 +3,9 @@
  * Keep unmatched WordPress shell and semantic-state values local; the UI Kit
  * does not define equivalent tokens for these roles.
  */
-#otp-plugin-admin-app {
+#otp-plugin-admin-app,
+.otp-app__logs-filter-modal,
+.otp-app__logs-modal {
 	--otp-brand-50: var(--mp-brand-50);
 	--otp-brand-100: var(--mp-brand-100);
 	--otp-brand-500: var(--mp-brand-500);
