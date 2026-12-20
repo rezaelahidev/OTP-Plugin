@@ -12,7 +12,8 @@
 
 #otp-plugin-admin-app,
 .otp-app__logs-filter-modal,
-.otp-app__logs-modal {
+.otp-app__logs-modal,
+.otp-app__reset-modal {
 	--mp-brand-50: #f3fbf4;
 	--mp-brand-100: #ecf7e8;
 	--mp-brand-500: #6ac847;
