@@ -17,7 +17,7 @@ When the setting is enabled, OTP-Plugin filters WooCommerce's customer billing-p
 
 Only then is the verified E.164 number returned as the billing-field value. This is a read-time prefill; OTP-Plugin does not write WooCommerce metadata or order data itself.
 
-The getter is shared by classic WooCommerce checkout, customer billing forms, and Checkout Block customer reads. Each surface continues to use its native WooCommerce persistence lifecycle.
+The getter is used only while rendering classic checkout and while the Checkout Block reads initial checkout data through GET /wc/store/v1/checkout. Classic form submissions and Store API update/order-submission requests are excluded, so an explicitly submitted empty value is not replaced. Each surface continues to use its native WooCommerce persistence lifecycle.
 
 ## Existing, new, and conflicting customer data
 
@@ -34,6 +34,11 @@ No submitted billing phone can create, claim, verify, replace, or transfer an OT
 ## Disabled behavior
 
 When woocommerce.billing_phone_compatibility is false, the adapter registers no WooCommerce filter and does not read or write billing phone values.
+
+## WooCommerce extension points
+
+- WooCommerce's WC_Data getter applies the object-specific getter filter in view context: [WC_Data code reference](https://woocommerce.github.io/code-reference/files/woocommerce-includes-abstracts-abstract-wc-data.html).
+- Checkout Block initial data is returned by [GET /wc/store/v1/checkout](https://developer.woocommerce.com/docs/apis/store-api/resources-endpoints/checkout/).
 
 ## Automated coverage
 
