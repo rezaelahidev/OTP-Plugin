@@ -61,6 +61,8 @@ final class AuthenticationFormRenderer {
 		$this->enqueue_assets();
 		$direction       = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
 		$base_url        = rest_url( 'melipayamak-otp/v1' );
+		$redirect_url    = $this->resolve_redirect_url( $attributes );
+		$redirect_attribute = '' !== $redirect_url ? ' data-auth-redirect-url="' . esc_url( $redirect_url ) . '"' : '';
 		$layout_class    = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
 		$styles          = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
 		$presentation    = $this->resolve_presentation( $attributes, $styles );
@@ -105,7 +107,7 @@ final class AuthenticationFormRenderer {
 
 		ob_start();
 		?>
-		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>">
+		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>"<?php echo $redirect_attribute; ?>>
 			<?php if ( 'occasion' === $template_id ) : ?>
 				<div class="mp-otp-auth__occasion-art" aria-hidden="true">
 					<svg class="mp-otp-auth__yalda-scene" viewBox="0 0 640 220" preserveAspectRatio="xMidYMin slice" focusable="false">
@@ -194,6 +196,32 @@ final class AuthenticationFormRenderer {
 		</div>
 		<?php
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Resolves an optional same-site post-authentication destination.
+	 *
+	 * @param array $attributes Render attributes.
+	 * @return string
+	 */
+	private function resolve_redirect_url( array $attributes ): string {
+		if ( ! isset( $attributes['redirect_url'] ) || ! is_string( $attributes['redirect_url'] ) || '' === trim( $attributes['redirect_url'] ) ) {
+			return '';
+		}
+
+		if ( ! function_exists( 'wp_validate_redirect' ) || ! function_exists( 'home_url' ) || ! function_exists( 'wp_parse_url' ) ) {
+			return '';
+		}
+
+		$validated = wp_validate_redirect( $attributes['redirect_url'], '' );
+		if ( ! is_string( $validated ) || '' === $validated ) {
+			return '';
+		}
+
+		$home_host     = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
+
+		return is_string( $home_host ) && $home_host === $redirect_host ? $validated : '';
 	}
 
 	/**
