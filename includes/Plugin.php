@@ -38,6 +38,7 @@ use Melipayamak\Otp\Frontend\ElementorIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceClassicCheckout;
 use Melipayamak\Otp\WooCommerce\WooCommerceCheckoutBlock;
+use Melipayamak\Otp\WooCommerce\WooCommerceBillingPhoneCompatibility;
 
 /**
  * Boots plugin components and registers their WordPress hooks.
@@ -364,6 +365,8 @@ final class Plugin {
 		$classic_checkout->register();
 		$checkout_block = new WooCommerceCheckoutBlock( $this->woocommerce_integration );
 		$checkout_block->register();
+		$billing_phone = new WooCommerceBillingPhoneCompatibility( $this->woocommerce_integration, $this->phone_identity_service );
+		$billing_phone->register();
 	}
 
 	/**
