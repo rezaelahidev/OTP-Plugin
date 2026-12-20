@@ -191,6 +191,29 @@ final class WooCommerceBillingPhoneCompatibilityTest extends TestCase {
 		$this->assertSame( '', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
 	}
 
+	public function test_checkout_disabled_does_not_disable_independent_billing_compatibility(): void {
+		$adapter = new WooCommerceBillingPhoneCompatibility(
+			new WooCommerceIntegration(
+				array(
+					'checkout_enabled' => false,
+					'billing_phone_compatibility' => true,
+					'force_login_before_checkout' => true,
+				)
+			),
+			$this->create_identity_service(
+				(object) array(
+					'user_id' => 42,
+					'phone_e164' => '+989121234567',
+					'verified_at' => '2026-12-01 10:00:00',
+				)
+			)
+		);
+		$adapter->register();
+
+		$this->assertSame( 'woocommerce_customer_get_billing_phone', $GLOBALS['otp_test_filters'][0][0] );
+		$this->assertSame( '+989121234567', $adapter->prefill_empty_billing_phone( '', $this->create_customer( 42 ) ) );
+	}
+
 	public function test_guest_customer_does_not_receive_a_verified_phone_prefill(): void {
 		$GLOBALS['otp_test_user_logged_in'] = false;
 		$adapter = $this->create_adapter_with_identity(
