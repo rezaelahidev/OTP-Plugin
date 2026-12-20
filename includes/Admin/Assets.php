@@ -108,6 +108,17 @@ final class Assets {
 		);
 
 		$style_dependencies = array();
+		$token_style_file  = $this->plugin_directory . 'assets/css/ui-kit-tokens.css';
+
+		if ( file_exists( $token_style_file ) ) {
+			wp_enqueue_style(
+				'melipayamak-otp-ui-kit-tokens',
+				$this->plugin_url . 'assets/css/ui-kit-tokens.css',
+				array(),
+				filemtime( $token_style_file )
+			);
+			$style_dependencies[] = 'melipayamak-otp-ui-kit-tokens';
+		}
 
 		if (
 			0 === strpos( strtolower( get_locale() ), 'fa' )
