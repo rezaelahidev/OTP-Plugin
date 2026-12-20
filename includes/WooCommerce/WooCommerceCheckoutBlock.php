@@ -57,7 +57,7 @@ final class WooCommerceCheckoutBlock {
 		unset( $handler );
 
 		if (
-			! is_user_logged_in()
+			is_user_logged_in()
 			|| ( null !== $response && is_wp_error( $response ) )
 			|| ! is_object( $request )
 			|| ! is_callable( array( $request, 'get_route' ) )
@@ -69,7 +69,7 @@ final class WooCommerceCheckoutBlock {
 		$route  = $request->get_route();
 		$method = strtoupper( (string) $request->get_method() );
 
-		if ( ! is_string( $route ) || '/wc/store/v1/checkout' !== untrailingslashit( $route ) || 'POST' !== $method ) {
+		if ( ! is_string( $route ) || '/wc/store/v1/checkout' !== rtrim( $route, '/' ) || 'POST' !== $method ) {
 			return $response;
 		}
 
