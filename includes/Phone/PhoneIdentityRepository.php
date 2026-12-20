@@ -79,6 +79,26 @@ final class PhoneIdentityRepository {
 	}
 
 	/**
+	 * Finds a verified identity assigned to a WordPress user.
+	 *
+	 * @param int $user_id WordPress user ID.
+	 * @return object|null Verified identity when one exists.
+	 */
+	public function find_verified_by_user( int $user_id ) {
+		if ( $user_id < 1 ) {
+			return null;
+		}
+
+		$query = $this->database->prepare(
+			'SELECT * FROM ' . $this->get_table_name() . ' WHERE user_id = %d ' .
+			'AND verified_at IS NOT NULL LIMIT 1',
+			$user_id
+		);
+
+		return $this->database->get_row( $query );
+	}
+
+	/**
 	 * Finds an identity by its canonical phone number.
 	 *
 	 * @param string $phone_e164 Canonical E.164 phone number.
