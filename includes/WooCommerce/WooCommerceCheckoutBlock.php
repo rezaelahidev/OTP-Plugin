@@ -58,7 +58,7 @@ final class WooCommerceCheckoutBlock {
 
 		if (
 			is_user_logged_in()
-			|| ( null !== $response && is_wp_error( $response ) )
+			|| null !== $response
 			|| ! is_object( $request )
 			|| ! is_callable( array( $request, 'get_route' ) )
 			|| ! is_callable( array( $request, 'get_method' ) )
