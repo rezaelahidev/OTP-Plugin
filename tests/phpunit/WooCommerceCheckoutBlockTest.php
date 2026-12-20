@@ -72,6 +72,16 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 		$this->assertSame( 401, $response->get_error_data()['status'] );
 	}
 
+	public function test_existing_rest_short_circuit_response_is_preserved(): void {
+		$adapter = $this->create_enabled_adapter();
+		$request = $this->create_request( '/wc/store/v1/checkout', 'POST' );
+		$existing = (object) array( 'short_circuit' => true );
+
+		$response = $adapter->require_authenticated_store_api_checkout( $existing, null, $request );
+
+		$this->assertSame( $existing, $response );
+	}
+
 	public function test_authenticated_store_api_checkout_post_is_allowed(): void {
 		$GLOBALS['otp_test_user_logged_in'] = true;
 		$adapter  = $this->create_enabled_adapter();
