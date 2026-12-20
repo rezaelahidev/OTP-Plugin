@@ -1,0 +1,83 @@
+<?php
+/**
+ * WooCommerce billing-phone compatibility adapter.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare( strict_types=1 );
+
+namespace Melipayamak\Otp\WooCommerce;
+
+use Melipayamak\Otp\Phone\PhoneIdentityService;
+
+/**
+ * Prefills an empty WooCommerce billing phone from the current user's verified
+ * OTP identity without treating billing data as identity or overwriting choices.
+ */
+final class WooCommerceBillingPhoneCompatibility {
+
+	/** @var WooCommerceIntegration */
+	private $integration;
+
+	/** @var PhoneIdentityService */
+	private $identity_service;
+
+	/**
+	 * Creates the billing-phone compatibility adapter.
+	 *
+	 * @param WooCommerceIntegration $integration Feature configuration.
+	 * @param PhoneIdentityService   $identity_service Authoritative phone identity service.
+	 */
+	public function __construct( WooCommerceIntegration $integration, PhoneIdentityService $identity_service ) {
+		$this->integration      = $integration;
+		$this->identity_service = $identity_service;
+	}
+
+	/**
+	 * Registers the WooCommerce customer getter filter only when enabled.
+	 */
+	public function register(): void {
+		if ( ! $this->integration->is_billing_phone_compatibility_enabled() ) {
+			return;
+		}
+
+		add_filter(
+			'woocommerce_customer_get_billing_phone',
+			array( $this, 'prefill_empty_billing_phone' ),
+			10,
+			2
+		);
+	}
+
+	/**
+	 * Supplies a verified phone only when the current customer's billing field is empty.
+	 *
+	 * @param mixed $billing_phone Existing WooCommerce billing phone.
+	 * @param mixed $customer WooCommerce customer object.
+	 * @return mixed Existing value or a verified canonical phone number.
+	 */
+	public function prefill_empty_billing_phone( $billing_phone, $customer ) {
+		if (
+			! is_user_logged_in()
+			|| ! function_exists( 'get_current_user_id' )
+			|| ! is_object( $customer )
+			|| ! is_callable( array( $customer, 'get_id' ) )
+		) {
+			return $billing_phone;
+		}
+
+		$user_id = (int) $customer->get_id();
+		if ( $user_id < 1 || $user_id !== (int) get_current_user_id() ) {
+			return $billing_phone;
+		}
+
+		if ( ! ( null === $billing_phone || ( is_string( $billing_phone ) && '' === trim( $billing_phone ) ) ) ) {
+			return $billing_phone;
+		}
+
+		$verified_phone = $this->identity_service->find_verified_phone_for_user( $user_id );
+
+		return null !== $verified_phone ? $verified_phone : $billing_phone;
+	}
+}
