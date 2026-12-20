@@ -60,6 +60,53 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	}
 
 	/**
+	 * An installed plugin without its runtime factory is treated as inactive.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_installed_but_inactive_woocommerce_does_not_initialize(): void {
+		eval( 'namespace { class WooCommerce {} }' );
+
+		$settings = Settings::defaults();
+		$settings['woocommerce']['checkout_enabled'] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+		$plugin->register();
+		$bootstrap_callback = $this->woocommerce_bootstrap_callback();
+
+		$this->assertNotNull( $bootstrap_callback );
+		call_user_func( $bootstrap_callback );
+		$this->assertNull( $plugin->get_woocommerce_integration() );
+		$this->assertNull( $this->woocommerce_init_callback() );
+	}
+
+	/**
+	 * A present WooCommerce factory without an initialized runtime is inactive.
+	 *
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_woocommerce_factory_must_return_an_initialized_object(): void {
+		eval( 'namespace { class WooCommerce {} }' );
+		eval( 'namespace { function WC() { return null; } }' );
+
+		$settings = Settings::defaults();
+		$settings['woocommerce']['billing_phone_compatibility'] = true;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$plugin = Plugin::get_instance( dirname( __DIR__, 2 ) . '/otp-plugin.php' );
+		$plugin->register();
+		$bootstrap_callback = $this->woocommerce_bootstrap_callback();
+
+		$this->assertNotNull( $bootstrap_callback );
+		call_user_func( $bootstrap_callback );
+		$this->assertNull( $plugin->get_woocommerce_integration() );
+		$this->assertNull( $this->woocommerce_init_callback() );
+	}
+
+	/**
 	 * Available WooCommerce initializes only the enabled feature context.
 	 *
 	 * @runInSeparateProcess
