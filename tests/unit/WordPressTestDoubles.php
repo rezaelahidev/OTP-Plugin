@@ -315,6 +315,24 @@ if ( ! function_exists( '__' ) ) {
 	}
 }
 
+if ( ! function_exists( 'is_checkout' ) ) {
+	function is_checkout(): bool {
+		return ! empty( $GLOBALS['otp_test_is_checkout'] );
+	}
+}
+
+if ( ! function_exists( 'wc_get_page_permalink' ) ) {
+	function wc_get_page_permalink( string $page ): string {
+		return 'myaccount' === $page ? $GLOBALS['otp_test_account_url'] : '';
+	}
+}
+
+if ( ! function_exists( 'add_query_arg' ) ) {
+	function add_query_arg( string $key, string $value, string $url ): string {
+		return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . rawurlencode( $key ) . '=' . rawurlencode( $value );
+	}
+}
+
 if ( ! function_exists( 'is_user_logged_in' ) ) {
 	function is_user_logged_in(): bool {
 		return ! empty( $GLOBALS['otp_test_user_logged_in'] );
@@ -614,6 +632,8 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_unique_id'] = 0;
 	$GLOBALS['otp_test_is_rtl'] = false;
 	$GLOBALS['otp_test_user_logged_in'] = false;
+	$GLOBALS['otp_test_is_checkout'] = false;
+	$GLOBALS['otp_test_account_url'] = 'https://example.test/my-account/';
 	$GLOBALS['otp_test_registered_blocks'] = array();
 	$GLOBALS['otp_test_shortcodes'] = array();
 	$GLOBALS['otp_test_scripts']      = array();
