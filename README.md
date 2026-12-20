@@ -80,6 +80,34 @@ Settings schema version 3 migrates recognized older installations in place. Vers
 
 See the [M16.8 final sender review](docs/audits/m16-8-final-sender-review.md), [M16.8 implementation lessons](docs/lessons/m16-8-final-sender-review.md), [authentication embeds](docs/specs/authentication-embeds.md), [admin settings](docs/specs/admin-settings-panel.md), [provider runtime](docs/specs/melipayamak-provider-runtime.md), [authentication backend](docs/specs/authentication-backend.md), and [phone identity](docs/specs/phone-identity-contract.md) for detailed contracts.
 
+## WooCommerce integration
+
+WooCommerce is an optional dependency. The core authentication plugin continues to work when WooCommerce is not installed or active. The integration currently provides separate checkout authentication and billing-phone compatibility features; all three options are disabled by default.
+
+| Setting | Default | Behavior |
+|---|---:|---|
+| `woocommerce.checkout_enabled` | `false` | Enables the checkout integration adapters. When disabled, OTP-Plugin does not change checkout access or submission behavior. |
+| `woocommerce.force_login_before_checkout` | `false` | Requires a signed-in WordPress customer before placing an order. This option is effective only when `checkout_enabled` is also enabled. |
+| `woocommerce.billing_phone_compatibility` | `false` | On supported checkout reads, fills an empty WooCommerce billing phone from the current customer's already verified OTP phone identity. This option is independent of checkout enforcement. |
+
+### Checkout behavior
+
+- **Classic shortcode checkout:** When both checkout options are enabled, guests are directed to the WooCommerce My Account page and can authenticate through the existing OTP form or WooCommerce's native login/registration flow. A server-side validation guard also rejects guest checkout submissions. Order-payment and order-received endpoints are excluded from the page redirect.
+- **Checkout Block / Store API:** The block displays a My Account sign-in notice. A guest's Store API `POST /wc/store/v1/checkout` order submission is rejected with a structured unauthorized response. Checkout preparation reads/updates and existing-order payment routes are not blocked by this guard.
+- These are separate WooCommerce execution paths. The classic checkout redirect does not secure Store API requests by itself.
+
+### Billing phone safety
+
+The billing-phone option only prefills an empty field for the currently authenticated WordPress customer when that same user owns a verified canonical OTP phone identity. Existing billing values are preserved exactly. Explicit classic checkout submissions and Store API update/order-submission requests are not overwritten. A billing phone is contact data, not proof of phone ownership: it never creates, verifies, claims, transfers, or links an OTP identity.
+
+### Compatibility status and testing limits
+
+The plugin declares WordPress 7.1.5 or later and PHP 8.3 or later. CI's PHP matrix covers PHP 8.3 and 8.4. This does **not** establish a WooCommerce support range: the repository does not yet install real WooCommerce releases in CI, and the M21 WooCommerce adapter tests use controlled WordPress/WooCommerce test doubles. No minimum or maximum WooCommerce version is currently certified. Real WooCommerce checkout, cart/session, Store API, and payment lifecycle testing is required before publishing a WooCommerce version-support claim.
+
+WooCommerce-specific adapters register only when the WooCommerce runtime is detected and their corresponding feature is enabled. No WooCommerce-specific admin redesign or dedicated frontend JavaScript/CSS bundle is introduced by this integration. The Checkout Block notice uses WooCommerce's existing notice class; the classic path reuses the plugin's existing authentication renderer.
+
+See [M21.1 architecture](docs/specs/m21-1-woocommerce-integration-architecture.md), [M21.4 Checkout Block / Store API behavior](docs/specs/m21-4-woocommerce-checkout-block-store-api.md), [M21.5 billing-phone compatibility](docs/specs/m21-5-woocommerce-billing-phone-compatibility.md), [M21.6 regression matrix](docs/specs/m21-6-woocommerce-regression-test-matrix.md), and the [M21.7 final review](docs/audits/m21-7-woocommerce-final-review.md) for implementation contracts and test boundaries.
+
 ## Requirements and setup
 
 - Node.js 22.13 or later and npm.
