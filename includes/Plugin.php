@@ -37,6 +37,7 @@ use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
 use Melipayamak\Otp\Frontend\ElementorIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceClassicCheckout;
+use Melipayamak\Otp\WooCommerce\WooCommerceCheckoutBlock;
 
 /**
  * Boots plugin components and registers their WordPress hooks.
@@ -361,6 +362,8 @@ final class Plugin {
 		$this->woocommerce_integration = new WooCommerceIntegration( $woocommerce_settings );
 		$classic_checkout = new WooCommerceClassicCheckout( $this->woocommerce_integration, $this->authentication_form_renderer );
 		$classic_checkout->register();
+		$checkout_block = new WooCommerceCheckoutBlock( $this->woocommerce_integration );
+		$checkout_block->register();
 	}
 
 	/**
