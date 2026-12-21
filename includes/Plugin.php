@@ -299,7 +299,13 @@ final class Plugin {
 			return;
 		}
 
-		add_action( 'plugins_loaded', array( $this, 'initialize_woocommerce_integration' ) );
+		/*
+		 * WooCommerce fires this action from its init lifecycle after its
+		 * translation domain is available. Do not call WC() from plugins_loaded:
+		 * constructing the runtime there can trigger just-in-time translations
+		 * before WordPress init.
+		 */
+		add_action( 'woocommerce_init', array( $this, 'load_woocommerce_integration' ) );
 	}
 
 	/**
@@ -313,35 +319,16 @@ final class Plugin {
 			|| true === ( $settings['billing_phone_compatibility'] ?? false );
 	}
 
-	/**
-	 * Initializes WooCommerce integration after all plugins have loaded.
-	 *
-	 * WooCommerce is optional. Do not autoload or instantiate its adapter until
-	 * both its public class and factory function are available.
-	 */
-	public function initialize_woocommerce_integration(): void {
-		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'WC' ) ) {
-			return;
-		}
-
-		$settings = get_option( 'melipayamak_otp_settings', array() );
-		if ( ! is_array( $settings ) || ! isset( $settings['woocommerce'] ) || ! is_array( $settings['woocommerce'] ) ) {
-			return;
-		}
-
-		$woocommerce_settings = $settings['woocommerce'];
-		if ( ! $this->has_enabled_woocommerce_feature( $woocommerce_settings ) ) {
-			return;
-		}
-
-		add_action( 'woocommerce_init', array( $this, 'load_woocommerce_integration' ) );
-	}
 
 	/**
 	 * Loads the integration context after WooCommerce has completed initialization.
 	 */
 	public function load_woocommerce_integration(): void {
-		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'WC' ) || ! is_object( WC() ) ) {
+		/*
+		 * This callback is dispatched by WooCommerce during its init lifecycle.
+		 * Keep runtime checks here, never in plugins_loaded.
+		 */
+		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'WC' ) ) {
 			return;
 		}
 
