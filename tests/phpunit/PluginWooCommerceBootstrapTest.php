@@ -129,6 +129,10 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		call_user_func( $callback );
 
 		$this->assertNull( $plugin->get_woocommerce_integration() );
+    $woocommerce_init_callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $woocommerce_init_callback );
+		call_user_func( $woocommerce_init_callback );
+		$this->assertNull( $plugin->get_woocommerce_integration() );
 	}
 
 	/**
@@ -139,7 +143,7 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	 */
 	public function test_available_woocommerce_initializes_enabled_features(): void {
 		eval( 'namespace { class WooCommerce {} }' );
-		eval( 'namespace { function WC() { return new \\stdClass(); } }' );
+		eval( 'namespace { function WC() { $GLOBALS["otp_wc_factory_calls"] = ( $GLOBALS["otp_wc_factory_calls"] ?? 0 ) + 1; return new \\stdClass(); } }' );
 
 		$settings = Settings::defaults();
 		$settings['woocommerce']['checkout_enabled'] = true;
@@ -153,6 +157,13 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$callback = $this->woocommerce_init_callback();
 		$this->assertNotNull( $callback );
 		call_user_func( $callback );
+		$this->assertSame( 0, $GLOBALS['otp_wc_factory_calls'] ?? 0, 'WC() must not run during plugins_loaded.' );
+		$this->assertNull( $plugin->get_woocommerce_integration() );
+
+		$woocommerce_init_callback = $this->woocommerce_init_callback();
+		$this->assertNotNull( $woocommerce_init_callback );
+		call_user_func( $woocommerce_init_callback );
+		$this->assertSame( 1, $GLOBALS['otp_wc_factory_calls'] ?? 0, 'WC() should run only after woocommerce_init.' );
 
 		$integration = $plugin->get_woocommerce_integration();
 		$this->assertNotNull( $integration );
