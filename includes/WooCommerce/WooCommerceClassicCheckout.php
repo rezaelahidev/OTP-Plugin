@@ -49,9 +49,20 @@ final class WooCommerceClassicCheckout {
 
 		add_action( 'template_redirect', array( $this, 'redirect_guest_from_classic_checkout' ), 5 );
 		add_action( 'woocommerce_before_customer_login_form', array( $this, 'render_checkout_authentication_form' ), 5 );
+		add_action( 'woocommerce_after_customer_login_form', array( $this, 'remove_default_checkout_form' ), 5 );
 		add_action( 'woocommerce_login_form_end', array( $this, 'render_checkout_login_redirect_field' ), 20 );
 		add_action( 'woocommerce_register_form_end', array( $this, 'render_checkout_login_redirect_field' ), 20 );
 		add_action( 'woocommerce_after_checkout_validation', array( $this, 'validate_classic_checkout_customer' ), 10, 2 );
+	}
+
+
+	/**
+	 * Remove the default customer login form.
+	 *
+	 * @since 0.1.0
+	 */
+	public function remove_default_checkout_form () {
+		ob_get_clean();
 	}
 
 	/**
@@ -102,6 +113,8 @@ final class WooCommerceClassicCheckout {
 		}
 
 		echo $this->renderer->render( $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Shared renderer returns escaped, trusted form markup.
+
+		ob_start();
 	}
 
 	/**
