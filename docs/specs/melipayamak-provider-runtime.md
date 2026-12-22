@@ -4,6 +4,10 @@
 
 This specification defines the production OTP provider adapter, its settings contract, and its integration with the existing authentication application service. The provider is an infrastructure adapter; authentication policy and OTP challenge lifecycle remain owned by the authentication service.
 
+## M22 dashboard account overview boundary
+
+The Dashboard account overview is a separate read-only capability and must not be coupled to OTP delivery. Its operation evidence, unresolved provider questions, normalized data contract, transport/security requirements, and caching policy are defined in [M22 Dashboard Account Data Contract](./m22-dashboard-account-data.md). Do not implement candidate operations marked unverified in that specification. In particular, do not copy the official SDK's legacy HTTP SOAP endpoints or disabled TLS verification into this plugin.
+
 ## M16.8 final five-mode contract (authoritative)
 
 This section is the current production contract and supersedes any earlier mode mapping or transport summary elsewhere in this document. The operation-specific details below remain useful where they agree with this section.

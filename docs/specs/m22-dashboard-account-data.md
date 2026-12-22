@@ -1,0 +1,213 @@
+# M22 Dashboard Account Data Contract
+
+## Document control
+
+- Specification: M22 dashboard account data contract
+- Status: researched; operation-specific provider confirmation remains required where identified below
+- Milestone: M22 (GitHub milestone #12)
+- Issue: [#143 — Research and Define Dashboard Account Data Contracts](https://github.com/rezaelahidev/OTP-Plugin/issues/143)
+- Baseline: main after PR #141 (UI Kit design-system alignment)
+- Scope: read-only account overview for the OTP-Plugin Dashboard
+- Last reviewed: 2026-12-22
+
+## 1. Purpose and dashboard inventory
+
+M22 turns the existing Dashboard placeholders into a secure account overview. The intended concepts are:
+
+1. Connection status
+2. Active/dedicated sender lines
+3. Today's sent SMS
+4. SMS account credits
+5. Purchased credentials / service entitlements, only if the provider exposes this concept
+
+The Today Received SMS card is explicitly out of scope and must be removed under issue #148. It must not be replaced with a received-message query or count.
+
+This specification is deliberately conservative: the public SDK demonstrates that methods exist, but it does not by itself establish the complete current provider contract, entitlement meanings, account permissions, or secure transport availability. Do not promote an SDK method into production solely because it appears in a wrapper.
+
+## 2. Existing plugin constraints
+
+- The OTP provider currently accepts only the `legacy_webservice` credential profile.
+- Credentials are read from the private, non-autoloaded `melipayamak_otp_settings` option.
+- The Legacy WebService username/password pair must remain separate from the Console REST/Auth Token profile.
+- The public settings DTO redacts credential values. Credentials, raw provider payloads, and sensitive diagnostics must never be returned to the browser or written to logs.
+- The admin REST boundary must check `manage_options` and a valid WordPress REST nonce.
+- Provider operations must be read-only for this dashboard. No SMS, voice call, payment, account mutation, or purchase operation is allowed.
+- Use the existing PHP PSR-4 architecture under `includes/`; do not introduce a second provider SDK or change OTP delivery behavior.
+- All requests require HTTPS with TLS peer and hostname verification, redirects disabled, bounded timeouts and response sizes. An SDK example that uses HTTP or disables TLS verification is evidence of a method name only, not an acceptable transport implementation.
+
+## 3. Evidence and operation assessment
+
+### 3.1 Evidence sources
+
+Primary public references reviewed:
+
+- [MeliPayamak WebService documentation portal](https://docs.melipayamak.com/)
+- [MeliPayamak API overview](https://www.melipayamak.com/api/)
+- [Official MeliPayamak PHP SDK README](https://github.com/Melipayamak/melipayamak-php/blob/master/readme.md)
+- [Official SDK SmsRest implementation](https://github.com/Melipayamak/melipayamak-php/blob/master/src/SmsRest.php)
+- [Official SDK Branch implementation](https://github.com/Melipayamak/melipayamak-php/blob/master/src/Branch.php)
+- [Official SDK Users implementation](https://github.com/Melipayamak/melipayamak-php/blob/master/src/Users.php)
+- [Official SDK Webservices index](https://github.com/Melipayamak/Webservices)
+
+The SDK README explicitly distinguishes the REST SMS service from SOAP services and says advanced methods may require SOAP. Its code is useful to locate operations, but its transport implementation contains legacy HTTP URLs and disables TLS verification in the REST client. OTP-Plugin must not copy those unsafe transport settings.
+
+### 3.2 Candidate operations
+
+| Dashboard concept | SDK evidence | Current assessment | Implementation decision |
+|---|---|---|---|
+| Connection status | `SmsRest::getCredit()` calls `/api/SendSMS/GetCredit` with username/password; the existing REST credential profile is the same Legacy WebService pair. | Candidate read-only credential/account check. Exact response schema and documented auth-error mapping need direct provider confirmation. | Reuse the credits response as the connection probe only after response semantics are confirmed. A saved-credentials boolean is never a successful connection. |
+| Active lines | `SmsRest::getNumbers()` calls `/api/SendSMS/GetUserNumbers` with username/password. The SDK README describes this as a dedicated-number list. | Candidate account-number inventory. The SDK does not establish that each returned number has an active/inactive status or define what “active” means. | Do not label a raw list length “active lines” until response fields and status semantics are confirmed. If no status exists, use a clearly named “Dedicated lines” count/list only after user approval. |
+| Today's sent SMS | `Branch::getTodaySent()` calls SOAP `GetTodaySent` with username/password on the Actions service. | Candidate operation only. SDK Branch WSDL constant uses `http://api.payamak-panel.com/post/Actions.asmx?wsdl`; no authoritative HTTPS equivalent, timezone boundary, count definition, or account scope was confirmed in reviewed sources. | Block production use until MeliPayamak confirms a secure HTTPS SOAP endpoint (or documented REST equivalent), result semantics, and timezone. Never downgrade to HTTP. |
+| SMS credits | `SmsRest::getCredit()` calls `/api/SendSMS/GetCredit` with username/password. The README lists it under REST SMS balance. | Strong SDK evidence for an account credit operation, but exact output unit/precision and response contract still require direct endpoint documentation or provider confirmation. | Treat as candidate SMS credit, not currency. Display only after the unit and response shape are verified. |
+| Purchased credentials / entitlements | `Users::getDetails(targetUsername)`, `getTransactions(targetUsername, creditType, dateFrom, dateTo, keyword)`, `getExpireDate()`, and `getNumbers()` are exposed by the SDK Users service. | No reviewed source proves these methods return a “purchased credentials” or service-entitlements collection. The Users SOAP class uses `http://api.payamak-panel.com/post/users.asmx?wsdl`; methods such as transaction/detail lookup may require a management account and target username. | Unsupported for this dashboard until the provider confirms the concept, access rights, exact response fields, and HTTPS endpoint. Do not substitute transaction rows, expiry date, account details, numbers, or SMS credits. |
+
+### 3.3 SDK request details (candidate evidence, not final API approval)
+
+The official `SmsRest` source constructs the REST base as `https://rest.payamak-panel.com/api/` and appends the `SendSMS` service path. Its `getCredit()` and `getNumbers()` methods POST form-encoded fields `username` and `password` to:
+
+- `https://rest.payamak-panel.com/api/SendSMS/GetCredit`
+- `https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers`
+
+The SDK's `execute()` disables SSL peer and host verification and does not impose bounded timeout/response-size behavior. This code must not be reused. OTP-Plugin must implement its own secure WordPress HTTP transport with TLS verification enabled, redirects disabled, bounded timeout, bounded response size, and explicit response validation.
+
+The official `Branch` source invokes SOAP `GetTodaySent` with username/password. Its WSDL constant is HTTP, which is not acceptable for the plugin. No HTTP fallback is permitted.
+
+The official `Users` source uses a separate Users SOAP WSDL constant with HTTP. `getDetails` and `getTransactions` require a `targetUsername`; `getExpireDate` does not. These signatures do not establish that a normal customer Legacy WebService account is authorized to call user-management methods, nor that the returned information means purchased credentials.
+
+### 3.4 Direct documentation gap
+
+The reviewed public docs portal is the provider's source of truth, but the operation-specific account-information pages for the above methods could not be located/verified during this research. The SDK and its README are official supporting evidence, not a substitute for missing endpoint documentation.
+
+Before implementation of any candidate method whose contract is not explicitly published, obtain confirmation from MeliPayamak support or a provider-maintained current specification covering:
+- operation availability for a normal Legacy WebService account;
+- secure endpoint/WSDL URL;
+- HTTP method, content type, parameter names and casing;
+- response schema, units, status/error codes and examples;
+- authorization scope and whether an administrator/parent account is required;
+- date/timezone definition for daily counters;
+- whether dedicated-number records expose active status;
+- whether “purchased credentials” is an actual provider data concept.
+
+Until then, mark that metric unavailable/deferred. Do not use production account credentials to reverse-engineer responses.
+
+## 4. Connection status contract
+
+Connection status must represent a verified provider response, not credential presence.
+
+Normalized states:
+
+| State | Meaning | UI treatment |
+|---|---|---|
+| `unconfigured` | Legacy WebService profile is not selected or one/both required credentials are absent. | Explain that provider credentials are not configured; link to General settings. |
+| `connected` | A verified, read-only provider operation completed and its response passed the documented success contract. | Show connected status and last successful check time. |
+| `disconnected` | Provider explicitly returned a documented invalid-credential/authentication response. | Explain that credentials need attention; never reveal provider raw response. |
+| `unavailable` | Provider endpoint/operation is unsupported, disabled, or cannot currently be reached. | Explain that status could not be verified; do not imply invalid credentials. |
+| `error` | Malformed/unexpected response or an internal failure prevented a trustworthy determination. | Show a generic error and retain only safe internal diagnostics. |
+
+Preferred probe: the verified read-only GetCredit operation, because it can serve both the credit metric and credential check. Do not add a separate undocumented “ping” endpoint. A network timeout is unavailable/indeterminate, not disconnected. A malformed response is error, not connected.
+
+## 5. Normalized dashboard data contract
+
+The server-side account overview response should be a stable, provider-independent DTO. The exact DTO can be finalized in issue #144 after operation contracts are approved.
+
+Conceptual shape:
+
+```json
+{
+  "connection": {
+    "status": "unconfigured|connected|disconnected|unavailable|error",
+    "checked_at": null
+  },
+  "dedicated_lines": {
+    "status": "unavailable",
+    "items": [],
+    "count": null
+  },
+  "today_sent": {
+    "status": "unavailable",
+    "count": null,
+    "date": null,
+    "timezone": null
+  },
+  "credits": {
+    "status": "unavailable",
+    "amount": null,
+    "unit": null
+  },
+  "purchased_entitlements": {
+    "status": "unavailable",
+    "items": []
+  },
+  "fetched_at": null,
+  "stale": false
+}
+```
+
+Rules:
+
+- Missing/unsupported/error values use `null` with an explicit status; never use zero as a placeholder.
+- Counts are non-negative integers only after validating the provider's documented response.
+- Credit amount is a decimal/string-safe value with an explicit provider-defined unit. Do not use floating-point arithmetic for money-like values.
+- No credential fields, raw provider response, target usernames, or internal exception text appear in the DTO.
+- Entitlement entries must use provider-defined labels and fields; no inferred package or purchase records.
+- UI strings must say “unavailable” or “could not be verified” rather than showing fabricated data.
+
+## 6. Time, cache, and refresh policy
+
+- “Today” must be defined by the provider's documented date boundary. If the provider defines it in its own panel timezone, display that semantic and do not silently reinterpret it as the WordPress site's day.
+- If the provider confirms a date/timezone parameter or returns a timestamp, normalize it explicitly and document the conversion. Do not assume UTC, Tehran, or WordPress timezone without evidence.
+- Account overview is non-critical admin information. Cache successful read-only values for a short bounded period (initial proposal: 5 minutes); cache failures only briefly to prevent request storms.
+- Include fetched/last-checked metadata and a stale indicator when serving cached data after a provider failure.
+- Provide an explicit administrator refresh action. It must be capability/nonce protected and rate-limited; avoid a provider request on every React render or every tab switch.
+- A refresh must invalidate only the account overview cache. It must not send a test message or alter OTP settings.
+- Cache keys must be site/account scoped without embedding raw credentials. Cache values must not be exposed to non-administrators.
+
+## 7. Security and transport requirements
+
+- Use only the selected Legacy WebService credentials from the private settings option.
+- Require `manage_options` and a valid REST nonce at the WordPress endpoint.
+- Keep provider calls server-side. Never localize credentials or raw provider response data.
+- Use fixed provider URLs; do not accept a URL from browser input.
+- Require HTTPS, TLS peer and hostname verification, redirects disabled, bounded timeout and bounded response size.
+- Validate HTTP status, content type, JSON/XML structure, expected fields, and operation-specific success codes.
+- Parse SOAP only if a current HTTPS WSDL/endpoint is confirmed and the implementation can enforce safe XML parsing (no external entities/DTD).
+- Do not log username, password, request bodies, raw responses, phone numbers, or provider tokens.
+- Never retry automatically when a request outcome is ambiguous.
+- Do not call write or messaging methods from the dashboard.
+- Automated tests must use injected transports/HTTP API interception and synthetic fixtures only. No live provider request, SMS, voice call, or production credential.
+
+## 8. UI and localization requirements
+
+- Follow the UI Kit token source and card patterns integrated by PR #141; do not create a parallel dashboard design language.
+- Keep card hierarchy, padding, radius, typography, and spacing consistent. Use Tabler icon conventions only where they improve meaning and do not conflict with existing card guidance.
+- Support Persian RTL and English LTR; use logical CSS properties and localized numeric formatting.
+- Each card needs loading, available, empty (where meaningful), unavailable, error, and stale states.
+- Connection state must be announced accessibly. Refresh controls must have clear labels and keyboard focus.
+- Keep the dashboard responsive with balanced card spans and no horizontal overflow.
+- Remove Today Received SMS from dashboard labels, cards, and obsolete dashboard-only state in issue #148. Preserve any unrelated receiving feature.
+
+## 9. Implementation gates
+
+1. Issue #143: provider contract and this specification. Any operation still marked candidate/unverified is blocked from production implementation.
+2. Issue #144: secure backend service and REST DTO using only verified operations.
+3. Issue #145: connection status card.
+4. Issue #146: dedicated lines and today's sent SMS, only if their contracts are verified; otherwise report the blocker and keep the metric unavailable.
+5. Issue #147: credits and purchased entitlements; the purchased-entitlements card remains blocked unless the provider confirms it.
+6. Issue #148: remove Today Received SMS.
+7. Issue #149: final UI, localization, security, regression and documentation gate.
+
+## 10. Decision log and unresolved provider questions
+
+| ID | Decision/question | Current status |
+|---|---|---|
+| D-01 | Legacy WebService credentials remain the only credential profile for this integration. | Confirmed by existing plugin contract. |
+| D-02 | GetCredit may be used as the connection probe and credit source. | Candidate; verify current endpoint response and unit before coding. |
+| D-03 | GetUserNumbers represents dedicated sender-number inventory. | SDK describes it this way; exact response fields and active status remain unverified. |
+| D-04 | GetTodaySent is a candidate daily count. | Blocked: SDK exposes SOAP over HTTP; secure HTTPS endpoint and timezone semantics unverified. |
+| D-05 | Purchased credentials/entitlements are available from the account WebService. | Not established; blocked pending explicit provider evidence. |
+| D-06 | The dashboard should remove received SMS. | User-requested; implement in issue #148. |
+| D-07 | Use short-lived caching and explicit refresh. | Proposed for issue #144; finalize with implementation review. |
+
+## 11. Change log
+
+- 2026-12-22: Initial M22 research specification. Recorded official SDK method evidence, transport/security gaps, operation status, normalized DTO proposal, timezone/cache rules, and implementation gates.
