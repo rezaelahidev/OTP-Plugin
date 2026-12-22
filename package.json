@@ -11,7 +11,7 @@
     "test:e2e": "WP_BASE_URL=http://localhost:8888 WP_ADMIN_USERNAME=admin WP_ADMIN_PASSWORD=password playwright test --config=playwright.config.ts",
     "test:e2e:debug": "WP_BASE_URL=http://localhost:8888 WP_ADMIN_USERNAME=admin WP_ADMIN_PASSWORD=password playwright test --config=playwright.config.ts --ui",
     "lint:js": "wp-scripts lint-js src",
-    "lint:css": "wp-scripts lint-style assets/css/admin.css assets/css/authentication-form.css assets/fonts.css",
+    "lint:css": "wp-scripts lint-style assets/css/*.css",
     "typecheck": "tsc --noEmit",
     "check:local": "npm run lint:js && npm run lint:css && npm run typecheck && npm test && npm run test:auth-browser && npm run test:wp-env",
     "test:auth-browser": "playwright test --config=playwright.auth.config.ts",

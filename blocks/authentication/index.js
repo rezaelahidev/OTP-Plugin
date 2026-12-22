@@ -150,6 +150,7 @@
 						__( 'Form and registration', 'melipayamak-otp' )
 					),
 					initialOpen: true,
+					className: 'otp-auth-block__inspector',
 				},
 				el( SelectControl, {
 					label: __( 'Template', 'melipayamak-otp' ),
@@ -181,6 +182,7 @@
 						__( 'Logo and branding', 'melipayamak-otp' )
 					),
 					initialOpen: false,
+					className: 'otp-auth-block__inspector',
 				},
 				el( SelectControl, {
 					label: __( 'Logo visibility', 'melipayamak-otp' ),
@@ -314,6 +316,7 @@
 						__( 'Copyright and attribution', 'melipayamak-otp' )
 					),
 					initialOpen: false,
+					className: 'otp-auth-block__inspector',
 				},
 				el( SelectControl, {
 					label: __( 'Copyright visibility', 'melipayamak-otp' ),
@@ -345,6 +348,7 @@
 						__( 'Colors', 'melipayamak-otp' )
 					),
 					initialOpen: true,
+					className: 'otp-auth-block__inspector',
 				},
 				colorControl(
 					attributes,
@@ -383,6 +387,7 @@
 						__( 'Layout and shape', 'melipayamak-otp' )
 					),
 					initialOpen: false,
+					className: 'otp-auth-block__inspector',
 				},
 				el( RangeControl, {
 					label: __( 'Border radius', 'melipayamak-otp' ),
@@ -454,6 +459,7 @@
 						__( 'Typography and spacing', 'melipayamak-otp' )
 					),
 					initialOpen: false,
+					className: 'otp-auth-block__inspector',
 				},
 				el( RangeControl, {
 					label: __( 'Field spacing', 'melipayamak-otp' ),

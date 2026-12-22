@@ -65,9 +65,78 @@ final class ElementorActiveIntegrationTest extends TestCase {
 			$this->assertArrayHasKey( $control, $responsive, 'Missing responsive control: ' . $control );
 		}
 
+		foreach ( $controls as $control_id => $control_settings ) {
+			$this->assertSame(
+				'otp-elementor-editor-control',
+				$control_settings['classes'] ?? null,
+				'Elementor editor control is missing its plugin-owned marker: ' . $control_id
+			);
+		}
+
+		foreach ( $responsive as $control_id => $control_settings ) {
+			$this->assertSame(
+				'otp-elementor-editor-control',
+				$control_settings['classes'] ?? null,
+				'Responsive Elementor editor control is missing its plugin-owned marker: ' . $control_id
+			);
+		}
+
 		$this->assertArrayNotHasKey( 'verification_mode', $controls );
 		$this->assertArrayNotHasKey( 'provider', $controls );
 		$this->assertArrayNotHasKey( 'otp_expiry', $controls );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_editor_styles_are_enqueued_in_order_on_the_elementor_editor_hook(): void {
+		require_once dirname( __DIR__ ) . '/fixtures/ElementorStubs.php';
+
+		$integration = new ElementorIntegration( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) );
+		$integration->register();
+
+		$editor_actions = array_values(
+			array_filter(
+				$GLOBALS['otp_test_actions'],
+				static function ( array $action ): bool {
+					return 'elementor/editor/after_enqueue_styles' === $action[0];
+				}
+			)
+		);
+		$this->assertSame(
+			array( array( 'elementor/editor/after_enqueue_styles', array( $integration, 'enqueue_editor_styles' ) ) ),
+			$editor_actions
+		);
+		$this->assertSame( array(), $GLOBALS['otp_test_styles'] );
+
+		$integration->enqueue_editor_styles();
+
+		$this->assertSame(
+			array(
+				array(
+					'melipayamak-otp-editor-tokens',
+					'https://example.test/assets/css/ui-kit-tokens.css',
+					array(),
+				),
+				array(
+					'melipayamak-otp-elementor-editor',
+					'https://example.test/assets/css/ui-kit-builder.css',
+					array( 'melipayamak-otp-editor-tokens' ),
+				),
+			),
+			array_map(
+				static function ( array $style ): array {
+					return array_slice( $style, 0, 3 );
+				},
+				$GLOBALS['otp_test_styles']
+			)
+		);
+
+		$builder_css = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/ui-kit-builder.css' );
+		$this->assertIsString( $builder_css );
+		$this->assertStringContainsString( '.elementor-editor-active', $builder_css );
+		$this->assertStringContainsString( '.otp-elementor-editor-control', $builder_css );
 	}
 
 	/**

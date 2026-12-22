@@ -60,15 +60,17 @@ final class Assets {
 			return;
 		}
 
-		$asset_file     = $this->plugin_directory . 'build/index.asset.php';
-		$script_file    = $this->plugin_directory . 'build/index.js';
-		$style_file     = $this->plugin_directory . 'build/index.css';
-		$rtl_style_file = $this->plugin_directory . 'build/index-rtl.css';
+		$asset_file       = $this->plugin_directory . 'build/index.asset.php';
+		$script_file      = $this->plugin_directory . 'build/index.js';
+		$style_file       = $this->plugin_directory . 'build/index.css';
+		$rtl_style_file   = $this->plugin_directory . 'build/index-rtl.css';
+		$token_style_file = $this->plugin_directory . 'assets/css/ui-kit-tokens.css';
 
 		if (
 			! file_exists( $asset_file )
 			|| ! file_exists( $script_file )
 			|| ! file_exists( $style_file )
+			|| ! file_exists( $token_style_file )
 		) {
 			return;
 		}
@@ -107,7 +109,14 @@ final class Assets {
 			)
 		);
 
-		$style_dependencies = array();
+		wp_enqueue_style(
+			'melipayamak-otp-ui-kit-tokens',
+			$this->plugin_url . 'assets/css/ui-kit-tokens.css',
+			array(),
+			filemtime( $token_style_file )
+		);
+
+		$style_dependencies = array( 'melipayamak-otp-ui-kit-tokens' );
 
 		if (
 			0 === strpos( strtolower( get_locale() ), 'fa' )

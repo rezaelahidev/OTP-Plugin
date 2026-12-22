@@ -122,7 +122,11 @@ export function JalaliDatePicker( {
 
 		const picker = calendarRef.current;
 		const handleKeyDown = ( event: KeyboardEvent ) => {
-			if ( event.key === 'Escape' && ! event.defaultPrevented ) {
+			if (
+				event.key === 'Escape' &&
+				! event.defaultPrevented &&
+				calendarRef.current
+			) {
 				// Let the first Escape dismiss the picker before the modal.
 				event.preventDefault();
 				event.stopPropagation();

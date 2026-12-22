@@ -101,7 +101,7 @@ export function MediaPickerControl( {
 						description ? id + '-description' : undefined
 					}
 					aria-labelledby={ id + '-label' }
-					className="button button-secondary"
+					className="button button-secondary otp-app__button--compact-secondary"
 					onClick={ openMediaLibrary }
 					type="button"
 				>

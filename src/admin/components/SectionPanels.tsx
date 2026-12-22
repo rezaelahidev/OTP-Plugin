@@ -544,13 +544,7 @@ export function SectionPanels( {
 		),
 		general: (
 			<>
-				<SettingsCard
-					title={ __(
-						'MeliPayamak Authentication',
-						'melipayamak-otp'
-					) }
-					wide
-				>
+				<SettingsCard>
 					<SelectControl
 						id="provider-auth-model"
 						label={ __(
@@ -587,6 +581,55 @@ export function SectionPanels( {
 						) }
 						onChange={ updateAuthModel }
 					/>
+					<p className="otp-app__field-description">
+						{ __(
+							'Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted.',
+							'melipayamak-otp'
+						) }
+					</p>
+					{ ! credentialsSaveAllowed && (
+						<div className="otp-app__error-notice" role="alert">
+							{ __(
+								'Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development.',
+								'melipayamak-otp'
+							) }
+						</div>
+					) }
+					<SenderControls
+						errorFor={ ( name ) =>
+							getFieldError( fieldErrors, name )
+						}
+						idPrefix="general"
+						senderLine={ settings.otp.sender_line }
+						customMessage={ settings.otp.custom_message }
+						senderMode={ settings.otp.sender_mode }
+						smartBackupLines={ settings.otp.smart_backup_lines }
+						patternBodyId={ settings.provider.pattern_body_id }
+						experimentalPatternVariables={
+							experimentalPatternVariables
+						}
+						onCustomMessageChange={ ( customMessage ) =>
+							updateOtp( { custom_message: customMessage } )
+						}
+						onPatternBodyIdChange={ ( patternBodyId ) =>
+							updateProvider( {
+								pattern_body_id: patternBodyId,
+							} )
+						}
+						onLineChange={ ( senderLine ) =>
+							updateOtp( { sender_line: senderLine } )
+						}
+						onModeChange={ setSenderMode }
+						onSmartLineChange={ ( index, value ) => {
+							const lines = [
+								...settings.otp.smart_backup_lines,
+							] as [ string, string, string ];
+							lines[ index ] = value;
+							updateOtp( { smart_backup_lines: lines } );
+						} }
+					/>
+				</SettingsCard>
+				<SettingsCard>
 					<TabPanel
 						className="otp-tab-panel"
 						activeClass="active-tab"
@@ -617,7 +660,7 @@ export function SectionPanels( {
 					>
 						{ ( tab ) => {
 							const legacy = (
-								<SettingsCard title={ tab.title }>
+								<>
 									<CredentialStatusLine
 										configured={
 											! credentialUpdates
@@ -720,7 +763,7 @@ export function SectionPanels( {
 										onCancel={ onCancelClearProfile }
 										onClear={ onClearProfile }
 									/>
-								</SettingsCard>
+								</>
 							);
 
 							if ( 'legacy-webservice' === tab.name ) {
@@ -728,12 +771,7 @@ export function SectionPanels( {
 							}
 
 							const consoleRestAuthToken = (
-								<SettingsCard
-									title={ __(
-										'Console REST Auth Token',
-										'melipayamak-otp'
-									) }
-								>
+								<>
 									<CredentialStatusLine
 										configured={
 											! settings.credentials.console_rest
@@ -788,7 +826,7 @@ export function SectionPanels( {
 										onCancel={ onCancelClearProfile }
 										onClear={ onClearProfile }
 									/>
-								</SettingsCard>
+								</>
 							);
 
 							return 'console-rest-auth-token' === tab.name ? (
@@ -798,51 +836,6 @@ export function SectionPanels( {
 							);
 						} }
 					</TabPanel>
-					<p className="otp-app__field-description">
-						{ __(
-							'Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted.',
-							'melipayamak-otp'
-						) }
-					</p>
-					{ ! credentialsSaveAllowed && (
-						<div className="otp-app__error-notice" role="alert">
-							{ __(
-								'Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development.',
-								'melipayamak-otp'
-							) }
-						</div>
-					) }
-					<SenderControls
-						errorFor={ ( name ) =>
-							getFieldError( fieldErrors, name )
-						}
-						idPrefix="general"
-						senderLine={ settings.otp.sender_line }
-						customMessage={ settings.otp.custom_message }
-						senderMode={ settings.otp.sender_mode }
-						smartBackupLines={ settings.otp.smart_backup_lines }
-						patternBodyId={ settings.provider.pattern_body_id }
-						experimentalPatternVariables={
-							experimentalPatternVariables
-						}
-						onCustomMessageChange={ ( customMessage ) =>
-							updateOtp( { custom_message: customMessage } )
-						}
-						onPatternBodyIdChange={ ( patternBodyId ) =>
-							updateProvider( { pattern_body_id: patternBodyId } )
-						}
-						onLineChange={ ( senderLine ) =>
-							updateOtp( { sender_line: senderLine } )
-						}
-						onModeChange={ setSenderMode }
-						onSmartLineChange={ ( index, value ) => {
-							const lines = [
-								...settings.otp.smart_backup_lines,
-							] as [ string, string, string ];
-							lines[ index ] = value;
-							updateOtp( { smart_backup_lines: lines } );
-						} }
-					/>
 				</SettingsCard>
 				{ experimentalProviderCard && (
 					<SettingsCard
@@ -1685,34 +1678,36 @@ export function SectionPanels( {
 							</button>
 						</RepeatableFieldset>
 					) ) }
-					<button
-						className="button"
-						disabled={
-							settings.advanced.custom_fields.length >= 20
-						}
-						onClick={ () =>
-							updateAdvanced( {
-								custom_fields: [
-									...settings.advanced.custom_fields,
-									{
-										label: '',
-										key: '',
-										type: 'text',
-										required: false,
-										options: [],
-									},
-								],
-							} )
-						}
-						type="button"
-					>
-						{ __( 'Add custom field', 'melipayamak-otp' ) }
-					</button>
-					{ fieldErrors[ 'advanced.custom_fields' ] && (
-						<p className="otp-app__field-error" role="alert">
-							{ fieldErrors[ 'advanced.custom_fields' ] }
-						</p>
-					) }
+					<div className="otp-app__field-actions">
+						<button
+							className="button otp-app__button--compact-secondary add-custom-field"
+							disabled={
+								settings.advanced.custom_fields.length >= 20
+							}
+							onClick={ () =>
+								updateAdvanced( {
+									custom_fields: [
+										...settings.advanced.custom_fields,
+										{
+											label: '',
+											key: '',
+											type: 'text',
+											required: false,
+											options: [],
+										},
+									],
+								} )
+							}
+							type="button"
+						>
+							{ __( 'Add custom field', 'melipayamak-otp' ) }
+						</button>
+						{ fieldErrors[ 'advanced.custom_fields' ] && (
+							<p className="otp-app__field-error" role="alert">
+								{ fieldErrors[ 'advanced.custom_fields' ] }
+							</p>
+						) }
+					</div>
 				</SettingsCard>
 			</>
 		),
@@ -2233,49 +2228,40 @@ export function SectionPanels( {
 		),
 		logs:
 			activeTabId === 'logs' ? (
-				<>
-					<SettingsCard
-						title={ __( 'Operational logging', 'melipayamak-otp' ) }
-					>
-						<ToggleControl
-							checked={ settings.logs.error_reports_enabled }
-							description={ __(
-								'Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.',
-								'melipayamak-otp'
-							) }
-							id="error-reports-enabled"
-							label={ __(
-								'Enable privacy-safe operational logs',
-								'melipayamak-otp'
-							) }
-							onChange={ ( errorReportsEnabled ) =>
-								updateLogs( {
-									error_reports_enabled: errorReportsEnabled,
-								} )
-							}
-						/>
-						<p className="otp-app__field-description" role="status">
-							{ settings.logs.error_reports_enabled
-								? __(
-										'Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.',
-										'melipayamak-otp'
-								  )
-								: __(
-										'Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.',
-										'melipayamak-otp'
-								  ) }
-						</p>
-					</SettingsCard>
-					<SettingsCard
-						title={ __(
-							'Operational log history',
+				<SettingsCard
+					title={ __( 'Operational log history', 'melipayamak-otp' ) }
+					wide
+				>
+					<ToggleControl
+						checked={ settings.logs.error_reports_enabled }
+						description={ __(
+							'Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.',
 							'melipayamak-otp'
 						) }
-						wide
-					>
-						<LogsPanel />
-					</SettingsCard>
-				</>
+						id="error-reports-enabled"
+						label={ __(
+							'Enable privacy-safe operational logs',
+							'melipayamak-otp'
+						) }
+						onChange={ ( errorReportsEnabled ) =>
+							updateLogs( {
+								error_reports_enabled: errorReportsEnabled,
+							} )
+						}
+					/>
+					<p className="otp-app__field-description" role="status">
+						{ settings.logs.error_reports_enabled
+							? __(
+									'Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.',
+									'melipayamak-otp'
+							  )
+							: __(
+									'Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.',
+									'melipayamak-otp'
+							  ) }
+					</p>
+					<LogsPanel />
+				</SettingsCard>
 			) : null,
 		test: (
 			<SettingsCard
@@ -2376,18 +2362,20 @@ export function SectionPanels( {
 				>
 					<div className="otp-app__panel-heading">
 						<div className="otp-app__panel-actions">
+							{ ! [ 'dashboard', 'test' ].includes( tab.id ) && (
+								<button
+									className="button otp-app__button--danger"
+									onClick={ onResetTab }
+									type="button"
+								>
+									{ __(
+										'Reset this tab',
+										'melipayamak-otp'
+									) }
+								</button>
+							) }
 							<button
-								className="button otp-app__button--danger"
-								disabled={
-									tab.id === 'dashboard' || tab.id === 'test'
-								}
-								onClick={ onResetTab }
-								type="button"
-							>
-								{ __( 'Reset this tab', 'melipayamak-otp' ) }
-							</button>
-							<button
-								className="button otp-app__button--danger"
+								className="button otp-app__button--danger high-risk"
 								onClick={ onResetAll }
 								type="button"
 							>

@@ -43,8 +43,16 @@ final class AuthenticationEmbedControllerTest extends TestCase {
 		);
 		$this->assertIsArray( $block_metadata );
 		$this->assertSame( 'melipayamak-otp/authentication', $block_metadata['name'] );
-		$this->assertContains( 'file:../../assets/css/fonts.css', $block_metadata['editorStyle'] );
-		$this->assertContains( 'file:../../assets/css/authentication-form.css', $block_metadata['editorStyle'] );
+		$this->assertSame(
+			array(
+				'file:../../assets/css/fonts.css',
+				'file:../../assets/css/authentication-form.css',
+				'file:../../assets/css/ui-kit-tokens.css',
+				'file:../../assets/css/ui-kit-builder.css',
+				'file:./editor.css',
+			),
+			$block_metadata['editorStyle']
+		);
 		$this->assertArrayHasKey( 'background_color', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'registration_visibility', $block_metadata['attributes'] );
 		$this->assertArrayHasKey( 'logo_visibility', $block_metadata['attributes'] );

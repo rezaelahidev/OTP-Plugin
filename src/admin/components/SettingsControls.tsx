@@ -4,6 +4,7 @@ import type { ChangeEvent, ReactNode } from 'react';
 type FieldProps = {
 	id: string;
 	label: string;
+	flex?: boolean;
 	description?: string;
 	error?: string;
 	children: ReactNode;
@@ -23,12 +24,15 @@ function descriptionId( id: string, description?: string, error?: string ) {
 export function SettingsField( {
 	id,
 	label,
-	description,
 	error,
 	children,
+	description,
+	flex = false,
 }: FieldProps ) {
 	return (
-		<div className="otp-app__field">
+		<div
+			className={ flex ? `otp-app__field flex-field` : 'otp-app__field' }
+		>
 			<label className="otp-app__field-label" htmlFor={ id }>
 				{ label }
 			</label>
@@ -165,21 +169,23 @@ type SelectControlProps = {
 	id: string;
 	label: string;
 	value: string;
-	options: SelectOption[];
-	onChange: ( value: string ) => void;
-	description?: string;
+	flex?: boolean;
 	error?: string;
 	disabled?: boolean;
+	description?: string;
+	options: SelectOption[];
+	onChange: ( value: string ) => void;
 };
 
 export function SelectControl( {
 	id,
 	label,
 	value,
+	error,
 	options,
 	onChange,
 	description,
-	error,
+	flex = false,
 	disabled = false,
 }: SelectControlProps ) {
 	const fieldRef = useRef< HTMLDivElement >( null );
@@ -216,6 +222,7 @@ export function SelectControl( {
 	return (
 		<div ref={ fieldRef }>
 			<SettingsField
+				flex={ flex }
 				description={ description }
 				error={ error }
 				id={ id }
@@ -303,21 +310,25 @@ export function ToggleControl( {
 }
 
 export function SettingsCard( {
-	title,
 	children,
+	title = '',
 	wide = false,
+	className = '',
 }: {
-	title: string;
+	title?: string;
 	children: ReactNode;
 	wide?: boolean;
+	className?: string;
 } ) {
 	return (
 		<section
-			aria-label={ title }
-			className={ `otp-app__card ${ wide ? 'otp-app__card--wide' : '' }` }
+			aria-label={ title ?? '' }
+			className={ `otp-app__card ${
+				wide ? 'otp-app__card--wide' : ''
+			} ${ className }` }
 		>
 			<header className="otp-app__card-header">
-				<h3 className="otp-app__card-title">{ title }</h3>
+				{ title && <h3 className="otp-app__card-title">{ title }</h3> }
 			</header>
 			<div className="otp-app__card-body">{ children }</div>
 		</section>

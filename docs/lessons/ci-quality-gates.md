@@ -19,7 +19,7 @@ This document records recurring failure patterns and the checks required before 
 
 ## CSS / Stylelint
 
-- The CI `lint:css` script checks `assets/css/admin.css`, `assets/css/authentication-form.css`, and `assets/fonts.css`.
+- The CI `lint:css` script checks all `assets/css/*.css` files.
 - Watch for `no-descending-specificity`: when a base selector appears after a more specific state/template selector, move the base rule earlier or refactor the selector without changing intended cascade behavior.
 - Watch for `no-duplicate-selectors`: when later overrides are required, consolidate declarations into one selector block or use a deliberately distinct, justified selector. Do not solve selector-order warnings by creating a second copy of an existing base selector later in the file; move the new declaration into the original base rule. For example, put the field transition in the first `.mp-otp-auth__field` rule and merge the important input-border declaration into the existing input rule.
 - Review all selectors reported in one lint run together. Fixing only the first reported line may expose further ordering/duplication failures on the next run.

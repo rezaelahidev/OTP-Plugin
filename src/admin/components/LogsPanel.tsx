@@ -65,9 +65,6 @@ export function LogsPanel() {
 	const [ filtersOpen, setFiltersOpen ] = useState( false );
 	const activeFilterCount =
 		Object.values( appliedFilters ).filter( Boolean ).length;
-	const canResetFilters =
-		activeFilterCount > 0 ||
-		Object.values( { ...filters, ...dateInputs } ).some( Boolean );
 	const requestSequence = useRef( 0 );
 
 	useEffect( () => {
@@ -348,6 +345,29 @@ export function LogsPanel() {
 		if ( records.length > 0 ) {
 			return (
 				<>
+					<div className="otp-app__logs-toolbar-actions">
+						<Button
+							variant="secondary"
+							isDestructive
+							disabled={ loading || loadingMore || clearing }
+							onClick={ () => setClearDialogOpen( true ) }
+							className="button otp-app__button--danger otp-app__logs-icon-button high-risk"
+						>
+							<LogsTablerIcon name="trash" />
+							<span>
+								{ __( 'Clear all logs', 'melipayamak-otp' ) }
+							</span>
+						</Button>
+						<div className="otp-app__logs-pagination">
+							<p>
+								{ __( 'Showing', 'melipayamak-otp' ) +
+									' ' +
+									String( records.length ) +
+									' ' +
+									__( 'records', 'melipayamak-otp' ) }
+							</p>
+						</div>
+					</div>
 					<div className="otp-app__logs-table-wrap">
 						<table className="otp-app__logs-table">
 							<thead>
@@ -454,13 +474,6 @@ export function LogsPanel() {
 						</table>
 					</div>
 					<div className="otp-app__logs-pagination">
-						<p>
-							{ __( 'Showing', 'melipayamak-otp' ) +
-								' ' +
-								String( records.length ) +
-								' ' +
-								__( 'records', 'melipayamak-otp' ) }
-						</p>
 						{ hasMore && (
 							<Button
 								variant="secondary"
@@ -485,7 +498,23 @@ export function LogsPanel() {
 	return (
 		<div className="otp-app__logs">
 			<div className="otp-app__logs-toolbar">
+				<Button
+					variant="secondary"
+					className="button otp-app__field-action otp-app__logs-icon-button otp-app__button--compact-secondary"
+					onClick={ () => setFiltersOpen( true ) }
+					aria-haspopup="dialog"
+					aria-expanded={ filtersOpen }
+				>
+					<LogsTablerIcon name="adjustments-horizontal" />
+					<span>{ __( 'Log filters', 'melipayamak-otp' ) }</span>
+					{ activeFilterCount > 0 && (
+						<span className="otp-app__logs-filter-count">
+							{ String( activeFilterCount ) }
+						</span>
+					) }
+				</Button>
 				<SelectControl
+					flex
 					id="otp-logs-page-size"
 					disabled={ clearing }
 					label={ __( 'Rows per page', 'melipayamak-otp' ) }
@@ -498,44 +527,6 @@ export function LogsPanel() {
 					) }
 					onChange={ ( value ) => setPageSize( Number( value ) ) }
 				/>
-				<div className="otp-app__logs-toolbar-actions">
-					<Button
-						variant="secondary"
-						className="button otp-app__field-action otp-app__logs-icon-button"
-						onClick={ () => setFiltersOpen( true ) }
-						aria-haspopup="dialog"
-						aria-expanded={ filtersOpen }
-					>
-						<LogsTablerIcon name="adjustments-horizontal" />
-						<span>{ __( 'Log filters', 'melipayamak-otp' ) }</span>
-						{ activeFilterCount > 0 && (
-							<span className="otp-app__logs-filter-count">
-								{ String( activeFilterCount ) }
-							</span>
-						) }
-					</Button>
-					<Button
-						variant="secondary"
-						className="button otp-app__field-action otp-app__logs-icon-button"
-						disabled={ ! canResetFilters || clearing }
-						onClick={ resetFilters }
-					>
-						<LogsTablerIcon name="refresh" />
-						<span>{ __( 'Reset', 'melipayamak-otp' ) }</span>
-					</Button>
-					<Button
-						variant="secondary"
-						isDestructive
-						disabled={ loading || loadingMore || clearing }
-						onClick={ () => setClearDialogOpen( true ) }
-						className="button otp-app__button--danger otp-app__logs-icon-button"
-					>
-						<LogsTablerIcon name="trash" />
-						<span>
-							{ __( 'Clear all logs', 'melipayamak-otp' ) }
-						</span>
-					</Button>
-				</div>
 			</div>
 
 			{ success && (
@@ -553,7 +544,7 @@ export function LogsPanel() {
 				<Modal
 					title={ __( 'Log filters', 'melipayamak-otp' ) }
 					onRequestClose={ () => setFiltersOpen( false ) }
-					className="otp-app__logs-filter-modal"
+					className="otp-app__modal otp-app__logs-filter-modal"
 				>
 					<div
 						className="otp-app__logs-filters"
@@ -754,6 +745,17 @@ export function LogsPanel() {
 						</div>
 						<div className="otp-app__logs-filter-actions">
 							<Button
+								variant="tertiary"
+								className="button otp-app__field-action otp-app__button--compact-secondary"
+								onClick={ resetFilters }
+								disabled={ loading }
+							>
+								<LogsTablerIcon name="refresh" />
+								<span>
+									{ __( 'Reset', 'melipayamak-otp' ) }
+								</span>
+							</Button>
+							<Button
 								variant="primary"
 								className="button button-primary"
 								onClick={ () => {
@@ -766,17 +768,6 @@ export function LogsPanel() {
 								<LogsTablerIcon name="check" />
 								<span>
 									{ __( 'Apply filters', 'melipayamak-otp' ) }
-								</span>
-							</Button>
-							<Button
-								variant="tertiary"
-								className="button otp-app__field-action"
-								onClick={ resetFilters }
-								disabled={ loading }
-							>
-								<LogsTablerIcon name="refresh" />
-								<span>
-									{ __( 'Reset', 'melipayamak-otp' ) }
 								</span>
 							</Button>
 						</div>
@@ -802,6 +793,7 @@ export function LogsPanel() {
 			{ renderLogContent() }
 			{ selectedRecord && (
 				<Modal
+					className="otp-app__modal"
 					title={ __( 'Log record details', 'melipayamak-otp' ) }
 					onRequestClose={ () => setSelectedRecord( null ) }
 				>
@@ -913,6 +905,7 @@ export function LogsPanel() {
 
 			{ clearDialogOpen && (
 				<Modal
+					className="otp-app__modal"
 					title={ __(
 						'Clear all operational logs?',
 						'melipayamak-otp'
@@ -941,7 +934,7 @@ export function LogsPanel() {
 							isDestructive
 							isBusy={ clearing }
 							disabled={ clearing }
-							className="button otp-app__button--danger"
+							className="button otp-app__button--danger high-risk"
 							onClick={ () => void clearAllLogs() }
 						>
 							{ clearing
