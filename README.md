@@ -128,9 +128,13 @@ The repository pins `@wordpress/env@12.2.0`. The minimal `.wp-env.json` lets wp-
 
 English is the source language. Persian (`fa_IR`) translations are provided through WordPress gettext and script translations. The shell uses the current WordPress user's locale to choose its language and direction. Keep the POT, Persian PO/MO, and generated Jed JSON catalogs synchronized; run the repository's localization commands rather than hand-editing binary MO files.
 
-## Design assets and font licensing
+## Design system and assets
 
-The app uses selected Melipayamak UI Kit color, spacing, radius, and shadow tokens adapted into styles scoped to `#otp-plugin-admin-app`; it does not import the kit's global `html` or `body` rules. The four IRANSans WOFF2 font files are copied into `assets/fonts/` and loaded only for Persian users. Their public redistribution license must be confirmed before including them in a public release.
+The WordPress admin app and plugin-owned Gutenberg/Elementor inspector labels follow the [Melipayamak UI Kit](https://github.com/rezaelahidev/melipayamak-ui-kit), which is the single source of truth for shared tokens and visual patterns. OTP-Plugin uses a pinned, generated token-only distribution at `assets/css/ui-kit-tokens.css`; `tools/ui-kit-source.json` records the upstream revision and SHA-256, and `tools/generate-ui-kit-tokens.mjs` generates/checks the artifact. Never edit the generated CSS manually or load the UI Kit's global `styles/components.css` into WordPress.
+
+Admin tokens are scoped to `#otp-plugin-admin-app` and plugin-owned modal/log-filter portals. Editor-only tokens and component rules use `.otp-auth-block__inspector` and `.otp-elementor-editor-control`; Gutenberg and Elementor retain ownership of their native controls. The frontend authentication form and its templates remain a separate styling surface and were not redesigned by PR #141. See the [UI Kit implementation guide](docs/design-system/ui-kit-implementation-guide.md), [design-system verification record](docs/design-system/verification.md), and [UI Kit integration lessons](docs/lessons/ui-kit-design-system.md) before making visual changes.
+
+The four IRANSans WOFF2 font files are separate from token generation and are loaded only for Persian users. Their public redistribution license must be confirmed before including them in a public release. Do not duplicate UI Kit font-face declarations or copy additional fonts without confirming licensing.
 
 ## Local quality checks
 
