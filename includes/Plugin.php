@@ -175,6 +175,9 @@ final class Plugin {
 	 */
 	private $provider_test_controller;
 
+	/** Administrator-only dashboard account overview endpoint. @var DashboardAccountOverviewController */
+	private $dashboard_account_overview_controller;
+
 	/**
 	 * Creates the plugin and its administration components.
 	 *
@@ -228,6 +231,9 @@ final class Plugin {
 			);
 
 		$this->provider_test_controller = new MeliPayamakProviderTestController( $delivery_gateway );
+		$this->dashboard_account_overview_controller = new DashboardAccountOverviewController(
+			new MeliPayamakAccountOverviewService()
+		);
 
 		$authentication_service = new AuthenticationService(
 			$this->phone_identity_service,
@@ -275,6 +281,7 @@ final class Plugin {
 		$this->authentication_schema->register();
 		$this->authentication_controller->register();
 		$this->provider_test_controller->register();
+		$this->dashboard_account_overview_controller->register();
 		$this->authentication_embed_controller->register();
 		$this->elementor_integration->register();
 		$this->register_woocommerce_bootstrap();
