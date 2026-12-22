@@ -79,3 +79,17 @@ Date: 2026-12-20. Scope: UI Kit component-pattern alignment in the existing Word
 - `git diff --check`: passed.
 
 No visual-regression baseline, contrast audit, long-translation check, editor runtime validation, or final #118 acceptance is claimed by these focused checks. The full `admin-tabs.spec.ts` suite remains blocked by the local English-label assertions against the Persian admin and was not modified.
+
+
+## PR #141 — merged UI Kit design-system implementation baseline
+
+Date: 2026-12-22. Scope: source-level review of the merged PR diff and documentation reconciliation. This entry is not a claim that the authoring environment reran the automated suites.
+
+- Reviewed the merged PR #141 metadata and all 43 changed paths. The PR changed admin component CSS, introduced token-only distribution and builder styles, added a pinned-source generator, updated admin/Gutenberg/Elementor asset loading, and expanded token/asset/editor tests.
+- Confirmed the main branch merge commit is `5ed5219e5033baa8d680b581fbb933fcd91b5db2`.
+- Confirmed the token source pin in `tools/ui-kit-source.json`: UI Kit revision `d48008a69cdb6a8ff341f9e2ac0a88665e0b17f4`, source `styles/tokens.css`, SHA-256 `3802aed3193a458542d81e1f833db3e81d7bdeadeffffac2b9574c8fe9380f23`.
+- Confirmed the generated distribution contains separate admin/portal and builder scopes, with no global selector, font-face or remote URL. The generator derives the consumed token sets from `assets/css/admin.css` and `assets/css/ui-kit-builder.css`.
+- Confirmed admin enqueue order is token stylesheet, optional Persian font stylesheet, then built admin stylesheet. Confirmed Gutenberg editor metadata includes token/builder styles and Elementor uses its editor-only enqueue hook.
+- Confirmed tests added/updated include `tests/scripts/ui-kit-tokens.test.mjs`, `tests/e2e/ui-kit-tokens.spec.ts`, `tests/phpunit/AssetsTest.php`, `tests/phpunit/AuthenticationEmbedControllerTest.php`, and `tests/phpunit/ElementorActiveIntegrationTest.php`.
+- No tests were executed as part of this documentation-only task. No fresh browser screenshots, contrast audit, full Gutenberg/Elementor editor runtime pass, or full CI result is asserted here.
+- The implementation guide and reusable lessons now describe the actual merged architecture and preserve the distinction between source inspection and runtime acceptance.
