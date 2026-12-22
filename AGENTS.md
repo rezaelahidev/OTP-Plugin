@@ -55,6 +55,12 @@ The UI kit is independently maintained at [`rezaelahidev/melipayamak-ui-kit`](ht
 - Preserve the kit's Persian/RTL conventions wherever applicable, while respecting the actual plugin surface and accessibility requirements.
 - Do not duplicate the kit's full token catalog or component styles in agent instructions. Reference the canonical files above.
 
+## OTP-Plugin UI design-system implementation guide
+
+- After PR #141, read [`docs/design-system/ui-kit-implementation-guide.md`](docs/design-system/ui-kit-implementation-guide.md) before any admin/editor visual or CSS change. It maps the actual token generator, scoped distribution, asset order, editor boundaries, brand assets, and verification workflow.
+- Apply [`docs/lessons/ui-kit-design-system.md`](docs/lessons/ui-kit-design-system.md) as a cross-task lesson set. These are implementation constraints, not a second design system.
+- Keep `melipayamak-ui-kit` canonical and read-only; do not copy its global component stylesheet into OTP-Plugin. Frontend authentication form styling remains a separate surface and is not implicitly in scope when aligning admin/editor UI.
+
 ## Project-specific pointers
 
 - Runtime entry: `otp-plugin.php`; PHP implementation: `includes/`.
