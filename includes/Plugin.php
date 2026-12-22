@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Melipayamak\Otp;
 
 use Melipayamak\Otp\Admin\AdminPage;
+use Melipayamak\Otp\Admin\DashboardAccountOverviewController;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Authentication\AuthenticationController;
@@ -17,6 +18,7 @@ use Melipayamak\Otp\Authentication\AuthenticationSchema;
 use Melipayamak\Otp\Authentication\AuthenticationService;
 use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\UnavailableOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakAccountOverviewService;
 use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
