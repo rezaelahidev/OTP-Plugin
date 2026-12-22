@@ -245,3 +245,30 @@ Documented gaps and plugin-specific choices:
 - Native focus return, dialog Escape handling, and keyboard behavior are preserved; closing the Jalali picker does not swallow the next Escape.
 - The dark WordPress navigation rail, local plugin font family, WordPress-native blue focus ring, main-canvas background, and complete danger/success/warning semantic shades have no direct UI Kit component/token equivalent. They remain plugin-specific and are not added to the generated token catalog.
 - Kit component shadows/accent values that are not tokens (such as the secondary-button orange shadow) are applied directly on the plugin-owned component rule only. No new custom properties were created.
+
+
+## 14. PR #141 merged implementation baseline (2026-12-22)
+
+PR [#141 — refactor: aligned with melipayamak-ui-kit UI design system](https://github.com/rezaelahidev/OTP-Plugin/pull/141) was merged into `main` on 2026-12-22. Merge commit: `5ed5219e5033baa8d680b581fbb933fcd91b5db2`. This section records the implemented state and supersedes earlier statements in this document that describe the builder/admin component alignment as not yet implemented. It does not retroactively convert skipped or unexecuted runtime checks into passing evidence.
+
+### Implemented architecture
+
+- `assets/css/ui-kit-tokens.css` is a generated, token-only distribution sourced from the immutable UI Kit revision recorded in `tools/ui-kit-source.json`.
+- `tools/generate-ui-kit-tokens.mjs` verifies the canonical repository/path and SHA-256 pin, extracts consumed declarations from admin and builder CSS, rejects unknown token references, and emits deterministic scoped CSS.
+- Admin tokens are scoped to `#otp-plugin-admin-app`, `.otp-app__modal`, and `.otp-app__logs-filter-modal`.
+- Builder tokens are scoped to `.otp-auth-block__inspector` and `.otp-elementor-editor-control`; builder presentation rules live in `assets/css/ui-kit-builder.css`.
+- `includes/Admin/Assets.php` loads tokens before the built admin stylesheet on the guarded plugin admin screen. Persian font loading remains conditional and separate.
+- Gutenberg declares token and builder styles through `blocks/authentication/block.json`. Elementor loads them through `elementor/editor/after_enqueue_styles` and marks plugin-owned controls for scoped styling.
+- Admin component styles in `assets/css/admin.css` align the existing buttons, fields, cards, notices, tabs, tables, dialogs, media-picker actions and related plugin-owned surfaces with UI Kit patterns while retaining WordPress shell and plugin-specific semantic values.
+- The UI Kit global component stylesheet is not imported/enqueued. No runtime network dependency or UI Kit submodule is introduced.
+
+### Updated boundaries
+
+- Gutenberg and Elementor native controls retain their host-owned surfaces, interaction states and accessibility behavior; plugin styling is limited to plugin-owned inspector/editor wrappers and text elements.
+- The frontend authentication form, templates, renderer, shortcode output and per-instance presentation contract remain outside this admin/editor alignment.
+- Plugin-specific states and components without a UI Kit equivalent remain local and documented; do not invent canonical `--mp-*` tokens.
+- The exact implementation workflow, source pin, generation commands, file map and agent handoff are maintained in [the UI Kit implementation guide](../design-system/ui-kit-implementation-guide.md). Reusable pitfalls are maintained in [the UI Kit integration lessons](../lessons/ui-kit-design-system.md).
+
+### Status and evidence boundary
+
+PR #141's merge establishes the current source baseline. The PR adds/updates token generator tests, admin asset tests, builder integration tests and UI Kit token browser coverage. The existence of those tests does not establish that they were executed in a given environment. Consult [design-system verification](../design-system/verification.md) for the recorded evidence and limitations. Any future acceptance statement must distinguish generator/unit checks, PHP asset tests, editor integration tests, actual Gutenberg/Elementor runtime checks, responsive/RTL/LTR checks and visual regression evidence.
