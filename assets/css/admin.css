@@ -244,7 +244,7 @@
 	padding: 32px 4vh;
 	border: solid 30px var(--otp-sidebar-bg);
 	border-radius: 50px;
-	background-color: var(--otp-neutral-0);
+	background-color: var(--otp-neutral-75);
 	position: relative;
 }
 
