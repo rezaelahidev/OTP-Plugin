@@ -661,19 +661,6 @@ export function SectionPanels( {
 						{ ( tab ) => {
 							const legacy = (
 								<>
-									<CredentialStatusLine
-										configured={
-											! credentialUpdates
-												.legacy_webservice.username &&
-											! credentialUpdates
-												.legacy_webservice.password
-										}
-										label={ __(
-											'Username / Password / API key',
-											'melipayamak-otp'
-										) }
-									/>
-
 									<TextControl
 										autoComplete="off"
 										description={ __(
@@ -772,16 +759,6 @@ export function SectionPanels( {
 
 							const consoleRestAuthToken = (
 								<>
-									<CredentialStatusLine
-										configured={
-											! settings.credentials.console_rest
-												.auth_token_configured
-										}
-										label={ __(
-											'Auth Token',
-											'melipayamak-otp'
-										) }
-									/>
 									<TextControl
 										autoComplete="new-password"
 										description={ __(
@@ -2249,7 +2226,7 @@ export function SectionPanels( {
 							} )
 						}
 					/>
-					<p className="otp-app__field-description" role="status">
+					<p className="otp-app__field-info" role="status">
 						{ settings.logs.error_reports_enabled
 							? __(
 									'Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.',
@@ -2364,7 +2341,7 @@ export function SectionPanels( {
 						<div className="otp-app__panel-actions">
 							{ ! [ 'dashboard', 'test' ].includes( tab.id ) && (
 								<button
-									className="button otp-app__button--danger"
+									className="button otp-app__button--danger warning"
 									onClick={ onResetTab }
 									type="button"
 								>
@@ -2375,7 +2352,7 @@ export function SectionPanels( {
 								</button>
 							) }
 							<button
-								className="button otp-app__button--danger high-risk"
+								className="button otp-app__button--danger"
 								onClick={ onResetAll }
 								type="button"
 							>

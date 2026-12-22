@@ -42,7 +42,7 @@ final class AdminPage {
 	 * Adds the plugin page to the WordPress administration menu.
 	 */
 	public function add_menu_page(): void {
-		$icon_relative_path = 'assets/img/logo.svg';
+		$icon_relative_path = 'assets/img/melipayamak-mark-color.svg';
 		$icon_path          = $this->plugin_directory . $icon_relative_path;
 		$menu_icon          = 'dashicons-smartphone';
 

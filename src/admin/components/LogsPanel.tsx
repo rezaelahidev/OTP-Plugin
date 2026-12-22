@@ -351,7 +351,7 @@ export function LogsPanel() {
 							isDestructive
 							disabled={ loading || loadingMore || clearing }
 							onClick={ () => setClearDialogOpen( true ) }
-							className="button otp-app__button--danger otp-app__logs-icon-button high-risk"
+							className="button otp-app__button--danger otp-app__logs-icon-button"
 						>
 							<LogsTablerIcon name="trash" />
 							<span>
@@ -934,7 +934,7 @@ export function LogsPanel() {
 							isDestructive
 							isBusy={ clearing }
 							disabled={ clearing }
-							className="button otp-app__button--danger high-risk"
+							className="button otp-app__button--danger"
 							onClick={ () => void clearAllLogs() }
 						>
 							{ clearing

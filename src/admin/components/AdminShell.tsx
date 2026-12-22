@@ -433,7 +433,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					icon={
 						<span
 							aria-hidden="true"
-							className="otp-app__reset-modal-icon otp-app__reset-modal-icon--refresh-alert high-risk"
+							className="otp-app__reset-modal-icon otp-app__reset-modal-icon--refresh-alert"
 						/>
 					}
 				>
@@ -451,7 +451,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							</Button>
 							<Button
 								variant="secondary"
-								className="button otp-app__button--danger high-risk"
+								className="button otp-app__button--danger"
 								onClick={ confirmReset }
 							>
 								{ resetConfirmLabel }

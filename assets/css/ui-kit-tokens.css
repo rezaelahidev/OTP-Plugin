@@ -51,6 +51,8 @@
 	--mp-fast: 150ms;
 	--mp-normal: 200ms;
 	--mp-ease: ease-in-out;
+	--mp-brand-gradient-start: #9bcc43;
+    --mp-brand-gradient-end: #35ba6b;
 }
 
 .otp-auth-block__inspector,

@@ -62,6 +62,11 @@
 	text-align: start;
 }
 
+#otp-plugin-admin-app .warning {
+	background-color: var(--otp-orange) !important;
+	border-color: var(--otp-orange) !important;
+}
+
 #otp-plugin-admin-app h1,
 #otp-plugin-admin-app h2,
 #otp-plugin-admin-app h3,
@@ -248,6 +253,21 @@
 	position: relative;
 }
 
+#otp-plugin-admin-app .otp-app__main * {
+	z-index: 2;
+}
+
+/* #otp-plugin-admin-app .otp-app__main::before {
+    content: "";
+    position: absolute;
+    inset-block: -80px;
+    right: 12%;
+    width: 43%;
+	z-index: 1;
+    transform: skewX(10deg);
+    background: linear-gradient(-35deg, var(--mp-brand-gradient-start), var(--mp-brand-gradient-end));
+} */
+
 #otp-plugin-admin-app .otp-app__page-header,
 #otp-plugin-admin-app .otp-app__error-notice {
 	margin: 0 0 var(--otp-space-7) var(--otp-space-5);
@@ -362,16 +382,6 @@
 	line-height: 1.4;
 }
 
-.low-risk {
-	border: 1px solid var(--otp-danger-400) !important;
-	background: var(--otp-danger-400) !important;
-}
-
-.high-risk {
-	border: 1px solid var(--otp-danger-700) !important;
-	background: var(--otp-danger-700) !important;
-}
-
 #otp-plugin-admin-app .otp-app__card-body {
 	display: grid;
 	align-content: start;
@@ -429,6 +439,10 @@
 	color: var(--mp-neutral-400);
 	font-size: var(--mp-fs-xs);
 	line-height: 1.7;
+}
+
+#otp-plugin-admin-app .otp-app__field-info {
+	color: var(--mp-orange);
 }
 
 #otp-plugin-admin-app .otp-app__description-list {
@@ -846,6 +860,15 @@
 #otp-plugin-admin-app .otp-app__tab[aria-selected="true"] > .otp-app__icon {
 	color: var(--otp-brand-500);
 	opacity: 1;
+}
+
+.otp-app__icon--melipayamak-mark-color {
+	mask-image: url(../img/melipayamak-mark-color.svg);
+	-webkit-mask-image: url(../img/melipayamak-mark-color.svg);
+	width: 45px !important;
+    height: 45px !important;
+	opacity: 1;
+	/* background-color: unset !important; */
 }
 
 #otp-plugin-admin-app .otp-app__icon--layout-dashboard {
@@ -1444,10 +1467,9 @@
 	width: 100%;
 	overflow-x: auto;
 	padding: var(--mp-space-1) var(--mp-space-5);
-	border: 0;
+	border: 1px solid var(--otp-neutral-200);
 	border-radius: var(--mp-radius-card);
 	background: var(--mp-neutral-0);
-	box-shadow: var(--mp-shadow-card);
 }
 
 #otp-plugin-admin-app .otp-app__logs-table {
@@ -1525,8 +1547,8 @@
 
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .otp-app__log-severity--warning {
 	border-color: var(--mp-orange);
-	background: var(--mp-neutral-50);
-	color: var(--mp-neutral-900);
+	background: var(--mp-orange);
+	color: var(--mp-neutral-0);
 }
 
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .otp-app__log-severity--error {
@@ -1845,11 +1867,10 @@
 
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.button-secondary {
 	min-height: 46px;
-	border-color: var(--mp-orange);
+	border-color: var(--otp-brand-500);
 	border-radius: var(--mp-radius-pill);
 	padding: 11px 28px;
-	background: var(--mp-orange);
-	box-shadow: 0 5px 15px rgba(255, 185, 49, 0.35);
+	background: var(--otp-brand-500);
 	color: var(--mp-neutral-0);
 	font-size: var(--mp-fs-md);
 	font-weight: 400;
