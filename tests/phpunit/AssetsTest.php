@@ -36,6 +36,8 @@ final class AssetsTest extends TestCase {
 		);
 		file_put_contents( $this->plugin_directory . 'build/index.js', '' );
 		file_put_contents( $this->plugin_directory . 'build/index.css', '' );
+		mkdir( $this->plugin_directory . 'assets/css', 0777, true );
+		file_put_contents( $this->plugin_directory . 'assets/css/ui-kit-tokens.css', '' );
 
 		$stored_settings = Settings::defaults();
 		$stored_settings['credentials'] = array(
@@ -65,6 +67,9 @@ final class AssetsTest extends TestCase {
 			unlink( $this->plugin_directory . 'build/' . $file );
 		}
 
+		unlink( $this->plugin_directory . 'assets/css/ui-kit-tokens.css' );
+		rmdir( $this->plugin_directory . 'assets/css' );
+		rmdir( $this->plugin_directory . 'assets' );
 		rmdir( $this->plugin_directory . 'build' );
 		rmdir( $this->plugin_directory );
 	}
@@ -106,12 +111,17 @@ final class AssetsTest extends TestCase {
 			'https://example.test/plugin/build/index.js',
 			$GLOBALS['otp_test_scripts'][0][1]
 		);
-		$this->assertSame( 'melipayamak-otp-admin', $GLOBALS['otp_test_styles'][0][0] );
+		$this->assertSame( 'melipayamak-otp-ui-kit-tokens', $GLOBALS['otp_test_styles'][0][0] );
 		$this->assertSame(
-			'https://example.test/plugin/build/index.css',
+			'https://example.test/plugin/assets/css/ui-kit-tokens.css',
 			$GLOBALS['otp_test_styles'][0][1]
 		);
-		$this->assertSame( array(), $GLOBALS['otp_test_styles'][0][2] );
+		$this->assertSame( 'melipayamak-otp-admin', $GLOBALS['otp_test_styles'][1][0] );
+		$this->assertSame(
+			'https://example.test/plugin/build/index.css',
+			$GLOBALS['otp_test_styles'][1][1]
+		);
+		$this->assertSame( array( 'melipayamak-otp-ui-kit-tokens' ), $GLOBALS['otp_test_styles'][1][2] );
 		$this->assertSame(
 			array( 'melipayamak-otp-admin', 'melipayamak-otp', $this->plugin_directory . 'languages' ),
 			$GLOBALS['otp_test_translations'][0]
@@ -128,6 +138,88 @@ final class AssetsTest extends TestCase {
 		);
 		$this->assertStringNotContainsString( 'synthetic-private-user', serialize( $localized_data ) );
 		$this->assertStringNotContainsString( 'synthetic-private-password', serialize( $localized_data ) );
+	}
+
+	public function test_missing_token_distribution_does_not_enqueue_partial_admin_assets(): void {
+		unlink( $this->plugin_directory . 'assets/css/ui-kit-tokens.css' );
+		$assets = new Assets( $this->plugin_directory, 'https://example.test/plugin/' );
+
+		$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+
+		$this->assertSame( array(), $GLOBALS['otp_test_styles'] );
+		$this->assertSame( array(), $GLOBALS['otp_test_scripts'] );
+		$this->assertSame( array(), $GLOBALS['otp_test_localized_scripts'] );
+		$this->assertSame( array(), $GLOBALS['otp_test_translations'] );
+		$this->assertFalse( $GLOBALS['otp_test_media_enqueued'] );
+		file_put_contents( $this->plugin_directory . 'assets/css/ui-kit-tokens.css', '' );
+	}
+
+	public function test_missing_built_admin_distribution_does_not_enqueue_partial_assets(): void {
+		$required_files = array(
+			'build/index.asset.php',
+			'build/index.js',
+			'build/index.css',
+		);
+
+		foreach ( $required_files as $relative_file ) {
+			$absolute_file = $this->plugin_directory . $relative_file;
+			unlink( $absolute_file );
+			melipayamak_otp_test_reset_state();
+
+			$assets = new Assets( $this->plugin_directory, 'https://example.test/plugin/' );
+			$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+
+			$this->assertSame( array(), $GLOBALS['otp_test_styles'], $relative_file );
+			$this->assertSame( array(), $GLOBALS['otp_test_scripts'], $relative_file );
+			$this->assertSame( array(), $GLOBALS['otp_test_localized_scripts'], $relative_file );
+			$this->assertSame( array(), $GLOBALS['otp_test_translations'], $relative_file );
+			$this->assertFalse( $GLOBALS['otp_test_media_enqueued'], $relative_file );
+
+			if ( 'build/index.asset.php' === $relative_file ) {
+				file_put_contents(
+					$absolute_file,
+					"<?php\nreturn array(\n"
+					. "\t'dependencies' => array( 'wp-element' ),\n"
+					. "\t'version' => 'asset-version',\n);\n"
+				);
+			} else {
+				file_put_contents( $absolute_file, '' );
+			}
+		}
+	}
+
+	public function test_persian_font_is_conditional_and_app_style_follows_token_and_font(): void {
+		$font_style_file = $this->plugin_directory . 'assets/css/fonts.css';
+		file_put_contents( $font_style_file, '' );
+		$GLOBALS['otp_test_locale']      = 'fa_IR';
+		$GLOBALS['otp_test_user_locale'] = 'fa_IR';
+		$assets = new Assets( $this->plugin_directory, 'https://example.test/plugin/' );
+
+		$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+
+		$this->assertSame(
+			array( 'melipayamak-otp-ui-kit-tokens', 'melipayamak-otp-fonts', 'melipayamak-otp-admin' ),
+			array_column( $GLOBALS['otp_test_styles'], 0 )
+		);
+		$this->assertSame(
+			array( 'melipayamak-otp-ui-kit-tokens', 'melipayamak-otp-fonts' ),
+			$GLOBALS['otp_test_styles'][2][2]
+		);
+
+		unlink( $font_style_file );
+		melipayamak_otp_test_reset_state();
+		$GLOBALS['otp_test_locale']      = 'fa_IR';
+		$GLOBALS['otp_test_user_locale'] = 'fa_IR';
+		$assets->enqueue( 'toplevel_page_melipayamak-otp' );
+
+		$this->assertSame(
+			array( 'melipayamak-otp-ui-kit-tokens', 'melipayamak-otp-admin' ),
+			array_column( $GLOBALS['otp_test_styles'], 0 )
+		);
+		$this->assertSame(
+			array( 'melipayamak-otp-ui-kit-tokens' ),
+			$GLOBALS['otp_test_styles'][1][2]
+		);
 	}
 
 	public function test_experimental_flags_are_read_independently_from_plugin_root_env(): void {

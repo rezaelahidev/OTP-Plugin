@@ -1,4 +1,4 @@
-import { Button } from '@wordpress/components';
+import { Button, Icon } from '@wordpress/components';
 import { useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { KeyboardEvent } from 'react';
@@ -75,14 +75,15 @@ export function SectionNavigation( {
 	return (
 		<aside className="otp-app__sidebar">
 			<div className="otp-app__brand">
+				<span
+					aria-hidden="true"
+					className={ `otp-app__icon otp-app__icon--melipayamak-mark-color` }
+				/>
 				<p className="otp-app__eyebrow">
 					{ __( 'MeliPayamak', 'melipayamak-otp' ) }
 				</p>
 				<p className="otp-app__brand-title">
 					{ __( 'OTP plugin', 'melipayamak-otp' ) }
-				</p>
-				<p className="otp-app__brand-description">
-					{ __( 'Administration', 'melipayamak-otp' ) }
 				</p>
 			</div>
 

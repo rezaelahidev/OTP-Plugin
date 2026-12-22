@@ -314,6 +314,46 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->mark_editor_controls();
+	}
+
+	/**
+	 * Adds the plugin-owned scope to each existing native control.
+	 *
+	 * Elementor's optimized add_control() path removes its `classes` argument.
+	 * Updating the already-registered controls uses Elementor's stack update API
+	 * after that optimization step, preserving the native control types/settings.
+	 */
+	private function mark_editor_controls(): void {
+		$control_ids = array(
+			'template',
+			'registration_visibility',
+			'logo_visibility',
+			'logo_id',
+			'logo_alignment',
+			'site_name',
+			'site_name_position',
+			'terms_page_id',
+			'copyright_visibility',
+			'copyright_text',
+			'background_color',
+			'text_color',
+			'accent_color',
+			'border_color',
+			'border_radius',
+			'content_width',
+			'spacing',
+			'font_size',
+			'alignment',
+		);
+
+		foreach ( $control_ids as $control_id ) {
+			$this->update_control(
+				$control_id,
+				array( 'classes' => 'otp-elementor-editor-control' )
+			);
+		}
 	}
 
 	/**

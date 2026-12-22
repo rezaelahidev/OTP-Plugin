@@ -1,0 +1,27 @@
+/*
+ * Builder inspector presentation only.
+ * Native control surfaces and their keyboard/focus behavior remain host-owned.
+ */
+.otp-auth-block__inspector .otp-auth-block__panel-title {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mp-space-2);
+	color: var(--mp-neutral-900);
+	font-size: var(--mp-fs-body);
+}
+
+.otp-auth-block__inspector .components-base-control__label,
+.elementor-editor-active
+.otp-elementor-editor-control
+.elementor-control-title {
+	color: var(--mp-neutral-900);
+	font-size: var(--mp-fs-sm);
+}
+
+.otp-auth-block__inspector .components-base-control__help,
+.elementor-editor-active
+.otp-elementor-editor-control
+.elementor-control-field-description {
+	color: var(--mp-neutral-700);
+	font-size: var(--mp-fs-xs);
+}

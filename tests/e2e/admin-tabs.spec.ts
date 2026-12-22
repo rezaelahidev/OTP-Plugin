@@ -213,9 +213,6 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( advancedPanel.getByRole( 'button', { name: 'Add custom field' } ) ).toHaveCount( 0 );
 
 	await expect(
-		adminApp.locator( '.otp-app__breadcrumbs [aria-current="page"]' )
-	).toHaveText( 'Advanced' );
-	await expect(
 		adminApp.locator( '.otp-app__tab .otp-app__icon' )
 	).toHaveCount( tabIds.length );
 

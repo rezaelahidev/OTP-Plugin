@@ -369,9 +369,23 @@ if ( ! function_exists( 'esc_html_e' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_locale' ) ) {
+	function get_locale(): string {
+		return $GLOBALS['otp_test_locale'];
+	}
+}
+
+if ( ! function_exists( 'wp_timezone_string' ) ) {
+	function wp_timezone_string(): string {
+		return 'UTC';
+	}
+}
+
 if ( ! function_exists( 'get_user_locale' ) ) {
 	function get_user_locale(): string {
-		return $GLOBALS['otp_test_locale'];
+		return isset( $GLOBALS['otp_test_user_locale'] )
+			? $GLOBALS['otp_test_user_locale']
+			: $GLOBALS['otp_test_locale'];
 	}
 }
 
@@ -619,6 +633,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_dbdelta']     = array();
 	$GLOBALS['otp_test_capabilities'] = array( 'manage_options' => true );
 	$GLOBALS['otp_test_locale']       = 'en_US';
+	$GLOBALS['otp_test_user_locale']  = 'en_US';
 	$GLOBALS['otp_test_activation_hooks'] = array();
 	$GLOBALS['otp_test_deactivation_hooks'] = array();
 	$GLOBALS['otp_test_menu_pages']   = array();

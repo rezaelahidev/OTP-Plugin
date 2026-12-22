@@ -375,21 +375,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						<h1>{ activeTabLabel }</h1>
 					</header>
 
-					<nav
-						aria-label={ __(
-							'MeliPayamak OTP',
-							'melipayamak-otp'
-						) }
-						className="otp-app__breadcrumbs"
-					>
-						<ol>
-							<li>
-								{ __( 'MeliPayamak OTP', 'melipayamak-otp' ) }
-							</li>
-							<li aria-current="page">{ activeTabLabel }</li>
-						</ol>
-					</nav>
-
 					{ ! bootstrapAvailable && (
 						<div className="otp-app__error-notice" role="alert">
 							{ __(
@@ -441,15 +426,18 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			</div>
 			{ resetIntent && (
 				<Modal
+					className="otp-app__modal"
 					title={ __( 'Reset all', 'melipayamak-otp' ) }
 					onRequestClose={ () => setResetIntent( null ) }
 					isDismissible
-				>
-					<div className="otp-app__reset-modal-content">
+					icon={
 						<span
 							aria-hidden="true"
 							className="otp-app__reset-modal-icon otp-app__reset-modal-icon--refresh-alert"
 						/>
+					}
+				>
+					<div className="otp-app__reset-modal-content">
 						<p className="otp-app__reset-modal-text">
 							{ resetDescription }
 						</p>

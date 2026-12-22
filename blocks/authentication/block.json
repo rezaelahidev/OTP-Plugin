@@ -131,6 +131,8 @@
   "editorStyle": [
     "file:../../assets/css/fonts.css",
     "file:../../assets/css/authentication-form.css",
+    "file:../../assets/css/ui-kit-tokens.css",
+    "file:../../assets/css/ui-kit-builder.css",
     "file:./editor.css"
   ],
   "editorScript": "file:./index.js"

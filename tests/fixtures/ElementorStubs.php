@@ -33,6 +33,16 @@ namespace Elementor {
 			$this->test_responsive_controls[ $id ] = $args;
 		}
 
+		public function update_control( string $id, array $args ): void {
+			if ( isset( $this->test_controls[ $id ] ) ) {
+				$this->test_controls[ $id ] = array_merge( $this->test_controls[ $id ], $args );
+			}
+
+			if ( isset( $this->test_responsive_controls[ $id ] ) ) {
+				$this->test_responsive_controls[ $id ] = array_merge( $this->test_responsive_controls[ $id ], $args );
+			}
+		}
+
 		public function run_register_controls(): void {
 			$this->register_controls();
 		}
