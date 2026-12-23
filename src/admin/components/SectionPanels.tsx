@@ -10,6 +10,11 @@ import { TabPanel } from '@wordpress/components';
  * Internal dependencies
  */
 import { isValidPatternText } from '../settings';
+import {
+	getDashboardConnectionCopy,
+	isDashboardConnectionSnapshot,
+	type DashboardConnectionSnapshot,
+} from '../dashboardConnection';
 import { TAB_DEFINITIONS } from '../tabs';
 import type {
 	AdminOption,
@@ -35,12 +40,6 @@ import {
 } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
 import { LogsPanel } from './LogsPanel';
-import {
-	getDashboardConnectionCopy,
-	isDashboardConnectionSnapshot,
-	type DashboardConnectionSnapshot,
-} from '../dashboardConnection';
-
 type ProviderDescriptionListProps = {
 	description: string;
 	className?: string;
@@ -153,51 +152,35 @@ const backupLineLabels = [
 	__( 'Backup line 2', 'melipayamak-otp' ),
 ];
 
-export function SectionPanels( {
-	activeTabId,
-	settings,
-	fieldErrors,
-	roleOptions,
-	pageOptions,
-	credentialUpdates,
-	clearProfiles,
-	credentialsSaveAllowed,
-	credentialSaving,
-	onChange,
-	onLegacyCredentialChange,
-	onConsoleAuthTokenChange,
-	onClearProfile,
-	onCancelClearProfile,
-	onResetTab,
-	onResetAll,
-}: SectionPanelsProps ) {
-	const [ testRecipient, setTestRecipient ] = useState( '' );
-	const adminBootstrap = window.melipayamakOtpAdmin?.bootstrap;
-	const [ connectionSnapshot, setConnectionSnapshot ] =
+type DashboardConnectionCardProps = {
+	active: boolean;
+};
+
+function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
+	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
+	const [ snapshot, setSnapshot ] =
 		useState< DashboardConnectionSnapshot | null >( null );
-	const [ connectionLoading, setConnectionLoading ] = useState(
-		activeTabId === 'dashboard'
-	);
-	const [ connectionLoadError, setConnectionLoadError ] = useState( false );
+	const [ loading, setLoading ] = useState( active );
+	const [ loadError, setLoadError ] = useState( false );
 
 	useEffect( () => {
-		if ( activeTabId !== 'dashboard' ) {
+		if ( ! active ) {
 			return;
 		}
 
-		const accountOverviewUrl = adminBootstrap?.accountOverviewUrl;
-		const nonce = adminBootstrap?.nonce;
+		const accountOverviewUrl = bootstrap?.accountOverviewUrl;
+		const nonce = bootstrap?.nonce;
 		let cancelled = false;
-		setConnectionLoading( true );
+		setLoading( true );
 
-		async function loadConnectionOverview(): Promise< void > {
+		async function loadOverview(): Promise< void > {
 			if ( ! accountOverviewUrl || ! nonce ) {
-				setConnectionLoadError( true );
-				setConnectionLoading( false );
+				setLoadError( true );
+				setLoading( false );
 				return;
 			}
 
-			setConnectionLoadError( false );
+			setLoadError( false );
 			try {
 				const response = await window.fetch( accountOverviewUrl, {
 					method: 'GET',
@@ -220,24 +203,111 @@ export function SectionPanels( {
 				}
 
 				if ( ! cancelled ) {
-					setConnectionSnapshot( responseData );
+					setSnapshot( responseData );
 				}
 			} catch {
 				if ( ! cancelled ) {
-					setConnectionLoadError( true );
+					setLoadError( true );
 				}
 			} finally {
 				if ( ! cancelled ) {
-					setConnectionLoading( false );
+					setLoading( false );
 				}
 			}
 		}
 
-		void loadConnectionOverview();
+		void loadOverview();
 		return () => {
 			cancelled = true;
 		};
-	}, [ activeTabId, adminBootstrap?.accountOverviewUrl, adminBootstrap?.nonce ] );
+	}, [ active, bootstrap?.accountOverviewUrl, bootstrap?.nonce ] );
+
+	const statusCopy = snapshot
+		? getDashboardConnectionCopy( snapshot.connection.status )
+		: null;
+
+	return (
+		<SettingsCard
+			title={ __( 'Connection status', 'melipayamak-otp' ) }
+			className="otp-app__connection-card"
+		>
+			{ loading && (
+				<p className="otp-app__status-value" role="status" aria-live="polite">
+					{ __( 'Loading connection status…', 'melipayamak-otp' ) }
+				</p>
+			) }
+			{ ! loading && loadError && (
+				<div
+					role="alert"
+					className="otp-app__connection-message is-error"
+				>
+					<strong>{ __( 'Could not load status', 'melipayamak-otp' ) }</strong>
+					<p>
+						{ __(
+							'The account status could not be loaded. Reload the dashboard and try again.',
+							'melipayamak-otp'
+						) }
+					</p>
+				</div>
+			) }
+			{ ! loading && ! loadError && snapshot && statusCopy && (
+				<div
+					className={ `otp-app__connection-message is-${ snapshot.connection.status }` }
+				>
+					<p
+						className="otp-app__status-value"
+						role="status"
+						aria-live="polite"
+					>
+						{ statusCopy.label }
+					</p>
+					<p className="otp-app__field-description">
+						{ statusCopy.description }
+					</p>
+					{ snapshot.stale && (
+						<p className="otp-app__connection-stale" role="status">
+							{ __(
+								'Showing cached information; the latest refresh is not available.',
+								'melipayamak-otp'
+							) }
+						</p>
+					) }
+				</div>
+			) }
+			{ ! loading && ! loadError && ! snapshot && (
+				<p className="otp-app__status-value" role="status" aria-live="polite">
+					{ __( 'Connection status has not been loaded.', 'melipayamak-otp' ) }
+				</p>
+			) }
+			<a
+				className="button button-secondary otp-app__connection-settings"
+				href="#general"
+			>
+				{ __( 'Manage provider credentials', 'melipayamak-otp' ) }
+			</a>
+		</SettingsCard>
+	);
+};
+
+export function SectionPanels( {
+	activeTabId,
+	settings,
+	fieldErrors,
+	roleOptions,
+	pageOptions,
+	credentialUpdates,
+	clearProfiles,
+	credentialsSaveAllowed,
+	credentialSaving,
+	onChange,
+	onLegacyCredentialChange,
+	onConsoleAuthTokenChange,
+	onClearProfile,
+	onCancelClearProfile,
+	onResetTab,
+	onResetAll,
+}: SectionPanelsProps ) {
+	const [ testRecipient, setTestRecipient ] = useState( '' );
 	const experimentalProviderCard =
 		adminBootstrap?.experimentalProviderCard === true;
 	const experimentalPatternVariables =
@@ -568,46 +638,7 @@ export function SectionPanels( {
 	const panels: Record< string, ReactNode > = {
 		dashboard: (
 			<div className="otp-app__card-grid">
-				<SettingsCard
-					title={ __( 'Connection status', 'melipayamak-otp' ) }
-					className="otp-app__connection-card"
-				>
-					{ connectionLoading && (
-						<p className="otp-app__status-value" role="status" aria-live="polite">
-							{ __( 'Loading connection status…', 'melipayamak-otp' ) }
-						</p>
-					) }
-					{ ! connectionLoading && connectionLoadError && (
-						<div role="alert" className="otp-app__connection-message is-error">
-							<strong>{ __( 'Could not load status', 'melipayamak-otp' ) }</strong>
-							<p>{ __( 'The account status could not be loaded. Reload the dashboard and try again.', 'melipayamak-otp' ) }</p>
-						</div>
-					) }
-					{ ! connectionLoading && ! connectionLoadError && connectionSnapshot && (() => {
-						const copy = getDashboardConnectionCopy( connectionSnapshot.connection.status );
-						return (
-							<div className={ `otp-app__connection-message is-${ connectionSnapshot.connection.status }` }>
-								<p className="otp-app__status-value" role="status" aria-live="polite">
-									{ copy.label }
-								</p>
-								<p className="otp-app__field-description">{ copy.description }</p>
-								{ connectionSnapshot.stale && (
-									<p className="otp-app__connection-stale" role="status">
-										{ __( 'Showing cached information; the latest refresh is not available.', 'melipayamak-otp' ) }
-									</p>
-								) }
-							</div>
-						);
-					})() }
-					{ ! connectionLoading && ! connectionLoadError && ! connectionSnapshot && (
-						<p className="otp-app__status-value" role="status" aria-live="polite">
-							{ __( 'Connection status has not been loaded.', 'melipayamak-otp' ) }
-						</p>
-					) }
-					<a className="button button-secondary otp-app__connection-settings" href="#general">
-						{ __( 'Manage provider credentials', 'melipayamak-otp' ) }
-					</a>
-				</SettingsCard>
+				<DashboardConnectionCard active={ activeTabId === 'dashboard' } />
 				<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
 					<p className="otp-app__status-value">
 						{ __( 'Unavailable', 'melipayamak-otp' ) }
