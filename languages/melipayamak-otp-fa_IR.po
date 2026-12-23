@@ -2982,8 +2982,8 @@ msgstr "بارگذاری وضعیت اتصال انجام نشد"
 
 
 #: src/admin/components/SectionPanels.tsx
-msgid "The account status could not be loaded. Reload the dashboard and try again."
-msgstr "وضعیت حساب بارگذاری نشد. پیشخوان را دوباره بارگذاری کنید و مجدداً تلاش کنید."
+msgid "The account status could not be loaded. Try again or reload the dashboard."
+msgstr "وضعیت حساب بارگذاری نشد. دوباره تلاش کنید یا پیشخوان را بارگذاری مجدد کنید."
 
 
 #: src/admin/components/SectionPanels.tsx
@@ -3044,3 +3044,8 @@ msgstr "وضعیت اتصال هنوز بارگذاری نشده است."
 #: src/admin/components/SectionPanels.tsx
 msgid "Manage provider credentials"
 msgstr "مدیریت اطلاعات ورود ارائه‌دهنده"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Try again"
+msgstr "تلاش مجدد"
