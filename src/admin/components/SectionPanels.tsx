@@ -317,6 +317,7 @@ export function SectionPanels( {
 	onResetAll,
 }: SectionPanelsProps ) {
 	const [ testRecipient, setTestRecipient ] = useState( '' );
+	const adminBootstrap = window.melipayamakOtpAdmin?.bootstrap;
 	const experimentalProviderCard =
 		adminBootstrap?.experimentalProviderCard === true;
 	const experimentalPatternVariables =
