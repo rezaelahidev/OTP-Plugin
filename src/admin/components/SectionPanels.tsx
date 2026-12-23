@@ -175,7 +175,9 @@ export function SectionPanels( {
 	const adminBootstrap = window.melipayamakOtpAdmin?.bootstrap;
 	const [ connectionSnapshot, setConnectionSnapshot ] =
 		useState< DashboardConnectionSnapshot | null >( null );
-	const [ connectionLoading, setConnectionLoading ] = useState( false );
+	const [ connectionLoading, setConnectionLoading ] = useState(
+		activeTabId === 'dashboard'
+	);
 	const [ connectionLoadError, setConnectionLoadError ] = useState( false );
 
 	useEffect( () => {
@@ -186,14 +188,15 @@ export function SectionPanels( {
 		const accountOverviewUrl = adminBootstrap?.accountOverviewUrl;
 		const nonce = adminBootstrap?.nonce;
 		let cancelled = false;
+		setConnectionLoading( true );
 
 		async function loadConnectionOverview(): Promise< void > {
 			if ( ! accountOverviewUrl || ! nonce ) {
 				setConnectionLoadError( true );
+				setConnectionLoading( false );
 				return;
 			}
 
-			setConnectionLoading( true );
 			setConnectionLoadError( false );
 			try {
 				const response = await window.fetch( accountOverviewUrl, {
