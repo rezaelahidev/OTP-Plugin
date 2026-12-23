@@ -231,5 +231,7 @@ The Dashboard connection card reads the normalized account snapshot from `GET /w
 
 The UI renders only the documented `unconfigured`, `connected`, `disconnected`, `unavailable`, and `error` states. It validates the response shape before rendering and never derives connection status from the saved-credential flags in the editable settings draft. A failed/malformed REST response is presented as a dashboard loading error, not as disconnected credentials. A stale snapshot receives a separate cached-data notice.
 
-The card announces loading and status changes with accessible live regions, exposes a clear route to General settings for credential management, and uses logical CSS properties plus UI Kit tokens for RTL/LTR support. The provider operation remains unverified, so the current backend returns `unconfigured` or `unavailable`; the UI does not claim that a real provider connection was tested. No SMS or voice verification is sent.
+The card announces loading and status changes with accessible live regions, exposes a retry action for REST load failures and a clear route to General settings for credential management, and uses logical CSS properties plus UI Kit tokens for RTL/LTR support. The provider operation remains unverified, so the current backend returns `unconfigured` or `unavailable`; the UI does not claim that a real provider connection was tested. No SMS or voice verification is sent.
+
+The English POT and Persian PO source catalogs are updated with the card strings. Compiled JavaScript translation JSON and MO files must be regenerated from the built assets through the repository's localization workflow after `npm run build`; they are not hand-edited in this source-only change.
 
