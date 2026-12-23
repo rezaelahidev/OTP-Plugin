@@ -632,6 +632,34 @@
 	font-weight: 500;
 }
 
+#otp-plugin-admin-app .otp-app__connection-message {
+	border-inline-start: 3px solid var(--mp-neutral-300);
+	padding-inline-start: var(--mp-space-3);
+}
+
+#otp-plugin-admin-app .otp-app__connection-message.is-connected {
+	border-inline-start-color: var(--mp-brand-500);
+}
+
+#otp-plugin-admin-app .otp-app__connection-message.is-disconnected,
+#otp-plugin-admin-app .otp-app__connection-message.is-error {
+	border-inline-start-color: var(--mp-red);
+}
+
+#otp-plugin-admin-app .otp-app__connection-message.is-unavailable {
+	border-inline-start-color: var(--mp-orange);
+}
+
+#otp-plugin-admin-app .otp-app__connection-stale {
+	margin: var(--mp-space-2) 0 0;
+	color: var(--mp-orange);
+	font-size: var(--mp-fs-xs);
+}
+
+#otp-plugin-admin-app .otp-app__connection-settings {
+	margin-block-start: var(--mp-space-3);
+}
+
 #otp-plugin-admin-app .otp-app__notice {
 	margin: 0 0 var(--mp-space-4);
 	border: 0;
