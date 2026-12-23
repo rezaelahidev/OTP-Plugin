@@ -40,6 +40,7 @@ import {
 } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
 import { LogsPanel } from './LogsPanel';
+
 type ProviderDescriptionListProps = {
 	description: string;
 	className?: string;
@@ -162,6 +163,7 @@ function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
 		useState< DashboardConnectionSnapshot | null >( null );
 	const [ loading, setLoading ] = useState( active );
 	const [ loadError, setLoadError ] = useState( false );
+	const [ retryCount, setRetryCount ] = useState( 0 );
 
 	useEffect( () => {
 		if ( ! active ) {
@@ -220,7 +222,7 @@ function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
 		return () => {
 			cancelled = true;
 		};
-	}, [ active, bootstrap?.accountOverviewUrl, bootstrap?.nonce ] );
+	}, [ active, bootstrap?.accountOverviewUrl, bootstrap?.nonce, retryCount ] );
 
 	const statusCopy = snapshot
 		? getDashboardConnectionCopy( snapshot.connection.status )
@@ -244,10 +246,17 @@ function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
 					<strong>{ __( 'Could not load status', 'melipayamak-otp' ) }</strong>
 					<p>
 						{ __(
-							'The account status could not be loaded. Reload the dashboard and try again.',
+							'The account status could not be loaded. Try again or reload the dashboard.',
 							'melipayamak-otp'
 						) }
 					</p>
+					<button
+						className="button button-secondary"
+						type="button"
+						onClick={ () => setRetryCount( ( count ) => count + 1 ) }
+					>
+						{ __( 'Try again', 'melipayamak-otp' ) }
+					</button>
 				</div>
 			) }
 			{ ! loading && ! loadError && snapshot && statusCopy && (
