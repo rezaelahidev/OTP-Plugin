@@ -5,7 +5,7 @@
  * @package MelipayamakOTP
  */
 
-declare(strict_types=1);
+declare( strict_types=1 );
 
 namespace Melipayamak\Otp\Tests;
 
@@ -16,7 +16,6 @@ use WP_Error;
 use WP_REST_Request;
 
 final class DashboardAccountOverviewControllerTest extends TestCase {
-
 	protected function setUp(): void {
 		parent::setUp();
 		melipayamak_otp_test_reset_state();
