@@ -296,7 +296,7 @@ function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
 			</a>
 		</SettingsCard>
 	);
-};
+}
 
 export function SectionPanels( {
 	activeTabId,
