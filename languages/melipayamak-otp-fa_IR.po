@@ -2969,3 +2969,78 @@ msgstr "برای ثبت سفارش، ابتدا باید وارد حساب کا�
 #: includes/WooCommerce/WooCommerceCheckoutBlock.php
 msgid "Sign in"
 msgstr "ورود"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Loading connection status…"
+msgstr "در حال بارگذاری وضعیت اتصال…"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Could not load status"
+msgstr "بارگذاری وضعیت اتصال انجام نشد"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The account status could not be loaded. Reload the dashboard and try again."
+msgstr "وضعیت حساب بارگذاری نشد. پیشخوان را دوباره بارگذاری کنید و مجدداً تلاش کنید."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connected"
+msgstr "متصل"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider confirmed the account connection using a read-only check."
+msgstr "ارائه‌دهنده اتصال حساب را از طریق یک بررسی فقط‌خواندنی تأیید کرده است."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Credentials rejected"
+msgstr "اطلاعات ورود رد شده است"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider rejected the saved credentials. Review the Legacy WebService profile in General settings."
+msgstr "ارائه‌دهنده اطلاعات ورود ذخیره‌شده را نپذیرفت. پروفایل Legacy WebService را در تنظیمات عمومی بررسی کنید."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Select the Legacy WebService profile and configure its credentials in General settings."
+msgstr "پروفایل Legacy WebService را انتخاب کرده و اطلاعات ورود آن را در تنظیمات عمومی وارد کنید."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Could not verify"
+msgstr "تأیید اتصال ممکن نیست"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider returned an unexpected response. The connection status could not be verified."
+msgstr "ارائه‌دهنده پاسخی غیرمنتظره برگرداند و وضعیت اتصال قابل تأیید نیست."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Status unavailable"
+msgstr "وضعیت نامشخص"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider connection has not been verified. Account information is currently unavailable."
+msgstr "اتصال به ارائه‌دهنده تأیید نشده است. اطلاعات حساب در حال حاضر در دسترس نیست."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Showing cached information; the latest refresh is not available."
+msgstr "اطلاعات ذخیره‌شده در حافظه موقت نمایش داده می‌شود؛ آخرین به‌روزرسانی در دسترس نیست."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection status has not been loaded."
+msgstr "وضعیت اتصال هنوز بارگذاری نشده است."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Manage provider credentials"
+msgstr "مدیریت اطلاعات ورود ارائه‌دهنده"
