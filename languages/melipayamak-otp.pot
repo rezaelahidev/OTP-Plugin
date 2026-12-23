@@ -2863,7 +2863,7 @@ msgstr ""
 
 
 #: src/admin/components/SectionPanels.tsx
-msgid "The account status could not be loaded. Reload the dashboard and try again."
+msgid "The account status could not be loaded. Try again or reload the dashboard."
 msgstr ""
 
 
@@ -2924,4 +2924,9 @@ msgstr ""
 
 #: src/admin/components/SectionPanels.tsx
 msgid "Manage provider credentials"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Try again"
 msgstr ""
