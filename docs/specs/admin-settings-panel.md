@@ -334,3 +334,10 @@ The Styles panel owns the site-wide defaults for authentication logo alignment, 
 - The terms destination selector uses local WordPress pages. No selection leaves the terms text unlinked.
 - Gutenberg block and shortcode instances may override logo alignment, site name, site-name position, and terms page without changing site-wide defaults.
 - All new values are persisted under the existing `styles` settings group; no separate settings store or schema migration is introduced.
+
+
+## M22 — Dashboard connection status
+
+The Dashboard connection card reads the administrator-only account overview endpoint from the localized `accountOverviewUrl` bootstrap value. It sends the WordPress REST nonce and same-origin cookies, validates the normalized response before rendering, and maps only the documented connection states. Saved credential presence in the editable settings draft is not used to infer a connected/disconnected state.
+
+A failed or malformed dashboard request is rendered as a generic load error. The card links to the General tab for credential management and uses accessible live announcements. Provider verification remains unavailable until the provider confirms a safe read-only operation; the card must not send an SMS or voice call to test connectivity. See [M22 dashboard account data](./m22-dashboard-account-data.md).
