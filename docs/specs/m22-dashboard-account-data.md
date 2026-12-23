@@ -208,6 +208,18 @@ Rules:
 | D-06 | The dashboard should remove received SMS. | User-requested; implement in issue #148. |
 | D-07 | Use short-lived caching and explicit refresh. | Proposed for issue #144; finalize with implementation review. |
 
-## 11. Change log
+## 11. Backend implementation status (issue #144)
+
+The account overview service and administrator REST boundary are now scaffolded. The service reads only the private Legacy WebService credential profile to distinguish `unconfigured` from `unavailable`; it does not expose credential values. Until the provider confirms the operation-specific contracts listed in section 3, all account metrics remain explicitly `unavailable` and the connection is never reported as `connected` or `disconnected` based only on saved credentials.
+
+Routes:
+
+- `GET /wp-json/melipayamak-otp/v1/dashboard/account` returns the cached normalized snapshot.
+- `POST /wp-json/melipayamak-otp/v1/dashboard/account/refresh` invalidates the account-overview transient and rebuilds the snapshot. Both routes require `manage_options` and a valid `X-WP-Nonce` REST nonce.
+
+The transient is site-scoped and expires after five minutes. The refresh route only invalidates this cache; neither route performs provider I/O, sends an SMS, changes settings, or affects OTP delivery. The DTO contains no credentials or raw provider response. Daily count/date/timezone, credit amount/unit, line records, and purchased entitlements remain null/unavailable pending provider confirmation.
+
+## 12. Change log
 
 - 2026-12-22: Initial M22 research specification. Recorded official SDK method evidence, transport/security gaps, operation status, normalized DTO proposal, timezone/cache rules, and implementation gates.
+- 2026-12-22: Documented issue #144's fail-closed backend scaffold, protected REST routes, five-minute cache, and the continued provider-contract gate.

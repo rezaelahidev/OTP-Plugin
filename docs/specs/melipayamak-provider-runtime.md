@@ -227,3 +227,12 @@ Provider configuration reuses the existing non-autoloaded `melipayamak_otp_setti
 - [ ] Update documentation and localization artifacts in the same change.
 - [ ] Validate PHP 8.3 and 8.4, JavaScript quality, localization quality, WordPress integration, and Playwright E2E checks.
 - [ ] Report exact commit, CI run, remaining risks, and whether any real SMS/network request occurred.
+
+
+## M22 dashboard account overview
+
+The administrator dashboard account overview is isolated from OTP delivery. Its service reads the private `melipayamak_otp_settings` option only to determine whether the Legacy WebService credential profile is configured. It does not reuse Console REST/Auth Token credentials and does not invoke any provider operation until the account-information contract is confirmed by MeliPayamak.
+
+The read endpoint is `GET /wp-json/melipayamak-otp/v1/dashboard/account`; the explicit cache refresh endpoint is `POST /wp-json/melipayamak-otp/v1/dashboard/account/refresh`. Both require `manage_options` and a valid `X-WP-Nonce` REST nonce. The service caches the normalized snapshot for five minutes; refresh invalidates only this transient. Unverified metrics remain unavailable (with null values), and configured credentials never imply a verified connection. No account overview request sends an SMS, initiates OTP delivery, or logs credentials/provider payloads.
+
+See [M22 Dashboard Account Data Contract](./m22-dashboard-account-data.md) for the provider-operation gates and DTO.

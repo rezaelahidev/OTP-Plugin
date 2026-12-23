@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Melipayamak\Otp;
 
 use Melipayamak\Otp\Admin\AdminPage;
+use Melipayamak\Otp\Admin\DashboardAccountOverviewController;
 use Melipayamak\Otp\Admin\Assets;
 use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Authentication\AuthenticationController;
@@ -17,6 +18,7 @@ use Melipayamak\Otp\Authentication\AuthenticationSchema;
 use Melipayamak\Otp\Authentication\AuthenticationService;
 use Melipayamak\Otp\Authentication\OtpChallengeRepository;
 use Melipayamak\Otp\Authentication\UnavailableOtpDeliveryGateway;
+use Melipayamak\Otp\Provider\MeliPayamakAccountOverviewService;
 use Melipayamak\Otp\Provider\MeliPayamakOtpDeliveryGateway;
 use Melipayamak\Otp\Provider\MeliPayamakProviderConfiguration;
 use Melipayamak\Otp\Provider\MeliPayamakRecipientFormatter;
@@ -175,6 +177,9 @@ final class Plugin {
 	 */
 	private $provider_test_controller;
 
+	/** Administrator-only dashboard account overview endpoint. @var DashboardAccountOverviewController */
+	private $dashboard_account_overview_controller;
+
 	/**
 	 * Creates the plugin and its administration components.
 	 *
@@ -228,6 +233,9 @@ final class Plugin {
 			);
 
 		$this->provider_test_controller = new MeliPayamakProviderTestController( $delivery_gateway );
+		$this->dashboard_account_overview_controller = new DashboardAccountOverviewController(
+			new MeliPayamakAccountOverviewService()
+		);
 
 		$authentication_service = new AuthenticationService(
 			$this->phone_identity_service,
@@ -275,6 +283,7 @@ final class Plugin {
 		$this->authentication_schema->register();
 		$this->authentication_controller->register();
 		$this->provider_test_controller->register();
+		$this->dashboard_account_overview_controller->register();
 		$this->authentication_embed_controller->register();
 		$this->elementor_integration->register();
 		$this->register_woocommerce_bootstrap();
