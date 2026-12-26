@@ -47,11 +47,14 @@ Primary public references reviewed:
 - [Official SDK REST response model](https://github.com/Melipayamak/melipayamak-Asp.net-Core/blob/master/RestClientAsync.cs)
 - [Official SDK Branch implementation](https://github.com/Melipayamak/melipayamak-php/blob/master/src/Branch.php)
 - [Official SDK Users implementation](https://github.com/Melipayamak/melipayamak-php/blob/master/src/Users.php)
+- [MeliPayamak GetTodaySent documentation](https://docs.melipayamak.com/webservice-soap/actions-reports/actions-get-today-sent)
+- [Official Go SDK SOAP endpoint definitions](https://github.com/Melipayamak/melipayamak-Go-golang/blob/master/soap/soap_base.go)
+- [Official Go SDK GetTodaySent method](https://github.com/Melipayamak/melipayamak-Go-golang/blob/master/soap/soap_client.go)
 - [Official SDK Webservices index](https://github.com/Melipayamak/Webservices)
 
 The SDK README explicitly distinguishes the REST SMS service from SOAP services and says advanced methods may require SOAP. Its code is useful to locate operations, but its transport implementation contains legacy HTTP URLs and disables TLS verification in the REST client. OTP-Plugin must not copy those unsafe transport settings.
 
-### 3.2 Candidate operations
+### 3.2 Provider operations
 
 | Dashboard concept | SDK evidence | Current assessment | Implementation decision |
 |---|---|---|---|
@@ -60,7 +63,7 @@ The SDK README explicitly distinguishes the REST SMS service from SOAP services 
 | Today's sent SMS | Branch::getTodaySent() invokes SOAP GetTodaySent on the Actions service with username/password. | Implemented against the HTTPS Actions endpoint https://api.payamak-panel.com/post/actions.asmx, confirmed by the official Go SDK. The SOAP response contains the integer GetTodaySentResult counter. | Display the validated non-negative integer returned by the provider. No local date or timezone is derived or required for this counter. Negative provider results are unavailable, never displayed as a count. |
 | Account credit | SmsRest::getCredit() calls /api/SendSMS/GetCredit with username/password. The README lists it under REST SMS balance. | Implemented. Value is validated as a non-negative decimal string; the SDK response does not define a currency or display unit. | Display the exact provider value without a currency/unit suffix or floating-point conversion. |
 
-### 3.3 SDK request details (candidate evidence, not final API approval)
+### 3.3 SDK request details and secure transport
 
 The official `SmsRest` source constructs the REST base as `https://rest.payamak-panel.com/api/` and appends the `SendSMS` service path. Its `getCredit()` and `getNumbers()` methods POST form-encoded fields `username` and `password` to:
 
@@ -73,11 +76,11 @@ The official Go SDK invokes SOAP GetTodaySent with username/password against htt
 
 The dashboard does not call the Users SOAP service or query account-management, transaction, expiry, or purchase data.
 
-### 3.4 Direct documentation gap
+### 3.4 Contract and runtime verification boundary
 
-The reviewed public docs portal is the provider's source of truth, but the operation-specific account-information pages for the above methods could not be located/verified during this research. The SDK and its README are official supporting evidence, not a substitute for missing endpoint documentation.
+The provider's [GetTodaySent SOAP documentation](https://docs.melipayamak.com/webservice-soap/actions-reports/actions-get-today-sent) defines the operation result as GetTodaySentResult. The official Go SDK confirms the HTTPS Actions endpoint and request fields. GetUserNumbers is called through the documented HTTPS REST operation; the implementation accepts only the provider status envelope and Data[].Number string records.
 
-The implemented read-only operations use the existing Legacy WebService credential pair. Keep the parsers strict: a malformed GetUserNumbers record or non-scalar GetTodaySent result must remain an error/unavailable state, never be guessed into a display value. Verify the returned line list and daily counter on the target account using the site-side runbook. Do not use production credentials to reverse-engineer undocumented response variants.
+The repository cannot verify the user's live account response without the target site's saved credentials. The site-side runbook therefore requires comparing the returned dedicated-line list and daily counter against the provider account. A malformed record or non-scalar GetTodaySent result remains an error/unavailable state, never a guessed display value.
 
 ## 4. Connection status contract
 
