@@ -247,7 +247,8 @@ function DashboardAccountOverviewCards( {
 
 	function getMetricDescription(
 		status: DashboardMetricStatus | undefined,
-		unavailableMessage: string
+		unavailableMessage: string,
+	availableMessage = __( 'The count below is reported by the provider.', 'melipayamak-otp' )
 	): string {
 		if ( loadError ) {
 			return __(
@@ -261,7 +262,7 @@ function DashboardAccountOverviewCards( {
 		}
 
 		if ( status === 'available' ) {
-			return __( 'The count below is reported by the provider.', 'melipayamak-otp' );
+			return availableMessage;
 		}
 
 		return __( unavailableMessage, 'melipayamak-otp' );
@@ -393,6 +394,7 @@ function DashboardAccountOverviewCards( {
 						) }
 					</p>
 				) }
+			</SettingsCard>
 			<SettingsCard title={ __( 'SMS credits', 'melipayamak-otp' ) }>
 				<p className="otp-app__status-value" role="status" aria-live="polite">
 					{ loading
@@ -410,7 +412,8 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.credits.status,
-						'The provider credit response and its unit have not been verified yet.'
+						'The provider credit response and its unit have not been verified yet.',
+						__( 'The amount and unit below are reported by the provider.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -452,7 +455,8 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.purchased_entitlements.status,
-						'The provider has not confirmed a purchased-credentials data contract.'
+						'The provider has not confirmed a purchased-credentials data contract.',
+						__( 'The following items are reported by the provider.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -463,6 +467,7 @@ function DashboardAccountOverviewCards( {
 						) }
 					</p>
 				) }
+			</SettingsCard>
 			</SettingsCard>
 		</>
 	);
