@@ -13,7 +13,9 @@ const authenticationStyles = path.resolve(
 function renderForm(
 	purpose: 'login' | 'registration',
 	mode: 'otp' | 'password' | 'both',
-	customFields: boolean
+	customFields: boolean,
+	deliveryChannels: Array< 'sms' | 'voice' > = [],
+	defaultChannel: 'sms' | 'voice' = 'sms'
 ): string {
 	const registrationFields =
 		purpose === 'registration' && customFields
@@ -32,6 +34,13 @@ function renderForm(
 			  '></div>'
 			: '';
 
+	const deliverySelector =
+		deliveryChannels.length > 1
+			? '<fieldset class="mp-otp-auth__delivery" data-delivery-selector><legend>روش دریافت کد</legend><div class="mp-otp-auth__delivery-options">' + deliveryChannels.map( ( channel ) => '<label><input type="radio" name="delivery_channel" value="' + channel + '" ' + ( channel === defaultChannel ? 'checked' : '' ) + '>' + ( channel === 'sms' ? 'دریافت کد با پیامک' : 'دریافت کد با تماس صوتی' ) + '</label>' ).join( '' ) + '</div></fieldset>'
+			: deliveryChannels.length === 1
+				? '<input type="hidden" name="delivery_channel" value="' + deliveryChannels[ 0 ] + '">'
+				: '';
+
 	return (
 		'<section data-auth-panel="' +
 		purpose +
@@ -42,6 +51,7 @@ function renderForm(
 		'" data-mode="' +
 		mode +
 		'">' +
+		deliverySelector +
 		'<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step><label for="otp-phone-' +
 		purpose +
 		'">شماره تلفن همراه</label><input id="otp-phone-' +
@@ -71,6 +81,8 @@ function createMarkup(
 		mode?: 'otp' | 'password' | 'both';
 		dir?: 'ltr' | 'rtl';
 		template?: 'basic' | 'digikala' | 'snapp' | 'tapsi' | 'occasion';
+		deliveryChannels?: Array< 'sms' | 'voice' >;
+		defaultChannel?: 'sms' | 'voice';
 	} = {}
 ): string {
 	const customFields = Boolean( options.customFields );
@@ -85,9 +97,9 @@ function createMarkup(
 	return (
 		'<div id="otp-auth" class="mp-otp-auth mp-otp-auth--template-' + template + '" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
 		tabs +
-		renderForm( 'login', mode, customFields ) +
+		renderForm( 'login', mode, customFields, options.deliveryChannels || [], options.defaultChannel || 'sms' ) +
 		( customFields
-			? renderForm( 'registration', mode, customFields )
+			? renderForm( 'registration', mode, customFields, options.deliveryChannels || [], options.defaultChannel || 'sms' )
 			: '' ) +
 		'</div>'
 	);
@@ -204,6 +216,57 @@ test( 'automatically requests an OTP at eleven Persian or Latin phone digits', a
 		phone: '۰۹۱۲۳۴۵۶۷۸۹',
 		purpose: 'login',
 	} );
+} );
+
+test( 'submits the selected delivery channel and binds resend to the issued challenge', async ( { page } ) => {
+	const requests: Array< Record< string, unknown > > = [];
+	let challenge = 0;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requests.push( route.request().postDataJSON() );
+		challenge += 1;
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'channel-challenge-' + challenge,
+				channel: 'voice',
+				expires_in: 300,
+				resend_after: 0,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { deliveryChannels: [ 'sms', 'voice' ], defaultChannel: 'sms' } )
+	);
+	await page.getByLabel( 'دریافت کد با تماس صوتی' ).check();
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await expect.poll( () => requests.length ).toBe( 1 );
+	expect( requests[ 0 ] ).toEqual( {
+		phone: '09123456789',
+		purpose: 'login',
+		channel: 'voice',
+	} );
+	await expect( page.locator( '[data-delivery-selector]' ) ).toBeDisabled();
+	await page.locator( '[data-auth-resend]' ).click();
+	await expect.poll( () => requests.length ).toBe( 2 );
+	expect( requests[ 1 ] ).toEqual( {
+		phone: '09123456789',
+		purpose: 'login',
+		channel: 'voice',
+		resend_challenge_id: 'channel-challenge-1',
+	} );
+} );
+
+test( 'uses the only enabled channel without rendering a redundant selector', async ( { page } ) => {
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { deliveryChannels: [ 'voice' ], defaultChannel: 'voice' } )
+	);
+	await expect( page.locator( '[data-delivery-selector]' ) ).toHaveCount( 0 );
+	await expect( page.locator( '[name="delivery_channel"]' ) ).toHaveValue( 'voice' );
 } );
 
 test( 'automatically verifies when the configured OTP is complete', async ( { page } ) => {
