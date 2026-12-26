@@ -62,7 +62,7 @@ final class AuthenticationLandingPageTemplate {
 			return $templates;
 		}
 
-		$templates[ self::CLASSIC_TEMPLATE ] = __('Login/Register', 'melipayamak-otp');
+		$templates[ self::CLASSIC_TEMPLATE ] = __( 'Login/Register', 'melipayamak-otp' );
 
 		return $templates;
 	}
@@ -75,14 +75,14 @@ final class AuthenticationLandingPageTemplate {
 	 * when the plugin is loaded in an unsupported or partial environment.
 	 */
 	public function register_block_template(): void {
-		if ( ! function_exists( 'register_block_template' ) ) {
+		if ( ! function_exists( 'register_block_template' ) || ! function_exists( 'wp_is_block_theme' ) || ! wp_is_block_theme() ) {
 			return;
 		}
 
 		register_block_template(
 			self::BLOCK_TEMPLATE,
 			array(
-				'title'       => 'صفحه ورود و ثبت‌نام ملی پیامک',
+				'title'       => __( 'Login/Register', 'melipayamak-otp' ),
 				'content'     => '<!-- wp:post-content /-->',
 				'post_types'  => array( 'page' ),
 				'plugin'      => 'melipayamak-otp',
