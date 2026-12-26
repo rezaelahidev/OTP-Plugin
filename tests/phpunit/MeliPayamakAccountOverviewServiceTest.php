@@ -280,7 +280,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 					'content_type' => 'application/json',
 				),
 				self::TODAY_ENDPOINT => array(
-					'body' => '<GetTodaySentResult>3</GetTodaySentResult>',
+					'body' => '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetTodaySentResponse><GetTodaySentResult>3</GetTodaySentResult></GetTodaySentResponse></soap:Body></soap:Envelope>',
 					'content_type' => 'text/xml',
 				),
 			);
