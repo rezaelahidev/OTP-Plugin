@@ -32,7 +32,7 @@ final class MeliPayamakAccountOverviewService {
 	 * Returns a cached account overview or fetches a fresh provider snapshot.
 	 *
 	 * GetCredit2 is checked first. If it succeeds, the two independent read-only
-	 * metrics are fetched. A failed GetCredit check short-circuits the remaining
+	 * metrics are fetched. A failed GetCredit2 check short-circuits the remaining
 	 * calls because the account credentials could not be verified.
 	 *
 	 * @param bool $force_refresh Whether to invalidate the current account cache.
@@ -189,6 +189,10 @@ final class MeliPayamakAccountOverviewService {
 				'password' => $password,
 			)
 		);
+
+		if ( ! is_string( $body ) ) {
+			return new \\WP_Error( 'melipayamak_account_request_encoding_error' );
+		}
 
 		$response = wp_remote_post(
 			self::CREDIT_ENDPOINT,
