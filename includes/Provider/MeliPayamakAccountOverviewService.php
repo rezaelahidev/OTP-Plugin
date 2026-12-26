@@ -191,7 +191,7 @@ final class MeliPayamakAccountOverviewService {
 		);
 
 		if ( ! is_string( $body ) ) {
-			return new \\WP_Error( 'melipayamak_account_request_encoding_error' );
+			return new \WP_Error( 'melipayamak_account_request_encoding_error' );
 		}
 
 		$response = wp_remote_post(
