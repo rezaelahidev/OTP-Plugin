@@ -19,8 +19,9 @@ The server checks the selected mode on every authentication action. A browser-si
 All routes use POST and return WordPress REST responses:
 
 - `/wp-json/melipayamak-otp/v1/auth/otp/request`
-  - JSON: `{ "phone": "...", "purpose": "login" | "registration" }`
-  - Returns an accepted response with an opaque challenge identifier, expiry duration, and resend delay.
+  - JSON: `{ "phone": "...", "purpose": "login" | "registration", "channel": "sms" | "voice" }`; `channel` is optional for older clients and resolves to the configured default.
+  - Resend requests may include `resend_challenge_id`; the server reads the original channel from that active challenge. A supplied channel must match it and cannot override it.
+  - Returns an accepted response with an opaque challenge identifier, expiry duration, resend delay, and resolved visitor channel.
 - `/wp-json/melipayamak-otp/v1/auth/otp/verify`
   - JSON: `{ "phone": "...", "challenge_id": "...", "code": "...", "password": "optional registration password" }`
   - Verifies and consumes the challenge, then authenticates an existing verified identity or creates a new account when registration is enabled.
@@ -36,7 +37,8 @@ The routes intentionally have public permission callbacks because visitors must 
 - Codes are generated with PHP's cryptographically secure `random_int()`.
 - Challenge IDs use `random_bytes()`; code digests are keyed HMACs bound to the challenge ID.
 - Phone and remote-address identifiers are stored as keyed digests, not plaintext.
-- Challenge records are site-scoped in `{$wpdb->prefix}melipayamak_otp_challenges`.
+- Challenge records are site-scoped in `{$wpdb->prefix}melipayamak_otp_challenges`; `delivery_channel` stores only the allowlisted `sms` or `voice` value.
+- The authentication schema upgrade backfills active legacy challenges from the migrated default channel; if no safe channel can be recovered, it consumes those active challenges.
 - Codes expire, can be attempted only up to the configured failure limit, and are consumed atomically on success. The resend cooldown and rolling limits constrain new challenges; each issued challenge remains independently one-time until expiry.
 - A failed delivery deletes the corresponding challenge.
 - Challenge records older than one day are pruned during request checks.
@@ -56,13 +58,13 @@ The routes intentionally have public permission callbacks because visitors must 
 
 `OtpDeliveryGateway` remains the only delivery boundary. The production composition root selects `MeliPayamakOtpDeliveryGateway` when a valid Legacy WebService profile and delivery configuration are present; otherwise it retains `UnavailableOtpDeliveryGateway`. The configured provider returns provider-independent `OtpDeliveryResult` outcomes (`accepted`, `rejected`, or `indeterminate`) and an optional receipt ID, which is persisted only in the existing challenge row's internal `provider_receipt_id` column. The unconfigured fallback may return `WP_Error`, which `AuthenticationService` normalizes to a rejection.
 
-The private `otp.sender_mode` setting selects one of five operations:
+The visitor channel is resolved server-side from the optional `channel` value or the configured default. SMS then uses the private `otp.sender_mode` setting to select one of four SMS operations; voice uses the existing Voice SOAP operation. The browser never supplies a provider transport mode.
 
 - `default`: REST `SendOTP` with the configured sender line and generated code.
 - `specific`: REST `SendSMS` with the configured sender line and full `otp.custom_message` after replacing every `{{otp}}` occurrence.
 - `service`: REST `BaseServiceNumber` with the approved body ID and ordered, semicolon-delimited pattern arguments.
 - `smart`: SmartSMS REST with the configured primary and fallback sender values.
-- `voice`: the isolated `SendVoiceOtp` SOAP operation; no sender line is passed.
+- Voice channel: the isolated `SendVoiceOtp` SOAP operation; no sender line is passed.
 
 All configured modes require the Legacy WebService credential profile. The Console REST/Auth Token profile is not interchangeable. The browser never submits a provider mode, sender line, body ID, credentials, or raw provider payload. See [M16.6 sender integration](m16-6-unified-sender-auth-integration.md), [M16.8 final sender settings/migration](m16-2-unified-sender-settings.md), and the [provider runtime specification](melipayamak-provider-runtime.md) for operation and migration details.
 
