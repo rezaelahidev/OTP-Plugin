@@ -430,8 +430,8 @@ msgid "ورود"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:177
-#: includes/Frontend/AuthenticationFormRenderer.php:479
-#: includes/Frontend/AuthenticationFormRenderer.php:577
+#: includes/Frontend/AuthenticationFormRenderer.php:481
+#: includes/Frontend/AuthenticationFormRenderer.php:582
 #: assets/js/authentication-form.js:247
 msgid "ایجاد حساب کاربری"
 msgstr ""
@@ -446,8 +446,8 @@ msgstr ""
 msgid "ادامه"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:477
-#: includes/Frontend/AuthenticationFormRenderer.php:577
+#: includes/Frontend/AuthenticationFormRenderer.php:479
+#: includes/Frontend/AuthenticationFormRenderer.php:582
 #: assets/js/authentication-form.js:162
 #: assets/js/authentication-form.js:241
 msgid "ارسال کد"
@@ -552,8 +552,8 @@ msgstr ""
 msgid "لطفاً این فیلد را بررسی کنید."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:502
-#: includes/Frontend/AuthenticationFormRenderer.php:585
+#: includes/Frontend/AuthenticationFormRenderer.php:504
+#: includes/Frontend/AuthenticationFormRenderer.php:594
 #: assets/js/authentication-form.js:347
 msgid "ارسال مجدد رمز"
 msgstr ""
@@ -568,23 +568,23 @@ msgstr ""
 msgid "بازگشت به ورود"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:540
+#: includes/Frontend/AuthenticationFormRenderer.php:549
 msgid "شماره موبایل"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:552
+#: includes/Frontend/AuthenticationFormRenderer.php:561
 msgid "گذرواژه"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:555
+#: includes/Frontend/AuthenticationFormRenderer.php:564
 msgid "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:560
+#: includes/Frontend/AuthenticationFormRenderer.php:569
 msgid "کد تأیید"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:563
+#: includes/Frontend/AuthenticationFormRenderer.php:572
 #, php-format
 msgid "رقم %d از %d کد تأیید"
 msgstr ""
@@ -597,24 +597,24 @@ msgstr ""
 msgid "ارسال شده است."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:569
+#: includes/Frontend/AuthenticationFormRenderer.php:578
 msgid "تغییر شماره"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:575
+#: includes/Frontend/AuthenticationFormRenderer.php:584
 msgid "ثبت نام به منزله پذیرش "
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:578
-#: includes/Frontend/AuthenticationFormRenderer.php:581
+#: includes/Frontend/AuthenticationFormRenderer.php:587
+#: includes/Frontend/AuthenticationFormRenderer.php:590
 msgid "قوانین و مقررات"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:583
+#: includes/Frontend/AuthenticationFormRenderer.php:592
 msgid " سایت خواهد بود."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:616
+#: includes/Frontend/AuthenticationFormRenderer.php:672
 msgid "یک گزینه را انتخاب کنید"
 msgstr ""
 
