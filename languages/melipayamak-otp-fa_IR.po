@@ -948,3 +948,15 @@ msgstr ""
 #: includes/Admin/Settings.php:507
 msgid "Schema version must be 4."
 msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:618
+msgid "روش دریافت کد"
+msgstr "روش دریافت کد"
+
+#: includes/Frontend/AuthenticationFormRenderer.php:622
+msgid "دریافت کد با پیامک"
+msgstr "دریافت کد با پیامک"
+
+#: includes/Frontend/AuthenticationFormRenderer.php:622
+msgid "دریافت کد با تماس صوتی"
+msgstr "دریافت کد با تماس صوتی"
