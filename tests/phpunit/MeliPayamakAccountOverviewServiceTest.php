@@ -11,18 +11,81 @@ namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Provider\MeliPayamakAccountOverviewService;
 use PHPUnit\Framework\TestCase;
+use WP_Error;
 
 final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
-		delete_transient( 'melipayamak_otp_account_overview_v1' );
 		delete_option( 'melipayamak_otp_settings' );
 	}
 
-	public function test_missing_legacy_credentials_are_reported_as_unconfigured(): void {
+	private function configure_credentials(): void {
+		update_option(
+			'melipayamak_otp_settings',
+			array(
+				'credentials' => array(
+					'auth_model' => 'legacy_webservice',
+					'legacy_webservice' => array(
+						'username' => 'synthetic-user',
+						'password' => 'synthetic-password',
+					),
+				),
+			),
+			false
+		);
+		( new MeliPayamakAccountOverviewService() )->get_overview( true );
+	}
+
+	/**
+	 * Intercepts WordPress HTTP requests without making a network connection.
+	 *
+	 * @param string|WP_Error $body Response body or transport error.
+	 * @param array|null      $captured_args Captures request arguments.
+	 * @param string|null     $captured_url Captures request URL.
+	 * @return callable
+	 */
+	private function mock_provider_response( $body, ?array &$captured_args = null, ?string &$captured_url = null ): callable {
+		$callback = static function ( $preempt, $args, $url ) use ( $body, &$captured_args, &$captured_url ) {
+			if ( 'https://rest.payamak-panel.com/api/SendSMS/GetCredit' !== $url ) {
+				return $preempt;
+			}
+
+			$captured_args = $args;
+			$captured_url  = $url;
+
+			if ( is_wp_error( $body ) ) {
+				return $body;
+			}
+
+			return array(
+				'headers'  => array( 'content-type' => 'application/json; charset=utf-8' ),
+				'body'     => $body,
+				'response' => array(
+					'code'    => 200,
+					'message' => 'OK',
+				),
+				'cookies'  => array(),
+				'filename' => null,
+			);
+		};
+
+		add_filter( 'pre_http_request', $callback, 10, 3 );
+		return $callback;
+	}
+
+	public function test_missing_legacy_credentials_are_reported_as_unconfigured_without_provider_io(): void {
+		$called = false;
+		$filter = static function ( $preempt ) use ( &$called ) {
+			$called = true;
+			return $preempt;
+		};
+		add_filter( 'pre_http_request', $filter, 10, 1 );
+
 		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview();
 
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertFalse( $called );
 		$this->assertSame( 'unconfigured', $overview['connection']['status'] );
 		$this->assertNull( $overview['credits']['amount'] );
 		$this->assertSame( 'unavailable', $overview['credits']['status'] );
@@ -30,50 +93,98 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( array(), $overview['purchased_entitlements']['items'] );
 	}
 
-	public function test_configured_legacy_credentials_do_not_claim_a_verified_connection(): void {
-		update_option(
-			'melipayamak_otp_settings',
-			array(
-				'credentials' => array(
-					'auth_model' => 'legacy_webservice',
-					'legacy_webservice' => array(
-						'username' => 'synthetic-user',
-						'password' => 'synthetic-password',
-					),
-				),
-			),
-			false
+	public function test_get_credit_verifies_connection_and_returns_provider_balance_without_guessing_a_unit(): void {
+		$this->configure_credentials();
+		$args = null;
+		$url  = null;
+		$filter = $this->mock_provider_response(
+			'{"Value":"125000.5","RetStatus":1,"StrRetStatus":"Ok"}',
+			$args,
+			$url
 		);
 
-		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview();
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
 
-		$this->assertSame( 'unavailable', $overview['connection']['status'] );
-		$this->assertArrayNotHasKey( 'username', $overview );
-		$this->assertArrayNotHasKey( 'password', $overview );
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertSame( 'https://rest.payamak-panel.com/api/SendSMS/GetCredit', $url );
+		$this->assertSame( 'connected', $overview['connection']['status'] );
+		$this->assertSame( 'available', $overview['credits']['status'] );
+		$this->assertSame( '125000.5', $overview['credits']['amount'] );
+		$this->assertNull( $overview['credits']['unit'] );
+		$this->assertSame( true, $args['sslverify'] );
+		$this->assertSame( 0, $args['redirection'] );
+		$this->assertSame( 16384, $args['limit_response_size'] );
+		$this->assertSame(
+			array(
+				'username' => 'synthetic-user',
+				'password' => 'synthetic-password',
+			),
+			json_decode( $args['body'], true )
+		);
 		$this->assertStringNotContainsString( 'synthetic-user', wp_json_encode( $overview ) );
 		$this->assertStringNotContainsString( 'synthetic-password', wp_json_encode( $overview ) );
 	}
 
-	public function test_explicit_refresh_invalidates_the_cached_snapshot(): void {
-		$service = new MeliPayamakAccountOverviewService();
-		$first = $service->get_overview();
-
-		update_option(
-			'melipayamak_otp_settings',
-			array(
-				'credentials' => array(
-					'auth_model' => 'legacy_webservice',
-					'legacy_webservice' => array(
-						'username' => 'synthetic-user',
-						'password' => 'synthetic-password',
-					),
-				),
-			),
-			false
+	public function test_provider_rejection_does_not_claim_connected_or_disconnected_without_documented_auth_mapping(): void {
+		$this->configure_credentials();
+		$filter = $this->mock_provider_response(
+			'{"Value":"-1","RetStatus":35,"StrRetStatus":"InvalidData"}'
 		);
 
-		$this->assertSame( 'unconfigured', $service->get_overview()['connection']['status'] );
-		$this->assertSame( 'unavailable', $service->get_overview( true )['connection']['status'] );
-		$this->assertNotSame( $first['connection']['status'], $service->get_overview()['connection']['status'] );
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertSame( 'unavailable', $overview['connection']['status'] );
+		$this->assertSame( 'unavailable', $overview['credits']['status'] );
+		$this->assertNull( $overview['credits']['amount'] );
+	}
+
+	public function test_malformed_provider_response_is_an_error_not_a_successful_connection(): void {
+		$this->configure_credentials();
+		$filter = $this->mock_provider_response( '{"Value":"not-a-balance","RetStatus":1}' );
+
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertSame( 'error', $overview['connection']['status'] );
+		$this->assertSame( 'error', $overview['credits']['status'] );
+	}
+
+	public function test_transport_failure_is_unavailable_and_does_not_expose_provider_details(): void {
+		$this->configure_credentials();
+		$filter = $this->mock_provider_response( new WP_Error( 'synthetic_network_error', 'private diagnostic' ) );
+
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertSame( 'unavailable', $overview['connection']['status'] );
+		$this->assertStringNotContainsString( 'private diagnostic', wp_json_encode( $overview ) );
+	}
+
+	public function test_successful_snapshot_is_cached_until_explicit_refresh(): void {
+		$this->configure_credentials();
+		$requests = 0;
+		$filter = static function ( $preempt, $args, $url ) use ( &$requests ) {
+			if ( 'https://rest.payamak-panel.com/api/SendSMS/GetCredit' !== $url ) {
+				return $preempt;
+			}
+			++$requests;
+			return array(
+				'headers'  => array(),
+				'body'     => '{"Value":"25","RetStatus":1,"StrRetStatus":"Ok"}',
+				'response' => array( 'code' => 200, 'message' => 'OK' ),
+				'cookies'  => array(),
+				'filename' => null,
+			);
+		};
+		add_filter( 'pre_http_request', $filter, 10, 3 );
+
+		$service = new MeliPayamakAccountOverviewService();
+		$service->get_overview( true );
+		$service->get_overview();
+		$service->get_overview( true );
+
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertSame( 2, $requests );
 	}
 }
