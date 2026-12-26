@@ -102,7 +102,7 @@ final class DashboardAccountOverviewController {
 	/**
 	 * Invalidates and rebuilds the overview after an explicit administrator action.
 	 *
-	 * @return WP_REST_Response
+	 * @return WP_REST_Response|WP_Error
 	 */
 	public function refresh_overview() {
 		$rate_limit_key = 'melipayamak_otp_dashboard_refresh_' . get_current_user_id();
