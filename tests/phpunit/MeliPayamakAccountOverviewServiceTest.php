@@ -235,10 +235,23 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertNull( $overview['today_sent']['count'] );
 	}
 
-	public function test_soap_fault_and_entity_declarations_are_rejected(): void {
+	public function test_entity_declarations_are_rejected(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
 		$responses[ self::TODAY_ENDPOINT ]['body'] = '<!DOCTYPE x [<!ENTITY x SYSTEM "file:///etc/passwd">]><soap:Envelope><soap:Body><GetTodaySentResult>&x;</GetTodaySentResult></soap:Body></soap:Envelope>';
+		$filter = $this->mock_provider_responses( $responses );
+
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		$this->remove_provider_filter( $filter );
+		$this->assertSame( 'error', $overview['today_sent']['status'] );
+		$this->assertNull( $overview['today_sent']['count'] );
+	}
+
+	public function test_soap_fault_is_rejected(): void {
+		$this->configure_credentials();
+		$responses = $this->success_responses();
+		$responses[ self::TODAY_ENDPOINT ]['body'] = '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><soap:Fault><faultcode>soap:Server</faultcode><faultstring>Provider error</faultstring></soap:Fault></soap:Body></soap:Envelope>';
 		$filter = $this->mock_provider_responses( $responses );
 
 		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
