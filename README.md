@@ -6,21 +6,29 @@ OTP delivery is implemented through one provider-independent `OtpDeliveryGateway
 
 ## MeliPayamak OTP delivery
 
-Configure the **Legacy WebService** username and password/API key in General settings. This adapter does not use the separate Console REST/Auth Token profile. Select one of the following sender modes:
+Configure the **Legacy WebService** username and password/API key in General settings. This adapter does not use the separate Console REST/Auth Token profile.
 
-| Sender mode | Provider operation | Required configuration |
+Schema v4 separates the visitor-facing delivery channel from the provider transport. Visitors can choose only between **SMS** and **voice call** when both channels are enabled. Administrators enable each channel and choose the default in the Delivery settings card. Provider operations, sender lines, and credentials remain server-side.
+
+| Visitor channel | Server-side transport |
+|---|---|
+| **sms** | One of the four SMS sender modes configured by **otp.sender_mode** |
+| **voice** | Voice SOAP **SendVoiceOtp**; no sender line |
+
+The **otp.sender_mode** setting is SMS-only and accepts these values:
+
+| SMS sender mode | Provider operation | Required configuration |
 |---|---|---|
-| `default` | REST `SendOTP` | Sender line; provider's fixed OTP message |
-| `specific` | REST `SendSMS` | Sender line and complete custom message containing `{{otp}}` |
-| `service` | REST `BaseServiceNumber` | Approved `bodyId` and ordered pattern arguments containing at least one OTP part |
-| `smart` | SmartSMS REST | Primary sender line and two ordered fallback sender values |
-| `voice` | Voice SOAP `SendVoiceOtp` | No sender line; Legacy WebService credentials |
+| **default** | REST **SendOTP** | Sender line; provider's fixed OTP message |
+| **specific** | REST **SendSMS** | Sender line and complete custom message containing **{{otp}}** |
+| **service** | REST **BaseServiceNumber** | Approved **bodyId** and ordered pattern arguments containing at least one OTP part |
+| **smart** | SmartSMS REST | Primary sender line and two ordered fallback sender values |
 
 - **Default:** Uses the provider's fixed OTP message and the configured sender line.
-- **Specific:** Sends the administrator-authored full message as `text`. Every `{{otp}}` occurrence is replaced with the generated code immediately before dispatch. The message is sent through REST `SendSMS`, not `BaseServiceNumber`.
-- **Service:** Sends the approved body ID as a separate `bodyId` field and the ordered pattern arguments in the provider's `text` field. Pattern arguments preserve their configured order; parts within each argument are joined with a single space, and outer arguments are serialized with semicolons. Each completed argument is capped at 100 bytes.
-- **Smart:** Sends the generated OTP content through the provider's form-encoded `Smartsms/Send` REST operation. The three configured values map in order to `from`, `fromSupportOne`, and `fromSupportTwo`. The primary value is required; the SDK call includes both fallback fields even when their configured values are blank. Whether the provider accepts blank fallback values remains an external contract limitation.
-- **Voice:** Uses the separate HTTPS SOAP `SendVoiceOtp` operation. It passes username, password, recipient, and generated code; it does not use a sender line.
+- **Specific:** Sends the administrator-authored full message as text. Every **{{otp}}** occurrence is replaced with the generated code immediately before dispatch. The message is sent through REST **SendSMS**, not **BaseServiceNumber**.
+- **Service:** Sends the approved body ID as a separate field and the ordered pattern arguments in the provider's text field. Pattern arguments preserve their configured order; parts within each argument are joined with a single space, and outer arguments are serialized with semicolons. Each completed argument is capped at 100 bytes.
+- **Smart:** Sends the generated OTP content through the provider's form-encoded **Smartsms/Send** REST operation. The three configured values map in order to **from**, **fromSupportOne**, and **fromSupportTwo**. The primary value is required; the SDK call includes both fallback fields even when their configured values are blank. Whether the provider accepts blank fallback values remains an external contract limitation.
+- **Voice:** Uses the separate HTTPS SOAP **SendVoiceOtp** operation. It passes username, password, recipient, and generated code; it does not use a sender line or an SMS sender mode.
 
 The provider REST operations use fixed HTTPS endpoints, verified TLS, redirects disabled, bounded timeouts, and bounded response sizes. Default and Service use JSON request bodies; Specific and Smart use form-encoded request bodies. A provider receipt means the provider accepted the request, not that the handset received the message. Timeouts, malformed responses, and other ambiguous outcomes are not retried automatically.
 
