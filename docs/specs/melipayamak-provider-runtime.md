@@ -243,3 +243,9 @@ See [M22 Dashboard Account Data Contract](./m22-dashboard-account-data.md) for t
 The account overview service calls only the fixed HTTPS REST GetCredit endpoint. The request uses the Legacy WebService credential pair in an application/x-www-form-urlencoded body, matching the official PHP SDK. It sets TLS verification on, disables redirects, bounds the timeout and response size, and never logs request or response content. The normalized DTO exposes only a validated decimal account-credit string and connection state; the response does not establish a currency or unit, so neither is invented.
 
 Tests intercept pre_http_request and assert the endpoint, request fields, TLS/redirect/size options, success parsing, mismatched text-status rejection, malformed response, transport failure, cache behavior, and credential redaction. No live API call is part of automated tests.
+
+### M22 GetUserNumbers contract boundary
+
+The official PHP SDK exposes `SmsRest::getNumbers()` and posts the Legacy WebService username/password to `https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers`. The official C# SDK also exposes this HTTPS operation, but its method returns the raw response body as a string instead of a typed list model. These sources confirm the operation and transport, not the shape of the returned list or any active/inactive field. Keep the Dashboard's dedicated-lines metric unavailable until MeliPayamak confirms the response schema and status semantics; do not infer them from sample integrations or parse an undocumented `Value` shape.
+
+The official PHP Branch SDK's `getTodaySent()` still constructs its SOAP client from `http://api.payamak-panel.com/post/Actions.asmx?wsdl`. No HTTPS equivalent or daily timezone was confirmed. Do not call it from OTP-Plugin.
