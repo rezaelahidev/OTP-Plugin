@@ -196,8 +196,6 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		remove_filter( 'pre_http_request', $filter, 10 );
 		$this->assertSame( 2, $requests );
 	}
-}
-
 
 	public function test_failed_refresh_falls_back_to_last_successful_snapshot_as_stale(): void {
 		$this->configure_credentials();
@@ -216,3 +214,4 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( '900.25', $overview['credits']['amount'] );
 		$this->assertTrue( $overview['stale'] );
 	}
+}
