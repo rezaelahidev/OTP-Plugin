@@ -2923,7 +2923,7 @@ msgstr ""
 
 
 #: src/admin/components/SectionPanels.tsx
-msgid "Manage provider credentials"
+msgid "Manage melipayamak credentials"
 msgstr ""
 
 

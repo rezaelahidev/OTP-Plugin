@@ -292,7 +292,7 @@ function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
 				className="button button-secondary otp-app__connection-settings"
 				href="#general"
 			>
-				{ __( 'Manage provider credentials', 'melipayamak-otp' ) }
+				{ __( 'Manage melipayamak credentials', 'melipayamak-otp' ) }
 			</a>
 		</SettingsCard>
 	);
