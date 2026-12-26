@@ -212,26 +212,22 @@ The English POT, Persian PO, and generated Persian JavaScript catalog were updat
 
 
 
-## 14. Dedicated lines and today's sent SMS presentation (issue #146)
+## 14. Dedicated lines and today's sent SMS implementation (issue #146)
 
-The Dashboard reads the `dedicated_lines` and `today_sent` fields from the same administrator-only account overview response used by the connection card. The browser validates both metric objects and only renders a numeric count when the normalized metric status is `available` and the count is a non-negative safe integer. A provider-reported zero is distinct from an unavailable value; unavailable values remain `null` and are never displayed as zero.
+The Dashboard reads both metrics from the same administrator-only account overview response. The backend calls the read-only REST GetUserNumbers endpoint and validates the provider status envelope plus every Data[].Number string before returning the list. The UI displays the returned line strings in LTR direction. It does not label them active/inactive, calculate an active-line count, or infer whether a line is compatible with a configured sender mode. An empty provider Data array is a valid empty list; malformed records make the metric unavailable/error rather than being silently dropped.
 
-The current service intentionally returns both metrics as `unavailable` with `count: null`. The `GetUserNumbers` HTTPS REST operation is confirmed in official SDKs, but the official C# wrapper exposes only the raw response body and does not define the returned list schema or active/inactive semantics. The secure endpoint/response contract for today's sent count and the provider's daily reporting date/timezone have not been verified. When the daily metric becomes available, its normalized response must include both a reporting date and timezone; the UI validates and displays that context alongside the count. The UI therefore explains why each metric is unavailable instead of inferring line ownership or displaying an unverified count. No additional provider request is made, no received-SMS API is used, and no OTP delivery behavior changes.
+Today's sent SMS is fetched from the HTTPS Actions SOAP endpoint using GetTodaySent and the existing Legacy WebService credentials. The response's GetTodaySentResult is parsed as a scalar integer and displayed directly. A provider-returned zero is valid; negative values, malformed XML, SOAP faults, and transport errors are not displayed as counts. No local date or timezone is required or derived.
 
-All account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The Today Received SMS card is removed; the remaining account overview cards continue to share one request.
+All account overview cards continue to share one read request and the existing five-minute cache/manual refresh behavior. Provider requests are server-side, TLS-verified, bounded, and intercepted with synthetic fixtures in automated tests. No received-SMS API, SMS send, voice call, or OTP delivery change is introduced.
 
-Issue #146 remains open until provider contracts are confirmed and the metric values can be verified end to end.
+Issue #146 implementation is included in the current PR; site-side verification against the configured provider account remains part of final acceptance.
 
 
-## 15. Account credit and purchased credentials presentation (issue #147)
+## 15. Account credit presentation (issue #147)
 
-The Dashboard account overview includes dedicated cards for account credit and purchased credentials. Both values are read from the existing normalized account-overview response; the frontend does not make additional provider requests.
+The Dashboard account-credit card reads the normalized credits metric populated by the read-only GetCredit operation. The backend validates the complete provider success envelope and a non-negative decimal string before exposing the value. The frontend displays the exact provider string without floating-point conversion or an invented currency/unit suffix.
 
-The account-credit DTO is populated by the read-only GetCredit request only after RetStatus = 1 and a non-negative decimal Value are validated. The amount is rendered as the exact provider string without floating-point conversion. unit remains null and the UI deliberately displays no currency or unit suffix because the verified response contract does not define one.
-
-Purchased credentials are accepted only as a provider-defined list of non-empty labels when the metric status is `available`. An empty list is shown as empty only when the provider explicitly reports the metric as available. The current backend returns `status: unavailable` and an empty array; the UI does not present that array as a verified empty account. Transaction history, expiry dates, account details, dedicated numbers, and SMS credits are not substituted for purchased entitlements.
-
-The cards use the existing account overview loading, request-error, provider-error, unavailable, and stale-cache states and follow the existing UI Kit dashboard card styles. GetCredit is called server-side; purchased entitlements remain unavailable because no verified provider contract establishes this concept. Issue #147 was closed as implemented with the unsupported purchased-entitlements metric deliberately deferred, not as confirmation that the provider supports it.
+The card uses the shared account overview loading, request-error, provider-error, unavailable, and stale-cache states and follows the existing UI Kit dashboard styles. Purchased credentials/entitlements are not part of the Dashboard scope or DTO.
 
 
 ## 16. Today Received SMS removal (issue #148)
