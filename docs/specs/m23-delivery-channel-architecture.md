@@ -2,7 +2,7 @@
 milestone: 23
 issue: 161
 title: "M23.1 — Delivery Method Architecture & Requirements Audit"
-status: proposed
+status: implemented
 ---
 
 # M23.1 — Delivery Method Architecture & Requirements Audit
