@@ -7,10 +7,10 @@
 
 declare(strict_types=1);
 
-namespace Melipayamak\\Otp\\Tests;
+namespace Melipayamak\Otp\Tests;
 
-use Melipayamak\\Otp\\Provider\\MeliPayamakAccountOverviewService;
-use PHPUnit\\Framework\\TestCase;
+use Melipayamak\Otp\Provider\MeliPayamakAccountOverviewService;
+use PHPUnit\Framework\TestCase;
 use WP_Error;
 
 final class MeliPayamakAccountOverviewServiceTest extends TestCase {
