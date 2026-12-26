@@ -76,6 +76,17 @@ final class MeliPayamakProviderConfiguration {
 		$sender_mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] )
 			? $otp['sender_mode']
 			: 'unconfigured';
+		$delivery = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
+		if ( isset( $delivery['channels'], $delivery['default_channel'] ) && is_array( $delivery['channels'] ) ) {
+			$channel = $delivery['default_channel'];
+			if ( 'voice' === $channel && ! empty( $delivery['channels']['voice']['enabled'] ) ) {
+				$sender_mode = 'voice';
+			} elseif ( 'sms' === $channel && ! empty( $delivery['channels']['sms']['enabled'] ) && in_array( $sender_mode, array( 'default', 'specific', 'service', 'smart' ), true ) ) {
+				// Keep the configured SMS transport mode for the selected SMS channel.
+			} else {
+				return null;
+			}
+		}
 		$mode_map = array(
 			'default'  => 'direct_otp',
 			'specific' => 'custom_sms',

@@ -341,3 +341,20 @@ The Styles panel owns the site-wide defaults for authentication logo alignment, 
 The Dashboard connection card reads the administrator-only account overview endpoint from the localized `accountOverviewUrl` bootstrap value. It sends the WordPress REST nonce and same-origin cookies, validates the normalized response before rendering, and maps only the documented connection states. Saved credential presence in the editable settings draft is not used to infer a connected/disconnected state.
 
 A failed or malformed dashboard request is rendered as a generic load error. The card links to the General tab for credential management and uses accessible live announcements. Provider verification remains unavailable until the provider confirms a safe read-only operation; the card must not send an SMS or voice call to test connectivity. See [M22 dashboard account data](./m22-dashboard-account-data.md).
+
+
+## M23 — Visitor-facing delivery channel settings (schema v4)
+
+The current General tab separates visitor-facing delivery availability from the provider transport configuration:
+
+- SMS and voice-call availability are independently controlled under **Visitor delivery channels**.
+- The SMS provider transport remains configured separately through `otp.sender_mode` (`default`, `specific`, `service`, or `smart`). The visitor-facing control never exposes these transport operations.
+- Voice availability requires the Legacy WebService profile, which owns the existing Voice SOAP integration.
+- The default visitor channel must be one of the enabled channels. When the last channel is disabled, the default is cleared.
+- The settings schema is version 4. Schema-v3 SMS modes are preserved and migrate to SMS enabled/default; schema-v3 voice mode migrates to voice enabled/default while resetting the SMS transport to unconfigured. Unconfigured legacy modes remain disabled.
+- During M23.2, the provider configuration adapter continues to resolve the configured default channel so existing authentication continues to use the same delivery path. M23.3 adds the request-level channel choice and binds the selected channel to each OTP challenge.
+
+The source of truth for the new settings shape, validation and migration behavior is [M23 delivery-channel architecture](./m23-delivery-channel-architecture.md).
+
+
+M23.2 also requires the Legacy WebService profile and both saved server-side credentials before either visitor channel can be enabled. SMS additionally requires a configured SMS transport mode. Redacted credential-state flags guide the admin UI only; server-side validation checks actual persisted credential values after applying credential updates, so submitted status booleans cannot authorize delivery.

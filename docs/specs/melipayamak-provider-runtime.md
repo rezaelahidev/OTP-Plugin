@@ -8,9 +8,9 @@ This specification defines the production OTP provider adapter, its settings con
 
 The Dashboard account overview is a separate read-only capability and must not be coupled to OTP delivery. Its operation evidence, unresolved provider questions, normalized data contract, transport/security requirements, and caching policy are defined in [M22 Dashboard Account Data Contract](./m22-dashboard-account-data.md). Do not implement candidate operations marked unverified in that specification. In particular, do not copy the official SDK's legacy HTTP SOAP endpoints or disabled TLS verification into this plugin.
 
-## M16.8 final five-mode contract (authoritative)
+## M16.8 final five-mode contract (historical schema-v3 state)
 
-This section is the current production contract and supersedes any earlier mode mapping or transport summary elsewhere in this document. The operation-specific details below remain useful where they agree with this section.
+This section records the pre-M23 schema-v3 contract. The operation-specific transport details below remain authoritative, but visitor-facing channel selection and the current settings schema are superseded by the M23.2 addendum below.
 
 | Canonical `otp.sender_mode` | Internal gateway mode | Provider operation | Required configuration |
 |---|---|---|---|
@@ -69,11 +69,26 @@ All configured modes require `credentials.auth_model=legacy_webservice`. The Con
 
 ### Schema and experimental flags
 
-The current settings schema is version 3. Version-1 `provider.delivery_method=direct_otp` migrates to `default`, and `pattern` migrates to `service`; the old `login_register.line_number` is used only if `otp.sender_line` is empty. Version-2 `otp.sender_mode=specific` migrates to `default` because it represented Direct OTP before custom REST SMS was introduced. The migration initializes `otp.custom_message` if missing. Unknown/newer versions remain untouched.
+The current settings schema is version 4. The v1→v3 and v2→v3 migrations remain unchanged, then the v3→v4 migration separates the visitor-facing delivery channel from the provider transport: SMS modes (`default`, `specific`, `service`, `smart`) are preserved and migrate to SMS enabled/default; `voice` migrates to `otp.sender_mode=unconfigured` with voice enabled/default; unconfigured or invalid modes leave both channels disabled. Unknown/newer versions remain untouched. See the M23.2 addendum below for the current channel contract.
 
 The plugin-root `.env` flags `MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD` and `MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES` control admin presentation only. They are independent, default off, and only the exact value `1` enables each. Neither flag selects a sender mode or activates provider delivery. The Service `bodyId` field is not gated by the pattern-variable flag.
 
 No shared sender-line enumeration or selector is supported. M16.3 / #61 remains not planned. The `provider.pattern_variant` setting is retained for compatibility and ignored by runtime dispatch, which always uses REST `BaseServiceNumber`.
+
+## M23.2 — Schema-v4 delivery-channel configuration
+
+The active persisted settings contract is now schema version 4. Provider transport and visitor-facing channel are separate:
+
+| Setting | Meaning |
+|---|---|
+| `otp.sender_mode` | SMS transport only: `default`, `specific`, `service`, or `smart`; `unconfigured` disables SMS transport. |
+| `delivery.channels.sms.enabled` | Whether visitors may request SMS delivery. |
+| `delivery.channels.voice.enabled` | Whether visitors may request a voice call. |
+| `delivery.default_channel` | Current default channel, `sms`, `voice`, or empty when no channel is enabled. |
+
+Voice is no longer an SMS sender mode. It continues to use the existing Voice SOAP `SendVoiceOtp` transport and the Legacy WebService credentials. SMS requires a configured SMS sender mode. The General tab exposes independent channel availability controls and a default-channel selector; it does not expose provider operation names to visitors. The server validates that the default is enabled and that each enabled channel has its required configuration.
+
+During M23.2, `MeliPayamakProviderConfiguration` resolves the schema-v4 default channel to the existing provider transport. This is a compatibility bridge: until M23.3 introduces request-level visitor selection and challenge-bound resend, authentication continues to use the administrator's default channel. Do not remove this bridge before the M23.3 request and challenge integration is complete.
 
 ## Delivery boundary
 
@@ -251,3 +266,6 @@ The Dashboard calls the HTTPS REST operation `https://rest.payamak-panel.com/api
 ### M22 GetTodaySent counter
 
 The official Go SDK defines the Actions SOAP endpoint as `https://api.payamak-panel.com/post/actions.asmx` and invokes `GetTodaySent` with username/password. The response's `GetTodaySentResult` is an integer counter. OTP-Plugin posts SOAP 1.1 over HTTPS with TLS verification, redirects disabled, bounded timeout/response size, and a strict scalar parser. A non-negative integer including zero is displayed directly; negative results, SOAP faults, malformed XML, and transport failures are not counts. No local timezone/date calculation is required.
+
+
+M23.2 channel availability is valid only when the Legacy WebService profile is selected and both WebService credentials are stored. SMS additionally requires its configured sender transport and mode-specific values. The settings endpoint validates actual stored credentials after applying any submitted credential updates; public configured-state booleans are never treated as proof of credentials. This ensures an enabled/default channel always has a usable server-side provider profile.

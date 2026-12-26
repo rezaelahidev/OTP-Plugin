@@ -146,3 +146,28 @@ No provider-specific branching belongs in the five templates.
 ## Open implementation verification
 
 Repository inspection confirmed that `OtpChallengeRepository` persists explicit columns and currently has no delivery-channel field. M23.3 therefore requires a versioned challenge-table migration and a server-side `delivery_channel` field on each challenge. `MeliPayamakOtpDeliveryGateway` already owns both the SMS dispatcher and isolated Voice SOAP transport, so it can retain one gateway boundary while receiving a server-resolved channel/transport selection. The implementation must split provider configuration so the SMS sender-mode enum excludes voice while the same existing Voice SOAP transport remains available through the voice channel.
+
+
+## M23.2 — Administrator delivery-channel configuration
+
+The schema-v4 settings contract is implemented as an independent `delivery` group:
+
+- `delivery.channels.sms.enabled` and `delivery.channels.voice.enabled` are independent booleans.
+- `delivery.default_channel` accepts `sms`, `voice`, or an empty value only when no channel is enabled. A non-empty default must identify an enabled channel.
+- SMS can be enabled only after an SMS transport mode other than `unconfigured` has been selected. The existing `otp.sender_mode` remains limited to the four SMS transports.
+- Voice can be enabled only while the Legacy WebService authentication profile is selected; credentials and provider operations remain server-side.
+- The General settings tab owns a dedicated visitor-facing delivery card, separate from the provider transport controls. Disabling the current default selects the remaining enabled channel, or clears the default when none remain.
+- The controls use the existing WordPress settings components and UI Kit styling, with explanatory Persian translations in the locale catalog.
+
+### Schema-v3 migration
+
+- Existing SMS modes are preserved exactly, SMS is enabled, voice is disabled, and SMS becomes the default.
+- Existing `voice` mode is moved out of `otp.sender_mode`; the SMS mode becomes `unconfigured`, voice is enabled, and voice becomes the default.
+- Missing, invalid, or unconfigured modes leave both channels disabled and no default selected.
+- The provider configuration adapter resolves the schema-v4 default channel to the existing transport during this transitional issue. This preserves current default-channel authentication behavior until M23.3 adds explicit visitor-selected channel handling and challenge-bound resend.
+- Schema migrations remain idempotent and preserve credentials and unrelated settings.
+
+
+### M23.2 credential availability guard
+
+Enabling either SMS or voice requires the Legacy WebService profile to be selected and both its username and password to be present in the server-side credential store. SMS additionally requires a configured SMS sender mode and its mode-specific values. The admin UI uses the redacted configured-state flags to guide the administrator, but the server validates the actual stored credential values after applying any credential updates in the same settings request. Client-submitted `username_configured` / `password_configured` booleans are informational only and must never authorize either channel. Clearing credentials while a channel is enabled must fail safely until the channel is disabled or valid credentials are supplied.

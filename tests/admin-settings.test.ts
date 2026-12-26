@@ -87,6 +87,31 @@ describe( 'OTP admin settings draft state', () => {
 		expect( validateSettings( settings ) ).toHaveProperty( [ 'otp.sender_line' ] );
 	} );
 
+	it( 'validates enabled delivery channels and their default independently of SMS transport', () => {
+		const settings = cloneSettings( DEFAULT_SETTINGS );
+		settings.otp.sender_mode = 'service';
+		settings.provider.pattern_body_id = 123;
+		settings.delivery.channels.sms.enabled = true;
+		settings.delivery.default_channel = 'voice';
+		expect( validateSettings( settings ) ).toHaveProperty( [ 'delivery.default_channel' ] );
+
+		settings.delivery.default_channel = 'sms';
+		settings.credentials.auth_model = 'legacy_webservice';
+		expect( validateSettings( settings ) ).toHaveProperty( [ 'delivery.channels.sms.enabled' ] );
+
+		settings.credentials.legacy_webservice.username_configured = true;
+		settings.credentials.legacy_webservice.password_configured = true;
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.delivery.channels.voice.enabled = true;
+		settings.delivery.default_channel = 'voice';
+		expect( validateSettings( settings ) ).toEqual( {} );
+
+		settings.delivery.channels.voice.enabled = false;
+		settings.delivery.default_channel = 'voice';
+		expect( validateSettings( settings ) ).toHaveProperty( [ 'delivery.default_channel' ] );
+	} );
+
 	it( 'requires the primary sender line when Smart delivery is selected', () => {
 		const settings = cloneSettings( DEFAULT_SETTINGS );
 		settings.otp.sender_mode = 'smart';
