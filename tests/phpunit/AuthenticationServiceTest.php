@@ -197,8 +197,16 @@ final class AuthenticationServiceTest extends TestCase {
 		$settings = Settings::defaults();
 		$settings['delivery']['channels']['sms']['enabled'] = true;
 		$settings['delivery']['default_channel'] = 'sms';
-		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->set_auth_settings( $settings );
 		$this->service = new AuthenticationService( $identity_service, new OtpChallengeRepository( $this->database ), $this->delivery );
+	}
+
+	private function set_auth_settings( array $settings ): void {
+		if ( empty( $settings['delivery']['default_channel'] ) ) {
+			$settings['delivery']['channels']['sms']['enabled'] = true;
+			$settings['delivery']['default_channel'] = 'sms';
+		}
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 	}
 
 	private function add_verified_user( int $user_id, string $phone, string $password ): void {
