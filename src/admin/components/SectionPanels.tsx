@@ -269,7 +269,8 @@ function DashboardAccountOverviewCards( {
 	const statusCopy = snapshot
 		? getDashboardConnectionCopy( snapshot.connection.status )
 		: null;
-	const numberFormatter = new Intl.NumberFormat( bootstrap?.locale );
+	const dashboardLocale = bootstrap?.locale?.replace( /_/g, '-' );
+	const numberFormatter = new Intl.NumberFormat( dashboardLocale );
 
 	function formatCreditAmount( amount: string ): string {
 		const [ integerPart, fractionPart ] = amount.split( '.' );
@@ -285,7 +286,7 @@ function DashboardAccountOverviewCards( {
 		const localizedFraction = fractionPart
 			.split( '' )
 			.map( ( digit ) =>
-				new Intl.NumberFormat( bootstrap?.locale, {
+				new Intl.NumberFormat( dashboardLocale, {
 					useGrouping: false,
 					maximumFractionDigits: 0,
 				} ).format( Number( digit ) )
