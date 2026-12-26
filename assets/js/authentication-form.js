@@ -792,20 +792,20 @@
 			this.form
 				.querySelectorAll( '[name="delivery_channel"]' )
 				.forEach( ( input ) => {
-				input.addEventListener( 'change', () => {
-					if ( this.model.challengeId ) {
-						return;
-					}
-					this.autoSubmittedPhone = '';
-					if (
-						this.model.phoneDigits.length === 11 &&
-						this.view.phoneInput.checkValidity()
-					) {
-						this.autoSubmittedPhone = this.model.phoneDigits;
-						this.autoRequestOtp();
-					}
+					input.addEventListener( 'change', () => {
+						if ( this.model.challengeId ) {
+							return;
+						}
+						this.autoSubmittedPhone = '';
+						if (
+							this.model.phoneDigits.length === 11 &&
+							this.view.phoneInput.checkValidity()
+						) {
+							this.autoSubmittedPhone = this.model.phoneDigits;
+							this.autoRequestOtp();
+						}
+					} );
 				} );
-			} );
 
 			this.view.phoneInput.addEventListener( 'input', () => {
 				const phone = this.model.phone;
