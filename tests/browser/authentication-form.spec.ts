@@ -260,6 +260,40 @@ test( 'submits the selected delivery channel and binds resend to the issued chal
 	} );
 } );
 
+
+test( 'allows changing delivery channel and retrying after an initial delivery error', async ( { page } ) => {
+	const requests: Array< Record< string, unknown > > = [];
+	let attempt = 0;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requests.push( route.request().postDataJSON() );
+		attempt += 1;
+		await route.fulfill( {
+			status: attempt === 1 ? 503 : 200,
+			contentType: 'application/json',
+			body: JSON.stringify(
+				attempt === 1
+					? { code: 'otp_delivery_unavailable', message: 'Unavailable', data: { status: 503 } }
+					: { accepted: true, challenge_id: 'recovered-channel-challenge', channel: 'voice', expires_in: 300, resend_after: 30 }
+			),
+		} );
+	} );
+
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { deliveryChannels: [ 'sms', 'voice' ], defaultChannel: 'sms' } )
+	);
+	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await expect.poll( () => requests.length ).toBe( 1 );
+	await expect( page.locator( '[data-delivery-selector]' ) ).toBeEnabled();
+	await page.getByLabel( 'دریافت کد با تماس صوتی' ).check();
+	await expect.poll( () => requests.length ).toBe( 2 );
+	expect( requests[ 1 ] ).toEqual( {
+		phone: '09123456789',
+		purpose: 'login',
+		channel: 'voice',
+	} );
+} );
+
 test( 'uses the only enabled channel without rendering a redundant selector', async ( { page } ) => {
 	await loadAuthenticationPage(
 		page,
