@@ -12,9 +12,8 @@ status: implementation
 - A provider method name in an SDK is not enough to implement a dashboard metric. Verify endpoint transport, request fields, response envelope, returned data shape, access scope, and business meaning independently.
 - The Dashboard connection check uses the read-only Legacy WebService `GetCredit` REST operation. A valid provider response is required before rendering `Connected`; saved credentials alone never establish connection.
 - Keep provider credit as the exact validated decimal string. Do not assign a currency, SMS unit, or other unit unless MeliPayamak defines it.
-- The official SDK exposes `GetUserNumbers` over HTTPS REST, but the reviewed official .NET wrapper returns a raw response body string and does not provide a typed list schema. Do not guess its JSON shape or derive active-line counts until MeliPayamak confirms the response contract and active/inactive semantics.
-- The official PHP Branch SDK's `GetTodaySent` method uses an HTTP SOAP WSDL. Do not downgrade transport security. Require a provider-confirmed HTTPS endpoint, account scope, daily boundary, and timezone before implementing this metric.
-- Do not reinterpret Users-service account details, transactions, expiry dates, dedicated numbers, or SMS credit as purchased credentials/entitlements.
+- `GetUserNumbers` is used as a read-only HTTPS REST operation to display the account's dedicated lines. Validate the provider status envelope and each `Data[].Number` value. Display the line strings only; do not infer active/inactive status or calculate an active-line count.
+- `GetTodaySent` uses the official Go SDK's HTTPS Actions SOAP endpoint (`https://api.payamak-panel.com/post/actions.asmx`). Parse `GetTodaySentResult` as a non-negative integer and display it directly; do not derive a local date or timezone.
 - Keep generic provider rejection separate from an invalid-credentials state until MeliPayamak documents stable authentication-specific error codes.
 
 ## Security and lifecycle
@@ -35,8 +34,8 @@ status: implementation
 - Provider tests must intercept `pre_http_request`, use synthetic credentials, and never call a live provider endpoint or send SMS/voice messages.
 - Report static source inspection, automated test execution, build/CI, and browser-based RTL/LTR runtime verification as separate evidence. Never claim visual acceptance from source inspection alone.
 
-## Remaining M22 provider questions
+## Remaining M22 site-side verification
 
-- Confirm the `GetUserNumbers` response schema and whether each number exposes an active/inactive state.
-- Confirm a secure `GetTodaySent` endpoint and the provider's daily reporting timezone/date boundary.
-- Confirm whether purchased credentials/entitlements are a real customer-facing account concept, and if so provide its endpoint, permissions, and fields.
+- Confirm that the GetUserNumbers list matches the dedicated lines shown in the provider account.
+- Confirm that the Dashboard's GetTodaySent counter matches the provider's GetTodaySentResult value.
+- Complete the Persian RTL/English LTR, responsive, keyboard/focus, loading/error/stale, and manual-refresh acceptance checks on the target WordPress site.
