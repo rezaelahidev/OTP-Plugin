@@ -111,13 +111,21 @@ describe( 'dashboard account overview contract', () => {
 
 	it( 'accepts provider credit values without inventing a unit', () => {
 		const overview = createOverview();
-		overview.credits = { status: 'available', amount: '1250.50', unit: null };
+		overview.credits = { status: 'available', amount: '1250.50', unit: 'rial' };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+	} );
+
+	it( 'requires the rial unit for an available credit balance', () => {
+		const overview = createOverview();
+		overview.credits = { status: 'available', amount: '1250', unit: null };
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
+		overview.credits = { status: 'available', amount: '1250', unit: 'toman' as 'rial' };
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
 	} );
 
 	it( 'rejects malformed credit amounts', () => {
 		const overview = createOverview();
-		overview.credits = { status: 'available', amount: '1,250', unit: null };
+		overview.credits = { status: 'available', amount: '1,250', unit: 'rial' };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
 	} );
 
