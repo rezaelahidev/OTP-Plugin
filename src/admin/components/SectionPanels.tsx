@@ -271,6 +271,30 @@ function DashboardAccountOverviewCards( {
 		: null;
 	const numberFormatter = new Intl.NumberFormat( bootstrap?.locale );
 
+	function formatCreditAmount( amount: string ): string {
+		const [ integerPart, fractionPart ] = amount.split( '.' );
+		const formattedInteger = numberFormatter.format( BigInt( integerPart ) );
+
+		if ( ! fractionPart ) {
+			return formattedInteger;
+		}
+
+		const decimalSeparator =
+			numberFormatter.formatToParts( 1.1 ).find( ( part ) => part.type === 'decimal' )
+				?.value ?? '.';
+		const localizedFraction = fractionPart
+			.split( '' )
+			.map( ( digit ) =>
+				new Intl.NumberFormat( bootstrap?.locale, {
+					useGrouping: false,
+					maximumFractionDigits: 0,
+				} ).format( Number( digit ) )
+			)
+			.join( '' );
+
+		return formattedInteger + decimalSeparator + localizedFraction;
+	}
+
 	function renderMetricValue(
 		status: DashboardMetricStatus,
 		count: number | null
@@ -310,7 +334,7 @@ function DashboardAccountOverviewCards( {
 	return (
 		<>
 			<SettingsCard
-				title={ __( 'Connection status', 'melipayamak-otp' ) }
+				title={ __( 'MeliPayamak connection', 'melipayamak-otp' ) }
 			>
 				{ loading && (
 					<p className="otp-app__status-value" role="status" aria-live="polite">
@@ -382,7 +406,7 @@ function DashboardAccountOverviewCards( {
 					</button>
 				</div>
 			</SettingsCard>
-			<SettingsCard title={ __( 'Dedicated lines', 'melipayamak-otp' ) }>
+			<SettingsCard title={ __( 'Dedicated sender numbers', 'melipayamak-otp' ) }>
 				{ loading && (
 					<p className="otp-app__status-value" role="status" aria-live="polite">
 						{ __( 'Loading…', 'melipayamak-otp' ) }
@@ -407,15 +431,15 @@ function DashboardAccountOverviewCards( {
 						</ul>
 					) : (
 						<p className="otp-app__field-description" role="status" aria-live="polite">
-							{ __( 'No dedicated lines are registered.', 'melipayamak-otp' ) }
+							{ __( 'No dedicated sender numbers are registered for this account.', 'melipayamak-otp' ) }
 						</p>
 					)
 				) }
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.dedicated_lines.status,
-						__( 'The provider dedicated-line list is currently unavailable.', 'melipayamak-otp' ),
-						__( 'Dedicated sender lines returned by the provider account.', 'melipayamak-otp' )
+						__( 'The list of dedicated sender numbers is not available right now.', 'melipayamak-otp' ),
+						__( 'Dedicated sender numbers registered for your MeliPayamak account are shown here.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -427,7 +451,7 @@ function DashboardAccountOverviewCards( {
 					</p>
 				) }
 			</SettingsCard>
-			<SettingsCard title={ __( 'SMS sent today', 'melipayamak-otp' ) }>
+			<SettingsCard title={ __( 'SMS messages sent today', 'melipayamak-otp' ) }>
 				<p className="otp-app__status-value" role="status" aria-live="polite">
 					{ loading
 						? __( 'Loading…', 'melipayamak-otp' )
@@ -441,7 +465,8 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.today_sent.status,
-						__( "The provider's daily sent-SMS counter is currently unavailable.", 'melipayamak-otp' )
+						__( "Today's sent-message count is not available right now.", 'melipayamak-otp' ),
+						__( 'The number of SMS messages sent today from your MeliPayamak account.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -453,7 +478,7 @@ function DashboardAccountOverviewCards( {
 					</p>
 				) }
 			</SettingsCard>
-			<SettingsCard title={ __( 'Account credit', 'melipayamak-otp' ) }>
+			<SettingsCard title={ __( 'Account balance (Rials)', 'melipayamak-otp' ) }>
 				<p className="otp-app__status-value" role="status" aria-live="polite">
 					{ loading
 						? __( 'Loading…', 'melipayamak-otp' )
@@ -461,7 +486,7 @@ function DashboardAccountOverviewCards( {
 							? __( 'Unavailable', 'melipayamak-otp' )
 							: snapshot.credits.status === 'available' &&
 								snapshot.credits.amount !== null
-								? snapshot.credits.amount
+								? formatCreditAmount( snapshot.credits.amount ) + ' ' + __( 'Rials', 'melipayamak-otp' )
 								: snapshot.credits.status === 'error'
 									? __( 'The provider data could not be verified.', 'melipayamak-otp' )
 									: __( 'Unavailable', 'melipayamak-otp' ) }
@@ -469,8 +494,8 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.credits.status,
-						__( 'The provider account-credit response is currently unavailable.', 'melipayamak-otp' ),
-						__( 'The provider-reported balance is shown without assigning a currency or unit.', 'melipayamak-otp' )
+						__( 'Your account balance is not available right now.', 'melipayamak-otp' ),
+						__( 'This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
