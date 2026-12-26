@@ -1465,29 +1465,11 @@
       "Try again": [
         "تلاش مجدد"
       ],
-      "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.": [
-        "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
-      ],
       "The provider data could not be verified.": [
         "داده‌های ارائه‌دهنده قابل تأیید نیست."
       ],
       "The count below is reported by the provider.": [
         "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
-      ],
-      "Reporting date: %1$s (%2$s)": [
-        "تاریخ گزارش: %1$s (%2$s)"
-      ],
-      "Purchased credentials": [
-        "اعتبارها و دسترسی‌های خریداری‌شده"
-      ],
-      "The provider has not confirmed a purchased-credentials data contract.": [
-        "ارائه‌دهنده هنوز قرارداد داده‌ای برای اعتبارهای خریداری‌شده را تأیید نکرده است."
-      ],
-      "The provider reported no purchased credentials.": [
-        "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ای گزارش نکرده است."
-      ],
-      "The following items are reported by the provider.": [
-        "موارد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شوند."
       ],
       "Account credit": [
         "اعتبار حساب"
@@ -1510,11 +1492,17 @@
       "Dedicated lines": [
         "خطوط اختصاصی"
       ],
-      "Purchased credentials (provider support pending)": [
-        "اعتبارهای خریداری‌شده (در انتظار پشتیبانی ارائه‌دهنده)"
+      "No dedicated lines are registered.": [
+        "هیچ خط اختصاصی ثبت نشده است."
       ],
-      "The provider’s dedicated-line response contract has not been verified yet.": [
-        "قرارداد پاسخ ارائه‌دهنده برای فهرست خطوط اختصاصی هنوز تأیید نشده است."
+      "The provider dedicated-line list is currently unavailable.": [
+        "فهرست خطوط اختصاصی ارائه‌دهنده در حال حاضر در دسترس نیست."
+      ],
+      "Dedicated sender lines returned by the provider account.": [
+        "خطوط اختصاصی ارسال‌شده توسط حساب ارائه‌دهنده."
+      ],
+      "The provider's daily sent-SMS counter is currently unavailable.": [
+        "شمارنده پیامک‌های ارسالی امروز از سوی ارائه‌دهنده در حال حاضر در دسترس نیست."
       ]
     }
   }
