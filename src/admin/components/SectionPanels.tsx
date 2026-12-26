@@ -12,8 +12,9 @@ import { TabPanel } from '@wordpress/components';
 import { isValidPatternText } from '../settings';
 import {
 	getDashboardConnectionCopy,
-	isDashboardConnectionSnapshot,
-	type DashboardConnectionSnapshot,
+	isDashboardAccountOverviewSnapshot,
+	type DashboardAccountOverviewSnapshot,
+	type DashboardMetricStatus,
 } from '../dashboardConnection';
 import { TAB_DEFINITIONS } from '../tabs';
 import type {
@@ -229,7 +230,7 @@ function DashboardAccountOverviewCards( {
 	const statusCopy = snapshot
 		? getDashboardConnectionCopy( snapshot.connection.status )
 		: null;
-	const numberFormatter = new Intl.NumberFormat();
+	const numberFormatter = new Intl.NumberFormat( bootstrap?.locale );
 
 	function renderMetricValue(
 		status: DashboardMetricStatus,
@@ -274,7 +275,12 @@ function DashboardAccountOverviewCards( {
 					</div>
 				) }
 				{ ! loading && ! loadError && snapshot && statusCopy && (
-					<div className={ 'otp-app__connection-message is-' + snapshot.connection.status }>
+					<div
+						className={
+							'otp-app__connection-message is-' +
+							snapshot.connection.status
+						}
+					>
 						<p className="otp-app__status-value" role="status" aria-live="polite">
 							{ statusCopy.label }
 						</p>
@@ -309,7 +315,10 @@ function DashboardAccountOverviewCards( {
 						? __( 'Loading…', 'melipayamak-otp' )
 						: loadError || ! snapshot
 							? __( 'Unavailable', 'melipayamak-otp' )
-							: renderMetricValue( snapshot.dedicated_lines.status, snapshot.dedicated_lines.count ) }
+							: renderMetricValue(
+								snapshot.dedicated_lines.status,
+								snapshot.dedicated_lines.count
+							) }
 				</p>
 				<p className="otp-app__field-description">
 					{ __(
@@ -332,7 +341,10 @@ function DashboardAccountOverviewCards( {
 						? __( 'Loading…', 'melipayamak-otp' )
 						: loadError || ! snapshot
 							? __( 'Unavailable', 'melipayamak-otp' )
-							: renderMetricValue( snapshot.today_sent.status, snapshot.today_sent.count ) }
+							: renderMetricValue(
+								snapshot.today_sent.status,
+								snapshot.today_sent.count
+							) }
 				</p>
 				<p className="otp-app__field-description">
 					{ __(
