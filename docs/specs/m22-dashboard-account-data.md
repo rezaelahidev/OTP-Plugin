@@ -15,10 +15,9 @@
 M22 turns the existing Dashboard placeholders into a secure account overview. The intended concepts are:
 
 1. Connection status
-2. Dedicated sender lines (active/inactive status not yet verified)
-3. Today's sent SMS
+2. Dedicated sender lines returned by GetUserNumbers (display-only; no active/inactive status is inferred)
+3. Today's sent SMS counter returned by GetTodaySent
 4. Provider-reported account credit
-5. Purchased credentials / service entitlements, only if the provider exposes this concept
 
 The Today Received SMS card and its dashboard checklist item are removed under issue #148. The Dashboard must not query or display received-message counts. This does not remove or alter independent receiving features or APIs.
 
@@ -57,10 +56,9 @@ The SDK README explicitly distinguishes the REST SMS service from SOAP services 
 | Dashboard concept | SDK evidence | Current assessment | Implementation decision |
 |---|---|---|---|
 | Connection status | `SmsRest::getCredit()` calls `/api/SendSMS/GetCredit` with username/password; the existing REST credential profile is the same Legacy WebService pair. | Implemented as a read-only probe. The service requires HTTP 200 with application/json, RetStatus = 1, StrRetStatus = Ok, and a non-negative decimal-string Value; transport failure is unavailable and malformed data is error. | The Dashboard performs this request server-side. It reports connected only after the complete success envelope is validated; it does not infer disconnected from generic provider rejection codes. |
-| Dedicated lines | `SmsRest::getNumbers()` calls `/api/SendSMS/GetUserNumbers` with username/password. The official PHP SDK README describes this as a dedicated-number list; official .NET SDKs also expose the HTTPS REST operation. | The endpoint and authentication transport are evidenced, but the official C# SDK returns the raw response body as a string and does not define a parsed response model. No first-party schema for `Value`, number fields, or active/inactive state was found. | Keep the card explicitly unavailable. Do not parse undocumented shapes or label a raw list length as active lines. Request the current response example/schema and active-state semantics from MeliPayamak. |
-| Today's sent SMS | `Branch::getTodaySent()` calls SOAP `GetTodaySent` with username/password on the Actions service. | Candidate operation only. SDK Branch WSDL constant uses `http://api.payamak-panel.com/post/Actions.asmx?wsdl`; no authoritative HTTPS equivalent, timezone boundary, count definition, or account scope was confirmed in reviewed sources. | Block production use until MeliPayamak confirms a secure HTTPS SOAP endpoint (or documented REST equivalent), result semantics, and timezone. Never downgrade to HTTP. |
-| Account credit | `SmsRest::getCredit()` calls `/api/SendSMS/GetCredit` with username/password. The README lists it under REST SMS balance. | Implemented. Value is validated as a non-negative decimal string; the SDK response does not define a currency or display unit. | Display the exact provider value without a currency/unit suffix or floating-point conversion. |
-| Purchased credentials / entitlements | `Users::getDetails(targetUsername)`, `getTransactions(targetUsername, creditType, dateFrom, dateTo, keyword)`, `getExpireDate()`, and `getNumbers()` are exposed by the SDK Users service. | No reviewed source proves these methods return a “purchased credentials” or service-entitlements collection. The Users SOAP class uses `http://api.payamak-panel.com/post/users.asmx?wsdl`; methods such as transaction/detail lookup may require a management account and target username. | Unsupported for this dashboard until the provider confirms the concept, access rights, exact response fields, and HTTPS endpoint. Do not substitute transaction rows, expiry date, account details, numbers, or SMS credits. |
+| Dedicated lines | The read-only REST GetUserNumbers operation uses the Legacy WebService username/password at https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers. The response contract used by this integration is the MyBase status envelope plus Data[] records with a Number string. | Implemented as a display-only list. A successful provider envelope and valid Number values are required; an empty Data array is a valid empty list. | Display only the returned line values. Do not infer active/inactive status or sender-mode compatibility. |
+| Today's sent SMS | Branch::getTodaySent() invokes SOAP GetTodaySent on the Actions service with username/password. | Implemented against the HTTPS Actions endpoint https://api.payamak-panel.com/post/actions.asmx, confirmed by the official Go SDK. The SOAP response contains the integer GetTodaySentResult counter. | Display the validated non-negative integer returned by the provider. No local date or timezone is derived or required for this counter. Negative provider results are unavailable, never displayed as a count. |
+| Account credit | SmsRest::getCredit() calls /api/SendSMS/GetCredit with username/password. The README lists it under REST SMS balance. | Implemented. Value is validated as a non-negative decimal string; the SDK response does not define a currency or display unit. | Display the exact provider value without a currency/unit suffix or floating-point conversion. |
 
 ### 3.3 SDK request details (candidate evidence, not final API approval)
 
@@ -71,25 +69,15 @@ The official `SmsRest` source constructs the REST base as `https://rest.payamak-
 
 The SDK's `execute()` disables SSL peer and host verification and does not impose bounded timeout/response-size behavior. This code must not be reused. OTP-Plugin implements its own WordPress HTTP request for GetCredit with TLS verification enabled, redirects disabled, a bounded timeout, a bounded response size, and strict response validation. The account probe uses form encoding to match the official PHP SDK request.
 
-The official `Branch` source invokes SOAP `GetTodaySent` with username/password. Its WSDL constant is HTTP, which is not acceptable for the plugin. No HTTP fallback is permitted.
+The official Go SDK invokes SOAP GetTodaySent with username/password against https://api.payamak-panel.com/post/actions.asmx and uses the SOAPAction http://tempuri.org/GetTodaySent. The provider response contract exposes GetTodaySentResult as an integer counter. The plugin uses this HTTPS endpoint directly with TLS verification, redirects disabled, bounded timeout/response size, and a strict scalar-result parser. No timezone conversion is performed.
 
-The official `Users` source uses a separate Users SOAP WSDL constant with HTTP. `getDetails` and `getTransactions` require a `targetUsername`; `getExpireDate` does not. These signatures do not establish that a normal customer Legacy WebService account is authorized to call user-management methods, nor that the returned information means purchased credentials.
+The dashboard does not call the Users SOAP service or query account-management, transaction, expiry, or purchase data.
 
 ### 3.4 Direct documentation gap
 
 The reviewed public docs portal is the provider's source of truth, but the operation-specific account-information pages for the above methods could not be located/verified during this research. The SDK and its README are official supporting evidence, not a substitute for missing endpoint documentation.
 
-Before implementation of any candidate method whose contract is not explicitly published, obtain confirmation from MeliPayamak support or a provider-maintained current specification covering:
-- operation availability for a normal Legacy WebService account;
-- secure endpoint/WSDL URL;
-- HTTP method, content type, parameter names and casing;
-- response schema, units, status/error codes and examples;
-- authorization scope and whether an administrator/parent account is required;
-- date/timezone definition for daily counters;
-- whether dedicated-number records expose active status;
-- whether “purchased credentials” is an actual provider data concept.
-
-Until then, mark that metric unavailable/deferred. Do not use production account credentials to reverse-engineer responses.
+The implemented read-only operations use the existing Legacy WebService credential pair. Keep the parsers strict: a malformed GetUserNumbers record or non-scalar GetTodaySent result must remain an error/unavailable state, never be guessed into a display value. Verify the returned line list and daily counter on the target account using the site-side runbook. Do not use production credentials to reverse-engineer undocumented response variants.
 
 ## 4. Connection status contract
 
