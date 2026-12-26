@@ -65,7 +65,7 @@ The SDK README explicitly distinguishes the REST SMS service from SOAP services 
 
 ### 3.3 SDK request details and secure transport
 
-The official `SmsRest` source constructs the REST base as `https://rest.payamak-panel.com/api/` and appends the `SendSMS` service path. Its `getCredit2()` and `getNumbers()` methods expose the respective operations. The PHP SDK's legacy `execute()` sends form-encoded fields; the official Go SDK sends JSON for GetCredit2, matching the provider's GetCredit2 documentation. OTP-Plugin uses JSON for GetCredit2 and retains form encoding for GetUserNumbers. The relevant endpoints are:
+The official `SmsRest` source constructs the REST base as `https://rest.payamak-panel.com/api/` and appends the `SendSMS` service path. The provider's [GetCredit2 documentation](https://docs.melipayamak.com/webservice-rest/rest-account/rest-get-credit-rial) defines the balance in Iranian rials. The official Go SDK sends JSON to GetCredit2; the PHP SDK's legacy `execute()` uses form encoding. OTP-Plugin follows the provider documentation and Go SDK for GetCredit2, while retaining form encoding for GetUserNumbers. The relevant endpoints are:
 
 - `https://rest.payamak-panel.com/api/SendSMS/GetCredit2`
 - `https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers`
