@@ -228,6 +228,20 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertSame( 'sms', $this->delivery->channel );
 	}
 
+	public function test_omitted_channel_resolves_to_voice_when_voice_is_the_configured_default(): void {
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'voice';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$result = $this->service->request_otp( '09123456789', '192.0.2.46' );
+
+		$this->assertIsArray( $result );
+		$this->assertSame( 'voice', $result['channel'] );
+		$this->assertSame( 'voice', $this->database->challenges[ $result['challenge_id'] ]->delivery_channel );
+		$this->assertSame( 'voice', $this->delivery->channel );
+	}
+
 	public function test_unknown_provider_transport_is_rejected_as_a_visitor_channel(): void {
 		$result = $this->service->request_otp( '09123456789', '192.0.2.48', 'login', 'smart' );
 
