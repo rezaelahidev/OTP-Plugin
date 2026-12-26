@@ -152,7 +152,7 @@
 }
 
 .mp-otp-auth__delivery-option:focus-within {
-	outline: 3px solid rgba(31, 148, 206, 0.35);
+	outline: 2px solid var(--mp-otp-accent);
 	outline-offset: 2px;
 }
 
