@@ -126,10 +126,6 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 				'username' => 'synthetic-user',
 				'password' => 'synthetic-password',
 			),
-			array(
-				'username' => 'synthetic-user',
-				'password' => 'synthetic-password',
-			),
 			$this->parse_form_body( $args['body'] )
 		);
 		$this->assertStringNotContainsString( 'synthetic-user', wp_json_encode( $overview ) );
