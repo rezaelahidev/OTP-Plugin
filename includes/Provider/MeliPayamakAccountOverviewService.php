@@ -180,7 +180,7 @@ final class MeliPayamakAccountOverviewService {
 	 *
 	 * @param string $username Legacy WebService username.
 	 * @param string $password Legacy WebService API password.
-	 * @return array{status:string,amount?:string}|\WP_Error
+	 * @return array{status:string,amount?:string,unit?:string}|\WP_Error
 	 */
 	private function request_credit2( string $username, string $password ) {
 		$body = wp_json_encode(
