@@ -176,6 +176,11 @@ final class MeliPayamakAccountOverviewService {
 			return new \WP_Error( 'melipayamak_account_http_error' );
 		}
 
+		$content_type = wp_remote_retrieve_header( $response, 'content-type' );
+		if ( ! is_string( $content_type ) || false === stripos( $content_type, 'application/json' ) ) {
+			return array( 'status' => 'invalid_response' );
+		}
+
 		$payload = json_decode(
 			(string) wp_remote_retrieve_body( $response ),
 			true,
@@ -207,7 +212,7 @@ final class MeliPayamakAccountOverviewService {
 
 		$value = $payload['Value'];
 		if (
-			( ! is_string( $value ) && ! is_int( $value ) && ! is_float( $value ) ) ||
+			! is_string( $value ) ||
 			1 !== preg_match( '/^[0-9]+(?:\.[0-9]+)?$/D', trim( (string) $value ) )
 		) {
 			return array( 'status' => 'invalid_response' );
