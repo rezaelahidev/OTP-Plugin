@@ -34,7 +34,9 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 			),
 			false
 		);
-		( new MeliPayamakAccountOverviewService() )->get_overview( true );
+		$suffix = hash( 'sha256', 'synthetic-user' . "\0" . 'synthetic-password' );
+		delete_transient( 'melipayamak_otp_account_overview_v2_' . $suffix );
+		delete_transient( 'melipayamak_otp_account_overview_success_v2_' . $suffix );
 	}
 
 	/**
