@@ -36,7 +36,7 @@ function renderForm(
 
 	const deliverySelector =
 		deliveryChannels.length > 1
-			? '<fieldset class="mp-otp-auth__delivery" data-delivery-selector><legend>روش دریافت کد</legend><div class="mp-otp-auth__delivery-options">' + deliveryChannels.map( ( channel ) => '<label><input type="radio" name="delivery_channel" value="' + channel + '" ' + ( channel === defaultChannel ? 'checked' : '' ) + '>' + ( channel === 'sms' ? 'دریافت کد با پیامک' : 'دریافت کد با تماس صوتی' ) + '</label>' ).join( '' ) + '</div></fieldset>'
+			? '<fieldset class="mp-otp-auth__delivery" data-delivery-selector><legend>روش دریافت کد</legend><div class="mp-otp-auth__delivery-options">' + deliveryChannels.map( ( channel ) => '<label class="mp-otp-auth__delivery-option"><input type="radio" name="delivery_channel" value="' + channel + '" ' + ( channel === defaultChannel ? 'checked' : '' ) + '><span>' + ( channel === 'sms' ? 'دریافت کد با پیامک' : 'دریافت کد با تماس صوتی' ) + '</span></label>' ).join( '' ) + '</div></fieldset>'
 			: deliveryChannels.length === 1
 				? '<input type="hidden" name="delivery_channel" value="' + deliveryChannels[ 0 ] + '">'
 				: '';
@@ -301,6 +301,58 @@ test( 'uses the only enabled channel without rendering a redundant selector', as
 	);
 	await expect( page.locator( '[data-delivery-selector]' ) ).toHaveCount( 0 );
 	await expect( page.locator( '[name="delivery_channel"]' ) ).toHaveValue( 'voice' );
+} );
+
+test( 'announces the delivery choice as a labelled radio group and supports native keyboard selection', async ( { page } ) => {
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { deliveryChannels: [ 'sms', 'voice' ], defaultChannel: 'sms', dir: 'rtl' } )
+	);
+
+	const group = page.getByRole( 'group', { name: 'روش دریافت کد' } );
+	const sms = page.getByRole( 'radio', { name: 'دریافت کد با پیامک' } );
+	const voice = page.getByRole( 'radio', { name: 'دریافت کد با تماس صوتی' } );
+
+	await expect( group ).toBeVisible();
+	await expect( sms ).toBeChecked();
+	await sms.focus();
+	await page.keyboard.press( 'ArrowDown' );
+	await expect( voice ).toBeChecked();
+} );
+
+test( 'keeps delivery choices touch-friendly and within narrow RTL layouts', async ( { page } ) => {
+	await page.setViewportSize( { width: 360, height: 800 } );
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { deliveryChannels: [ 'sms', 'voice' ], defaultChannel: 'sms', dir: 'rtl' } )
+	);
+
+	const metrics = await page.locator( '.mp-otp-auth__delivery-options' ).evaluate( ( element ) => {
+		const options = Array.from( element.querySelectorAll( '.mp-otp-auth__delivery-option' ) );
+		return {
+			clientWidth: element.clientWidth,
+			scrollWidth: element.scrollWidth,
+			columns: getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length,
+			minimumHeight: Math.min( ...options.map( ( option ) => option.getBoundingClientRect().height ) ),
+		};
+	} );
+
+	expect( metrics.scrollWidth ).toBeLessThanOrEqual( metrics.clientWidth );
+	expect( metrics.columns ).toBe( 1 );
+	expect( metrics.minimumHeight ).toBeGreaterThanOrEqual( 48 );
+} );
+
+test( 'removes delivery selector animation when reduced motion is requested', async ( { page } ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { deliveryChannels: [ 'sms', 'voice' ] } )
+	);
+
+	const duration = await page.locator( '.mp-otp-auth__delivery-option' ).first().evaluate(
+		( element ) => getComputedStyle( element ).transitionDuration
+	);
+	expect( duration ).toBe( '0s' );
 } );
 
 test( 'automatically verifies when the configured OTP is complete', async ( { page } ) => {
