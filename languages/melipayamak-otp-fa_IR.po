@@ -708,13 +708,13 @@ msgstr "شما اجازه مدیریت گزارش‌های عملیاتی را �
 msgid "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 msgstr "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:493
-msgid "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
-msgstr "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
+#: includes/Frontend/AuthenticationFormRenderer.php:495
+msgid "در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید."
+msgstr "در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:568
-msgid "ارسال شد."
-msgstr "ارسال شد."
+#: includes/Frontend/AuthenticationFormRenderer.php:573
+msgid "ارسال شده است."
+msgstr "ارسال شده است."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:477
 #: includes/Frontend/AuthenticationFormRenderer.php:573
@@ -793,9 +793,9 @@ msgstr "شماره موبایل"
 msgid "قوانین و مقررات"
 msgstr "قوانین و مقررات"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:568
-msgid "کد تأیید به شماره"
-msgstr "کد تأیید به شماره"
+#: includes/Frontend/AuthenticationFormRenderer.php:573
+msgid "کد تأیید برای شماره"
+msgstr "کد تأیید برای شماره"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:560
 msgid "کد تأیید"
