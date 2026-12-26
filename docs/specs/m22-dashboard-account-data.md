@@ -102,41 +102,45 @@ Preferred probe: the read-only GetCredit2 operation. A valid HTTP 200 JSON respo
 
 ## 5. Normalized dashboard data contract
 
-The server-side account overview response should be a stable, provider-independent DTO. The exact DTO can be finalized in issue #144 after operation contracts are approved.
+The implemented server-side account overview response is a stable DTO. The following shape reflects the current service and frontend validator; it is no longer a conceptual proposal.
 
-Conceptual shape:
+Available response shape:
 
 ```json
 {
   "connection": {
-    "status": "unconfigured|connected|disconnected|unavailable|error",
-    "checked_at": null
+    "status": "connected",
+    "checked_at": "2026-12-26T08:30:00Z"
   },
   "dedicated_lines": {
-    "status": "unavailable",
-    "items": []
+    "status": "available",
+    "items": ["5000XXXXXXX", "+9821XXXXXXX"]
   },
   "today_sent": {
-    "status": "unavailable",
-    "count": null
+    "status": "available",
+    "count": 125
   },
   "credits": {
-    "status": "unavailable",
-    "amount": null,
-    "unit": null
+    "status": "available",
+    "amount": "125000.5",
+    "unit": "rial"
   },
-  "fetched_at": null,
+  "fetched_at": "2026-12-26T08:30:00Z",
   "stale": false
 }
 ```
 
+For unconfigured or failed reads, the connection and metric statuses change to the corresponding truthful state. The metric status union is `available | unavailable | error`; unavailable/error counts and amounts are `null`, and the dedicated-line list is empty. A valid empty dedicated-line response is `status: available` with `items: []`. The credit unit is `rial` only when a validated balance is available; otherwise it is `null`.
+
 Rules:
 
-- Missing/unsupported/error values use `null` with an explicit status; never use zero as a placeholder.
-- Counts are non-negative integers only after validating the provider's documented response.
-- Credit amount is a decimal/string-safe value with an explicit provider-defined unit. Do not use floating-point arithmetic for money-like values.
+- Connection states are `unconfigured | connected | disconnected | unavailable | error`. Generic provider rejection/network failure is not assumed to mean invalid credentials; it maps to unavailable unless a documented authentication-specific result is available.
+- Counts are non-negative safe integers only after validating the provider response. A provider-returned zero is valid.
+- Credit amount remains a validated decimal string and uses the provider-defined `rial` unit. Do not use floating-point arithmetic or silently convert the amount to tomans.
+- Dedicated-line values are validated strings returned by GetUserNumbers. Do not infer active/inactive status, sender eligibility, or a separate active-line count.
 - No credential fields, raw provider response, target usernames, or internal exception text appear in the DTO.
-- UI strings must say “unavailable” or “could not be verified” rather than showing fabricated data.
+- UI strings must explain unavailable/error states rather than showing fabricated data.
+- `fetched_at` is the snapshot timestamp; `connection.checked_at` is populated only when the connection probe succeeds; `stale` explicitly indicates a fallback to the last successful snapshot.
 
 ## 6. Time, cache, and refresh policy
 
