@@ -183,3 +183,7 @@ The frontend resend countdown formats its display-only number with the active do
 - [ ] Verify keyboard navigation and visible focus in both directions.
 - [ ] Use locale-aware Persian numerals for user-facing numeric presentation such as the resend countdown, while keeping phone numbers, OTP values, passwords, email addresses, REST payloads, and identifiers unchanged.
 - [ ] Preserve canonical phone normalization, REST contracts, and administrator-entered content.
+
+## 10. M22 dashboard account API tests
+
+The Dashboard account overview's provider tests must intercept WordPress HTTP through `pre_http_request` and use synthetic Legacy WebService credentials. They may assert the fixed GetCredit endpoint, form-encoded request body, TLS verification, redirect/timeout/response-size limits, strict response validation, cache behavior, stale fallback, and credential redaction. They must never call MeliPayamak live, use real site credentials, or send SMS/voice messages. The GetUserNumbers endpoint must not be added to automated tests as a live call; add a parser only after a provider-confirmed response fixture/schema is available.
