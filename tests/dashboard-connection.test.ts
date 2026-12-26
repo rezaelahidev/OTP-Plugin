@@ -27,6 +27,8 @@ const createOverview = (): DashboardAccountOverviewSnapshot => ( {
 		date: null,
 		timezone: null,
 	},
+	credits: { status: 'unavailable', amount: null, unit: null },
+	purchased_entitlements: { status: 'unavailable', items: [] },
 } );
 
 describe( 'dashboard account overview contract', () => {
@@ -65,6 +67,35 @@ describe( 'dashboard account overview contract', () => {
 			timezone: 'Asia/Tehran',
 		};
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+	} );
+
+	it( 'requires a documented unit for available credits', () => {
+		const overview = createOverview();
+		overview.credits = { status: 'available', amount: '1250.50', unit: 'SMS credits' };
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+		overview.credits.unit = null;
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
+	} );
+
+	it( 'accepts provider-defined purchased entitlement labels', () => {
+		const overview = createOverview();
+		overview.purchased_entitlements = {
+			status: 'available',
+			items: [ { label: 'Dedicated service access' } ],
+		};
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+	} );
+
+	it( 'rejects malformed credit amounts and entitlement labels', () => {
+		const overview = createOverview();
+		overview.credits = { status: 'available', amount: '1,250', unit: 'SMS credits' };
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
+		overview.credits = { status: 'unavailable', amount: null, unit: null };
+		overview.purchased_entitlements = {
+			status: 'available',
+			items: [ { label: 'Dedicated service' }, { label: '' } ],
+		};
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
 	} );
 
 	it( 'requires provider reporting date and timezone for an available daily count', () => {
