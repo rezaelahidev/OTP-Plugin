@@ -85,6 +85,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 	public function test_block_template_is_registered_for_pages_with_their_content_block(): void {
 		$registrar = new AuthenticationLandingPageTemplate( dirname( __DIR__, 2 ) );
 
+		$GLOBALS['otp_test_is_block_theme'] = true;
 		$registrar->register_block_template();
 
 		$this->assertArrayHasKey(
@@ -93,6 +94,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		);
 
 		$args = $GLOBALS['otp_test_registered_page_templates'][ AuthenticationLandingPageTemplate::BLOCK_TEMPLATE ];
+		$this->assertSame( 'Login/Register', $args['title'] );
 		$this->assertSame( array( 'page' ), $args['post_types'] );
 		$this->assertSame( '<!-- wp:post-content /-->', $args['content'] );
 		$this->assertSame( 'melipayamak-otp', $args['plugin'] );
