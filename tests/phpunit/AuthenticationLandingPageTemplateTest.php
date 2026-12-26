@@ -93,7 +93,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$registrar->register_block_template();
 
 		if ( ! wp_is_block_theme() ) {
-			$this->assertArrayNotHasKey( AuthenticationLandingPageTemplate::BLOCK_TEMPLATE, $GLOBALS['otp_test_registered_page_templates'] ?? array() );
+			$this->assertSame( array(), $GLOBALS['otp_test_registered_page_templates'] ?? array() );
 			return;
 		}
 
@@ -102,16 +102,15 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			return;
 		}
 
-		$this->assertArrayHasKey(
-			AuthenticationLandingPageTemplate::BLOCK_TEMPLATE,
-			$GLOBALS['otp_test_registered_page_templates']
-		);
+		$plugin_slug = sanitize_key( basename( rtrim( dirname( __DIR__, 2 ), '/\\' ) ) );
+		$template_name = $plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG;
+		$this->assertArrayHasKey( $template_name, $GLOBALS['otp_test_registered_page_templates'] );
 
-		$args = $GLOBALS['otp_test_registered_page_templates'][ AuthenticationLandingPageTemplate::BLOCK_TEMPLATE ];
+		$args = $GLOBALS['otp_test_registered_page_templates'][ $template_name ];
 		$this->assertSame( __( 'Login/Register', 'melipayamak-otp' ), $args['title'] );
 		$this->assertSame( array( 'page' ), $args['post_types'] );
 		$this->assertSame( '<!-- wp:post-content /-->', $args['content'] );
-		$this->assertSame( 'melipayamak-otp', $args['plugin'] );
+		$this->assertSame( $plugin_slug, $args['plugin'] );
 	}
 
 	public function test_classic_template_loader_only_replaces_the_assigned_page_template(): void {
