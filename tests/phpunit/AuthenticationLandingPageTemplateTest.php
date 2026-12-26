@@ -73,7 +73,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$templates = $registrar->register_classic_template( $existing, null, null, 'page' );
 
 		$this->assertSame( 'Default', $templates['default.php'] );
-		$this->assertSame( 'صفحه ورود و ثبت‌نام ملی پیامک', $templates[ AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE ] );
+		$this->assertSame( 'Login/Register', $templates[ AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE ] );
 
 		$GLOBALS['otp_test_is_block_theme'] = true;
 		$this->assertSame( $existing, $registrar->register_classic_template( $existing, null, null, 'page' ) );
