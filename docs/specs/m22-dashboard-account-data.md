@@ -15,7 +15,7 @@
 M22 turns the existing Dashboard placeholders into a secure account overview. The intended concepts are:
 
 1. Connection status
-2. Active/dedicated sender lines
+2. Dedicated sender lines (active/inactive status not yet verified)
 3. Today's sent SMS
 4. Provider-reported account credit
 5. Purchased credentials / service entitlements, only if the provider exposes this concept
@@ -57,7 +57,7 @@ The SDK README explicitly distinguishes the REST SMS service from SOAP services 
 | Dashboard concept | SDK evidence | Current assessment | Implementation decision |
 |---|---|---|---|
 | Connection status | `SmsRest::getCredit()` calls `/api/SendSMS/GetCredit` with username/password; the existing REST credential profile is the same Legacy WebService pair. | Implemented as a read-only probe. The service requires HTTP 200 with application/json, RetStatus = 1, StrRetStatus = Ok, and a non-negative decimal-string Value; transport failure is unavailable and malformed data is error. | The Dashboard performs this request server-side. It reports connected only after the complete success envelope is validated; it does not infer disconnected from generic provider rejection codes. |
-| Active lines | `SmsRest::getNumbers()` calls `/api/SendSMS/GetUserNumbers` with username/password. The SDK README describes this as a dedicated-number list. | Candidate account-number inventory. The SDK does not establish that each returned number has an active/inactive status or define what “active” means. | Do not label a raw list length “active lines” until response fields and status semantics are confirmed. If no status exists, use a clearly named “Dedicated lines” count/list only after user approval. |
+| Dedicated lines | `SmsRest::getNumbers()` calls `/api/SendSMS/GetUserNumbers` with username/password. The official PHP SDK README describes this as a dedicated-number list; official .NET SDKs also expose the HTTPS REST operation. | The endpoint and authentication transport are evidenced, but the official C# SDK returns the raw response body as a string and does not define a parsed response model. No first-party schema for `Value`, number fields, or active/inactive state was found. | Keep the card explicitly unavailable. Do not parse undocumented shapes or label a raw list length as active lines. Request the current response example/schema and active-state semantics from MeliPayamak. |
 | Today's sent SMS | `Branch::getTodaySent()` calls SOAP `GetTodaySent` with username/password on the Actions service. | Candidate operation only. SDK Branch WSDL constant uses `http://api.payamak-panel.com/post/Actions.asmx?wsdl`; no authoritative HTTPS equivalent, timezone boundary, count definition, or account scope was confirmed in reviewed sources. | Block production use until MeliPayamak confirms a secure HTTPS SOAP endpoint (or documented REST equivalent), result semantics, and timezone. Never downgrade to HTTP. |
 | Account credit | `SmsRest::getCredit()` calls `/api/SendSMS/GetCredit` with username/password. The README lists it under REST SMS balance. | Implemented. Value is validated as a non-negative decimal string; the SDK response does not define a currency or display unit. | Display the exact provider value without a currency/unit suffix or floating-point conversion. |
 | Purchased credentials / entitlements | `Users::getDetails(targetUsername)`, `getTransactions(targetUsername, creditType, dateFrom, dateTo, keyword)`, `getExpireDate()`, and `getNumbers()` are exposed by the SDK Users service. | No reviewed source proves these methods return a “purchased credentials” or service-entitlements collection. The Users SOAP class uses `http://api.payamak-panel.com/post/users.asmx?wsdl`; methods such as transaction/detail lookup may require a management account and target username. | Unsupported for this dashboard until the provider confirms the concept, access rights, exact response fields, and HTTPS endpoint. Do not substitute transaction rows, expiry date, account details, numbers, or SMS credits. |
@@ -224,6 +224,7 @@ The account snapshot is cached for five minutes per credential pair using a keye
 
 - 2026-12-22: Initial M22 research specification. Recorded official SDK method evidence, transport/security gaps, operation status, normalized DTO proposal, timezone/cache rules, and implementation gates.
 - 2026-12-22: Documented issue #144's fail-closed backend scaffold, protected REST routes, five-minute cache, and the continued provider-contract gate.
+- 2026-12-26: Recorded the merged read-only GetCredit integration, the confirmed-but-unparsed GetUserNumbers REST operation, final UI/CSS/localization audit, and remaining provider/runtime verification gates.
 
 
 ## 13. Connection status card (issue #145)
@@ -242,7 +243,7 @@ The English POT and Persian PO source catalogs are updated with the card strings
 
 The Dashboard reads the `dedicated_lines` and `today_sent` fields from the same administrator-only account overview response used by the connection card. The browser validates both metric objects and only renders a numeric count when the normalized metric status is `available` and the count is a non-negative safe integer. A provider-reported zero is distinct from an unavailable value; unavailable values remain `null` and are never displayed as zero.
 
-The current service intentionally returns both metrics as `unavailable` with `count: null`. The active/inactive semantics of dedicated sender lines, the secure endpoint/response contract for today's sent count, and the provider's daily reporting date/timezone have not been verified. When the daily metric becomes available, its normalized response must include both a reporting date and timezone; the UI validates and displays that context alongside the count. The UI therefore explains why each metric is unavailable instead of inferring line ownership or displaying an unverified count. No additional provider request is made, no received-SMS API is used, and no OTP delivery behavior changes.
+The current service intentionally returns both metrics as `unavailable` with `count: null`. The `GetUserNumbers` HTTPS REST operation is confirmed in official SDKs, but the official C# wrapper exposes only the raw response body and does not define the returned list schema or active/inactive semantics. The secure endpoint/response contract for today's sent count and the provider's daily reporting date/timezone have not been verified. When the daily metric becomes available, its normalized response must include both a reporting date and timezone; the UI validates and displays that context alongside the count. The UI therefore explains why each metric is unavailable instead of inferring line ownership or displaying an unverified count. No additional provider request is made, no received-SMS API is used, and no OTP delivery behavior changes.
 
 The three account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The Today Received SMS card is removed; the remaining account overview cards continue to share one request.
 
@@ -291,3 +292,19 @@ Remaining provider-dependent metrics:
 - Purchased credentials/entitlements remain unsupported until MeliPayamak confirms this is an actual customer-facing data concept and documents its endpoint, permissions, and fields.
 
 No live provider request, real credential, SMS, or voice call was used during implementation or automated tests. The tests intercept the WordPress HTTP API and use synthetic credentials/fixtures. CSS was reviewed; no new stylesheet rule was necessary. English POT and Persian PO plus the generated Persian JavaScript catalog are updated; compiled .mo files are not regenerated in this source-only change.
+
+## 18. Final integration audit (issue #149)
+
+The final source audit after PR #156 confirms the following:
+
+- The Dashboard renders five distinct concepts: connection status, dedicated lines, today's sent SMS, account credit, and purchased credentials/entitlements. Today Received SMS and its checklist label are absent. The duplicate static credits/entitlements placeholder is absent.
+- The account overview uses one same-origin read request for the normalized snapshot. A separate explicit POST refresh triggers the rate-limited provider recheck. Both routes require `manage_options` and a valid REST nonce.
+- The only live provider operation implemented is read-only `GetCredit`. It is called server-side with the Legacy WebService credential pair. No provider credentials or raw response enter the browser or logs. No OTP send, voice call, inbound-message request, or account mutation is introduced.
+- `GetUserNumbers` is confirmed as a secure REST operation in official SDKs, but the returned `Value` schema is not documented by the official .NET wrapper (it returns the raw response body as a string). The card remains unavailable until MeliPayamak supplies a stable response example/schema and confirms whether line status is exposed.
+- `GetTodaySent` remains blocked: the official PHP Branch SDK points to an HTTP SOAP WSDL, and no HTTPS equivalent or provider-defined date boundary/timezone was verified. No plaintext HTTP request is implemented.
+- Purchased credentials/entitlements remain unavailable because no reviewed provider contract establishes this account concept or its permissions/fields.
+- CSS audit: all 28 used `otp-app__*` class selectors have corresponding rules in `assets/css/admin.css`; one unused `otp-app__connection-card` class was removed. Existing UI Kit tokens, logical inline spacing/borders, and responsive `SettingsCard` layout are reused. No new CSS rule was required. This is a source audit, not a browser-based RTL/LTR visual acceptance test.
+- Localization audit: 255 unique literal translation calls across `SectionPanels.tsx` and `tabs.ts` were checked against POT, Persian PO, and the generated Persian admin Jed catalog; no missing keys or empty Persian translations were found. Compiled `.mo` was not regenerated.
+- Focused PHP/JS tests exist for DTO validation, provider response handling, caching, refresh rate limiting, authorization, and removed dashboard content. No test command, build, CI workflow, or real provider request was executed for this audit. All automated provider fixtures use synthetic credentials and intercept WordPress HTTP.
+
+Issue #149 remains open until the dependent provider-contract issues are resolved and a real WordPress admin runtime review confirms RTL/LTR, responsive layout, keyboard/focus behavior, and the account's live provider response. The live GetCredit integration is ready for verification on a site with configured Legacy WebService credentials; no real account credentials were available to this implementation workflow.
