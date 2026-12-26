@@ -10,7 +10,7 @@ status: implementation
 ## Provider contract and account verification
 
 - A provider method name in an SDK is not enough to implement a dashboard metric. Verify endpoint transport, request fields, response envelope, returned data shape, access scope, and business meaning independently.
-- The Dashboard connection check uses the read-only Legacy WebService `GetCredit` REST operation. A valid provider response is required before rendering `Connected`; saved credentials alone never establish connection.
+- The Dashboard connection check uses the read-only Legacy WebService `GetCredit2` REST operation, which also supplies the remaining balance in Iranian rials. A valid provider response is required before rendering `Connected`; saved credentials alone never establish connection.
 - Keep provider credit as the exact validated decimal string. Do not assign a currency, SMS unit, or other unit unless MeliPayamak defines it.
 - `GetUserNumbers` is used as a read-only HTTPS REST operation to display the account's dedicated lines. Validate the provider status envelope and each `Data[].Number` value. Display the line strings only; do not infer active/inactive status or calculate an active-line count.
 - `GetTodaySent` uses the official Go SDK's HTTPS Actions SOAP endpoint (`https://api.payamak-panel.com/post/actions.asmx`). Parse `GetTodaySentResult` as a non-negative integer and display it directly; do not derive a local date or timezone.
