@@ -304,7 +304,7 @@ function DashboardAccountOverviewCards( {
 			return availableMessage;
 		}
 
-		return __( unavailableMessage, 'melipayamak-otp' );
+		return unavailableMessage;
 	}
 
 	return (
@@ -414,7 +414,7 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.dedicated_lines.status,
-						'The provider dedicated-line list is currently unavailable.',
+						__( 'The provider dedicated-line list is currently unavailable.', 'melipayamak-otp' ),
 						__( 'Dedicated sender lines returned by the provider account.', 'melipayamak-otp' )
 					) }
 				</p>
@@ -441,7 +441,7 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.today_sent.status,
-						"The provider's daily sent-SMS counter is currently unavailable."
+						__( "The provider's daily sent-SMS counter is currently unavailable.", 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -469,7 +469,7 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.credits.status,
-						'The provider account-credit response is currently unavailable.',
+						__( 'The provider account-credit response is currently unavailable.', 'melipayamak-otp' ),
 						__( 'The provider-reported balance is shown without assigning a currency or unit.', 'melipayamak-otp' )
 					) }
 				</p>
