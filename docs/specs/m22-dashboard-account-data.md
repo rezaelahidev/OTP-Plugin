@@ -248,7 +248,7 @@ The three account overview cards share one request. Loading, request-error, unav
 Issue #146 remains open until provider contracts are confirmed and the metric values can be verified end to end.
 
 
-## 15. SMS credits and purchased credentials presentation (issue #147)
+## 15. Account credit and purchased credentials presentation (issue #147)
 
 The Dashboard account overview includes dedicated cards for account credit and purchased credentials. Both values are read from the existing normalized account-overview response; the frontend does not make additional provider requests.
 
