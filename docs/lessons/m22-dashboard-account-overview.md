@@ -11,7 +11,7 @@ status: implementation
 
 - A provider method name in an SDK is not enough to implement a dashboard metric. Verify endpoint transport, request fields, response envelope, returned data shape, access scope, and business meaning independently.
 - The Dashboard connection check uses the read-only Legacy WebService `GetCredit2` REST operation, which also supplies the remaining balance in Iranian rials. A valid provider response is required before rendering `Connected`; saved credentials alone never establish connection.
-- Keep provider credit as the exact validated decimal string. Do not assign a currency, SMS unit, or other unit unless MeliPayamak defines it.
+- Keep the provider balance as the exact validated decimal string and preserve its documented unit (`rial`) in the DTO. Localize the number for the WordPress locale and display «ریال» explicitly; do not silently convert it to tomans.
 - `GetUserNumbers` is used as a read-only HTTPS REST operation to display the account's dedicated lines. Validate the provider status envelope and each `Data[].Number` value. Display the line strings only; do not infer active/inactive status or calculate an active-line count.
 - `GetTodaySent` uses the official Go SDK's HTTPS Actions SOAP endpoint (`https://api.payamak-panel.com/post/actions.asmx`). Parse `GetTodaySentResult` as a non-negative integer and display it directly; do not derive a local date or timezone.
 - Keep generic provider rejection separate from an invalid-credentials state until MeliPayamak documents stable authentication-specific error codes.
@@ -30,7 +30,7 @@ status: implementation
 - Keep unsupported metrics explicitly unavailable (`null` counts), not zero. A provider-reported zero is a valid value only when the metric itself is verified and marked available.
 - Use the UI Kit dashboard card primitives and existing responsive grid. Prefer logical CSS properties and shared tokens; audit every component class against the scoped admin stylesheet before adding new rules.
 - Keep one normalized account-overview request for the cards; do not make a separate frontend provider request per card.
-- Keep translation source strings in POT/PO and the generated admin Jed catalog synchronized. Regenerate compiled MO artifacts through the repository localization workflow when the required build tooling is available.
+- Write Dashboard descriptions for site owners, not API developers: explain what the number means, use familiar Persian wording, and label the balance as «ریال». Keep source strings in POT/PO and the generated admin Jed catalog synchronized. Regenerate compiled MO artifacts through the repository localization workflow when the required build tooling is available.
 - Provider tests must intercept `pre_http_request`, use synthetic credentials, and never call a live provider endpoint or send SMS/voice messages.
 - Report static source inspection, automated test execution, build/CI, and browser-based RTL/LTR runtime verification as separate evidence. Never claim visual acceptance from source inspection alone.
 
