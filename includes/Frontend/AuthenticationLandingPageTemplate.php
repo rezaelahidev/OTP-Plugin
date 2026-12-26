@@ -62,7 +62,7 @@ final class AuthenticationLandingPageTemplate {
 			return $templates;
 		}
 
-		$templates[ self::CLASSIC_TEMPLATE ] = 'صفحه ورود و ثبت‌نام ملی پیامک';
+		$templates[ self::CLASSIC_TEMPLATE ] = __('Login/Register', 'melipayamak-otp');
 
 		return $templates;
 	}
@@ -83,7 +83,6 @@ final class AuthenticationLandingPageTemplate {
 			self::BLOCK_TEMPLATE,
 			array(
 				'title'       => 'صفحه ورود و ثبت‌نام ملی پیامک',
-				'description' => 'قالب اختصاصی افزونه ملی پیامک برای صفحات ورود و ثبت‌نام.',
 				'content'     => '<!-- wp:post-content /-->',
 				'post_types'  => array( 'page' ),
 				'plugin'      => 'melipayamak-otp',
