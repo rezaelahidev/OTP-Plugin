@@ -476,9 +476,6 @@ final class AuthenticationFormRenderer {
 			'melipayamakOtpAuth',
 			array(
 				'continue'             => __( 'ادامه', 'melipayamak-otp' ),
-				'sms_delivery'         => __( 'دریافت کد با پیامک', 'melipayamak-otp' ),
-				'voice_delivery'       => __( 'دریافت کد با تماس صوتی', 'melipayamak-otp' ),
-				'delivery_method'      => __( 'روش دریافت کد', 'melipayamak-otp' ),
 				'send_code'            => __( 'ارسال کد', 'melipayamak-otp' ),
 				'login'                => __( 'ورود', 'melipayamak-otp' ),
 				'create_account'       => __( 'ایجاد حساب کاربری', 'melipayamak-otp' ),
@@ -542,7 +539,7 @@ final class AuthenticationFormRenderer {
 		ob_start();
 		?>
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
-			<?php echo $this->render_delivery_selector( $delivery_channels, $default_channel, $purpose, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo $this->render_delivery_selector( $delivery_channels, $default_channel, $purpose, $instance_id, $mode ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step>
 				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>">
 					<?php esc_html_e( 'شماره موبایل', 'melipayamak-otp' ); ?>
@@ -605,7 +602,7 @@ final class AuthenticationFormRenderer {
 	 * @param string   $instance_id Unique form instance.
 	 * @return string
 	 */
-	private function render_delivery_selector( array $channels, string $default_channel, string $purpose, string $instance_id ): string {
+	private function render_delivery_selector( array $channels, string $default_channel, string $purpose, string $instance_id, string $mode ): string {
 		$channels = array_values( array_intersect( array( 'sms', 'voice' ), $channels ) );
 		if ( ! in_array( $default_channel, $channels, true ) ) {
 			return '';
@@ -617,7 +614,7 @@ final class AuthenticationFormRenderer {
 
 		ob_start();
 		?>
-		<fieldset class="mp-otp-auth__delivery" data-delivery-selector>
+		<fieldset class="mp-otp-auth__delivery" data-delivery-selector <?php echo ( 'login' === $purpose && 'password' === $mode ) ? 'hidden' : ''; ?>>
 			<legend><?php esc_html_e( 'روش دریافت کد', 'melipayamak-otp' ); ?></legend>
 			<div class="mp-otp-auth__delivery-options">
 				<?php foreach ( $channels as $channel ) : ?>
