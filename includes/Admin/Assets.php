@@ -96,6 +96,7 @@ final class Assets {
 					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
 					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
 					'logsUrl'                => rest_url( 'melipayamak-otp/v1/logs' ),
+					'accountOverviewUrl'     => rest_url( 'melipayamak-otp/v1/dashboard/account' ),
 					'timezone'               => wp_timezone_string(),
 					'siteLocale'             => str_replace( '_', '-', get_locale() ),
 					'locale'                 => str_replace( '_', '-', get_user_locale() ),

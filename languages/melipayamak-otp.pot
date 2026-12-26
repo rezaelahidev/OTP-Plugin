@@ -2850,3 +2850,83 @@ msgstr ""
 #: includes/WooCommerce/WooCommerceCheckoutBlock.php
 msgid "Sign in"
 msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Loading connection status…"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Could not load status"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The account status could not be loaded. Try again or reload the dashboard."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connected"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider confirmed the account connection using a read-only check."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Credentials rejected"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider rejected the saved credentials. Review the Legacy WebService profile in General settings."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Select the Legacy WebService profile and configure its credentials in General settings."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Could not verify"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider returned an unexpected response. The connection status could not be verified."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Status unavailable"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider connection has not been verified. Account information is currently unavailable."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Showing cached information; the latest refresh is not available."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection status has not been loaded."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Manage melipayamak credentials"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Try again"
+msgstr ""

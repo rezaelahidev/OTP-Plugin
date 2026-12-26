@@ -1431,6 +1431,54 @@
       ],
       "Styles controls the site-wide appearance. Block attributes can override the template or visual options for that block; empty values inherit site-wide settings. Authentication and security rules remain controlled by plugin settings.": [
         "بخش استایل‌ها ظاهر کلی سایت را کنترل می‌کند. ویژگی‌های بلوک می‌توانند قالب یا گزینه‌های ظاهری را فقط برای همان بلوک بازنویسی کنند؛ مقادیر خالی از تنظیمات سراسری سایت پیروی می‌کنند. قواعد احراز هویت و امنیت همچنان از تنظیمات افزونه پیروی می‌کنند."
+      ],
+      "Loading connection status…": [
+        "در حال بارگذاری وضعیت اتصال…"
+      ],
+      "Could not load status": [
+        "بارگذاری وضعیت اتصال انجام نشد"
+      ],
+      "The account status could not be loaded. Try again or reload the dashboard.": [
+        "وضعیت حساب بارگذاری نشد. دوباره تلاش کنید یا پیشخوان را بارگذاری مجدد کنید."
+      ],
+      "Connected": [
+        "متصل"
+      ],
+      "The provider confirmed the account connection using a read-only check.": [
+        "ارائه‌دهنده اتصال حساب را از طریق یک بررسی فقط‌خواندنی تأیید کرده است."
+      ],
+      "Credentials rejected": [
+        "اطلاعات ورود رد شده است"
+      ],
+      "The provider rejected the saved credentials. Review the Legacy WebService profile in General settings.": [
+        "ارائه‌دهنده اطلاعات ورود ذخیره‌شده را نپذیرفت. پروفایل Legacy WebService را در تنظیمات عمومی بررسی کنید."
+      ],
+      "Select the Legacy WebService profile and configure its credentials in General settings.": [
+        "پروفایل Legacy WebService را انتخاب کرده و اطلاعات ورود آن را در تنظیمات عمومی وارد کنید."
+      ],
+      "Could not verify": [
+        "تأیید اتصال ممکن نیست"
+      ],
+      "The provider returned an unexpected response. The connection status could not be verified.": [
+        "ارائه‌دهنده پاسخی غیرمنتظره برگرداند و وضعیت اتصال قابل تأیید نیست."
+      ],
+      "Status unavailable": [
+        "وضعیت نامشخص"
+      ],
+      "The provider connection has not been verified. Account information is currently unavailable.": [
+        "اتصال به ارائه‌دهنده تأیید نشده است. اطلاعات حساب در حال حاضر در دسترس نیست."
+      ],
+      "Showing cached information; the latest refresh is not available.": [
+        "اطلاعات ذخیره‌شده در حافظه موقت نمایش داده می‌شود؛ آخرین به‌روزرسانی در دسترس نیست."
+      ],
+      "Connection status has not been loaded.": [
+        "وضعیت اتصال هنوز بارگذاری نشده است."
+      ],
+      "Manage melipayamak credentials": [
+        "مدیریت اطلاعات ورود ملی پیامک"
+      ],
+      "Try again": [
+        "تلاش مجدد"
       ]
     }
   }

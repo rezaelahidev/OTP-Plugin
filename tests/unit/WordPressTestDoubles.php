@@ -164,6 +164,12 @@ if ( ! function_exists( 'get_the_title' ) ) {
 	}
 }
 
+if ( ! function_exists( 'rest_authorization_required_code' ) ) {
+	function rest_authorization_required_code(): int {
+		return 401;
+	}
+}
+
 if ( ! function_exists( 'wp_verify_nonce' ) ) {
 	function wp_verify_nonce( string $nonce, string $action ): bool {
 		return 'wp_rest' === $action && $nonce === $GLOBALS['otp_test_nonce'];

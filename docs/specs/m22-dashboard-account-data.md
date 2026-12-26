@@ -223,3 +223,15 @@ The transient is site-scoped and expires after five minutes. The refresh route o
 
 - 2026-12-22: Initial M22 research specification. Recorded official SDK method evidence, transport/security gaps, operation status, normalized DTO proposal, timezone/cache rules, and implementation gates.
 - 2026-12-22: Documented issue #144's fail-closed backend scaffold, protected REST routes, five-minute cache, and the continued provider-contract gate.
+
+
+## 13. Connection status card (issue #145)
+
+The Dashboard connection card reads the normalized account snapshot from `GET /wp-json/melipayamak-otp/v1/dashboard/account`. The endpoint URL is localized as a same-origin admin bootstrap value; the request includes the WordPress REST nonce and browser cookies. No provider credentials or raw provider payload are localized.
+
+The UI renders only the documented `unconfigured`, `connected`, `disconnected`, `unavailable`, and `error` states. It validates the response shape before rendering and never derives connection status from the saved-credential flags in the editable settings draft. A failed/malformed REST response is presented as a dashboard loading error, not as disconnected credentials. A stale snapshot receives a separate cached-data notice.
+
+The card announces loading and status changes with accessible live regions, exposes a retry action for REST load failures and a clear route to General settings for credential management, and uses logical CSS properties plus UI Kit tokens for RTL/LTR support. The provider operation remains unverified, so the current backend returns `unconfigured` or `unavailable`; the UI does not claim that a real provider connection was tested. No SMS or voice verification is sent.
+
+The English POT and Persian PO source catalogs are updated with the card strings. Compiled JavaScript translation JSON and MO files must be regenerated from the built assets through the repository's localization workflow after `npm run build`; they are not hand-edited in this source-only change.
+
