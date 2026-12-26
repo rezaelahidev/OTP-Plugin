@@ -1491,6 +1491,9 @@
       ],
       "The count below is reported by the provider.": [
         "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
+      ],
+      "Reporting date: %1$s (%2$s)": [
+        "تاریخ گزارش: %1$s (%2$s)"
       ]
     }
   }
