@@ -39,7 +39,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 			),
 			false
 		);
-		$suffix = hash( 'sha256', 'synthetic-user' . "\0" . 'synthetic-password' );
+		$suffix = hash_hmac( 'sha256', 'synthetic-user' . "\0" . 'synthetic-password', wp_salt( 'auth' ) );
 		delete_transient( 'melipayamak_otp_account_overview_v2_' . $suffix );
 		delete_transient( 'melipayamak_otp_account_overview_success_v2_' . $suffix );
 	}
