@@ -166,6 +166,7 @@ function DashboardAccountOverviewCards( {
 		useState< DashboardAccountOverviewSnapshot | null >( null );
 	const [ loading, setLoading ] = useState( active );
 	const [ loadError, setLoadError ] = useState( false );
+	const [ refreshing, setRefreshing ] = useState( false );
 	const [ retryCount, setRetryCount ] = useState( 0 );
 
 	useEffect( () => {
@@ -226,6 +227,44 @@ function DashboardAccountOverviewCards( {
 			cancelled = true;
 		};
 	}, [ active, bootstrap?.accountOverviewUrl, bootstrap?.nonce, retryCount ] );
+
+	async function refreshOverview(): Promise< void > {
+		const refreshUrl = bootstrap?.accountOverviewRefreshUrl;
+		const nonce = bootstrap?.nonce;
+		if ( ! refreshUrl || ! nonce ) {
+			setLoadError( true );
+			return;
+		}
+
+		setRefreshing( true );
+		setLoadError( false );
+		try {
+			const response = await window.fetch( refreshUrl, {
+				method: 'POST',
+				cache: 'no-store',
+				credentials: 'same-origin',
+				headers: { 'X-WP-Nonce': nonce },
+			} );
+			let responseData: unknown;
+			try {
+				responseData = await response.json();
+			} catch {
+				responseData = null;
+			}
+
+			if (
+				! response.ok ||
+				! isDashboardAccountOverviewSnapshot( responseData )
+			) {
+				throw new Error( 'Invalid account overview response.' );
+			}
+			setSnapshot( responseData );
+		} catch {
+			setLoadError( true );
+		} finally {
+			setRefreshing( false );
+		}
+	}
 
 	const statusCopy = snapshot
 		? getDashboardConnectionCopy( snapshot.connection.status )
@@ -325,12 +364,24 @@ function DashboardAccountOverviewCards( {
 						{ __( 'Connection status has not been loaded.', 'melipayamak-otp' ) }
 					</p>
 				) }
-				<a
-					className="button button-secondary otp-app__connection-settings"
-					href="#general"
-				>
-					{ __( 'Manage melipayamak credentials', 'melipayamak-otp' ) }
-				</a>
+				<div className="otp-app__connection-actions">
+					<a
+						className="button button-secondary otp-app__connection-settings"
+						href="#general"
+					>
+						{ __( 'Manage melipayamak credentials', 'melipayamak-otp' ) }
+					</a>
+					<button
+						className="button button-secondary"
+						disabled={ loading || refreshing }
+						onClick={ () => void refreshOverview() }
+						type="button"
+					>
+						{ refreshing
+							? __( 'Refreshing account…', 'melipayamak-otp' )
+							: __( 'Refresh account data', 'melipayamak-otp' ) }
+					</button>
+				</div>
 			</SettingsCard>
 			<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
 				<p className="otp-app__status-value" role="status" aria-live="polite">
@@ -395,16 +446,15 @@ function DashboardAccountOverviewCards( {
 					</p>
 				) }
 			</SettingsCard>
-			<SettingsCard title={ __( 'SMS credits', 'melipayamak-otp' ) }>
+			<SettingsCard title={ __( 'Account credit', 'melipayamak-otp' ) }>
 				<p className="otp-app__status-value" role="status" aria-live="polite">
 					{ loading
 						? __( 'Loading…', 'melipayamak-otp' )
 						: loadError || ! snapshot
 							? __( 'Unavailable', 'melipayamak-otp' )
 							: snapshot.credits.status === 'available' &&
-								snapshot.credits.amount !== null &&
-								snapshot.credits.unit !== null
-								? `${ snapshot.credits.amount } ${ snapshot.credits.unit }`
+								snapshot.credits.amount !== null
+								? snapshot.credits.amount
 								: snapshot.credits.status === 'error'
 									? __( 'The provider data could not be verified.', 'melipayamak-otp' )
 									: __( 'Unavailable', 'melipayamak-otp' ) }
@@ -412,8 +462,8 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.credits.status,
-						'The provider credit response and its unit have not been verified yet.',
-						__( 'The amount and unit below are reported by the provider.', 'melipayamak-otp' )
+						'The provider account-credit response is currently unavailable.',
+						__( 'The provider-reported balance is shown without assigning a currency or unit.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -823,16 +873,6 @@ export function SectionPanels( {
 		dashboard: (
 			<div className="otp-app__card-grid">
 				<DashboardAccountOverviewCards active={ activeTabId === 'dashboard' } />
-				<SettingsCard
-					title={ __(
-						'Credits and entitlements',
-						'melipayamak-otp'
-					) }
-				>
-					<p className="otp-app__status-value">
-						{ __( 'Unavailable', 'melipayamak-otp' ) }
-					</p>
-				</SettingsCard>
 			</div>
 		),
 		general: (
