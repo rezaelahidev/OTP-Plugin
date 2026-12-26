@@ -315,13 +315,13 @@ function DashboardAccountOverviewCards( {
 	): string {
 		if ( loadError ) {
 			return __(
-				'The account status could not be loaded. Try again or reload the dashboard.',
+				'We could not load your account information. Please try again.',
 				'melipayamak-otp'
 			);
 		}
 
 		if ( status === 'error' ) {
-			return __( 'The provider data could not be verified.', 'melipayamak-otp' );
+			return __( 'We could not confirm this information with MeliPayamak. Please try again.', 'melipayamak-otp' );
 		}
 
 		if ( status === 'available' ) {
@@ -346,7 +346,7 @@ function DashboardAccountOverviewCards( {
 						<strong>{ __( 'Could not load status', 'melipayamak-otp' ) }</strong>
 						<p>
 							{ __(
-								'The account status could not be loaded. Try again or reload the dashboard.',
+								'We could not load your account information. Please try again.',
 								'melipayamak-otp'
 							) }
 						</p>
@@ -375,7 +375,7 @@ function DashboardAccountOverviewCards( {
 						{ snapshot.stale && (
 							<p className="otp-app__connection-stale" role="status">
 								{ __(
-									'Showing cached information; the latest refresh is not available.',
+									'The latest update was not successful. The last saved account information is shown instead.',
 									'melipayamak-otp'
 								) }
 							</p>
@@ -392,7 +392,7 @@ function DashboardAccountOverviewCards( {
 						className="button button-secondary otp-app__connection-settings"
 						href="#general"
 					>
-						{ __( 'Manage melipayamak credentials', 'melipayamak-otp' ) }
+						{ __( 'Open MeliPayamak settings', 'melipayamak-otp' ) }
 					</a>
 					<button
 						className="button button-secondary"
@@ -401,8 +401,8 @@ function DashboardAccountOverviewCards( {
 						type="button"
 					>
 						{ refreshing
-							? __( 'Refreshing account…', 'melipayamak-otp' )
-							: __( 'Refresh account data', 'melipayamak-otp' ) }
+							? __( 'Updating account information…', 'melipayamak-otp' )
+							: __( 'Update account information', 'melipayamak-otp' ) }
 					</button>
 				</div>
 			</SettingsCard>
@@ -445,7 +445,7 @@ function DashboardAccountOverviewCards( {
 				{ snapshot?.stale && ! loading && (
 					<p className="otp-app__connection-stale" role="status">
 						{ __(
-							'Showing cached information; the latest refresh is not available.',
+							'The latest update was not successful. The last saved account information is shown instead.',
 							'melipayamak-otp'
 						) }
 					</p>
@@ -472,7 +472,7 @@ function DashboardAccountOverviewCards( {
 				{ snapshot?.stale && ! loading && (
 					<p className="otp-app__connection-stale" role="status">
 						{ __(
-							'Showing cached information; the latest refresh is not available.',
+							'The latest update was not successful. The last saved account information is shown instead.',
 							'melipayamak-otp'
 						) }
 					</p>
@@ -488,7 +488,7 @@ function DashboardAccountOverviewCards( {
 								snapshot.credits.amount !== null
 								? formatCreditAmount( snapshot.credits.amount ) + ' ' + __( 'Rials', 'melipayamak-otp' )
 								: snapshot.credits.status === 'error'
-									? __( 'The provider data could not be verified.', 'melipayamak-otp' )
+									? __( 'We could not confirm this information with MeliPayamak. Please try again.', 'melipayamak-otp' )
 									: __( 'Unavailable', 'melipayamak-otp' ) }
 				</p>
 				<p className="otp-app__field-description">
@@ -501,7 +501,7 @@ function DashboardAccountOverviewCards( {
 				{ snapshot?.stale && ! loading && (
 					<p className="otp-app__connection-stale" role="status">
 						{ __(
-							'Showing cached information; the latest refresh is not available.',
+							'The latest update was not successful. The last saved account information is shown instead.',
 							'melipayamak-otp'
 						) }
 					</p>
