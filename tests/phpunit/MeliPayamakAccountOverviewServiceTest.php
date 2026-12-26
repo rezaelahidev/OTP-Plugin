@@ -20,6 +20,11 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		delete_option( 'melipayamak_otp_settings' );
 	}
 
+	private function parse_form_body( string $body ): array {
+		parse_str( $body, $parsed );
+		return $parsed;
+	}
+
 	private function configure_credentials(): void {
 		update_option(
 			'melipayamak_otp_settings',
@@ -121,7 +126,11 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 				'username' => 'synthetic-user',
 				'password' => 'synthetic-password',
 			),
-			json_decode( $args['body'], true )
+			array(
+				'username' => 'synthetic-user',
+				'password' => 'synthetic-password',
+			),
+			$this->parse_form_body( $args['body'] )
 		);
 		$this->assertStringNotContainsString( 'synthetic-user', wp_json_encode( $overview ) );
 		$this->assertStringNotContainsString( 'synthetic-password', wp_json_encode( $overview ) );
