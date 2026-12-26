@@ -29,7 +29,6 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 					__( 'Connection status', 'melipayamak-otp' ),
 					__( 'Active lines', 'melipayamak-otp' ),
 					__( 'Today SMS sent (counter)', 'melipayamak-otp' ),
-					__( 'Today SMS received (counter)', 'melipayamak-otp' ),
 					__(
 						'Purchased MeliPayamak panel credits and entitlements',
 						'melipayamak-otp'
