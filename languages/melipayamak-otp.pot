@@ -515,8 +515,8 @@ msgstr ""
 msgid "در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:493
-msgid "ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید."
+#: includes/Frontend/AuthenticationFormRenderer.php:495
+msgid "در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:494
@@ -589,12 +589,12 @@ msgstr ""
 msgid "رقم %d از %d کد تأیید"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:568
-msgid "کد تأیید به شماره"
+#: includes/Frontend/AuthenticationFormRenderer.php:573
+msgid "کد تأیید برای شماره"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:568
-msgid "ارسال شد."
+#: includes/Frontend/AuthenticationFormRenderer.php:573
+msgid "ارسال شده است."
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:569
