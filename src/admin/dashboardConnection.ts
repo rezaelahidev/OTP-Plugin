@@ -26,7 +26,7 @@ type DashboardCountMetric = {
 type DashboardCreditMetric = {
 	status: DashboardMetricStatus;
 	amount: string | null;
-	unit: string | null;
+	unit: 'rial' | null;
 };
 
 type DashboardDedicatedLinesMetric = {
@@ -93,10 +93,9 @@ function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
 		( metric.amount === null ||
 			( typeof metric.amount === 'string' &&
 				/^\d+(?:\.\d+)?$/.test( metric.amount ) ) ) &&
-		( metric.unit === null ||
-			( typeof metric.unit === 'string' && metric.unit.trim().length > 0 ) ) &&
+		( metric.unit === null || metric.unit === 'rial' ) &&
 		( metric.status === 'available'
-			? typeof metric.amount === 'string' && metric.amount.length > 0
+			? typeof metric.amount === 'string' && metric.amount.length > 0 && metric.unit === 'rial'
 			: metric.amount === null && metric.unit === null )
 	);
 }
