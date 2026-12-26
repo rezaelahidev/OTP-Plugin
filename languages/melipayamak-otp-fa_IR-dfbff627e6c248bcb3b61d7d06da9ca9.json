@@ -1457,7 +1457,7 @@
         "پروفایل Legacy WebService را انتخاب کرده و اطلاعات ورود آن را در تنظیمات عمومی وارد کنید."
       ],
       "Could not verify": [
-        "تأیید امکان‌پذیر نیست"
+        "تأیید اتصال ممکن نیست"
       ],
       "The provider returned an unexpected response. The connection status could not be verified.": [
         "ارائه‌دهنده پاسخی غیرمنتظره برگرداند و وضعیت اتصال قابل تأیید نیست."
@@ -1509,6 +1509,12 @@
       ],
       "SMS credits": [
         "اعتبار پیامک"
+      ],
+      "The amount and unit below are reported by the provider.": [
+        "مقدار و واحد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
+      ],
+      "The following items are reported by the provider.": [
+        "موارد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شوند."
       ]
     }
   }
