@@ -27,6 +27,8 @@ const createOverview = (): DashboardAccountOverviewSnapshot => ( {
 		date: null,
 		timezone: null,
 	},
+	credits: { status: 'unavailable', amount: null, unit: null },
+	purchased_entitlements: { status: 'unavailable', items: [] },
 } );
 
 describe( 'dashboard account overview contract', () => {
