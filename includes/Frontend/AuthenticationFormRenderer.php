@@ -492,7 +492,7 @@ final class AuthenticationFormRenderer {
 				'authentication_service_unavailable' => __( 'سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.', 'melipayamak-otp' ),
 				'otp_rate_limited' => __( 'درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید.', 'melipayamak-otp' ),
 				'otp_challenge_unavailable' => __( 'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'otp_delivery_unavailable' => __( 'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'otp_delivery_unavailable' => __( 'در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
 				'registration_password_required' => __( 'برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید.', 'melipayamak-otp' ),
 				'registration_password_invalid' => __( 'گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد.', 'melipayamak-otp' ),
 				'registration_role_unavailable' => __( 'ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
@@ -570,7 +570,7 @@ final class AuthenticationFormRenderer {
 				</div>
 				<input type="hidden" name="code" value="" data-otp-code />
 				<p class="mp-otp-auth__expiry" data-auth-expiry></p>
-				<p class="mp-otp-auth__sent-to"><?php esc_html_e( 'کد تأیید به شماره', 'melipayamak-otp' ); ?> <bdi data-auth-phone-display></bdi> <?php esc_html_e( 'ارسال شد.', 'melipayamak-otp' ); ?></p>
+				<p class="mp-otp-auth__sent-to"><?php esc_html_e( 'کد تأیید برای شماره', 'melipayamak-otp' ); ?> <bdi data-auth-phone-display></bdi> <?php esc_html_e( 'ارسال شده است.', 'melipayamak-otp' ); ?></p>
 				<button type="button" class="mp-otp-auth__change-phone" data-auth-change-phone><?php esc_html_e( 'تغییر شماره', 'melipayamak-otp' ); ?></button>
 			</div>
 			<input type="hidden" name="challenge_id" value="" />
