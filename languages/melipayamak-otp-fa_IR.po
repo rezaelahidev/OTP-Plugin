@@ -2975,3 +2975,16 @@ msgstr "به‌روزرسانی اطلاعات حساب"
 #: includes/Admin/DashboardAccountOverviewController.php
 msgid "Please wait before refreshing account information again."
 msgstr "لطفاً پیش از به‌روزرسانی دوباره اطلاعات حساب کمی صبر کنید."
+
+
+#: src/admin/tabs.ts
+msgid "Dedicated lines"
+msgstr "خطوط اختصاصی"
+
+#: src/admin/tabs.ts
+msgid "Purchased credentials (provider support pending)"
+msgstr "اعتبارهای خریداری‌شده (در انتظار پشتیبانی ارائه‌دهنده)"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider’s dedicated-line response contract has not been verified yet."
+msgstr "قرارداد پاسخ ارائه‌دهنده برای فهرست خطوط اختصاصی هنوز تأیید نشده است."
