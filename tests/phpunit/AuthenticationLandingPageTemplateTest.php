@@ -34,7 +34,7 @@ namespace {
 	}
 }
 
-namespace Melipayamak\Otp\Tests;
+namespace Melipayamak\Otp\Tests {
 
 use Melipayamak\Otp\Frontend\AuthenticationLandingPageTemplate;
 use PHPUnit\Framework\TestCase;
@@ -127,4 +127,5 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 
 		$this->assertSame( '/theme/page.php', $registrar->load_classic_template( '/theme/page.php' ) );
 	}
+}
 }
