@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from '@wordpress/element';
 import { TabPanel } from '@wordpress/components';
@@ -383,20 +383,39 @@ function DashboardAccountOverviewCards( {
 				</div>
 			</SettingsCard>
 			<SettingsCard title={ __( 'Dedicated lines', 'melipayamak-otp' ) }>
-				<p className="otp-app__status-value" role="status" aria-live="polite">
-					{ loading
-						? __( 'Loading…', 'melipayamak-otp' )
-						: loadError || ! snapshot
-							? __( 'Unavailable', 'melipayamak-otp' )
-							: renderMetricValue(
-								snapshot.dedicated_lines.status,
-								snapshot.dedicated_lines.count
-							) }
-				</p>
+				{ loading && (
+					<p className="otp-app__status-value" role="status" aria-live="polite">
+						{ __( 'Loading…', 'melipayamak-otp' ) }
+					</p>
+				) }
+				{ ! loading && ( loadError || ! snapshot ||
+					snapshot.dedicated_lines.status !== 'available' ) && (
+					<p className="otp-app__status-value" role="status" aria-live="polite">
+						{ snapshot?.dedicated_lines.status === 'error'
+							? __( 'Could not verify', 'melipayamak-otp' )
+							: __( 'Unavailable', 'melipayamak-otp' ) }
+					</p>
+				) }
+				{ ! loading && snapshot?.dedicated_lines.status === 'available' && (
+					snapshot.dedicated_lines.items.length > 0 ? (
+						<ul className="otp-app__description-list">
+							{ snapshot.dedicated_lines.items.map( ( line ) => (
+								<li key={ line }>
+									<bdi dir="ltr">{ line }</bdi>
+								</li>
+							) ) }
+						</ul>
+					) : (
+						<p className="otp-app__field-description">
+							{ __( 'No dedicated lines are registered.', 'melipayamak-otp' ) }
+						</p>
+					)
+				) }
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.dedicated_lines.status,
-						'The provider’s dedicated-line response contract has not been verified yet.'
+						'The provider dedicated-line list is currently unavailable.',
+						__( 'Dedicated sender lines returned by the provider account.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -422,20 +441,9 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.today_sent.status,
-						'The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.'
+						"The provider's daily sent-SMS counter is currently unavailable."
 					) }
 				</p>
-				{ snapshot?.today_sent.status === 'available' &&
-					snapshot.today_sent.date &&
-					snapshot.today_sent.timezone && (
-						<p className="otp-app__field-description">
-							{ sprintf(
-								__( 'Reporting date: %1$s (%2$s)', 'melipayamak-otp' ),
-								snapshot.today_sent.date,
-								snapshot.today_sent.timezone
-							) }
-						</p>
-					) }
 				{ snapshot?.stale && ! loading && (
 					<p className="otp-app__connection-stale" role="status">
 						{ __(
@@ -474,49 +482,7 @@ function DashboardAccountOverviewCards( {
 					</p>
 				) }
 			</SettingsCard>
-			<SettingsCard title={ __( 'Purchased credentials', 'melipayamak-otp' ) }>
-				{ loading && (
-					<p className="otp-app__status-value" role="status" aria-live="polite">
-						{ __( 'Loading…', 'melipayamak-otp' ) }
-					</p>
-				) }
-				{ ! loading && ( loadError || ! snapshot ||
-					snapshot.purchased_entitlements.status !== 'available' ) && (
-					<p className="otp-app__status-value" role="status" aria-live="polite">
-						{ ! snapshot || loadError || snapshot.purchased_entitlements.status === 'unavailable'
-							? __( 'Unavailable', 'melipayamak-otp' )
-							: __( 'The provider data could not be verified.', 'melipayamak-otp' ) }
-					</p>
-				) }
-				{ ! loading && snapshot?.purchased_entitlements.status === 'available' && (
-					snapshot.purchased_entitlements.items.length > 0 ? (
-						<ul className="otp-app__description-list">
-							{ snapshot.purchased_entitlements.items.map( ( item, index ) => (
-								<li key={ index }>{ item.label }</li>
-							) ) }
-						</ul>
-					) : (
-						<p className="otp-app__field-description">
-							{ __( 'The provider reported no purchased credentials.', 'melipayamak-otp' ) }
-						</p>
-					)
-				) }
-				<p className="otp-app__field-description">
-					{ getMetricDescription(
-						snapshot?.purchased_entitlements.status,
-						'The provider has not confirmed a purchased-credentials data contract.',
-						__( 'The following items are reported by the provider.', 'melipayamak-otp' )
-					) }
-				</p>
-				{ snapshot?.stale && ! loading && (
-					<p className="otp-app__connection-stale" role="status">
-						{ __(
-							'Showing cached information; the latest refresh is not available.',
-							'melipayamak-otp'
-						) }
-					</p>
-				) }
-			</SettingsCard>
+
 		</>
 	);
 }
