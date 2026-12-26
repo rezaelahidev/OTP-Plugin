@@ -15,7 +15,7 @@ use WP_Error;
 
 final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 
-	private const CREDIT_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit';
+	private const CREDIT_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit2';
 	private const LINES_ENDPOINT  = 'https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers';
 	private const TODAY_ENDPOINT  = 'https://api.payamak-panel.com/post/actions.asmx';
 
@@ -39,8 +39,8 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 			false
 		);
 		$suffix = hash_hmac( 'sha256', 'synthetic-user' . "\0" . 'synthetic-password', wp_salt( 'auth' ) );
-		delete_transient( 'melipayamak_otp_account_overview_v3_' . $suffix );
-		delete_transient( 'melipayamak_otp_account_overview_success_v3_' . $suffix );
+		delete_transient( 'melipayamak_otp_account_overview_v4_' . $suffix );
+		delete_transient( 'melipayamak_otp_account_overview_success_v4_' . $suffix );
 	}
 
 	private function success_responses(): array {
@@ -136,7 +136,8 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( 'connected', $overview['connection']['status'] );
 		$this->assertSame( 'available', $overview['credits']['status'] );
 		$this->assertSame( '125000.5', $overview['credits']['amount'] );
-		$this->assertNull( $overview['credits']['unit'] );
+		$this->assertSame( 'rial', $overview['credits']['unit'] );
+		$this->assertSame( 'rial', $overview['credits']['unit'] );
 		$this->assertSame( array( '5000...', '+982100000000' ), $overview['dedicated_lines']['items'] );
 		$this->assertSame( 'available', $overview['dedicated_lines']['status'] );
 		$this->assertSame( 'available', $overview['today_sent']['status'] );
@@ -159,7 +160,11 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 				'username' => 'synthetic-user',
 				'password' => 'synthetic-password',
 			),
-			$this->parse_form_body( $captured[ self::CREDIT_ENDPOINT ]['body'] )
+			json_decode( $captured[ self::CREDIT_ENDPOINT ]['body'], true )
+		);
+		$this->assertSame(
+			'application/json; charset=utf-8',
+			$captured[ self::CREDIT_ENDPOINT ]['headers']['Content-Type']
 		);
 		$this->assertSame(
 			array(
