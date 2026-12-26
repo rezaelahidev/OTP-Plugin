@@ -2920,3 +2920,13 @@ msgstr "قرارداد API ارائه‌دهنده برای وضعیت خطوط 
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet."
 msgstr "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider data could not be verified."
+msgstr "داده‌های ارائه‌دهنده قابل تأیید نیست."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The count below is reported by the provider."
+msgstr "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
