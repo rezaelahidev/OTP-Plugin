@@ -141,16 +141,15 @@ final class MeliPayamakAccountOverviewService {
 	 * @return array{status:string,amount?:string}| \WP_Error
 	 */
 	private function request_credit( string $username, string $password ) {
-		$body = wp_json_encode(
+		$body = http_build_query(
 			array(
 				'username' => $username,
 				'password' => $password,
-			)
+			),
+			'',
+			'&',
+			PHP_QUERY_RFC3986
 		);
-
-		if ( ! is_string( $body ) ) {
-			return array( 'status' => 'invalid_response' );
-		}
 
 		$response = wp_remote_post(
 			self::CREDIT_ENDPOINT,
@@ -163,7 +162,7 @@ final class MeliPayamakAccountOverviewService {
 				'limit_response_size' => 16384,
 				'headers'             => array(
 					'Accept'       => 'application/json',
-					'Content-Type' => 'application/json; charset=utf-8',
+					'Content-Type' => 'application/x-www-form-urlencoded; charset=utf-8',
 				),
 				'body'                => $body,
 			)
