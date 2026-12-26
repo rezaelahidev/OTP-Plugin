@@ -21,7 +21,7 @@ final class MeliPayamakAccountOverviewService {
 	private const LAST_SUCCESS_PREFIX  = 'melipayamak_otp_account_overview_success_v3_';
 	private const CACHE_TTL            = 300;
 	private const FAILURE_CACHE_TTL    = 30;
-	private const REQUEST_TIMEOUT      = 15;
+	private const REQUEST_TIMEOUT      = 8;
 	private const MAX_RESPONSE_SIZE    = 16384;
 	private const CREDIT_ENDPOINT      = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit';
 	private const DEDICATED_LINES_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers';
