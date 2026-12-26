@@ -265,16 +265,16 @@ No live provider request, real credential, SMS, or voice call was used during im
 
 ## 18. Final integration audit (issue #149)
 
-The final source audit after PR #156 confirms the following:
+The final source audit for the current M22 implementation branch confirms the following:
 
 - The Dashboard renders four concepts: connection status, dedicated lines, today's sent SMS, and account credit. Purchased credentials/entitlements and Today Received SMS are absent; the duplicate static credits placeholder is also absent.
 - The account overview uses one same-origin read request for the normalized snapshot. A separate explicit POST refresh triggers the rate-limited provider recheck. Both routes require `manage_options` and a valid REST nonce.
-- The only live provider operation implemented is read-only `GetCredit`. It is called server-side with the Legacy WebService credential pair. No provider credentials or raw response enter the browser or logs. No OTP send, voice call, inbound-message request, or account mutation is introduced.
+- The read-only provider operations implemented are `GetCredit`, REST `GetUserNumbers`, and HTTPS Actions SOAP `GetTodaySent`. They run server-side with the Legacy WebService credential pair. No provider credentials or raw response enter the browser or logs. No OTP send, voice call, inbound-message request, or account mutation is introduced.
 - `GetUserNumbers` now populates the dedicated-lines card from validated Data[].Number values. The UI displays the provider-returned lines only and does not infer active/inactive state.
 - `GetTodaySent` uses the official Go SDK's HTTPS Actions SOAP endpoint and parses GetTodaySentResult as an integer counter. The value is displayed directly without a local timezone/date calculation.
 - Purchased credentials/entitlements are removed from the Dashboard scope, normalized DTO, UI, and checklist.
 - CSS audit: all 28 used `otp-app__*` class selectors have corresponding rules in `assets/css/admin.css`; one unused `otp-app__connection-card` class was removed. Existing UI Kit tokens, logical inline spacing/borders, and responsive `SettingsCard` layout are reused. No new CSS rule was required. This is a source audit, not a browser-based RTL/LTR visual acceptance test.
-- Localization audit: 255 unique literal translation calls across `SectionPanels.tsx` and `tabs.ts` were checked against POT, Persian PO, and the generated Persian admin Jed catalog; no missing keys or empty Persian translations were found. Compiled `.mo` was not regenerated.
+- Localization updates: the English POT, Persian PO, and generated Persian admin Jed catalog add the dedicated-lines empty state and updated unavailable descriptions, and remove obsolete purchased-credentials/date-timezone strings. Compiled `.mo` was not regenerated. No build or localization extraction command was run for this PR.
 - Focused PHP/JS tests exist for DTO validation, provider response handling, caching, refresh rate limiting, authorization, and removed dashboard content. No test command, build, CI workflow, or real provider request was executed for this audit. All automated provider fixtures use synthetic credentials and intercept WordPress HTTP.
 
 Issue #149 remains open for final site-side acceptance: a real WordPress admin runtime review must confirm the live GetCredit result, dedicated-line list, GetTodaySent counter, RTL/LTR, responsive layout, and keyboard/focus behavior. Issue #146 implementation is included in the current PR and is pending merge/site-side verification.
