@@ -109,23 +109,16 @@ Conceptual shape:
   },
   "dedicated_lines": {
     "status": "unavailable",
-    "items": [],
-    "count": null
+    "items": []
   },
   "today_sent": {
     "status": "unavailable",
-    "count": null,
-    "date": null,
-    "timezone": null
+    "count": null
   },
   "credits": {
     "status": "unavailable",
     "amount": null,
     "unit": null
-  },
-  "purchased_entitlements": {
-    "status": "unavailable",
-    "items": []
   },
   "fetched_at": null,
   "stale": false
@@ -138,13 +131,12 @@ Rules:
 - Counts are non-negative integers only after validating the provider's documented response.
 - Credit amount is a decimal/string-safe value with an explicit provider-defined unit. Do not use floating-point arithmetic for money-like values.
 - No credential fields, raw provider response, target usernames, or internal exception text appear in the DTO.
-- Entitlement entries must use provider-defined labels and fields; no inferred package or purchase records.
 - UI strings must say “unavailable” or “could not be verified” rather than showing fabricated data.
 
 ## 6. Time, cache, and refresh policy
 
-- “Today” must be defined by the provider's documented date boundary. If the provider defines it in its own panel timezone, display that semantic and do not silently reinterpret it as the WordPress site's day.
-- If the provider confirms a date/timezone parameter or returns a timestamp, normalize it explicitly and document the conversion. Do not assume UTC, Tehran, or WordPress timezone without evidence.
+- The daily sent metric is the provider's GetTodaySentResult integer counter. Display that value directly; do not calculate it from message logs or derive a local date/timezone boundary.
+- A zero returned by the provider is a valid count. Negative values, malformed XML, SOAP faults, and transport failures are not counts.
 - Account overview is non-critical admin information. Cache successful read-only values for a short bounded period (initial proposal: 5 minutes); cache failures only briefly to prevent request storms.
 - Include fetched/last-checked metadata and a stale indicator when serving cached data after a provider failure.
 - Provide an explicit administrator refresh action. It must be capability/nonce protected and rate-limited; avoid a provider request on every React render or every tab switch.
@@ -180,8 +172,8 @@ Rules:
 1. Issue #143: provider contract and this specification. Any operation still marked candidate/unverified is blocked from production implementation.
 2. Issue #144: secure backend service and REST DTO using only verified operations.
 3. Issue #145: connection status card.
-4. Issue #146: dedicated lines and today's sent SMS, only if their contracts are verified; otherwise report the blocker and keep the metric unavailable.
-5. Issue #147: credits and purchased entitlements; the purchased-entitlements card remains blocked unless the provider confirms it.
+4. Issue #146: use GetUserNumbers to display dedicated lines and GetTodaySentResult as the provider's daily sent counter; do not infer active/inactive line status or a local timezone.
+5. Issue #147: implement the account-credit card. Purchased credentials/entitlements are removed from Dashboard scope.
 6. Issue #148: remove Today Received SMS.
 7. Issue #149: final UI, localization, security, regression and documentation gate.
 
@@ -191,22 +183,14 @@ Rules:
 |---|---|---|
 | D-01 | Legacy WebService credentials remain the only credential profile for this integration. | Confirmed by existing plugin contract. |
 | D-02 | GetCredit may be used as the connection probe and credit source. | Implemented server-side; validated response establishes connection and supplies the exact credit value. No currency/unit is inferred. |
-| D-03 | GetUserNumbers represents dedicated sender-number inventory. | SDK describes it this way; exact response fields and active status remain unverified. |
-| D-04 | GetTodaySent is a candidate daily count. | Blocked: SDK exposes SOAP over HTTP; secure HTTPS endpoint and timezone semantics unverified. |
-| D-05 | Purchased credentials/entitlements are available from the account WebService. | Not established; blocked pending explicit provider evidence. |
+| D-03 | GetUserNumbers supplies dedicated lines for display. | Implemented using the provider response's Data[].Number values; no active/inactive status is inferred. |
+| D-04 | GetTodaySent supplies today's sent counter. | Implemented using the official HTTPS Actions SOAP endpoint and integer GetTodaySentResult; no timezone conversion is required. |
 | D-06 | The dashboard should remove received SMS. | User-requested; implement in issue #148. |
 | D-07 | Use short-lived caching and explicit refresh. | Proposed for issue #144; finalize with implementation review. |
 
 ## 11. Backend implementation status (issue #144)
 
-The account overview service and administrator REST boundary now call the provider's read-only GetCredit endpoint using only the private Legacy WebService credential profile. A valid provider success response sets the connection to connected and populates the account-credit amount. Credentials and raw provider payloads are never returned. Generic provider rejection is not mapped to disconnected without an operation-specific authentication error contract. Dedicated lines, today's sent count, and purchased entitlements remain unavailable.
-
-Routes:
-
-- `GET /wp-json/melipayamak-otp/v1/dashboard/account` returns the cached normalized snapshot.
-- `POST /wp-json/melipayamak-otp/v1/dashboard/account/refresh` invalidates the account-overview transient and rebuilds the snapshot. Both routes require `manage_options` and a valid `X-WP-Nonce` REST nonce.
-
-The account snapshot is cached for five minutes per credential pair using a keyed HMAC-SHA-256 cache-key suffix derived from the WordPress authentication salt; failed refreshes are briefly cached and the last successful normalized snapshot may be returned with stale: true. The explicit refresh route performs a fresh read-only GetCredit request, is protected by manage_options and a REST nonce, and is rate-limited per administrator. Neither route sends an SMS, changes settings, or affects OTP delivery. The DTO contains no credentials or raw provider response. Daily count/date/timezone, dedicated-line records, and purchased entitlements remain unavailable pending verified contracts.
+The account overview service and administrator REST boundary call the read-only GetCredit operation first, using only the private Legacy WebService credential profile. After a successful GetCredit response, the service fetches dedicated lines through REST GetUserNumbers and the daily counter through HTTPS Actions SOAP GetTodaySent. The dedicated-lines metric exposes only validated Number strings; the daily metric exposes only a validated non-negative GetTodaySentResult integer. Credentials and raw provider payloads are never returned.
 
 ## 12. Change log
 
