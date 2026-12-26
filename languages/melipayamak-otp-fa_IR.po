@@ -354,8 +354,8 @@ msgid "ورود"
 msgstr "ورود"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:177
-#: includes/Frontend/AuthenticationFormRenderer.php:481
-#: includes/Frontend/AuthenticationFormRenderer.php:582
+#: includes/Frontend/AuthenticationFormRenderer.php:487
+#: includes/Frontend/AuthenticationFormRenderer.php:588
 #: assets/js/authentication-form.js:247
 msgid "ایجاد حساب کاربری"
 msgstr "ایجاد حساب کاربری"
@@ -396,8 +396,8 @@ msgstr "انجام درخواست ممکن نشد. لطفاً دوباره تل�
 msgid "لطفاً این فیلد را بررسی کنید."
 msgstr "لطفاً این فیلد را بررسی کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:504
-#: includes/Frontend/AuthenticationFormRenderer.php:594
+#: includes/Frontend/AuthenticationFormRenderer.php:510
+#: includes/Frontend/AuthenticationFormRenderer.php:600
 #: assets/js/authentication-form.js:347
 msgid "ارسال مجدد رمز"
 msgstr "ارسال مجدد رمز"
@@ -412,15 +412,15 @@ msgstr "ارسال مجدد تا"
 msgid "بازگشت به ورود"
 msgstr "بازگشت به ورود"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:561
+#: includes/Frontend/AuthenticationFormRenderer.php:567
 msgid "گذرواژه"
 msgstr "گذرواژه"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:564
+#: includes/Frontend/AuthenticationFormRenderer.php:570
 msgid "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 msgstr "برای ورود با گذرواژه، آن را وارد کنید؛ در غیر این صورت، این بخش را خالی بگذارید تا رمز یک‌بارمصرف برایتان ارسال شود."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:672
+#: includes/Frontend/AuthenticationFormRenderer.php:687
 msgid "یک گزینه را انتخاب کنید"
 msgstr "یک گزینه را انتخاب کنید"
 
@@ -622,7 +622,7 @@ msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:592
+#: includes/Frontend/AuthenticationFormRenderer.php:598
 msgid " سایت خواهد بود."
 msgstr " سایت خواهد بود."
 
@@ -708,16 +708,16 @@ msgstr "شما اجازه مدیریت گزارش‌های عملیاتی را �
 msgid "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 msgstr "ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:495
+#: includes/Frontend/AuthenticationFormRenderer.php:501
 msgid "در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید."
 msgstr "در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:577
+#: includes/Frontend/AuthenticationFormRenderer.php:583
 msgid "ارسال شده است."
 msgstr "ارسال شده است."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:479
-#: includes/Frontend/AuthenticationFormRenderer.php:582
+#: includes/Frontend/AuthenticationFormRenderer.php:485
+#: includes/Frontend/AuthenticationFormRenderer.php:588
 #: assets/js/authentication-form.js:162
 #: assets/js/authentication-form.js:241
 msgid "ارسال کد"
@@ -746,7 +746,7 @@ msgstr "پاسخ سرور قابل خواندن نبود. لطفاً چند لح
 msgid "تأیید"
 msgstr "تأیید"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:578
+#: includes/Frontend/AuthenticationFormRenderer.php:584
 msgid "تغییر شماره"
 msgstr "تغییر شماره"
 
@@ -755,7 +755,7 @@ msgstr "تغییر شماره"
 msgid "ثانیه مانده تا پایان اعتبار این کد."
 msgstr "ثانیه مانده تا پایان اعتبار این کد."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:584
+#: includes/Frontend/AuthenticationFormRenderer.php:590
 msgid "ثبت نام به منزله پذیرش "
 msgstr "ثبت نام به منزله پذیرش "
 
@@ -771,7 +771,7 @@ msgstr "در حال حاضر امکان ایجاد درخواست تأیید و�
 msgid "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 msgstr "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:572
+#: includes/Frontend/AuthenticationFormRenderer.php:578
 #, php-format
 msgid "رقم %d از %d کد تأیید"
 msgstr "رقم %d از %d کد تأیید"
@@ -784,20 +784,20 @@ msgstr "سرویس احراز هویت موقتاً در دسترس نیست. ل
 msgid "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
 msgstr "شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:549
+#: includes/Frontend/AuthenticationFormRenderer.php:555
 msgid "شماره موبایل"
 msgstr "شماره موبایل"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:587
-#: includes/Frontend/AuthenticationFormRenderer.php:590
+#: includes/Frontend/AuthenticationFormRenderer.php:593
+#: includes/Frontend/AuthenticationFormRenderer.php:596
 msgid "قوانین و مقررات"
 msgstr "قوانین و مقررات"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:577
+#: includes/Frontend/AuthenticationFormRenderer.php:583
 msgid "کد تأیید برای شماره"
 msgstr "کد تأیید برای شماره"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:569
+#: includes/Frontend/AuthenticationFormRenderer.php:575
 msgid "کد تأیید"
 msgstr "کد تأیید"
 
@@ -949,14 +949,14 @@ msgstr ""
 msgid "Schema version must be 4."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:629
+#: includes/Frontend/AuthenticationFormRenderer.php:636
 msgid "روش دریافت کد"
 msgstr "روش دریافت کد"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:633
+#: includes/Frontend/AuthenticationFormRenderer.php:641
 msgid "دریافت کد با پیامک"
 msgstr "دریافت کد با پیامک"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:633
+#: includes/Frontend/AuthenticationFormRenderer.php:642
 msgid "دریافت کد با تماس صوتی"
 msgstr "دریافت کد با تماس صوتی"
