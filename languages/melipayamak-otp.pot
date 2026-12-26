@@ -2950,3 +2950,8 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 msgid "The count below is reported by the provider."
 msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Reporting date: %1$s (%2$s)"
+msgstr ""
