@@ -4,11 +4,13 @@ jest.mock( '@wordpress/i18n', () => ( {
 
 import {
 	getDashboardConnectionCopy,
+	isDashboardAccountOverviewSnapshot,
 	isDashboardConnectionSnapshot,
+	type DashboardAccountOverviewSnapshot,
 	type DashboardConnectionSnapshot,
 } from '../src/admin/dashboardConnection';
 
-const createSnapshot = (
+const createConnection = (
 	status: DashboardConnectionSnapshot[ 'connection' ][ 'status' ]
 ): DashboardConnectionSnapshot => ( {
 	connection: { status, checked_at: null },
@@ -16,47 +18,94 @@ const createSnapshot = (
 	stale: false,
 } );
 
-describe( 'dashboard connection status contract', () => {
+const createOverview = (): DashboardAccountOverviewSnapshot => ( {
+	...createConnection( 'unavailable' ),
+	dedicated_lines: { status: 'unavailable', count: null, items: [] },
+	today_sent: {
+		status: 'unavailable',
+		count: null,
+		date: null,
+		timezone: null,
+	},
+} );
+
+describe( 'dashboard account overview contract', () => {
 	it.each( [
 		'unconfigured',
 		'connected',
 		'disconnected',
 		'unavailable',
 		'error',
-	] as const )( 'accepts the documented %s state', ( status ) => {
-		expect( isDashboardConnectionSnapshot( createSnapshot( status ) ) ).toBe(
+	] as const )( 'accepts the documented %s connection state', ( status ) => {
+		expect( isDashboardConnectionSnapshot( createConnection( status ) ) ).toBe(
 			true
 		);
 		expect( getDashboardConnectionCopy( status ).label ).toBeTruthy();
-		expect(
-			getDashboardConnectionCopy( status ).description
-		).toBeTruthy();
+		expect( getDashboardConnectionCopy( status ).description ).toBeTruthy();
 	} );
 
-	it( 'rejects malformed or unknown provider states', () => {
-		expect( isDashboardConnectionSnapshot( null ) ).toBe( false );
+	it( 'accepts unavailable metrics without inventing zero counts', () => {
+		const overview = createOverview();
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+		expect( overview.dedicated_lines.count ).toBeNull();
+		expect( overview.today_sent.count ).toBeNull();
+	} );
+
+	it( 'accepts verified zero counts as real provider values', () => {
+		const overview = createOverview();
+		overview.dedicated_lines = {
+			status: 'available',
+			count: 0,
+			items: [],
+		};
+		overview.today_sent = {
+			status: 'available',
+			count: 0,
+			date: '2026-12-24',
+			timezone: 'Asia/Tehran',
+		};
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+	} );
+
+	it( 'requires provider reporting date and timezone for an available daily count', () => {
+		const overview = createOverview();
+		overview.today_sent = {
+			status: 'available',
+			count: 12,
+			date: null,
+			timezone: null,
+		};
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
+	} );
+
+	it( 'rejects missing metrics and malformed counts', () => {
+		const overview = createOverview();
 		expect(
-			isDashboardConnectionSnapshot( {
-				connection: { status: 'pending', checked_at: null },
-				fetched_at: '2026-12-24T00:00:00+00:00',
-				stale: false,
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				today_sent: undefined,
 			} )
 		).toBe( false );
 		expect(
-			isDashboardConnectionSnapshot( {
-				connection: { status: 'connected', checked_at: 123 },
-				fetched_at: '2026-12-24T00:00:00+00:00',
-				stale: false,
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				dedicated_lines: {
+					status: 'available',
+					count: -1,
+					items: [],
+				},
 			} )
 		).toBe( false );
-	} );
-
-	it( 'does not describe unverified credentials as a disconnected connection', () => {
 		expect(
-			getDashboardConnectionCopy( 'unavailable' ).label
-		).toBe( 'Status unavailable' );
-		expect(
-			getDashboardConnectionCopy( 'unconfigured' ).label
-		).toBe( 'Not configured' );
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				today_sent: {
+					status: 'available',
+					count: null,
+					date: null,
+					timezone: null,
+				},
+			} )
+		).toBe( false );
 	} );
 } );

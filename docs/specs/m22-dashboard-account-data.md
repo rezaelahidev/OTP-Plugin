@@ -235,3 +235,14 @@ The card announces loading and status changes with accessible live regions, expo
 
 The English POT and Persian PO source catalogs are updated with the card strings. Compiled JavaScript translation JSON and MO files must be regenerated from the built assets through the repository's localization workflow after `npm run build`; they are not hand-edited in this source-only change.
 
+
+
+## 14. Dedicated lines and today's sent SMS presentation (issue #146)
+
+The Dashboard reads the `dedicated_lines` and `today_sent` fields from the same administrator-only account overview response used by the connection card. The browser validates both metric objects and only renders a numeric count when the normalized metric status is `available` and the count is a non-negative safe integer. A provider-reported zero is distinct from an unavailable value; unavailable values remain `null` and are never displayed as zero.
+
+The current service intentionally returns both metrics as `unavailable` with `count: null`. The active/inactive semantics of dedicated sender lines, the secure endpoint/response contract for today's sent count, and the provider's daily reporting date/timezone have not been verified. When the daily metric becomes available, its normalized response must include both a reporting date and timezone; the UI validates and displays that context alongside the count. The UI therefore explains why each metric is unavailable instead of inferring line ownership or displaying an unverified count. No additional provider request is made, no received-SMS API is used, and no OTP delivery behavior changes.
+
+The three account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The existing Today Received SMS card is left untouched for its separately tracked removal in issue #148.
+
+Issue #146 remains open until provider contracts are confirmed and the metric values can be verified end to end.
