@@ -89,6 +89,9 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 	public function test_block_template_is_registered_for_pages_with_their_content_block(): void {
 		$registrar = new AuthenticationLandingPageTemplate( dirname( __DIR__, 2 ) );
 
+		$registrar->register_block_template();
+		$this->assertSame( array(), $GLOBALS['otp_test_registered_page_templates'] ?? array() );
+
 		$GLOBALS['otp_test_is_block_theme'] = true;
 		$registrar->register_block_template();
 
