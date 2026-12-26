@@ -75,7 +75,7 @@ final class AuthenticationService {
 	 * @param string $purpose login or registration.
 	 * @return array|WP_Error
 	 */
-	public function request_otp( $phone, string $ip_address, string $purpose = 'login' ) {
+	public function request_otp( $phone, string $ip_address, string $purpose = 'login', $channel = null, $resend_challenge_id = null ) {
 		$phone_e164 = $this->identities->normalize( $phone );
 
 		if ( is_wp_error( $phone_e164 ) || ! in_array( $purpose, array( 'login', 'registration' ), true ) ) {
@@ -106,10 +106,48 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$identity   = $this->identities->find_verified_identity( $phone_e164 );
 		$phone_hash = $this->keyed_hash( $phone_e164 );
 		$ip_hash    = $this->keyed_hash( $ip_address );
 		$cooldown   = (int) $settings['otp']['resend_delay_seconds'];
+		$previous_challenge = null;
+
+		if ( null !== $resend_challenge_id ) {
+			if ( ! is_string( $resend_challenge_id ) || ! preg_match( '/^[a-f0-9]{64}$/', $resend_challenge_id ) ) {
+				return $this->generic_failure();
+			}
+			$previous_challenge = $this->challenges->find_active( $resend_challenge_id, $phone_hash );
+			if (
+				null === $previous_challenge ||
+				$purpose !== $previous_challenge->purpose ||
+				! in_array( $previous_challenge->delivery_channel ?? null, array( 'sms', 'voice' ), true ) ||
+				( null !== $channel && ( ! is_string( $channel ) || $channel !== $previous_challenge->delivery_channel ) )
+			) {
+				return $this->generic_failure();
+			}
+			$delivery_channel = $previous_challenge->delivery_channel;
+			$resend_after = strtotime( (string) $previous_challenge->resend_after . ' UTC' );
+			if ( false === $resend_after || time() < $resend_after ) {
+				return new WP_Error( 'otp_rate_limited', __( 'Please wait before requesting another code.', 'melipayamak-otp' ), array( 'status' => 429 ) );
+			}
+		} else {
+			$delivery_settings = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
+			$delivery_channel = null === $channel
+				? ( isset( $delivery_settings['default_channel'] ) ? $delivery_settings['default_channel'] : null )
+				: $channel;
+			if ( ! is_string( $delivery_channel ) || ! in_array( $delivery_channel, array( 'sms', 'voice' ), true ) ) {
+				return $this->delivery_unavailable();
+			}
+		}
+
+		$delivery_settings = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
+		if (
+			empty( $delivery_settings['channels'][ $delivery_channel ]['enabled'] ) ||
+			! $this->delivery->is_available( $delivery_channel )
+		) {
+			return $this->delivery_unavailable();
+		}
+
+		$identity = $this->identities->find_verified_identity( $phone_e164 );
 
 		if ( ! $this->challenges->may_request( $phone_hash, $ip_hash, $cooldown ) ) {
 			$this->logger->log(
@@ -127,7 +165,11 @@ final class AuthenticationService {
 			( 'registration' === $purpose && ! is_wp_error( $identity ) && null !== $identity )
 			|| ( 'login' === $purpose && ( ! $enabled || ! empty( $settings['advanced']['custom_fields'] ) ) && ( is_wp_error( $identity ) || null === $identity ) )
 		) {
-			return $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, (int) $settings['otp']['expiry_seconds'], $cooldown );
+			$silent = $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, (int) $settings['otp']['expiry_seconds'], $cooldown, $delivery_channel );
+			if ( is_array( $silent ) && null !== $previous_challenge ) {
+				$this->challenges->consume( $resend_challenge_id );
+			}
+			return $silent;
 		}
 
 		$length  = (int) $settings['otp']['length'];
@@ -166,7 +208,7 @@ final class AuthenticationService {
 
 		try {
 			$delivery_user_id = ! is_wp_error( $identity ) && is_object( $identity ) && isset( $identity->user_id ) ? (int) $identity->user_id : null;
-			$sent = $this->delivery->deliver( $phone_e164, $code, false, $delivery_user_id );
+			$sent = $this->delivery->deliver( $phone_e164, $code, false, $delivery_user_id, $delivery_channel );
 		} catch ( Throwable $exception ) {
 			$sent = OtpDeliveryResult::indeterminate( 'transport_exception' );
 		}
@@ -190,6 +232,10 @@ final class AuthenticationService {
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
 
+		if ( null !== $previous_challenge ) {
+			$this->challenges->consume( $resend_challenge_id );
+		}
+
 		$receipt_id = $sent->receipt_id();
 		if ( null !== $receipt_id && ! $this->challenges->set_provider_receipt_id( $id, $receipt_id ) ) {
 			$this->logger->log(
@@ -206,6 +252,7 @@ final class AuthenticationService {
 			'challenge_id' => $id,
 			'expires_in'   => $expires,
 			'resend_after' => $cooldown,
+			'channel'      => $delivery_channel,
 		);
 	}
 
@@ -580,6 +627,15 @@ final class AuthenticationService {
 	}
 
 	/**
+	 * Returns a safe, localized error when the requested delivery channel is unavailable.
+	 *
+	 * @return WP_Error
+	 */
+	private function delivery_unavailable(): WP_Error {
+		return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
+	}
+
+	/**
 	 * Stores a non-deliverable challenge to preserve uniform responses and throttling.
 	 *
 	 * @param string $phone_hash Keyed phone digest.
@@ -589,7 +645,7 @@ final class AuthenticationService {
 	 * @param int    $cooldown Resend delay.
 	 * @return array|WP_Error
 	 */
-	private function create_silent_challenge( string $phone_hash, string $ip_hash, string $purpose, int $expires, int $cooldown ) {
+	private function create_silent_challenge( string $phone_hash, string $ip_hash, string $purpose, int $expires, int $cooldown, string $delivery_channel ) {
 		$id   = bin2hex( random_bytes( 32 ) );
 		$now  = time();
 		$code = str_pad( (string) random_int( 0, 999999 ), 6, '0', STR_PAD_LEFT );
@@ -606,6 +662,8 @@ final class AuthenticationService {
 				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
 				'consumed_at'  => null,
 				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+				'provider_receipt_id' => null,
+				'delivery_channel' => $delivery_channel,
 			)
 		);
 
@@ -618,6 +676,7 @@ final class AuthenticationService {
 			'challenge_id' => $id,
 			'expires_in'   => $expires,
 			'resend_after' => $cooldown,
+			'channel'      => $delivery_channel,
 		);
 	}
 
