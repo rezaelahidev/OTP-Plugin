@@ -165,8 +165,14 @@ final class FakeOtpAuthenticationDelivery implements OtpDeliveryGateway {
 	public $indeterminate = false;
 	public $receipt_id = null;
 	public $user_id = null;
+	public $channel = null;
 
-	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult {
+	public function is_available( string $channel ): bool {
+		return in_array( $channel, array( 'sms', 'voice' ), true );
+	}
+
+	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null, ?string $channel = null ): OtpDeliveryResult {
+		$this->channel = $channel;
 		$this->user_id = $user_id;
 		if ( $this->indeterminate ) return OtpDeliveryResult::indeterminate( 'test_timeout' );
 		if ( $this->fail ) return OtpDeliveryResult::rejected( 'delivery_failed' );
@@ -188,6 +194,10 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->repository = new PhoneIdentityRepository( $this->database );
 		$identity_service = new PhoneIdentityService( new PhoneNumberNormalizer(), $this->repository );
 		$this->delivery = new FakeOtpAuthenticationDelivery();
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$this->service = new AuthenticationService( $identity_service, new OtpChallengeRepository( $this->database ), $this->delivery );
 	}
 
@@ -199,6 +209,42 @@ final class AuthenticationServiceTest extends TestCase {
 			'user_login' => 'user_' . $user_id,
 			'user_pass' => password_hash( $password, PASSWORD_DEFAULT ),
 		);
+	}
+
+	public function test_explicit_disabled_channel_is_rejected_before_delivery(): void {
+		$result = $this->service->request_otp( '09123456789', '192.0.2.50', 'login', 'voice' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'otp_delivery_unavailable', $result->get_error_code() );
+		$this->assertSame( array(), $this->database->challenges );
+		$this->assertSame( '', $this->delivery->code );
+	}
+
+	public function test_voice_channel_is_persisted_and_used_for_challenge_bound_resend(): void {
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'voice';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$first = $this->service->request_otp( '09123456789', '192.0.2.51', 'login', 'voice' );
+		$this->assertIsArray( $first );
+		$this->assertSame( 'voice', $first['channel'] );
+		$this->assertSame( 'voice', $this->database->challenges[ $first['challenge_id'] ]->delivery_channel );
+		$this->assertSame( 'voice', $this->delivery->channel );
+
+		$row = $this->database->challenges[ $first['challenge_id'] ];
+		$row->created_at = gmdate( 'Y-m-d H:i:s', time() - 300 );
+		$row->resend_after = gmdate( 'Y-m-d H:i:s', time() - 1 );
+
+		$mismatch = $this->service->request_otp( '09123456789', '192.0.2.51', 'login', 'sms', $first['challenge_id'] );
+		$this->assertInstanceOf( WP_Error::class, $mismatch );
+		$this->assertSame( 'authentication_failed', $mismatch->get_error_code() );
+
+		$resend = $this->service->request_otp( '09123456789', '192.0.2.51', 'login', 'voice', $first['challenge_id'] );
+		$this->assertIsArray( $resend );
+		$this->assertSame( 'voice', $resend['channel'] );
+		$this->assertSame( 'voice', $this->database->challenges[ $resend['challenge_id'] ]->delivery_channel );
+		$this->assertNotNull( $this->database->challenges[ $first['challenge_id'] ]->consumed_at );
 	}
 
 	public function test_provider_receipt_is_persisted_as_internal_challenge_metadata(): void {
