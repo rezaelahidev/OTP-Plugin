@@ -1457,7 +1457,7 @@
         "پروفایل Legacy WebService را انتخاب کرده و اطلاعات ورود آن را در تنظیمات عمومی وارد کنید."
       ],
       "Could not verify": [
-        "تأیید اتصال ممکن نیست"
+        "تأیید امکان‌پذیر نیست"
       ],
       "The provider returned an unexpected response. The connection status could not be verified.": [
         "ارائه‌دهنده پاسخی غیرمنتظره برگرداند و وضعیت اتصال قابل تأیید نیست."
@@ -1494,6 +1494,21 @@
       ],
       "Reporting date: %1$s (%2$s)": [
         "تاریخ گزارش: %1$s (%2$s)"
+      ],
+      "The provider credit response and its unit have not been verified yet.": [
+        "پاسخ اعتبار ارائه‌دهنده و واحد آن هنوز تأیید نشده است."
+      ],
+      "Purchased credentials": [
+        "اعتبارها و دسترسی‌های خریداری‌شده"
+      ],
+      "The provider has not confirmed a purchased-credentials data contract.": [
+        "ارائه‌دهنده هنوز قرارداد داده‌ای برای اعتبارهای خریداری‌شده را تأیید نکرده است."
+      ],
+      "The provider reported no purchased credentials.": [
+        "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ای گزارش نکرده است."
+      ],
+      "SMS credits": [
+        "اعتبار پیامک"
       ]
     }
   }
