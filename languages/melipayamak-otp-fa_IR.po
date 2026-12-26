@@ -2942,3 +2942,116 @@ msgstr "خطوط اختصاصی ارسال‌شده توسط حساب ارائه
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider's daily sent-SMS counter is currently unavailable."
 msgstr "شمارنده پیامک‌های ارسالی امروز از سوی ارائه‌دهنده در حال حاضر در دسترس نیست."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "MeliPayamak connection"
+msgstr "وضعیت اتصال به ملی پیامک"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection established"
+msgstr "اتصال برقرار است"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Your website is connected to your MeliPayamak account."
+msgstr "وب‌سایت شما به حساب ملی پیامک متصل است."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Login details were not accepted"
+msgstr "اطلاعات ورود پذیرفته نشد"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings."
+msgstr "اطلاعات ورود ذخیره‌شده توسط ملی پیامک پذیرفته نشد. نام کاربری و رمز عبور وب‌سرویس را در تنظیمات عمومی بررسی کنید."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Account details not entered"
+msgstr "اطلاعات حساب وارد نشده است"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Enter your MeliPayamak web-service username and password in General settings to view your account information."
+msgstr "برای مشاهده اطلاعات حساب، نام کاربری و رمز عبور وب‌سرویس ملی پیامک را در تنظیمات عمومی وارد کنید."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection could not be checked"
+msgstr "امکان بررسی اتصال وجود ندارد"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later."
+msgstr "پاسخ دریافتی از ملی پیامک قابل بررسی نبود. لطفاً کمی بعد دوباره تلاش کنید."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection status unavailable"
+msgstr "وضعیت اتصال در دسترس نیست"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "We could not reach MeliPayamak to check your account. Please try again in a little while."
+msgstr "در حال حاضر ارتباط با ملی پیامک برقرار نشد. لطفاً کمی بعد دوباره تلاش کنید."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "We could not load your account information. Please try again."
+msgstr "دریافت اطلاعات حساب انجام نشد. لطفاً دوباره تلاش کنید."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "We could not confirm this information with MeliPayamak. Please try again."
+msgstr "امکان تأیید این اطلاعات از ملی پیامک وجود ندارد. لطفاً دوباره تلاش کنید."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The latest update was not successful. The last saved account information is shown instead."
+msgstr "به‌روزرسانی اخیر انجام نشد؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Open MeliPayamak settings"
+msgstr "رفتن به تنظیمات ملی پیامک"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Updating account information…"
+msgstr "در حال به‌روزرسانی اطلاعات حساب…"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Update account information"
+msgstr "به‌روزرسانی اطلاعات حساب"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Dedicated sender numbers"
+msgstr "شماره‌های اختصاصی"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "No dedicated sender numbers are registered for this account."
+msgstr "برای این حساب، شماره اختصاصی ثبت نشده است."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The list of dedicated sender numbers is not available right now."
+msgstr "در حال حاضر دریافت فهرست شماره‌های اختصاصی امکان‌پذیر نیست."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Dedicated sender numbers registered for your MeliPayamak account are shown here."
+msgstr "شماره‌های اختصاصی ثبت‌شده برای حساب ملی پیامک شما در این بخش نمایش داده می‌شوند."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "SMS messages sent today"
+msgstr "تعداد پیامک‌های ارسال‌شده امروز"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Today's sent-message count is not available right now."
+msgstr "در حال حاضر آمار پیامک‌های ارسال‌شده امروز در دسترس نیست."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The number of SMS messages sent today from your MeliPayamak account."
+msgstr "تعداد پیامک‌هایی که امروز از حساب ملی پیامک شما ارسال شده است."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Account balance"
+msgstr "موجودی حساب"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Rials"
+msgstr "ریال"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Your account balance is not available right now."
+msgstr "در حال حاضر امکان دریافت موجودی حساب وجود ندارد."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman."
+msgstr "این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است و به ریال نمایش داده می‌شود؛ هر ۱۰ ریال برابر با ۱ تومان است."
