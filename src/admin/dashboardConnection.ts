@@ -79,7 +79,7 @@ function isCountMetric( value: unknown ): value is DashboardCountMetric {
 		) &&
 		( metric.count === null ||
 			( Number.isSafeInteger( metric.count ) && metric.count >= 0 ) ) &&
-		( metric.status !== 'available' || metric.count !== null )
+		( metric.status === 'available' ? metric.count !== null : metric.count === null )
 	);
 }
 
@@ -95,9 +95,9 @@ function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
 				/^\d+(?:\.\d+)?$/.test( metric.amount ) ) ) &&
 		( metric.unit === null ||
 			( typeof metric.unit === 'string' && metric.unit.trim().length > 0 ) ) &&
-		( metric.status !== 'available' ||
-			( typeof metric.amount === 'string' &&
-				metric.amount.length > 0 ) )
+		( metric.status === 'available'
+			? typeof metric.amount === 'string' && metric.amount.length > 0
+			: metric.amount === null && metric.unit === null )
 	);
 }
 
@@ -115,7 +115,8 @@ function isDedicatedLinesMetric(
 		Array.isArray( metric.items ) &&
 		metric.items.every(
 			( item ) => typeof item === 'string' && item.trim().length > 0
-		)
+		) &&
+		( metric.status === 'available' || metric.items.length === 0 )
 	);
 }
 
