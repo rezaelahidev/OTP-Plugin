@@ -2624,3 +2624,15 @@ msgstr ""
 msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:618
+msgid "روش دریافت کد"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:622
+msgid "دریافت کد با پیامک"
+msgstr ""
+
+#: includes/Frontend/AuthenticationFormRenderer.php:622
+msgid "دریافت کد با تماس صوتی"
+msgstr ""
