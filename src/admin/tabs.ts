@@ -27,10 +27,11 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 				heading: __( 'Dashboard checklist', 'melipayamak-otp' ),
 				items: [
 					__( 'Connection status', 'melipayamak-otp' ),
-					__( 'Active lines', 'melipayamak-otp' ),
+					__( 'Dedicated lines', 'melipayamak-otp' ),
 					__( 'Today SMS sent (counter)', 'melipayamak-otp' ),
+					__( 'Account credit', 'melipayamak-otp' ),
 					__(
-						'Purchased MeliPayamak panel credits and entitlements',
+						'Purchased credentials (provider support pending)',
 						'melipayamak-otp'
 					),
 				],
