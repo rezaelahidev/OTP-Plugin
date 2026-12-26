@@ -374,6 +374,17 @@ function DashboardAccountOverviewCards( {
 						'The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.'
 					) }
 				</p>
+				{ snapshot?.today_sent.status === 'available' &&
+					snapshot.today_sent.date &&
+					snapshot.today_sent.timezone && (
+						<p className="otp-app__field-description">
+							{ sprintf(
+								__( 'Reporting date: %1$s (%2$s)', 'melipayamak-otp' ),
+								snapshot.today_sent.date,
+								snapshot.today_sent.timezone
+							) }
+						</p>
+					) }
 				{ snapshot?.stale && ! loading && (
 					<p className="otp-app__connection-stale" role="status">
 						{ __(
