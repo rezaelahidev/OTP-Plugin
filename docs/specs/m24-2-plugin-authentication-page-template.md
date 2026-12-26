@@ -8,7 +8,7 @@ Implementation branch for issue [#174](https://github.com/rezaelahidev/OTP-Plugi
 
 - The template belongs to OTP-Plugin. No active-theme files are created, edited, or copied.
 - Classic themes receive a selectable page template through the `theme_page_templates` filter. The selected template key is a stable plugin-owned identifier and resolves through `template_include` to `templates/authentication-landing-page.php`.
-- Block themes receive a plugin-owned block template through WordPress `register_block_template()`, using the `melipayamak-otp//authentication-landing-page` identifier and the `page` post type. Registration is skipped for classic themes and safely guarded when the API is unavailable.
+- Block themes receive a plugin-owned block template through WordPress `register_block_template()`, using the active plugin directory's normalized slug as the namespace and `authentication-landing-page` as the template slug, limited to the `page` post type. Registration is skipped for classic themes and safely guarded when the API is unavailable.
 - The block template includes the `core/post-content` block so the assigned page's saved content remains the content source.
 - Classic and block template adapters are registered independently. The classic page-template option is not offered while a block theme is active.
 - Ordinary pages and pages assigned another template retain the active theme's normal template selection.
