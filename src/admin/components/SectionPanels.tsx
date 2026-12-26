@@ -406,7 +406,7 @@ function DashboardAccountOverviewCards( {
 								snapshot.credits.unit !== null
 								? `${ snapshot.credits.amount } ${ snapshot.credits.unit }`
 								: snapshot.credits.status === 'error'
-									? __( 'Could not verify', 'melipayamak-otp' )
+									? __( 'The provider data could not be verified.', 'melipayamak-otp' )
 									: __( 'Unavailable', 'melipayamak-otp' ) }
 				</p>
 				<p className="otp-app__field-description">
@@ -436,7 +436,7 @@ function DashboardAccountOverviewCards( {
 					<p className="otp-app__status-value" role="status" aria-live="polite">
 						{ ! snapshot || loadError || snapshot.purchased_entitlements.status === 'unavailable'
 							? __( 'Unavailable', 'melipayamak-otp' )
-							: __( 'Could not verify', 'melipayamak-otp' ) }
+							: __( 'The provider data could not be verified.', 'melipayamak-otp' ) }
 					</p>
 				) }
 				{ ! loading && snapshot?.purchased_entitlements.status === 'available' && (
