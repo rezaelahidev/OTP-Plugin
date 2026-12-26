@@ -142,42 +142,42 @@ export function getDashboardConnectionCopy(
 	switch ( status ) {
 		case 'connected':
 			return {
-				label: __( 'Connected', 'melipayamak-otp' ),
+				label: __( 'Connection established', 'melipayamak-otp' ),
 				description: __(
-					'The provider confirmed the account connection using a read-only check.',
+					'Your website is connected to your MeliPayamak account.',
 					'melipayamak-otp'
 				),
 			};
 		case 'disconnected':
 			return {
-				label: __( 'Credentials rejected', 'melipayamak-otp' ),
+				label: __( 'Login details were not accepted', 'melipayamak-otp' ),
 				description: __(
-					'The provider rejected the saved credentials. Review the Legacy WebService profile in General settings.',
+					'MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings.',
 					'melipayamak-otp'
 				),
 			};
 		case 'unconfigured':
 			return {
-				label: __( 'Not configured', 'melipayamak-otp' ),
+				label: __( 'Account details not entered', 'melipayamak-otp' ),
 				description: __(
-					'Select the Legacy WebService profile and configure its credentials in General settings.',
+					'Enter your MeliPayamak web-service username and password in General settings to view your account information.',
 					'melipayamak-otp'
 				),
 			};
 		case 'error':
 			return {
-				label: __( 'Could not verify', 'melipayamak-otp' ),
+				label: __( 'Connection could not be checked', 'melipayamak-otp' ),
 				description: __(
-					'The provider returned an unexpected response. The connection status could not be verified.',
+					'MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later.',
 					'melipayamak-otp'
 				),
 			};
 		case 'unavailable':
 		default:
 			return {
-				label: __( 'Status unavailable', 'melipayamak-otp' ),
+				label: __( 'Connection status unavailable', 'melipayamak-otp' ),
 				description: __(
-					'The provider connection has not been verified. Account information is currently unavailable.',
+					'We could not reach MeliPayamak to check your account. Please try again in a little while.',
 					'melipayamak-otp'
 				),
 			};
