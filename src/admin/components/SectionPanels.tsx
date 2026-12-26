@@ -503,7 +503,7 @@ function DashboardAccountOverviewCards( {
 					{ getMetricDescription(
 						snapshot?.credits.status,
 						__( 'Your account balance is not available right now.', 'melipayamak-otp' ),
-						__( 'This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman.', 'melipayamak-otp' )
+						__( 'This is the remaining balance in your MeliPayamak account.', 'melipayamak-otp' )
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (

@@ -3057,5 +3057,5 @@ msgid "Your account balance is not available right now."
 msgstr ""
 
 #: src/admin/components/SectionPanels.tsx
-msgid "This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman."
+msgid "This is the remaining balance in your MeliPayamak account."
 msgstr ""

@@ -2943,7 +2943,6 @@ msgstr "خطوط اختصاصی ارسال‌شده توسط حساب ارائه
 msgid "The provider's daily sent-SMS counter is currently unavailable."
 msgstr "شمارنده پیامک‌های ارسالی امروز از سوی ارائه‌دهنده در حال حاضر در دسترس نیست."
 
-
 #: src/admin/components/SectionPanels.tsx
 msgid "MeliPayamak connection"
 msgstr "وضعیت اتصال به ملی پیامک"
@@ -3053,5 +3052,5 @@ msgid "Your account balance is not available right now."
 msgstr "در حال حاضر امکان دریافت موجودی حساب وجود ندارد."
 
 #: src/admin/components/SectionPanels.tsx
-msgid "This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman."
-msgstr "این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است و به ریال نمایش داده می‌شود؛ هر ۱۰ ریال برابر با ۱ تومان است."
+msgid "This is the remaining balance in your MeliPayamak account."
+msgstr "این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است ."

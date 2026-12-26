@@ -1585,8 +1585,8 @@
       "Your account balance is not available right now.": [
         "در حال حاضر امکان دریافت موجودی حساب وجود ندارد."
       ],
-      "This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman.": [
-        "این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است و به ریال نمایش داده می‌شود؛ هر ۱۰ ریال برابر با ۱ تومان است."
+      "This is the remaining balance in your MeliPayamak account.": [
+        "این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است ."
       ]
     }
   }
