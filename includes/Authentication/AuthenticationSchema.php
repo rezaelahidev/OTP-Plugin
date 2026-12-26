@@ -83,7 +83,9 @@ final class AuthenticationSchema {
 			return false;
 		}
 
-		$this->backfill_delivery_channels( $wpdb, $table_name );
+		if ( ! $this->backfill_delivery_channels( $wpdb, $table_name ) ) {
+			return false;
+		}
 
 		update_option( self::OPTION_NAME, self::VERSION, false );
 
@@ -137,14 +139,14 @@ final class AuthenticationSchema {
 	 * @param string $table_name Challenge table.
 	 * @return void
 	 */
-	private function backfill_delivery_channels( $database, string $table_name ): void {
+	private function backfill_delivery_channels( $database, string $table_name ): bool {
 		$settings = get_option( 'melipayamak_otp_settings', array() );
 		$channel = is_array( $settings ) && isset( $settings['delivery']['default_channel'] ) && is_string( $settings['delivery']['default_channel'] )
 			? $settings['delivery']['default_channel']
 			: '';
 
 		if ( in_array( $channel, array( 'sms', 'voice' ), true ) ) {
-			$database->query(
+			$result = $database->query(
 				$database->prepare(
 					'UPDATE %i SET delivery_channel = %s WHERE delivery_channel IS NULL AND consumed_at IS NULL AND expires_at > %s',
 					$table_name,
@@ -152,10 +154,10 @@ final class AuthenticationSchema {
 					gmdate( 'Y-m-d H:i:s' )
 				)
 			);
-			return;
+			return false !== $result;
 		}
 
-		$database->query(
+		$result = $database->query(
 			$database->prepare(
 				'UPDATE %i SET consumed_at = %s WHERE delivery_channel IS NULL AND consumed_at IS NULL AND expires_at > %s',
 				$table_name,
@@ -163,6 +165,7 @@ final class AuthenticationSchema {
 				gmdate( 'Y-m-d H:i:s' )
 			)
 		);
+		return false !== $result;
 	}
 
 	/**
