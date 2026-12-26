@@ -2940,3 +2940,13 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet."
 msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider data could not be verified."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The count below is reported by the provider."
+msgstr ""
