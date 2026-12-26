@@ -181,3 +181,12 @@ Automated tests use fake provider transports and intercepted WordPress HTTP requ
 - A configured sender mode and saved credentials do not prove that the provider account, sender line, approved pattern, or message is valid. The explicit administrator test action is the live verification step.
 - Provider acceptance is not handset delivery confirmation. SmartSMS response decoding reuses the established REST `RetStatus`/`Value` envelope because a Smart-specific response schema is not documented in the reviewed SDK. Blank Smart fallback acceptance remains to be confirmed with the provider.
 - The provider SDK confirms the Voice SOAP method and request fields, but a full Voice-specific response/error catalogue has not been independently verified. Unknown results remain indeterminate.
+
+
+## Dashboard account overview verification
+
+The Dashboard's read-only account check uses the saved Legacy WebService credentials on the server and calls MeliPayamak's HTTPS REST GetCredit operation. A valid provider success response establishes the Connected state and supplies the displayed account-credit value; no credentials or raw provider response are sent to the browser. The five-minute snapshot cache can be bypassed with the administrator-only **Refresh account data** action, which is rate-limited.
+
+To verify the integration against a real account, configure the Legacy WebService profile in WordPress → OTP-Plugin → General, then open the Dashboard and use **Refresh account data**. Do not share credentials or raw provider responses in issues, logs, screenshots, or support requests. A site-side verification checklist and the exact outstanding provider-contract questions are maintained in [the M22 account-data specification](docs/specs/m22-dashboard-account-data.md#19-site-side-provider-verification-runbook).
+
+The other account metrics intentionally remain unavailable: the GetUserNumbers response schema/active-line semantics, a secure GetTodaySent endpoint and reporting timezone, and the existence/meaning of purchased credentials still require provider confirmation. Do not infer values or fall back to plaintext HTTP SOAP.

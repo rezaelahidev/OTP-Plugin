@@ -308,3 +308,35 @@ The final source audit after PR #156 confirms the following:
 - Focused PHP/JS tests exist for DTO validation, provider response handling, caching, refresh rate limiting, authorization, and removed dashboard content. No test command, build, CI workflow, or real provider request was executed for this audit. All automated provider fixtures use synthetic credentials and intercept WordPress HTTP.
 
 Issue #149 remains open until the dependent provider-contract issues are resolved and a real WordPress admin runtime review confirms RTL/LTR, responsive layout, keyboard/focus behavior, and the account's live provider response. The live GetCredit integration is ready for verification on a site with configured Legacy WebService credentials; no real account credentials were available to this implementation workflow.
+
+
+## 19. Site-side provider verification runbook
+
+The implementation is ready for an administrator to verify against a real MeliPayamak account. This check must be performed on the target WordPress site because this repository workflow has no access to the site's saved credentials or live provider account.
+
+### 19.1 Verify the implemented GetCredit operation
+
+1. Update OTP-Plugin to a build containing the merged GetCredit integration.
+2. In WordPress, open OTP-Plugin → General and select the Legacy WebService credential profile.
+3. Save the provider username and password/API key using the plugin's normal credential form. Do not paste credentials into GitHub issues, pull requests, screenshots, support tickets, or ChatGPT.
+4. Open the Dashboard. The plugin makes its read-only GetCredit request server-side when the account overview is loaded. A valid provider success envelope produces the Connected state and displays the provider's exact credit value without a guessed unit.
+5. Use **Refresh account data** to bypass the five-minute account snapshot cache. The action is administrator-only, nonce-protected, and rate-limited; wait for the cooldown before retrying.
+6. Confirm that a provider/network failure is shown as unavailable or stale, not as connected or as a fabricated zero. A malformed response must not be accepted as success.
+
+Do not test invalid credentials by changing a production site's saved credentials unless the account owner has an approved recovery path. Do not share raw provider responses; report only the displayed state, timestamp, and a redacted screenshot if support is needed.
+
+### 19.2 Provider contract evidence still required
+
+Before adding further provider requests or enabling the remaining cards, obtain provider-maintained documentation or a written response from MeliPayamak support for each item:
+
+- **GetUserNumbers:** a current successful and empty response example; exact Value serialization and field names; whether each record is an account-owned dedicated sender number; whether an active/inactive state exists and how it is defined; required credential permissions; and confirmation that the documented HTTPS REST endpoint is supported for normal Legacy WebService accounts.
+- **GetTodaySent:** a supported HTTPS endpoint/WSDL (or REST alternative), method and parameters, response example, account scope, exact count definition, date boundary, and timezone. The SDK's plaintext HTTP WSDL must not be used as a fallback.
+- **Purchased credentials:** confirmation that this is a customer-facing account concept, its exact meaning, supported read-only operation, authorization scope, and response fields. Do not substitute transactions, expiry information, numbers, or SMS credit.
+
+A method name in an SDK is not sufficient evidence to enable a metric. Keep unsupported values unavailable until these details are confirmed and covered by synthetic contract tests.
+
+### 19.3 Evidence to record for final acceptance
+
+Record the plugin version/commit, WordPress and PHP versions, selected credential profile (never its values), Dashboard connection state, whether the credit value was returned, and the time of the successful refresh. Record any provider error only as a redacted category; do not retain credentials, request bodies, raw payloads, phone numbers, or account identifiers. Verify the Dashboard in Persian RTL and English LTR, at desktop and narrow viewport widths, and with keyboard-only navigation. The repository-level source audit does not replace this runtime acceptance.
+
+No production credentials or live account request are required for automated tests. Keep all automated tests intercepted and synthetic.
