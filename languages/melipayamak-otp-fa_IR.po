@@ -2929,10 +2929,6 @@ msgid "Reporting date: %1$s (%2$s)"
 msgstr "تاریخ گزارش: %1$s (%2$s)"
 
 
-#: src/admin/components/SectionPanels.tsx
-msgid "The provider credit response and its unit have not been verified yet."
-msgstr "پاسخ اعتبار ارائه‌دهنده و واحد آن هنوز تأیید نشده است."
-
 
 #: src/admin/components/SectionPanels.tsx
 msgid "Purchased credentials"
@@ -2949,16 +2945,33 @@ msgid "The provider reported no purchased credentials."
 msgstr "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ای گزارش نکرده است."
 
 
-#: src/admin/components/SectionPanels.tsx
-msgid "SMS credits"
-msgstr "اعتبار پیامک"
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "The amount and unit below are reported by the provider."
-msgstr "مقدار و واحد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
 
 
 #: src/admin/components/SectionPanels.tsx
 msgid "The following items are reported by the provider."
 msgstr "موارد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شوند."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Account credit"
+msgstr "اعتبار حساب"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider account-credit response is currently unavailable."
+msgstr "پاسخ اعتبار حساب ارائه‌دهنده در حال حاضر در دسترس نیست."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider-reported balance is shown without assigning a currency or unit."
+msgstr "موجودی گزارش‌شده از سوی ارائه‌دهنده بدون تعیین واحد یا ارز نمایش داده می‌شود."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Refreshing account…"
+msgstr "در حال به‌روزرسانی اطلاعات حساب…"
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Refresh account data"
+msgstr "به‌روزرسانی اطلاعات حساب"
+
+#: includes/Admin/DashboardAccountOverviewController.php
+msgid "Please wait before refreshing account information again."
+msgstr "لطفاً پیش از به‌روزرسانی دوباره اطلاعات حساب کمی صبر کنید."
