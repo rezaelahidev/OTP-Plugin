@@ -848,7 +848,7 @@ test( 'collapses an empty authentication message and grows only for visible feed
 test( 'shows a delivery-specific Persian error for a rejected OTP delivery request', async ( { page } ) => {
 	await page.addInitScript( () => {
 		( window as Window & { melipayamakOtpAuth?: Record< string, string > } ).melipayamakOtpAuth = {
-			otp_delivery_unavailable: 'ارسال پیامک تأیید با مشکل روبه‌رو شد. لطفاً بعداً دوباره تلاش کنید.',
+			otp_delivery_unavailable: 'در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید.',
 			request_error: 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
 		};
 	} );
