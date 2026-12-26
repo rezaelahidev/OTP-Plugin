@@ -26,22 +26,18 @@ type DashboardCountMetric = {
 type DashboardCreditMetric = {
 	status: DashboardMetricStatus;
 	amount: string | null;
-	unit: string | null;
+	unit: 'rial' | null;
 };
 
-type DashboardPurchasedEntitlements = {
+type DashboardDedicatedLinesMetric = {
 	status: DashboardMetricStatus;
-	items: Array<{ label: string }>;
+	items: string[];
 };
 
 export type DashboardAccountOverviewSnapshot = DashboardConnectionSnapshot & {
-	dedicated_lines: DashboardCountMetric & { items: unknown[] };
-	today_sent: DashboardCountMetric & {
-		date: string | null;
-		timezone: string | null;
-	};
+	dedicated_lines: DashboardDedicatedLinesMetric;
+	today_sent: DashboardCountMetric;
 	credits: DashboardCreditMetric;
-	purchased_entitlements: DashboardPurchasedEntitlements;
 };
 
 export function isDashboardConnectionSnapshot(
@@ -83,7 +79,7 @@ function isCountMetric( value: unknown ): value is DashboardCountMetric {
 		) &&
 		( metric.count === null ||
 			( Number.isSafeInteger( metric.count ) && metric.count >= 0 ) ) &&
-		( metric.status !== 'available' || metric.count !== null )
+		( metric.status === 'available' ? metric.count !== null : metric.count === null )
 	);
 }
 
@@ -97,31 +93,29 @@ function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
 		( metric.amount === null ||
 			( typeof metric.amount === 'string' &&
 				/^\d+(?:\.\d+)?$/.test( metric.amount ) ) ) &&
-		( metric.unit === null ||
-			( typeof metric.unit === 'string' && metric.unit.trim().length > 0 ) ) &&
-		( metric.status !== 'available' ||
-			( typeof metric.amount === 'string' &&
-				metric.amount.length > 0 ) )
+		( metric.unit === null || metric.unit === 'rial' ) &&
+		( metric.status === 'available'
+			? typeof metric.amount === 'string' && metric.amount.length > 0 && metric.unit === 'rial'
+			: metric.amount === null && metric.unit === null )
 	);
 }
 
-function isPurchasedEntitlements(
+function isDedicatedLinesMetric(
 	value: unknown
-): value is DashboardPurchasedEntitlements {
+): value is DashboardDedicatedLinesMetric {
 	if ( ! value || typeof value !== 'object' ) {
 		return false;
 	}
-	const metric = value as Partial< DashboardPurchasedEntitlements >;
+	const metric = value as Partial< DashboardDedicatedLinesMetric >;
 	return (
-		[ 'available', 'unavailable', 'error' ].includes( metric.status as string ) &&
+		[ 'available', 'unavailable', 'error' ].includes(
+			metric.status as string
+		) &&
 		Array.isArray( metric.items ) &&
 		metric.items.every(
-			( item ) =>
-				Boolean( item ) &&
-				typeof item === 'object' &&
-				typeof ( item as { label?: unknown } ).label === 'string' &&
-				( item as { label: string } ).label.trim().length > 0
-		)
+			( item ) => typeof item === 'string' && item.trim().length > 0
+		) &&
+		( metric.status === 'available' || metric.items.length === 0 )
 	);
 }
 
@@ -134,20 +128,11 @@ export function isDashboardAccountOverviewSnapshot(
 
 	const snapshot = value as Partial< DashboardAccountOverviewSnapshot >;
 	return (
-		isCountMetric( snapshot.dedicated_lines ) &&
-		Array.isArray( snapshot.dedicated_lines.items ) &&
+		isDedicatedLinesMetric( snapshot.dedicated_lines ) &&
 		isCountMetric( snapshot.today_sent ) &&
-		isCreditMetric( snapshot.credits ) &&
-		isPurchasedEntitlements( snapshot.purchased_entitlements ) &&
-		( snapshot.today_sent.date === null ||
-			typeof snapshot.today_sent.date === 'string' ) &&
-		( snapshot.today_sent.timezone === null ||
-			typeof snapshot.today_sent.timezone === 'string' ) &&
-		( snapshot.today_sent.status !== 'available' ||
-			( typeof snapshot.today_sent.date === 'string' &&
-				snapshot.today_sent.date.length > 0 &&
-				typeof snapshot.today_sent.timezone === 'string' &&
-				snapshot.today_sent.timezone.length > 0 ) )
+		! Object.prototype.hasOwnProperty.call( snapshot.today_sent, 'date' ) &&
+		! Object.prototype.hasOwnProperty.call( snapshot.today_sent, 'timezone' ) &&
+		isCreditMetric( snapshot.credits )
 	);
 }
 
@@ -157,42 +142,42 @@ export function getDashboardConnectionCopy(
 	switch ( status ) {
 		case 'connected':
 			return {
-				label: __( 'Connected', 'melipayamak-otp' ),
+				label: __( 'Connection established', 'melipayamak-otp' ),
 				description: __(
-					'The provider confirmed the account connection using a read-only check.',
+					'Your website is connected to your MeliPayamak account.',
 					'melipayamak-otp'
 				),
 			};
 		case 'disconnected':
 			return {
-				label: __( 'Credentials rejected', 'melipayamak-otp' ),
+				label: __( 'Login details were not accepted', 'melipayamak-otp' ),
 				description: __(
-					'The provider rejected the saved credentials. Review the Legacy WebService profile in General settings.',
+					'MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings.',
 					'melipayamak-otp'
 				),
 			};
 		case 'unconfigured':
 			return {
-				label: __( 'Not configured', 'melipayamak-otp' ),
+				label: __( 'Account details not entered', 'melipayamak-otp' ),
 				description: __(
-					'Select the Legacy WebService profile and configure its credentials in General settings.',
+					'Enter your MeliPayamak web-service username and password in General settings to view your account information.',
 					'melipayamak-otp'
 				),
 			};
 		case 'error':
 			return {
-				label: __( 'Could not verify', 'melipayamak-otp' ),
+				label: __( 'Connection could not be checked', 'melipayamak-otp' ),
 				description: __(
-					'The provider returned an unexpected response. The connection status could not be verified.',
+					'MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later.',
 					'melipayamak-otp'
 				),
 			};
 		case 'unavailable':
 		default:
 			return {
-				label: __( 'Status unavailable', 'melipayamak-otp' ),
+				label: __( 'Connection status unavailable', 'melipayamak-otp' ),
 				description: __(
-					'The provider connection has not been verified. Account information is currently unavailable.',
+					'We could not reach MeliPayamak to check your account. Please try again in a little while.',
 					'melipayamak-otp'
 				),
 			};

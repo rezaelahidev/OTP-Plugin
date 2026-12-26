@@ -30,10 +30,6 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 					__( 'Dedicated lines', 'melipayamak-otp' ),
 					__( 'Today SMS sent (counter)', 'melipayamak-otp' ),
 					__( 'Account credit', 'melipayamak-otp' ),
-					__(
-						'Purchased credentials (provider support pending)',
-						'melipayamak-otp'
-					),
 				],
 			},
 		],

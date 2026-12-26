@@ -1465,29 +1465,11 @@
       "Try again": [
         "تلاش مجدد"
       ],
-      "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.": [
-        "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
-      ],
       "The provider data could not be verified.": [
         "داده‌های ارائه‌دهنده قابل تأیید نیست."
       ],
       "The count below is reported by the provider.": [
         "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
-      ],
-      "Reporting date: %1$s (%2$s)": [
-        "تاریخ گزارش: %1$s (%2$s)"
-      ],
-      "Purchased credentials": [
-        "اعتبارها و دسترسی‌های خریداری‌شده"
-      ],
-      "The provider has not confirmed a purchased-credentials data contract.": [
-        "ارائه‌دهنده هنوز قرارداد داده‌ای برای اعتبارهای خریداری‌شده را تأیید نکرده است."
-      ],
-      "The provider reported no purchased credentials.": [
-        "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ای گزارش نکرده است."
-      ],
-      "The following items are reported by the provider.": [
-        "موارد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شوند."
       ],
       "Account credit": [
         "اعتبار حساب"
@@ -1510,11 +1492,101 @@
       "Dedicated lines": [
         "خطوط اختصاصی"
       ],
-      "Purchased credentials (provider support pending)": [
-        "اعتبارهای خریداری‌شده (در انتظار پشتیبانی ارائه‌دهنده)"
+      "No dedicated lines are registered.": [
+        "هیچ خط اختصاصی ثبت نشده است."
       ],
-      "The provider’s dedicated-line response contract has not been verified yet.": [
-        "قرارداد پاسخ ارائه‌دهنده برای فهرست خطوط اختصاصی هنوز تأیید نشده است."
+      "The provider dedicated-line list is currently unavailable.": [
+        "فهرست خطوط اختصاصی ارائه‌دهنده در حال حاضر در دسترس نیست."
+      ],
+      "Dedicated sender lines returned by the provider account.": [
+        "خطوط اختصاصی ارسال‌شده توسط حساب ارائه‌دهنده."
+      ],
+      "The provider's daily sent-SMS counter is currently unavailable.": [
+        "شمارنده پیامک‌های ارسالی امروز از سوی ارائه‌دهنده در حال حاضر در دسترس نیست."
+      ],
+      "MeliPayamak connection": [
+        "وضعیت اتصال به ملی پیامک"
+      ],
+      "Connection established": [
+        "اتصال برقرار است"
+      ],
+      "Your website is connected to your MeliPayamak account.": [
+        "وب‌سایت شما به حساب ملی پیامک متصل است."
+      ],
+      "Login details were not accepted": [
+        "اطلاعات ورود پذیرفته نشد"
+      ],
+      "MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings.": [
+        "اطلاعات ورود ذخیره‌شده توسط ملی پیامک پذیرفته نشد. نام کاربری و رمز عبور وب‌سرویس را در تنظیمات عمومی بررسی کنید."
+      ],
+      "Account details not entered": [
+        "اطلاعات حساب وارد نشده است"
+      ],
+      "Enter your MeliPayamak web-service username and password in General settings to view your account information.": [
+        "برای مشاهده اطلاعات حساب، نام کاربری و رمز عبور وب‌سرویس ملی پیامک را در تنظیمات عمومی وارد کنید."
+      ],
+      "Connection could not be checked": [
+        "امکان بررسی اتصال وجود ندارد"
+      ],
+      "MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later.": [
+        "پاسخ دریافتی از ملی پیامک قابل بررسی نبود. لطفاً کمی بعد دوباره تلاش کنید."
+      ],
+      "Connection status unavailable": [
+        "وضعیت اتصال در دسترس نیست"
+      ],
+      "We could not reach MeliPayamak to check your account. Please try again in a little while.": [
+        "در حال حاضر ارتباط با ملی پیامک برقرار نشد. لطفاً کمی بعد دوباره تلاش کنید."
+      ],
+      "We could not load your account information. Please try again.": [
+        "دریافت اطلاعات حساب انجام نشد. لطفاً دوباره تلاش کنید."
+      ],
+      "We could not confirm this information with MeliPayamak. Please try again.": [
+        "امکان تأیید این اطلاعات از ملی پیامک وجود ندارد. لطفاً دوباره تلاش کنید."
+      ],
+      "The latest update was not successful. The last saved account information is shown instead.": [
+        "به‌روزرسانی اخیر انجام نشد؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود."
+      ],
+      "Open MeliPayamak settings": [
+        "رفتن به تنظیمات ملی پیامک"
+      ],
+      "Updating account information…": [
+        "در حال به‌روزرسانی اطلاعات حساب…"
+      ],
+      "Update account information": [
+        "به‌روزرسانی اطلاعات حساب"
+      ],
+      "Dedicated sender numbers": [
+        "شماره‌های اختصاصی"
+      ],
+      "No dedicated sender numbers are registered for this account.": [
+        "برای این حساب، شماره اختصاصی ثبت نشده است."
+      ],
+      "The list of dedicated sender numbers is not available right now.": [
+        "در حال حاضر دریافت فهرست شماره‌های اختصاصی امکان‌پذیر نیست."
+      ],
+      "Dedicated sender numbers registered for your MeliPayamak account are shown here.": [
+        "شماره‌های اختصاصی ثبت‌شده برای حساب ملی پیامک شما در این بخش نمایش داده می‌شوند."
+      ],
+      "SMS messages sent today": [
+        "تعداد پیامک‌های ارسال‌شده امروز"
+      ],
+      "Today's sent-message count is not available right now.": [
+        "در حال حاضر آمار پیامک‌های ارسال‌شده امروز در دسترس نیست."
+      ],
+      "The number of SMS messages sent today from your MeliPayamak account.": [
+        "تعداد پیامک‌هایی که امروز از حساب ملی پیامک شما ارسال شده است."
+      ],
+      "Account balance": [
+        "موجودی حساب"
+      ],
+      "Rials": [
+        "ریال"
+      ],
+      "Your account balance is not available right now.": [
+        "در حال حاضر امکان دریافت موجودی حساب وجود ندارد."
+      ],
+      "This is the remaining balance in your MeliPayamak account.": [
+        "این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است ."
       ]
     }
   }

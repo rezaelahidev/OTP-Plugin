@@ -657,7 +657,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__connection-settings {
-	margin-block-start: var(--mp-space-3);
+	margin-block-end: var(--mp-space-3);
 }
 
 #otp-plugin-admin-app .otp-app__notice {
