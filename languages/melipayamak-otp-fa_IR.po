@@ -2910,3 +2910,13 @@ msgstr "مدیریت اطلاعات ورود ملی پیامک"
 #: src/admin/components/SectionPanels.tsx
 msgid "Try again"
 msgstr "تلاش مجدد"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider’s active-line status contract has not been verified yet."
+msgstr "قرارداد API ارائه‌دهنده برای وضعیت خطوط اختصاصی فعال هنوز تأیید نشده است."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet."
+msgstr "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
