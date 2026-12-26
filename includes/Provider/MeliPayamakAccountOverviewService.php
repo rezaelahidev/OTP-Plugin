@@ -483,7 +483,9 @@ final class MeliPayamakAccountOverviewService {
 		if (
 			false !== stripos( $response, '<!DOCTYPE' ) ||
 			false !== stripos( $response, '<!ENTITY' ) ||
-			1 === preg_match( '/<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?Fault\b/i', $response )
+			1 === preg_match( '/<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?Fault\b/i', $response ) ||
+			1 !== preg_match( '/<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?Envelope\b/i', $response ) ||
+			1 !== preg_match( '/<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?Body\b/i', $response )
 		) {
 			return null;
 		}
