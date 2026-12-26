@@ -179,7 +179,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 			}
 			++$requests;
 			return array(
-				'headers'  => array(),
+				'headers'  => array( 'content-type' => 'application/json; charset=utf-8' ),
 				'body'     => '{"Value":"25","RetStatus":1,"StrRetStatus":"Ok"}',
 				'response' => array( 'code' => 200, 'message' => 'OK' ),
 				'cookies'  => array(),
@@ -226,6 +226,29 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		remove_filter( 'pre_http_request', $filter, 10 );
 		$this->assertSame( 'unavailable', $overview['connection']['status'] );
 		$this->assertSame( 'unavailable', $overview['credits']['status'] );
+	}
+
+
+	public function test_non_json_content_type_is_rejected(): void {
+		$this->configure_credentials();
+		$filter = static function ( $preempt, $args, $url ) {
+			if ( 'https://rest.payamak-panel.com/api/SendSMS/GetCredit' !== $url ) {
+				return $preempt;
+			}
+			return array(
+				'headers'  => array( 'content-type' => 'text/plain' ),
+				'body'     => '{"Value":"100","RetStatus":1,"StrRetStatus":"Ok"}',
+				'response' => array( 'code' => 200, 'message' => 'OK' ),
+				'cookies'  => array(),
+				'filename' => null,
+			);
+		};
+		add_filter( 'pre_http_request', $filter, 10, 3 );
+
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertSame( 'error', $overview['connection']['status'] );
 	}
 
 }
