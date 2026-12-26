@@ -2960,3 +2960,13 @@ msgstr "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ا
 #: src/admin/components/SectionPanels.tsx
 msgid "SMS credits"
 msgstr "اعتبار پیامک"
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The amount and unit below are reported by the provider."
+msgstr "مقدار و واحد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The following items are reported by the provider."
+msgstr "موارد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شوند."
