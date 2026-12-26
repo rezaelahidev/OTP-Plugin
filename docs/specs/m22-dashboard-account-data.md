@@ -65,7 +65,7 @@ The SDK README explicitly distinguishes the REST SMS service from SOAP services 
 
 ### 3.3 SDK request details and secure transport
 
-The official `SmsRest` source constructs the REST base as `https://rest.payamak-panel.com/api/` and appends the `SendSMS` service path. Its `getCredit()` and `getNumbers()` methods POST form-encoded fields `username` and `password` to:
+The official `SmsRest` source constructs the REST base as `https://rest.payamak-panel.com/api/` and appends the `SendSMS` service path. Its `getCredit2()` and `getNumbers()` methods expose the respective operations. The PHP SDK's legacy `execute()` sends form-encoded fields; the official Go SDK sends JSON for GetCredit2, matching the provider's GetCredit2 documentation. OTP-Plugin uses JSON for GetCredit2 and retains form encoding for GetUserNumbers. The relevant endpoints are:
 
 - `https://rest.payamak-panel.com/api/SendSMS/GetCredit2`
 - `https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers`
@@ -243,16 +243,16 @@ No received-message query, provider request, REST route, or receiving feature wa
 A focused admin-tabs source assertion protects against reintroducing either removed Dashboard label. The change does not require or imply any backend or provider-contract change.
 
 
-## 17. Live GetCredit integration and final dashboard audit (issue #149)
+## 17. Live GetCredit2 integration and final dashboard audit (issue #149)
 
 The dashboard now makes a real, read-only request to:
 
 - POST https://rest.payamak-panel.com/api/SendSMS/GetCredit2
-- Request body: application/x-www-form-urlencoded with username and password, matching the official PHP SDK operation.
+- Request body: JSON with `username` and `password`, matching the provider's GetCredit2 documentation and the official Go SDK.
 - Credentials: only the selected Legacy WebService username and API password from the private settings option.
 - Success contract: HTTP 200 with an application/json content type, a JSON object with RetStatus equal to integer/string 1, StrRetStatus equal to Ok (case-insensitive), and Value as a non-negative decimal string. The official SDK response model also defines StrRetStatus; raw response text is never returned or logged. Non-JSON content types, missing fields, non-Ok text status, and non-string/non-decimal values fail closed.
 
-The backend uses WordPress HTTP APIs with TLS verification, redirects disabled, an 8-second per-operation timeout, and a 16 KiB response limit. It does not reuse the SDK's insecure TLS settings. A valid response establishes connected and supplies the account-credit amount. The UI shows the amount as a provider-reported value without assigning a currency or unit. A generic provider rejection remains unavailable; it is not misclassified as invalid credentials. A malformed response is error.
+The backend uses WordPress HTTP APIs with TLS verification, redirects disabled, an 8-second per-operation timeout, and a 16 KiB response limit. It does not reuse the SDK's insecure TLS settings. A valid response establishes connected and supplies the account balance in Iranian rials. The normalized DTO sets `unit: rial`; the UI formats the number with the active WordPress locale and labels it «ریال». A generic provider rejection remains unavailable; it is not misclassified as invalid credentials. A malformed response is error.
 
 The cache is keyed by a keyed HMAC-SHA-256 of the credential pair using the WordPress authentication salt, avoiding collisions when an administrator changes accounts without storing credentials in a transient key. Successful normalized data is cached for five minutes. A failed refresh may return the previous successful snapshot with stale: true; failures without a previous success are briefly cached to avoid repeated provider requests. The explicit refresh route performs a new provider check and is rate-limited per administrator. Both routes remain administrator- and nonce-protected.
 
@@ -293,7 +293,7 @@ The implementation is ready for an administrator to verify against a real MeliPa
 2. In WordPress, open OTP-Plugin → General and select the Legacy WebService credential profile.
 3. Save the provider username and password/API key using the plugin's normal credential form. Do not paste credentials into GitHub issues, pull requests, screenshots, support tickets, or ChatGPT.
 4. Open the Dashboard. The plugin makes its read-only GetCredit2 request server-side when the account overview is loaded. A valid provider success envelope produces the connected state and displays the remaining balance in Iranian rials.
-5. Use **Refresh account data** to bypass the five-minute account snapshot cache. The action is administrator-only, nonce-protected, and rate-limited; wait for the cooldown before retrying.
+5. Use **Update account information** to bypass the five-minute account snapshot cache. The action is administrator-only, nonce-protected, and rate-limited; wait for the cooldown before retrying.
 6. Confirm that a provider/network failure is shown as unavailable or stale, not as connected or as a fabricated zero. A malformed response must not be accepted as success.
 
 Do not test invalid credentials by changing a production site's saved credentials unless the account owner has an approved recovery path. Do not share raw provider responses; report only the displayed state, timestamp, and a redacted screenshot if support is needed.
