@@ -99,3 +99,12 @@ Generic authentication failures must use the same error code, status, and generi
 Field-specific registration feedback may identify the configured field key, but must not echo the submitted value. Internal exception text, transport details, diagnostic reason codes, and logs remain private and are not localized as customer-facing feedback.
 
 The M12.4 regression suite checks the generic error contract, HTTP status preservation, field-key behavior, and absence of submitted secrets from messages. The M12.2 localization extraction/PO validation pipeline remains the source-of-truth check that every user-visible backend message has a Persian catalog entry.
+
+
+## M23 delivery-channel behavior
+
+The optional request channel is a visitor-facing value only and accepts exactly sms or voice. When omitted on a new challenge, the service resolves the saved delivery.default_channel. Unknown values—including SMS transport identifiers such as smart or service—and disabled/unavailable channels fail before challenge creation or provider invocation.
+
+A challenge stores its resolved channel in delivery_channel. For resend, the service loads the active challenge by its opaque ID and phone digest and uses the stored channel. If the caller supplies a channel, it must match the stored value; if omitted, the stored value remains authoritative even if the site's default channel has changed. The previous challenge is consumed only after a replacement delivery is accepted. Rejected or indeterminate delivery outcomes remove the new challenge and do not trigger automatic retries.
+
+The M23 regression suite uses fake gateways and provider transports. It does not send real SMS messages or voice calls.

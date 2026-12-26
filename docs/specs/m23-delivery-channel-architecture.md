@@ -2,7 +2,7 @@
 milestone: 23
 issue: 161
 title: "M23.1 — Delivery Method Architecture & Requirements Audit"
-status: proposed
+status: implemented
 ---
 
 # M23.1 — Delivery Method Architecture & Requirements Audit
@@ -11,7 +11,7 @@ status: proposed
 
 Separate the visitor-facing delivery channel from the provider transport operation. Visitors choose only how to receive the code (SMS or voice call); administrators configure which channels are available; the server resolves each channel to its configured transport.
 
-This document is the M23 architecture contract. Runtime implementation is intentionally deferred to M23.2 and M23.3.
+This document is the M23 architecture and implementation contract. The approved channel/transport separation is implemented across settings, provider dispatch, challenge persistence, shared authentication forms, and regression coverage.
 
 ## Current-state findings
 
@@ -143,10 +143,16 @@ No provider-specific branching belongs in the five templates.
 4. M23.4–M23.5: integrate the shared frontend selector and Persian UX.
 5. M23.6: complete regression tests, localization, and documentation.
 
-## Open implementation verification
+## Implementation status
 
-Repository inspection confirmed that `OtpChallengeRepository` persists explicit columns and currently has no delivery-channel field. M23.3 therefore requires a versioned challenge-table migration and a server-side `delivery_channel` field on each challenge. `MeliPayamakOtpDeliveryGateway` already owns both the SMS dispatcher and isolated Voice SOAP transport, so it can retain one gateway boundary while receiving a server-resolved channel/transport selection. The implementation must split provider configuration so the SMS sender-mode enum excludes voice while the same existing Voice SOAP transport remains available through the voice channel.
+The M23 architecture has been implemented through M23.1–M23.6:
 
+- Schema-v4 settings store independent SMS/voice enablement and the default visitor channel. Existing schema-v3 SMS modes are preserved; legacy voice configuration migrates to the voice channel without remaining in the SMS sender-mode enum.
+- The provider configuration resolves the server-selected visitor channel to the existing SMS transports or the isolated Voice SOAP transport. Credentials and transport details are never exposed to the browser.
+- Authentication challenges persist the allowlisted delivery_channel. Resend reads that value from the active challenge, validates any supplied channel against it, and does not switch channels when the site default changes.
+- The shared renderer is the only source of visitor selector markup. It renders a native Persian radio group for two channels or a hidden value for one channel, and is reused across all supported templates and embeds.
+- Selector presentation includes RTL-aware responsive layout, visible keyboard focus, minimum touch targets, and reduced-motion handling.
+- Automated tests use fake gateways/transports and intercepted browser requests only. No live SMS or voice calls are part of the test suite.
 
 ## M23.2 — Administrator delivery-channel configuration
 
@@ -201,3 +207,17 @@ Enabling either SMS or voice requires the Legacy WebService profile to be select
 - The selector respects prefers-reduced-motion. Existing live status feedback continues to announce request success and failure; selector labels remain concise and provider-neutral.
 - These presentation rules apply through the shared renderer to Basic, DigiKala, Snapp, Tapsi, Occasion, shortcode, block, Elementor, and WooCommerce contexts. No template-specific selector markup is permitted.
 - Automated browser coverage verifies the labelled radio group, native keyboard operation, narrow RTL layout, minimum target size, and reduced-motion behavior.
+
+
+## M23.6 — Regression, localization, and final documentation
+
+The final regression contract covers:
+
+- Server-side channel resolution: omitted channel uses the configured default; explicit sms and voice values are accepted only when enabled; provider transport names and unknown values are rejected as visitor channels.
+- Challenge lifecycle: the channel is persisted on the challenge, resend remains bound to that original channel even if the configured default changes, and a mismatched client channel is rejected.
+- Failure handling: rejected and indeterminate provider results invalidate the newly created challenge and return a generic delivery error. Tests inject fake delivery gateways; they never call provider endpoints.
+- Provider mapping: SMS sender modes remain default, specific, service, and smart; voice remains the isolated SOAP operation.
+- Frontend behavior: selected channel submission, resend payload, recovery after a failed initial request, one-channel hidden input, shared templates, accessible radio semantics, keyboard operation, narrow RTL layout, touch target size, and reduced motion.
+- Localization: the Persian selector strings are present in the POT and Persian PO with matching source references. The Persian locale retains all existing entries; the M23 selector labels are already Persian source strings and are translated identically.
+
+The relevant tests are added to tests/phpunit/AuthenticationServiceTest.php, tests/phpunit/MeliPayamakProviderConfigurationTest.php, tests/browser/authentication-form.spec.ts, and the existing schema/renderer suites. Execution status must be reported separately from the presence of test coverage; adding a test does not mean it has passed.
