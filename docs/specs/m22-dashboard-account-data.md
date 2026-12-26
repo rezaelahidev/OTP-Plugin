@@ -275,7 +275,7 @@ The dashboard now makes a real, read-only request to:
 - POST https://rest.payamak-panel.com/api/SendSMS/GetCredit
 - Request body: application/x-www-form-urlencoded with username and password, matching the official PHP SDK operation.
 - Credentials: only the selected Legacy WebService username and API password from the private settings option.
-- Success contract: HTTP 200, JSON object with RetStatus equal to integer/string 1, and Value containing a non-negative decimal number. The official SDK response model also defines StrRetStatus; raw response text is never returned or logged.
+- Success contract: HTTP 200, JSON object with RetStatus equal to integer/string 1, StrRetStatus equal to Ok (case-insensitive), and Value containing a non-negative decimal number. The official SDK response model also defines StrRetStatus; raw response text is never returned or logged.
 
 The backend uses WordPress HTTP APIs with TLS verification, redirects disabled, a 15-second timeout, and a 16 KiB response limit. It does not reuse the SDK's insecure TLS settings. A valid response establishes connected and supplies the account-credit amount. The UI shows the amount as a provider-reported value without assigning a currency or unit. A generic provider rejection remains unavailable; it is not misclassified as invalid credentials. A malformed response is error.
 
