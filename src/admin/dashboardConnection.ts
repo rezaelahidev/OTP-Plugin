@@ -128,7 +128,6 @@ export function isDashboardAccountOverviewSnapshot(
 
 	const snapshot = value as Partial< DashboardAccountOverviewSnapshot >;
 	return (
-		! Object.prototype.hasOwnProperty.call( snapshot, 'purchased_entitlements' ) &&
 		isDedicatedLinesMetric( snapshot.dedicated_lines ) &&
 		isCountMetric( snapshot.today_sent ) &&
 		! Object.prototype.hasOwnProperty.call( snapshot.today_sent, 'date' ) &&
