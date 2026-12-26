@@ -486,7 +486,14 @@ function DashboardAccountOverviewCards( {
 							? __( 'Unavailable', 'melipayamak-otp' )
 							: snapshot.credits.status === 'available' &&
 								snapshot.credits.amount !== null
-								? <><bdi dir="ltr">{ formatCreditAmount( snapshot.credits.amount ) }</bdi>{ ' ' + __( 'Rials', 'melipayamak-otp' ) }</>
+								? (
+									<>
+										<bdi dir="ltr">
+											{ formatCreditAmount( snapshot.credits.amount ) }
+										</bdi>{ ' ' }
+										{ __( 'Rials', 'melipayamak-otp' ) }
+									</>
+								)
 								: snapshot.credits.status === 'error'
 									? __( 'We could not confirm this information with MeliPayamak. Please try again.', 'melipayamak-otp' )
 									: __( 'Unavailable', 'melipayamak-otp' ) }
