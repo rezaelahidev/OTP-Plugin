@@ -16,6 +16,21 @@ export type DashboardConnectionSnapshot = {
 	stale: boolean;
 };
 
+export type DashboardMetricStatus = 'available' | 'unavailable' | 'error';
+
+type DashboardCountMetric = {
+	status: DashboardMetricStatus;
+	count: number | null;
+};
+
+export type DashboardAccountOverviewSnapshot = DashboardConnectionSnapshot & {
+	dedicated_lines: DashboardCountMetric & { items: unknown[] };
+	today_sent: DashboardCountMetric & {
+		date: string | null;
+		timezone: string | null;
+	};
+};
+
 export function isDashboardConnectionSnapshot(
 	value: unknown
 ): value is DashboardConnectionSnapshot {
@@ -40,6 +55,41 @@ export function isDashboardConnectionSnapshot(
 			typeof connection.checked_at === 'string' ) &&
 		typeof snapshot.fetched_at === 'string' &&
 		typeof snapshot.stale === 'boolean'
+	);
+}
+
+function isCountMetric( value: unknown ): value is DashboardCountMetric {
+	if ( ! value || typeof value !== 'object' ) {
+		return false;
+	}
+
+	const metric = value as Partial< DashboardCountMetric >;
+	return (
+		[ 'available', 'unavailable', 'error' ].includes(
+			metric.status as string
+		) &&
+		( metric.count === null ||
+			( Number.isSafeInteger( metric.count ) && metric.count >= 0 ) ) &&
+		( metric.status !== 'available' || metric.count !== null )
+	);
+}
+
+export function isDashboardAccountOverviewSnapshot(
+	value: unknown
+): value is DashboardAccountOverviewSnapshot {
+	if ( ! isDashboardConnectionSnapshot( value ) ) {
+		return false;
+	}
+
+	const snapshot = value as Partial< DashboardAccountOverviewSnapshot >;
+	return (
+		isCountMetric( snapshot.dedicated_lines ) &&
+		Array.isArray( snapshot.dedicated_lines.items ) &&
+		isCountMetric( snapshot.today_sent ) &&
+		( snapshot.today_sent.date === null ||
+			typeof snapshot.today_sent.date === 'string' ) &&
+		( snapshot.today_sent.timezone === null ||
+			typeof snapshot.today_sent.timezone === 'string' )
 	);
 }
 
