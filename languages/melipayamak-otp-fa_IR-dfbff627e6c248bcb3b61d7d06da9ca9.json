@@ -1485,6 +1485,12 @@
       ],
       "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.": [
         "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
+      ],
+      "The provider data could not be verified.": [
+        "داده‌های ارائه‌دهنده قابل تأیید نیست."
+      ],
+      "The count below is reported by the provider.": [
+        "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
       ]
     }
   }
