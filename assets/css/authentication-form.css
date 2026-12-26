@@ -85,7 +85,6 @@
 	gap: var(--mp-otp-spacing);
 }
 
-
 .mp-otp-auth__delivery {
 	min-width: 0;
 	margin: 0;
@@ -122,12 +121,19 @@
 	cursor: pointer;
 	font: inherit;
 	line-height: 1.6;
-	transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+	transition:
+		border-color 160ms ease,
+		background-color 160ms ease,
+		color 160ms ease;
 }
 
 .mp-otp-auth__delivery-option:has(input:checked) {
 	border-color: var(--mp-otp-accent);
-	background: color-mix(in srgb, var(--mp-otp-accent) 7%, var(--mp-otp-field-bg));
+	background: color-mix(
+		in srgb,
+		var(--mp-otp-accent) 7%,
+		var(--mp-otp-field-bg)
+	);
 	color: var(--mp-otp-accent);
 }
 
