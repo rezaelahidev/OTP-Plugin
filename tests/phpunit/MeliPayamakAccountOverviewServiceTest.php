@@ -301,7 +301,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertNull( $overview['today_sent']['count'] );
 	}
 
-	public function test_credit_rejection_short_circuits_other_provider_operations(): void {
+	public function test_get_credit2_rejection_short_circuits_other_provider_operations(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
 		$responses[ self::CREDIT_ENDPOINT ]['body'] = '{"Value":"-1","RetStatus":35,"StrRetStatus":"InvalidData"}';
@@ -360,7 +360,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( 6, $requests );
 	}
 
-	public function test_failed_get_credit_refresh_returns_last_successful_snapshot_as_stale(): void {
+	public function test_failed_get_credit2_refresh_returns_last_successful_snapshot_as_stale(): void {
 		$this->configure_credentials();
 		$success_filter = $this->mock_provider_responses( $this->success_responses() );
 		$service = new MeliPayamakAccountOverviewService();
@@ -378,13 +378,14 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 
 		$this->assertSame( 'connected', $overview['connection']['status'] );
 		$this->assertSame( '125000.5', $overview['credits']['amount'] );
+		$this->assertSame( 'rial', $overview['credits']['unit'] );
 		$this->assertSame( array( '5000...', '+982100000000' ), $overview['dedicated_lines']['items'] );
 		$this->assertSame( 17, $overview['today_sent']['count'] );
 		$this->assertTrue( $overview['stale'] );
 		$this->assertStringNotContainsString( 'private diagnostic', wp_json_encode( $overview ) );
 	}
 
-	public function test_malformed_get_credit_response_is_error_not_connected(): void {
+	public function test_malformed_get_credit2_response_is_error_not_connected(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
 		$responses[ self::CREDIT_ENDPOINT ]['body'] = '{"Value":"not-a-balance","RetStatus":1}';
