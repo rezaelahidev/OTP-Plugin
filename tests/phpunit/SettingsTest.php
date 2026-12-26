@@ -63,7 +63,7 @@ final class SettingsTest extends TestCase {
 		Settings::maybe_upgrade();
 		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
 
-		$this->assertSame( 3, $migrated['schema_version'] );
+		$this->assertSame( 4, $migrated['schema_version'] );
 		$this->assertSame( 'default', $migrated['otp']['sender_mode'] );
 		$this->assertSame( '50004001', $migrated['otp']['sender_line'] );
 		$this->assertArrayNotHasKey( 'general', $migrated );
@@ -86,7 +86,7 @@ final class SettingsTest extends TestCase {
 		Settings::maybe_upgrade();
 		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
 
-		$this->assertSame( 3, $migrated['schema_version'] );
+		$this->assertSame( 4, $migrated['schema_version'] );
 		$this->assertSame( 'service', $migrated['otp']['sender_mode'] );
 		$this->assertSame( '30001234', $migrated['otp']['sender_line'] );
 	}
@@ -100,7 +100,7 @@ final class SettingsTest extends TestCase {
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
 		Settings::maybe_upgrade();
 		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
-		$this->assertSame( 3, $migrated['schema_version'] );
+		$this->assertSame( 4, $migrated['schema_version'] );
 		$this->assertSame( 'default', $migrated['otp']['sender_mode'] );
 		$this->assertSame( '50004001', $migrated['otp']['sender_line'] );
 		$this->assertSame( '', $migrated['otp']['custom_message'] );
@@ -155,9 +155,58 @@ final class SettingsTest extends TestCase {
 		);
 	}
 
+	public function test_schema_v3_migration_separates_voice_from_sms_sender_modes(): void {
+		$legacy = Settings::defaults();
+		$legacy['schema_version'] = 3;
+		$legacy['otp']['sender_mode'] = 'voice';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+
+		Settings::maybe_upgrade();
+		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+
+		$this->assertSame( 4, $migrated['schema_version'] );
+		$this->assertSame( 'unconfigured', $migrated['otp']['sender_mode'] );
+		$this->assertSame( array( 'enabled' => false ), $migrated['delivery']['channels']['sms'] );
+		$this->assertSame( array( 'enabled' => true ), $migrated['delivery']['channels']['voice'] );
+		$this->assertSame( 'voice', $migrated['delivery']['default_channel'] );
+	}
+
+	public function test_schema_v3_sms_migration_preserves_each_transport_and_does_not_enable_voice(): void {
+		foreach ( array( 'default', 'specific', 'service', 'smart' ) as $mode ) {
+			$legacy = Settings::defaults();
+			$legacy['schema_version'] = 3;
+			$legacy['otp']['sender_mode'] = $mode;
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+
+			Settings::maybe_upgrade();
+			$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+
+			$this->assertSame( $mode, $migrated['otp']['sender_mode'] );
+			$this->assertSame( array( 'enabled' => true ), $migrated['delivery']['channels']['sms'] );
+			$this->assertSame( array( 'enabled' => false ), $migrated['delivery']['channels']['voice'] );
+			$this->assertSame( 'sms', $migrated['delivery']['default_channel'] );
+		}
+	}
+
+	public function test_schema_v3_invalid_sender_mode_fails_closed(): void {
+		$legacy = Settings::defaults();
+		$legacy['schema_version'] = 3;
+		$legacy['otp']['sender_mode'] = 'unsupported-legacy-mode';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $legacy;
+
+		Settings::maybe_upgrade();
+		$migrated = $GLOBALS['otp_test_options']['melipayamak_otp_settings'];
+
+		$this->assertSame( 4, $migrated['schema_version'] );
+		$this->assertSame( 'unconfigured', $migrated['otp']['sender_mode'] );
+		$this->assertSame( array( 'enabled' => false ), $migrated['delivery']['channels']['sms'] );
+		$this->assertSame( array( 'enabled' => false ), $migrated['delivery']['channels']['voice'] );
+		$this->assertSame( '', $migrated['delivery']['default_channel'] );
+	}
+
 	public function test_unknown_schema_version_is_left_untouched(): void {
 		$future = Settings::defaults();
-		$future['schema_version'] = 3;
+		$future['schema_version'] = 5;
 		$future['otp']['sender_mode'] = 'smart';
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $future;
 
@@ -202,6 +251,65 @@ final class SettingsTest extends TestCase {
 		$this->assertSame( 'otp.length', $error->get_error_data()['field'] );
 		$this->assertArrayHasKey( 'otp.length', $error->get_error_data()['params'] );
 		$this->assertSame( $existing, $GLOBALS['otp_test_options']['melipayamak_otp_settings'] );
+	}
+
+	public function test_delivery_channels_require_valid_defaults_and_saved_provider_credentials(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['otp']['sender_mode'] = 'service';
+		$submitted['provider']['pattern_body_id'] = 123;
+		$submitted['delivery']['channels']['sms']['enabled'] = true;
+		$submitted['delivery']['default_channel'] = 'voice';
+
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'delivery.default_channel', $error->get_error_data()['field'] );
+
+		$submitted['delivery']['default_channel'] = 'sms';
+		$submitted['credentials']['auth_model'] = 'legacy_webservice';
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'delivery.channels.sms.enabled', $error->get_error_data()['field'] );
+
+		$GLOBALS['otp_test_is_ssl'] = true;
+		$submitted['credential_updates'] = array(
+			'legacy_webservice' => array(
+				'username' => 'm23-sms-user',
+				'password' => 'm23-sms-password',
+			),
+		);
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertSame( 'sms', $result['delivery']['default_channel'] );
+		$this->assertTrue( $result['credentials']['legacy_webservice']['username_configured'] );
+		$this->assertTrue( $result['credentials']['legacy_webservice']['password_configured'] );
+	}
+
+	public function test_voice_channel_ignores_client_credential_flags_and_requires_saved_credentials(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$submitted = Settings::defaults();
+		$submitted['credentials']['auth_model'] = 'legacy_webservice';
+		$submitted['credentials']['legacy_webservice']['username_configured'] = true;
+		$submitted['credentials']['legacy_webservice']['password_configured'] = true;
+		$submitted['delivery']['channels']['voice']['enabled'] = true;
+		$submitted['delivery']['default_channel'] = 'voice';
+
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'delivery.channels.voice.enabled', $error->get_error_data()['field'] );
+
+		$GLOBALS['otp_test_is_ssl'] = true;
+		$submitted['credential_updates'] = array(
+			'legacy_webservice' => array(
+				'username' => 'm23-voice-user',
+				'password' => 'm23-voice-password',
+			),
+		);
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertSame( 'voice', $result['delivery']['default_channel'] );
+		$this->assertTrue( $result['credentials']['legacy_webservice']['username_configured'] );
+		$this->assertTrue( $result['credentials']['legacy_webservice']['password_configured'] );
 	}
 
 	public function test_custom_role_with_sensitive_capabilities_cannot_be_selected(): void {

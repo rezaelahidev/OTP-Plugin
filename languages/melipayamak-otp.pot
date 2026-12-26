@@ -351,7 +351,7 @@ msgid "Choose a valid site-name position."
 msgstr ""
 
 #: includes/Admin/Settings.php:486
-#: includes/Admin/Settings.php:581
+#: includes/Admin/Settings.php
 msgid "Choose an allowed authentication model."
 msgstr ""
 
@@ -3058,4 +3058,78 @@ msgstr ""
 
 #: src/admin/components/SectionPanels.tsx
 msgid "This is the remaining balance in your MeliPayamak account."
+msgstr ""
+
+#: includes/Admin/Settings.php
+msgid "Choose whether each delivery channel is enabled."
+msgstr ""
+
+#: build/index.js
+msgid "Choose an enabled delivery channel as the default."
+msgstr ""
+
+#: includes/Admin/Settings.php
+msgid "Choose a valid default delivery channel."
+msgstr ""
+
+#: includes/Admin/Settings.php build/index.js
+msgid "Configure an SMS sender method before enabling SMS delivery."
+msgstr ""
+
+
+#: includes/Admin/Settings.php
+msgid "The default delivery channel must be one of the enabled channels."
+msgstr ""
+
+#: build/index.js
+msgid "Visitor delivery channels"
+msgstr ""
+
+#: build/index.js
+msgid "Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above."
+msgstr ""
+
+#: build/index.js
+msgid "SMS text message"
+msgstr ""
+
+#: build/index.js
+msgid "First configure an SMS sender method above."
+msgstr ""
+
+#: build/index.js
+msgid "Visitors can request their code by text message."
+msgstr ""
+
+#: build/index.js
+msgid "Voice call"
+msgstr ""
+
+
+#: build/index.js
+msgid "Visitors can receive their code in an automated voice call."
+msgstr ""
+
+#: build/index.js
+msgid "Default delivery method"
+msgstr ""
+
+#: build/index.js
+msgid "The preselected option shown to visitors when more than one delivery method is available."
+msgstr ""
+
+#: includes/Admin/Settings.php build/index.js
+msgid "Save both Legacy WebService username and password before enabling voice delivery."
+msgstr ""
+
+#: includes/Admin/Settings.php build/index.js
+msgid "Select the Legacy WebService profile above to enable voice calls."
+msgstr ""
+
+#: includes/Admin/Settings.php build/index.js
+msgid "Select the Legacy WebService profile above before enabling SMS delivery."
+msgstr ""
+
+#: includes/Admin/Settings.php build/index.js
+msgid "Save both Legacy WebService username and password before enabling SMS delivery."
 msgstr ""

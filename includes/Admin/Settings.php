@@ -74,7 +74,7 @@ final class Settings {
 	}
 
 	/**
-	 * Migrates the version 1 settings contract to the unified sender contract.
+	 * Migrates legacy settings through schema v3 into the schema-v4 delivery-channel contract.
 	 *
 	 * The previously active provider.delivery_method determines the migrated
 	 * sender mode: direct_otp becomes default and pattern becomes service.
@@ -96,7 +96,7 @@ final class Settings {
 			return;
 		}
 		$version = $settings['schema_version'];
-		if ( 3 <= $version || ! in_array( $version, array( 1, 2 ), true ) ) {
+		if ( 4 <= $version || ! in_array( $version, array( 1, 2, 3 ), true ) ) {
 			return;
 		}
 
@@ -108,6 +108,28 @@ final class Settings {
 			$otp['custom_message'] = isset( $otp['custom_message'] ) && is_string( $otp['custom_message'] ) ? $otp['custom_message'] : '';
 			$settings['otp'] = $otp;
 			$settings['schema_version'] = 3;
+			update_option( self::OPTION_NAME, $settings, false );
+			self::maybe_upgrade();
+			return;
+		}
+
+		if ( 3 === $version ) {
+			$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] ) ? $settings['otp'] : array();
+			$mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] ) ? $otp['sender_mode'] : 'unconfigured';
+			$voice = 'voice' === $mode;
+			$sms = in_array( $mode, array( 'default', 'specific', 'service', 'smart' ), true );
+			if ( $voice || ! $sms ) {
+				$otp['sender_mode'] = 'unconfigured';
+			}
+			$settings['otp'] = $otp;
+			$settings['delivery'] = array(
+				'channels' => array(
+					'sms'   => array( 'enabled' => $sms ),
+					'voice' => array( 'enabled' => $voice ),
+				),
+				'default_channel' => $voice ? 'voice' : ( $sms ? 'sms' : '' ),
+			);
+			$settings['schema_version'] = 4;
 			update_option( self::OPTION_NAME, $settings, false );
 			return;
 		}
@@ -160,6 +182,7 @@ final class Settings {
 		$settings['schema_version'] = 3;
 
 		update_option( self::OPTION_NAME, $settings, false );
+		self::maybe_upgrade();
 	}
 
 	/**
@@ -317,6 +340,19 @@ final class Settings {
 			}
 		}
 
+		if (
+			! empty( $normalized['delivery']['channels']['sms']['enabled'] ) &&
+			( empty( $stored_credentials['legacy_webservice']['username'] ) || empty( $stored_credentials['legacy_webservice']['password'] ) )
+		) {
+			return $this->invalid_setting( 'delivery.channels.sms.enabled', __( 'Save both Legacy WebService username and password before enabling SMS delivery.', 'melipayamak-otp' ) );
+		}
+		if (
+			! empty( $normalized['delivery']['channels']['voice']['enabled'] ) &&
+			( empty( $stored_credentials['legacy_webservice']['username'] ) || empty( $stored_credentials['legacy_webservice']['password'] ) )
+		) {
+			return $this->invalid_setting( 'delivery.channels.voice.enabled', __( 'Save both Legacy WebService username and password before enabling voice delivery.', 'melipayamak-otp' ) );
+		}
+
 		$stored_credentials['auth_model'] = $normalized['credentials']['auth_model'];
 
 		$persisted                = $normalized;
@@ -360,13 +396,20 @@ final class Settings {
 	}
 
 	/**
-	 * Returns the schema version 3 defaults.
+	 * Returns the schema version 4 defaults.
 	 *
 	 * @return array Default settings.
 	 */
 	public static function defaults(): array {
 		return array(
-			'schema_version' => 3,
+			'schema_version' => 4,
+			'delivery'        => array(
+				'channels' => array(
+					'sms'   => array( 'enabled' => false ),
+					'voice' => array( 'enabled' => false ),
+				),
+				'default_channel' => '',
+			),
 			'login_register' => array(
 				'template_id'            => 'basic',
 				'verification_mode'      => 'otp',
@@ -452,7 +495,7 @@ final class Settings {
 	private function validate_settings( array $settings ) {
 		$error = $this->require_keys(
 			$settings,
-			array( 'schema_version', 'login_register', 'otp', 'provider', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
+			array( 'schema_version', 'delivery', 'login_register', 'otp', 'provider', 'styles', 'woocommerce', 'logs', 'advanced', 'credentials' ),
 			'settings'
 		);
 
@@ -460,8 +503,28 @@ final class Settings {
 			return $error;
 		}
 
-		if ( 3 !== ( isset( $settings['schema_version'] ) ? $settings['schema_version'] : null ) ) {
-			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 3.', 'melipayamak-otp' ) );
+		if ( 4 !== ( isset( $settings['schema_version'] ) ? $settings['schema_version'] : null ) ) {
+			return $this->invalid_setting( 'schema_version', __( 'Schema version must be 4.', 'melipayamak-otp' ) );
+		}
+
+		$delivery = $this->validate_group( $settings['delivery'], array( 'channels', 'default_channel' ), 'delivery' );
+		if ( is_wp_error( $delivery ) ) {
+			return $delivery;
+		}
+		$channels = $this->validate_group( $delivery['channels'], array( 'sms', 'voice' ), 'delivery.channels' );
+		if ( is_wp_error( $channels ) ) {
+			return $channels;
+		}
+		$sms_channel = $this->validate_group( $channels['sms'], array( 'enabled' ), 'delivery.channels.sms' );
+		$voice_channel = $this->validate_group( $channels['voice'], array( 'enabled' ), 'delivery.channels.voice' );
+		if ( is_wp_error( $sms_channel ) ) {
+			return $sms_channel;
+		}
+		if ( is_wp_error( $voice_channel ) ) {
+			return $voice_channel;
+		}
+		if ( ! is_bool( $sms_channel['enabled'] ) || ! is_bool( $voice_channel['enabled'] ) ) {
+			return $this->invalid_setting( 'delivery.channels', __( 'Choose whether each delivery channel is enabled.', 'melipayamak-otp' ) );
 		}
 
 		$login_register = $this->validate_group(
@@ -511,6 +574,27 @@ final class Settings {
 		);
 		if ( is_wp_error( $provider ) ) {
 			return $provider;
+		}
+
+		$default_channel = $delivery['default_channel'];
+		if ( ! is_string( $default_channel ) || ! in_array( $default_channel, array( '', 'sms', 'voice' ), true ) ) {
+			return $this->invalid_setting( 'delivery.default_channel', __( 'Choose a valid default delivery channel.', 'melipayamak-otp' ) );
+		}
+		if ( $sms_channel['enabled'] && 'unconfigured' === $otp['sender_mode'] ) {
+			return $this->invalid_setting( 'delivery.channels.sms.enabled', __( 'Configure an SMS sender method before enabling SMS delivery.', 'melipayamak-otp' ) );
+		}
+		$enabled_channels = array();
+		if ( $sms_channel['enabled'] ) {
+			$enabled_channels[] = 'sms';
+		}
+		if ( $voice_channel['enabled'] ) {
+			$enabled_channels[] = 'voice';
+		}
+		if (
+			( 0 === count( $enabled_channels ) && '' !== $default_channel ) ||
+			( 0 < count( $enabled_channels ) && ! in_array( $default_channel, $enabled_channels, true ) )
+		) {
+			return $this->invalid_setting( 'delivery.default_channel', __( 'The default delivery channel must be one of the enabled channels.', 'melipayamak-otp' ) );
 		}
 
 		$styles = $this->validate_group(
@@ -579,6 +663,12 @@ final class Settings {
 
 		if ( ! is_string( $credentials['auth_model'] ) || ! in_array( $credentials['auth_model'], self::AUTH_MODELS, true ) ) {
 			return $this->invalid_setting( 'credentials.auth_model', __( 'Choose an allowed authentication model.', 'melipayamak-otp' ) );
+		}
+		if ( $sms_channel['enabled'] && 'legacy_webservice' !== $credentials['auth_model'] ) {
+			return $this->invalid_setting( 'delivery.channels.sms.enabled', __( 'Select the Legacy WebService profile above before enabling SMS delivery.', 'melipayamak-otp' ) );
+		}
+		if ( $voice_channel['enabled'] && 'legacy_webservice' !== $credentials['auth_model'] ) {
+			return $this->invalid_setting( 'delivery.channels.voice.enabled', __( 'Select the Legacy WebService profile above to enable voice calls.', 'melipayamak-otp' ) );
 		}
 
 		$legacy_status = $this->validate_group(
@@ -684,7 +774,7 @@ final class Settings {
 			return $error;
 		}
 
-		if ( ! in_array( $otp['sender_mode'], array( 'unconfigured', 'default', 'specific', 'service', 'smart', 'voice' ), true ) ) {
+		if ( ! in_array( $otp['sender_mode'], array( 'unconfigured', 'default', 'specific', 'service', 'smart' ), true ) ) {
 			return $this->invalid_setting( 'otp.sender_mode', __( 'Choose an allowed sender mode.', 'melipayamak-otp' ) );
 		}
 
@@ -816,7 +906,14 @@ final class Settings {
 		}
 
 		return array(
-			'schema_version' => 3,
+			'schema_version' => 4,
+			'delivery' => array(
+				'channels' => array(
+					'sms' => array( 'enabled' => $sms_channel['enabled'] ),
+					'voice' => array( 'enabled' => $voice_channel['enabled'] ),
+				),
+				'default_channel' => $default_channel,
+			),
 			'login_register' => array(
 				'template_id'            => $login_register['template_id'],
 				'verification_mode'      => $login_register['verification_mode'],
@@ -1226,7 +1323,7 @@ final class Settings {
 		$public = self::defaults();
 		foreach ( $public as $key => $default_value ) {
 			if ( 'credentials' !== $key && array_key_exists( $key, $settings ) ) {
-				if ( in_array( $key, array( 'login_register', 'styles', 'provider' ), true ) && is_array( $settings[ $key ] ) ) {
+				if ( in_array( $key, array( 'delivery', 'login_register', 'styles', 'provider' ), true ) && is_array( $settings[ $key ] ) ) {
 					$public[ $key ] = array_merge( $default_value, $settings[ $key ] );
 					if ( 'login_register' === $key && empty( $public[ $key ]['template_id'] ) ) {
 						$public[ $key ]['template_id'] = 'basic';

@@ -124,6 +124,37 @@ final class MeliPayamakProviderConfigurationTest extends TestCase {
 		}
 	}
 
+	public function test_schema_v4_default_channel_resolves_voice_without_an_sms_sender_mode(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['otp']['sender_mode'] = 'unconfigured';
+		$settings['otp']['sender_line'] = '';
+		$settings['delivery'] = array(
+			'channels' => array(
+				'sms'   => array( 'enabled' => false ),
+				'voice' => array( 'enabled' => true ),
+			),
+			'default_channel' => 'voice',
+		);
+
+		$configuration = MeliPayamakProviderConfiguration::from_settings( $settings );
+
+		$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration );
+		$this->assertSame( 'voice', $configuration->mode() );
+	}
+
+	public function test_schema_v4_disabled_default_channel_fails_closed(): void {
+		$settings = $this->valid_direct_settings();
+		$settings['delivery'] = array(
+			'channels' => array(
+				'sms'   => array( 'enabled' => false ),
+				'voice' => array( 'enabled' => false ),
+			),
+			'default_channel' => '',
+		);
+
+		$this->assertNull( MeliPayamakProviderConfiguration::from_settings( $settings ) );
+	}
+
 	public function test_voice_configuration_requires_credentials_but_not_a_sender_line(): void {
 		$settings = $this->valid_direct_settings();
 		$settings['otp']['sender_mode'] = 'voice';
