@@ -185,7 +185,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		return $parsed;
 	}
 
-	public function test_get_credit2_rejects_non_rial_or_malformed_credit_values(): void {
+	public function test_get_credit2_rejection_returns_unavailable_balance(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
 		$responses[ self::CREDIT_ENDPOINT ]['body'] = '{"Value":"-1","RetStatus":35,"StrRetStatus":"InvalidData"}';
