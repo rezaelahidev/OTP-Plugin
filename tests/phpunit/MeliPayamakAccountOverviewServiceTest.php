@@ -212,7 +212,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 	public function test_get_today_sent_accepts_zero_without_a_timezone_contract(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
-		$responses[ self::TODAY_ENDPOINT ]['body'] = '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetTodaySentResult>0</GetTodaySentResult></soap:Body></soap:Envelope>';
+		$responses[ self::TODAY_ENDPOINT ]['body'] = '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetTodaySentResponse><GetTodaySentResult>0</GetTodaySentResult></GetTodaySentResponse></soap:Body></soap:Envelope>';
 		$filter = $this->mock_provider_responses( $responses );
 
 		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
@@ -225,7 +225,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 	public function test_get_today_sent_negative_provider_result_is_not_rendered_as_a_count(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
-		$responses[ self::TODAY_ENDPOINT ]['body'] = '<GetTodaySentResult>-1</GetTodaySentResult>';
+		$responses[ self::TODAY_ENDPOINT ]['body'] = '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetTodaySentResponse><GetTodaySentResult>-1</GetTodaySentResult></GetTodaySentResponse></soap:Body></soap:Envelope>';
 		$filter = $this->mock_provider_responses( $responses );
 
 		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
@@ -238,7 +238,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 	public function test_soap_fault_and_entity_declarations_are_rejected(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
-		$responses[ self::TODAY_ENDPOINT ]['body'] = '<!DOCTYPE x [<!ENTITY x SYSTEM "file:///etc/passwd">]><GetTodaySentResult>&x;</GetTodaySentResult>';
+		$responses[ self::TODAY_ENDPOINT ]['body'] = '<!DOCTYPE x [<!ENTITY x SYSTEM "file:///etc/passwd">]><soap:Envelope><soap:Body><GetTodaySentResult>&x;</GetTodaySentResult></soap:Body></soap:Envelope>';
 		$filter = $this->mock_provider_responses( $responses );
 
 		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
