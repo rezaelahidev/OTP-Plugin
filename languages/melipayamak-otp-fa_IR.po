@@ -355,7 +355,7 @@ msgstr "ورود"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:177
 #: includes/Frontend/AuthenticationFormRenderer.php:479
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 #: assets/js/authentication-form.js:247
 msgid "ایجاد حساب کاربری"
 msgstr "ایجاد حساب کاربری"
@@ -712,12 +712,12 @@ msgstr "ارتباط با سرور برقرار نشد. اتصال اینترن�
 msgid "در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید."
 msgstr "در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 msgid "ارسال شده است."
 msgstr "ارسال شده است."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:477
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 #: assets/js/authentication-form.js:162
 #: assets/js/authentication-form.js:241
 msgid "ارسال کد"
@@ -793,7 +793,7 @@ msgstr "شماره موبایل"
 msgid "قوانین و مقررات"
 msgstr "قوانین و مقررات"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 msgid "کد تأیید برای شماره"
 msgstr "کد تأیید برای شماره"
 
@@ -949,14 +949,14 @@ msgstr ""
 msgid "Schema version must be 4."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:618
+#: includes/Frontend/AuthenticationFormRenderer.php:629
 msgid "روش دریافت کد"
 msgstr "روش دریافت کد"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:622
+#: includes/Frontend/AuthenticationFormRenderer.php:633
 msgid "دریافت کد با پیامک"
 msgstr "دریافت کد با پیامک"
 
-#: includes/Frontend/AuthenticationFormRenderer.php:622
+#: includes/Frontend/AuthenticationFormRenderer.php:633
 msgid "دریافت کد با تماس صوتی"
 msgstr "دریافت کد با تماس صوتی"
