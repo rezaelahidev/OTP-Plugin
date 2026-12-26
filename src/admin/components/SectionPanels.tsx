@@ -398,7 +398,7 @@ function DashboardAccountOverviewCards( {
 				) }
 				{ ! loading && snapshot?.dedicated_lines.status === 'available' && (
 					snapshot.dedicated_lines.items.length > 0 ? (
-						<ul className="otp-app__description-list">
+						<ul className="otp-app__description-list" role="status" aria-live="polite">
 							{ snapshot.dedicated_lines.items.map( ( line ) => (
 								<li key={ line }>
 									<bdi dir="ltr">{ line }</bdi>
@@ -406,7 +406,7 @@ function DashboardAccountOverviewCards( {
 							) ) }
 						</ul>
 					) : (
-						<p className="otp-app__field-description">
+						<p className="otp-app__field-description" role="status" aria-live="polite">
 							{ __( 'No dedicated lines are registered.', 'melipayamak-otp' ) }
 						</p>
 					)
