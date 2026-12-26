@@ -518,7 +518,11 @@ final class AuthenticationFormRenderer {
 	 * @param array  $fields Configured registration fields.
 	 * @param string $mode Configured login verification mode.
 	 * @param bool   $registration_enabled Whether registration is enabled.
-	 * @param string $instance_id Unique root identifier.
+	 * @param string   $instance_id Unique root identifier.
+	 * @param int      $otp_length Configured OTP length.
+	 * @param string   $terms_url Validated terms URL.
+	 * @param string[] $delivery_channels Enabled visitor channels.
+	 * @param string   $default_channel Configured default visitor channel.
 	 * @return string
 	 */
 	private function render_form(
