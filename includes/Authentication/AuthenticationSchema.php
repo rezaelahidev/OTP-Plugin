@@ -14,7 +14,7 @@ namespace Melipayamak\Otp\Authentication;
  */
 final class AuthenticationSchema {
 
-	public const VERSION      = '1.1.0';
+	public const VERSION      = '1.2.0';
 	public const OPTION_NAME  = 'melipayamak_otp_authentication_schema_version';
 	public const TABLE_SUFFIX = 'melipayamak_otp_challenges';
 
@@ -62,6 +62,7 @@ final class AuthenticationSchema {
 			consumed_at datetime DEFAULT NULL,
 			created_at datetime NOT NULL,
 			provider_receipt_id varchar(255) DEFAULT NULL,
+			delivery_channel varchar(8) DEFAULT NULL,
 			PRIMARY KEY  (id),
 			KEY phone_created (phone_hash, created_at),
 			KEY ip_created (ip_hash, created_at),
@@ -81,6 +82,8 @@ final class AuthenticationSchema {
 		if ( $table_name !== $table_exists || ! $this->has_required_columns( $columns ) || ! $this->has_required_indexes( $indexes ) ) {
 			return false;
 		}
+
+		$this->backfill_delivery_channels( $wpdb, $table_name );
 
 		update_option( self::OPTION_NAME, self::VERSION, false );
 
@@ -110,7 +113,7 @@ final class AuthenticationSchema {
 		}
 
 		$required = array_fill_keys(
-			array( 'id', 'phone_hash', 'code_hash', 'purpose', 'ip_hash', 'attempts', 'expires_at', 'resend_after', 'consumed_at', 'created_at', 'provider_receipt_id' ),
+			array( 'id', 'phone_hash', 'code_hash', 'purpose', 'ip_hash', 'attempts', 'expires_at', 'resend_after', 'consumed_at', 'created_at', 'provider_receipt_id', 'delivery_channel' ),
 			false
 		);
 
@@ -122,6 +125,44 @@ final class AuthenticationSchema {
 		}
 
 		return ! in_array( false, $required, true );
+	}
+
+	/**
+	 * Binds pre-upgrade active challenges to the channel that was active in schema-v4 settings.
+	 *
+	 * The settings migration preserves the former sender mode as the default visitor channel.
+	 * If no safe channel can be recovered, active legacy challenges are consumed.
+	 *
+	 * @param object $database WordPress database connection.
+	 * @param string $table_name Challenge table.
+	 * @return void
+	 */
+	private function backfill_delivery_channels( $database, string $table_name ): void {
+		$settings = get_option( 'melipayamak_otp_settings', array() );
+		$channel = is_array( $settings ) && isset( $settings['delivery']['default_channel'] ) && is_string( $settings['delivery']['default_channel'] )
+			? $settings['delivery']['default_channel']
+			: '';
+
+		if ( in_array( $channel, array( 'sms', 'voice' ), true ) ) {
+			$database->query(
+				$database->prepare(
+					'UPDATE %i SET delivery_channel = %s WHERE delivery_channel IS NULL AND consumed_at IS NULL AND expires_at > %s',
+					$table_name,
+					$channel,
+					gmdate( 'Y-m-d H:i:s' )
+				)
+			);
+			return;
+		}
+
+		$database->query(
+			$database->prepare(
+				'UPDATE %i SET consumed_at = %s WHERE delivery_channel IS NULL AND consumed_at IS NULL AND expires_at > %s',
+				$table_name,
+				gmdate( 'Y-m-d H:i:s' ),
+				gmdate( 'Y-m-d H:i:s' )
+			)
+		);
 	}
 
 	/**
