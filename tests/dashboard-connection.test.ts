@@ -119,7 +119,7 @@ describe( 'dashboard account overview contract', () => {
 		const overview = createOverview();
 		overview.credits = { status: 'available', amount: '1250', unit: null };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
-		overview.credits = { status: 'available', amount: '1250', unit: 'toman' as 'rial' };
+		overview.credits = { status: 'available', amount: '1250', unit: 'toman' as never };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
 	} );
 
