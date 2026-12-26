@@ -2,7 +2,7 @@
 
 ## Status
 
-Implementation for issue [#174](https://github.com/rezaelahidev/OTP-Plugin/issues/174).
+Implementation branch for issue [#174](https://github.com/rezaelahidev/OTP-Plugin/issues/174); awaiting pull-request review and merge.
 
 ## Registration contract
 
