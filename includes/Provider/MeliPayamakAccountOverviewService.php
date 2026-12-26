@@ -10,21 +10,30 @@ declare(strict_types=1);
 namespace Melipayamak\Otp\Provider;
 
 /**
- * Reads account credit through MeliPayamak's read-only REST GetCredit operation.
+ * Reads verified, read-only account information from MeliPayamak.
  *
- * Other dashboard metrics stay unavailable until their response contracts are verified.
+ * The dashboard uses GetCredit for connection verification, GetUserNumbers
+ * for dedicated-line display, and Actions.GetTodaySent for the daily counter.
  */
 final class MeliPayamakAccountOverviewService {
 
-	private const CACHE_PREFIX = 'melipayamak_otp_account_overview_v2_';
-	private const LAST_SUCCESS_PREFIX = 'melipayamak_otp_account_overview_success_v2_';
-	private const CACHE_TTL = 300;
-	private const FAILURE_CACHE_TTL = 30;
-	private const REQUEST_TIMEOUT = 15;
-	private const CREDIT_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit';
+	private const CACHE_PREFIX         = 'melipayamak_otp_account_overview_v3_';
+	private const LAST_SUCCESS_PREFIX  = 'melipayamak_otp_account_overview_success_v3_';
+	private const CACHE_TTL            = 300;
+	private const FAILURE_CACHE_TTL    = 30;
+	private const REQUEST_TIMEOUT      = 15;
+	private const MAX_RESPONSE_SIZE    = 16384;
+	private const CREDIT_ENDPOINT      = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit';
+	private const DEDICATED_LINES_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers';
+	private const TODAY_SENT_ENDPOINT  = 'https://api.payamak-panel.com/post/actions.asmx';
+	private const SOAP_NAMESPACE       = 'http://tempuri.org/';
 
 	/**
 	 * Returns a cached account overview or fetches a fresh provider snapshot.
+	 *
+	 * GetCredit is checked first. If it succeeds, the two independent read-only
+	 * metrics are fetched. A failed GetCredit check short-circuits the remaining
+	 * calls because the account credentials could not be verified.
 	 *
 	 * @param bool $force_refresh Whether to invalidate the current account cache.
 	 * @return array<string, mixed>
@@ -40,8 +49,8 @@ final class MeliPayamakAccountOverviewService {
 			$credentials['username'] . "\0" . $credentials['password'],
 			wp_salt( 'auth' )
 		);
-		$cache_key    = self::CACHE_PREFIX . $cache_suffix;
-		$success_key  = self::LAST_SUCCESS_PREFIX . $cache_suffix;
+		$cache_key   = self::CACHE_PREFIX . $cache_suffix;
+		$success_key = self::LAST_SUCCESS_PREFIX . $cache_suffix;
 
 		if ( $force_refresh ) {
 			delete_transient( $cache_key );
@@ -52,20 +61,20 @@ final class MeliPayamakAccountOverviewService {
 			}
 		}
 
-		$result = $this->request_credit( $credentials['username'], $credentials['password'] );
-		if ( is_wp_error( $result ) ) {
+		$credit_result = $this->request_credit( $credentials['username'], $credentials['password'] );
+		if ( is_wp_error( $credit_result ) ) {
 			$snapshot = $this->failed_snapshot( 'unavailable', $success_key );
 			set_transient( $cache_key, $snapshot, self::FAILURE_CACHE_TTL );
 			return $snapshot;
 		}
 
-		if ( 'invalid_response' === $result['status'] ) {
+		if ( 'invalid_response' === $credit_result['status'] ) {
 			$snapshot = $this->failed_snapshot( 'error', $success_key );
 			set_transient( $cache_key, $snapshot, self::FAILURE_CACHE_TTL );
 			return $snapshot;
 		}
 
-		if ( 'rejected' === $result['status'] ) {
+		if ( 'rejected' === $credit_result['status'] ) {
 			$snapshot = $this->failed_snapshot( 'unavailable', $success_key );
 			set_transient( $cache_key, $snapshot, self::FAILURE_CACHE_TTL );
 			return $snapshot;
@@ -76,9 +85,34 @@ final class MeliPayamakAccountOverviewService {
 		$snapshot['connection']['checked_at'] = $now;
 		$snapshot['credits'] = array(
 			'status' => 'available',
-			'amount' => $result['amount'],
+			'amount' => $credit_result['amount'],
 			'unit'   => null,
 		);
+
+		$lines_result = $this->request_dedicated_lines( $credentials['username'], $credentials['password'] );
+		if ( is_wp_error( $lines_result ) || 'rejected' === $lines_result['status'] ) {
+			$snapshot['dedicated_lines']['status'] = 'unavailable';
+		} elseif ( 'invalid_response' === $lines_result['status'] ) {
+			$snapshot['dedicated_lines']['status'] = 'error';
+		} else {
+			$snapshot['dedicated_lines'] = array(
+				'status' => 'available',
+				'items'  => $lines_result['items'],
+			);
+		}
+
+		$today_result = $this->request_today_sent( $credentials['username'], $credentials['password'] );
+		if ( is_wp_error( $today_result ) || 'rejected' === $today_result['status'] ) {
+			$snapshot['today_sent']['status'] = 'unavailable';
+		} elseif ( 'invalid_response' === $today_result['status'] ) {
+			$snapshot['today_sent']['status'] = 'error';
+		} else {
+			$snapshot['today_sent'] = array(
+				'status' => 'available',
+				'count'  => $today_result['count'],
+			);
+		}
+
 		$snapshot['fetched_at'] = $now;
 		$snapshot['stale']      = false;
 
@@ -146,7 +180,7 @@ final class MeliPayamakAccountOverviewService {
 	 *
 	 * @param string $username Legacy WebService username.
 	 * @param string $password Legacy WebService API password.
-	 * @return array{status:string,amount?:string}| \WP_Error
+	 * @return array{status:string,amount?:string}|\WP_Error
 	 */
 	private function request_credit( string $username, string $password ) {
 		$body = http_build_query(
@@ -167,7 +201,7 @@ final class MeliPayamakAccountOverviewService {
 				'blocking'            => true,
 				'sslverify'           => true,
 				'reject_unsafe_urls'  => true,
-				'limit_response_size' => 16384,
+				'limit_response_size' => self::MAX_RESPONSE_SIZE,
 				'headers'             => array(
 					'Accept'       => 'application/json',
 					'Content-Type' => 'application/x-www-form-urlencoded; charset=utf-8',
@@ -185,10 +219,7 @@ final class MeliPayamakAccountOverviewService {
 		}
 
 		$content_type = wp_remote_retrieve_header( $response, 'content-type' );
-		if (
-			! is_string( $content_type ) ||
-			false === stripos( $content_type, 'application/json' )
-		) {
+		if ( ! is_string( $content_type ) || false === stripos( $content_type, 'application/json' ) ) {
 			return array( 'status' => 'invalid_response' );
 		}
 
@@ -227,19 +258,255 @@ final class MeliPayamakAccountOverviewService {
 		$value = $payload['Value'];
 		if (
 			! is_string( $value ) ||
-			1 !== preg_match( '/^[0-9]+(?:\.[0-9]+)?$/D', trim( (string) $value ) )
+			1 !== preg_match( '/^[0-9]+(?:\.[0-9]+)?$/D', trim( $value ) )
 		) {
 			return array( 'status' => 'invalid_response' );
 		}
 
 		return array(
 			'status' => 'success',
-			'amount' => trim( (string) $value ),
+			'amount' => trim( $value ),
 		);
 	}
 
 	/**
-	 * Creates a normalized snapshot with unsupported metrics explicitly unavailable.
+	 * Reads the provider's dedicated sender-line inventory through GetUserNumbers.
+	 *
+	 * The documented REST response exposes a MyBase status envelope and Data
+	 * records whose Number field is the displayable dedicated line. No
+	 * active/inactive meaning is inferred from this inventory.
+	 *
+	 * @param string $username Legacy WebService username.
+	 * @param string $password Legacy WebService API password.
+	 * @return array{status:string,items?:array<int,string>}|\WP_Error
+	 */
+	private function request_dedicated_lines( string $username, string $password ) {
+		$body = http_build_query(
+			array(
+				'username' => $username,
+				'password' => $password,
+			),
+			'',
+			'&',
+			PHP_QUERY_RFC3986
+		);
+
+		$response = wp_remote_post(
+			self::DEDICATED_LINES_ENDPOINT,
+			array(
+				'timeout'             => self::REQUEST_TIMEOUT,
+				'redirection'         => 0,
+				'blocking'            => true,
+				'sslverify'           => true,
+				'reject_unsafe_urls'  => true,
+				'limit_response_size' => self::MAX_RESPONSE_SIZE,
+				'headers'             => array(
+					'Accept'       => 'application/json',
+					'Content-Type' => 'application/x-www-form-urlencoded; charset=utf-8',
+				),
+				'body'                => $body,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return new \WP_Error( 'melipayamak_dedicated_lines_http_error' );
+		}
+
+		$content_type = wp_remote_retrieve_header( $response, 'content-type' );
+		if ( ! is_string( $content_type ) || false === stripos( $content_type, 'application/json' ) ) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		$payload = json_decode(
+			(string) wp_remote_retrieve_body( $response ),
+			true,
+			512,
+			JSON_BIGINT_AS_STRING
+		);
+		if ( ! is_array( $payload ) ) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		$meta = isset( $payload['MyBase'] ) && is_array( $payload['MyBase'] )
+			? $payload['MyBase']
+			: $payload;
+
+		if (
+			! isset( $meta['RetStatus'], $meta['StrRetStatus'] ) ||
+			! is_string( $meta['StrRetStatus'] )
+		) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		$ret_status = $meta['RetStatus'];
+		if (
+			! is_int( $ret_status ) &&
+			( ! is_string( $ret_status ) || 1 !== preg_match( '/^-?[0-9]+$/D', $ret_status ) )
+		) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		if ( 1 !== (int) $ret_status || 0 !== strcasecmp( trim( $meta['StrRetStatus'] ), 'ok' ) ) {
+			return array( 'status' => 'rejected' );
+		}
+
+		if (
+			isset( $meta['Value'] ) &&
+			( ! is_string( $meta['Value'] ) || 0 !== strcasecmp( trim( $meta['Value'] ), 'ok' ) )
+		) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		if ( ! isset( $payload['Data'] ) || ! is_array( $payload['Data'] ) ) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		$items = array();
+		foreach ( $payload['Data'] as $record ) {
+			if (
+				! is_array( $record ) ||
+				! isset( $record['Number'] ) ||
+				! is_string( $record['Number'] )
+			) {
+				return array( 'status' => 'invalid_response' );
+			}
+
+			$number = trim( $record['Number'] );
+			if (
+				'' === $number ||
+				strlen( $number ) > 64 ||
+				1 === preg_match( '/[\x00-\x1F\x7F]/', $number )
+			) {
+				return array( 'status' => 'invalid_response' );
+			}
+
+			$items[] = $number;
+		}
+
+		return array(
+			'status' => 'success',
+			'items'  => array_values( array_unique( $items ) ),
+		);
+	}
+
+	/**
+	 * Reads today's sent count from the secure Actions SOAP endpoint.
+	 *
+	 * The provider returns GetTodaySentResult as an integer counter. The
+	 * counter is displayed as returned; no local date or timezone is inferred.
+	 *
+	 * @param string $username Legacy WebService username.
+	 * @param string $password Legacy WebService API password.
+	 * @return array{status:string,count?:int}|\WP_Error
+	 */
+	private function request_today_sent( string $username, string $password ) {
+		$escape = static function ( string $value ): string {
+			return htmlspecialchars( $value, ENT_XML1 | ENT_QUOTES, 'UTF-8' );
+		};
+
+		$body = '<?xml version="1.0" encoding="utf-8"?>'
+			. '<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+			. 'xmlns:xsd="http://www.w3.org/2001/XMLSchema" '
+			. 'xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">'
+			. '<soap:Body><GetTodaySent xmlns="' . self::SOAP_NAMESPACE . '">'
+			. '<username>' . $escape( $username ) . '</username>'
+			. '<password>' . $escape( $password ) . '</password>'
+			. '</GetTodaySent></soap:Body></soap:Envelope>';
+
+		$response = wp_remote_post(
+			self::TODAY_SENT_ENDPOINT,
+			array(
+				'timeout'             => self::REQUEST_TIMEOUT,
+				'redirection'         => 0,
+				'blocking'            => true,
+				'sslverify'           => true,
+				'reject_unsafe_urls'  => true,
+				'limit_response_size' => self::MAX_RESPONSE_SIZE,
+				'headers'             => array(
+					'Accept'       => 'text/xml',
+					'Content-Type' => 'text/xml; charset=utf-8',
+					'SOAPAction'   => '"' . self::SOAP_NAMESPACE . 'GetTodaySent"',
+				),
+				'body'                => $body,
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return new \WP_Error( 'melipayamak_today_sent_http_error' );
+		}
+
+		$content_type = wp_remote_retrieve_header( $response, 'content-type' );
+		if (
+			! is_string( $content_type ) ||
+			( false === stripos( $content_type, 'text/xml' ) && false === stripos( $content_type, 'application/soap+xml' ) )
+		) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		$raw_response = (string) wp_remote_retrieve_body( $response );
+		if ( '' === $raw_response || strlen( $raw_response ) > self::MAX_RESPONSE_SIZE ) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		$result = $this->extract_today_sent_result( $raw_response );
+		if ( null === $result || 1 !== preg_match( '/^-?[0-9]+$/D', $result ) ) {
+			return array( 'status' => 'invalid_response' );
+		}
+
+		$count = filter_var( $result, FILTER_VALIDATE_INT );
+		if ( false === $count ) {
+			return array( 'status' => 'invalid_response' );
+		}
+		if ( $count < 0 ) {
+			return array( 'status' => 'rejected' );
+		}
+
+		return array(
+			'status' => 'success',
+			'count'  => $count,
+		);
+	}
+
+	/**
+	 * Extracts the scalar GetTodaySentResult without resolving XML entities.
+	 *
+	 * @param string $response SOAP response body.
+	 * @return string|null Scalar result, or null for malformed/fault responses.
+	 */
+	private function extract_today_sent_result( string $response ): ?string {
+		if (
+			false !== stripos( $response, '<!DOCTYPE' ) ||
+			false !== stripos( $response, '<!ENTITY' ) ||
+			1 === preg_match( '/<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?Fault\b/i', $response )
+		) {
+			return null;
+		}
+
+		$tag = '(?:[A-Za-z_][A-Za-z0-9_.-]*:)?GetTodaySentResult';
+		if ( 1 !== preg_match( '/<' . $tag . '\b[^>]*>(.*?)<\/' . $tag . '\s*>/is', $response, $matches ) ) {
+			return null;
+		}
+
+		$value = trim( $matches[1] );
+		if ( 1 === preg_match( '/^<!\[CDATA\[(.*?)\]\]>$/s', $value, $cdata ) ) {
+			$value = $cdata[1];
+		} elseif ( false !== strpos( $value, '<' ) || false !== strpos( $value, '>' ) ) {
+			return null;
+		} else {
+			$value = html_entity_decode( $value, ENT_QUOTES | ENT_XML1, 'UTF-8' );
+		}
+
+		return trim( $value );
+	}
+
+	/**
+	 * Creates a normalized snapshot with no unsupported dashboard concepts.
 	 *
 	 * @param string $connection_status Connection state.
 	 * @return array<string, mixed>
@@ -254,30 +521,17 @@ final class MeliPayamakAccountOverviewService {
 			),
 			'dedicated_lines' => array_merge(
 				$unavailable,
-				array(
-					'items' => array(),
-					'count' => null,
-				)
+				array( 'items' => array() )
 			),
 			'today_sent' => array_merge(
 				$unavailable,
-				array(
-					'count'    => null,
-					'date'     => null,
-					'timezone' => null,
-				)
+				array( 'count' => null )
 			),
 			'credits' => array_merge(
 				$unavailable,
 				array(
 					'amount' => null,
 					'unit'   => null,
-				)
-			),
-			'purchased_entitlements' => array_merge(
-				$unavailable,
-				array(
-					'items' => array(),
 				)
 			),
 			'fetched_at' => gmdate( 'c' ),
