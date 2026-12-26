@@ -121,14 +121,8 @@ describe( 'dashboard account overview contract', () => {
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
 	} );
 
-	it( 'rejects obsolete purchased-entitlements and timezone fields', () => {
+	it( 'rejects obsolete daily date and timezone fields', () => {
 		const overview = createOverview();
-		expect(
-			isDashboardAccountOverviewSnapshot( {
-				...overview,
-				purchased_entitlements: { status: 'unavailable', items: [] },
-			} )
-		).toBe( false );
 		expect(
 			isDashboardAccountOverviewSnapshot( {
 				...overview,
