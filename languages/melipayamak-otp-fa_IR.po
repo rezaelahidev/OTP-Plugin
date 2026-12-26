@@ -2930,3 +2930,8 @@ msgstr "داده‌های ارائه‌دهنده قابل تأیید نیست."
 #: src/admin/components/SectionPanels.tsx
 msgid "The count below is reported by the provider."
 msgstr "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Reporting date: %1$s (%2$s)"
+msgstr "تاریخ گزارش: %1$s (%2$s)"
