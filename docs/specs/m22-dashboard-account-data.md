@@ -50,6 +50,8 @@ Primary public references reviewed:
 - [MeliPayamak GetTodaySent documentation](https://docs.melipayamak.com/webservice-soap/actions-reports/actions-get-today-sent)
 - [Official Go SDK SOAP endpoint definitions](https://github.com/Melipayamak/melipayamak-Go-golang/blob/master/soap/soap_base.go)
 - [Official Go SDK GetTodaySent method](https://github.com/Melipayamak/melipayamak-Go-golang/blob/master/soap/soap_client.go)
+- [MeliPayamak GetCredit2 documentation](https://docs.melipayamak.com/webservice-rest/rest-account/rest-get-credit-rial)
+- [Official Go SDK GetCredit2 method](https://github.com/Melipayamak/melipayamak-Go-golang/blob/master/rest/rest_client.go)
 - [Official SDK Webservices index](https://github.com/Melipayamak/Webservices)
 
 The SDK README explicitly distinguishes the REST SMS service from SOAP services and says advanced methods may require SOAP. Its code is useful to locate operations, but its transport implementation contains legacy HTTP URLs and disables TLS verification in the REST client. OTP-Plugin must not copy those unsafe transport settings.
