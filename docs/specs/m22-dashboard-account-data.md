@@ -3,7 +3,7 @@
 ## Document control
 
 - Specification: M22 dashboard account data contract
-- Status: partially implemented; the read-only GetCredit account check is live in the backend, while other metrics remain gated by their provider contracts
+- Status: implemented for the verified GetCredit account check and Dashboard presentation; dedicated-line and daily-sent metrics remain blocked by missing provider contracts, and final site-side acceptance is pending
 - Milestone: M22 (GitHub milestone #12)
 - Issue: [#143 — Research and Define Dashboard Account Data Contracts](https://github.com/rezaelahidev/OTP-Plugin/issues/143)
 - Baseline: main after PR #141 (UI Kit design-system alignment)
@@ -202,7 +202,7 @@ Rules:
 | ID | Decision/question | Current status |
 |---|---|---|
 | D-01 | Legacy WebService credentials remain the only credential profile for this integration. | Confirmed by existing plugin contract. |
-| D-02 | GetCredit may be used as the connection probe and credit source. | Candidate; verify current endpoint response and unit before coding. |
+| D-02 | GetCredit may be used as the connection probe and credit source. | Implemented server-side; validated response establishes connection and supplies the exact credit value. No currency/unit is inferred. |
 | D-03 | GetUserNumbers represents dedicated sender-number inventory. | SDK describes it this way; exact response fields and active status remain unverified. |
 | D-04 | GetTodaySent is a candidate daily count. | Blocked: SDK exposes SOAP over HTTP; secure HTTPS endpoint and timezone semantics unverified. |
 | D-05 | Purchased credentials/entitlements are available from the account WebService. | Not established; blocked pending explicit provider evidence. |
@@ -225,6 +225,7 @@ The account snapshot is cached for five minutes per credential pair using a keye
 - 2026-12-22: Initial M22 research specification. Recorded official SDK method evidence, transport/security gaps, operation status, normalized DTO proposal, timezone/cache rules, and implementation gates.
 - 2026-12-22: Documented issue #144's fail-closed backend scaffold, protected REST routes, five-minute cache, and the continued provider-contract gate.
 - 2026-12-26: Recorded the merged read-only GetCredit integration, the confirmed-but-unparsed GetUserNumbers REST operation, final UI/CSS/localization audit, and remaining provider/runtime verification gates.
+- 2026-12-26: Reconciled issue status after the implementation PRs: #145 and #148 completed; #146 remains blocked by provider contract gaps; #149 remains open for site-side acceptance.
 
 
 ## 13. Connection status card (issue #145)
@@ -235,7 +236,7 @@ The UI renders only the documented `unconfigured`, `connected`, `disconnected`, 
 
 The card announces loading and status changes with accessible live regions, exposes a retry action for REST load failures and a clear route to General settings for credential management, and uses logical CSS properties plus UI Kit tokens for RTL/LTR support. The provider operation remains unverified, so the current backend returns `unconfigured` or `unavailable`; the UI does not claim that a real provider connection was tested. No SMS or voice verification is sent.
 
-The English POT and Persian PO source catalogs are updated with the card strings. Compiled JavaScript translation JSON and MO files must be regenerated from the built assets through the repository's localization workflow after `npm run build`; they are not hand-edited in this source-only change.
+The English POT, Persian PO, and generated Persian JavaScript catalog were updated in the merged implementation. Compiled `.mo` files were not regenerated. The card now reflects the verified GetCredit probe; it does not claim that saved credentials alone establish connectivity.
 
 
 
@@ -258,7 +259,7 @@ The account-credit DTO is populated by the read-only GetCredit request only afte
 
 Purchased credentials are accepted only as a provider-defined list of non-empty labels when the metric status is `available`. An empty list is shown as empty only when the provider explicitly reports the metric as available. The current backend returns `status: unavailable` and an empty array; the UI does not present that array as a verified empty account. Transaction history, expiry dates, account details, dedicated numbers, and SMS credits are not substituted for purchased entitlements.
 
-The cards use the existing account overview loading, request-error, provider-error, unavailable, and stale-cache states and follow the existing UI Kit dashboard card styles. GetCredit is now called server-side; purchased entitlements remain unavailable because no verified provider contract establishes this concept. Issue #147 remains open until the purchased-entitlements concept is confirmed.
+The cards use the existing account overview loading, request-error, provider-error, unavailable, and stale-cache states and follow the existing UI Kit dashboard card styles. GetCredit is called server-side; purchased entitlements remain unavailable because no verified provider contract establishes this concept. Issue #147 was closed as implemented with the unsupported purchased-entitlements metric deliberately deferred, not as confirmation that the provider supports it.
 
 
 ## 16. Today Received SMS removal (issue #148)
@@ -307,7 +308,7 @@ The final source audit after PR #156 confirms the following:
 - Localization audit: 255 unique literal translation calls across `SectionPanels.tsx` and `tabs.ts` were checked against POT, Persian PO, and the generated Persian admin Jed catalog; no missing keys or empty Persian translations were found. Compiled `.mo` was not regenerated.
 - Focused PHP/JS tests exist for DTO validation, provider response handling, caching, refresh rate limiting, authorization, and removed dashboard content. No test command, build, CI workflow, or real provider request was executed for this audit. All automated provider fixtures use synthetic credentials and intercept WordPress HTTP.
 
-Issue #149 remains open until the dependent provider-contract issues are resolved and a real WordPress admin runtime review confirms RTL/LTR, responsive layout, keyboard/focus behavior, and the account's live provider response. The live GetCredit integration is ready for verification on a site with configured Legacy WebService credentials; no real account credentials were available to this implementation workflow.
+Issue #149 remains open for final site-side acceptance: a real WordPress admin runtime review must confirm the live GetCredit result, RTL/LTR, responsive layout, and keyboard/focus behavior. Issue #146 remains separately open because the provider contracts for dedicated-line semantics and today's sent count are not verified. These unsupported metrics may remain unavailable; they must not be fabricated to satisfy the final gate.
 
 
 ## 19. Site-side provider verification runbook
@@ -340,3 +341,27 @@ A method name in an SDK is not sufficient evidence to enable a metric. Keep unsu
 Record the plugin version/commit, WordPress and PHP versions, selected credential profile (never its values), Dashboard connection state, whether the credit value was returned, and the time of the successful refresh. Record any provider error only as a redacted category; do not retain credentials, request bodies, raw payloads, phone numbers, or account identifiers. Verify the Dashboard in Persian RTL and English LTR, at desktop and narrow viewport widths, and with keyboard-only navigation. The repository-level source audit does not replace this runtime acceptance.
 
 No production credentials or live account request are required for automated tests. Keep all automated tests intercepted and synthetic.
+
+
+## 20. Current milestone disposition (2026-12-26)
+
+The implementation and issue tracker are reconciled as follows:
+
+| Issue | Status | Disposition |
+|---|---|---|
+| #143 — Account data contracts | Closed | Research and contract boundaries documented. |
+| #144 — Secure account overview service | Closed | Protected service, REST routes, caching, refresh controls, and verified GetCredit integration implemented. |
+| #145 — Connection status card | Closed | Card is backed by the server-side GetCredit result; it does not infer connectivity from credential presence. |
+| #146 — Active lines and today's sent SMS | Open / blocked | Keep both metrics unavailable until provider-maintained response schemas, line-state semantics, secure endpoint, and daily timezone are confirmed. |
+| #147 — Credits and purchased credentials | Closed | Provider-backed credits implemented; unsupported purchased-entitlements data remains explicitly unavailable and deferred. |
+| #148 — Remove Today Received SMS | Closed | Dashboard card and dashboard-only label removed; independent receiving features remain unchanged. |
+| #149 — Final integration and acceptance | Open | Source-level integration, CSS, and localization audits are recorded. Site-side runtime acceptance remains outstanding. |
+
+### Remaining work
+
+1. **Site-side GetCredit acceptance:** On the target WordPress site, follow section 19.1 and record only the plugin/WordPress/PHP versions, selected credential profile, displayed state/value, and successful refresh time. Never share credentials or raw provider payloads.
+2. **Provider contract follow-up for #146:** Obtain the evidence listed in section 19.2. If the provider cannot supply it, leave the affected metrics unavailable and close/defer #146 with that explicit reason rather than implementing an undocumented parser or insecure SOAP request.
+3. **Browser acceptance for #149:** Verify Persian RTL and English LTR, desktop and narrow viewports, keyboard-only navigation, focus visibility, live status announcements, refresh cooldown, and stale/error states on a real WordPress admin instance.
+4. **Quality checks:** Run only the repository-approved checks when authorized and record exact commands/results. This document does not claim that build, tests, or CI have passed. Compiled .mo catalogs remain outside the completed source/catalog audit.
+
+The remaining site-side checks cannot be truthfully completed from repository access alone because this workflow has neither the target site's saved provider credentials nor its WordPress browser session.
