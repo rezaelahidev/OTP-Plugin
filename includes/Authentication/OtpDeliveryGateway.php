@@ -26,5 +26,7 @@ interface OtpDeliveryGateway {
 	 *
 	 * @return OtpDeliveryResult|WP_Error
 	 */
-	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult|WP_Error;
+	public function is_available( string $channel ): bool;
+
+	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null, ?string $channel = null ): OtpDeliveryResult|WP_Error;
 }

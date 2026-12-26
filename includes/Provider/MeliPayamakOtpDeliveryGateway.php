@@ -22,6 +22,10 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 	private MeliPayamakVoiceOtpTransport $voice_transport;
 
+	private ?MeliPayamakProviderConfiguration $sms_configuration;
+
+	private ?MeliPayamakProviderConfiguration $voice_configuration;
+
 	/**
 	 * Creates the provider delivery gateway.
 	 *
@@ -36,7 +40,9 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		private MeliPayamakOtpTransport $transport,
 		private MeliPayamakRecipientFormatter $recipient_formatter,
 		?MeliPayamakPatternVariableResolver $variable_resolver = null,
-		?MeliPayamakVoiceOtpTransport $voice_transport = null
+		?MeliPayamakVoiceOtpTransport $voice_transport = null,
+		?MeliPayamakProviderConfiguration $sms_configuration = null,
+		?MeliPayamakProviderConfiguration $voice_configuration = null
 	) {
 		$this->variable_resolver = $variable_resolver instanceof MeliPayamakPatternVariableResolver
 			? $variable_resolver
@@ -44,6 +50,8 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		$this->voice_transport = $voice_transport instanceof MeliPayamakVoiceOtpTransport
 			? $voice_transport
 			: new MeliPayamakSoapVoiceOtpTransport();
+		$this->sms_configuration = $sms_configuration ?? ( 'voice' !== $configuration->mode() ? $configuration : null );
+		$this->voice_configuration = $voice_configuration ?? ( 'voice' === $configuration->mode() ? $configuration : null );
 	}
 
 	/**
@@ -55,7 +63,16 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param int|null $user_id Verified recipient account, when known.
 	 * @return OtpDeliveryResult
 	 */
-	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null ): OtpDeliveryResult {
+	public function is_available( string $channel ): bool {
+		return 'sms' === $channel ? null !== $this->sms_configuration : ( 'voice' === $channel && null !== $this->voice_configuration );
+	}
+
+	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null, ?string $channel = null ): OtpDeliveryResult {
+		$channel = null === $channel ? ( 'voice' === $this->configuration->mode() ? 'voice' : 'sms' ) : $channel;
+		$configuration = 'voice' === $channel ? $this->voice_configuration : ( 'sms' === $channel ? $this->sms_configuration : null );
+		if ( null === $configuration ) {
+			return OtpDeliveryResult::rejected( 'melipayamak_delivery_channel_unavailable' );
+		}
 		$destination = $this->recipient_formatter->format( $phone_e164 );
 		if ( is_wp_error( $destination ) ) {
 			return OtpDeliveryResult::rejected( $destination->get_error_code() );
@@ -63,39 +80,39 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 		// Test deliveries use the same configured provider mode as real authentication.
 		// Voice OTP is a separate SOAP operation and does not use a sender line.
-		if ( 'voice' === $this->configuration->mode() ) {
+		if ( 'voice' === $configuration->mode() ) {
 			return $this->normalize_transport_result(
 				$this->voice_transport->send_voice_otp(
-					$this->configuration,
+					$configuration,
 					$destination,
 					$code
 				)
 			);
 		}
 
-		if ( 'direct_otp' === $this->configuration->mode() ) {
+		if ( 'direct_otp' === $configuration->mode() ) {
 			return $this->normalize_transport_result(
 				$this->transport->send_direct_otp(
-					$this->configuration,
+					$configuration,
 					$destination,
 					$code
 				)
 			);
 		}
 
-		if ( 'custom_sms' === $this->configuration->mode() ) {
-			$message = str_replace( '{{otp}}', $code, $this->configuration->custom_message() );
+		if ( 'custom_sms' === $configuration->mode() ) {
+			$message = str_replace( '{{otp}}', $code, $configuration->custom_message() );
 			return $this->normalize_transport_result(
-				$this->transport->send_custom_sms( $this->configuration, $destination, $message )
+				$this->transport->send_custom_sms( $configuration, $destination, $message )
 			);
 		}
 
-		if ( 'smart' === $this->configuration->mode() ) {
-			$senders = $this->configuration->smart_senders();
+		if ( 'smart' === $configuration->mode() ) {
+			$senders = $configuration->smart_senders();
 
 			return $this->normalize_transport_result(
 				$this->transport->send_smart_sms(
-					$this->configuration,
+					$configuration,
 					$destination,
 					$code,
 					$senders[0],
@@ -105,12 +122,12 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 			);
 		}
 
-		if ( 'pattern' !== $this->configuration->mode() ) {
+		if ( 'pattern' !== $configuration->mode() ) {
 			return OtpDeliveryResult::rejected( 'melipayamak_delivery_mode_invalid' );
 		}
 
 		$variables = array();
-		foreach ( $this->configuration->variables() as $argument ) {
+		foreach ( $configuration->variables() as $argument ) {
 			$parts = array();
 			foreach ( $argument['parts'] as $part ) {
 				$parts[] = 'otp' === $part['type']
@@ -119,7 +136,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 						$part['type'],
 						$part['value'],
 						$user_id,
-						$this->configuration->custom_fields()
+						$configuration->custom_fields()
 					);
 			}
 			$variables[] = $this->variable_resolver->sanitize_argument( implode( ' ', $parts ) );
@@ -127,7 +144,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 		return $this->normalize_transport_result(
 			$this->transport->send_pattern(
-				$this->configuration,
+				$configuration,
 				$destination,
 				$variables
 			)

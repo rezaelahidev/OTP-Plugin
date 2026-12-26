@@ -47,7 +47,7 @@ final class MeliPayamakProviderConfiguration {
 	 * @param array $settings Persisted plugin settings.
 	 * @return self|null Valid configuration, or null when delivery is disabled.
 	 */
-	public static function from_settings( array $settings ): ?self {
+	public static function from_settings( array $settings, ?string $channel = null ): ?self {
 		$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] )
 			? $settings['otp']
 			: array();
@@ -77,15 +77,24 @@ final class MeliPayamakProviderConfiguration {
 			? $otp['sender_mode']
 			: 'unconfigured';
 		$delivery = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
-		if ( isset( $delivery['channels'], $delivery['default_channel'] ) && is_array( $delivery['channels'] ) ) {
-			$channel = $delivery['default_channel'];
-			if ( 'voice' === $channel && ! empty( $delivery['channels']['voice']['enabled'] ) ) {
-				$sender_mode = 'voice';
-			} elseif ( 'sms' === $channel && ! empty( $delivery['channels']['sms']['enabled'] ) && in_array( $sender_mode, array( 'default', 'specific', 'service', 'smart' ), true ) ) {
-				// Keep the configured SMS transport mode for the selected SMS channel.
-			} else {
+		if ( isset( $delivery['channels'] ) && is_array( $delivery['channels'] ) ) {
+			$legacy_implicit_channel = null === $channel && empty( $delivery['default_channel'] );
+			$channel = null === $channel && isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
+				? $delivery['default_channel']
+				: $channel;
+			if ( $legacy_implicit_channel ) {
+				$channel = 'voice' === $sender_mode ? 'voice' : 'sms';
+			}
+			if ( ! in_array( $channel, array( 'sms', 'voice' ), true ) || ( ! $legacy_implicit_channel && empty( $delivery['channels'][ $channel ]['enabled'] ) ) ) {
 				return null;
 			}
+			if ( 'voice' === $channel ) {
+				$sender_mode = 'voice';
+			} elseif ( ! in_array( $sender_mode, array( 'default', 'specific', 'service', 'smart' ), true ) ) {
+				return null;
+			}
+		} elseif ( null !== $channel && ! in_array( $channel, array( 'sms', 'voice' ), true ) ) {
+			return null;
 		}
 		$mode_map = array(
 			'default'  => 'direct_otp',

@@ -100,7 +100,9 @@ final class AuthenticationController {
 		return $this->authentication->request_otp(
 			isset( $params['phone'] ) ? $params['phone'] : '',
 			$this->remote_address(),
-			$purpose
+			$purpose,
+			array_key_exists( 'channel', $params ) ? $params['channel'] : null,
+			isset( $params['resend_challenge_id'] ) ? $params['resend_challenge_id'] : null
 		);
 	}
 

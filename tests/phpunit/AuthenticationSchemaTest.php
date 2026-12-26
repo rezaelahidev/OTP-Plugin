@@ -26,6 +26,7 @@ final class AuthenticationSchemaTest extends TestCase {
 
 		$this->assertSame( $wpdb->prefix . AuthenticationSchema::TABLE_SUFFIX, $table );
 		$this->assertContains( 'provider_receipt_id', $columns );
+		$this->assertContains( 'delivery_channel', $columns );
 		$this->assertSame( AuthenticationSchema::VERSION, get_option( AuthenticationSchema::OPTION_NAME ) );
 	}
 }

@@ -92,10 +92,19 @@ final class OtpChallengeRepository {
 	 * @return bool
 	 */
 	public function create( array $challenge ): bool {
+		if ( ! isset( $challenge['delivery_channel'] ) || ! in_array( $challenge['delivery_channel'], array( 'sms', 'voice' ), true ) ) {
+			return false;
+		}
+
+		$formats = array();
+		foreach ( $challenge as $key => $value ) {
+			$formats[] = 'attempts' === $key ? '%d' : '%s';
+		}
+
 		$result = $this->database->insert(
 			$this->get_table_name(),
 			$challenge,
-			array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s' )
+			$formats
 		);
 
 		if ( false === $result ) {
