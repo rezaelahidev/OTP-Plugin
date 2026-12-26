@@ -245,7 +245,7 @@ The Dashboard reads the `dedicated_lines` and `today_sent` fields from the same 
 
 The current service intentionally returns both metrics as `unavailable` with `count: null`. The `GetUserNumbers` HTTPS REST operation is confirmed in official SDKs, but the official C# wrapper exposes only the raw response body and does not define the returned list schema or active/inactive semantics. The secure endpoint/response contract for today's sent count and the provider's daily reporting date/timezone have not been verified. When the daily metric becomes available, its normalized response must include both a reporting date and timezone; the UI validates and displays that context alongside the count. The UI therefore explains why each metric is unavailable instead of inferring line ownership or displaying an unverified count. No additional provider request is made, no received-SMS API is used, and no OTP delivery behavior changes.
 
-The three account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The Today Received SMS card is removed; the remaining account overview cards continue to share one request.
+All account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The Today Received SMS card is removed; the remaining account overview cards continue to share one request.
 
 Issue #146 remains open until provider contracts are confirmed and the metric values can be verified end to end.
 
