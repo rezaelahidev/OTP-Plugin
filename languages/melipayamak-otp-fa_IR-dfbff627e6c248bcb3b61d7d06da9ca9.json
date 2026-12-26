@@ -1479,6 +1479,12 @@
       ],
       "Try again": [
         "تلاش مجدد"
+      ],
+      "The provider’s active-line status contract has not been verified yet.": [
+        "قرارداد API ارائه‌دهنده برای وضعیت خطوط اختصاصی فعال هنوز تأیید نشده است."
+      ],
+      "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.": [
+        "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
       ]
     }
   }
