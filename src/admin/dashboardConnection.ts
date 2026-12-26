@@ -96,7 +96,7 @@ function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
 		[ 'available', 'unavailable', 'error' ].includes( metric.status as string ) &&
 		( metric.amount === null ||
 			( typeof metric.amount === 'string' &&
-				/^\\d+(?:\\.\\d+)?$/.test( metric.amount ) ) ) &&
+				/^\d+(?:\.\d+)?$/.test( metric.amount ) ) ) &&
 		( metric.unit === null ||
 			( typeof metric.unit === 'string' && metric.unit.trim().length > 0 ) ) &&
 		( metric.status !== 'available' ||
