@@ -494,7 +494,7 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.credits.status,
-						__( __( 'Your account balance is not available right now.', 'melipayamak-otp' ), 'melipayamak-otp' ),
+						__( 'Your account balance is not available right now.', 'melipayamak-otp' ),
 						__( 'This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman.', 'melipayamak-otp' )
 					) }
 				</p>
