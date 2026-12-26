@@ -91,14 +91,8 @@
       "Connection status": [
         "وضعیت اتصال"
       ],
-      "Active lines": [
-        "خطوط فعال"
-      ],
       "Today SMS sent (counter)": [
         "پیامک‌های ارسال‌شده امروز (شمارنده)"
-      ],
-      "Purchased MeliPayamak panel credits and entitlements": [
-        "اعتبار و دسترسی‌های خریداری‌شده پنل ملی پیامک"
       ],
       "General": [
         "عمومی"
@@ -354,9 +348,6 @@
       ],
       "SMS sent today": [
         "پیامک‌های ارسالی امروز"
-      ],
-      "Credits and entitlements": [
-        "اعتبار و دسترسی‌های خریداری‌شده"
       ],
       "MeliPayamak Authentication": [
         "احراز هویت ملی پیامک"
@@ -1474,9 +1465,6 @@
       "Try again": [
         "تلاش مجدد"
       ],
-      "The provider’s active-line status contract has not been verified yet.": [
-        "قرارداد API ارائه‌دهنده برای وضعیت خطوط اختصاصی فعال هنوز تأیید نشده است."
-      ],
       "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.": [
         "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
       ],
@@ -1489,9 +1477,6 @@
       "Reporting date: %1$s (%2$s)": [
         "تاریخ گزارش: %1$s (%2$s)"
       ],
-      "The provider credit response and its unit have not been verified yet.": [
-        "پاسخ اعتبار ارائه‌دهنده و واحد آن هنوز تأیید نشده است."
-      ],
       "Purchased credentials": [
         "اعتبارها و دسترسی‌های خریداری‌شده"
       ],
@@ -1501,14 +1486,35 @@
       "The provider reported no purchased credentials.": [
         "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ای گزارش نکرده است."
       ],
-      "SMS credits": [
-        "اعتبار پیامک"
-      ],
-      "The amount and unit below are reported by the provider.": [
-        "مقدار و واحد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
-      ],
       "The following items are reported by the provider.": [
         "موارد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شوند."
+      ],
+      "Account credit": [
+        "اعتبار حساب"
+      ],
+      "The provider account-credit response is currently unavailable.": [
+        "پاسخ اعتبار حساب ارائه‌دهنده در حال حاضر در دسترس نیست."
+      ],
+      "The provider-reported balance is shown without assigning a currency or unit.": [
+        "موجودی گزارش‌شده از سوی ارائه‌دهنده بدون تعیین واحد یا ارز نمایش داده می‌شود."
+      ],
+      "Refreshing account…": [
+        "در حال به‌روزرسانی اطلاعات حساب…"
+      ],
+      "Refresh account data": [
+        "به‌روزرسانی اطلاعات حساب"
+      ],
+      "Please wait before refreshing account information again.": [
+        "لطفاً پیش از به‌روزرسانی دوباره اطلاعات حساب کمی صبر کنید."
+      ],
+      "Dedicated lines": [
+        "خطوط اختصاصی"
+      ],
+      "Purchased credentials (provider support pending)": [
+        "اعتبارهای خریداری‌شده (در انتظار پشتیبانی ارائه‌دهنده)"
+      ],
+      "The provider’s dedicated-line response contract has not been verified yet.": [
+        "قرارداد پاسخ ارائه‌دهنده برای فهرست خطوط اختصاصی هنوز تأیید نشده است."
       ]
     }
   }

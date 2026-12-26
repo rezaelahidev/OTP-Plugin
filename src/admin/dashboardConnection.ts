@@ -101,9 +101,7 @@ function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
 			( typeof metric.unit === 'string' && metric.unit.trim().length > 0 ) ) &&
 		( metric.status !== 'available' ||
 			( typeof metric.amount === 'string' &&
-				metric.amount.length > 0 &&
-				typeof metric.unit === 'string' &&
-				metric.unit.trim().length > 0 ) )
+				metric.amount.length > 0 ) )
 	);
 }
 

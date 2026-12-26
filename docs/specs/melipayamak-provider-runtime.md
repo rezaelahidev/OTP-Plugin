@@ -231,8 +231,15 @@ Provider configuration reuses the existing non-autoloaded `melipayamak_otp_setti
 
 ## M22 dashboard account overview
 
-The administrator dashboard account overview is isolated from OTP delivery. Its service reads the private `melipayamak_otp_settings` option only to determine whether the Legacy WebService credential profile is configured. It does not reuse Console REST/Auth Token credentials and does not invoke any provider operation until the account-information contract is confirmed by MeliPayamak.
+The administrator dashboard account overview is isolated from OTP delivery. It uses only the private `melipayamak_otp_settings` Legacy WebService username/password pair and never reuses Console REST/Auth Token credentials. The backend now calls the read-only REST `GetCredit` operation at `https://rest.payamak-panel.com/api/SendSMS/GetCredit` using form-encoded `username` and `password` fields. It requires HTTP 200 with an application/json response, `RetStatus = 1`, `StrRetStatus = Ok` (case-insensitive), and a non-negative decimal-string `Value` before reporting `connected` and exposing the account-credit amount. The value is shown without a currency/unit suffix because the response contract does not define one.
 
-The read endpoint is `GET /wp-json/melipayamak-otp/v1/dashboard/account`; the explicit cache refresh endpoint is `POST /wp-json/melipayamak-otp/v1/dashboard/account/refresh`. Both require `manage_options` and a valid `X-WP-Nonce` REST nonce. The service caches the normalized snapshot for five minutes; refresh invalidates only this transient. Unverified metrics remain unavailable (with null values), and configured credentials never imply a verified connection. No account overview request sends an SMS, initiates OTP delivery, or logs credentials/provider payloads.
+The read endpoint is `GET /wp-json/melipayamak-otp/v1/dashboard/account`; the explicit cache refresh endpoint is `POST /wp-json/melipayamak-otp/v1/dashboard/account/refresh`. Both require `manage_options` and a valid `X-WP-Nonce` REST nonce. Successful normalized snapshots are cached for five minutes per credential pair; failed checks are briefly cached and can fall back to the last successful snapshot with `stale: true`. The explicit refresh is rate-limited per administrator. Credentials and raw provider payloads never enter the browser or logs. No account overview request sends an SMS, initiates OTP delivery, or changes provider settings. Dedicated lines, today's sent count, and purchased entitlements remain unavailable pending verified operation contracts.
 
 See [M22 Dashboard Account Data Contract](./m22-dashboard-account-data.md) for the provider-operation gates and DTO.
+
+
+### M22 GetCredit account probe
+
+The account overview service calls only the fixed HTTPS REST GetCredit endpoint. The request uses the Legacy WebService credential pair in an application/x-www-form-urlencoded body, matching the official PHP SDK. It sets TLS verification on, disables redirects, bounds the timeout and response size, and never logs request or response content. The normalized DTO exposes only a validated decimal account-credit string and connection state; the response does not establish a currency or unit, so neither is invented.
+
+Tests intercept pre_http_request and assert the endpoint, request fields, TLS/redirect/size options, success parsing, mismatched text-status rejection, malformed response, transport failure, cache behavior, and credential redaction. No live API call is part of automated tests.

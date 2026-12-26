@@ -114,10 +114,6 @@ msgid "Active authentication profile"
 msgstr ""
 
 #: build/index.js:1
-msgid "Active lines"
-msgstr ""
-
-#: build/index.js:1
 msgid "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable."
 msgstr ""
 
@@ -505,10 +501,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted."
-msgstr ""
-
-#: build/index.js:1
-msgid "Credits and entitlements"
 msgstr ""
 
 #: build/index.js:1
@@ -1200,10 +1192,6 @@ msgstr ""
 #: includes/Admin/Settings.php:1459
 #: includes/Admin/Settings.php:1465
 msgid "Provide text within the allowed length."
-msgstr ""
-
-#: build/index.js:1
-msgid "Purchased MeliPayamak panel credits and entitlements"
 msgstr ""
 
 #: build/index.js:1
@@ -2925,11 +2913,6 @@ msgstr ""
 
 
 #: src/admin/components/SectionPanels.tsx
-msgid "The provider’s active-line status contract has not been verified yet."
-msgstr ""
-
-
-#: src/admin/components/SectionPanels.tsx
 msgid "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet."
 msgstr ""
 
@@ -2949,10 +2932,6 @@ msgid "Reporting date: %1$s (%2$s)"
 msgstr ""
 
 
-#: src/admin/components/SectionPanels.tsx
-msgid "The provider credit response and its unit have not been verified yet."
-msgstr ""
-
 
 #: src/admin/components/SectionPanels.tsx
 msgid "Purchased credentials"
@@ -2969,16 +2948,46 @@ msgid "The provider reported no purchased credentials."
 msgstr ""
 
 
-#: src/admin/components/SectionPanels.tsx
-msgid "SMS credits"
-msgstr ""
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "The amount and unit below are reported by the provider."
-msgstr ""
 
 
 #: src/admin/components/SectionPanels.tsx
 msgid "The following items are reported by the provider."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Account credit"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider account-credit response is currently unavailable."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider-reported balance is shown without assigning a currency or unit."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Refreshing account…"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Refresh account data"
+msgstr ""
+
+#: includes/Admin/DashboardAccountOverviewController.php
+msgid "Please wait before refreshing account information again."
+msgstr ""
+
+
+#: src/admin/tabs.ts
+msgid "Dedicated lines"
+msgstr ""
+
+#: src/admin/tabs.ts
+msgid "Purchased credentials (provider support pending)"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider’s dedicated-line response contract has not been verified yet."
 msgstr ""

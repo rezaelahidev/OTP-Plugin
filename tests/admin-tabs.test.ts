@@ -81,6 +81,9 @@ describe( 'admin shell tab state', () => {
 
 		expect( dashboardSource ).not.toContain( 'SMS received today' );
 		expect( tabSource ).not.toContain( 'Today SMS received (counter)' );
+		expect( dashboardSource ).not.toContain( 'Credits and entitlements' );
+		expect( dashboardSource ).toContain( 'accountOverviewRefreshUrl' );
+		expect( dashboardSource ).toContain( "method: 'POST'" );
 	} );
 
 	it( 'keeps a valid requested tab', () => {

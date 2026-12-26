@@ -19,6 +19,7 @@ final class DashboardAccountOverviewControllerTest extends TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 		melipayamak_otp_test_reset_state();
+		delete_transient( 'melipayamak_otp_dashboard_refresh_' . get_current_user_id() );
 	}
 
 	private function create_controller(): DashboardAccountOverviewController {
@@ -47,6 +48,18 @@ final class DashboardAccountOverviewControllerTest extends TestCase {
 		$this->assertInstanceOf( WP_Error::class, $result );
 		$this->assertSame( 'melipayamak_otp_invalid_nonce', $result->get_error_code() );
 		$this->assertSame( 403, $result->get_error_data()['status'] );
+	}
+
+	public function test_explicit_refresh_is_rate_limited(): void {
+		$controller = $this->create_controller();
+
+		$first = $controller->refresh_overview();
+		$second = $controller->refresh_overview();
+
+		$this->assertInstanceOf( \WP_REST_Response::class, $first );
+		$this->assertInstanceOf( WP_Error::class, $second );
+		$this->assertSame( 'melipayamak_otp_dashboard_refresh_rate_limited', $second->get_error_code() );
+		$this->assertSame( 429, $second->get_error_data()['status'] );
 	}
 
 	public function test_users_without_manage_options_are_rejected(): void {

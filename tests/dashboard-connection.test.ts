@@ -69,12 +69,12 @@ describe( 'dashboard account overview contract', () => {
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
 	} );
 
-	it( 'requires a documented unit for available credits', () => {
+	it( 'accepts provider credit values without inventing a unit', () => {
 		const overview = createOverview();
 		overview.credits = { status: 'available', amount: '1250.50', unit: 'SMS credits' };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
 		overview.credits.unit = null;
-		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
 	} );
 
 	it( 'accepts provider-defined purchased entitlement labels', () => {
