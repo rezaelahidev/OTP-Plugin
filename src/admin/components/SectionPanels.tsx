@@ -468,7 +468,6 @@ function DashboardAccountOverviewCards( {
 					</p>
 				) }
 			</SettingsCard>
-			</SettingsCard>
 		</>
 	);
 }
