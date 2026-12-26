@@ -73,3 +73,8 @@ The client must not probe whether a phone number exists. Passwords and OTPs must
 - Compare spacing, typography, transition timing, focus order, inline error placement, loading states, OTP expiry, and resend behavior.
 - Record each observation and map it to an implementation decision and automated regression test.
 - Do not claim exact visual parity until the live consumer login pages are actually accessible and reviewed.
+
+
+## Delivery-channel selector accessibility (M23.5)
+
+The visitor channel control is a native fieldset/legend containing labelled radio inputs. This keeps the browser's built-in keyboard interaction and screen-reader group announcement intact. The visual option label is the complete touch target; each target is at least 48px high. Focus remains visible, the selected option is distinguishable without motion, and the two options stack on narrow mobile screens. UI Kit design tokens are used when globally available, with the authentication form's own scoped tokens as fallbacks. Reduced-motion preferences disable selector transitions. The selector is disabled while an OTP challenge is active, and the existing polite live-status region continues to announce delivery outcomes.
