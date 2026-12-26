@@ -175,7 +175,8 @@ Automated tests use fake provider transports and intercepted WordPress HTTP requ
 
 ## Operational limitations
 
-- Dashboard credit, account-line, and delivery metrics are unavailable because this integration does not poll account or delivery-report APIs.
+- The Dashboard verifies the Legacy WebService connection and reads the provider-reported account-credit value through the read-only REST `GetCredit` operation. The value is displayed without assigning a currency or unit because the response does not define one. The result is cached for five minutes and administrators can request a rate-limited manual refresh.
+- Dedicated-line inventory, today's sent-SMS count, and purchased credentials/entitlements remain unavailable until their response contracts and semantics are verified. In particular, no active/inactive line status or daily reporting timezone is inferred from SDK method names.
 - Credential values are stored in the site's non-autoloaded WordPress option without encryption at rest. Credential writes require HTTPS except for the verified local-development allowance. Saved values are never sent back to the browser.
 - A configured sender mode and saved credentials do not prove that the provider account, sender line, approved pattern, or message is valid. The explicit administrator test action is the live verification step.
 - Provider acceptance is not handset delivery confirmation. SmartSMS response decoding reuses the established REST `RetStatus`/`Value` envelope because a Smart-specific response schema is not documented in the reviewed SDK. Blank Smart fallback acceptance remains to be confirmed with the provider.
