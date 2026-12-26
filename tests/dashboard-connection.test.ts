@@ -67,6 +67,17 @@ describe( 'dashboard account overview contract', () => {
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
 	} );
 
+	it( 'requires provider reporting date and timezone for an available daily count', () => {
+		const overview = createOverview();
+		overview.today_sent = {
+			status: 'available',
+			count: 12,
+			date: null,
+			timezone: null,
+		};
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
+	} );
+
 	it( 'rejects missing metrics and malformed counts', () => {
 		const overview = createOverview();
 		expect(
