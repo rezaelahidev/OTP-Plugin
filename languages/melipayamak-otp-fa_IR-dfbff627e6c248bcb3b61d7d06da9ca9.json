@@ -1518,6 +1518,15 @@
       ],
       "Please wait before refreshing account information again.": [
         "لطفاً پیش از به‌روزرسانی دوباره اطلاعات حساب کمی صبر کنید."
+      ],
+      "Dedicated lines": [
+        "خطوط اختصاصی"
+      ],
+      "Purchased credentials (provider support pending)": [
+        "اعتبارهای خریداری‌شده (در انتظار پشتیبانی ارائه‌دهنده)"
+      ],
+      "The provider’s dedicated-line response contract has not been verified yet.": [
+        "قرارداد پاسخ ارائه‌دهنده برای فهرست خطوط اختصاصی هنوز تأیید نشده است."
       ]
     }
   }
