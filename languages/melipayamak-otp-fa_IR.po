@@ -939,15 +939,15 @@ msgstr "برای فعال‌کردن دریافت کد با پیامک، ابت�
 
 #: includes/Admin/DashboardAccountOverviewController.php:76
 msgid "You are not allowed to view account information."
-msgstr ""
+msgstr "شما اجازه مشاهده اطلاعات حساب را ندارید."
 
 #: includes/Admin/DashboardAccountOverviewController.php:85
 msgid "The security token is invalid. Reload the page and try again."
-msgstr ""
+msgstr "توکن امنیتی معتبر نیست. صفحه را تازه‌سازی کنید و دوباره تلاش کنید."
 
 #: includes/Admin/Settings.php:507
 msgid "Schema version must be 4."
-msgstr ""
+msgstr "نسخه ساختار تنظیمات باید ۴ باشد."
 
 #: includes/Frontend/AuthenticationFormRenderer.php:636
 msgid "روش دریافت کد"
