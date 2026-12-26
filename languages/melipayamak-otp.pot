@@ -2930,3 +2930,13 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 msgid "Try again"
 msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider’s active-line status contract has not been verified yet."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet."
+msgstr ""
