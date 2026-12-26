@@ -137,7 +137,6 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( 'available', $overview['credits']['status'] );
 		$this->assertSame( '125000.5', $overview['credits']['amount'] );
 		$this->assertSame( 'rial', $overview['credits']['unit'] );
-		$this->assertSame( 'rial', $overview['credits']['unit'] );
 		$this->assertSame( array( '5000...', '+982100000000' ), $overview['dedicated_lines']['items'] );
 		$this->assertSame( 'available', $overview['dedicated_lines']['status'] );
 		$this->assertSame( 'available', $overview['today_sent']['status'] );
@@ -184,6 +183,21 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 	private function parse_form_body( string $body ): array {
 		parse_str( $body, $parsed );
 		return $parsed;
+	}
+
+	public function test_get_credit2_rejects_non_rial_or_malformed_credit_values(): void {
+		$this->configure_credentials();
+		$responses = $this->success_responses();
+		$responses[ self::CREDIT_ENDPOINT ]['body'] = '{"Value":"-1","RetStatus":35,"StrRetStatus":"InvalidData"}';
+		$filter = $this->mock_provider_responses( $responses );
+
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		$this->remove_provider_filter( $filter );
+		$this->assertSame( 'unavailable', $overview['connection']['status'] );
+		$this->assertSame( 'unavailable', $overview['credits']['status'] );
+		$this->assertNull( $overview['credits']['amount'] );
+		$this->assertNull( $overview['credits']['unit'] );
 	}
 
 	public function test_get_user_numbers_accepts_an_empty_dedicated_line_list(): void {
