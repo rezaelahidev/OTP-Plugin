@@ -65,15 +65,21 @@
 		}
 
 		get deliveryChannel() {
-			const selected = this.form.querySelector( '[name="delivery_channel"]:checked' ) || this.form.querySelector( '[name="delivery_channel"]' );
-			return selected && [ 'sms', 'voice' ].includes( selected.value ) ? selected.value : '';
+			const selected =
+				this.form.querySelector( '[name="delivery_channel"]:checked' ) ||
+				this.form.querySelector( '[name="delivery_channel"]' );
+			return selected && [ 'sms', 'voice' ].includes( selected.value )
+				? selected.value
+				: '';
 		}
 
 		set deliveryChannel( value ) {
 			if ( ! [ 'sms', 'voice' ].includes( value ) ) {
 				return;
 			}
-			const selected = this.form.querySelector( '[name="delivery_channel"][value="' + value + '"]' );
+			const selected = this.form.querySelector(
+				'[name="delivery_channel"][value="' + value + '"]'
+			);
 			if ( selected ) {
 				selected.checked = true;
 			}
@@ -118,7 +124,9 @@
 			);
 			this.changePhone = form.querySelector( '[data-auth-change-phone]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
-			this.deliverySelector = form.querySelector( '[data-delivery-selector]' );
+			this.deliverySelector = form.querySelector(
+				'[data-delivery-selector]'
+			);
 			this.resendTimer = null;
 			this.expiryTimer = null;
 			this.expiryMessage = form.querySelector( '[data-auth-expiry]' );
@@ -781,13 +789,18 @@
 				}
 			} );
 
-			this.form.querySelectorAll( '[name="delivery_channel"]' ).forEach( ( input ) => {
+			this.form
+				.querySelectorAll( '[name="delivery_channel"]' )
+				.forEach( ( input ) => {
 				input.addEventListener( 'change', () => {
 					if ( this.model.challengeId ) {
 						return;
 					}
 					this.autoSubmittedPhone = '';
-					if ( this.model.phoneDigits.length === 11 && this.view.phoneInput.checkValidity() ) {
+					if (
+						this.model.phoneDigits.length === 11 &&
+						this.view.phoneInput.checkValidity()
+					) {
 						this.autoSubmittedPhone = this.model.phoneDigits;
 						this.autoRequestOtp();
 					}
