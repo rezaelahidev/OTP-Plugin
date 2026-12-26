@@ -431,7 +431,7 @@ msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:177
 #: includes/Frontend/AuthenticationFormRenderer.php:479
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 #: assets/js/authentication-form.js:247
 msgid "ایجاد حساب کاربری"
 msgstr ""
@@ -447,7 +447,7 @@ msgid "ادامه"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:477
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 #: assets/js/authentication-form.js:162
 #: assets/js/authentication-form.js:241
 msgid "ارسال کد"
@@ -589,11 +589,11 @@ msgstr ""
 msgid "رقم %d از %d کد تأیید"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 msgid "کد تأیید برای شماره"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:573
+#: includes/Frontend/AuthenticationFormRenderer.php:577
 msgid "ارسال شده است."
 msgstr ""
 
@@ -2625,14 +2625,14 @@ msgctxt "block description"
 msgid "نمایش فرم مشترک ورود و ثبت‌نام با شماره تلفن ملی پیامک."
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:618
+#: includes/Frontend/AuthenticationFormRenderer.php:629
 msgid "روش دریافت کد"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:622
+#: includes/Frontend/AuthenticationFormRenderer.php:633
 msgid "دریافت کد با پیامک"
 msgstr ""
 
-#: includes/Frontend/AuthenticationFormRenderer.php:622
+#: includes/Frontend/AuthenticationFormRenderer.php:633
 msgid "دریافت کد با تماس صوتی"
 msgstr ""
