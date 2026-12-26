@@ -97,9 +97,6 @@
       "Today SMS sent (counter)": [
         "پیامک‌های ارسال‌شده امروز (شمارنده)"
       ],
-      "Today SMS received (counter)": [
-        "پیامک‌های دریافت‌شده امروز (شمارنده)"
-      ],
       "Purchased MeliPayamak panel credits and entitlements": [
         "اعتبار و دسترسی‌های خریداری‌شده پنل ملی پیامک"
       ],
@@ -357,9 +354,6 @@
       ],
       "SMS sent today": [
         "پیامک‌های ارسالی امروز"
-      ],
-      "SMS received today": [
-        "پیامک‌های دریافتی امروز"
       ],
       "Credits and entitlements": [
         "اعتبار و دسترسی‌های خریداری‌شده"

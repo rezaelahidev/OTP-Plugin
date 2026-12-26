@@ -20,7 +20,7 @@ M22 turns the existing Dashboard placeholders into a secure account overview. Th
 4. SMS account credits
 5. Purchased credentials / service entitlements, only if the provider exposes this concept
 
-The Today Received SMS card is explicitly out of scope and must be removed under issue #148. It must not be replaced with a received-message query or count.
+The Today Received SMS card and its dashboard checklist item are removed under issue #148. The Dashboard must not query or display received-message counts. This does not remove or alter independent receiving features or APIs.
 
 This specification is deliberately conservative: the public SDK demonstrates that methods exist, but it does not by itself establish the complete current provider contract, entitlement meanings, account permissions, or secure transport availability. Do not promote an SDK method into production solely because it appears in a wrapper.
 
@@ -184,7 +184,7 @@ Rules:
 - Each card needs loading, available, empty (where meaningful), unavailable, error, and stale states.
 - Connection state must be announced accessibly. Refresh controls must have clear labels and keyboard focus.
 - Keep the dashboard responsive with balanced card spans and no horizontal overflow.
-- Remove Today Received SMS from dashboard labels, cards, and obsolete dashboard-only state in issue #148. Preserve any unrelated receiving feature.
+- [x] Remove Today Received SMS from dashboard labels, cards, and obsolete dashboard-only state in issue #148. Preserve any unrelated receiving feature.
 
 ## 9. Implementation gates
 
@@ -243,7 +243,7 @@ The Dashboard reads the `dedicated_lines` and `today_sent` fields from the same 
 
 The current service intentionally returns both metrics as `unavailable` with `count: null`. The active/inactive semantics of dedicated sender lines, the secure endpoint/response contract for today's sent count, and the provider's daily reporting date/timezone have not been verified. When the daily metric becomes available, its normalized response must include both a reporting date and timezone; the UI validates and displays that context alongside the count. The UI therefore explains why each metric is unavailable instead of inferring line ownership or displaying an unverified count. No additional provider request is made, no received-SMS API is used, and no OTP delivery behavior changes.
 
-The three account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The existing Today Received SMS card is left untouched for its separately tracked removal in issue #148.
+The three account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The Today Received SMS card is removed; the remaining account overview cards continue to share one request.
 
 Issue #146 remains open until provider contracts are confirmed and the metric values can be verified end to end.
 
@@ -257,3 +257,12 @@ The credits DTO is accepted only when its status is `available`, its amount is a
 Purchased credentials are accepted only as a provider-defined list of non-empty labels when the metric status is `available`. An empty list is shown as empty only when the provider explicitly reports the metric as available. The current backend returns `status: unavailable` and an empty array; the UI does not present that array as a verified empty account. Transaction history, expiry dates, account details, dedicated numbers, and SMS credits are not substituted for purchased entitlements.
 
 Both cards use the existing account overview loading, request-error, provider-error, unavailable, and stale-cache states and follow the existing UI Kit dashboard card styles. No new provider operation, transport, credential exposure, OTP delivery behavior, SMS, or voice call is introduced. Issue #147 remains open pending provider confirmation of the credit response/unit and whether purchased credentials are an actual customer-visible API concept.
+
+
+## 16. Today Received SMS removal (issue #148)
+
+The Dashboard no longer renders the Today Received SMS card, and the dashboard checklist no longer advertises a received-SMS counter. The corresponding dashboard-only message IDs were removed from the POT, Persian PO, and generated Persian JavaScript catalog because repository search found no remaining source usage.
+
+No received-message query, provider request, REST route, or receiving feature was introduced or removed as part of this issue. Independent inbound/received-message functionality and APIs remain unchanged. The existing card grid continues to use its responsive auto-fit layout; no CSS override was necessary for the removed card.
+
+A focused admin-tabs source assertion protects against reintroducing either removed Dashboard label. The change does not require or imply any backend or provider-contract change.

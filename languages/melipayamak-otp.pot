@@ -1483,10 +1483,6 @@ msgid "SMS delivery test for administrators"
 msgstr ""
 
 #: build/index.js:1
-msgid "SMS received today"
-msgstr ""
-
-#: build/index.js:1
 msgid "SMS sent today"
 msgstr ""
 
@@ -1719,10 +1715,6 @@ msgstr ""
 #: includes/Admin/Settings.php:1063
 #: includes/Admin/Settings.php:1405
 msgid "This value must be true or false."
-msgstr ""
-
-#: build/index.js:1
-msgid "Today SMS received (counter)"
 msgstr ""
 
 #: build/index.js:1

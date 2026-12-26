@@ -917,10 +917,6 @@ msgid "Today SMS sent (counter)"
 msgstr "پیامک‌های ارسال‌شده امروز (شمارنده)"
 
 #: build/index.js:1
-msgid "Today SMS received (counter)"
-msgstr "پیامک‌های دریافت‌شده امروز (شمارنده)"
-
-#: build/index.js:1
 msgid "Purchased MeliPayamak panel credits and entitlements"
 msgstr "اعتبار و دسترسی‌های خریداری‌شده پنل ملی پیامک"
 
@@ -1263,10 +1259,6 @@ msgstr "در دسترس نیست"
 #: build/index.js:1
 msgid "SMS sent today"
 msgstr "پیامک‌های ارسالی امروز"
-
-#: build/index.js:1
-msgid "SMS received today"
-msgstr "پیامک‌های دریافتی امروز"
 
 #: build/index.js:1
 msgid "Credits and entitlements"

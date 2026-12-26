@@ -69,6 +69,20 @@ describe( 'admin shell tab state', () => {
 		).toBe( true );
 	} );
 
+	it( 'removes received-SMS presentation from the dashboard', () => {
+		const dashboardSource = readFileSync(
+			resolve( __dirname, '../src/admin/components/SectionPanels.tsx' ),
+			'utf8'
+		);
+		const tabSource = readFileSync(
+			resolve( __dirname, '../src/admin/tabs.ts' ),
+			'utf8'
+		);
+
+		expect( dashboardSource ).not.toContain( 'SMS received today' );
+		expect( tabSource ).not.toContain( 'Today SMS received (counter)' );
+	} );
+
 	it( 'keeps a valid requested tab', () => {
 		expect( resolveActiveTabId( 'styles' ) ).toBe( 'styles' );
 	} );

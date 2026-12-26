@@ -824,13 +824,6 @@ export function SectionPanels( {
 			<div className="otp-app__card-grid">
 				<DashboardAccountOverviewCards active={ activeTabId === 'dashboard' } />
 				<SettingsCard
-					title={ __( 'SMS received today', 'melipayamak-otp' ) }
-				>
-					<p className="otp-app__status-value">
-						{ __( 'Unavailable', 'melipayamak-otp' ) }
-					</p>
-				</SettingsCard>
-				<SettingsCard
 					title={ __(
 						'Credits and entitlements',
 						'melipayamak-otp'
