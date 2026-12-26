@@ -171,3 +171,8 @@ Configuration precedence is identical: explicit widget presentation values overr
 Responsive width, spacing, and font-size overrides are emitted as validated CSS custom properties scoped to the Elementor element ID. They must not leak to other widgets, Gutenberg blocks, shortcodes, theme styles, or wp-admin. The widget's editor preview is inert and hidden from assistive technology; editing or previewing must not trigger authentication, OTP generation, SMS/voice delivery, login/registration, or settings mutations.
 
 When Elementor is inactive or its widget API is unavailable, no Elementor class is loaded and plugin startup, Gutenberg, and shortcode behavior remain unaffected. Elementor's server-side render lifecycle updates the preview when controls change. See [M19 Elementor widget specification](m19-elementor-authentication-widget.md) for the full control and verification contract.
+
+
+### Shared delivery-channel selector
+
+The shared renderer also owns the visitor-facing SMS/voice selector. Its enabled methods, default selection, and channel-only request payload apply identically to shortcodes, Gutenberg blocks, Elementor widgets, WooCommerce integrations, and every visual template. Embed attributes cannot override enabled channels or the default. No embed implementation may add its own selector or provider-specific behavior.
