@@ -245,6 +245,28 @@ function DashboardAccountOverviewCards( {
 			: __( 'Unavailable', 'melipayamak-otp' );
 	}
 
+	function getMetricDescription(
+		status: DashboardMetricStatus | undefined,
+		unavailableMessage: string
+	): string {
+		if ( loadError ) {
+			return __(
+				'The account status could not be loaded. Try again or reload the dashboard.',
+				'melipayamak-otp'
+			);
+		}
+
+		if ( status === 'error' ) {
+			return __( 'The provider data could not be verified.', 'melipayamak-otp' );
+		}
+
+		if ( status === 'available' ) {
+			return __( 'The count below is reported by the provider.', 'melipayamak-otp' );
+		}
+
+		return __( unavailableMessage, 'melipayamak-otp' );
+	}
+
 	return (
 		<>
 			<SettingsCard
@@ -321,9 +343,9 @@ function DashboardAccountOverviewCards( {
 							) }
 				</p>
 				<p className="otp-app__field-description">
-					{ __(
-						'The provider’s active-line status contract has not been verified yet.',
-						'melipayamak-otp'
+					{ getMetricDescription(
+						snapshot?.dedicated_lines.status,
+						'The provider’s active-line status contract has not been verified yet.'
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
@@ -347,9 +369,9 @@ function DashboardAccountOverviewCards( {
 							) }
 				</p>
 				<p className="otp-app__field-description">
-					{ __(
-						'The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.',
-						'melipayamak-otp'
+					{ getMetricDescription(
+						snapshot?.today_sent.status,
+						'The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.'
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
