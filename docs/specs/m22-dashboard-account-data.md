@@ -17,7 +17,7 @@ M22 turns the existing Dashboard placeholders into a secure account overview. Th
 1. Connection status
 2. Active/dedicated sender lines
 3. Today's sent SMS
-4. SMS account credits
+4. Provider-reported account credit
 5. Purchased credentials / service entitlements, only if the provider exposes this concept
 
 The Today Received SMS card and its dashboard checklist item are removed under issue #148. The Dashboard must not query or display received-message counts. This does not remove or alter independent receiving features or APIs.
@@ -275,7 +275,7 @@ The dashboard now makes a real, read-only request to:
 - POST https://rest.payamak-panel.com/api/SendSMS/GetCredit
 - Request body: application/x-www-form-urlencoded with username and password, matching the official PHP SDK operation.
 - Credentials: only the selected Legacy WebService username and API password from the private settings option.
-- Success contract: HTTP 200 with an application/json content type, a JSON object with RetStatus equal to integer/string 1, StrRetStatus equal to Ok (case-insensitive), and Value as a non-negative decimal string. The official SDK response model also defines StrRetStatus; raw response text is never returned or logged.
+- Success contract: HTTP 200 with an application/json content type, a JSON object with RetStatus equal to integer/string 1, StrRetStatus equal to Ok (case-insensitive), and Value as a non-negative decimal string. The official SDK response model also defines StrRetStatus; raw response text is never returned or logged. Non-JSON content types, missing fields, non-Ok text status, and non-string/non-decimal values fail closed.
 
 The backend uses WordPress HTTP APIs with TLS verification, redirects disabled, a 15-second timeout, and a 16 KiB response limit. It does not reuse the SDK's insecure TLS settings. A valid response establishes connected and supplies the account-credit amount. The UI shows the amount as a provider-reported value without assigning a currency or unit. A generic provider rejection remains unavailable; it is not misclassified as invalid credentials. A malformed response is error.
 
