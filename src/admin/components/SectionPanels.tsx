@@ -364,7 +364,7 @@ function DashboardAccountOverviewCards( {
 						{ __( 'Connection status has not been loaded.', 'melipayamak-otp' ) }
 					</p>
 				) }
-				<div className="otp-app__connection-actions">
+				<div>
 					<a
 						className="button button-secondary otp-app__connection-settings"
 						href="#general"
@@ -383,7 +383,7 @@ function DashboardAccountOverviewCards( {
 					</button>
 				</div>
 			</SettingsCard>
-			<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
+			<SettingsCard title={ __( 'Dedicated lines', 'melipayamak-otp' ) }>
 				<p className="otp-app__status-value" role="status" aria-live="polite">
 					{ loading
 						? __( 'Loading…', 'melipayamak-otp' )
@@ -397,7 +397,7 @@ function DashboardAccountOverviewCards( {
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
 						snapshot?.dedicated_lines.status,
-						'The provider’s active-line status contract has not been verified yet.'
+						'The provider’s dedicated-line response contract has not been verified yet.'
 					) }
 				</p>
 				{ snapshot?.stale && ! loading && (
