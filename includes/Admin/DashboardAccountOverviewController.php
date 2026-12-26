@@ -104,7 +104,18 @@ final class DashboardAccountOverviewController {
 	 *
 	 * @return WP_REST_Response
 	 */
-	public function refresh_overview(): WP_REST_Response {
+	public function refresh_overview() {
+		$rate_limit_key = 'melipayamak_otp_dashboard_refresh_' . get_current_user_id();
+		if ( get_transient( $rate_limit_key ) ) {
+			return new WP_Error(
+				'melipayamak_otp_dashboard_refresh_rate_limited',
+				__( 'Please wait before refreshing account information again.', 'melipayamak-otp' ),
+				array( 'status' => 429 )
+			);
+		}
+
+		set_transient( $rate_limit_key, 1, 10 );
+
 		return new WP_REST_Response( $this->service->get_overview( true ), 200 );
 	}
 }
