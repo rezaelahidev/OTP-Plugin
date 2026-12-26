@@ -120,7 +120,9 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertNull( $overview['credits']['unit'] );
 		$this->assertSame( true, $args['sslverify'] );
 		$this->assertSame( 0, $args['redirection'] );
+		$this->assertSame( 15, $args['timeout'] );
 		$this->assertSame( 16384, $args['limit_response_size'] );
+		$this->assertSame( 'application/x-www-form-urlencoded; charset=utf-8', $args['headers']['Content-Type'] );
 		$this->assertSame(
 			array(
 				'username' => 'synthetic-user',
@@ -195,3 +197,22 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( 2, $requests );
 	}
 }
+
+
+	public function test_failed_refresh_falls_back_to_last_successful_snapshot_as_stale(): void {
+		$this->configure_credentials();
+		$success_filter = $this->mock_provider_response(
+			'{"Value":"900.25","RetStatus":1,"StrRetStatus":"Ok"}'
+		);
+		$service = new MeliPayamakAccountOverviewService();
+		$service->get_overview( true );
+		remove_filter( 'pre_http_request', $success_filter, 10 );
+
+		$error_filter = $this->mock_provider_response( new WP_Error( 'synthetic_network_error' ) );
+		$overview = $service->get_overview( true );
+		remove_filter( 'pre_http_request', $error_filter, 10 );
+
+		$this->assertSame( 'connected', $overview['connection']['status'] );
+		$this->assertSame( '900.25', $overview['credits']['amount'] );
+		$this->assertTrue( $overview['stale'] );
+	}
