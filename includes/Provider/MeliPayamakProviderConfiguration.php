@@ -78,10 +78,14 @@ final class MeliPayamakProviderConfiguration {
 			: 'unconfigured';
 		$delivery = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
 		if ( isset( $delivery['channels'] ) && is_array( $delivery['channels'] ) ) {
+			$legacy_implicit_channel = null === $channel && empty( $delivery['default_channel'] );
 			$channel = null === $channel && isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
 				? $delivery['default_channel']
 				: $channel;
-			if ( ! in_array( $channel, array( 'sms', 'voice' ), true ) || empty( $delivery['channels'][ $channel ]['enabled'] ) ) {
+			if ( $legacy_implicit_channel ) {
+				$channel = 'voice' === $sender_mode ? 'voice' : 'sms';
+			}
+			if ( ! in_array( $channel, array( 'sms', 'voice' ), true ) || ( ! $legacy_implicit_channel && empty( $delivery['channels'][ $channel ]['enabled'] ) ) ) {
 				return null;
 			}
 			if ( 'voice' === $channel ) {
