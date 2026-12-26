@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import type { ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from '@wordpress/element';
 import { TabPanel } from '@wordpress/components';
