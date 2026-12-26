@@ -80,39 +80,39 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 		// Test deliveries use the same configured provider mode as real authentication.
 		// Voice OTP is a separate SOAP operation and does not use a sender line.
-		if ( 'voice' === $this->configuration->mode() ) {
+		if ( 'voice' === $configuration->mode() ) {
 			return $this->normalize_transport_result(
 				$this->voice_transport->send_voice_otp(
-					$this->configuration,
+					$configuration,
 					$destination,
 					$code
 				)
 			);
 		}
 
-		if ( 'direct_otp' === $this->configuration->mode() ) {
+		if ( 'direct_otp' === $configuration->mode() ) {
 			return $this->normalize_transport_result(
 				$this->transport->send_direct_otp(
-					$this->configuration,
+					$configuration,
 					$destination,
 					$code
 				)
 			);
 		}
 
-		if ( 'custom_sms' === $this->configuration->mode() ) {
-			$message = str_replace( '{{otp}}', $code, $this->configuration->custom_message() );
+		if ( 'custom_sms' === $configuration->mode() ) {
+			$message = str_replace( '{{otp}}', $code, $configuration->custom_message() );
 			return $this->normalize_transport_result(
-				$this->transport->send_custom_sms( $this->configuration, $destination, $message )
+				$this->transport->send_custom_sms( $configuration, $destination, $message )
 			);
 		}
 
-		if ( 'smart' === $this->configuration->mode() ) {
-			$senders = $this->configuration->smart_senders();
+		if ( 'smart' === $configuration->mode() ) {
+			$senders = $configuration->smart_senders();
 
 			return $this->normalize_transport_result(
 				$this->transport->send_smart_sms(
-					$this->configuration,
+					$configuration,
 					$destination,
 					$code,
 					$senders[0],
@@ -122,12 +122,12 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 			);
 		}
 
-		if ( 'pattern' !== $this->configuration->mode() ) {
+		if ( 'pattern' !== $configuration->mode() ) {
 			return OtpDeliveryResult::rejected( 'melipayamak_delivery_mode_invalid' );
 		}
 
 		$variables = array();
-		foreach ( $this->configuration->variables() as $argument ) {
+		foreach ( $configuration->variables() as $argument ) {
 			$parts = array();
 			foreach ( $argument['parts'] as $part ) {
 				$parts[] = 'otp' === $part['type']
@@ -136,7 +136,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 						$part['type'],
 						$part['value'],
 						$user_id,
-						$this->configuration->custom_fields()
+						$configuration->custom_fields()
 					);
 			}
 			$variables[] = $this->variable_resolver->sanitize_argument( implode( ' ', $parts ) );
@@ -144,7 +144,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
 		return $this->normalize_transport_result(
 			$this->transport->send_pattern(
-				$this->configuration,
+				$configuration,
 				$destination,
 				$variables
 			)
