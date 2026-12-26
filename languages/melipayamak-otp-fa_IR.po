@@ -2903,49 +2903,61 @@ msgstr "مدیریت اطلاعات ورود ملی پیامک"
 msgid "Try again"
 msgstr "تلاش مجدد"
 
+
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider’s active-line status contract has not been verified yet."
 msgstr "قرارداد API ارائه‌دهنده برای وضعیت خطوط اختصاصی فعال هنوز تأیید نشده است."
+
 
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet."
 msgstr "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
 
+
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider data could not be verified."
 msgstr "داده‌های ارائه‌دهنده قابل تأیید نیست."
+
 
 #: src/admin/components/SectionPanels.tsx
 msgid "The count below is reported by the provider."
 msgstr "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
 
+
 #: src/admin/components/SectionPanels.tsx
 msgid "Reporting date: %1$s (%2$s)"
 msgstr "تاریخ گزارش: %1$s (%2$s)"
+
 
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider credit response and its unit have not been verified yet."
 msgstr "پاسخ اعتبار ارائه‌دهنده و واحد آن هنوز تأیید نشده است."
 
+
 #: src/admin/components/SectionPanels.tsx
 msgid "Purchased credentials"
 msgstr "اعتبارها و دسترسی‌های خریداری‌شده"
+
 
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider has not confirmed a purchased-credentials data contract."
 msgstr "ارائه‌دهنده هنوز قرارداد داده‌ای برای اعتبارهای خریداری‌شده را تأیید نکرده است."
 
+
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider reported no purchased credentials."
 msgstr "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ای گزارش نکرده است."
+
 
 #: src/admin/components/SectionPanels.tsx
 msgid "SMS credits"
 msgstr "اعتبار پیامک"
 
+
 #: src/admin/components/SectionPanels.tsx
 msgid "The amount and unit below are reported by the provider."
 msgstr "مقدار و واحد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
+
 
 #: src/admin/components/SectionPanels.tsx
 msgid "The following items are reported by the provider."
