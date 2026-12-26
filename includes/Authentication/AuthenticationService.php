@@ -166,8 +166,9 @@ final class AuthenticationService {
 			|| ( 'login' === $purpose && ( ! $enabled || ! empty( $settings['advanced']['custom_fields'] ) ) && ( is_wp_error( $identity ) || null === $identity ) )
 		) {
 			$silent = $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, (int) $settings['otp']['expiry_seconds'], $cooldown, $delivery_channel );
-			if ( is_array( $silent ) && null !== $previous_challenge ) {
-				$this->challenges->consume( $resend_challenge_id );
+			if ( is_array( $silent ) && null !== $previous_challenge && ! $this->challenges->consume( $resend_challenge_id ) ) {
+				$this->challenges->delete( $silent['challenge_id'] );
+				return $this->generic_failure();
 			}
 			return $silent;
 		}
@@ -233,8 +234,9 @@ final class AuthenticationService {
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
 
-		if ( null !== $previous_challenge ) {
-			$this->challenges->consume( $resend_challenge_id );
+		if ( null !== $previous_challenge && ! $this->challenges->consume( $resend_challenge_id ) ) {
+			$this->challenges->delete( $id );
+			return $this->generic_failure();
 		}
 
 		$receipt_id = $sent->receipt_id();
