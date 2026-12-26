@@ -3,7 +3,7 @@
 ## Document control
 
 - Specification: M22 dashboard account data contract
-- Status: backend implementation now covers GetCredit, display-only GetUserNumbers dedicated lines, and the GetTodaySent daily counter; final site-side acceptance is pending
+- Status: backend implementation now covers GetCredit2 (Rial balance), display-only GetUserNumbers dedicated lines, and the GetTodaySent daily counter; final site-side acceptance is pending
 - Milestone: M22 (GitHub milestone #12)
 - Issue: [#143 — Research and Define Dashboard Account Data Contracts](https://github.com/rezaelahidev/OTP-Plugin/issues/143)
 - Baseline: main after PR #141 (UI Kit design-system alignment)
@@ -58,19 +58,19 @@ The SDK README explicitly distinguishes the REST SMS service from SOAP services 
 
 | Dashboard concept | SDK evidence | Current assessment | Implementation decision |
 |---|---|---|---|
-| Connection status | `SmsRest::getCredit()` calls `/api/SendSMS/GetCredit` with username/password; the existing REST credential profile is the same Legacy WebService pair. | Implemented as a read-only probe. The service requires HTTP 200 with application/json, RetStatus = 1, StrRetStatus = Ok, and a non-negative decimal-string Value; transport failure is unavailable and malformed data is error. | The Dashboard performs this request server-side. It reports connected only after the complete success envelope is validated; it does not infer disconnected from generic provider rejection codes. |
+| Connection status | `SmsRest::getCredit2()` calls `/api/SendSMS/GetCredit2` with the Legacy WebService username/password; the provider documents this operation as the account balance in Iranian rials. | Implemented as a read-only probe. The service sends JSON to the HTTPS GetCredit2 endpoint and requires HTTP 200 with application/json, RetStatus = 1, StrRetStatus = Ok, and a non-negative decimal-string Value. | The Dashboard performs this request server-side. A valid response establishes connection and returns the account balance with the explicit `rial` unit; it does not infer disconnected from generic provider rejection codes. |
 | Dedicated lines | The read-only REST GetUserNumbers operation uses the Legacy WebService username/password at https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers. The response contract used by this integration is the MyBase status envelope plus Data[] records with a Number string. | Implemented as a display-only list. A successful provider envelope and valid Number values are required; an empty Data array is a valid empty list. | Display only the returned line values. Do not infer active/inactive status or sender-mode compatibility. |
 | Today's sent SMS | Branch::getTodaySent() invokes SOAP GetTodaySent on the Actions service with username/password. | Implemented against the HTTPS Actions endpoint https://api.payamak-panel.com/post/actions.asmx, confirmed by the official Go SDK. The SOAP response contains the integer GetTodaySentResult counter. | Display the validated non-negative integer returned by the provider. No local date or timezone is derived or required for this counter. Negative provider results are unavailable, never displayed as a count. |
-| Account credit | SmsRest::getCredit() calls /api/SendSMS/GetCredit with username/password. The README lists it under REST SMS balance. | Implemented. Value is validated as a non-negative decimal string; the SDK response does not define a currency or display unit. | Display the exact provider value without a currency/unit suffix or floating-point conversion. |
+| Account credit | SmsRest::getCredit2() calls /api/SendSMS/GetCredit2 with username/password. The provider documents the returned balance in Iranian rials. | Implemented. Value is validated as a non-negative decimal string and the normalized DTO identifies its unit as Iranian rials. | Display the balance in localized digits followed by «ریال». Do not silently convert it to tomans or use floating-point arithmetic. |
 
 ### 3.3 SDK request details and secure transport
 
 The official `SmsRest` source constructs the REST base as `https://rest.payamak-panel.com/api/` and appends the `SendSMS` service path. Its `getCredit()` and `getNumbers()` methods POST form-encoded fields `username` and `password` to:
 
-- `https://rest.payamak-panel.com/api/SendSMS/GetCredit`
+- `https://rest.payamak-panel.com/api/SendSMS/GetCredit2`
 - `https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers`
 
-The SDK's `execute()` disables SSL peer and host verification and does not impose bounded timeout/response-size behavior. This code must not be reused. OTP-Plugin implements its own WordPress HTTP requests for GetCredit and GetUserNumbers with TLS verification enabled, redirects disabled, a bounded timeout, a bounded response size, and strict response validation. Both REST requests use form encoding to match the official PHP SDK request.
+The SDK's `execute()` disables SSL peer and host verification and does not impose bounded timeout/response-size behavior. This code must not be reused. OTP-Plugin implements its own WordPress HTTP requests for GetCredit2 and GetUserNumbers with TLS verification enabled, redirects disabled, a bounded timeout, a bounded response size, and strict response validation. GetCredit2 uses a JSON request body; GetUserNumbers retains its documented form-encoded request.
 
 The official Go SDK invokes SOAP GetTodaySent with username/password against https://api.payamak-panel.com/post/actions.asmx and uses the SOAPAction http://tempuri.org/GetTodaySent. The provider response contract exposes GetTodaySentResult as an integer counter. The plugin uses this HTTPS endpoint directly with TLS verification, redirects disabled, bounded timeout/response size, and a strict scalar-result parser. No timezone conversion is performed.
 
@@ -96,7 +96,7 @@ Normalized states:
 | `unavailable` | Provider endpoint/operation is unsupported, disabled, or cannot currently be reached. | Explain that status could not be verified; do not imply invalid credentials. |
 | `error` | Malformed/unexpected response or an internal failure prevented a trustworthy determination. | Show a generic error and retain only safe internal diagnostics. |
 
-Preferred probe: the read-only GetCredit operation. The implementation now treats a valid HTTP 200 JSON response with RetStatus = 1, StrRetStatus = Ok, and a numeric non-negative Value string as connected and exposes that value as account credit. A network/HTTP failure or provider rejection is unavailable/indeterminate, not disconnected. A malformed response is error, not connected. The value is rendered without a unit because the verified response contract does not define one.
+Preferred probe: the read-only GetCredit2 operation. A valid HTTP 200 JSON response with RetStatus = 1, StrRetStatus = Ok, and a numeric non-negative Value string establishes connection and exposes the remaining account balance in Iranian rials. A network/HTTP failure or provider rejection is unavailable/indeterminate, not disconnected. A malformed response is error, not connected.
 
 ## 5. Normalized dashboard data contract
 
@@ -185,7 +185,7 @@ Rules:
 | ID | Decision/question | Current status |
 |---|---|---|
 | D-01 | Legacy WebService credentials remain the only credential profile for this integration. | Confirmed by existing plugin contract. |
-| D-02 | GetCredit may be used as the connection probe and credit source. | Implemented server-side; validated response establishes connection and supplies the exact credit value. No currency/unit is inferred. |
+| D-02 | GetCredit2 may be used as the connection probe and credit source. | Implemented server-side; validated response establishes connection and supplies the account balance in Iranian rials. |
 | D-03 | GetUserNumbers supplies dedicated lines for display. | Implemented using the provider response's Data[].Number values; no active/inactive status is inferred. |
 | D-04 | GetTodaySent supplies today's sent counter. | Implemented using the official HTTPS Actions SOAP endpoint and integer GetTodaySentResult; no timezone conversion is required. |
 | D-06 | The dashboard should remove received SMS. | User-requested; implement in issue #148. |
@@ -193,13 +193,13 @@ Rules:
 
 ## 11. Backend implementation status (issue #144)
 
-The account overview service and administrator REST boundary call the read-only GetCredit operation first, using only the private Legacy WebService credential profile. After a successful GetCredit response, the service fetches dedicated lines through REST GetUserNumbers and the daily counter through HTTPS Actions SOAP GetTodaySent. The dedicated-lines metric exposes only validated Number strings; the daily metric exposes only a validated non-negative GetTodaySentResult integer. Credentials and raw provider payloads are never returned.
+The account overview service and administrator REST boundary call the read-only GetCredit2 operation first, using only the private Legacy WebService credential profile. The JSON request returns the balance in Iranian rials. After a successful GetCredit2 response, the service fetches dedicated lines through REST GetUserNumbers and the daily counter through HTTPS Actions SOAP GetTodaySent. The dedicated-lines metric exposes only validated Number strings; the daily metric exposes only a validated non-negative GetTodaySentResult integer. Credentials and raw provider payloads are never returned.
 
 ## 12. Change log
 
 - 2026-12-22: Initial M22 research specification. Recorded official SDK method evidence, transport/security gaps, operation status, normalized DTO proposal, timezone/cache rules, and implementation gates.
 - 2026-12-22: Documented issue #144's fail-closed backend scaffold, protected REST routes, five-minute cache, and the continued provider-contract gate.
-- 2026-12-26: Recorded the merged read-only GetCredit integration, the confirmed-but-unparsed GetUserNumbers REST operation, final UI/CSS/localization audit, and remaining provider/runtime verification gates.
+- 2026-12-26: Recorded the read-only GetCredit2 integration, the confirmed-but-unparsed GetUserNumbers REST operation, final UI/CSS/localization audit, and remaining provider/runtime verification gates.
 - 2026-12-26: Reconciled issue status after the implementation PRs: #145 and #148 completed; #149 remains open for site-side acceptance.
 - 2026-12-26: Added GetUserNumbers dedicated-line display and HTTPS GetTodaySentResult counter implementation; removed purchased credentials/entitlements and the daily timezone requirement.
 
@@ -210,9 +210,9 @@ The Dashboard connection card reads the normalized account snapshot from `GET /w
 
 The UI renders only the documented `unconfigured`, `connected`, `disconnected`, `unavailable`, and `error` states. It validates the response shape before rendering and never derives connection status from the saved-credential flags in the editable settings draft. A failed/malformed REST response is presented as a dashboard loading error, not as disconnected credentials. A stale snapshot receives a separate cached-data notice.
 
-The card announces loading and status changes with accessible live regions, exposes a retry action for REST load failures and a clear route to General settings for credential management, and uses logical CSS properties plus UI Kit tokens for RTL/LTR support. The backend now performs the verified read-only GetCredit operation server-side. It reports `connected` only after the complete provider success envelope passes validation; it does not infer connectivity from saved credentials, and it does not send an SMS or voice verification.
+The card announces loading and status changes with accessible live regions, exposes a retry action for REST load failures and a clear route to General settings for credential management, and uses logical CSS properties plus UI Kit tokens for RTL/LTR support. The backend now performs the verified read-only GetCredit2 operation server-side. It reports `connected` only after the complete provider success envelope passes validation; it does not infer connectivity from saved credentials, and it does not send an SMS or voice verification.
 
-The English POT, Persian PO, and generated Persian JavaScript catalog were updated in the merged implementation. Compiled `.mo` files were not regenerated. The card now reflects the verified GetCredit probe; it does not claim that saved credentials alone establish connectivity.
+The English POT, Persian PO, and generated Persian JavaScript catalog were updated in the merged implementation. Compiled `.mo` files were not regenerated. The card now reflects the verified GetCredit2 probe; it does not claim that saved credentials alone establish connectivity.
 
 
 
@@ -229,7 +229,7 @@ Issue #146 implementation is included in the current PR; site-side verification 
 
 ## 15. Account credit presentation (issue #147)
 
-The Dashboard account-credit card reads the normalized credits metric populated by the read-only GetCredit operation. The backend validates the complete provider success envelope and a non-negative decimal string before exposing the value. The frontend displays the exact provider string without floating-point conversion or an invented currency/unit suffix.
+The Dashboard balance card reads the normalized credits metric populated by the read-only GetCredit2 operation. The backend validates the complete provider success envelope and a non-negative decimal string before exposing the value with the `rial` unit. The frontend formats the amount using the WordPress locale and displays «ریال» explicitly without converting it to tomans.
 
 The card uses the shared account overview loading, request-error, provider-error, unavailable, and stale-cache states and follows the existing UI Kit dashboard styles. Purchased credentials/entitlements are not part of the Dashboard scope or DTO.
 
@@ -247,7 +247,7 @@ A focused admin-tabs source assertion protects against reintroducing either remo
 
 The dashboard now makes a real, read-only request to:
 
-- POST https://rest.payamak-panel.com/api/SendSMS/GetCredit
+- POST https://rest.payamak-panel.com/api/SendSMS/GetCredit2
 - Request body: application/x-www-form-urlencoded with username and password, matching the official PHP SDK operation.
 - Credentials: only the selected Legacy WebService username and API password from the private settings option.
 - Success contract: HTTP 200 with an application/json content type, a JSON object with RetStatus equal to integer/string 1, StrRetStatus equal to Ok (case-insensitive), and Value as a non-negative decimal string. The official SDK response model also defines StrRetStatus; raw response text is never returned or logged. Non-JSON content types, missing fields, non-Ok text status, and non-string/non-decimal values fail closed.
@@ -272,7 +272,7 @@ The final source audit for the current M22 implementation branch confirms the fo
 
 - The Dashboard renders four concepts: connection status, dedicated lines, today's sent SMS, and account credit. Purchased credentials/entitlements and Today Received SMS are absent; the duplicate static credits placeholder is also absent.
 - The account overview uses one same-origin read request for the normalized snapshot. A separate explicit POST refresh triggers the rate-limited provider recheck. Both routes require `manage_options` and a valid REST nonce.
-- The read-only provider operations implemented are `GetCredit`, REST `GetUserNumbers`, and HTTPS Actions SOAP `GetTodaySent`. They run server-side with the Legacy WebService credential pair. No provider credentials or raw response enter the browser or logs. No OTP send, voice call, inbound-message request, or account mutation is introduced.
+- The read-only provider operations implemented are `GetCredit2`, REST `GetUserNumbers`, and HTTPS Actions SOAP `GetTodaySent`. They run server-side with the Legacy WebService credential pair. No provider credentials or raw response enter the browser or logs. No OTP send, voice call, inbound-message request, or account mutation is introduced.
 - `GetUserNumbers` now populates the dedicated-lines card from validated Data[].Number values. The UI displays the provider-returned lines only and does not infer active/inactive state.
 - `GetTodaySent` uses the official Go SDK's HTTPS Actions SOAP endpoint and parses GetTodaySentResult as an integer counter. The value is displayed directly without a local timezone/date calculation.
 - Purchased credentials/entitlements are removed from the Dashboard scope, normalized DTO, UI, and checklist.
@@ -280,19 +280,19 @@ The final source audit for the current M22 implementation branch confirms the fo
 - Localization audit: 255 unique literal translation IDs across `SectionPanels.tsx` and `tabs.ts` are present in the English POT, Persian PO, and generated Persian admin Jed catalog; no missing IDs or empty Persian values were found. The dedicated-lines empty state and updated unavailable descriptions are included, and obsolete purchased-credentials/date-timezone strings are removed. Compiled `.mo` was not regenerated; no build or extraction command was run.
 - Focused PHP/JS tests exist for DTO validation, provider response handling, caching, refresh rate limiting, authorization, and removed dashboard content. No test command, build, CI workflow, or real provider request was executed for this audit. All automated provider fixtures use synthetic credentials and intercept WordPress HTTP.
 
-Issue #149 remains open for final site-side acceptance: a real WordPress admin runtime review must confirm the live GetCredit result, dedicated-line list, GetTodaySent counter, RTL/LTR, responsive layout, and keyboard/focus behavior. Issue #146 implementation is included in the current PR and is pending merge/site-side verification.
+Issue #149 remains open for final site-side acceptance: a real WordPress admin runtime review must confirm the live GetCredit2 balance, dedicated-line list, GetTodaySent counter, RTL/LTR, responsive layout, and keyboard/focus behavior. Issue #146 implementation is included in the current PR and is pending merge/site-side verification.
 
 
 ## 19. Site-side provider verification runbook
 
 The implementation is ready for an administrator to verify against a real MeliPayamak account. This check must be performed on the target WordPress site because this repository workflow has no access to the site's saved credentials or live provider account.
 
-### 19.1 Verify the implemented GetCredit operation
+### 19.1 Verify the implemented GetCredit2 operation
 
-1. Update OTP-Plugin to a build containing the merged GetCredit integration.
+1. Update OTP-Plugin to a build containing the GetCredit2 integration.
 2. In WordPress, open OTP-Plugin → General and select the Legacy WebService credential profile.
 3. Save the provider username and password/API key using the plugin's normal credential form. Do not paste credentials into GitHub issues, pull requests, screenshots, support tickets, or ChatGPT.
-4. Open the Dashboard. The plugin makes its read-only GetCredit request server-side when the account overview is loaded. A valid provider success envelope produces the Connected state and displays the provider's exact credit value without a guessed unit.
+4. Open the Dashboard. The plugin makes its read-only GetCredit2 request server-side when the account overview is loaded. A valid provider success envelope produces the connected state and displays the remaining balance in Iranian rials.
 5. Use **Refresh account data** to bypass the five-minute account snapshot cache. The action is administrator-only, nonce-protected, and rate-limited; wait for the cooldown before retrying.
 6. Confirm that a provider/network failure is shown as unavailable or stale, not as connected or as a fabricated zero. A malformed response must not be accepted as success.
 
@@ -318,16 +318,16 @@ The implementation and issue tracker are reconciled as follows:
 | Issue | Status | Disposition |
 |---|---|---|
 | #143 — Account data contracts | Closed | Research and contract boundaries documented. |
-| #144 — Secure account overview service | Closed | Protected service, REST routes, caching, refresh controls, and verified GetCredit integration implemented. |
-| #145 — Connection status card | Closed | Card is backed by the server-side GetCredit result; it does not infer connectivity from credential presence. |
+| #144 — Secure account overview service | Closed | Protected service, REST routes, caching, refresh controls, and verified GetCredit2 integration implemented. |
+| #145 — Connection status card | Closed | Card is backed by the server-side GetCredit2 result; it does not infer connectivity from credential presence. |
 | #146 — Dedicated lines and today's sent SMS | Implementation in this PR | GetUserNumbers displays validated dedicated-line strings; GetTodaySent displays the validated integer result. Site-side account verification remains part of #149. |
-| #147 — Account credits | Closed | Provider-backed account credit implemented. Purchased credentials/entitlements have been removed from Dashboard scope. |
+| #147 — Account credits | Closed | Provider-backed account balance in Iranian rials implemented with GetCredit2. Purchased credentials/entitlements have been removed from Dashboard scope. |
 | #148 — Remove Today Received SMS | Closed | Dashboard card and dashboard-only label removed; independent receiving features remain unchanged. |
 | #149 — Final integration and acceptance | Open | Source-level integration, CSS, and localization audits are recorded. Site-side runtime acceptance remains outstanding. |
 
 ### Remaining work
 
-1. **Site-side GetCredit acceptance:** On the target WordPress site, follow section 19.1 and record only the plugin/WordPress/PHP versions, selected credential profile, displayed state/value, and successful refresh time. Never share credentials or raw provider payloads.
+1. **Site-side GetCredit2 acceptance:** On the target WordPress site, follow section 19.1 and record only the plugin/WordPress/PHP versions, selected credential profile, displayed state/value, and successful refresh time. Never share credentials or raw provider payloads.
 2. **Site-side metric verification for #146:** Confirm that GetUserNumbers displays the account's dedicated lines and GetTodaySent matches the provider's counter. No active/inactive inference or timezone calculation is part of this acceptance.
 3. **Browser acceptance for #149:** Verify Persian RTL and English LTR, desktop and narrow viewports, keyboard-only navigation, focus visibility, live status announcements, refresh cooldown, and stale/error states on a real WordPress admin instance.
 4. **Quality checks:** Run only the repository-approved checks when authorized and record exact commands/results. This document does not claim that build, tests, or CI have passed. Compiled .mo catalogs remain outside the completed source/catalog audit.
