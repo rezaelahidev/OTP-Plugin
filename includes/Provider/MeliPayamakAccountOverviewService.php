@@ -12,18 +12,18 @@ namespace Melipayamak\Otp\Provider;
 /**
  * Reads verified, read-only account information from MeliPayamak.
  *
- * The dashboard uses GetCredit for connection verification, GetUserNumbers
+ * The dashboard uses GetCredit2 for connection verification, GetUserNumbers
  * for dedicated-line display, and Actions.GetTodaySent for the daily counter.
  */
 final class MeliPayamakAccountOverviewService {
 
-	private const CACHE_PREFIX         = 'melipayamak_otp_account_overview_v3_';
-	private const LAST_SUCCESS_PREFIX  = 'melipayamak_otp_account_overview_success_v3_';
+	private const CACHE_PREFIX         = 'melipayamak_otp_account_overview_v4_';
+	private const LAST_SUCCESS_PREFIX  = 'melipayamak_otp_account_overview_success_v4_';
 	private const CACHE_TTL            = 300;
 	private const FAILURE_CACHE_TTL    = 30;
 	private const REQUEST_TIMEOUT      = 8;
 	private const MAX_RESPONSE_SIZE    = 16384;
-	private const CREDIT_ENDPOINT      = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit';
+	private const CREDIT_ENDPOINT      = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit2';
 	private const DEDICATED_LINES_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers';
 	private const TODAY_SENT_ENDPOINT  = 'https://api.payamak-panel.com/post/actions.asmx';
 	private const SOAP_NAMESPACE       = 'http://tempuri.org/';
@@ -31,7 +31,7 @@ final class MeliPayamakAccountOverviewService {
 	/**
 	 * Returns a cached account overview or fetches a fresh provider snapshot.
 	 *
-	 * GetCredit is checked first. If it succeeds, the two independent read-only
+	 * GetCredit2 is checked first. If it succeeds, the two independent read-only
 	 * metrics are fetched. A failed GetCredit check short-circuits the remaining
 	 * calls because the account credentials could not be verified.
 	 *
@@ -61,7 +61,7 @@ final class MeliPayamakAccountOverviewService {
 			}
 		}
 
-		$credit_result = $this->request_credit( $credentials['username'], $credentials['password'] );
+		$credit_result = $this->request_credit2( $credentials['username'], $credentials['password'] );
 		if ( is_wp_error( $credit_result ) ) {
 			$snapshot = $this->failed_snapshot( 'unavailable', $success_key );
 			set_transient( $cache_key, $snapshot, self::FAILURE_CACHE_TTL );
@@ -86,7 +86,7 @@ final class MeliPayamakAccountOverviewService {
 		$snapshot['credits'] = array(
 			'status' => 'available',
 			'amount' => $credit_result['amount'],
-			'unit'   => null,
+			'unit'   => $credit_result['unit'],
 		);
 
 		$lines_result = $this->request_dedicated_lines( $credentials['username'], $credentials['password'] );
@@ -176,21 +176,18 @@ final class MeliPayamakAccountOverviewService {
 	}
 
 	/**
-	 * Calls the fixed, read-only GetCredit REST endpoint.
+	 * Calls the fixed, read-only GetCredit2 REST endpoint. The provider returns account credit in Iranian rials.
 	 *
 	 * @param string $username Legacy WebService username.
 	 * @param string $password Legacy WebService API password.
 	 * @return array{status:string,amount?:string}|\WP_Error
 	 */
-	private function request_credit( string $username, string $password ) {
-		$body = http_build_query(
+	private function request_credit2( string $username, string $password ) {
+		$body = wp_json_encode(
 			array(
 				'username' => $username,
 				'password' => $password,
-			),
-			'',
-			'&',
-			PHP_QUERY_RFC3986
+			)
 		);
 
 		$response = wp_remote_post(
@@ -204,7 +201,7 @@ final class MeliPayamakAccountOverviewService {
 				'limit_response_size' => self::MAX_RESPONSE_SIZE,
 				'headers'             => array(
 					'Accept'       => 'application/json',
-					'Content-Type' => 'application/x-www-form-urlencoded; charset=utf-8',
+					'Content-Type' => 'application/json; charset=utf-8',
 				),
 				'body'                => $body,
 			)
@@ -266,6 +263,7 @@ final class MeliPayamakAccountOverviewService {
 		return array(
 			'status' => 'success',
 			'amount' => trim( $value ),
+			'unit'   => 'rial',
 		);
 	}
 
