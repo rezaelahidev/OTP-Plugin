@@ -35,7 +35,11 @@ final class MeliPayamakAccountOverviewService {
 			return $this->empty_snapshot( 'unconfigured' );
 		}
 
-		$cache_suffix = hash_hmac( 'sha256', $credentials['username'] . "\0" . $credentials['password'], wp_salt( 'auth' ) );
+		$cache_suffix = hash_hmac(
+			'sha256',
+			$credentials['username'] . "\0" . $credentials['password'],
+			wp_salt( 'auth' )
+		);
 		$cache_key    = self::CACHE_PREFIX . $cache_suffix;
 		$success_key  = self::LAST_SUCCESS_PREFIX . $cache_suffix;
 
@@ -93,7 +97,11 @@ final class MeliPayamakAccountOverviewService {
 			return;
 		}
 
-		$cache_suffix = hash_hmac( 'sha256', $credentials['username'] . "\0" . $credentials['password'], wp_salt( 'auth' ) );
+		$cache_suffix = hash_hmac(
+			'sha256',
+			$credentials['username'] . "\0" . $credentials['password'],
+			wp_salt( 'auth' )
+		);
 		delete_transient( self::CACHE_PREFIX . $cache_suffix );
 	}
 
@@ -177,7 +185,10 @@ final class MeliPayamakAccountOverviewService {
 		}
 
 		$content_type = wp_remote_retrieve_header( $response, 'content-type' );
-		if ( ! is_string( $content_type ) || false === stripos( $content_type, 'application/json' ) ) {
+		if (
+			! is_string( $content_type ) ||
+			false === stripos( $content_type, 'application/json' )
+		) {
 			return array( 'status' => 'invalid_response' );
 		}
 
@@ -206,7 +217,10 @@ final class MeliPayamakAccountOverviewService {
 			return array( 'status' => 'invalid_response' );
 		}
 
-		if ( 1 !== (int) $ret_status || 0 !== strcasecmp( trim( $payload['StrRetStatus'] ), 'ok' ) ) {
+		if (
+			1 !== (int) $ret_status ||
+			0 !== strcasecmp( trim( $payload['StrRetStatus'] ), 'ok' )
+		) {
 			return array( 'status' => 'rejected' );
 		}
 
