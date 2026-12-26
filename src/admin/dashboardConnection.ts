@@ -29,19 +29,15 @@ type DashboardCreditMetric = {
 	unit: string | null;
 };
 
-type DashboardPurchasedEntitlements = {
+type DashboardDedicatedLinesMetric = {
 	status: DashboardMetricStatus;
-	items: Array<{ label: string }>;
+	items: string[];
 };
 
 export type DashboardAccountOverviewSnapshot = DashboardConnectionSnapshot & {
-	dedicated_lines: DashboardCountMetric & { items: unknown[] };
-	today_sent: DashboardCountMetric & {
-		date: string | null;
-		timezone: string | null;
-	};
+	dedicated_lines: DashboardDedicatedLinesMetric;
+	today_sent: DashboardCountMetric;
 	credits: DashboardCreditMetric;
-	purchased_entitlements: DashboardPurchasedEntitlements;
 };
 
 export function isDashboardConnectionSnapshot(
@@ -105,22 +101,20 @@ function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
 	);
 }
 
-function isPurchasedEntitlements(
+function isDedicatedLinesMetric(
 	value: unknown
-): value is DashboardPurchasedEntitlements {
+): value is DashboardDedicatedLinesMetric {
 	if ( ! value || typeof value !== 'object' ) {
 		return false;
 	}
-	const metric = value as Partial< DashboardPurchasedEntitlements >;
+	const metric = value as Partial< DashboardDedicatedLinesMetric >;
 	return (
-		[ 'available', 'unavailable', 'error' ].includes( metric.status as string ) &&
+		[ 'available', 'unavailable', 'error' ].includes(
+			metric.status as string
+		) &&
 		Array.isArray( metric.items ) &&
 		metric.items.every(
-			( item ) =>
-				Boolean( item ) &&
-				typeof item === 'object' &&
-				typeof ( item as { label?: unknown } ).label === 'string' &&
-				( item as { label: string } ).label.trim().length > 0
+			( item ) => typeof item === 'string' && item.trim().length > 0
 		)
 	);
 }
@@ -134,20 +128,9 @@ export function isDashboardAccountOverviewSnapshot(
 
 	const snapshot = value as Partial< DashboardAccountOverviewSnapshot >;
 	return (
-		isCountMetric( snapshot.dedicated_lines ) &&
-		Array.isArray( snapshot.dedicated_lines.items ) &&
+		isDedicatedLinesMetric( snapshot.dedicated_lines ) &&
 		isCountMetric( snapshot.today_sent ) &&
-		isCreditMetric( snapshot.credits ) &&
-		isPurchasedEntitlements( snapshot.purchased_entitlements ) &&
-		( snapshot.today_sent.date === null ||
-			typeof snapshot.today_sent.date === 'string' ) &&
-		( snapshot.today_sent.timezone === null ||
-			typeof snapshot.today_sent.timezone === 'string' ) &&
-		( snapshot.today_sent.status !== 'available' ||
-			( typeof snapshot.today_sent.date === 'string' &&
-				snapshot.today_sent.date.length > 0 &&
-				typeof snapshot.today_sent.timezone === 'string' &&
-				snapshot.today_sent.timezone.length > 0 ) )
+		isCreditMetric( snapshot.credits )
 	);
 }
 
