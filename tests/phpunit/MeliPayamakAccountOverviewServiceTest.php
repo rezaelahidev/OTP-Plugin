@@ -108,6 +108,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$filter = static function ( $preempt, $args, $url ) use ( &$called ) {
 			if ( false !== strpos( $url, 'payamak-panel.com' ) ) {
 				$called = true;
+				return new WP_Error( 'unexpected_provider_io_without_credentials' );
 			}
 			return $preempt;
 		};
