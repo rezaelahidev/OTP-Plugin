@@ -35,7 +35,7 @@ final class MeliPayamakAccountOverviewService {
 			return $this->empty_snapshot( 'unconfigured' );
 		}
 
-		$cache_suffix = hash( 'sha256', $credentials['username'] . "\0" . $credentials['password'] );
+		$cache_suffix = hash_hmac( 'sha256', $credentials['username'] . "\0" . $credentials['password'], wp_salt( 'auth' ) );
 		$cache_key    = self::CACHE_PREFIX . $cache_suffix;
 		$success_key  = self::LAST_SUCCESS_PREFIX . $cache_suffix;
 
@@ -93,7 +93,7 @@ final class MeliPayamakAccountOverviewService {
 			return;
 		}
 
-		$cache_suffix = hash( 'sha256', $credentials['username'] . "\0" . $credentials['password'] );
+		$cache_suffix = hash_hmac( 'sha256', $credentials['username'] . "\0" . $credentials['password'], wp_salt( 'auth' ) );
 		delete_transient( self::CACHE_PREFIX . $cache_suffix );
 	}
 
