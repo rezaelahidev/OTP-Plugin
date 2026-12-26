@@ -182,3 +182,12 @@ Enabling either SMS or voice requires the Legacy WebService profile to be select
 - Resend looks up the active challenge by challenge ID and phone hash, validates purpose and cooldown, and takes its channel from the persisted challenge. A mismatched client channel is rejected; it cannot switch transports. The previous challenge is consumed only after a replacement challenge has been successfully delivered.
 - Authentication schema `1.2.0` adds the nullable `delivery_channel` column. Active legacy challenges are backfilled from the schema-v4 migrated default channel; if no safe channel is available, active legacy challenges are consumed.
 - Disabled or unavailable channels fail before challenge creation/provider invocation. Delivery rejection and indeterminate outcomes retain the existing cleanup behavior. Automated tests use fake gateways/transports only.
+
+
+## M23.4 — Shared authentication form selector
+
+- `AuthenticationFormModel` exposes only the allowlisted enabled visitor channels when the configured default is valid and enabled.
+- `AuthenticationFormRenderer` renders the selector consistently for every shared form and template. Two enabled channels render a native accessible radio group; one enabled channel renders no visible selector and submits the single channel value; invalid/missing default state exposes no client-side selection.
+- The selector is hidden for password-only login, remains visible in OTP states, and is disabled after a challenge is issued. Changing phone resets the challenge UI and makes the selector available again.
+- The browser submits the selected `channel` only. Resend sends `resend_challenge_id` and retains the challenge's original channel. Failed initial delivery leaves the user able to change channel and retry.
+- Persian labels are «روش دریافت کد»، «دریافت کد با پیامک»، and «دریافت کد با تماس صوتی». Error and confirmation copy is channel-neutral.

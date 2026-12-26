@@ -64,6 +64,27 @@
 			return values;
 		}
 
+		get deliveryChannel() {
+			const selected =
+				this.form.querySelector( '[name="delivery_channel"]:checked' ) ||
+				this.form.querySelector( '[name="delivery_channel"]' );
+			return selected && [ 'sms', 'voice' ].includes( selected.value )
+				? selected.value
+				: '';
+		}
+
+		set deliveryChannel( value ) {
+			if ( ! [ 'sms', 'voice' ].includes( value ) ) {
+				return;
+			}
+			const selected = this.form.querySelector(
+				'[name="delivery_channel"][value="' + value + '"]'
+			);
+			if ( selected ) {
+				selected.checked = true;
+			}
+		}
+
 		get challengeId() {
 			return this.form.querySelector( '[name="challenge_id"]' ).value;
 		}
@@ -103,6 +124,9 @@
 			);
 			this.changePhone = form.querySelector( '[data-auth-change-phone]' );
 			this.resend = form.querySelector( '[data-auth-resend]' );
+			this.deliverySelector = form.querySelector(
+				'[data-delivery-selector]'
+			);
 			this.resendTimer = null;
 			this.expiryTimer = null;
 			this.expiryMessage = form.querySelector( '[data-auth-expiry]' );
@@ -151,6 +175,9 @@
 					  ( this.model.mode === 'both' &&
 							this.phoneInput.value.trim().length >= 7 );
 			this.passwordField.hidden = ! shouldShow;
+			if ( this.deliverySelector ) {
+				this.deliverySelector.hidden = this.model.method === 'password';
+			}
 			if ( this.submit && this.model.purpose === 'login' ) {
 				const passwordLogin =
 					this.model.mode === 'password' ||
@@ -233,6 +260,9 @@
 			} );
 			if ( this.resend ) {
 				this.resend.hidden = ! visible;
+			}
+			if ( this.deliverySelector ) {
+				this.deliverySelector.disabled = visible;
 			}
 			if ( ! visible ) {
 				this.clearOtpDigits();
@@ -562,11 +592,22 @@
 			return result;
 		}
 
-		async requestOtp() {
-			const result = await this.request( 'otp/request', {
+		async requestOtp( resend = false ) {
+			const payload = {
 				phone: this.model.phone,
 				purpose: this.model.purpose,
-			} );
+			};
+			const channel = this.model.deliveryChannel;
+			if ( channel ) {
+				payload.channel = channel;
+			}
+			if ( resend && this.model.challengeId ) {
+				payload.resend_challenge_id = this.model.challengeId;
+			}
+			const result = await this.request( 'otp/request', payload );
+			if ( result.channel && [ 'sms', 'voice' ].includes( result.channel ) ) {
+				this.model.deliveryChannel = result.channel;
+			}
 			this.model.challengeId = result.challenge_id;
 			if ( this.view.phoneDisplay ) {
 				this.view.phoneDisplay.textContent = this.model.phone;
@@ -748,6 +789,24 @@
 				}
 			} );
 
+			this.form
+				.querySelectorAll( '[name="delivery_channel"]' )
+				.forEach( ( input ) => {
+					input.addEventListener( 'change', () => {
+						if ( this.model.challengeId ) {
+							return;
+						}
+						this.autoSubmittedPhone = '';
+						if (
+							this.model.phoneDigits.length === 11 &&
+							this.view.phoneInput.checkValidity()
+						) {
+							this.autoSubmittedPhone = this.model.phoneDigits;
+							this.autoRequestOtp();
+						}
+					} );
+				} );
+
 			this.view.phoneInput.addEventListener( 'input', () => {
 				const phone = this.model.phone;
 				if ( this.lastPhone && phone !== this.lastPhone ) {
@@ -884,7 +943,7 @@
 					}
 					this.view.setBusy( true );
 					try {
-						await this.requestOtp();
+						await this.requestOtp( true );
 					} catch ( error ) {
 						this.view.showMessage( error.message, true );
 					} finally {

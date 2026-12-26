@@ -41,3 +41,12 @@ M11.6 owns the presentation template collection. M11.8 owns the Gutenberg block 
 The PHP `AuthenticationFormModel` is the read-only settings/view model, `AuthenticationFormRenderer` is the View, and `AuthenticationController` delegates server requests to `AuthenticationService`. The browser script uses separate `AuthenticationFormModel`, `AuthenticationFormView`, and `AuthenticationFormController` classes. The server remains authoritative for all authentication policy and validation.
 
 When verification mode is `both`, no visible Login method selector is rendered. The password input is progressively revealed after plausible phone input; entering a password selects password login, while leaving it empty continues through OTP. This client-side behavior never checks account existence. See [authentication MVC architecture and UX reference audit](authentication-mvc-and-ux.md).
+
+
+### Visitor delivery-channel selection (M23.4)
+
+- `AuthenticationFormModel` exposes only the allowlisted enabled visitor channels (`sms`, `voice`) when the configured default is also enabled. An invalid or missing default produces no client-side channel controls; the server remains authoritative and fails closed.
+- `AuthenticationFormRenderer` renders the selector once per shared login/registration form, not in individual Basic, DigiKala, Snapp, Tapsi, or Occasion templates. When both channels are enabled it uses a labelled native radio group with the configured default selected. When exactly one channel is enabled it emits only a hidden channel value and no redundant visible selector.
+- The selector uses Persian channel-oriented labels and is hidden for password-only login states. It is disabled while an OTP challenge is active so the channel cannot change mid-challenge; changing the phone resets the challenge UI and re-enables selection.
+- The browser sends only the selected `channel` identifier. A resend includes the current `resend_challenge_id` and the same channel; the server binds delivery to the challenge record. A failed initial request leaves selection available for recovery, including retrying after choosing the other channel.
+- The resolved server response channel is retained in the form state. Provider sender modes, credentials, sender lines, and provider operation names are never rendered or submitted.

@@ -84,6 +84,45 @@ final class AuthenticationFormModel {
 	}
 
 	/**
+	 * Returns the visitor-facing delivery channels only when the configured default is valid.
+	 *
+	 * @return string[]
+	 */
+	public function delivery_channels(): array {
+		$delivery = isset( $this->settings['delivery'] ) && is_array( $this->settings['delivery'] )
+			? $this->settings['delivery']
+			: array();
+		$channels = isset( $delivery['channels'] ) && is_array( $delivery['channels'] )
+			? $delivery['channels']
+			: array();
+		$enabled = array();
+		foreach ( array( 'sms', 'voice' ) as $channel ) {
+			if ( ! empty( $channels[ $channel ]['enabled'] ) ) {
+				$enabled[] = $channel;
+			}
+		}
+		$default = isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
+			? $delivery['default_channel']
+			: '';
+
+		return in_array( $default, $enabled, true ) ? $enabled : array();
+	}
+
+	/**
+	 * Returns the enabled default visitor-facing channel, or an empty value when unavailable.
+	 */
+	public function default_delivery_channel(): string {
+		$delivery = isset( $this->settings['delivery'] ) && is_array( $this->settings['delivery'] )
+			? $this->settings['delivery']
+			: array();
+		$default = isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
+			? $delivery['default_channel']
+			: '';
+
+		return in_array( $default, $this->delivery_channels(), true ) ? $default : '';
+	}
+
+	/**
 	 * Returns an allowlisted template identifier.
 	 *
 	 * @param array $attributes Presentation-only embed overrides.
