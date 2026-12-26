@@ -50,3 +50,12 @@ When verification mode is `both`, no visible Login method selector is rendered. 
 - The selector uses Persian channel-oriented labels and is hidden for password-only login states. It is disabled while an OTP challenge is active so the channel cannot change mid-challenge; changing the phone resets the challenge UI and re-enables selection.
 - The browser sends only the selected `channel` identifier. A resend includes the current `resend_challenge_id` and the same channel; the server binds delivery to the challenge record. A failed initial request leaves selection available for recovery, including retrying after choosing the other channel.
 - The resolved server response channel is retained in the form state. Provider sender modes, credentials, sender lines, and provider operation names are never rendered or submitted.
+
+
+### Delivery selector UX and accessibility (M23.5)
+
+- Use a native fieldset/legend and native radio inputs for the two-channel choice. Keep the labels visible and channel-oriented in Persian; do not replace native radio semantics with clickable generic elements or custom ARIA roles.
+- Each selectable option provides at least a 48px target, a persistent selected treatment, hover feedback, and a clearly visible keyboard focus indicator. Keep the visual order natural in RTL and preserve logical CSS properties.
+- At narrow mobile widths, stack the options into one column and prevent horizontal page overflow. Keep the default channel selected and retain the existing disabled state while a challenge is active.
+- Consume MeliPayamak UI Kit brand, neutral, spacing, radius, and motion tokens when present, with local form-token fallbacks for contexts where the global UI Kit stylesheet is not loaded.
+- Respect prefers-reduced-motion; do not rely on animation to communicate selection, loading, success, or error.

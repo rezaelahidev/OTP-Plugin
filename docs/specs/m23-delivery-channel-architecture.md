@@ -191,3 +191,13 @@ Enabling either SMS or voice requires the Legacy WebService profile to be select
 - The selector is hidden for password-only login, remains visible in OTP states, and is disabled after a challenge is issued. Changing phone resets the challenge UI and makes the selector available again.
 - The browser submits the selected `channel` only. Resend sends `resend_challenge_id` and retains the challenge's original channel. Failed initial delivery leaves the user able to change channel and retry.
 - Persian labels are «روش دریافت کد»، «دریافت کد با پیامک»، and «دریافت کد با تماس صوتی». Error and confirmation copy is channel-neutral.
+
+
+## M23.5 — Persian delivery selector UX and accessibility
+
+- The selector remains a native HTML fieldset and radio group with a Persian legend and explicit, visible labels. Native radio semantics provide the expected keyboard selection behavior; no custom ARIA radio implementation is introduced.
+- Each option has a minimum 48px target height, clear selected and hover states, and a visible focus ring. The group uses two columns when space permits and stacks at narrow widths without horizontal overflow.
+- Layout and spacing use logical CSS properties. Brand, neutral, spacing, radius, and motion values consume the shared MeliPayamak UI Kit tokens when available, with the existing form tokens as scoped fallbacks so embeds remain self-contained.
+- The selector respects prefers-reduced-motion. Existing live status feedback continues to announce request success and failure; selector labels remain concise and provider-neutral.
+- These presentation rules apply through the shared renderer to Basic, DigiKala, Snapp, Tapsi, Occasion, shortcode, block, Elementor, and WooCommerce contexts. No template-specific selector markup is permitted.
+- Automated browser coverage verifies the labelled radio group, native keyboard operation, narrow RTL layout, minimum target size, and reduced-motion behavior.

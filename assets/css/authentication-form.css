@@ -90,59 +90,65 @@
 	margin: 0;
 	padding: 0;
 	border: 0;
+	color: inherit;
 }
 
 .mp-otp-auth__delivery legend {
-	margin-block-end: 0.55rem;
+	margin-block-end: var(--mp-space-3, 0.75rem);
 	padding: 0;
-	color: var(--mp-otp-text);
+	color: var(--mp-neutral-900, var(--mp-otp-text));
 	font: inherit;
-	font-weight: 600;
+	font-size: var(--mp-fs-sm, 0.875rem);
+	font-weight: 500;
+	line-height: 1.8;
 }
 
 .mp-otp-auth__delivery-options {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.65rem;
+	gap: var(--mp-space-2, 0.5rem);
 }
 
 .mp-otp-auth__delivery-option {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	gap: 0.55rem;
+	justify-content: flex-start;
+	gap: var(--mp-space-2, 0.5rem);
 	min-width: 0;
-	min-height: 3rem;
-	padding: 0.65rem 0.8rem;
-	border: 1px solid var(--mp-otp-border);
-	border-radius: var(--mp-otp-radius);
-	background: var(--mp-otp-field-bg);
-	color: var(--mp-otp-text);
+	min-height: 48px;
+	padding: 10px 15px;
+	border: 1px solid var(--mp-neutral-200, var(--mp-otp-border));
+	border-radius: var(--mp-radius-input, var(--mp-otp-radius));
+	background: var(--mp-neutral-0, var(--mp-otp-field-bg));
+	color: var(--mp-neutral-700, var(--mp-otp-text));
 	cursor: pointer;
 	font: inherit;
-	line-height: 1.6;
+	line-height: 1.8;
+	text-align: start;
 	transition:
-		border-color 160ms ease,
-		background-color 160ms ease,
-		color 160ms ease;
+		border-color var(--mp-fast, 150ms) var(--mp-ease, ease-in-out),
+		background-color var(--mp-fast, 150ms) var(--mp-ease, ease-in-out),
+		color var(--mp-fast, 150ms) var(--mp-ease, ease-in-out),
+		box-shadow var(--mp-fast, 150ms) var(--mp-ease, ease-in-out);
+}
+
+.mp-otp-auth__delivery-option:hover {
+	border-color: var(--mp-brand-500, var(--mp-otp-accent));
 }
 
 .mp-otp-auth__delivery-option:has(input:checked) {
-	border-color: var(--mp-otp-accent);
-	background: color-mix(
-		in srgb,
-		var(--mp-otp-accent) 7%,
-		var(--mp-otp-field-bg)
-	);
-	color: var(--mp-otp-accent);
+	border-color: var(--mp-brand-500, var(--mp-otp-accent));
+	background: var(--mp-brand-50, var(--mp-otp-field-bg));
+	box-shadow: inset 0 0 0 1px var(--mp-brand-500, var(--mp-otp-accent));
+	color: var(--mp-neutral-900, var(--mp-otp-text));
 }
 
 .mp-otp-auth__delivery-option input {
-	flex: 0 0 auto;
-	width: 1rem;
-	height: 1rem;
+	flex: 0 0 18px;
+	width: 18px;
+	height: 18px;
 	margin: 0;
-	accent-color: var(--mp-otp-accent);
+	accent-color: var(--mp-brand-500, var(--mp-otp-accent));
 }
 
 .mp-otp-auth__delivery-option:focus-within {
@@ -151,16 +157,22 @@
 }
 
 .mp-otp-auth__delivery:disabled {
-	opacity: 0.72;
+	opacity: 0.62;
 }
 
 .mp-otp-auth__delivery:disabled .mp-otp-auth__delivery-option {
-	cursor: default;
+	cursor: not-allowed;
 }
 
 @media (max-width: 420px) {
 	.mp-otp-auth__delivery-options {
 		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mp-otp-auth__delivery-option {
+		transition: none;
 	}
 }
 
