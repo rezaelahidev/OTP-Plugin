@@ -186,6 +186,8 @@ final class MeliPayamakAccountOverviewService {
 		if (
 			! is_array( $payload ) ||
 			! array_key_exists( 'RetStatus', $payload ) ||
+			! array_key_exists( 'StrRetStatus', $payload ) ||
+			! is_string( $payload['StrRetStatus'] ) ||
 			! array_key_exists( 'Value', $payload )
 		) {
 			return array( 'status' => 'invalid_response' );
@@ -199,7 +201,7 @@ final class MeliPayamakAccountOverviewService {
 			return array( 'status' => 'invalid_response' );
 		}
 
-		if ( 1 !== (int) $ret_status ) {
+		if ( 1 !== (int) $ret_status || 0 !== strcasecmp( trim( $payload['StrRetStatus'] ), 'ok' ) ) {
 			return array( 'status' => 'rejected' );
 		}
 
