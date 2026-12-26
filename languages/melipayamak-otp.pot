@@ -2995,3 +2995,16 @@ msgstr ""
 #: includes/Admin/DashboardAccountOverviewController.php
 msgid "Please wait before refreshing account information again."
 msgstr ""
+
+
+#: src/admin/tabs.ts
+msgid "Dedicated lines"
+msgstr ""
+
+#: src/admin/tabs.ts
+msgid "Purchased credentials (provider support pending)"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider’s dedicated-line response contract has not been verified yet."
+msgstr ""
