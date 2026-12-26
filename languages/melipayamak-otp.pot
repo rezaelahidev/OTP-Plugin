@@ -2946,3 +2946,116 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider's daily sent-SMS counter is currently unavailable."
 msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "MeliPayamak connection"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection established"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Your website is connected to your MeliPayamak account."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Login details were not accepted"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Account details not entered"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Enter your MeliPayamak web-service username and password in General settings to view your account information."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection could not be checked"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Connection status unavailable"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "We could not reach MeliPayamak to check your account. Please try again in a little while."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "We could not load your account information. Please try again."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "We could not confirm this information with MeliPayamak. Please try again."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The latest update was not successful. The last saved account information is shown instead."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Open MeliPayamak settings"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Updating account information…"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Update account information"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Dedicated sender numbers"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "No dedicated sender numbers are registered for this account."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The list of dedicated sender numbers is not available right now."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Dedicated sender numbers registered for your MeliPayamak account are shown here."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "SMS messages sent today"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Today's sent-message count is not available right now."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The number of SMS messages sent today from your MeliPayamak account."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Account balance"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Rials"
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Your account balance is not available right now."
+msgstr ""
+
+#: src/admin/components/SectionPanels.tsx
+msgid "This is the remaining balance in your MeliPayamak account. The amount is shown in rials; 10 rials equal 1 toman."
+msgstr ""
