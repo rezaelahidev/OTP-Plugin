@@ -214,4 +214,18 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( '900.25', $overview['credits']['amount'] );
 		$this->assertTrue( $overview['stale'] );
 	}
+
+	public function test_non_ok_text_status_cannot_claim_a_connected_account(): void {
+		$this->configure_credentials();
+		$filter = $this->mock_provider_response(
+			'{"Value":"100","RetStatus":1,"StrRetStatus":"InvalidData"}'
+		);
+
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		remove_filter( 'pre_http_request', $filter, 10 );
+		$this->assertSame( 'unavailable', $overview['connection']['status'] );
+		$this->assertSame( 'unavailable', $overview['credits']['status'] );
+	}
+
 }
