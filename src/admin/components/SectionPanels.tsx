@@ -153,14 +153,16 @@ const backupLineLabels = [
 	__( 'Backup line 2', 'melipayamak-otp' ),
 ];
 
-type DashboardConnectionCardProps = {
+type DashboardAccountOverviewCardsProps = {
 	active: boolean;
 };
 
-function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
+function DashboardAccountOverviewCards( {
+	active,
+}: DashboardAccountOverviewCardsProps ) {
 	const bootstrap = window.melipayamakOtpAdmin?.bootstrap;
 	const [ snapshot, setSnapshot ] =
-		useState< DashboardConnectionSnapshot | null >( null );
+		useState< DashboardAccountOverviewSnapshot | null >( null );
 	const [ loading, setLoading ] = useState( active );
 	const [ loadError, setLoadError ] = useState( false );
 	const [ retryCount, setRetryCount ] = useState( 0 );
@@ -199,7 +201,7 @@ function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
 
 				if (
 					! response.ok ||
-					! isDashboardConnectionSnapshot( responseData )
+					! isDashboardAccountOverviewSnapshot( responseData )
 				) {
 					throw new Error( 'Invalid account overview response.' );
 				}
@@ -227,74 +229,127 @@ function DashboardConnectionCard( { active }: DashboardConnectionCardProps ) {
 	const statusCopy = snapshot
 		? getDashboardConnectionCopy( snapshot.connection.status )
 		: null;
+	const numberFormatter = new Intl.NumberFormat();
+
+	function renderMetricValue(
+		status: DashboardMetricStatus,
+		count: number | null
+	): string {
+		if ( status === 'available' && count !== null ) {
+			return numberFormatter.format( count );
+		}
+
+		return status === 'error'
+			? __( 'Could not verify', 'melipayamak-otp' )
+			: __( 'Unavailable', 'melipayamak-otp' );
+	}
 
 	return (
-		<SettingsCard
-			title={ __( 'Connection status', 'melipayamak-otp' ) }
-			className="otp-app__connection-card"
-		>
-			{ loading && (
-				<p className="otp-app__status-value" role="status" aria-live="polite">
-					{ __( 'Loading connection status…', 'melipayamak-otp' ) }
-				</p>
-			) }
-			{ ! loading && loadError && (
-				<div
-					role="alert"
-					className="otp-app__connection-message is-error"
-				>
-					<strong>{ __( 'Could not load status', 'melipayamak-otp' ) }</strong>
-					<p>
-						{ __(
-							'The account status could not be loaded. Try again or reload the dashboard.',
-							'melipayamak-otp'
-						) }
+		<>
+			<SettingsCard
+				title={ __( 'Connection status', 'melipayamak-otp' ) }
+				className="otp-app__connection-card"
+			>
+				{ loading && (
+					<p className="otp-app__status-value" role="status" aria-live="polite">
+						{ __( 'Loading connection status…', 'melipayamak-otp' ) }
 					</p>
-					<button
-						className="button button-secondary"
-						type="button"
-						onClick={ () => setRetryCount( ( count ) => count + 1 ) }
-					>
-						{ __( 'Try again', 'melipayamak-otp' ) }
-					</button>
-				</div>
-			) }
-			{ ! loading && ! loadError && snapshot && statusCopy && (
-				<div
-					className={ `otp-app__connection-message is-${ snapshot.connection.status }` }
-				>
-					<p
-						className="otp-app__status-value"
-						role="status"
-						aria-live="polite"
-					>
-						{ statusCopy.label }
-					</p>
-					<p className="otp-app__field-description">
-						{ statusCopy.description }
-					</p>
-					{ snapshot.stale && (
-						<p className="otp-app__connection-stale" role="status">
+				) }
+				{ ! loading && loadError && (
+					<div role="alert" className="otp-app__connection-message is-error">
+						<strong>{ __( 'Could not load status', 'melipayamak-otp' ) }</strong>
+						<p>
 							{ __(
-								'Showing cached information; the latest refresh is not available.',
+								'The account status could not be loaded. Try again or reload the dashboard.',
 								'melipayamak-otp'
 							) }
 						</p>
-					) }
-				</div>
-			) }
-			{ ! loading && ! loadError && ! snapshot && (
+						<button
+							className="button button-secondary"
+							type="button"
+							onClick={ () => setRetryCount( ( count ) => count + 1 ) }
+						>
+							{ __( 'Try again', 'melipayamak-otp' ) }
+						</button>
+					</div>
+				) }
+				{ ! loading && ! loadError && snapshot && statusCopy && (
+					<div className={ 'otp-app__connection-message is-' + snapshot.connection.status }>
+						<p className="otp-app__status-value" role="status" aria-live="polite">
+							{ statusCopy.label }
+						</p>
+						<p className="otp-app__field-description">
+							{ statusCopy.description }
+						</p>
+						{ snapshot.stale && (
+							<p className="otp-app__connection-stale" role="status">
+								{ __(
+									'Showing cached information; the latest refresh is not available.',
+									'melipayamak-otp'
+								) }
+							</p>
+						) }
+					</div>
+				) }
+				{ ! loading && ! loadError && ! snapshot && (
+					<p className="otp-app__status-value" role="status" aria-live="polite">
+						{ __( 'Connection status has not been loaded.', 'melipayamak-otp' ) }
+					</p>
+				) }
+				<a
+					className="button button-secondary otp-app__connection-settings"
+					href="#general"
+				>
+					{ __( 'Manage melipayamak credentials', 'melipayamak-otp' ) }
+				</a>
+			</SettingsCard>
+			<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
 				<p className="otp-app__status-value" role="status" aria-live="polite">
-					{ __( 'Connection status has not been loaded.', 'melipayamak-otp' ) }
+					{ loading
+						? __( 'Loading…', 'melipayamak-otp' )
+						: loadError || ! snapshot
+							? __( 'Unavailable', 'melipayamak-otp' )
+							: renderMetricValue( snapshot.dedicated_lines.status, snapshot.dedicated_lines.count ) }
 				</p>
-			) }
-			<a
-				className="button button-secondary otp-app__connection-settings"
-				href="#general"
-			>
-				{ __( 'Manage melipayamak credentials', 'melipayamak-otp' ) }
-			</a>
-		</SettingsCard>
+				<p className="otp-app__field-description">
+					{ __(
+						'The provider’s active-line status contract has not been verified yet.',
+						'melipayamak-otp'
+					) }
+				</p>
+				{ snapshot?.stale && ! loading && (
+					<p className="otp-app__connection-stale" role="status">
+						{ __(
+							'Showing cached information; the latest refresh is not available.',
+							'melipayamak-otp'
+						) }
+					</p>
+				) }
+			</SettingsCard>
+			<SettingsCard title={ __( 'SMS sent today', 'melipayamak-otp' ) }>
+				<p className="otp-app__status-value" role="status" aria-live="polite">
+					{ loading
+						? __( 'Loading…', 'melipayamak-otp' )
+						: loadError || ! snapshot
+							? __( 'Unavailable', 'melipayamak-otp' )
+							: renderMetricValue( snapshot.today_sent.status, snapshot.today_sent.count ) }
+				</p>
+				<p className="otp-app__field-description">
+					{ __(
+						'The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet.',
+						'melipayamak-otp'
+					) }
+				</p>
+				{ snapshot?.stale && ! loading && (
+					<p className="otp-app__connection-stale" role="status">
+						{ __(
+							'Showing cached information; the latest refresh is not available.',
+							'melipayamak-otp'
+						) }
+					</p>
+				) }
+			</SettingsCard>
+		</>
 	);
 }
 
@@ -648,19 +703,7 @@ export function SectionPanels( {
 	const panels: Record< string, ReactNode > = {
 		dashboard: (
 			<div className="otp-app__card-grid">
-				<DashboardConnectionCard active={ activeTabId === 'dashboard' } />
-				<SettingsCard title={ __( 'Active lines', 'melipayamak-otp' ) }>
-					<p className="otp-app__status-value">
-						{ __( 'Unavailable', 'melipayamak-otp' ) }
-					</p>
-				</SettingsCard>
-				<SettingsCard
-					title={ __( 'SMS sent today', 'melipayamak-otp' ) }
-				>
-					<p className="otp-app__status-value">
-						{ __( 'Unavailable', 'melipayamak-otp' ) }
-					</p>
-				</SettingsCard>
+				<DashboardAccountOverviewCards active={ activeTabId === 'dashboard' } />
 				<SettingsCard
 					title={ __( 'SMS received today', 'melipayamak-otp' ) }
 				>
