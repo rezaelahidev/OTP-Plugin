@@ -21,7 +21,7 @@ final class AuthenticationLandingPageTemplate {
 
 	public const CLASSIC_TEMPLATE = 'melipayamak-otp-authentication-landing-page.php';
 
-	public const BLOCK_TEMPLATE = 'melipayamak-otp//authentication-landing-page';
+	public const BLOCK_TEMPLATE_SLUG = 'authentication-landing-page';
 
 	/**
 	 * Absolute plugin directory.
@@ -79,13 +79,16 @@ final class AuthenticationLandingPageTemplate {
 			return;
 		}
 
+		$plugin_slug   = sanitize_key( basename( rtrim( $this->plugin_directory, '/\\' ) ) );
+		$template_name = $plugin_slug . '//' . self::BLOCK_TEMPLATE_SLUG;
+
 		register_block_template(
-			self::BLOCK_TEMPLATE,
+			$template_name,
 			array(
 				'title'       => __( 'Login/Register', 'melipayamak-otp' ),
 				'content'     => '<!-- wp:post-content /-->',
 				'post_types'  => array( 'page' ),
-				'plugin'      => 'melipayamak-otp',
+				'plugin'      => $plugin_slug,
 			)
 		);
 	}
