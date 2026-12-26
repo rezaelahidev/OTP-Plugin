@@ -175,7 +175,7 @@ Automated tests use fake provider transports and intercepted WordPress HTTP requ
 
 ## Operational limitations
 
-- The Dashboard verifies the Legacy WebService connection and reads the provider-reported account-credit value through the read-only REST `GetCredit` operation. The value is displayed without assigning a currency or unit because the response does not define one. The result is cached for five minutes and administrators can request a rate-limited manual refresh.
+- The Dashboard verifies the Legacy WebService connection and reads the remaining account balance through the read-only REST `GetCredit2` operation. The balance is displayed in Iranian rials, as defined by the provider. The result is cached for five minutes and administrators can request a rate-limited manual refresh.
 - The Dashboard displays dedicated lines returned by the read-only REST `GetUserNumbers` operation and today's sent count from the `GetTodaySentResult` integer returned by the HTTPS Actions SOAP operation. Dedicated lines are display-only; the UI does not infer active/inactive status. The daily counter is displayed directly without a local timezone calculation. Purchased credentials/entitlements are not part of Dashboard scope.
 - Credential values are stored in the site's non-autoloaded WordPress option without encryption at rest. Credential writes require HTTPS except for the verified local-development allowance. Saved values are never sent back to the browser.
 - A configured sender mode and saved credentials do not prove that the provider account, sender line, approved pattern, or message is valid. The explicit administrator test action is the live verification step.
@@ -185,7 +185,7 @@ Automated tests use fake provider transports and intercepted WordPress HTTP requ
 
 ## Dashboard account overview verification
 
-The Dashboard's read-only account check uses the saved Legacy WebService credentials on the server and calls MeliPayamak's HTTPS REST GetCredit operation. A valid provider success response establishes the Connected state and supplies the displayed account-credit value; no credentials or raw provider response are sent to the browser. The five-minute snapshot cache can be bypassed with the administrator-only **Refresh account data** action, which is rate-limited.
+The Dashboard's read-only account check uses the saved Legacy WebService credentials on the server and calls MeliPayamak's HTTPS REST GetCredit2 operation with a JSON request body. A valid provider success response establishes the connected state and supplies the account balance in Iranian rials; no credentials or raw provider response are sent to the browser. The five-minute snapshot cache can be bypassed with the administrator-only **Update account information** action, which is rate-limited.
 
 To verify the integration against a real account, configure the Legacy WebService profile in WordPress → OTP-Plugin → General, then open the Dashboard and use **Refresh account data**. Do not share credentials or raw provider responses in issues, logs, screenshots, or support requests. The site-side account and browser acceptance checklist is maintained in [the M22 account-data specification](docs/specs/m22-dashboard-account-data.md#19-site-side-provider-verification-runbook).
 
