@@ -23,12 +23,25 @@ type DashboardCountMetric = {
 	count: number | null;
 };
 
+type DashboardCreditMetric = {
+	status: DashboardMetricStatus;
+	amount: string | null;
+	unit: string | null;
+};
+
+type DashboardPurchasedEntitlements = {
+	status: DashboardMetricStatus;
+	items: Array<{ label: string }>;
+};
+
 export type DashboardAccountOverviewSnapshot = DashboardConnectionSnapshot & {
 	dedicated_lines: DashboardCountMetric & { items: unknown[] };
 	today_sent: DashboardCountMetric & {
 		date: string | null;
 		timezone: string | null;
 	};
+	credits: DashboardCreditMetric;
+	purchased_entitlements: DashboardPurchasedEntitlements;
 };
 
 export function isDashboardConnectionSnapshot(
@@ -74,6 +87,46 @@ function isCountMetric( value: unknown ): value is DashboardCountMetric {
 	);
 }
 
+function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
+	if ( ! value || typeof value !== 'object' ) {
+		return false;
+	}
+	const metric = value as Partial< DashboardCreditMetric >;
+	return (
+		[ 'available', 'unavailable', 'error' ].includes( metric.status as string ) &&
+		( metric.amount === null ||
+			( typeof metric.amount === 'string' &&
+				/^\\d+(?:\\.\\d+)?$/.test( metric.amount ) ) ) &&
+		( metric.unit === null ||
+			( typeof metric.unit === 'string' && metric.unit.trim().length > 0 ) ) &&
+		( metric.status !== 'available' ||
+			( typeof metric.amount === 'string' &&
+				metric.amount.length > 0 &&
+				typeof metric.unit === 'string' &&
+				metric.unit.trim().length > 0 ) )
+	);
+}
+
+function isPurchasedEntitlements(
+	value: unknown
+): value is DashboardPurchasedEntitlements {
+	if ( ! value || typeof value !== 'object' ) {
+		return false;
+	}
+	const metric = value as Partial< DashboardPurchasedEntitlements >;
+	return (
+		[ 'available', 'unavailable', 'error' ].includes( metric.status as string ) &&
+		Array.isArray( metric.items ) &&
+		metric.items.every(
+			( item ) =>
+				Boolean( item ) &&
+				typeof item === 'object' &&
+				typeof ( item as { label?: unknown } ).label === 'string' &&
+				( item as { label: string } ).label.trim().length > 0
+		)
+	);
+}
+
 export function isDashboardAccountOverviewSnapshot(
 	value: unknown
 ): value is DashboardAccountOverviewSnapshot {
@@ -86,6 +139,8 @@ export function isDashboardAccountOverviewSnapshot(
 		isCountMetric( snapshot.dedicated_lines ) &&
 		Array.isArray( snapshot.dedicated_lines.items ) &&
 		isCountMetric( snapshot.today_sent ) &&
+		isCreditMetric( snapshot.credits ) &&
+		isPurchasedEntitlements( snapshot.purchased_entitlements ) &&
 		( snapshot.today_sent.date === null ||
 			typeof snapshot.today_sent.date === 'string' ) &&
 		( snapshot.today_sent.timezone === null ||
