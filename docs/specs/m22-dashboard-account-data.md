@@ -70,7 +70,7 @@ The official `SmsRest` source constructs the REST base as `https://rest.payamak-
 - `https://rest.payamak-panel.com/api/SendSMS/GetCredit`
 - `https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers`
 
-The SDK's `execute()` disables SSL peer and host verification and does not impose bounded timeout/response-size behavior. This code must not be reused. OTP-Plugin implements its own WordPress HTTP request for GetCredit with TLS verification enabled, redirects disabled, a bounded timeout, a bounded response size, and strict response validation. The account probe uses form encoding to match the official PHP SDK request.
+The SDK's `execute()` disables SSL peer and host verification and does not impose bounded timeout/response-size behavior. This code must not be reused. OTP-Plugin implements its own WordPress HTTP requests for GetCredit and GetUserNumbers with TLS verification enabled, redirects disabled, a bounded timeout, a bounded response size, and strict response validation. Both REST requests use form encoding to match the official PHP SDK request.
 
 The official Go SDK invokes SOAP GetTodaySent with username/password against https://api.payamak-panel.com/post/actions.asmx and uses the SOAPAction http://tempuri.org/GetTodaySent. The provider response contract exposes GetTodaySentResult as an integer counter. The plugin uses this HTTPS endpoint directly with TLS verification, redirects disabled, bounded timeout/response size, and a strict scalar-result parser. No timezone conversion is performed.
 
