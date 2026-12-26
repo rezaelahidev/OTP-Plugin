@@ -196,6 +196,7 @@ export interface AdminBootstrap {
 	testUrl: string;
 	logsUrl: string;
 	accountOverviewUrl?: string;
+	accountOverviewRefreshUrl?: string;
 	timezone?: string;
 	siteLocale?: string;
 	locale?: string;
