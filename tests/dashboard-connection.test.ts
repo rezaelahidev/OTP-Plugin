@@ -77,6 +77,15 @@ describe( 'dashboard account overview contract', () => {
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
 	} );
 
+	it( 'accepts provider-defined purchased entitlement labels', () => {
+		const overview = createOverview();
+		overview.purchased_entitlements = {
+			status: 'available',
+			items: [ { label: 'Dedicated service access' } ],
+		};
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+	} );
+
 	it( 'rejects malformed credit amounts and entitlement labels', () => {
 		const overview = createOverview();
 		overview.credits = { status: 'available', amount: '1,250', unit: 'SMS credits' };
