@@ -495,7 +495,7 @@ function DashboardAccountOverviewCards( {
 									</>
 								)
 								: snapshot.credits.status === 'error'
-									? __( 'We could not confirm this information with MeliPayamak. Please try again.', 'melipayamak-otp' )
+									? __( 'Could not verify', 'melipayamak-otp' )
 									: __( 'Unavailable', 'melipayamak-otp' ) }
 				</p>
 				<p className="otp-app__field-description">
