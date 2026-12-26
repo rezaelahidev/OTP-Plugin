@@ -393,6 +393,77 @@ function DashboardAccountOverviewCards( {
 						) }
 					</p>
 				) }
+			<SettingsCard title={ __( 'SMS credits', 'melipayamak-otp' ) }>
+				<p className="otp-app__status-value" role="status" aria-live="polite">
+					{ loading
+						? __( 'Loading…', 'melipayamak-otp' )
+						: loadError || ! snapshot
+							? __( 'Unavailable', 'melipayamak-otp' )
+							: snapshot.credits.status === 'available' &&
+								snapshot.credits.amount !== null &&
+								snapshot.credits.unit !== null
+								? `${ snapshot.credits.amount } ${ snapshot.credits.unit }`
+								: snapshot.credits.status === 'error'
+									? __( 'Could not verify', 'melipayamak-otp' )
+									: __( 'Unavailable', 'melipayamak-otp' ) }
+				</p>
+				<p className="otp-app__field-description">
+					{ getMetricDescription(
+						snapshot?.credits.status,
+						'The provider credit response and its unit have not been verified yet.'
+					) }
+				</p>
+				{ snapshot?.stale && ! loading && (
+					<p className="otp-app__connection-stale" role="status">
+						{ __(
+							'Showing cached information; the latest refresh is not available.',
+							'melipayamak-otp'
+						) }
+					</p>
+				) }
+			</SettingsCard>
+			<SettingsCard title={ __( 'Purchased credentials', 'melipayamak-otp' ) }>
+				{ loading && (
+					<p className="otp-app__status-value" role="status" aria-live="polite">
+						{ __( 'Loading…', 'melipayamak-otp' ) }
+					</p>
+				) }
+				{ ! loading && ( loadError || ! snapshot ||
+					snapshot.purchased_entitlements.status !== 'available' ) && (
+					<p className="otp-app__status-value" role="status" aria-live="polite">
+						{ ! snapshot || loadError || snapshot.purchased_entitlements.status === 'unavailable'
+							? __( 'Unavailable', 'melipayamak-otp' )
+							: __( 'Could not verify', 'melipayamak-otp' ) }
+					</p>
+				) }
+				{ ! loading && snapshot?.purchased_entitlements.status === 'available' && (
+					snapshot.purchased_entitlements.items.length > 0 ? (
+						<ul className="otp-app__description-list">
+							{ snapshot.purchased_entitlements.items.map( ( item, index ) => (
+								<li key={ index }>{ item.label }</li>
+							) ) }
+						</ul>
+					) : (
+						<p className="otp-app__field-description">
+							{ __( 'The provider reported no purchased credentials.', 'melipayamak-otp' ) }
+						</p>
+					)
+				) }
+				<p className="otp-app__field-description">
+					{ getMetricDescription(
+						snapshot?.purchased_entitlements.status,
+						'The provider has not confirmed a purchased-credentials data contract.'
+					) }
+				</p>
+				{ snapshot?.stale && ! loading && (
+					<p className="otp-app__connection-stale" role="status">
+						{ __(
+							'Showing cached information; the latest refresh is not available.',
+							'melipayamak-otp'
+						) }
+					</p>
+				) }
+			</SettingsCard>
 			</SettingsCard>
 		</>
 	);
