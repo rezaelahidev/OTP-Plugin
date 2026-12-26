@@ -587,6 +587,15 @@ final class AuthenticationServiceTest extends TestCase {
 			);
 			$settings['otp']['sender_mode'] = $mode;
 			$settings['otp']['sender_line'] = '50004001';
+			if ( 'voice' === $mode ) {
+				$settings['otp']['sender_mode'] = 'unconfigured';
+				$settings['delivery']['channels']['sms']['enabled'] = false;
+				$settings['delivery']['channels']['voice']['enabled'] = true;
+				$settings['delivery']['default_channel'] = 'voice';
+			} else {
+				$settings['delivery']['channels']['sms']['enabled'] = true;
+				$settings['delivery']['default_channel'] = 'sms';
+			}
 
 			if ( 'specific' === $mode ) {
 				$settings['otp']['custom_message'] = 'Your login code is {{otp}}.';
@@ -600,7 +609,7 @@ final class AuthenticationServiceTest extends TestCase {
 			}
 
 			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
-			$configuration = MeliPayamakProviderConfiguration::from_settings( get_option( 'melipayamak_otp_settings' ) );
+			$configuration = MeliPayamakProviderConfiguration::from_settings( get_option( 'melipayamak_otp_settings' ), 'voice' === $mode ? 'voice' : 'sms' );
 			$this->assertInstanceOf( MeliPayamakProviderConfiguration::class, $configuration, $mode );
 			$this->assertSame( $expected['configuration'], $configuration->mode(), $mode );
 
