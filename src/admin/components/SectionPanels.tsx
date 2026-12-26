@@ -733,12 +733,15 @@ export function SectionPanels( {
 		const channels = disableDelivery
 			? { sms: { enabled: false }, voice: { enabled: false } }
 			: settings.delivery.channels;
-		const defaultChannel = disableDelivery ? '' : settings.delivery.default_channel;
+		const defaultChannel = disableDelivery
+			? ''
+			: settings.delivery.default_channel;
 		onChange( {
 			...settings,
 			credentials: {
 				...settings.credentials,
-				auth_model: authModel as OtpSettings[ 'credentials' ][ 'auth_model' ],
+				auth_model:
+					authModel as OtpSettings[ 'credentials' ][ 'auth_model' ],
 			},
 			delivery: { channels, default_channel: defaultChannel },
 		} );
@@ -921,19 +924,39 @@ export function SectionPanels( {
 		updateOtp( { sender_mode: value as SenderMode } );
 	}
 
-	function updateDeliveryChannel( channel: 'sms' | 'voice', enabled: boolean ) {
-		const channels = { ...settings.delivery.channels, [ channel ]: { enabled } };
+	function updateDeliveryChannel(
+		channel: 'sms' | 'voice',
+		enabled: boolean
+	) {
+		const channels = {
+			...settings.delivery.channels,
+			[ channel ]: { enabled },
+		};
 		let defaultChannel = settings.delivery.default_channel;
 		if ( enabled && ! defaultChannel ) {
 			defaultChannel = channel;
 		} else if ( ! enabled && defaultChannel === channel ) {
-			defaultChannel = channels.sms.enabled ? 'sms' : channels.voice.enabled ? 'voice' : '';
+			defaultChannel = channels.sms.enabled
+				? 'sms'
+				: channels.voice.enabled
+				? 'voice'
+				: '';
 		}
-		onChange( { ...settings, delivery: { channels, default_channel: defaultChannel } } );
+		onChange( {
+			...settings,
+			delivery: { channels, default_channel: defaultChannel },
+		} );
 	}
 
 	function setDefaultDeliveryChannel( value: string ) {
-		onChange( { ...settings, delivery: { ...settings.delivery, default_channel: value as OtpSettings['delivery']['default_channel'] } } );
+		onChange( {
+			...settings,
+			delivery: {
+				...settings.delivery,
+				default_channel:
+					value as OtpSettings[ 'delivery' ][ 'default_channel' ],
+			},
+		} );
 	}
 
 	async function sendTestCode() {
@@ -1271,41 +1294,151 @@ export function SectionPanels( {
 						} }
 					</TabPanel>
 				</SettingsCard>
-				<SettingsCard title={ __( 'Visitor delivery channels', 'melipayamak-otp' ) } wide>
+				<SettingsCard
+					title={ __(
+						'Visitor delivery channels',
+						'melipayamak-otp'
+					) }
+					wide
+				>
 					<p className="otp-app__field-description">
-						{ __( 'Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above.', 'melipayamak-otp' ) }
+						{ __(
+							'Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above.',
+							'melipayamak-otp'
+						) }
 					</p>
 					<ToggleControl
 						id="delivery-channel-sms"
 						label={ __( 'SMS text message', 'melipayamak-otp' ) }
 						checked={ settings.delivery.channels.sms.enabled }
-						disabled={ ( settings.otp.sender_mode === 'unconfigured' || settings.credentials.auth_model !== 'legacy_webservice' || ! settings.credentials.legacy_webservice.username_configured || ! settings.credentials.legacy_webservice.password_configured ) && ! settings.delivery.channels.sms.enabled }
-						description={ settings.otp.sender_mode === 'unconfigured' ? __( 'First configure an SMS sender method above.', 'melipayamak-otp' ) : settings.credentials.auth_model !== 'legacy_webservice' ? __( 'Select the Legacy WebService profile above before enabling SMS delivery.', 'melipayamak-otp' ) : ( ! settings.credentials.legacy_webservice.username_configured || ! settings.credentials.legacy_webservice.password_configured ) ? __( 'Save both Legacy WebService username and password before enabling SMS delivery.', 'melipayamak-otp' ) : __( 'Visitors can request their code by text message.', 'melipayamak-otp' ) }
-						onChange={ ( enabled ) => updateDeliveryChannel( 'sms', enabled ) }
+						disabled={
+							( settings.otp.sender_mode === 'unconfigured' ||
+								settings.credentials.auth_model !==
+									'legacy_webservice' ||
+								! settings.credentials.legacy_webservice
+									.username_configured ||
+								! settings.credentials.legacy_webservice
+									.password_configured ) &&
+							! settings.delivery.channels.sms.enabled
+						}
+						description={
+							settings.otp.sender_mode === 'unconfigured'
+								? __(
+										'First configure an SMS sender method above.',
+										'melipayamak-otp'
+								  )
+								: settings.credentials.auth_model !==
+								  'legacy_webservice'
+								? __(
+										'Select the Legacy WebService profile above before enabling SMS delivery.',
+										'melipayamak-otp'
+								  )
+								: ! settings.credentials.legacy_webservice
+										.username_configured ||
+								  ! settings.credentials.legacy_webservice
+										.password_configured
+								? __(
+										'Save both Legacy WebService username and password before enabling SMS delivery.',
+										'melipayamak-otp'
+								  )
+								: __(
+										'Visitors can request their code by text message.',
+										'melipayamak-otp'
+								  )
+						}
+						onChange={ ( enabled ) =>
+							updateDeliveryChannel( 'sms', enabled )
+						}
 					/>
 					<ToggleControl
 						id="delivery-channel-voice"
 						label={ __( 'Voice call', 'melipayamak-otp' ) }
 						checked={ settings.delivery.channels.voice.enabled }
-						disabled={ ( settings.credentials.auth_model !== 'legacy_webservice' || ! settings.credentials.legacy_webservice.username_configured || ! settings.credentials.legacy_webservice.password_configured ) && ! settings.delivery.channels.voice.enabled }
-						description={ settings.credentials.auth_model !== 'legacy_webservice' ? __( 'Select the Legacy WebService profile above to enable voice calls.', 'melipayamak-otp' ) : ( ! settings.credentials.legacy_webservice.username_configured || ! settings.credentials.legacy_webservice.password_configured ) ? __( 'Save both Legacy WebService username and password before enabling voice delivery.', 'melipayamak-otp' ) : __( 'Visitors can receive their code in an automated voice call.', 'melipayamak-otp' ) }
-						onChange={ ( enabled ) => updateDeliveryChannel( 'voice', enabled ) }
+						disabled={
+							( settings.credentials.auth_model !==
+								'legacy_webservice' ||
+								! settings.credentials.legacy_webservice
+									.username_configured ||
+								! settings.credentials.legacy_webservice
+									.password_configured ) &&
+							! settings.delivery.channels.voice.enabled
+						}
+						description={
+							settings.credentials.auth_model !==
+							'legacy_webservice'
+								? __(
+										'Select the Legacy WebService profile above to enable voice calls.',
+										'melipayamak-otp'
+								  )
+								: ! settings.credentials.legacy_webservice
+										.username_configured ||
+								  ! settings.credentials.legacy_webservice
+										.password_configured
+								? __(
+										'Save both Legacy WebService username and password before enabling voice delivery.',
+										'melipayamak-otp'
+								  )
+								: __(
+										'Visitors can receive their code in an automated voice call.',
+										'melipayamak-otp'
+								  )
+						}
+						onChange={ ( enabled ) =>
+							updateDeliveryChannel( 'voice', enabled )
+						}
 					/>
 					<SelectControl
 						id="delivery-default-channel"
-						label={ __( 'Default delivery method', 'melipayamak-otp' ) }
+						label={ __(
+							'Default delivery method',
+							'melipayamak-otp'
+						) }
 						value={ settings.delivery.default_channel }
-						disabled={ ! settings.delivery.channels.sms.enabled && ! settings.delivery.channels.voice.enabled }
+						disabled={
+							! settings.delivery.channels.sms.enabled &&
+							! settings.delivery.channels.voice.enabled
+						}
 						options={ [
-							...( settings.delivery.channels.sms.enabled ? [ { value: 'sms', label: __( 'SMS text message', 'melipayamak-otp' ) } ] : [] ),
-							...( settings.delivery.channels.voice.enabled ? [ { value: 'voice', label: __( 'Voice call', 'melipayamak-otp' ) } ] : [] ),
+							...( settings.delivery.channels.sms.enabled
+								? [
+										{
+											value: 'sms',
+											label: __(
+												'SMS text message',
+												'melipayamak-otp'
+											),
+										},
+								  ]
+								: [] ),
+							...( settings.delivery.channels.voice.enabled
+								? [
+										{
+											value: 'voice',
+											label: __(
+												'Voice call',
+												'melipayamak-otp'
+											),
+										},
+								  ]
+								: [] ),
 						] }
-						description={ __( 'The preselected option shown to visitors when more than one delivery method is available.', 'melipayamak-otp' ) }
+						description={ __(
+							'The preselected option shown to visitors when more than one delivery method is available.',
+							'melipayamak-otp'
+						) }
 						onChange={ setDefaultDeliveryChannel }
 					/>
-					{ ( fieldErrors['delivery.default_channel'] || fieldErrors['delivery.channels.sms.enabled'] || fieldErrors['delivery.channels.voice.enabled'] ) && (
+					{ ( fieldErrors[ 'delivery.default_channel' ] ||
+						fieldErrors[ 'delivery.channels.sms.enabled' ] ||
+						fieldErrors[ 'delivery.channels.voice.enabled' ] ) && (
 						<p className="otp-app__field-error" role="alert">
-							{ fieldErrors['delivery.default_channel'] || fieldErrors['delivery.channels.sms.enabled'] || fieldErrors['delivery.channels.voice.enabled'] }
+							{ fieldErrors[ 'delivery.default_channel' ] ||
+								fieldErrors[
+									'delivery.channels.sms.enabled'
+								] ||
+								fieldErrors[
+									'delivery.channels.voice.enabled'
+								] }
 						</p>
 					) }
 				</SettingsCard>
