@@ -311,7 +311,6 @@ function DashboardAccountOverviewCards( {
 		<>
 			<SettingsCard
 				title={ __( 'Connection status', 'melipayamak-otp' ) }
-				className="otp-app__connection-card"
 			>
 				{ loading && (
 					<p className="otp-app__status-value" role="status" aria-live="polite">
