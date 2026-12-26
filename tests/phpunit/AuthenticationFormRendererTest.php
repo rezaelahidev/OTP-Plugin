@@ -20,6 +20,26 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = Settings::defaults();
 	}
 
+	public function test_delivery_selector_is_shared_by_all_visual_templates_and_separate_forms(): void {
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$settings['login_register']['registration_enabled'] = true;
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+		);
+
+		foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ) as $template_id ) {
+			$settings['login_register']['template_id'] = $template_id;
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+			$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+			$this->assertSame( 2, substr_count( $html, 'data-delivery-selector' ), $template_id );
+			$this->assertSame( 4, substr_count( $html, 'name="delivery_channel"' ), $template_id );
+		}
+	}
+
 	public function test_enabled_channels_render_one_shared_selector_with_the_configured_default(): void {
 		$settings = Settings::defaults();
 		$settings['delivery']['channels']['sms']['enabled'] = true;
