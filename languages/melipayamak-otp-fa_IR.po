@@ -2891,49 +2891,13 @@ msgstr "مدیریت اطلاعات ورود ملی پیامک"
 msgid "Try again"
 msgstr "تلاش مجدد"
 
-
-#: src/admin/components/SectionPanels.tsx
-msgid "The provider’s daily sent-SMS contract and reporting date boundary have not been verified yet."
-msgstr "قرارداد API ارائه‌دهنده برای تعداد پیامک‌های ارسالی امروز و مرز زمانی گزارش روزانه هنوز تأیید نشده است."
-
-
 #: src/admin/components/SectionPanels.tsx
 msgid "The provider data could not be verified."
 msgstr "داده‌های ارائه‌دهنده قابل تأیید نیست."
 
-
 #: src/admin/components/SectionPanels.tsx
 msgid "The count below is reported by the provider."
 msgstr "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "Reporting date: %1$s (%2$s)"
-msgstr "تاریخ گزارش: %1$s (%2$s)"
-
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "Purchased credentials"
-msgstr "اعتبارها و دسترسی‌های خریداری‌شده"
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "The provider has not confirmed a purchased-credentials data contract."
-msgstr "ارائه‌دهنده هنوز قرارداد داده‌ای برای اعتبارهای خریداری‌شده را تأیید نکرده است."
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "The provider reported no purchased credentials."
-msgstr "ارائه‌دهنده هیچ اعتبار خریداری‌شده‌ای گزارش نکرده است."
-
-
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "The following items are reported by the provider."
-msgstr "موارد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شوند."
-
 
 #: src/admin/components/SectionPanels.tsx
 msgid "Account credit"
@@ -2959,15 +2923,22 @@ msgstr "به‌روزرسانی اطلاعات حساب"
 msgid "Please wait before refreshing account information again."
 msgstr "لطفاً پیش از به‌روزرسانی دوباره اطلاعات حساب کمی صبر کنید."
 
-
 #: src/admin/tabs.ts
 msgid "Dedicated lines"
 msgstr "خطوط اختصاصی"
 
-#: src/admin/tabs.ts
-msgid "Purchased credentials (provider support pending)"
-msgstr "اعتبارهای خریداری‌شده (در انتظار پشتیبانی ارائه‌دهنده)"
+#: src/admin/components/SectionPanels.tsx
+msgid "No dedicated lines are registered."
+msgstr "هیچ خط اختصاصی ثبت نشده است."
 
 #: src/admin/components/SectionPanels.tsx
-msgid "The provider’s dedicated-line response contract has not been verified yet."
-msgstr "قرارداد پاسخ ارائه‌دهنده برای فهرست خطوط اختصاصی هنوز تأیید نشده است."
+msgid "The provider dedicated-line list is currently unavailable."
+msgstr "فهرست خطوط اختصاصی ارائه‌دهنده در حال حاضر در دسترس نیست."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Dedicated sender lines returned by the provider account."
+msgstr "خطوط اختصاصی ارسال‌شده توسط حساب ارائه‌دهنده."
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider's daily sent-SMS counter is currently unavailable."
+msgstr "شمارنده پیامک‌های ارسالی امروز از سوی ارائه‌دهنده در حال حاضر در دسترس نیست."
