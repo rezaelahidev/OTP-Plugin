@@ -20,15 +20,9 @@ const createConnection = (
 
 const createOverview = (): DashboardAccountOverviewSnapshot => ( {
 	...createConnection( 'unavailable' ),
-	dedicated_lines: { status: 'unavailable', count: null, items: [] },
-	today_sent: {
-		status: 'unavailable',
-		count: null,
-		date: null,
-		timezone: null,
-	},
+	dedicated_lines: { status: 'unavailable', items: [] },
+	today_sent: { status: 'unavailable', count: null },
 	credits: { status: 'unavailable', amount: null, unit: null },
-	purchased_entitlements: { status: 'unavailable', items: [] },
 } );
 
 describe( 'dashboard account overview contract', () => {
@@ -49,67 +43,106 @@ describe( 'dashboard account overview contract', () => {
 	it( 'accepts unavailable metrics without inventing zero counts', () => {
 		const overview = createOverview();
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
-		expect( overview.dedicated_lines.count ).toBeNull();
+		expect( overview.dedicated_lines.items ).toEqual( [] );
 		expect( overview.today_sent.count ).toBeNull();
 	} );
 
-	it( 'accepts verified zero counts as real provider values', () => {
+	it( 'accepts and preserves provider-returned dedicated line strings', () => {
 		const overview = createOverview();
 		overview.dedicated_lines = {
 			status: 'available',
-			count: 0,
-			items: [],
-		};
-		overview.today_sent = {
-			status: 'available',
-			count: 0,
-			date: '2026-12-24',
-			timezone: 'Asia/Tehran',
+			items: [ '5000...', '+982100000000' ],
 		};
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+		expect( overview.dedicated_lines.items ).toHaveLength( 2 );
+	} );
+
+	it( 'accepts an explicitly empty dedicated-line list', () => {
+		const overview = createOverview();
+		overview.dedicated_lines = { status: 'available', items: [] };
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+	} );
+
+	it( 'rejects malformed dedicated-line entries', () => {
+		const overview = createOverview();
+		expect(
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				dedicated_lines: {
+					status: 'available',
+					items: [ '5000...', '' ],
+				},
+			} )
+		).toBe( false );
+		expect(
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				dedicated_lines: {
+					status: 'available',
+					items: [ 5000 ],
+				},
+			} )
+		).toBe( false );
+	} );
+
+	it( 'accepts the provider daily sent counter without a local date or timezone', () => {
+		const overview = createOverview();
+		overview.today_sent = { status: 'available', count: 0 };
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+		overview.today_sent = { status: 'available', count: 12 };
+		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
+	} );
+
+	it( 'rejects negative or missing available daily counts', () => {
+		const overview = createOverview();
+		expect(
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				today_sent: { status: 'available', count: -1 },
+			} )
+		).toBe( false );
+		expect(
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				today_sent: { status: 'available', count: null },
+			} )
+		).toBe( false );
 	} );
 
 	it( 'accepts provider credit values without inventing a unit', () => {
 		const overview = createOverview();
-		overview.credits = { status: 'available', amount: '1250.50', unit: 'SMS credits' };
-		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
-		overview.credits.unit = null;
+		overview.credits = { status: 'available', amount: '1250.50', unit: null };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
 	} );
 
-	it( 'accepts provider-defined purchased entitlement labels', () => {
+	it( 'rejects malformed credit amounts', () => {
 		const overview = createOverview();
-		overview.purchased_entitlements = {
-			status: 'available',
-			items: [ { label: 'Dedicated service access' } ],
-		};
-		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
-	} );
-
-	it( 'rejects malformed credit amounts and entitlement labels', () => {
-		const overview = createOverview();
-		overview.credits = { status: 'available', amount: '1,250', unit: 'SMS credits' };
-		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
-		overview.credits = { status: 'unavailable', amount: null, unit: null };
-		overview.purchased_entitlements = {
-			status: 'available',
-			items: [ { label: 'Dedicated service' }, { label: '' } ],
-		};
+		overview.credits = { status: 'available', amount: '1,250', unit: null };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
 	} );
 
-	it( 'requires provider reporting date and timezone for an available daily count', () => {
+	it( 'rejects obsolete purchased-entitlements and timezone fields', () => {
 		const overview = createOverview();
-		overview.today_sent = {
-			status: 'available',
-			count: 12,
-			date: null,
-			timezone: null,
-		};
-		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( false );
+		expect(
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				purchased_entitlements: { status: 'unavailable', items: [] },
+			} )
+		).toBe( false );
+		expect(
+			isDashboardAccountOverviewSnapshot( {
+				...overview,
+				today_sent: {
+					status: 'available',
+					count: 12,
+					date: '2026-12-24',
+					timezone: 'Asia/Tehran',
+				},
+			} )
+		).toBe( false );
 	} );
 
-	it( 'rejects missing metrics and malformed counts', () => {
+	it( 'rejects missing metrics and malformed snapshots', () => {
 		const overview = createOverview();
 		expect(
 			isDashboardAccountOverviewSnapshot( {
@@ -120,22 +153,7 @@ describe( 'dashboard account overview contract', () => {
 		expect(
 			isDashboardAccountOverviewSnapshot( {
 				...overview,
-				dedicated_lines: {
-					status: 'available',
-					count: -1,
-					items: [],
-				},
-			} )
-		).toBe( false );
-		expect(
-			isDashboardAccountOverviewSnapshot( {
-				...overview,
-				today_sent: {
-					status: 'available',
-					count: null,
-					date: null,
-					timezone: null,
-				},
+				dedicated_lines: undefined,
 			} )
 		).toBe( false );
 	} );
