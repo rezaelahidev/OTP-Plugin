@@ -171,3 +171,14 @@ The schema-v4 settings contract is implemented as an independent `delivery` grou
 ### M23.2 credential availability guard
 
 Enabling either SMS or voice requires the Legacy WebService profile to be selected and both its username and password to be present in the server-side credential store. SMS additionally requires a configured SMS sender mode and its mode-specific values. The admin UI uses the redacted configured-state flags to guide the administrator, but the server validates the actual stored credential values after applying any credential updates in the same settings request. Client-submitted `username_configured` / `password_configured` booleans are informational only and must never authorize either channel. Clearing credentials while a channel is enabled must fail safely until the channel is disabled or valid credentials are supplied.
+
+
+## M23.3 — Server-side multi-channel delivery integration
+
+- `POST /auth/otp/request` accepts an optional visitor channel (`sms` or `voice`) and an optional `resend_challenge_id`; provider transport names and configuration remain rejected by omission from the request contract.
+- An omitted channel resolves to `delivery.default_channel`. An explicit channel must be enabled and have a valid channel-specific provider configuration before challenge creation.
+- SMS configuration is validated independently from voice configuration. The SMS channel retains the four existing SMS sender modes; voice uses the existing Voice SOAP transport with the same private credentials.
+- Each new challenge stores its allowlisted `delivery_channel`. The successful response includes only the resolved visitor channel, not provider metadata.
+- Resend looks up the active challenge by challenge ID and phone hash, validates purpose and cooldown, and takes its channel from the persisted challenge. A mismatched client channel is rejected; it cannot switch transports. The previous challenge is consumed only after a replacement challenge has been successfully delivered.
+- Authentication schema `1.2.0` adds the nullable `delivery_channel` column. Active legacy challenges are backfilled from the schema-v4 migrated default channel; if no safe channel is available, active legacy challenges are consumed.
+- Disabled or unavailable channels fail before challenge creation/provider invocation. Delivery rejection and indeterminate outcomes retain the existing cleanup behavior. Automated tests use fake gateways/transports only.
