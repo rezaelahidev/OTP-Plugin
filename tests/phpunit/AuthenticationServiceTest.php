@@ -219,6 +219,33 @@ final class AuthenticationServiceTest extends TestCase {
 		);
 	}
 
+	public function test_omitted_channel_resolves_to_the_configured_default(): void {
+		$result = $this->service->request_otp( '09123456789', '192.0.2.49' );
+
+		$this->assertIsArray( $result );
+		$this->assertSame( 'sms', $result['channel'] );
+		$this->assertSame( 'sms', $this->database->challenges[ $result['challenge_id'] ]->delivery_channel );
+		$this->assertSame( 'sms', $this->delivery->channel );
+	}
+
+	public function test_unknown_provider_transport_is_rejected_as_a_visitor_channel(): void {
+		$result = $this->service->request_otp( '09123456789', '192.0.2.48', 'login', 'smart' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'otp_delivery_unavailable', $result->get_error_code() );
+		$this->assertSame( array(), $this->database->challenges );
+		$this->assertSame( '', $this->delivery->code );
+	}
+
+	public function test_explicit_sms_channel_is_persisted_and_dispatched(): void {
+		$result = $this->service->request_otp( '09123456789', '192.0.2.47', 'login', 'sms' );
+
+		$this->assertIsArray( $result );
+		$this->assertSame( 'sms', $result['channel'] );
+		$this->assertSame( 'sms', $this->database->challenges[ $result['challenge_id'] ]->delivery_channel );
+		$this->assertSame( 'sms', $this->delivery->channel );
+	}
+
 	public function test_explicit_disabled_channel_is_rejected_before_delivery(): void {
 		$result = $this->service->request_otp( '09123456789', '192.0.2.50', 'login', 'voice' );
 
@@ -248,7 +275,12 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertInstanceOf( WP_Error::class, $mismatch );
 		$this->assertSame( 'authentication_failed', $mismatch->get_error_code() );
 
-		$resend = $this->service->request_otp( '09123456789', '192.0.2.51', 'login', 'voice', $first['challenge_id'] );
+		// A changed site default must not change an already-issued challenge's channel.
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$resend = $this->service->request_otp( '09123456789', '192.0.2.51', 'login', null, $first['challenge_id'] );
 		$this->assertIsArray( $resend );
 		$this->assertSame( 'voice', $resend['channel'] );
 		$this->assertSame( 'voice', $this->database->challenges[ $resend['challenge_id'] ]->delivery_channel );
