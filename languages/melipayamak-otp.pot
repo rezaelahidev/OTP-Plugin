@@ -2955,3 +2955,28 @@ msgstr ""
 #: src/admin/components/SectionPanels.tsx
 msgid "Reporting date: %1$s (%2$s)"
 msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider credit response and its unit have not been verified yet."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Purchased credentials"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider has not confirmed a purchased-credentials data contract."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "The provider reported no purchased credentials."
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "SMS credits"
+msgstr ""
