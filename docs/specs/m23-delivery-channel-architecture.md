@@ -1,0 +1,148 @@
+---
+milestone: 23
+issue: 161
+title: "M23.1 — Delivery Method Architecture & Requirements Audit"
+status: proposed
+---
+
+# M23.1 — Delivery Method Architecture & Requirements Audit
+
+## Objective
+
+Separate the visitor-facing delivery channel from the provider transport operation. Visitors choose only how to receive the code (SMS or voice call); administrators configure which channels are available; the server resolves each channel to its configured transport.
+
+This document is the M23 architecture contract. Runtime implementation is intentionally deferred to M23.2 and M23.3.
+
+## Current-state findings
+
+The schema-v3 implementation uses `otp.sender_mode` for five provider operations:
+
+| Existing value | Provider operation | Channel |
+|---|---|---|
+| `default` | REST SendOTP | SMS |
+| `specific` | REST SendSMS | SMS |
+| `service` | REST BaseServiceNumber | SMS |
+| `smart` | SmartSMS REST | SMS |
+| `voice` | Voice SOAP SendVoiceOtp | Voice |
+
+This mixes two different concerns: four SMS transport strategies and one delivery channel. The browser currently submits neither sender mode nor provider details, and that security boundary must remain.
+
+## Architecture decisions
+
+### 1. Two separate configuration dimensions
+
+Introduce a top-level `delivery` settings group:
+
+```php
+'delivery' => array(
+    'channels' => array(
+        'sms'   => array( 'enabled' => true ),
+        'voice' => array( 'enabled' => false ),
+    ),
+    'default_channel' => 'sms',
+),
+```
+
+The exact serialized shape is subject to the Settings implementation conventions, but the semantic contract is fixed:
+
+- `delivery.channels.sms.enabled` controls whether visitors may request SMS.
+- `delivery.channels.voice.enabled` controls whether visitors may request a voice call.
+- `delivery.default_channel` is either `sms` or `voice` and must reference an enabled, usable channel.
+- SMS transport configuration remains in `otp.sender_mode`, with only `default`, `specific`, `service`, and `smart` as active SMS transport values.
+- Voice remains the existing Voice SOAP SendVoiceOtp operation, with its provider credentials/configuration private to the server. It is not a visitor-selectable sender mode.
+- `unconfigured` remains the disabled/unconfigured SMS transport state.
+
+Do not create a second provider registry or move transport dispatch into controllers, templates, or browser code.
+
+### 2. Schema migration and compatibility
+
+The persisted settings schema advances from version 3 to version 4 when M23.2 is implemented.
+
+Migration must be deterministic and idempotent:
+
+| Existing schema-v3 state | Schema-v4 result |
+|---|---|
+| `otp.sender_mode` is `default`, `specific`, `service`, or `smart` | Preserve the exact SMS transport mode; enable SMS; default channel is SMS. Voice remains disabled. |
+| `otp.sender_mode` is `voice` | Set SMS transport to `unconfigured`; enable voice; default channel is voice. This preserves the active channel without misclassifying voice as SMS. |
+| `otp.sender_mode` is `unconfigured`, missing, or invalid | Keep SMS disabled and voice disabled; no default channel is active. |
+| Unknown/newer schema version | Leave untouched, consistent with existing migration policy. |
+
+The migration must preserve credentials, sender lines, pattern data, SmartSMS values, OTP policy, and unrelated settings. It must not issue provider requests.
+
+For fresh installations, both channels default to disabled until a usable provider configuration is saved. The default channel is null/empty while no channel is usable. If existing plugin activation defaults differ, the implementation must reconcile them without silently enabling an unconfigured channel.
+
+### 3. Visitor request contract
+
+The public `POST /auth/otp/request` request gains an optional `channel` field:
+
+- Allowed values: `sms`, `voice`.
+- The field represents the delivery channel only.
+- It must never accept `default`, `specific`, `service`, `smart`, provider operation names, sender lines, credentials, or raw provider payloads.
+- If omitted by an older client, the server resolves the configured `delivery.default_channel`.
+- If a channel is explicitly supplied, the server validates that it is enabled and usable before creating or mutating a challenge.
+- If no channel is configured or available, fail closed with the existing generic delivery-unavailable behavior.
+- Do not silently fall back from an explicitly selected channel to another channel.
+
+The successful response continues to return the challenge identifier, expiry, and resend delay. It may include the resolved channel identifier so the frontend can retain the selection; it must not include provider mode, sender line, credentials, or transport metadata.
+
+### 4. Resend and challenge consistency
+
+The selected channel must be bound to the active challenge server-side. Resend must use the challenge's original channel and must not silently switch channels based on a later UI selection or changed default.
+
+The implementation must inspect the current challenge repository/schema before choosing how to persist this association. Prefer a backward-compatible challenge metadata extension if supported. Do not trust a client-supplied channel on resend as an override.
+
+A channel change after a challenge has been issued requires an explicit new challenge flow and must continue to respect existing rate limits and challenge invalidation rules.
+
+### 5. Runtime ownership
+
+- `Settings`: schema-v4 defaults, sanitization, validation, migration, and credential redaction.
+- `MeliPayamakProviderConfiguration`: validate private SMS transport configuration and the existing Voice transport configuration.
+- `Plugin`: compose the existing gateway and transport dependencies.
+- `MeliPayamakOtpDeliveryGateway`: dispatch SMS to the configured SMS mode or voice to Voice SOAP; normalize provider results.
+- `AuthenticationService`: validate channel availability, select the transport, bind channel to challenge, preserve rate limiting and lifecycle behavior.
+- `AuthenticationController`: accept only the optional channel identifier and delegate.
+- `AuthenticationFormModel` / `AuthenticationFormRenderer`: expose only enabled visitor-facing channels and the configured default.
+- Browser MVC: submit only `sms` or `voice`; never choose a provider transport.
+
+No provider-specific branching belongs in the five templates.
+
+### 6. Failure and security behavior
+
+- Reject unknown channel identifiers.
+- Reject disabled channels before provider invocation and before creating a challenge.
+- Treat invalid or incomplete transport configuration as unavailable.
+- Keep provider credentials, sender lines, message templates, pattern IDs, SmartSMS fallback lines, and raw provider payloads server-side.
+- Preserve phone normalization, account-enumeration protections, rate limiting, OTP generation, expiry, attempt limits, verification, privacy-safe logging, and failed-delivery challenge cleanup.
+- Preserve the current no-automatic-retry behavior for rejected or indeterminate delivery.
+- Never send live SMS or voice calls in automated tests.
+
+## UX contract for later issues
+
+- Visitor-facing labels are Persian and channel-oriented: «دریافت کد با پیامک» and «دریافت کد با تماس صوتی».
+- Provider terms such as SmartSMS, BaseServiceNumber, SendOTP, and sender mode are never shown to visitors.
+- If only one usable channel is enabled, do not render a redundant selector.
+- If both are enabled, render one accessible, touch-friendly selector in the shared authentication renderer.
+- The configured default is selected initially; visitors may change it before requesting a code.
+- Retain the selected channel through the challenge and resend states.
+- Use the existing UI Kit tokens and logical CSS properties for RTL/LTR support.
+
+## Explicit non-goals
+
+- No changes to OTP/password authentication modes or account policy.
+- No new provider, credentials profile, delivery retry, queue, or live-provider check.
+- No provider mode selection in the browser.
+- No template-specific selector implementations.
+- No automatic fallback between SMS and voice.
+- No changes to the existing five SMS transport strategies beyond separating voice from the SMS mode enum.
+
+## Implementation sequence
+
+1. M23.1: approve and document this contract.
+2. M23.2: add schema-v4 channel configuration, validation, migration, and admin UI.
+3. M23.3: implement server-side channel resolution and challenge-bound resend.
+4. M23.4–M23.5: integrate the shared frontend selector and Persian UX.
+5. M23.6: complete regression tests, localization, and documentation.
+
+## Open implementation verification
+
+Before M23.2 changes runtime code, inspect the current challenge repository and gateway composition to determine the smallest compatible way to persist the selected channel and dispatch the existing voice transport independently from SMS. Record any necessary adjustment in this specification before coding.
