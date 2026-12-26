@@ -53,6 +53,8 @@ final class AuthenticationFormRenderer {
 		$template_id = $model->template_id( $attributes );
 		$enabled     = $model->registration_enabled();
 		$otp_length  = isset( $settings['otp']['length'] ) ? max( 4, min( 8, (int) $settings['otp']['length'] ) ) : 6;
+		$delivery_channels = $model->delivery_channels();
+		$default_channel   = $model->default_delivery_channel();
 		if ( 'hide' === ( isset( $attributes['registration_visibility'] ) ? $attributes['registration_visibility'] : '' ) ) {
 			$enabled = false;
 		}
@@ -178,14 +180,14 @@ final class AuthenticationFormRenderer {
 				</div>
 				<div class="mp-otp-auth__forms">
 					<section class="mp-otp-auth__panel" id="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" role="tabpanel" data-auth-panel="login" aria-labelledby="<?php echo esc_attr( $login_heading_id ); ?>">
-						<?php echo $this->render_form( 'login', array(), $mode, true, $instance_id, $otp_length, $terms_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo $this->render_form( 'login', array(), $mode, true, $instance_id, $otp_length, $terms_url, $delivery_channels, $default_channel ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</section>
 					<section class="mp-otp-auth__panel" id="<?php echo esc_attr( $instance_id . '-registration-panel' ); ?>" role="tabpanel" data-auth-panel="registration" aria-labelledby="<?php echo esc_attr( $registration_heading_id ); ?>" hidden>
-						<?php echo $this->render_form( 'registration', $fields, $mode, true, $instance_id, $otp_length, $terms_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php echo $this->render_form( 'registration', $fields, $mode, true, $instance_id, $otp_length, $terms_url, $delivery_channels, $default_channel ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</section>
 				</div>
 			<?php else : ?>
-				<?php echo $this->render_form( 'login', array(), $mode, $enabled, $instance_id, $otp_length, $terms_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo $this->render_form( 'login', array(), $mode, $enabled, $instance_id, $otp_length, $terms_url, $delivery_channels, $default_channel ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php if ( $enabled && 'password' === $mode ) : ?>
 					<button type="button" class="mp-otp-auth__register-link" data-auth-register-trigger><?php esc_html_e( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ); ?></button>
 				<?php endif; ?>
@@ -474,6 +476,9 @@ final class AuthenticationFormRenderer {
 			'melipayamakOtpAuth',
 			array(
 				'continue'             => __( 'ادامه', 'melipayamak-otp' ),
+				'sms_delivery'         => __( 'دریافت کد با پیامک', 'melipayamak-otp' ),
+				'voice_delivery'       => __( 'دریافت کد با تماس صوتی', 'melipayamak-otp' ),
+				'delivery_method'      => __( 'روش دریافت کد', 'melipayamak-otp' ),
 				'send_code'            => __( 'ارسال کد', 'melipayamak-otp' ),
 				'login'                => __( 'ورود', 'melipayamak-otp' ),
 				'create_account'       => __( 'ایجاد حساب کاربری', 'melipayamak-otp' ),
@@ -526,7 +531,9 @@ final class AuthenticationFormRenderer {
 		bool $registration_enabled,
 		string $instance_id,
 		int $otp_length,
-		string $terms_url
+		string $terms_url,
+		array $delivery_channels,
+		string $default_channel
 	): string {
 		$is_registration = 'registration' === $purpose;
 		$password_needed = 'password' === $mode;
@@ -535,6 +542,7 @@ final class AuthenticationFormRenderer {
 		ob_start();
 		?>
 		<form method="post" class="mp-otp-auth__form" data-otp-auth-form data-purpose="<?php echo esc_attr( $purpose ); ?>" data-mode="<?php echo esc_attr( $mode ); ?>" data-registration-enabled="<?php echo $registration_enabled ? 'true' : 'false'; ?>">
+			<?php echo $this->render_delivery_selector( $delivery_channels, $default_channel, $purpose, $instance_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-phone-step>
 				<label for="<?php echo esc_attr( 'mp-otp-phone-' . $purpose . '-' . $instance_id ); ?>">
 					<?php esc_html_e( 'شماره موبایل', 'melipayamak-otp' ); ?>
@@ -584,6 +592,46 @@ final class AuthenticationFormRenderer {
 			</p>
 			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'ارسال مجدد رمز', 'melipayamak-otp' ); ?></button>
 		</form>
+		<?php
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Renders one shared visitor-facing channel selector.
+	 *
+	 * @param string[] $channels Enabled visitor channels.
+	 * @param string   $default_channel Configured default channel.
+	 * @param string   $purpose Form purpose.
+	 * @param string   $instance_id Unique form instance.
+	 * @return string
+	 */
+	private function render_delivery_selector( array $channels, string $default_channel, string $purpose, string $instance_id ): string {
+		$channels = array_values( array_intersect( array( 'sms', 'voice' ), $channels ) );
+		if ( ! in_array( $default_channel, $channels, true ) ) {
+			return '';
+		}
+
+		if ( 1 === count( $channels ) ) {
+			return '<input type="hidden" name="delivery_channel" value="' . esc_attr( $default_channel ) . '" />';
+		}
+
+		ob_start();
+		?>
+		<fieldset class="mp-otp-auth__delivery" data-delivery-selector>
+			<legend><?php esc_html_e( 'روش دریافت کد', 'melipayamak-otp' ); ?></legend>
+			<div class="mp-otp-auth__delivery-options">
+				<?php foreach ( $channels as $channel ) : ?>
+					<?php
+					$label = 'sms' === $channel ? __( 'دریافت کد با پیامک', 'melipayamak-otp' ) : __( 'دریافت کد با تماس صوتی', 'melipayamak-otp' );
+					$id    = 'mp-otp-delivery-' . $purpose . '-' . $channel . '-' . $instance_id;
+					?>
+					<label class="mp-otp-auth__delivery-option" for="<?php echo esc_attr( $id ); ?>">
+						<input id="<?php echo esc_attr( $id ); ?>" type="radio" name="delivery_channel" value="<?php echo esc_attr( $channel ); ?>" <?php checked( $default_channel, $channel ); ?> />
+						<span><?php echo esc_html( $label ); ?></span>
+					</label>
+				<?php endforeach; ?>
+			</div>
+		</fieldset>
 		<?php
 		return (string) ob_get_clean();
 	}
