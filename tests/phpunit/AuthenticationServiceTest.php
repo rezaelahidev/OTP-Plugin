@@ -414,6 +414,7 @@ final class AuthenticationServiceTest extends TestCase {
 				'consumed_at'  => null,
 				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
 				'provider_receipt_id' => null,
+				'delivery_channel' => 'sms',
 			)
 		);
 
