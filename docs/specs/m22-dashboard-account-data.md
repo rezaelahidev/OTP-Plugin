@@ -246,3 +246,14 @@ The current service intentionally returns both metrics as `unavailable` with `co
 The three account overview cards share one request. Loading, request-error, unavailable, verified numeric, and stale-cache states are represented. The existing Today Received SMS card is left untouched for its separately tracked removal in issue #148.
 
 Issue #146 remains open until provider contracts are confirmed and the metric values can be verified end to end.
+
+
+## 15. SMS credits and purchased credentials presentation (issue #147)
+
+The Dashboard account overview now includes dedicated cards for SMS credits and purchased credentials. Both values are read from the existing normalized account-overview response; the frontend does not make additional provider requests.
+
+The credits DTO is accepted only when its status is `available`, its amount is a decimal string, and its unit is a non-empty provider-defined string. The amount is rendered without floating-point conversion and is never described as money unless the provider contract explicitly defines it as currency. The current backend continues to return `status: unavailable`, `amount: null`, and `unit: null`, because the current GetCredit response schema and unit have not been confirmed.
+
+Purchased credentials are accepted only as a provider-defined list of non-empty labels when the metric status is `available`. An empty list is shown as empty only when the provider explicitly reports the metric as available. The current backend returns `status: unavailable` and an empty array; the UI does not present that array as a verified empty account. Transaction history, expiry dates, account details, dedicated numbers, and SMS credits are not substituted for purchased entitlements.
+
+Both cards use the existing account overview loading, request-error, provider-error, unavailable, and stale-cache states and follow the existing UI Kit dashboard card styles. No new provider operation, transport, credential exposure, OTP delivery behavior, SMS, or voice call is introduced. Issue #147 remains open pending provider confirmation of the credit response/unit and whether purchased credentials are an actual customer-visible API concept.
