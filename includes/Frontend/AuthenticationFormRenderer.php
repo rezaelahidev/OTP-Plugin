@@ -600,9 +600,16 @@ final class AuthenticationFormRenderer {
 	 * @param string   $default_channel Configured default channel.
 	 * @param string   $purpose Form purpose.
 	 * @param string   $instance_id Unique form instance.
+	 * @param string   $mode Configured verification mode.
 	 * @return string
 	 */
-	private function render_delivery_selector( array $channels, string $default_channel, string $purpose, string $instance_id, string $mode ): string {
+	private function render_delivery_selector(
+		array $channels,
+		string $default_channel,
+		string $purpose,
+		string $instance_id,
+		string $mode
+	): string {
 		$channels = array_values( array_intersect( array( 'sms', 'voice' ), $channels ) );
 		if ( ! in_array( $default_channel, $channels, true ) ) {
 			return '';
