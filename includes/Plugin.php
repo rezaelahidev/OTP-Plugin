@@ -36,6 +36,7 @@ use Melipayamak\Otp\Logging\LoggingSchema;
 use Melipayamak\Otp\Logging\LoggingRepository;
 use Melipayamak\Otp\Logging\LogsController;
 use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
+use Melipayamak\Otp\Frontend\AuthenticationLandingPageTemplate;
 use Melipayamak\Otp\Frontend\ElementorIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceClassicCheckout;
@@ -139,6 +140,13 @@ final class Plugin {
 	 * @var AuthenticationEmbedController
 	 */
 	private $authentication_embed_controller;
+
+	/**
+	 * Plugin-owned authentication landing-page template registration.
+	 *
+	 * @var AuthenticationLandingPageTemplate
+	 */
+	private $authentication_landing_page_template;
 
 	/**
 	 * Optional Elementor delivery adapter.
@@ -259,6 +267,7 @@ final class Plugin {
 			$this->authentication_form_renderer,
 			$plugin_directory
 		);
+		$this->authentication_landing_page_template = new AuthenticationLandingPageTemplate( $plugin_directory );
 		$this->elementor_integration = new ElementorIntegration( $this->authentication_form_renderer );
 	}
 
@@ -295,6 +304,7 @@ final class Plugin {
 		$this->provider_test_controller->register();
 		$this->dashboard_account_overview_controller->register();
 		$this->authentication_embed_controller->register();
+		$this->authentication_landing_page_template->register();
 		$this->elementor_integration->register();
 		$this->register_woocommerce_bootstrap();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
