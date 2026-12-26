@@ -209,6 +209,27 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 		$this->assertSame( 17, $overview['today_sent']['count'] );
 	}
 
+	public function test_metric_transport_failures_do_not_fake_empty_lines_or_zero_sent_count(): void {
+		$this->configure_credentials();
+		$responses = $this->success_responses();
+		$responses[ self::LINES_ENDPOINT ] = array(
+			'error' => new WP_Error( 'synthetic_lines_transport_error' ),
+		);
+		$responses[ self::TODAY_ENDPOINT ] = array(
+			'error' => new WP_Error( 'synthetic_today_transport_error' ),
+		);
+		$filter = $this->mock_provider_responses( $responses );
+
+		$overview = ( new MeliPayamakAccountOverviewService() )->get_overview( true );
+
+		$this->remove_provider_filter( $filter );
+		$this->assertSame( 'connected', $overview['connection']['status'] );
+		$this->assertSame( 'unavailable', $overview['dedicated_lines']['status'] );
+		$this->assertSame( array(), $overview['dedicated_lines']['items'] );
+		$this->assertSame( 'unavailable', $overview['today_sent']['status'] );
+		$this->assertNull( $overview['today_sent']['count'] );
+	}
+
 	public function test_get_today_sent_accepts_zero_without_a_timezone_contract(): void {
 		$this->configure_credentials();
 		$responses = $this->success_responses();
