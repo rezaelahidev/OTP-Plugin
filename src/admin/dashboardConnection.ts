@@ -89,7 +89,12 @@ export function isDashboardAccountOverviewSnapshot(
 		( snapshot.today_sent.date === null ||
 			typeof snapshot.today_sent.date === 'string' ) &&
 		( snapshot.today_sent.timezone === null ||
-			typeof snapshot.today_sent.timezone === 'string' )
+			typeof snapshot.today_sent.timezone === 'string' ) &&
+		( snapshot.today_sent.status !== 'available' ||
+			( typeof snapshot.today_sent.date === 'string' &&
+				snapshot.today_sent.date.length > 0 &&
+				typeof snapshot.today_sent.timezone === 'string' &&
+				snapshot.today_sent.timezone.length > 0 ) )
 	);
 }
 
