@@ -83,3 +83,8 @@ The Basic, DigiKala, Snapp, Tapsi, and Occasion templates use the shared rendere
 ## Completion
 
 M16.6 implementation and integration coverage were merged. M16.7 adds the final five-mode admin/feature-flag/RTL/persistence regression coverage.
+
+
+## M23 delivery-channel separation
+
+This M16 document records the original schema-v3 implementation, where `otp.sender_mode` included the Voice SOAP operation. That five-value contract is historical for schema v3. M23 separates the visitor-facing delivery channel (`sms` or `voice`) from provider transport selection. In schema v4, `otp.sender_mode` selects only the SMS transport (`default`, `specific`, `service`, or `smart`); Voice SOAP is resolved from the server-side voice-channel configuration. Existing schema-v3 voice configurations migrate to the voice channel without changing the active delivery experience. The current M23 contract is [Delivery Channel Architecture](m23-delivery-channel-architecture.md).
