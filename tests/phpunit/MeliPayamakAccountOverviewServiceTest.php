@@ -149,7 +149,7 @@ final class MeliPayamakAccountOverviewServiceTest extends TestCase {
 			$this->assertArrayHasKey( $endpoint, $captured );
 			$this->assertTrue( $captured[ $endpoint ]['sslverify'] );
 			$this->assertSame( 0, $captured[ $endpoint ]['redirection'] );
-			$this->assertSame( 15, $captured[ $endpoint ]['timeout'] );
+			$this->assertSame( 8, $captured[ $endpoint ]['timeout'] );
 			$this->assertSame( 16384, $captured[ $endpoint ]['limit_response_size'] );
 		}
 
