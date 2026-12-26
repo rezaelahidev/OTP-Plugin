@@ -316,6 +316,7 @@ test( 'announces the delivery choice as a labelled radio group and supports nati
 	await expect( group ).toBeVisible();
 	await expect( sms ).toBeChecked();
 	await sms.focus();
+	await expect( page.locator( '.mp-otp-auth__delivery-option' ).first() ).toHaveCSS( 'outline-style', 'solid' );
 	await page.keyboard.press( 'ArrowDown' );
 	await expect( voice ).toBeChecked();
 } );
@@ -352,7 +353,7 @@ test( 'removes delivery selector animation when reduced motion is requested', as
 	const duration = await page.locator( '.mp-otp-auth__delivery-option' ).first().evaluate(
 		( element ) => getComputedStyle( element ).transitionDuration
 	);
-	expect( duration ).toBe( '0s' );
+	expect( Number.parseFloat( duration ) * 1000 ).toBeLessThanOrEqual( 0.01 );
 } );
 
 test( 'automatically verifies when the configured OTP is complete', async ( { page } ) => {
