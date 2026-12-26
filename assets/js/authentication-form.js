@@ -167,6 +167,9 @@
 					  ( this.model.mode === 'both' &&
 							this.phoneInput.value.trim().length >= 7 );
 			this.passwordField.hidden = ! shouldShow;
+			if ( this.deliverySelector ) {
+				this.deliverySelector.hidden = this.model.method === 'password';
+			}
 			if ( this.submit && this.model.purpose === 'login' ) {
 				const passwordLogin =
 					this.model.mode === 'password' ||
