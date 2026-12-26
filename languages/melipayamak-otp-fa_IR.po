@@ -909,16 +909,8 @@ msgid "Connection status"
 msgstr "وضعیت اتصال"
 
 #: build/index.js:1
-msgid "Active lines"
-msgstr "خطوط فعال"
-
-#: build/index.js:1
 msgid "Today SMS sent (counter)"
 msgstr "پیامک‌های ارسال‌شده امروز (شمارنده)"
-
-#: build/index.js:1
-msgid "Purchased MeliPayamak panel credits and entitlements"
-msgstr "اعتبار و دسترسی‌های خریداری‌شده پنل ملی پیامک"
 
 #: build/index.js:1
 msgid "General"
@@ -1259,10 +1251,6 @@ msgstr "در دسترس نیست"
 #: build/index.js:1
 msgid "SMS sent today"
 msgstr "پیامک‌های ارسالی امروز"
-
-#: build/index.js:1
-msgid "Credits and entitlements"
-msgstr "اعتبار و دسترسی‌های خریداری‌شده"
 
 #: build/index.js:1
 msgid "MeliPayamak Authentication"
@@ -2902,11 +2890,6 @@ msgstr "مدیریت اطلاعات ورود ملی پیامک"
 #: src/admin/components/SectionPanels.tsx
 msgid "Try again"
 msgstr "تلاش مجدد"
-
-
-#: src/admin/components/SectionPanels.tsx
-msgid "The provider’s active-line status contract has not been verified yet."
-msgstr "قرارداد API ارائه‌دهنده برای وضعیت خطوط اختصاصی فعال هنوز تأیید نشده است."
 
 
 #: src/admin/components/SectionPanels.tsx
