@@ -47,7 +47,7 @@ The exact serialized shape is subject to the Settings implementation conventions
 
 - `delivery.channels.sms.enabled` controls whether visitors may request SMS.
 - `delivery.channels.voice.enabled` controls whether visitors may request a voice call.
-- `delivery.default_channel` is either `sms` or `voice` and must reference an enabled, usable channel.
+- `delivery.default_channel` is `sms`, `voice`, or null/empty when no usable channel is enabled; a non-empty value must reference an enabled, usable channel.
 - SMS transport configuration remains in `otp.sender_mode`, with only `default`, `specific`, `service`, and `smart` as active SMS transport values.
 - Voice remains the existing Voice SOAP SendVoiceOtp operation, with its provider credentials/configuration private to the server. It is not a visitor-selectable sender mode.
 - `unconfigured` remains the disabled/unconfigured SMS transport state.
@@ -89,7 +89,7 @@ The successful response continues to return the challenge identifier, expiry, an
 
 The selected channel must be bound to the active challenge server-side. Resend must use the challenge's original channel and must not silently switch channels based on a later UI selection or changed default.
 
-The implementation must inspect the current challenge repository/schema before choosing how to persist this association. Prefer a backward-compatible challenge metadata extension if supported. Do not trust a client-supplied channel on resend as an override.
+The current challenge table has no delivery-channel column or generic metadata field. Therefore M23.3 must extend `AuthenticationSchema` with a nullable/allowlisted `delivery_channel` column (stored values: `sms` or `voice`) and update `OtpChallengeRepository::create()` / active-challenge reads accordingly. The schema upgrade must backfill every still-active legacy challenge from the pre-upgrade schema-v3 `otp.sender_mode`: `voice` maps to `voice`; the four SMS modes map to `sms`. Unknown/unconfigured legacy modes must not be assigned an arbitrary channel; expire/consume those active challenges safely. Do not trust a client-supplied channel on resend as an override.
 
 A channel change after a challenge has been issued requires an explicit new challenge flow and must continue to respect existing rate limits and challenge invalidation rules.
 
@@ -145,4 +145,4 @@ No provider-specific branching belongs in the five templates.
 
 ## Open implementation verification
 
-Before M23.2 changes runtime code, inspect the current challenge repository and gateway composition to determine the smallest compatible way to persist the selected channel and dispatch the existing voice transport independently from SMS. Record any necessary adjustment in this specification before coding.
+Repository inspection confirmed that `OtpChallengeRepository` persists explicit columns and currently has no delivery-channel field. M23.3 therefore requires a versioned challenge-table migration and a server-side `delivery_channel` field on each challenge. `MeliPayamakOtpDeliveryGateway` already owns both the SMS dispatcher and isolated Voice SOAP transport, so it can retain one gateway boundary while receiving a server-resolved channel/transport selection. The implementation must split provider configuration so the SMS sender-mode enum excludes voice while the same existing Voice SOAP transport remains available through the voice channel.
