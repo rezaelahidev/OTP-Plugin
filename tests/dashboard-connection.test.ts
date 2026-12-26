@@ -109,7 +109,7 @@ describe( 'dashboard account overview contract', () => {
 		).toBe( false );
 	} );
 
-	it( 'accepts provider credit values without inventing a unit', () => {
+	it( 'accepts GetCredit2 balances with the documented rial unit', () => {
 		const overview = createOverview();
 		overview.credits = { status: 'available', amount: '1250.50', unit: 'rial' };
 		expect( isDashboardAccountOverviewSnapshot( overview ) ).toBe( true );
