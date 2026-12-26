@@ -218,10 +218,18 @@ final class Plugin {
 		 * verification enabled.
 		 */
 		Settings::maybe_upgrade();
-		$stored_settings         = get_option( 'melipayamak_otp_settings', array() );
-		$provider_configuration = MeliPayamakProviderConfiguration::from_settings(
-			is_array( $stored_settings ) ? $stored_settings : array()
-		);
+		$stored_settings = get_option( 'melipayamak_otp_settings', array() );
+		$stored_settings = is_array( $stored_settings ) ? $stored_settings : array();
+		$delivery_settings = isset( $stored_settings['delivery'] ) && is_array( $stored_settings['delivery'] ) ? $stored_settings['delivery'] : array();
+		$default_channel = isset( $delivery_settings['default_channel'] ) && is_string( $delivery_settings['default_channel'] )
+			? $delivery_settings['default_channel']
+			: null;
+		$sms_configuration = MeliPayamakProviderConfiguration::from_settings( $stored_settings, 'sms' );
+		$voice_configuration = MeliPayamakProviderConfiguration::from_settings( $stored_settings, 'voice' );
+		$provider_configuration = 'voice' === $default_channel
+			? $voice_configuration
+			: $sms_configuration;
+		$provider_configuration = $provider_configuration ?? $sms_configuration ?? $voice_configuration;
 		$delivery_gateway = null === $provider_configuration
 			? new UnavailableOtpDeliveryGateway()
 			: new MeliPayamakOtpDeliveryGateway(
@@ -229,7 +237,9 @@ final class Plugin {
 				new MeliPayamakRestOtpTransport(),
 				new MeliPayamakRecipientFormatter(),
 				null,
-				new MeliPayamakSoapVoiceOtpTransport()
+				new MeliPayamakSoapVoiceOtpTransport(),
+				$sms_configuration,
+				$voice_configuration
 			);
 
 		$this->provider_test_controller = new MeliPayamakProviderTestController( $delivery_gateway );
