@@ -668,7 +668,7 @@ final class AuthenticationFormRenderer {
 	private function render_password_recovery_form( string $instance_id, int $otp_length ): string {
 		ob_start();
 		?>
-		<section class="mp-otp-auth__recovery" data-password-recovery hidden aria-labelledby="<?php echo esc_attr( 'mp-otp-recovery-heading-' . $instance_id ); ?>">
+		<section class="mp-otp-auth__panel mp-otp-auth__recovery" data-password-recovery hidden aria-labelledby="<?php echo esc_attr( 'mp-otp-recovery-heading-' . $instance_id ); ?>">
 			<h2 id="<?php echo esc_attr( 'mp-otp-recovery-heading-' . $instance_id ); ?>"><?php esc_html_e( 'بازیابی گذرواژه', 'melipayamak-otp' ); ?></h2>
 			<p class="mp-otp-auth__recovery-description"><?php esc_html_e( 'شماره موبایل حساب کاربری خود را وارد کنید تا در صورت وجود حساب، کد بازیابی برای شما ارسال شود.', 'melipayamak-otp' ); ?></p>
 			<form method="post" class="mp-otp-auth__form mp-otp-auth__recovery-form" data-password-recovery-form>
