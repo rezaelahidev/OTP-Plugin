@@ -1885,7 +1885,7 @@ export function SectionPanels( {
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
 						description={ __(
-							'When enabled, this becomes the public authentication URL. Assign the Authentication Landing Page template to exactly one published page.',
+							'When enabled, this becomes the public authentication URL. Assign the Authentication Landing Page template to one page only, then publish it.',
 							'melipayamak-otp'
 						) }
 						id="login-path-enabled"
