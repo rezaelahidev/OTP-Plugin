@@ -212,6 +212,43 @@ if ( ! function_exists( 'get_post_status' ) ) {
 	}
 }
 
+if ( ! function_exists( 'home_url' ) ) {
+	function home_url( string $path = '/' ): string {
+		return 'https://example.test/' . ltrim( $path, '/' );
+	}
+}
+
+if ( ! function_exists( 'wp_validate_redirect' ) ) {
+	function wp_validate_redirect( string $location, string $default = '' ): string {
+		$parts = parse_url( $location );
+		if ( false === $parts ) {
+			return $default;
+		}
+		if ( isset( $parts['scheme'] ) && ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
+			return $default;
+		}
+		if ( isset( $parts['host'] ) && 'example.test' !== strtolower( $parts['host'] ) ) {
+			return $default;
+		}
+		if ( ! isset( $parts['host'] ) && 0 !== strpos( $location, '/' ) ) {
+			return $default;
+		}
+		return $location;
+	}
+}
+
+if ( ! function_exists( 'is_page' ) ) {
+	function is_page( $page = '' ): bool {
+		return ! empty( $GLOBALS['otp_test_is_page'] );
+	}
+}
+
+if ( ! function_exists( 'get_page_template_slug' ) ) {
+	function get_page_template_slug( $post = null ): string {
+		return isset( $GLOBALS['otp_test_page_template_slug'] ) ? $GLOBALS['otp_test_page_template_slug'] : '';
+	}
+}
+
 if ( ! function_exists( 'is_ssl' ) ) {
 	function is_ssl(): bool {
 		return ! empty( $GLOBALS['otp_test_is_ssl'] );
@@ -661,6 +698,8 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_user_logged_in'] = false;
 	$GLOBALS['otp_test_current_user_id'] = 0;
 	$GLOBALS['otp_test_is_checkout'] = false;
+	$GLOBALS['otp_test_is_page'] = false;
+	$GLOBALS['otp_test_page_template_slug'] = '';
 	$GLOBALS['otp_test_account_url'] = 'https://example.test/my-account/';
 	$GLOBALS['otp_test_registered_blocks'] = array();
 	$GLOBALS['otp_test_shortcodes'] = array();
