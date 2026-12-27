@@ -126,7 +126,7 @@ final class AuthenticationLandingPageTemplate {
 		$template_name = $plugin_slug . '//' . self::BLOCK_TEMPLATE_SLUG;
 		$args           = array(
 			'title'      => __( 'Login/Register', 'melipayamak-otp' ),
-			'content'    => '<!-- wp:group {"tagName":"main","className":"mp-otp-authentication-page__main"} --><!-- wp:group {"className":"mp-otp-authentication-page__content"} --><!-- wp:post-content /--><!-- /wp:group --><!-- /wp:group -->',
+			'content'    => '<!-- wp:group {"tagName":"main","align":"full","className":"mp-otp-authentication-page__main"} --><!-- wp:group {"className":"mp-otp-authentication-page__content"} --><!-- wp:post-content /--><!-- /wp:group --><!-- /wp:group -->',
 			'post_types' => array( 'page' ),
 			'plugin'     => $plugin_slug,
 		);
