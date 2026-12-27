@@ -236,6 +236,16 @@ final class AuthenticationService {
 				)
 			);
 			$this->challenges->delete( $id );
+
+			if ( 'password_reset' === $purpose ) {
+				$silent = $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, $expires, $cooldown, $delivery_channel );
+				if ( is_array( $silent ) && null !== $previous_challenge && ! $this->challenges->consume( $resend_challenge_id ) ) {
+					$this->challenges->delete( $silent['challenge_id'] );
+					return $this->generic_failure();
+				}
+				return $silent;
+			}
+
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
 
