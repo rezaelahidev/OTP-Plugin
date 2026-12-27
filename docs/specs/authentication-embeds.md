@@ -176,3 +176,19 @@ When Elementor is inactive or its widget API is unavailable, no Elementor class 
 ### Shared delivery-channel selector
 
 The shared renderer also owns the visitor-facing SMS/voice selector. Its enabled methods, default selection, and channel-only request payload apply identically to shortcodes, Gutenberg blocks, Elementor widgets, WooCommerce integrations, and every visual template. Embed attributes cannot override enabled channels or the default. No embed implementation may add its own selector or provider-specific behavior.
+
+
+## M24.4 — Authentication landing-page content compatibility
+
+The plugin-owned landing-page template deliberately delegates page content to WordPress's normal content pipeline exactly once. It does not manually invoke `do_blocks()`, `do_shortcode()`, `render_block()`, or Elementor's builder renderer.
+
+This preserves the native editor contracts:
+
+- **Gutenberg:** WordPress parses page blocks through the standard content pipeline. The dynamic `melipayamak-otp/authentication` block invokes the registered server-side callback, which delegates to `AuthenticationFormRenderer`.
+- **Shortcode:** WordPress's standard shortcode content filter processes `[melipayamak_otp_auth]`; the shortcode callback delegates to the same `AuthenticationFormRenderer`.
+- **Elementor:** The landing page still invokes `the_content()` once, allowing Elementor's own content integration to render the saved builder document. The optional Elementor widget remains registered only when Elementor's widget API is available and delegates to the shared renderer.
+- **Editor preview:** Gutenberg and Elementor previews remain inert. The Elementor widget wraps editor output in an `inert` and `aria-hidden` container. Preview rendering must not dispatch authentication requests, OTP delivery, login, registration, or settings mutations.
+
+The renderer creates a unique root ID for every output instance. Multiple block, shortcode, or Elementor widget instances therefore retain independent DOM/controller state and per-instance presentation settings.
+
+M24.4 regression coverage verifies the classic and block template content handoff, that the landing template does not manually process content a second time, and that multiple block/shortcode instances receive unique roots. Existing Elementor active/inactive integration tests cover optional registration, control mapping, instance-scoped responsive styles, and inert preview behavior.
