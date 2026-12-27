@@ -253,11 +253,16 @@ final class AuthenticationFormRenderer {
 	 * Checks whether the current page uses the plugin-owned landing template.
 	 */
 	private function is_authentication_landing_page(): bool {
-		if ( ! function_exists( 'is_page' ) || ! is_page() || ! function_exists( 'get_page_template_slug' ) ) {
+		if ( ! function_exists( 'is_page' ) || ! function_exists( 'get_queried_object_id' ) || ! function_exists( 'get_page_template_slug' ) ) {
 			return false;
 		}
 
-		$template = (string) get_page_template_slug();
+		$page_id = (int) get_queried_object_id();
+		if ( $page_id <= 0 || ! is_page( $page_id ) ) {
+			return false;
+		}
+
+		$template = (string) get_page_template_slug( $page_id );
 		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
 
 		return in_array(
