@@ -95,7 +95,9 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$args = $registered_templates[ $template_name ];
 		$this->assertSame( __( 'Login/Register', 'melipayamak-otp' ), $args['title'] );
 		$this->assertSame( array( 'page' ), $args['post_types'] );
-		$this->assertSame( '<!-- wp:post-content /-->', $args['content'] );
+		$this->assertStringContainsString( '"tagName":"main"', $args['content'] );
+		$this->assertStringContainsString( 'mp-otp-authentication-page__content', $args['content'] );
+		$this->assertSame( 1, substr_count( $args['content'], '<!-- wp:post-content /-->' ) );
 		$this->assertSame( $plugin_slug, $args['plugin'] );
 	}
 
@@ -125,6 +127,34 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			$plugin_directory . 'templates/authentication-landing-page.php',
 			$assigned->load_classic_template( $theme_template )
 		);
+	}
+
+	public function test_landing_page_body_class_is_added_only_to_the_assigned_page(): void {
+		$assigned = $this->create_registrar( false, true, AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE );
+		$classes  = $assigned->add_landing_page_body_class( array( 'page', 'logged-in' ) );
+
+		$this->assertContains( 'mp-otp-authentication-page', $classes );
+		$this->assertSame( count( $classes ), count( array_unique( $classes ) ) );
+
+		$ordinary = $this->create_registrar( false, true, 'default.php' );
+		$this->assertSame(
+			array( 'page', 'logged-in' ),
+			$ordinary->add_landing_page_body_class( array( 'page', 'logged-in' ) )
+		);
+	}
+
+	public function test_classic_template_uses_wordpress_document_lifecycle_without_theme_chrome(): void {
+		$template = file_get_contents( dirname( __DIR__, 2 ) . '/templates/authentication-landing-page.php' );
+
+		$this->assertIsString( $template );
+		$this->assertStringContainsString( 'wp_head();', $template );
+		$this->assertStringContainsString( 'wp_body_open();', $template );
+		$this->assertStringContainsString( 'wp_footer();', $template );
+		$this->assertStringContainsString( 'language_attributes();', $template );
+		$this->assertStringContainsString( 'the_content();', $template );
+		$this->assertSame( 1, substr_count( $template, 'the_content();' ) );
+		$this->assertStringNotContainsString( 'get_header(', $template );
+		$this->assertStringNotContainsString( 'get_footer(', $template );
 	}
 
 	public function test_missing_plugin_template_fails_back_to_the_theme_template(): void {
