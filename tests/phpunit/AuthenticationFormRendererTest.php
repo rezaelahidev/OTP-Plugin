@@ -523,6 +523,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 	public function test_landing_page_uses_only_a_safe_local_redirect_to_query_parameter(): void {
 		$GLOBALS['otp_test_is_page'] = true;
+		$GLOBALS['otp_test_queried_object_id'] = 41;
 		$GLOBALS['otp_test_page_template_slug'] = \Melipayamak\Otp\Frontend\AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
 		$_GET['redirect_to'] = '/my-account/';
 
