@@ -47,7 +47,7 @@ final class AuthenticationLoginPathController {
 	}
 
 	/**
-	 * Normalizes a local path or same-origin URL without silently repairing unsafe input.
+	 * Accepts only a full same-origin URL and rejects unsafe input.
 	 *
 	 * @param mixed $value Configured path.
 	 * @return string|null Normalized path without leading/trailing slashes, or null.
@@ -69,7 +69,27 @@ final class AuthenticationLoginPathController {
 		}
 
 		$parsed = wp_parse_url( $value );
-		if ( false === $parsed || isset( $parsed['query'] ) || isset( $parsed['fragment'] ) || isset( $parsed['user'] ) || isset( $parsed['pass'] ) ) {
+		if (
+			false === $parsed
+			|| isset( $parsed['query'] )
+			|| isset( $parsed['fragment'] )
+			|| isset( $parsed['user'] )
+			|| isset( $parsed['pass'] )
+			|| ! isset( $parsed['scheme'], $parsed['host'] )
+		) {
+			return null;
+		}
+
+		// The setting contract is a complete URL, never a slug or relative path.
+		// Accept only URLs that point to this site's exact origin.
+		$home = wp_parse_url( home_url( '/' ) );
+		if (
+			! is_array( $home )
+			|| ! isset( $home['scheme'], $home['host'] )
+			|| strtolower( (string) $parsed['scheme'] ) !== strtolower( (string) $home['scheme'] )
+			|| strtolower( (string) $parsed['host'] ) !== strtolower( (string) $home['host'] )
+			|| ( $parsed['port'] ?? null ) !== ( $home['port'] ?? null )
+		) {
 			return null;
 		}
 
@@ -78,31 +98,15 @@ final class AuthenticationLoginPathController {
 			return null;
 		}
 
-		if ( isset( $parsed['scheme'] ) || isset( $parsed['host'] ) || isset( $parsed['port'] ) ) {
-			// Full URLs are accepted only when they point to this site's exact origin.
-			$home = wp_parse_url( home_url( '/' ) );
-			if (
-				! is_array( $home )
-				|| ! isset( $parsed['scheme'], $parsed['host'], $home['scheme'], $home['host'] )
-				|| strtolower( (string) $parsed['scheme'] ) !== strtolower( (string) $home['scheme'] )
-				|| strtolower( (string) $parsed['host'] ) !== strtolower( (string) $home['host'] )
-				|| ( $parsed['port'] ?? null ) !== ( $home['port'] ?? null )
-			) {
+		$home_path = trim( isset( $home['path'] ) ? $home['path'] : '', '/' );
+		if ( '' !== $home_path ) {
+			$prefix = '/' . $home_path . '/';
+			if ( 0 !== strpos( $path, $prefix ) ) {
 				return null;
 			}
-
-			$home_path = trim( isset( $home['path'] ) ? $home['path'] : '', '/' );
-			if ( '' !== $home_path ) {
-				$prefix = '/' . $home_path . '/';
-				if ( 0 !== strpos( $path, $prefix ) ) {
-					return null;
-				}
-				$path = substr( $path, strlen( $prefix ) );
-			} else {
-				$path = ltrim( $path, '/' );
-			}
-		} elseif ( isset( $parsed['host'] ) || isset( $parsed['port'] ) ) {
-			return null;
+			$path = substr( $path, strlen( $prefix ) );
+		} else {
+			$path = ltrim( $path, '/' );
 		}
 
 		$path = trim( $path, '/' );
