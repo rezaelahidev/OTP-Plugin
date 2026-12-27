@@ -10,7 +10,7 @@ Implementation for [issue #175](https://github.com/rezaelahidev/OTP-Plugin/issue
 - The document preserves WordPress's document lifecycle: language attributes, charset, viewport, `wp_head()`, `wp_body_open()`, body classes, the normal page loop, `the_content()`, and `wp_footer()`.
 - The assigned page content is rendered once, inside one semantic `main` landmark and one article element. WordPress content filters remain active.
 - Document title and metadata remain WordPress-managed through `wp_head()`. When the active theme does not declare `title-tag` support, the shell emits WordPress's `wp_get_document_title()` value itself, avoiding a missing or duplicated title.
-- Block themes receive a plugin-owned block template containing a semantic `main` group, a constrained content group, and exactly one `core/post-content` block. No theme template parts are included.
+- Block themes receive a plugin-owned block template containing a semantic `main` group, a plugin-owned content group, and exactly one `core/post-content` block. No theme template parts are included.
 
 ## Layout and isolation
 
