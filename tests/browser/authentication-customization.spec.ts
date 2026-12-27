@@ -269,6 +269,7 @@ test( 'landing shell centers configured forms horizontally and vertically across
 				contentCenterY: contentRect.top + contentRect.height / 2,
 				mainCenterY: main.getBoundingClientRect().top + main.getBoundingClientRect().height / 2,
 				mainHeight: main.getBoundingClientRect().height,
+				mainPaddingTop: Number.parseFloat( getComputedStyle( main ).paddingTop ),
 				scrollWidth: document.documentElement.scrollWidth,
 			};
 		} );
@@ -288,6 +289,7 @@ test( 'landing shell centers configured forms horizontally and vertically across
 		expect( layout.unifiedDirection ).toBe( 'rtl' );
 		expect( layout.separateDirection ).toBe( 'ltr' );
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
+		expect( layout.mainPaddingTop ).toBeGreaterThanOrEqual( viewport.width <= 600 ? 32 : 40 );
 		expect( layout.scrollWidth ).toBeLessThanOrEqual( viewport.width );
 	}
 } );
