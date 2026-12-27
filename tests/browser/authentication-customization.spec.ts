@@ -214,7 +214,7 @@ test( 'landing shell centers classic and block-theme content wrappers inside the
 		<head>
 			<style>
 				/* Representative constrained layout rules emitted by block themes. */
-				.wp-site-blocks { width: 800px; max-width: 100%; margin-inline: auto; }
+				.wp-site-blocks { width: 800px; max-width: 100%; margin: 0 auto; padding: 24px; }
 				.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
 					max-width: 650px;
 					margin-inline: auto;
@@ -269,6 +269,7 @@ test( 'landing shell centers classic and block-theme content wrappers inside the
 				mainHeight: mainRect.height,
 				contentLeft: contentRect.left,
 				contentRight: contentRect.right,
+				contentWidth: contentRect.width,
 				contentTop: contentRect.top,
 				contentBottom: contentRect.bottom,
 				postContentWidth: postContentRect.width,
@@ -281,7 +282,7 @@ test( 'landing shell centers classic and block-theme content wrappers inside the
 		expect( layout.mainWidth ).toBeCloseTo( viewport.width, 0 );
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
 		expect( Math.abs( layout.contentLeft + layout.contentRight - viewport.width ) ).toBeLessThanOrEqual( 2 );
-		expect( layout.postContentWidth ).toBeGreaterThan( 650 );
+		expect( layout.postContentWidth ).toBeCloseTo( layout.contentWidth, 0 );
 		for ( const element of layout.elements ) {
 			expect( Math.abs( element.center - viewport.width / 2 ) ).toBeLessThanOrEqual( 2 );
 			expect( element.width ).toBeLessThanOrEqual( 1120 );
