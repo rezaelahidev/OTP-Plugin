@@ -191,7 +191,10 @@ final class AuthenticationLoginPathController {
 			return;
 		}
 
-		$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
+		$action = null;
+		if ( array_key_exists( 'action', $_REQUEST ) ) {
+			$action = is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : false;
+		}
 		if ( ! self::is_ordinary_login_get( (string) $_SERVER['REQUEST_METHOD'], $action, $_REQUEST ) ) {
 			return;
 		}
