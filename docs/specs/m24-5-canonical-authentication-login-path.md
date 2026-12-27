@@ -28,7 +28,7 @@ The assigned page is resolved from the `_wp_page_template` metadata for the clas
 
 The canonical path is mapped to the assigned page through the `request` query-variable filter. The resulting request uses the normal WordPress main `WP_Query`, page object, template adapter, and content pipeline. No rewrite rule is persisted or flushed. A collision with another resource disables the route rather than taking ownership of that resource.
 
-When custom routing is active, the page's ordinary permalink redirects to the configured canonical path. Core canonical redirects are suppressed for the configured path to prevent WordPress from sending the visitor back to the page's ordinary permalink. Canonical metadata uses the configured URL and the active landing page receives `noindex,nofollow` robots directives.
+When custom routing is active, the page's ordinary permalink redirects temporarily to the configured canonical path with no-cache headers. Core canonical redirects are suppressed for the configured path to prevent WordPress from sending the visitor back to the page's ordinary permalink. Canonical metadata uses the configured URL and the active landing page receives `noindex,nofollow` robots directives.
 
 ## WordPress login integration
 
@@ -36,9 +36,9 @@ When custom routing is active, the page's ordinary permalink redirects to the co
 - Direct `wp-login.php` requests redirect only for the ordinary login-page GET action (empty action or `login`).
 - Login POST submissions are never redirected.
 - Logout, lost-password/reset, registration, email confirmation, interim login, logged-out notices, and other core actions remain on `wp-login.php`.
-- Safe local `redirect_to` destinations and the `reauth=1` context are preserved. External or otherwise unsafe redirect destinations are omitted.
+- Safe local `redirect_to` destinations and the `reauth=1` context are preserved. External or otherwise unsafe redirect destinations are omitted. On the assigned landing page only, a safe local `redirect_to` is passed to the existing renderer as its post-authentication destination; unrelated embeds do not inherit query-string redirects.
 - Admin, AJAX, REST, cron, and XML-RPC requests are not mapped to the public page.
-- The canonical landing-page response sends no-cache headers. No authentication state, challenge, token, or provider data is added to the URL.
+- The canonical landing-page response sends no-cache headers. The page query is forced to the assigned page ID while the safe redirect context remains available to the renderer. No authentication state, challenge, token, or provider data is added to the URL.
 
 ## Visitor authentication context
 
