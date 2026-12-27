@@ -487,6 +487,59 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertEmpty( $GLOBALS['otp_test_auth_cookie'] ?? array() );
 		$this->assertSame( 0, (int) ( $GLOBALS['otp_test_current_user'] ?? 0 ) );
 		$this->assertTrue( $GLOBALS['otp_test_destroyed_sessions'][26] ?? false );
+
+		$login = $this->service->password_login( '09123456784', 'new-secure-password-456', '192.0.2.28' );
+		$this->assertSame( array( 'authenticated' => true ), $login );
+	}
+
+	public function test_expired_password_recovery_challenge_cannot_reset_password(): void {
+		$this->add_verified_user( 31, '+989123456780', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$challenge = $this->service->request_otp( '09123456780', '192.0.2.32', 'password_reset' );
+		$this->database->challenges[ $challenge['challenge_id'] ]->expires_at = gmdate( 'Y-m-d H:i:s', time() - 1 );
+
+		$result = $this->service->reset_password(
+			'09123456780',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'new-secure-password-789'
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'authentication_failed', $result->get_error_code() );
+		$user = get_user_by( 'id', 31 );
+		$this->assertTrue( wp_check_password( 'old-password-123', $user->user_pass, 31 ) );
+	}
+
+	public function test_password_recovery_challenge_cannot_be_replayed(): void {
+		$this->add_verified_user( 32, '+989123456779', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$challenge = $this->service->request_otp( '09123456779', '192.0.2.33', 'password_reset' );
+
+		$first = $this->service->reset_password(
+			'09123456779',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'new-secure-password-789'
+		);
+		$replay = $this->service->reset_password(
+			'09123456779',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'another-secure-password-789'
+		);
+
+		$this->assertSame( array( 'reset' => true ), $first );
+		$this->assertInstanceOf( WP_Error::class, $replay );
+		$this->assertSame( 'authentication_failed', $replay->get_error_code() );
+		$user = get_user_by( 'id', 32 );
+		$this->assertTrue( wp_check_password( 'new-secure-password-789', $user->user_pass, 32 ) );
 	}
 
 	public function test_login_challenge_cannot_authorize_password_reset(): void {
