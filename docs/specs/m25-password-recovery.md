@@ -48,7 +48,7 @@ When verification mode is `password`, login and registration forms omit every vi
 - The REST controller requires an exact password/confirmation match before calling the service. The service independently validates password length and the active recovery challenge.
 - The shared authentication renderer exposes a forgot-password entry point in OTP, Password, and Both modes, and renders one recovery panel for all templates and embed surfaces.
 - The visitor flow requests a code, then submits the code, new password, and confirmation. It returns to the login form after success; it does not automatically sign the visitor in.
-- Recovery feedback is generic for existing and unknown phone identities. Rejected or indeterminate delivery also returns the same accepted shape through a silent challenge. The request payload never includes a visitor-selected delivery channel.
+- Recovery feedback is generic for existing and unknown phone identities. Rejected delivery returns the same accepted shape through a silent challenge; indeterminate delivery preserves the challenge and returns that same shape. The request payload never includes a visitor-selected delivery channel.
 
 ## Implementation boundaries
 
