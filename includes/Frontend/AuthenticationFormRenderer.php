@@ -199,8 +199,8 @@ final class AuthenticationFormRenderer {
 					<button type="button" class="mp-otp-auth__register-link" data-auth-register-trigger><?php esc_html_e( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ); ?></button>
 				<?php endif; ?>
 			<?php endif; ?>
-			<?php echo $this->render_password_recovery_form( $instance_id, $otp_length ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
+			<?php echo $this->render_password_recovery_form( $instance_id, $otp_length ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php if ( $show_copyright ) : ?>
 				<footer class="mp-otp-auth__copyright"><?php echo esc_html( $copyright_text ); ?></footer>
 			<?php endif; ?>
