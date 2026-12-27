@@ -527,10 +527,18 @@ final class AuthenticationLoginPathController {
 			return '';
 		}
 
-		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
-		if ( $redirect_host ) {
-			if ( strtolower( (string) $redirect_host ) !== strtolower( (string) $home_host ) ) {
+		$home = wp_parse_url( home_url( '/' ) );
+		$target = wp_parse_url( $validated );
+		if ( ! is_array( $home ) || ! is_array( $target ) ) {
+			return '';
+		}
+		if ( isset( $target['host'] ) ) {
+			if (
+				! isset( $home['host'] )
+				|| strtolower( $target['host'] ) !== strtolower( $home['host'] )
+				|| ( $target['scheme'] ?? null ) !== ( $home['scheme'] ?? null )
+				|| ( $target['port'] ?? null ) !== ( $home['port'] ?? null )
+			) {
 				return '';
 			}
 		} elseif ( 0 !== strpos( $validated, '/' ) || 0 === strpos( $validated, '//' ) ) {
