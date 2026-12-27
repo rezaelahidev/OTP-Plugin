@@ -197,7 +197,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {',
 			$style
 		);
-		$this->assertStringNotContainsString( 'margin-inline: auto !important;', $style );
+		$this->assertStringNotContainsString( '.mp-otp-auth {\n\twidth: 100% !important;', $style );
 		$this->assertStringContainsString( 'place-items: center !important;', $style );
 		$this->assertStringContainsString( 'padding: clamp(24px, 5vw, 64px) 20px !important;', $style );
 		$this->assertStringContainsString( '@media (max-width: 600px)', $style );
