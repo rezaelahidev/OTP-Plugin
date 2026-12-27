@@ -428,6 +428,7 @@ final class AuthenticationService {
 		}
 
 		wp_set_password( $password, $user_id );
+		\WP_Session_Tokens::get_instance( $user_id )->destroy_all();
 		delete_transient( 'mpotp_' . substr( $phone_hash, 0, 40 ) );
 		do_action( 'password_reset', $user, $password );
 
