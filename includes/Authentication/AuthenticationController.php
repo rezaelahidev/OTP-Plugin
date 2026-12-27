@@ -169,7 +169,7 @@ final class AuthenticationController {
 		$confirmation = isset( $params['password_confirmation'] ) && is_string( $params['password_confirmation'] ) ? $params['password_confirmation'] : null;
 
 		if ( null === $password || null === $confirmation || ! hash_equals( $password, $confirmation ) ) {
-			return new \\WP_Error(
+			return new \WP_Error(
 				'authentication_failed',
 				__( 'The phone number or verification details are invalid. Please try again.', 'melipayamak-otp' ),
 				array( 'status' => 400 )
