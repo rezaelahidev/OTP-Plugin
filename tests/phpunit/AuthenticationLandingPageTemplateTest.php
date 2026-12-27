@@ -148,6 +148,8 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 
 		$this->assertIsString( $template );
 		$this->assertStringContainsString( 'wp_head();', $template );
+		$this->assertStringContainsString( "current_theme_supports( 'title-tag' )", $template );
+		$this->assertStringContainsString( 'wp_get_document_title()', $template );
 		$this->assertStringContainsString( 'wp_body_open();', $template );
 		$this->assertStringContainsString( 'wp_footer();', $template );
 		$this->assertStringContainsString( 'language_attributes();', $template );
@@ -155,6 +157,10 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertSame( 1, substr_count( $template, 'the_content();' ) );
 		$this->assertStringNotContainsString( 'get_header(', $template );
 		$this->assertStringNotContainsString( 'get_footer(', $template );
+
+		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
+		$this->assertIsString( $style );
+		$this->assertStringContainsString( 'body.mp-otp-authentication-page', $style );
 	}
 
 	public function test_missing_plugin_template_fails_back_to_the_theme_template(): void {
