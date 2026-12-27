@@ -235,6 +235,17 @@ final class AuthenticationService {
 					'status'    => 503,
 				)
 			);
+
+			if ( 'password_reset' === $purpose && $sent instanceof OtpDeliveryResult && $sent->is_indeterminate() ) {
+				return array(
+					'accepted'     => true,
+					'challenge_id' => $id,
+					'expires_in'   => $expires,
+					'resend_after' => $cooldown,
+					'channel'      => $delivery_channel,
+				);
+			}
+
 			$this->challenges->delete( $id );
 
 			if ( 'password_reset' === $purpose ) {
