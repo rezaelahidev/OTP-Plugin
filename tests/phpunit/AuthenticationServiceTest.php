@@ -406,6 +406,8 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->add_verified_user( 29, '+989123456781', 'old-password-123' );
 		$settings = Settings::defaults();
 		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$challenge = $this->service->request_otp( '09123456781', '192.0.2.31', 'password_reset' );
 
@@ -439,6 +441,8 @@ final class AuthenticationServiceTest extends TestCase {
 	public function test_unknown_password_recovery_identity_receives_a_non_deliverable_challenge(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
 		$result = $this->service->request_otp( '09123456785', '192.0.2.27', 'password_reset' );
@@ -453,6 +457,8 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->add_verified_user( 26, '+989123456784', 'old-password-123' );
 		$settings = Settings::defaults();
 		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
 		$challenge = $this->service->request_otp( '09123456784', '192.0.2.28', 'password_reset' );
