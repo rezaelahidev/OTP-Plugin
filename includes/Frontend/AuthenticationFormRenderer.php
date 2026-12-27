@@ -213,15 +213,21 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	private function resolve_redirect_url( array $attributes ): string {
-		if ( ! isset( $attributes['redirect_url'] ) || ! is_string( $attributes['redirect_url'] ) || '' === trim( $attributes['redirect_url'] ) ) {
+		$redirect = isset( $attributes['redirect_url'] ) && is_string( $attributes['redirect_url'] )
+			? $attributes['redirect_url']
+			: '';
+
+		// Carry a safe core redirect_to through the plugin-owned landing page.
+		// Ordinary embeds on unrelated pages never inherit this query parameter.
+		if ( '' === trim( $redirect ) && $this->is_authentication_landing_page() && isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ) {
+			$redirect = wp_unslash( $_GET['redirect_to'] );
+		}
+
+		if ( '' === trim( $redirect ) || ! function_exists( 'wp_validate_redirect' ) || ! function_exists( 'home_url' ) || ! function_exists( 'wp_parse_url' ) ) {
 			return '';
 		}
 
-		if ( ! function_exists( 'wp_validate_redirect' ) || ! function_exists( 'home_url' ) || ! function_exists( 'wp_parse_url' ) ) {
-			return '';
-		}
-
-		$validated = wp_validate_redirect( $attributes['redirect_url'], '' );
+		$validated = wp_validate_redirect( $redirect, '' );
 		if ( ! is_string( $validated ) || '' === $validated ) {
 			return '';
 		}
@@ -230,6 +236,28 @@ final class AuthenticationFormRenderer {
 		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
 
 		return is_string( $home_host ) && $home_host === $redirect_host ? $validated : '';
+	}
+
+	/**
+	 * Checks whether the current page uses the plugin-owned landing template.
+	 */
+	private function is_authentication_landing_page(): bool {
+		if ( ! function_exists( 'is_page' ) || ! is_page() || ! function_exists( 'get_page_template_slug' ) ) {
+			return false;
+		}
+
+		$template = (string) get_page_template_slug();
+		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
+
+		return in_array(
+			$template,
+			array(
+				AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE,
+				AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+				$plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+			),
+			true
+		);
 	}
 
 	/**
