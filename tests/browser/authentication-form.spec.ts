@@ -80,7 +80,7 @@ function renderForm(
 
 function renderRecoveryForm(): string {
 	return (
-		'<section class="mp-otp-auth__recovery" data-password-recovery hidden>' +
+		'<section class="mp-otp-auth__panel mp-otp-auth__recovery" data-password-recovery hidden>' +
 		'<h2>بازیابی گذرواژه</h2>' +
 		'<form class="mp-otp-auth__form" data-password-recovery-form>' +
 		'<div data-recovery-phone-step><label for="recovery-phone">شماره موبایل</label><input id="recovery-phone" name="phone" type="tel" required></div>' +
