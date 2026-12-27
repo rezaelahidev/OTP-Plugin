@@ -154,11 +154,9 @@ final class AuthenticationLoginPathController {
 			return $query_vars;
 		}
 
-		// Preserve the normal WP_Query/page/content lifecycle while replacing the path lookup.
-		foreach ( array( 'error', 'pagename', 'name', 'attachment', 'attachment_id', 'page', 'p', 'post_type', 'preview' ) as $key ) {
-			unset( $query_vars[ $key ] );
-		}
-		$query_vars['page_id'] = (int) $route['page_id'];
+		// Keep query-string context in $_GET while preventing public query vars
+		// (search, taxonomy, attachment, or preview vars) from replacing the page.
+		$query_vars = array( 'page_id' => (int) $route['page_id'] );
 
 		return $query_vars;
 	}
@@ -481,7 +479,11 @@ final class AuthenticationLoginPathController {
 
 		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
 		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
-		if ( $redirect_host && strtolower( (string) $redirect_host ) !== strtolower( (string) $home_host ) ) {
+		if ( $redirect_host ) {
+			if ( strtolower( (string) $redirect_host ) !== strtolower( (string) $home_host ) ) {
+				return '';
+			}
+		} elseif ( 0 !== strpos( $validated, '/' ) || 0 === strpos( $validated, '//' ) ) {
 			return '';
 		}
 
