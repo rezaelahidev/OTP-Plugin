@@ -20,7 +20,7 @@ body.mp-otp-authentication-page .mp-otp-authentication-page__main {
 	width: 100% !important;
 	display: grid !important;
 	place-items: center !important;
-	padding: clamp(24px, 5vw, 64px) 20px !important;
+	padding: clamp(40px, 6vh, 64px) 20px !important;
 	margin: 0 !important;
 	background: #f5f7fa !important;
 }
@@ -74,6 +74,6 @@ body.mp-otp-authentication-page
 	body.mp-otp-authentication-page .mp-otp-authentication-page__main {
 		min-height: 100vh !important;
 		min-height: 100svh !important;
-		padding: 20px 12px !important;
+		padding: 32px 12px 20px !important;
 	}
 }
