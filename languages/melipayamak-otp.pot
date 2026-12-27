@@ -2112,7 +2112,7 @@ msgid "Login path"
 msgstr ""
 
 #: build/index.js:1
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "When enabled, ordinary WordPress login-page visits are redirected to this URL. Assign the Authentication Landing Page template to exactly one published page."
 msgstr ""
 
@@ -2639,7 +2639,7 @@ msgid "دریافت کد با تماس صوتی"
 msgstr ""
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Enter the full URL on this site, for example https://example.com/login/."
 msgstr ""
 
