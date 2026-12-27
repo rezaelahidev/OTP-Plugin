@@ -205,7 +205,7 @@ const landingPageStylesheet = path.resolve(
 	'assets/css/authentication-landing-page.css'
 );
 
-test( 'landing shell centers configured forms horizontally and vertically across viewport sizes', async ( {
+test( 'landing shell anchors configured forms to the main wrapper bottom across viewport sizes', async ( {
 	page,
 } ) => {
 	await page.setContent( `
@@ -266,8 +266,12 @@ test( 'landing shell centers configured forms horizontally and vertically across
 				separateRight: separateRect.right,
 				separateCenterX: separateRect.left + separateRect.width / 2,
 				separateWidth: separateRect.width,
-				contentCenterY: contentRect.top + contentRect.height / 2,
-				mainCenterY: main.getBoundingClientRect().top + main.getBoundingClientRect().height / 2,
+				mainTop: main.getBoundingClientRect().top,
+				mainBottom: main.getBoundingClientRect().bottom,
+				unifiedTop: unifiedRect.top,
+				unifiedBottom: unifiedRect.bottom,
+				separateTop: separateRect.top,
+				separateBottom: separateRect.bottom,
 				mainHeight: main.getBoundingClientRect().height,
 				mainPaddingTop: Number.parseFloat( getComputedStyle( main ).paddingTop ),
 				scrollWidth: document.documentElement.scrollWidth,
@@ -285,7 +289,10 @@ test( 'landing shell centers configured forms horizontally and vertically across
 		const contentCenterX = ( layout.contentLeft + layout.contentRight ) / 2;
 		expect( layout.unifiedCenterX ).toBeCloseTo( contentCenterX, 0 );
 		expect( layout.separateCenterX ).toBeCloseTo( contentCenterX, 0 );
-		expect( layout.contentCenterY ).toBeCloseTo( layout.mainCenterY, 0 );
+		expect( layout.unifiedBottom ).toBeCloseTo( layout.mainBottom, 0 );
+		expect( layout.separateBottom ).toBeCloseTo( layout.mainBottom, 0 );
+		expect( layout.unifiedTop ).toBeGreaterThan( layout.mainTop );
+		expect( layout.separateTop ).toBeGreaterThan( layout.mainTop );
 		expect( layout.unifiedDirection ).toBe( 'rtl' );
 		expect( layout.separateDirection ).toBe( 'ltr' );
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
