@@ -28,16 +28,28 @@ body.mp-otp-authentication-page .mp-otp-authentication-page__main {
 body.mp-otp-authentication-page .mp-otp-authentication-page__content {
 	width: min(100%, 1120px) !important;
 	max-width: 1120px !important;
+	min-width: 0 !important;
 	margin-inline: auto !important;
 }
 
 body.mp-otp-authentication-page .mp-otp-authentication-page__content > * {
 	max-width: 100%;
+	min-width: 0;
 }
 
-body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {
-	width: 100% !important;
-	margin-inline: auto !important;
+/*
+ * Keep the existing Styles-tab form width authoritative inside the shell.
+ * The two fallbacks mirror authentication-form.css for unified and separate
+ * layouts; an explicit --mp-otp-width still wins in either mode.
+ */
+body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth:not(.mp-otp-auth--separate) {
+	width: min(var(--mp-otp-width, 34rem), 100%) !important;
+	max-width: 100% !important;
+}
+
+body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth.mp-otp-auth--separate {
+	width: min(var(--mp-otp-width, 64rem), 100%) !important;
+	max-width: 100% !important;
 }
 
 @media (max-width: 600px) {
