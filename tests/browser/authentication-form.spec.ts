@@ -913,12 +913,17 @@ test( 'password-only mode hides delivery controls and registration uses the serv
 	} );
 } );
 
-test( 'keeps phone entry enabled when switching to registration in password mode', async ( { page } ) => {
-	await loadAuthenticationPage( page, createMarkup( { mode: 'password' } ) );
+test( 'keeps phone entry enabled and omits delivery controls when switching to registration in password mode', async ( { page } ) => {
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { mode: 'password', deliveryChannels: [ 'sms', 'voice' ] } )
+	);
 	await page.getByRole( 'button', { name: 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید' } ).click();
 	await expect( page.getByLabel( 'شماره تلفن همراه' ) ).toBeEnabled();
 	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
 	await expect( page.locator( '[data-otp-step]' ) ).toBeHidden();
+	await expect( page.locator( '[data-delivery-selector]' ) ).toHaveCount( 0 );
+	await expect( page.locator( '[name="delivery_channel"]' ) ).toHaveCount( 0 );
 } );
 
 test( 'combined OTP/password mode progressively reveals password without a method selector', async ( {
