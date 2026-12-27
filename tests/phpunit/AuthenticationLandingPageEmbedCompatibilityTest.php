@@ -60,9 +60,9 @@ final class AuthenticationLandingPageEmbedCompatibilityTest extends TestCase {
 
 		$ids = array();
 		foreach ( array( $first_block, $second_block, $first_shortcode, $second_shortcode ) as $html ) {
-			$this->assertMatchesRegularExpression( '/id="(mp-otp-auth-[^"]+)"/', $html );
-			preg_match( '/id="(mp-otp-auth-[^"]+)"/', $html, $matches );
-			$ids[] = $matches[1];
+			$matched = preg_match( '/id="(mp-otp-auth-[^"]+)"/', $html, $matches );
+			$this->assertSame( 1, $matched );
+			$ids[] = $matches[1] ?? '';
 		}
 
 		$this->assertCount( 4, array_unique( $ids ) );
@@ -72,13 +72,4 @@ final class AuthenticationLandingPageEmbedCompatibilityTest extends TestCase {
 		$this->assertStringContainsString( 'data-template-id="occasion"', $second_shortcode );
 	}
 
-	public function test_elementor_preview_is_inert_and_does_not_dispatch_authentication_actions(): void {
-		$this->assertFileExists( dirname( __DIR__ ) . '/phpunit/ElementorActiveIntegrationTest.php' );
-		$elementor_test = file_get_contents( dirname( __DIR__ ) . '/phpunit/ElementorActiveIntegrationTest.php' );
-
-		$this->assertIsString( $elementor_test );
-		$this->assertStringContainsString( 'test_renderer_mapping_and_editor_preview_remain_inert', $elementor_test );
-		$this->assertStringContainsString( ' inert aria-hidden="true"', $elementor_test );
-		$this->assertStringContainsString( '$this->assertSame( array(), $GLOBALS[\'otp_test_fired_actions\'] );', $elementor_test );
-	}
 }
