@@ -136,6 +136,16 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertContains( 'mp-otp-authentication-page', $classes );
 		$this->assertSame( count( $classes ), count( array_unique( $classes ) ) );
 
+		$block_template = $this->create_registrar(
+			true,
+			true,
+			sanitize_key( basename( dirname( __DIR__, 2 ) ) ) . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG
+		);
+		$this->assertContains(
+			'mp-otp-authentication-page',
+			$block_template->add_landing_page_body_class( array( 'page' ) )
+		);
+
 		$ordinary = $this->create_registrar( false, true, 'default.php' );
 		$this->assertSame(
 			array( 'page', 'logged-in' ),
