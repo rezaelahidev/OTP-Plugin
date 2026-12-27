@@ -1,19 +1,34 @@
 <?php
 /**
- * Plugin-owned classic-theme authentication page template.
- *
- * This initial registration-stage template deliberately retains the active
- * theme's header and footer. M24.3 replaces this shell with the approved
- * theme-independent layout while preserving the WordPress content lifecycle.
+ * Plugin-owned, theme-independent authentication landing-page document.
  *
  * @package MelipayamakOTP
  */
 
 defined( 'ABSPATH' ) || exit;
-
-get_header();
-while ( have_posts() ) {
-	the_post();
-	the_content();
-}
-get_footer();
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<?php wp_head(); ?>
+</head>
+<body <?php body_class( 'mp-otp-authentication-page' ); ?>>
+	<?php wp_body_open(); ?>
+	<main id="main-content" class="mp-otp-authentication-page__main">
+		<div class="mp-otp-authentication-page__content">
+			<?php
+			while ( have_posts() ) {
+				the_post();
+				?>
+				<article id="post-<?php the_ID(); ?>" <?php post_class( 'mp-otp-authentication-page__article' ); ?>>
+					<?php the_content(); ?>
+				</article>
+				<?php
+			}
+			?>
+		</div>
+	</main>
+	<?php wp_footer(); ?>
+</body>
+</html>
