@@ -1902,6 +1902,7 @@ export function SectionPanels( {
 					{ settings.login_register.login_path_enabled && (
 						<TextControl
 							id="login-path"
+							type="url"
 							description={ __(
 								'Enter the full URL on this site, for example https://example.com/login/.',
 								'melipayamak-otp'
