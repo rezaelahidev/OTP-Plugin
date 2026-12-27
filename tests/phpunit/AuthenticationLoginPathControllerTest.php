@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Tests;
 
+use Melipayamak\Otp\Admin\Settings;
 use Melipayamak\Otp\Frontend\AuthenticationLoginPathController;
 use PHPUnit\Framework\TestCase;
 
@@ -16,6 +17,32 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 
 	protected function setUp(): void {
 		melipayamak_otp_test_reset_state();
+	}
+
+
+	/**
+	 * Configures one assigned landing page and an enabled canonical path.
+	 *
+	 * @param int    $page_id Page ID.
+	 * @param string $status Page status.
+	 * @param string $path Configured path.
+	 */
+	private function configure_assigned_page( int $page_id = 41, string $status = 'publish', string $path = 'member-login' ): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['login_path_enabled'] = true;
+		$settings['login_register']['login_path'] = $path;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$GLOBALS['otp_test_posts'][ $page_id ] = (object) array(
+			'ID'            => $page_id,
+			'post_type'     => 'page',
+			'post_status'   => $status,
+			'post_password' => '',
+			'post_name'     => 'authentication',
+		);
+		$GLOBALS['otp_test_template_assignments'][ $page_id ] = AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
+		$GLOBALS['otp_test_permalink_by_id'][ $page_id ] = 'https://example.test/authentication/';
+		$_SERVER['REQUEST_METHOD'] = 'GET';
+		$_SERVER['REQUEST_URI'] = '/' . trim( $path, '/' ) . '/';
 	}
 
 	public function test_normalizes_local_paths_without_repairing_unsafe_input(): void {
@@ -71,4 +98,54 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 		$this->assertStringContainsString( 'new AuthenticationLoginPathController()', $plugin );
 		$this->assertStringContainsString( '$this->authentication_login_path_controller->register();', $plugin );
 	}
+	public function test_enabled_route_maps_the_canonical_path_to_the_assigned_page_and_login_url(): void {
+		$this->configure_assigned_page();
+		$controller = new AuthenticationLoginPathController();
+
+		$this->assertSame(
+			array( 'page_id' => 41 ),
+			$controller->filter_request( array( 'pagename' => 'member-login', 's' => 'must-not-override-page' ) )
+		);
+		$this->assertSame(
+			'https://example.test/member-login/',
+			$controller->filter_login_url( 'https://example.test/wp-login.php' )
+		);
+		$this->assertSame(
+			'https://example.test/member-login/?redirect_to=%2Fmy-account%2F',
+			$controller->filter_login_url( 'https://example.test/wp-login.php', '/my-account/' )
+		);
+	}
+
+	public function test_missing_unpublished_or_ambiguous_page_assignment_fails_closed(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['login_path_enabled'] = true;
+		$settings['login_register']['login_path'] = 'member-login';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$controller = new AuthenticationLoginPathController();
+		$this->assertSame( 'https://example.test/wp-login.php', $controller->filter_login_url( 'https://example.test/wp-login.php' ) );
+
+		melipayamak_otp_test_reset_state();
+		$this->configure_assigned_page( 41, 'draft' );
+		$controller = new AuthenticationLoginPathController();
+		$this->assertSame( 'https://example.test/wp-login.php', $controller->filter_login_url( 'https://example.test/wp-login.php' ) );
+
+		melipayamak_otp_test_reset_state();
+		$this->configure_assigned_page();
+		$this->configure_assigned_page( 42 );
+		$controller = new AuthenticationLoginPathController();
+		$this->assertSame( 'https://example.test/wp-login.php', $controller->filter_login_url( 'https://example.test/wp-login.php' ) );
+	}
+
+	public function test_path_collision_with_another_public_resource_disables_custom_routing(): void {
+		$this->configure_assigned_page();
+		$GLOBALS['otp_test_url_to_post_id']['https://example.test/member-login/'] = 99;
+		$controller = new AuthenticationLoginPathController();
+
+		$this->assertSame(
+			'https://example.test/wp-login.php',
+			$controller->filter_login_url( 'https://example.test/wp-login.php' )
+		);
+	}
+
+
 }
