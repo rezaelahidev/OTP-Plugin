@@ -28,7 +28,7 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 	 * @param string $status Page status.
 	 * @param string $path Configured path.
 	 */
-	private function configure_assigned_page( int $page_id = 41, string $status = 'publish', string $path = 'member-login' ): void {
+	private function configure_assigned_page( int $page_id = 41, string $status = 'publish', string $path = 'https://example.test/member-login/' ): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['login_path_enabled'] = true;
 		$settings['login_register']['login_path'] = $path;
@@ -47,9 +47,10 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 		$_SERVER['REQUEST_URI'] = '/' . trim( is_string( $request_path ) ? $request_path : $path, '/' ) . '/';
 	}
 
-	public function test_normalizes_local_paths_without_repairing_unsafe_input(): void {
-		$this->assertSame( 'account/sign-in', AuthenticationLoginPathController::normalize_path( '/account/sign-in/' ) );
-		$this->assertSame( 'ورود', AuthenticationLoginPathController::normalize_path( 'ورود' ) );
+	public function test_accepts_only_full_same_origin_urls_without_repairing_unsafe_input(): void {
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( '/account/sign-in/' ) );
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'account/sign-in' ) );
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'ورود' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( '' ) );
 		$this->assertSame( 'login', AuthenticationLoginPathController::normalize_path( 'https://example.test/login' ) );
 		$this->assertSame( 'login', AuthenticationLoginPathController::normalize_path( 'https://EXAMPLE.test/login/' ) );
@@ -149,7 +150,7 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 	public function test_missing_unpublished_or_ambiguous_page_assignment_fails_closed(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['login_path_enabled'] = true;
-		$settings['login_register']['login_path'] = 'member-login';
+		$settings['login_register']['login_path'] = 'https://example.test/member-login/';
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 		$controller = new AuthenticationLoginPathController();
 		$this->assertSame( 'https://example.test/wp-login.php', $controller->filter_login_url( 'https://example.test/wp-login.php' ) );
