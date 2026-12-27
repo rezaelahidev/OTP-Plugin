@@ -435,6 +435,7 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertNotNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
 		$this->assertEmpty( $GLOBALS['otp_test_auth_cookie'] ?? array() );
 		$this->assertSame( 0, (int) ( $GLOBALS['otp_test_current_user'] ?? 0 ) );
+		$this->assertTrue( $GLOBALS['otp_test_destroyed_sessions'][26] ?? false );
 	}
 
 	public function test_login_challenge_cannot_authorize_password_reset(): void {
