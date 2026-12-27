@@ -390,7 +390,7 @@ final class AuthenticationServiceTest extends TestCase {
 			$settings['delivery']['default_channel'] = 'sms';
 			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
-			$result = $this->service->request_otp( substr( $phone, 3 ), '192.0.2.40' . $index, 'password_reset' );
+			$result = $this->service->request_otp( $phone, '192.0.2.40' . $index, 'password_reset' );
 
 			$this->assertIsArray( $result, $mode );
 			$this->assertTrue( $result['accepted'], $mode );
