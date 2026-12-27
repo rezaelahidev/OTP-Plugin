@@ -47,7 +47,7 @@ final class AuthenticationControllerTest extends TestCase {
 		$controller = new AuthenticationController( $service );
 
 		$result = $controller->reset_password(
-			new \\WP_REST_Request(
+			new \WP_REST_Request(
 				array(
 					'phone' => '09123456789',
 					'challenge_id' => str_repeat( 'a', 64 ),
@@ -58,7 +58,7 @@ final class AuthenticationControllerTest extends TestCase {
 			)
 		);
 
-		$this->assertInstanceOf( \\WP_Error::class, $result );
+		$this->assertInstanceOf( \WP_Error::class, $result );
 		$this->assertSame( 'authentication_failed', $result->get_error_code() );
 	}
 
