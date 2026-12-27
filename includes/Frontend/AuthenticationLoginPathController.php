@@ -393,6 +393,33 @@ final class AuthenticationLoginPathController {
 			return null;
 		}
 
+		$path_segments = explode( '/', $path );
+		$slug = (string) end( $path_segments );
+		$candidates = get_posts(
+			array(
+				'post_type'              => $public_post_types,
+				'post_status'            => 'publish',
+				'name'                   => $slug,
+				'posts_per_page'         => -1,
+				'fields'                 => 'ids',
+				'no_found_rows'          => true,
+				'suppress_filters'       => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+		$canonical_path = rawurldecode( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+		foreach ( $candidates as $candidate_id ) {
+			if ( (int) $candidate_id === $page_id ) {
+				continue;
+			}
+			$candidate_url = get_permalink( (int) $candidate_id );
+			$candidate_path = is_string( $candidate_url ) ? rawurldecode( (string) wp_parse_url( $candidate_url, PHP_URL_PATH ) ) : '';
+			if ( '' !== $candidate_path && untrailingslashit( $candidate_path ) === untrailingslashit( $canonical_path ) ) {
+				return null;
+			}
+		}
+
 		$this->route = array(
 			'path'    => $path,
 			'page_id' => $page_id,
