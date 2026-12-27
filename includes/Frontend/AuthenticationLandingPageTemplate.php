@@ -48,19 +48,19 @@ final class AuthenticationLandingPageTemplate {
 
 	/**
 	 * @param string        $plugin_directory Absolute plugin directory.
-	 * @param string        $plugin_url Plugin base URL.
 	 * @param callable|null $is_block_theme Optional block-theme detector.
 	 * @param callable|null $is_page Optional queried-page detector.
 	 * @param callable|null $get_page_template_slug Optional page-template resolver.
 	 * @param callable|null $register_block_template Optional block-template registrar.
+	 * @param string        $plugin_url Plugin base URL.
 	 */
 	public function __construct(
 		string $plugin_directory,
-		string $plugin_url = '',
 		?callable $is_block_theme = null,
 		?callable $is_page = null,
 		?callable $get_page_template_slug = null,
-		?callable $register_block_template = null
+		?callable $register_block_template = null,
+		string $plugin_url = ''
 	) {
 		$this->plugin_directory = trailingslashit( $plugin_directory );
 		$this->plugin_url       = trailingslashit( $plugin_url );
