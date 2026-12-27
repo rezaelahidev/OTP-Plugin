@@ -259,6 +259,8 @@ test( 'landing shell preserves configured form widths and alignment across viewp
 				unifiedLeft: unifiedRect.left,
 				unifiedRight: unifiedRect.right,
 				unifiedWidth: unifiedRect.width,
+				unifiedDirection: getComputedStyle( unified ).direction,
+				separateDirection: getComputedStyle( separate ).direction,
 				separateLeft: separateRect.left,
 				separateRight: separateRect.right,
 				separateWidth: separateRect.width,
@@ -277,6 +279,8 @@ test( 'landing shell preserves configured form widths and alignment across viewp
 		);
 		expect( layout.unifiedRight ).toBeCloseTo( layout.contentRight, 0 );
 		expect( layout.separateLeft ).toBeCloseTo( layout.contentLeft, 0 );
+		expect( layout.unifiedDirection ).toBe( 'rtl' );
+		expect( layout.separateDirection ).toBe( 'ltr' );
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
 		expect( layout.scrollWidth ).toBeLessThanOrEqual( viewport.width );
 	}
@@ -288,7 +292,8 @@ test( 'landing shell keeps keyboard focus visible with reduced motion enabled', 
 	await page.setViewportSize( { width: 320, height: 480 } );
 	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await page.setContent( `
-		<body class="mp-otp-authentication-page">
+		<!doctype html>
+		<html><body class="mp-otp-authentication-page">
 			<main class="mp-otp-authentication-page__main">
 				<div class="mp-otp-authentication-page__content">
 					<div class="mp-otp-auth mp-otp-auth--unified">
@@ -296,12 +301,12 @@ test( 'landing shell keeps keyboard focus visible with reduced motion enabled', 
 					</div>
 				</div>
 			</main>
-		</body>
+		</body></html>
 	` );
 	await page.addStyleTag( { path: authenticationStylesheet } );
 	await page.addStyleTag( { path: landingPageStylesheet } );
 	const button = page.getByRole( 'button', { name: 'Continue' } );
-	await button.focus();
+	await page.keyboard.press( 'Tab' );
 	await expect( button ).toBeFocused();
 	const focusStyle = await button.evaluate( ( element ) => ( {
 		outlineStyle: getComputedStyle( element ).outlineStyle,
