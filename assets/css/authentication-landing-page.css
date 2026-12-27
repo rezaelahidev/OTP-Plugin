@@ -4,6 +4,11 @@
  * The stylesheet is intentionally scoped to the template-owned main wrapper,
  * not to any authentication renderer, block, widget, or shortcode markup.
  */
+body:has(.mp-otp-authentication-page__main) {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
 .mp-otp-authentication-page__main,
 .mp-otp-authentication-page__main * {
 	box-sizing: border-box;
@@ -13,7 +18,9 @@
 	display: flex !important;
 	align-items: center !important;
 	justify-content: center !important;
-	width: 100% !important;
+	width: 100vw !important;
+	max-width: none !important;
+	margin-inline: calc(50% - 50vw) !important;
 	min-height: 100vh !important;
 	min-height: 100svh !important;
 	margin: 0 !important;
