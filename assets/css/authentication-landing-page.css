@@ -10,6 +10,11 @@ body:has(.mp-otp-authentication-page__main) {
 	padding: 0 !important;
 }
 
+.wp-site-blocks:has(.mp-otp-authentication-page__main) {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
 .mp-otp-authentication-page__main,
 .mp-otp-authentication-page__main * {
 	box-sizing: border-box;
