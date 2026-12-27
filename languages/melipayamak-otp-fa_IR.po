@@ -1452,10 +1452,6 @@ msgid "Login path"
 msgstr "مسیر ورود"
 
 #: build/index.js:1
-msgid "This option is stored only. WordPress login URLs are not changed."
-msgstr "این گزینه فقط ذخیره می‌شود و نشانی‌های ورود وردپرس تغییر نمی‌کنند."
-
-#: build/index.js:1
 msgid "Enable custom login path"
 msgstr "فعال‌کردن مسیر سفارشی ورود"
 
