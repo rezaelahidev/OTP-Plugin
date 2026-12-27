@@ -47,7 +47,7 @@ final class AuthenticationLoginPathController {
 	}
 
 	/**
-	 * Normalizes a local URL path without silently repairing unsafe input.
+	 * Normalizes a local path or same-origin URL without silently repairing unsafe input.
 	 *
 	 * @param mixed $value Configured path.
 	 * @return string|null Normalized path without leading/trailing slashes, or null.
