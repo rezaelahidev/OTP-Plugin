@@ -71,7 +71,26 @@ function renderForm(
 		'<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>' +
 		'<button type="submit" class="mp-otp-auth__submit">' +
 		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ارسال کد' ) +
-		'</button><button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
+		'</button>' +
+		( purpose === 'login' ? '<button type="button" data-auth-forgot-trigger>گذرواژه را فراموش کرده‌اید؟</button>' : '' ) +
+		'<button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
+		'</form></section>'
+	);
+}
+
+function renderRecoveryForm(): string {
+	return (
+		'<section class="mp-otp-auth__recovery" data-password-recovery hidden>' +
+		'<h2>بازیابی گذرواژه</h2>' +
+		'<form class="mp-otp-auth__form" data-password-recovery-form>' +
+		'<div data-recovery-phone-step><label for="recovery-phone">شماره موبایل</label><input id="recovery-phone" name="phone" type="tel" required></div>' +
+		'<div data-recovery-code-step hidden><label for="recovery-code">کد بازیابی</label><input id="recovery-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9۰-۹٠-٩]{6}" maxlength="6" data-recovery-code><p><bdi data-recovery-phone-display></bdi></p><button type="button" data-recovery-change-phone>تغییر شماره</button></div>' +
+		'<div data-recovery-password-step hidden><label for="recovery-password">گذرواژه جدید</label><input id="recovery-password" name="password" type="password" minlength="12" required><label for="recovery-confirmation">تکرار گذرواژه جدید</label><input id="recovery-confirmation" name="password_confirmation" type="password" minlength="12" required data-recovery-confirmation></div>' +
+		'<input type="hidden" name="challenge_id" value="">' +
+		'<p data-recovery-message role="status" aria-live="polite"></p>' +
+		'<button type="submit" data-recovery-submit>ارسال کد بازیابی</button>' +
+		'<button type="button" data-recovery-resend hidden disabled>ارسال مجدد کد بازیابی</button>' +
+		'<button type="button" data-auth-recovery-back>بازگشت به ورود</button>' +
 		'</form></section>'
 	);
 }
@@ -97,11 +116,14 @@ function createMarkup(
 			: '';
 	return (
 		'<div id="otp-auth" class="mp-otp-auth mp-otp-auth--template-' + template + '" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
+		'<div data-auth-main>' +
 		tabs +
 		renderForm( 'login', mode, customFields, options.deliveryChannels || [], options.defaultChannel || 'sms' ) +
 		( customFields
 			? renderForm( 'registration', mode, customFields, options.deliveryChannels || [], options.defaultChannel || 'sms' )
 			: '' ) +
+		'</div>' +
+		renderRecoveryForm() +
 		'</div>'
 	);
 }
