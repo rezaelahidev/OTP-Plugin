@@ -17,6 +17,24 @@ if ( ! defined( 'OBJECT' ) ) {
 define( 'MELI_OTP_VERSION', '0.1.0' );
 define( 'MELI_OTP_FILE', dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 
+if ( ! class_exists( 'WP_Session_Tokens' ) ) {
+	class WP_Session_Tokens {
+		private $user_id;
+
+		public function __construct( int $user_id ) {
+			$this->user_id = $user_id;
+		}
+
+		public static function get_instance( int $user_id ) {
+			return new self( $user_id );
+		}
+
+		public function destroy_all(): void {
+			$GLOBALS['otp_test_destroyed_sessions'][ $this->user_id ] = true;
+		}
+	}
+}
+
 if ( ! class_exists( 'WP_Error' ) ) {
 	class WP_Error {
 		private $code;
