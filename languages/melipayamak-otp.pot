@@ -2112,7 +2112,8 @@ msgid "Login path"
 msgstr ""
 
 #: build/index.js:1
-msgid "This option is stored only. WordPress login URLs are not changed."
+#: src/admin/components/SectionPanels.tsx
+msgid "When enabled, ordinary WordPress login-page visits are redirected to this URL. Assign the Authentication Landing Page template to exactly one published page."
 msgstr ""
 
 #: build/index.js:1
@@ -2635,4 +2636,14 @@ msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:642
 msgid "دریافت کد با تماس صوتی"
+msgstr ""
+
+
+#: src/admin/components/SectionPanels.tsx
+msgid "Enter the full URL on this site, for example https://example.com/login/."
+msgstr ""
+
+
+#: includes/Frontend/AuthenticationLoginPathController.php:
+msgid "MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that only one page uses the Authentication Landing Page template and that page is published."
 msgstr ""
