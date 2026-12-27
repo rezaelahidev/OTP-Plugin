@@ -79,6 +79,7 @@ final class AuthenticationLandingPageTemplate {
 		add_filter( 'theme_page_templates', array( $this, 'register_classic_template' ), 10, 4 );
 		add_filter( 'template_include', array( $this, 'load_classic_template' ), 99 );
 		add_filter( 'body_class', array( $this, 'add_landing_page_body_class' ) );
+		add_filter( 'get_block_templates', array( $this, 'normalize_registered_block_template_indexes' ), PHP_INT_MAX, 3 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_landing_page_styles' ), 20 );
 		add_action( 'init', array( $this, 'register_block_template' ), 20 );
 	}
@@ -136,6 +137,36 @@ final class AuthenticationLandingPageTemplate {
 		}
 
 		register_block_template( $template_name, $args );
+	}
+
+	/**
+	 * Normalizes WordPress's plugin-template registry result to a numeric list.
+	 *
+	 * Some WordPress versions merge registry templates keyed by their full
+	 * template name into the result of get_block_templates(). Core consumers
+	 * such as wp_get_post_content_block_attributes() assume index 0 exists.
+	 * Reindex only results that contain this plugin's registered template so
+	 * unrelated template queries and third-party results remain untouched.
+	 *
+	 * @param array  $templates Queried block templates.
+	 * @param array  $query Template query arguments.
+	 * @param string $template_type Template type.
+	 * @return array
+	 */
+	public function normalize_registered_block_template_indexes( array $templates, array $query, string $template_type ): array {
+		unset( $query );
+
+		if ( 'wp_template' !== $template_type ) {
+			return $templates;
+		}
+
+		$registered_template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
+
+		if ( ! array_key_exists( $registered_template_name, $templates ) ) {
+			return $templates;
+		}
+
+		return array_values( $templates );
 	}
 
 	/**

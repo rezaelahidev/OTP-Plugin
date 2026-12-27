@@ -62,10 +62,47 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 
 		$this->assertContains( 'theme_page_templates', $filters );
 		$this->assertContains( 'template_include', $filters );
+		$this->assertContains( 'get_block_templates', $filters );
 		$this->assertContains( 'init', $actions );
 		$this->assertSame( array(), $GLOBALS['otp_test_options'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_activation_hooks'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_deactivation_hooks'] );
+	}
+
+	public function test_normalizes_only_results_containing_its_registered_block_template(): void {
+		$registrar = $this->create_registrar( true );
+		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
+		$template_name = $plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG;
+		$registered_template = (object) array(
+			'id'      => $template_name,
+			'slug'    => AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+			'content' => '<!-- wp:post-content /-->',
+		);
+
+		$registry_only_result = array( $template_name => $registered_template );
+		$this->assertSame(
+			array( $registered_template ),
+			$registrar->normalize_registered_block_template_indexes( $registry_only_result, array(), 'wp_template' )
+		);
+
+		$mixed_result = array(
+			0              => (object) array( 'id' => 'theme//page' ),
+			$template_name => $registered_template,
+		);
+		$this->assertSame(
+			array_values( $mixed_result ),
+			$registrar->normalize_registered_block_template_indexes( $mixed_result, array(), 'wp_template' )
+		);
+
+		$unrelated_result = array( 'third-party//template' => (object) array( 'id' => 'third-party//template' ) );
+		$this->assertSame(
+			$unrelated_result,
+			$registrar->normalize_registered_block_template_indexes( $unrelated_result, array(), 'wp_template' )
+		);
+		$this->assertSame(
+			$registry_only_result,
+			$registrar->normalize_registered_block_template_indexes( $registry_only_result, array(), 'wp_template_part' )
+		);
 	}
 
 	public function test_classic_template_is_available_only_for_page_post_type_and_classic_themes(): void {
