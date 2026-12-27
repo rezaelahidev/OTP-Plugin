@@ -19,7 +19,7 @@ The shared `AuthenticationFormRenderer` continues to read the saved `styles` val
 
 - The outer plugin-owned shell remains centered in the viewport, with a responsive content region capped at 1120px.
 - The shell maintains visible breathing room above the form: at least 40px on desktop/tablet and 32px on narrow mobile screens. Vertical centering remains in effect, and the shell retains bottom spacing.
-- The authentication form is centered horizontally within the content region and vertically within the available viewport height whenever the content is shorter than the viewport.
+- The authentication form is horizontally centered and anchored to the bottom edge of the main wrapper using `position: absolute`, `top: 100%`, and `transform: translateY(-100%)`. This leaves the available vertical space above the form rather than vertically centering it.
 - The form keeps the existing unified default width (34rem), separate-form default width (64rem), or the configured `--mp-otp-width` value. All variants are capped by the available content width.
 - The shell must not force every form to `width: 100%`; it preserves the renderer's configured/default width while centering the form with automatic inline margins.
 - Desktop, tablet, and narrow mobile viewports must not create horizontal page overflow. The form may shrink to the available inline size without clipping controls.
@@ -30,14 +30,14 @@ The shared `AuthenticationFormRenderer` continues to read the saved `styles` val
 
 - All shell selectors remain scoped to `.mp-otp-authentication-page`.
 - The shell's critical layout declarations outrank common theme rules, while form width is explicitly constrained using the renderer's existing CSS custom property and mode-specific defaults.
-- Content can exceed viewport height and scroll normally; centering must not clip tall forms or page content.
+- The main wrapper remains at least viewport-height. The absolutely positioned form is aligned to its bottom edge; content taller than the viewport must remain scrollable and must not be clipped.
 - Existing visible focus indicators remain available for keyboard users. No shell animation is introduced; existing form animations continue to honor `prefers-reduced-motion`.
 - Layout uses centered alignment and responsive inline sizing; no fixed-height card or fixed-width form is introduced. If the form/content is taller than the viewport, the page grows and scrolls rather than clipping or forcing vertical centering into a constrained height.
 
 ## Regression coverage
 
 - PHPUnit source-contract assertions verify that the shell preserves both unified and separate form-width contracts and does not apply the former full-width override.
-- Playwright browser tests load the actual shell and form stylesheets, simulate competing theme rules, and verify configured widths, horizontal and vertical centering, minimum top spacing, minimum viewport height, and horizontal overflow at desktop, tablet, and mobile widths (including 320px).
+- Playwright browser tests load the actual shell and form stylesheets, simulate competing theme rules, and verify configured widths, horizontal centering, bottom-edge anchoring, and the available space above the form, minimum viewport height, and horizontal overflow at desktop, tablet, and mobile widths (including 320px).
 - Browser coverage includes RTL and LTR form roots and keyboard focus visibility with reduced motion enabled.
 - Existing renderer tests continue to verify that saved Styles values become the expected form CSS custom properties.
 
