@@ -26,6 +26,9 @@ body.mp-otp-authentication-page .mp-otp-authentication-page__main {
 }
 
 body.mp-otp-authentication-page .mp-otp-authentication-page__content {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
 	width: min(100%, 1120px) !important;
 	max-width: 1120px !important;
 	min-width: 0 !important;
@@ -35,6 +38,17 @@ body.mp-otp-authentication-page .mp-otp-authentication-page__content {
 body.mp-otp-authentication-page .mp-otp-authentication-page__content > * {
 	max-width: 100%;
 	min-width: 0;
+}
+
+/*
+ * Center the authentication form in both axes of the viewport. The shell's
+ * grid centers the content vertically; this rule centers the form horizontally
+ * and intentionally takes precedence over form-alignment margins on this page.
+ */
+body.mp-otp-authentication-page
+	.mp-otp-authentication-page__content
+	> .mp-otp-auth {
+	margin-inline: auto !important;
 }
 
 /*
