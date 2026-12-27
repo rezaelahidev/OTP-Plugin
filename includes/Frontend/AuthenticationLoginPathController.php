@@ -315,7 +315,7 @@ final class AuthenticationLoginPathController {
 		if ( null === $this->resolve_route() ) {
 			printf(
 				'<div class="notice notice-warning"><p>%s</p></div>',
-				esc_html__( 'MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that exactly one published, public page uses the Authentication Landing Page template.', 'melipayamak-otp' )
+				esc_html__( 'MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that only one page uses the Authentication Landing Page template and that page is published.', 'melipayamak-otp' )
 			);
 		}
 	}
