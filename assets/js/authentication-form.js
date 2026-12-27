@@ -1180,6 +1180,9 @@
 				throw new Error( t( 'invalid_server_response', 'پاسخ سرور قابل خواندن نبود.' ) );
 			}
 			this.challengeInput.value = result.challenge_id;
+			if ( resend ) {
+				this.codeInput.value = '';
+			}
 			this.phoneDisplay.textContent = this.phoneInput.value.trim();
 			this.setRecoveryStep( 'code' );
 			this.startResendCooldown( result.resend_after );
