@@ -558,6 +558,11 @@ final class AuthenticationFormRenderer {
 				'resend_in'            => __( 'ارسال مجدد تا', 'melipayamak-otp' ),
 				'back_to_login'        => __( 'بازگشت به ورود', 'melipayamak-otp' ),
 				'create_account_cta'   => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
+				'recovery_send_code' => __( 'ارسال کد بازیابی', 'melipayamak-otp' ),
+				'recovery_reset_password' => __( 'تغییر گذرواژه', 'melipayamak-otp' ),
+				'recovery_generic_prompt' => __( 'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد، کد بازیابی برای آن ارسال می‌شود.', 'melipayamak-otp' ),
+				'recovery_password_mismatch' => __( 'گذرواژه و تکرار آن یکسان نیستند.', 'melipayamak-otp' ),
+				'recovery_success' => __( 'گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.', 'melipayamak-otp' ),
 			)
 		);
 		if ( function_exists( 'wp_set_script_translations' ) ) {
