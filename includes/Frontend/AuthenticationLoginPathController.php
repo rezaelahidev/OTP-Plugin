@@ -220,6 +220,7 @@ final class AuthenticationLoginPathController {
 		}
 
 		$destination = empty( $args ) ? $route['url'] : add_query_arg( $args, $route['url'] );
+		nocache_headers();
 		wp_safe_redirect( $destination, 302, 'MeliPayamak OTP' );
 		exit;
 	}
@@ -294,7 +295,8 @@ final class AuthenticationLoginPathController {
 			$destination = add_query_arg( 'redirect_to', $redirect, $destination );
 		}
 
-		wp_safe_redirect( $destination, 301, 'MeliPayamak OTP' );
+		nocache_headers();
+		wp_safe_redirect( $destination, 302, 'MeliPayamak OTP' );
 		exit;
 	}
 
@@ -387,7 +389,8 @@ final class AuthenticationLoginPathController {
 			return null;
 		}
 
-		$existing = get_page_by_path( $path, OBJECT, array( 'page', 'post', 'attachment' ) );
+		$public_post_types = get_post_types( array( 'public' => true ) );
+		$existing = get_page_by_path( $path, OBJECT, $public_post_types );
 		if ( $existing && (int) $existing->ID !== $page_id ) {
 			return null;
 		}
