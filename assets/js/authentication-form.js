@@ -66,8 +66,9 @@
 
 		get deliveryChannel() {
 			const selected =
-				this.form.querySelector( '[name="delivery_channel"]:checked' ) ||
-				this.form.querySelector( '[name="delivery_channel"]' );
+				this.form.querySelector(
+					'[name="delivery_channel"]:checked'
+				) || this.form.querySelector( '[name="delivery_channel"]' );
 			return selected && [ 'sms', 'voice' ].includes( selected.value )
 				? selected.value
 				: '';
@@ -605,7 +606,10 @@
 				payload.resend_challenge_id = this.model.challengeId;
 			}
 			const result = await this.request( 'otp/request', payload );
-			if ( result.channel && [ 'sms', 'voice' ].includes( result.channel ) ) {
+			if (
+				result.channel &&
+				[ 'sms', 'voice' ].includes( result.channel )
+			) {
 				this.model.deliveryChannel = result.channel;
 			}
 			this.model.challengeId = result.challenge_id;
