@@ -15,6 +15,7 @@ body.mp-otp-authentication-page * {
 }
 
 body.mp-otp-authentication-page .mp-otp-authentication-page__main {
+	position: relative !important;
 	min-height: 100vh !important;
 	min-height: 100svh !important;
 	width: 100% !important;
@@ -48,7 +49,11 @@ body.mp-otp-authentication-page .mp-otp-authentication-page__content > * {
 body.mp-otp-authentication-page
 	.mp-otp-authentication-page__content
 	.mp-otp-auth {
+	position: absolute !important;
+	top: 100% !important;
+	inset-inline: 0 !important;
 	margin-inline: auto !important;
+	transform: translateY(-100%) !important;
 }
 
 /*
