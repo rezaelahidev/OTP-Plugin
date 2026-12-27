@@ -27,6 +27,13 @@ final class AuthenticationLoginPathController {
 	private $route;
 
 	/**
+	 * Whether the route has been resolved for this request.
+	 *
+	 * @var bool
+	 */
+	private $route_resolved = false;
+
+	/**
 	 * Registers the public route and core login integrations.
 	 */
 	public function register(): void {
@@ -285,10 +292,11 @@ final class AuthenticationLoginPathController {
 	 * @return array|null
 	 */
 	private function resolve_route(): ?array {
-		if ( null !== $this->route ) {
+		if ( $this->route_resolved ) {
 			return $this->route;
 		}
-		$this->route = array();
+		$this->route_resolved = true;
+		$this->route = null;
 
 		$settings = $this->stored_settings();
 		$login = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
