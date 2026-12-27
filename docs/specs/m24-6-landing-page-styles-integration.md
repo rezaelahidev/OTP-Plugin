@@ -17,7 +17,7 @@ The shared `AuthenticationFormRenderer` continues to read the saved `styles` val
 
 ## Layout contract
 
-- The template-owned `.mp-otp-authentication-page__main` wrapper is the layout boundary for the entire page content.
+- The template-owned `.mp-otp-authentication-page__main` wrapper is the layout boundary for the entire page content and breaks out of a block theme's constrained site-content width to span the viewport.
 - The main wrapper uses a responsive minimum viewport height and flex alignment to center its content horizontally and vertically.
 - The inner `.mp-otp-authentication-page__content` region is centered with a maximum width of 1120px and a fluid width on smaller viewports.
 - Layout applies to the whole page content, regardless of whether it contains a Gutenberg block, Elementor widget, shortcode output, or a combination of content blocks.
@@ -29,7 +29,7 @@ The shared `AuthenticationFormRenderer` continues to read the saved `styles` val
 
 ## Theme isolation and stylesheet delivery
 
-- All CSS selectors are scoped to the unique template-owned main wrapper, so loading the small stylesheet on frontend requests does not change ordinary theme pages.
+- All layout selectors are scoped to the unique template-owned main wrapper, so loading the small stylesheet on frontend requests does not change ordinary theme pages. A `:has()`-scoped body reset removes browser-default body margins only when that wrapper exists.
 - Stylesheet delivery does not depend on resolving the selected block-template identifier from page-template post meta. This avoids missing shell styles when WordPress block-theme/editor contexts expose the assignment differently.
 - The shell does not change the document's normal content flow, impose a fixed-height card, or clip overflowing content.
 - Existing visible focus indicators remain available for keyboard users. No shell animation is introduced; existing form animations continue to honor `prefers-reduced-motion`.
