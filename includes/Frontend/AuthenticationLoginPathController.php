@@ -98,6 +98,16 @@ final class AuthenticationLoginPathController {
 			'wp-activate.php',
 			'wp-comments-post.php',
 			'wp-trackback.php',
+			'feed',
+			'embed',
+			'author',
+			'category',
+			'tag',
+			'search',
+			'comments',
+			'wp-sitemap.xml',
+			'sitemap_index.xml',
+			'robots.txt',
 		);
 		if ( in_array( strtolower( $segments[0] ), $reserved, true ) ) {
 			return null;
@@ -436,7 +446,10 @@ final class AuthenticationLoginPathController {
 		$request_uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
 		$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
 		$home_path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
-		$request_path = is_string( $request_path ) ? rawurldecode( $request_path ) : '';
+		if ( ! is_string( $request_path ) || preg_match( '/%(?:2f|5c|2e)/i', $request_path ) ) {
+			return false;
+		}
+		$request_path = rawurldecode( $request_path );
 		$home_path = is_string( $home_path ) ? untrailingslashit( $home_path ) : '';
 
 		if ( '' !== $home_path && 0 === strpos( $request_path, $home_path . '/' ) ) {
