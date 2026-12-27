@@ -450,6 +450,50 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertDoesNotMatchRegularExpression( '/<input[^>]*data-otp-digit[^>]*placeholder=/s', $ltr );
 	}
 
+	public function test_password_only_mode_omits_all_delivery_controls_from_every_template_and_form(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$settings['login_register']['registration_enabled'] = true;
+		$settings['advanced']['custom_fields'] = array(
+			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+		);
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'voice';
+
+		foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ) as $template_id ) {
+			$settings['login_register']['template_id'] = $template_id;
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+			$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+			$this->assertSame( 2, substr_count( $html, 'data-otp-auth-form' ), $template_id );
+			$this->assertStringContainsString( 'data-auth-purpose="registration"', $html, $template_id );
+			$this->assertStringNotContainsString( 'data-delivery-selector', $html, $template_id );
+			$this->assertStringNotContainsString( 'name="delivery_channel"', $html, $template_id );
+		}
+
+		$settings['delivery']['channels']['sms']['enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$single_channel_html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+		$this->assertStringNotContainsString( 'name="delivery_channel"', $single_channel_html );
+	}
+
+	public function test_both_mode_keeps_the_existing_delivery_selector(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'both';
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+		$this->assertStringContainsString( 'data-delivery-selector', $html );
+		$this->assertStringContainsString( 'name="delivery_channel"', $html );
+		$this->assertStringContainsString( 'value="sms"', $html );
+		$this->assertStringContainsString( 'value="voice"', $html );
+	}
+
 	public function test_both_verification_mode_has_no_method_selector_and_uses_progressive_password_input(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['verification_mode'] = 'both';

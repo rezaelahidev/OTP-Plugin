@@ -34,11 +34,12 @@ function renderForm(
 			  '></div>'
 			: '';
 
+	const visibleDeliveryChannels = mode === 'password' ? [] : deliveryChannels;
 	const deliverySelector =
-		deliveryChannels.length > 1
-			? '<fieldset class="mp-otp-auth__delivery" data-delivery-selector><legend>روش دریافت کد</legend><div class="mp-otp-auth__delivery-options">' + deliveryChannels.map( ( channel ) => '<label class="mp-otp-auth__delivery-option"><input type="radio" name="delivery_channel" value="' + channel + '" ' + ( channel === defaultChannel ? 'checked' : '' ) + '><span>' + ( channel === 'sms' ? 'دریافت کد با پیامک' : 'دریافت کد با تماس صوتی' ) + '</span></label>' ).join( '' ) + '</div></fieldset>'
-			: deliveryChannels.length === 1
-				? '<input type="hidden" name="delivery_channel" value="' + deliveryChannels[ 0 ] + '">'
+		visibleDeliveryChannels.length > 1
+			? '<fieldset class="mp-otp-auth__delivery" data-delivery-selector><legend>روش دریافت کد</legend><div class="mp-otp-auth__delivery-options">' + visibleDeliveryChannels.map( ( channel ) => '<label class="mp-otp-auth__delivery-option"><input type="radio" name="delivery_channel" value="' + channel + '" ' + ( channel === defaultChannel ? 'checked' : '' ) + '><span>' + ( channel === 'sms' ? 'دریافت کد با پیامک' : 'دریافت کد با تماس صوتی' ) + '</span></label>' ).join( '' ) + '</div></fieldset>'
+			: visibleDeliveryChannels.length === 1
+				? '<input type="hidden" name="delivery_channel" value="' + visibleDeliveryChannels[ 0 ] + '">'
 				: '';
 
 	return (
@@ -848,12 +849,81 @@ test( 'does not render account tabs when no custom registration fields are confi
 	await expect( page.locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
 } );
 
-test( 'keeps phone entry enabled when switching to registration in password mode', async ( { page } ) => {
-	await loadAuthenticationPage( page, createMarkup( { mode: 'password' } ) );
+test( 'password-only mode hides delivery controls and registration uses the server default channel', async ( { page } ) => {
+	let passwordPayload: Record< string, unknown > | undefined;
+	let otpPayload: Record< string, unknown > | undefined;
+
+	await page.route( '**/auth/password/login', async ( route ) => {
+		passwordPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 401,
+			contentType: 'application/json',
+			body: JSON.stringify( { code: 'authentication_failed', message: 'Authentication failed.' } ),
+		} );
+	} );
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		otpPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'password-mode-registration',
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage(
+		page,
+		createMarkup( {
+			customFields: true,
+			mode: 'password',
+			deliveryChannels: [ 'sms', 'voice' ],
+			defaultChannel: 'voice',
+		} )
+	);
+
+	await expect( page.locator( '[data-delivery-selector]' ) ).toHaveCount( 0 );
+	await expect( page.locator( '[name="delivery_channel"]' ) ).toHaveCount( 0 );
+
+	const login = page.locator( '[data-auth-panel="login"]' );
+	await login.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await login.getByLabel( 'گذرواژه' ).fill( 'existing-account-password' );
+	await login.locator( 'button[type="submit"]' ).click();
+	await expect.poll( () => passwordPayload ).toBeDefined();
+	expect( passwordPayload ).toEqual( {
+		phone: '09123456789',
+		password: 'existing-account-password',
+	} );
+	expect( otpPayload ).toBeUndefined();
+
+	await page.getByRole( 'tab', { name: 'ایجاد حساب کاربری' } ).click();
+	const registration = page.locator( '[data-auth-panel="registration"]' );
+	await registration.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
+	await registration.getByLabel( 'گذرواژه' ).fill( 'new-account-password' );
+	await registration.getByLabel( 'Display name' ).fill( 'Example User' );
+	await registration.locator( 'button[type="submit"]' ).click();
+
+	await expect.poll( () => otpPayload ).toBeDefined();
+	expect( otpPayload ).toEqual( {
+		phone: '09123456789',
+		purpose: 'registration',
+	} );
+} );
+
+test( 'keeps phone entry enabled and omits delivery controls when switching to registration in password mode', async ( { page } ) => {
+	await loadAuthenticationPage(
+		page,
+		createMarkup( { mode: 'password', deliveryChannels: [ 'sms', 'voice' ] } )
+	);
 	await page.getByRole( 'button', { name: 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید' } ).click();
 	await expect( page.getByLabel( 'شماره تلفن همراه' ) ).toBeEnabled();
 	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
 	await expect( page.locator( '[data-otp-step]' ) ).toBeHidden();
+	await expect( page.locator( '[data-delivery-selector]' ) ).toHaveCount( 0 );
+	await expect( page.locator( '[name="delivery_channel"]' ) ).toHaveCount( 0 );
 } );
 
 test( 'combined OTP/password mode progressively reveals password without a method selector', async ( {

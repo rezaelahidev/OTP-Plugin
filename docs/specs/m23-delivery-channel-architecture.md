@@ -194,7 +194,7 @@ Enabling either SMS or voice requires the Legacy WebService profile to be select
 
 - `AuthenticationFormModel` exposes only the allowlisted enabled visitor channels when the configured default is valid and enabled.
 - `AuthenticationFormRenderer` renders the selector consistently for every shared form and template. Two enabled channels render a native accessible radio group; one enabled channel renders no visible selector and submits the single channel value; invalid/missing default state exposes no client-side selection.
-- The selector is hidden for password-only login, remains visible in OTP states, and is disabled after a challenge is issued. Changing phone resets the challenge UI and makes the selector available again.
+- M25 supersedes the original password-only presentation detail: when `login_register.verification_mode` is `password`, all visitor delivery-channel controls are omitted from both login and registration forms, including the one-channel hidden input. Password login never requests an OTP; registration still requires phone-ownership OTP and omits the visitor channel so the server resolves `delivery.default_channel`. In OTP and Both modes, the selector remains available as configured and is disabled after a challenge is issued. Changing phone resets the challenge UI and makes the selector available again.
 - The browser submits the selected `channel` only. Resend sends `resend_challenge_id` and retains the challenge's original channel. Failed initial delivery leaves the user able to change channel and retry.
 - Persian labels are «روش دریافت کد»، «دریافت کد با پیامک»، and «دریافت کد با تماس صوتی». Error and confirmation copy is channel-neutral.
 
