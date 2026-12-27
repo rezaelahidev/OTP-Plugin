@@ -1085,7 +1085,9 @@
 					? t( 'otp_rate_limited', 'لطفاً پیش از تلاش دوباره کمی صبر کنید.' )
 					: result.code === 'otp_delivery_unavailable'
 						? t( 'otp_delivery_unavailable', 'در حال حاضر امکان ارسال کد وجود ندارد. لطفاً بعداً دوباره تلاش کنید.' )
-						: t( 'authentication_failed', 'اطلاعات واردشده معتبر نیست. لطفاً دوباره بررسی کنید.' );
+						: result.code === 'otp_challenge_unavailable'
+							? t( 'otp_challenge_unavailable', 'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.' )
+							: t( 'authentication_failed', 'اطلاعات واردشده معتبر نیست. لطفاً دوباره بررسی کنید.' );
 				throw new Error( message );
 			}
 			return result;
