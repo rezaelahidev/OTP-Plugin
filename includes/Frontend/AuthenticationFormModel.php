@@ -89,6 +89,10 @@ final class AuthenticationFormModel {
 	 * @return string[]
 	 */
 	public function delivery_channels(): array {
+		if ( 'password' === $this->verification_mode() ) {
+			return array();
+		}
+
 		$delivery = isset( $this->settings['delivery'] ) && is_array( $this->settings['delivery'] )
 			? $this->settings['delivery']
 			: array();
