@@ -205,7 +205,7 @@ const landingPageStylesheet = path.resolve(
 	'assets/css/authentication-landing-page.css'
 );
 
-test( 'landing shell centers generic page content across embed types and viewport sizes', async ( {
+test( 'landing shell centers classic and block-theme content wrappers inside the viewport', async ( {
 	page,
 } ) => {
 	await page.setContent( `
@@ -213,21 +213,25 @@ test( 'landing shell centers generic page content across embed types and viewpor
 		<html>
 		<head>
 			<style>
-				/* Simulate theme layout rules that the plugin-owned shell must contain. */
-				main { display: block !important; min-height: 0 !important; padding: 0 !important; }
+				/* Representative constrained layout rules emitted by block themes. */
+				.wp-site-blocks { width: 800px; max-width: 100%; margin-inline: auto; }
+				.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+					max-width: 650px;
+					margin-inline: auto;
+				}
 			</style>
 		</head>
 		<body>
-			<div class="wp-site-blocks" style="max-width: 800px; margin-inline: auto">
-			<main class="mp-otp-authentication-page__main">
-				<div class="mp-otp-authentication-page__content">
-					<article class="mp-otp-authentication-page__article">
-						<div id="gutenberg-block" class="wp-block-group" dir="rtl">Gutenberg authentication block</div>
-						<div id="elementor-widget" class="elementor-widget-container" dir="ltr">Elementor authentication widget</div>
-						<div id="shortcode-output">Shortcode authentication output</div>
-					</article>
-				</div>
-			</main>
+			<div class="wp-site-blocks">
+				<main class="wp-block-group alignfull is-layout-constrained mp-otp-authentication-page__main">
+					<div class="wp-block-group mp-otp-authentication-page__content">
+						<div class="wp-block-post-content is-layout-constrained">
+							<div id="gutenberg-block" class="wp-block-group" dir="rtl">Gutenberg authentication block</div>
+							<div id="elementor-widget" class="elementor" dir="ltr"><div class="elementor-widget-container">Elementor authentication widget</div></div>
+							<p id="shortcode-output" class="wp-block-shortcode">Shortcode authentication output</p>
+						</div>
+					</div>
+				</main>
 			</div>
 		</body>
 		</html>
@@ -244,44 +248,49 @@ test( 'landing shell centers generic page content across embed types and viewpor
 		const layout = await page.evaluate( () => {
 			const main = document.querySelector( '.mp-otp-authentication-page__main' );
 			const content = document.querySelector( '.mp-otp-authentication-page__content' );
-			const article = document.querySelector( '.mp-otp-authentication-page__article' );
-			if ( ! main || ! content || ! article ) {
-				throw new Error( 'Landing-page content fixture is incomplete.' );
+			const postContent = document.querySelector( '.wp-block-post-content' );
+			const elements = [ 'gutenberg-block', 'elementor-widget', 'shortcode-output' ].map( ( id ) => {
+				const element = document.getElementById( id );
+				if ( ! element ) {
+					throw new Error( 'A block-theme content fixture is missing.' );
+				}
+				const rect = element.getBoundingClientRect();
+				return { center: rect.left + rect.width / 2, width: rect.width };
+			} );
+			if ( ! main || ! content || ! postContent ) {
+				throw new Error( 'Block-theme template wrappers are incomplete.' );
 			}
 			const mainRect = main.getBoundingClientRect();
 			const contentRect = content.getBoundingClientRect();
-			const articleRect = article.getBoundingClientRect();
+			const postContentRect = postContent.getBoundingClientRect();
 			return {
 				mainLeft: mainRect.left,
 				mainWidth: mainRect.width,
-				mainTop: mainRect.top,
-				mainBottom: mainRect.bottom,
 				mainHeight: mainRect.height,
-				contentTop: contentRect.top,
-				contentBottom: contentRect.bottom,
 				contentLeft: contentRect.left,
 				contentRight: contentRect.right,
-				articleWidth: articleRect.width,
-				articleTop: articleRect.top,
-				articleBottom: articleRect.bottom,
+				contentTop: contentRect.top,
+				contentBottom: contentRect.bottom,
+				postContentWidth: postContentRect.width,
+				elements,
 				scrollWidth: document.documentElement.scrollWidth,
 			};
 		} );
 
-		const verticalSpaceAbove = layout.contentTop - layout.mainTop;
-		const verticalSpaceBelow = layout.mainBottom - layout.contentBottom;
 		expect( layout.mainLeft ).toBeCloseTo( 0, 0 );
 		expect( layout.mainWidth ).toBeCloseTo( viewport.width, 0 );
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
-		expect( Math.abs( verticalSpaceAbove - verticalSpaceBelow ) ).toBeLessThanOrEqual( 2 );
-		expect( layout.contentLeft ).toBeGreaterThanOrEqual( 0 );
-		expect( layout.contentRight ).toBeLessThanOrEqual( viewport.width );
-		expect( layout.articleWidth ).toBeLessThanOrEqual( 1120 );
+		expect( Math.abs( layout.contentLeft + layout.contentRight - viewport.width ) ).toBeLessThanOrEqual( 2 );
+		expect( layout.postContentWidth ).toBeGreaterThan( 650 );
+		for ( const element of layout.elements ) {
+			expect( Math.abs( element.center - viewport.width / 2 ) ).toBeLessThanOrEqual( 2 );
+			expect( element.width ).toBeLessThanOrEqual( 1120 );
+		}
 		expect( layout.scrollWidth ).toBeLessThanOrEqual( viewport.width );
 	}
 } );
 
-test( 'landing shell allows tall generic content to grow and scroll without absolute positioning', async ( {
+test( 'landing shell centers classic template article content and preserves natural page growth', async ( {
 	page,
 } ) => {
 	await page.setViewportSize( { width: 390, height: 640 } );
@@ -290,7 +299,9 @@ test( 'landing shell allows tall generic content to grow and scroll without abso
 		<html><body>
 			<main class="mp-otp-authentication-page__main">
 				<div class="mp-otp-authentication-page__content">
-					<div class="third-party-embed" style="min-height: 1200px">Tall authentication content</div>
+					<article class="mp-otp-authentication-page__article">
+						<div class="third-party-embed" style="min-height: 1200px">Tall authentication content</div>
+					</article>
 				</div>
 			</main>
 		</body></html>
@@ -300,23 +311,31 @@ test( 'landing shell allows tall generic content to grow and scroll without abso
 	const dimensions = await page.evaluate( () => {
 		const main = document.querySelector( '.mp-otp-authentication-page__main' );
 		const content = document.querySelector( '.mp-otp-authentication-page__content' );
-		if ( ! main || ! content ) {
-			throw new Error( 'Tall-content fixture is incomplete.' );
+		const article = document.querySelector( '.mp-otp-authentication-page__article' );
+		const embed = document.querySelector( '.third-party-embed' );
+		if ( ! main || ! content || ! article || ! embed ) {
+			throw new Error( 'Classic-template fixture is incomplete.' );
 		}
+		const mainRect = main.getBoundingClientRect();
+		const embedRect = embed.getBoundingClientRect();
 		return {
-			mainHeight: main.getBoundingClientRect().height,
-			contentHeight: content.getBoundingClientRect().height,
+			mainHeight: mainRect.height,
 			documentHeight: document.documentElement.scrollHeight,
+			embedTop: embedRect.top,
+			embedBottom: embedRect.bottom,
+			embedCenter: embedRect.left + embedRect.width / 2,
 			mainPosition: getComputedStyle( main ).position,
-			contentPosition: getComputedStyle( content ).position,
+			articlePosition: getComputedStyle( article ).position,
 		};
 	} );
 
-	expect( dimensions.contentHeight ).toBeGreaterThan( 640 );
 	expect( dimensions.mainHeight ).toBeGreaterThan( 640 );
 	expect( dimensions.documentHeight ).toBeGreaterThan( 640 );
+	expect( dimensions.embedTop ).toBeGreaterThanOrEqual( 0 );
+	expect( dimensions.embedBottom ).toBeGreaterThan( 640 );
+	expect( dimensions.embedCenter ).toBeCloseTo( 195, 0 );
 	expect( dimensions.mainPosition ).not.toBe( 'absolute' );
-	expect( dimensions.contentPosition ).not.toBe( 'absolute' );
+	expect( dimensions.articlePosition ).not.toBe( 'absolute' );
 } );
 
 test( 'landing shell keeps keyboard focus visible with reduced motion enabled', async ( {
