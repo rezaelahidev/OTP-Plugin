@@ -1,0 +1,49 @@
+/**
+ * Theme-independent shell for the plugin-owned authentication landing page.
+ * All selectors are scoped to this page; ordinary theme pages are untouched.
+ */
+body.mp-otp-authentication-page {
+	min-height: 100%;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: #f5f7fa !important;
+}
+
+body.mp-otp-authentication-page,
+body.mp-otp-authentication-page * {
+	box-sizing: border-box;
+}
+
+.mp-otp-authentication-page__main {
+	min-height: 100vh;
+	min-height: 100svh;
+	width: 100%;
+	display: grid;
+	place-items: center;
+	padding: clamp(24px, 5vw, 64px) 20px;
+	margin: 0;
+	background: #f5f7fa;
+}
+
+.mp-otp-authentication-page__content {
+	width: min(100%, 1120px);
+	max-width: 1120px;
+	margin-inline: auto;
+}
+
+.mp-otp-authentication-page__content > * {
+	max-width: 100%;
+}
+
+.mp-otp-authentication-page__content .mp-otp-auth {
+	width: 100%;
+	margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+	.mp-otp-authentication-page__main {
+		min-height: 100vh;
+		min-height: 100svh;
+		padding: 20px 12px;
+	}
+}
