@@ -155,18 +155,26 @@ async function loadAuthenticationPage(
 
 test( 'completes OTP password recovery without a visitor-selected delivery channel in every verification mode', async ( { page } ) => {
 	let otpPayload: Record< string, unknown > | undefined;
+	let resendPayload: Record< string, unknown > | undefined;
+	let otpRequestCount = 0;
 	let resetPayload: Record< string, unknown > | undefined;
 	let passwordLoginRequests = 0;
 	let otpVerifyRequests = 0;
 
 	await page.route( '**/auth/otp/request', async ( route ) => {
-		otpPayload = route.request().postDataJSON();
+		const payload = route.request().postDataJSON();
+		if ( otpRequestCount === 0 ) {
+			otpPayload = payload;
+		} else {
+			resendPayload = payload;
+		}
+		otpRequestCount += 1;
 		await route.fulfill( {
 			status: 200,
 			contentType: 'application/json',
 			body: JSON.stringify( {
 				accepted: true,
-				challenge_id: 'a'.repeat( 64 ),
+				challenge_id: otpRequestCount === 1 ? 'a'.repeat( 64 ) : 'b'.repeat( 64 ),
 				expires_in: 300,
 				resend_after: 0,
 			} ),
@@ -191,6 +199,8 @@ test( 'completes OTP password recovery without a visitor-selected delivery chann
 
 	for ( const mode of [ 'otp', 'password', 'both' ] as const ) {
 		otpPayload = undefined;
+		resendPayload = undefined;
+		otpRequestCount = 0;
 		resetPayload = undefined;
 		await loadAuthenticationPage(
 			page,
@@ -212,6 +222,14 @@ test( 'completes OTP password recovery without a visitor-selected delivery chann
 			'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد'
 		);
 
+		await recovery.getByRole( 'button', { name: 'ارسال مجدد کد بازیابی' } ).click();
+		await expect.poll( () => resendPayload ).toBeDefined();
+		expect( resendPayload ).toEqual( {
+			phone: '09123456789',
+			purpose: 'password_reset',
+			resend_challenge_id: 'a'.repeat( 64 ),
+		} );
+
 		await recovery.getByLabel( 'کد بازیابی' ).fill( '123456' );
 		await recovery.getByLabel( 'گذرواژه جدید' ).fill( 'new-recovery-password-123' );
 		await recovery.getByLabel( 'تکرار گذرواژه جدید' ).fill( 'different-recovery-password' );
@@ -226,7 +244,7 @@ test( 'completes OTP password recovery without a visitor-selected delivery chann
 		await expect.poll( () => resetPayload ).toBeDefined();
 		expect( resetPayload ).toEqual( {
 			phone: '09123456789',
-			challenge_id: 'a'.repeat( 64 ),
+			challenge_id: 'b'.repeat( 64 ),
 			code: '123456',
 			password: 'new-recovery-password-123',
 			password_confirmation: 'new-recovery-password-123',
