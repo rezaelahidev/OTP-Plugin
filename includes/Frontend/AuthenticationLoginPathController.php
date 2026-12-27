@@ -108,6 +108,9 @@ final class AuthenticationLoginPathController {
 			'sitemap_index.xml',
 			'robots.txt',
 		);
+		if ( function_exists( 'rest_get_url_prefix' ) ) {
+			$reserved[] = strtolower( (string) rest_get_url_prefix() );
+		}
 		if ( in_array( strtolower( $segments[0] ), $reserved, true ) ) {
 			return null;
 		}
