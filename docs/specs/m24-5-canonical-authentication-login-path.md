@@ -9,7 +9,7 @@ Connect the existing `login_register.login_path_enabled` and `login_register.log
 Custom routing is active only when all conditions below hold:
 
 1. `login_path_enabled` is the boolean `true`.
-2. `login_path` is a non-empty normalized local path. It may be entered with or without leading/trailing slashes.
+2. `login_path` is a non-empty normalized path. Administrators may enter either a local path (with or without leading/trailing slashes) or a full URL whose scheme, host, and port exactly match the site's `home_url()`. For a WordPress installation in a subdirectory, a full URL must include that installation path.
 3. Exactly one page in the site is assigned one of the plugin's supported classic/block landing-page templates, counting non-published assignments too.
 4. That page is a published WordPress page and is not password-protected.
 5. The configured path does not resolve to a different existing public resource, including pages, posts, attachments, and public custom post types.
@@ -18,7 +18,7 @@ Any missing, unpublished, trashed, password-protected, ambiguous, malformed, res
 
 ## Path validation
 
-The runtime accepts a relative path only. It rejects schemes, hosts, query strings, fragments, backslashes, percent-encoded input, control characters, empty path segments, dot/traversal segments, and WordPress-reserved root paths (including `wp-admin`, `wp-json`, `wp-content`, `wp-includes`, `wp-login.php`, `wp-cron.php`, and `xmlrpc.php`). Unicode path segments are supported. Invalid stored values are not repaired or silently normalized into a different destination.
+The runtime accepts a local path or a full same-origin URL. For a full URL, the scheme, host, and port must match the site's configured home URL; any WordPress home subdirectory is removed before routing. URLs for another host, scheme, or port are rejected. Both forms reject query strings, fragments, credentials, backslashes, percent-encoded input, control characters, empty path segments, dot/traversal segments, and WordPress-reserved root paths (including `wp-admin`, `wp-json`, `wp-content`, `wp-includes`, `wp-login.php`, `wp-cron.php`, and `xmlrpc.php`). Unicode path segments are supported. Invalid stored values are not repaired or silently normalized into a different destination.
 
 The route URL is built with `home_url()` and WordPress's page trailing-slash policy, so a site installed in a subdirectory remains correctly scoped.
 
@@ -48,13 +48,13 @@ Logged-out and already-authenticated visitors continue to receive the same exist
 
 ## Settings UI
 
-The obsolete description that claimed the option was stored without changing login URLs has been replaced with a setup explanation: enabling the feature makes the configured path public, and one published page must use the Authentication Landing Page template. Final catalog extraction and Persian translation synchronization remain part of M24.7.
+The obsolete description that claimed the option was stored without changing login URLs has been replaced with a setup explanation: enabling the feature makes the configured path public, and one published page must use the Authentication Landing Page template. The toggle and URL-field descriptions explain the redirect behavior and show a full-URL example. New administrator-facing messages and setting descriptions are included in the Persian translation catalog.
 
 ## Regression coverage
 
 The focused tests cover:
 
-- Valid slash-normalization and Unicode paths.
+- Valid slash-normalization, Unicode paths, and full same-origin URLs; rejection of foreign origins and URL query/fragment values.
 - Rejection of absolute URLs, hosts, query/fragment values, backslashes, traversal, encoded separators, and reserved WordPress routes.
 - Canonical page mapping, generated login URL replacement, and fail-closed behavior for missing, draft, or ambiguous template assignments and permalink collisions.
 - Ordinary login GET classification and exclusions for POST, logout, lost-password, registration, interim login, logged-out, confirmation, and malformed actions.
