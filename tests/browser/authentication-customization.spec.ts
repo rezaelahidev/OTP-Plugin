@@ -218,6 +218,7 @@ test( 'landing shell centers generic page content across embed types and viewpor
 			</style>
 		</head>
 		<body>
+			<div class="wp-site-blocks" style="max-width: 800px; margin-inline: auto">
 			<main class="mp-otp-authentication-page__main">
 				<div class="mp-otp-authentication-page__content">
 					<article class="mp-otp-authentication-page__article">
@@ -227,6 +228,7 @@ test( 'landing shell centers generic page content across embed types and viewpor
 					</article>
 				</div>
 			</main>
+			</div>
 		</body>
 		</html>
 	` );
@@ -250,6 +252,8 @@ test( 'landing shell centers generic page content across embed types and viewpor
 			const contentRect = content.getBoundingClientRect();
 			const articleRect = article.getBoundingClientRect();
 			return {
+				mainLeft: mainRect.left,
+				mainWidth: mainRect.width,
 				mainTop: mainRect.top,
 				mainBottom: mainRect.bottom,
 				mainHeight: mainRect.height,
@@ -266,6 +270,8 @@ test( 'landing shell centers generic page content across embed types and viewpor
 
 		const verticalSpaceAbove = layout.contentTop - layout.mainTop;
 		const verticalSpaceBelow = layout.mainBottom - layout.contentBottom;
+		expect( layout.mainLeft ).toBeCloseTo( 0, 0 );
+		expect( layout.mainWidth ).toBeCloseTo( viewport.width, 0 );
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
 		expect( Math.abs( verticalSpaceAbove - verticalSpaceBelow ) ).toBeLessThanOrEqual( 2 );
 		expect( layout.contentLeft ).toBeGreaterThanOrEqual( 0 );
