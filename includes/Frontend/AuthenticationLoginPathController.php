@@ -1,0 +1,442 @@
+<?php
+/**
+ * Resolves the canonical authentication landing page and integrates WordPress login URLs.
+ *
+ * @package MelipayamakOTP
+ */
+
+declare(strict_types=1);
+
+namespace Melipayamak\Otp\Frontend;
+
+use Melipayamak\Otp\Admin\Settings;
+
+/**
+ * Connects the configured login path to the unique plugin-template page.
+ *
+ * The controller changes URL routing only. Authentication policy, visitor
+ * presentation, and form rendering remain owned by the existing services.
+ */
+final class AuthenticationLoginPathController {
+
+	/**
+	 * Cached route resolution for the current request.
+	 *
+	 * @var array|null
+	 */
+	private $route;
+
+	/**
+	 * Registers the public route and core login integrations.
+	 */
+	public function register(): void {
+		add_filter( 'login_url', array( $this, 'filter_login_url' ), 10, 3 );
+		add_filter( 'request', array( $this, 'filter_request' ), 0 );
+		add_filter( 'redirect_canonical', array( $this, 'filter_redirect_canonical' ), 10, 2 );
+		add_filter( 'get_canonical_url', array( $this, 'filter_page_canonical_url' ), 10, 2 );
+		add_filter( 'wp_robots', array( $this, 'filter_robots' ) );
+		add_action( 'login_init', array( $this, 'redirect_ordinary_login_request' ), 1 );
+		add_action( 'template_redirect', array( $this, 'handle_landing_page_request' ), 1 );
+		add_action( 'admin_notices', array( $this, 'render_configuration_notice' ) );
+	}
+
+	/**
+	 * Normalizes a local URL path without silently repairing unsafe input.
+	 *
+	 * @param mixed $value Configured path.
+	 * @return string|null Normalized path without leading/trailing slashes, or null.
+	 */
+	public static function normalize_path( $value ): ?string {
+		if ( ! is_string( $value ) || '' === trim( $value ) ) {
+			return null;
+		}
+
+		$value = trim( $value );
+		if (
+			false !== strpos( $value, '\\' )
+			|| false !== strpos( $value, '?' )
+			|| false !== strpos( $value, '#' )
+			|| false !== strpos( $value, '%' )
+			|| preg_match( '/[\x00-\x1F\x7F]/u', $value )
+		) {
+			return null;
+		}
+
+		$parsed = wp_parse_url( $value );
+		if ( false === $parsed || isset( $parsed['scheme'] ) || isset( $parsed['host'] ) || isset( $parsed['query'] ) || isset( $parsed['fragment'] ) ) {
+			return null;
+		}
+
+		$path = trim( isset( $parsed['path'] ) ? $parsed['path'] : '', '/' );
+		if ( '' === $path || false !== strpos( $path, '//' ) ) {
+			return null;
+		}
+
+		$segments = explode( '/', $path );
+		foreach ( $segments as $segment ) {
+			if ( '' === $segment || '.' === $segment || '..' === $segment || ! preg_match( '/^[\p{L}\p{N}._~-]+$/u', $segment ) ) {
+				return null;
+			}
+		}
+
+		$reserved = array(
+			'wp-admin',
+			'wp-content',
+			'wp-includes',
+			'wp-json',
+			'wp-login.php',
+			'wp-cron.php',
+			'xmlrpc.php',
+			'wp-signup.php',
+			'wp-activate.php',
+			'wp-comments-post.php',
+			'wp-trackback.php',
+		);
+		if ( in_array( strtolower( $segments[0] ), $reserved, true ) ) {
+			return null;
+		}
+
+		return implode( '/', $segments );
+	}
+
+	/**
+	 * Replaces WordPress-generated login links only when the custom route is valid.
+	 *
+	 * @param string $login_url Existing login URL.
+	 * @param string $redirect Requested post-login destination.
+	 * @param bool   $force_reauth Whether reauthentication is required.
+	 * @return string
+	 */
+	public function filter_login_url( string $login_url, string $redirect = '', bool $force_reauth = false ): string {
+		$route = $this->resolve_route();
+		if ( null === $route ) {
+			return $login_url;
+		}
+
+		$url = $route['url'];
+		$args = array();
+		$safe_redirect = $this->safe_local_redirect( $redirect );
+		if ( '' !== $safe_redirect ) {
+			$args['redirect_to'] = $safe_redirect;
+		}
+		if ( $force_reauth ) {
+			$args['reauth'] = '1';
+		}
+
+		return empty( $args ) ? $url : add_query_arg( $args, $url );
+	}
+
+	/**
+	 * Maps the canonical path to the assigned page before the main query runs.
+	 *
+	 * @param array $query_vars Parsed WordPress query variables.
+	 * @return array
+	 */
+	public function filter_request( array $query_vars ): array {
+		$route = $this->resolve_route();
+		if ( null === $route || ! $this->is_frontend_page_request() || ! $this->is_canonical_request_path( $route['path'] ) ) {
+			return $query_vars;
+		}
+
+		// Preserve the normal WP_Query/page/content lifecycle while replacing the path lookup.
+		foreach ( array( 'error', 'pagename', 'name', 'attachment', 'attachment_id', 'page', 'p', 'post_type', 'preview' ) as $key ) {
+			unset( $query_vars[ $key ] );
+		}
+		$query_vars['page_id'] = (int) $route['page_id'];
+
+		return $query_vars;
+	}
+
+	/**
+	 * Redirects only ordinary GET requests to wp-login.php.
+	 *
+	 * Password reset, logout, registration, confirmation, interim, and POST
+	 * handlers remain on WordPress's native endpoint.
+	 */
+	public function redirect_ordinary_login_request(): void {
+		$route = $this->resolve_route();
+		if ( null === $route || 'GET' !== strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
+			return;
+		}
+
+		$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
+		if ( '' !== $action && 'login' !== $action ) {
+			return;
+		}
+		if ( isset( $_REQUEST['interim-login'] ) || isset( $_REQUEST['loggedout'] ) || isset( $_REQUEST['checkemail'] ) ) {
+			return;
+		}
+
+		$args = array();
+		$redirect = isset( $_REQUEST['redirect_to'] ) && is_string( $_REQUEST['redirect_to'] )
+			? $this->safe_local_redirect( wp_unslash( $_REQUEST['redirect_to'] ) )
+			: '';
+		if ( '' !== $redirect ) {
+			$args['redirect_to'] = $redirect;
+		}
+		if ( isset( $_REQUEST['reauth'] ) && '1' === (string) $_REQUEST['reauth'] ) {
+			$args['reauth'] = '1';
+		}
+
+		$destination = empty( $args ) ? $route['url'] : add_query_arg( $args, $route['url'] );
+		wp_safe_redirect( $destination, 302, 'MeliPayamak OTP' );
+		exit;
+	}
+
+	/**
+	 * Prevents core canonical redirects from changing the configured route.
+	 *
+	 * @param string|false $redirect_url Canonical redirect URL.
+	 * @param string       $requested_url Requested URL.
+	 * @return string|false
+	 */
+	public function filter_redirect_canonical( $redirect_url, string $requested_url ) {
+		$route = $this->resolve_route();
+		if ( null !== $route && $this->is_canonical_request_path( $route['path'] ) ) {
+			return false;
+		}
+
+		return $redirect_url;
+	}
+
+	/**
+	 * Makes WordPress's canonical URL metadata agree with the configured path.
+	 *
+	 * @param string  $canonical_url Core canonical URL.
+	 * @param WP_Post $post Current page.
+	 * @return string
+	 */
+	public function filter_page_canonical_url( string $canonical_url, $post ): string {
+		$route = $this->resolve_route();
+		if ( null !== $route && is_object( $post ) && isset( $post->ID ) && (int) $post->ID === (int) $route['page_id'] ) {
+			return $route['url'];
+		}
+
+		return $canonical_url;
+	}
+
+	/**
+	 * Marks the authentication landing page as non-indexable.
+	 *
+	 * @param array $robots WordPress robots directives.
+	 * @return array
+	 */
+	public function filter_robots( array $robots ): array {
+		$route = $this->resolve_route();
+		if ( null !== $route && function_exists( 'is_page' ) && is_page( (int) $route['page_id'] ) ) {
+			$robots['noindex'] = true;
+			$robots['nofollow'] = true;
+		}
+
+		return $robots;
+	}
+
+	/**
+	 * Redirects the assigned page's ordinary permalink to the canonical path.
+	 */
+	public function handle_landing_page_request(): void {
+		$route = $this->resolve_route();
+		if ( null === $route || ! function_exists( 'is_page' ) || ! is_page( (int) $route['page_id'] ) ) {
+			return;
+		}
+
+		if ( $this->is_canonical_request_path( $route['path'] ) ) {
+			nocache_headers();
+			return;
+		}
+
+		$destination = $route['url'];
+		$redirect = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] )
+			? $this->safe_local_redirect( wp_unslash( $_GET['redirect_to'] ) )
+			: '';
+		if ( '' !== $redirect ) {
+			$destination = add_query_arg( 'redirect_to', $redirect, $destination );
+		}
+
+		wp_safe_redirect( $destination, 301, 'MeliPayamak OTP' );
+		exit;
+	}
+
+	/**
+	 * Shows administrators why custom routing is inactive.
+	 */
+	public function render_configuration_notice(): void {
+		if ( ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$settings = $this->stored_settings();
+		$login = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
+		if ( empty( $login['login_path_enabled'] ) ) {
+			return;
+		}
+
+		if ( null === $this->resolve_route() ) {
+			printf(
+				'<div class="notice notice-warning"><p>%s</p></div>',
+				esc_html__( 'MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that exactly one published, public page uses the Authentication Landing Page template.', 'melipayamak-otp' )
+			);
+		}
+	}
+
+	/**
+	 * Resolves and validates the configured path and unique assigned page.
+	 *
+	 * @return array|null
+	 */
+	private function resolve_route(): ?array {
+		if ( null !== $this->route ) {
+			return $this->route;
+		}
+		$this->route = array();
+
+		$settings = $this->stored_settings();
+		$login = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
+		if ( empty( $login['login_path_enabled'] ) ) {
+			return null;
+		}
+
+		$path = self::normalize_path( $login['login_path'] ?? null );
+		if ( null === $path ) {
+			return null;
+		}
+
+		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
+		$template_values = array(
+			AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE,
+			AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+			$plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+		);
+		$pages = get_posts(
+			array(
+				'post_type'              => 'page',
+				'post_status'            => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+				'posts_per_page'         => -1,
+				'fields'                 => 'ids',
+				'orderby'                => 'ID',
+				'order'                  => 'ASC',
+				'no_found_rows'          => true,
+				'suppress_filters'       => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+				'meta_query'             => array(
+					array(
+						'key'     => '_wp_page_template',
+						'value'   => $template_values,
+						'compare' => 'IN',
+					),
+				),
+			)
+		);
+
+		if ( 1 !== count( $pages ) ) {
+			return null;
+		}
+
+		$page_id = (int) reset( $pages );
+		$page = get_post( $page_id );
+		if ( ! $page || 'page' !== $page->post_type || 'publish' !== $page->post_status || '' !== (string) $page->post_password ) {
+			return null;
+		}
+
+		$url = user_trailingslashit( home_url( '/' . $path . '/' ), 'page' );
+		$existing_id = (int) url_to_postid( $url );
+		if ( $existing_id > 0 && $existing_id !== $page_id ) {
+			return null;
+		}
+
+		$existing = get_page_by_path( $path, OBJECT, array( 'page', 'post', 'attachment' ) );
+		if ( $existing && (int) $existing->ID !== $page_id ) {
+			return null;
+		}
+
+		$this->route = array(
+			'path'    => $path,
+			'page_id' => $page_id,
+			'url'     => $url,
+		);
+
+		return $this->route;
+	}
+
+	/**
+	 * Reads the private settings option without changing or exposing it.
+	 *
+	 * @return array
+	 */
+	private function stored_settings(): array {
+		$settings = get_option( 'melipayamak_otp_settings', array() );
+		return is_array( $settings ) ? $settings : array();
+	}
+
+	/**
+	 * Checks whether the request is a front-end GET/HEAD request.
+	 */
+	private function is_frontend_page_request(): bool {
+		if ( function_exists( 'is_admin' ) && is_admin() ) {
+			return false;
+		}
+		if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+			return false;
+		}
+		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+			return false;
+		}
+		if ( defined( 'DOING_CRON' ) && DOING_CRON ) {
+			return false;
+		}
+		if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {
+			return false;
+		}
+
+		$method = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
+		return in_array( $method, array( 'GET', 'HEAD' ), true );
+	}
+
+	/**
+	 * Compares the current request path relative to the WordPress home path.
+	 *
+	 * @param string $path Normalized configured path.
+	 * @return bool
+	 */
+	private function is_canonical_request_path( string $path ): bool {
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
+		$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
+		$home_path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$request_path = is_string( $request_path ) ? rawurldecode( $request_path ) : '';
+		$home_path = is_string( $home_path ) ? untrailingslashit( $home_path ) : '';
+
+		if ( '' !== $home_path && 0 === strpos( $request_path, $home_path . '/' ) ) {
+			$request_path = substr( $request_path, strlen( $home_path ) );
+		} elseif ( '' !== $home_path && $request_path !== $home_path ) {
+			return false;
+		}
+
+		return trim( $request_path, '/' ) === $path;
+	}
+
+	/**
+	 * Accepts only safe same-site redirect destinations.
+	 *
+	 * @param mixed $redirect Requested destination.
+	 * @return string
+	 */
+	private function safe_local_redirect( $redirect ): string {
+		if ( ! is_string( $redirect ) || '' === $redirect ) {
+			return '';
+		}
+
+		$validated = wp_validate_redirect( $redirect, '' );
+		if ( '' === $validated ) {
+			return '';
+		}
+
+		$home_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
+		if ( $redirect_host && strtolower( (string) $redirect_host ) !== strtolower( (string) $home_host ) ) {
+			return '';
+		}
+
+		return $validated;
+	}
+}
