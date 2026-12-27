@@ -55,7 +55,7 @@ The obsolete description that claimed the option was stored without changing log
 The focused tests cover:
 
 - Valid slash-normalization, Unicode paths, and full same-origin URLs; rejection of foreign origins and URL query/fragment values.
-- Rejection of absolute URLs, hosts, query/fragment values, backslashes, traversal, encoded separators, and reserved WordPress routes.
+- Rejection of foreign absolute URLs, query/fragment values, credentials, backslashes, traversal, encoded separators, and reserved WordPress routes.
 - Canonical page mapping, generated login URL replacement, and fail-closed behavior for missing, draft, or ambiguous template assignments and permalink collisions.
 - Ordinary login GET classification and exclusions for POST, logout, lost-password, registration, interim login, logged-out, confirmation, and malformed actions.
 - Noindex and no-cache behavior for assigned landing pages even when custom routing is disabled.
