@@ -1885,7 +1885,7 @@ export function SectionPanels( {
 					<ToggleControl
 						checked={ settings.login_register.login_path_enabled }
 						description={ __(
-							'When enabled, this becomes the public authentication URL. Assign the Authentication Landing Page template to one page only, then publish it.',
+							'When enabled, ordinary WordPress login-page visits are redirected to this URL. Assign the Authentication Landing Page template to exactly one published page.',
 							'melipayamak-otp'
 						) }
 						id="login-path-enabled"
@@ -1902,6 +1902,10 @@ export function SectionPanels( {
 					{ settings.login_register.login_path_enabled && (
 						<TextControl
 							id="login-path"
+							description={ __(
+								'Enter the full URL on this site, for example https://example.com/login/.',
+								'melipayamak-otp'
+							) }
 							label={ __(
 								'Custom login path',
 								'melipayamak-otp'
