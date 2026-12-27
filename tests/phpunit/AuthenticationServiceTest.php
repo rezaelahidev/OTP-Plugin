@@ -492,6 +492,27 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertSame( $delivered_code, $this->delivery->code );
 	}
 
+	public function test_password_recovery_delivery_failure_does_not_disclose_account_existence(): void {
+		$this->add_verified_user( 37, '+989123456773', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->delivery->fail = true;
+
+		$known = $this->service->request_otp( '09123456773', '192.0.2.37', 'password_reset' );
+		$unknown = $this->service->request_otp( '09123456772', '192.0.2.38', 'password_reset' );
+
+		$this->assertIsArray( $known );
+		$this->assertIsArray( $unknown );
+		$this->assertSame( array_keys( $known ), array_keys( $unknown ) );
+		$this->assertTrue( $known['accepted'] );
+		$this->assertTrue( $unknown['accepted'] );
+		$this->assertSame( 'password_reset', $this->database->challenges[ $known['challenge_id'] ]->purpose );
+		$this->assertSame( 'password_reset', $this->database->challenges[ $unknown['challenge_id'] ]->purpose );
+		$this->assertSame( '', $this->delivery->code );
+	}
+
 	public function test_recovery_challenge_resets_password_without_authenticating_the_user(): void {
 		$this->add_verified_user( 26, '+989123456784', 'old-password-123' );
 		$settings = Settings::defaults();
