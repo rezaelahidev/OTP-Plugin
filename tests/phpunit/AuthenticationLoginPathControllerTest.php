@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Admin\Settings;
+use Melipayamak\Otp\Frontend\AuthenticationLandingPageTemplate;
 use Melipayamak\Otp\Frontend\AuthenticationLoginPathController;
 use PHPUnit\Framework\TestCase;
 
