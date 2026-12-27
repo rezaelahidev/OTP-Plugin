@@ -437,7 +437,6 @@ final class AuthenticationService {
 			array(
 				'component' => 'password_reset',
 				'reason'    => 'verified_phone',
-				'user_id'   => $user_id,
 			)
 		);
 
