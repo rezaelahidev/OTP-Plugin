@@ -50,7 +50,12 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 		$this->assertSame( 'account/sign-in', AuthenticationLoginPathController::normalize_path( '/account/sign-in/' ) );
 		$this->assertSame( 'ورود', AuthenticationLoginPathController::normalize_path( 'ورود' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( '' ) );
-		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'https://example.test/login' ) );
+		$this->assertSame( 'login', AuthenticationLoginPathController::normalize_path( 'https://example.test/login' ) );
+		$this->assertSame( 'login', AuthenticationLoginPathController::normalize_path( 'https://EXAMPLE.test/login/' ) );
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'https://other.test/login/' ) );
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'http://example.test/login/' ) );
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'https://example.test/login/?next=admin' ) );
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'https://example.test/login/#form' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( '//example.test/login' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'login?next=admin' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'login#section' ) );
@@ -59,6 +64,20 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'account/%2Fadmin' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'wp-admin/custom-login' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'wp-json/melipayamak-otp' ) );
+	}
+
+	public function test_full_same_site_url_activates_the_canonical_route_and_generated_login_url(): void {
+		$this->configure_assigned_page( 41, 'publish', 'https://example.test/member-login/' );
+		$controller = new AuthenticationLoginPathController();
+
+		$this->assertSame(
+			array( 'page_id' => 41 ),
+			$controller->filter_request( array( 'pagename' => 'member-login' ) )
+		);
+		$this->assertSame(
+			'https://example.test/member-login/',
+			$controller->filter_login_url( 'https://example.test/wp-login.php' )
+		);
 	}
 
 	public function test_only_ordinary_login_get_requests_are_redirectable(): void {
