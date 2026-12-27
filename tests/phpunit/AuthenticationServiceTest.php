@@ -378,6 +378,26 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertNotSame( '', $this->delivery->code );
 	}
 
+	public function test_password_recovery_is_independent_of_every_login_verification_mode(): void {
+		foreach ( array( 'otp', 'password', 'both' ) as $index => $mode ) {
+			$user_id = 40 + $index;
+			$phone = '+98912345677' . $index;
+			$this->add_verified_user( $user_id, $phone, 'old-password-123' );
+
+			$settings = Settings::defaults();
+			$settings['login_register']['verification_mode'] = $mode;
+			$settings['delivery']['channels']['sms']['enabled'] = true;
+			$settings['delivery']['default_channel'] = 'sms';
+			$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+			$result = $this->service->request_otp( substr( $phone, 3 ), '192.0.2.40' . $index, 'password_reset' );
+
+			$this->assertIsArray( $result, $mode );
+			$this->assertTrue( $result['accepted'], $mode );
+			$this->assertSame( 'password_reset', $this->database->challenges[ $result['challenge_id'] ]->purpose, $mode );
+		}
+	}
+
 	public function test_password_recovery_resend_keeps_the_original_default_channel(): void {
 		$this->add_verified_user( 28, '+989123456782', 'old-password-123' );
 		$settings = Settings::defaults();
@@ -453,6 +473,25 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertSame( '', $this->delivery->code );
 	}
 
+	public function test_known_and_unknown_recovery_requests_have_the_same_accepted_response_shape(): void {
+		$this->add_verified_user( 34, '+989123456776', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$known = $this->service->request_otp( '09123456776', '192.0.2.34', 'password_reset' );
+		$delivered_code = $this->delivery->code;
+		$unknown = $this->service->request_otp( '09123456775', '192.0.2.35', 'password_reset' );
+
+		$this->assertIsArray( $known );
+		$this->assertIsArray( $unknown );
+		$this->assertSame( array_keys( $known ), array_keys( $unknown ) );
+		$this->assertTrue( $known['accepted'] );
+		$this->assertTrue( $unknown['accepted'] );
+		$this->assertSame( $delivered_code, $this->delivery->code );
+	}
+
 	public function test_recovery_challenge_resets_password_without_authenticating_the_user(): void {
 		$this->add_verified_user( 26, '+989123456784', 'old-password-123' );
 		$settings = Settings::defaults();
@@ -490,6 +529,29 @@ final class AuthenticationServiceTest extends TestCase {
 
 		$login = $this->service->password_login( '09123456784', 'new-secure-password-456', '192.0.2.28' );
 		$this->assertSame( array( 'authenticated' => true ), $login );
+	}
+
+	public function test_password_recovery_rejects_a_password_below_the_server_minimum(): void {
+		$this->add_verified_user( 35, '+989123456774', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$challenge = $this->service->request_otp( '09123456774', '192.0.2.36', 'password_reset' );
+
+		$result = $this->service->reset_password(
+			'09123456774',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'short-pass'
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'authentication_failed', $result->get_error_code() );
+		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
+		$this->assertSame( 0, $this->database->challenges[ $challenge['challenge_id'] ]->attempts );
+		$user = get_user_by( 'id', 35 );
+		$this->assertTrue( wp_check_password( 'old-password-123', $user->user_pass, 35 ) );
 	}
 
 	public function test_expired_password_recovery_challenge_cannot_reset_password(): void {
