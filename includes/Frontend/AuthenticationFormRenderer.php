@@ -234,8 +234,11 @@ final class AuthenticationFormRenderer {
 
 		$home_host     = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
 		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
+		if ( $redirect_host ) {
+			return is_string( $home_host ) && strtolower( $home_host ) === strtolower( (string) $redirect_host ) ? $validated : '';
+		}
 
-		return is_string( $home_host ) && $home_host === $redirect_host ? $validated : '';
+		return 0 === strpos( $validated, '/' ) && 0 !== strpos( $validated, '//' ) ? $validated : '';
 	}
 
 	/**
