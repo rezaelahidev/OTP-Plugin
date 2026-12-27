@@ -229,6 +229,8 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			$style
 		);
 		$this->assertStringContainsString( 'place-items: center !important;', $style );
+		$this->assertStringContainsString( 'align-items: center !important;', $style );
+		$this->assertStringContainsString( 'margin-inline: auto !important;', $style );
 		$this->assertStringContainsString( 'padding: clamp(24px, 5vw, 64px) 20px !important;', $style );
 		$this->assertStringContainsString( '@media (max-width: 600px)', $style );
 	}
