@@ -21,6 +21,7 @@ All routes use POST and return WordPress REST responses:
 - `/wp-json/melipayamak-otp/v1/auth/otp/request`
   - JSON: `{ "phone": "...", "purpose": "login" | "registration", "channel": "sms" | "voice" }`; `channel` is optional for older clients and resolves to the configured default.
   - Resend requests may include `resend_challenge_id`; the server reads the original channel from that active challenge. A supplied channel must match it and cannot override it.
+  - `password_reset` is independent of `verification_mode`; it must omit `channel`, and the service rejects visitor channel overrides. Recovery uses only `delivery.default_channel`.
   - Returns an accepted response with an opaque challenge identifier, expiry duration, resend delay, and resolved visitor channel.
 - `/wp-json/melipayamak-otp/v1/auth/otp/verify`
   - JSON: `{ "phone": "...", "challenge_id": "...", "code": "...", "password": "optional registration password" }`
@@ -29,6 +30,10 @@ All routes use POST and return WordPress REST responses:
 - `/wp-json/melipayamak-otp/v1/auth/password/login`
   - JSON: `{ "phone": "...", "password": "..." }`
   - Available only in `password` and `both` modes. It authenticates only through a verified phone identity and `wp_check_password()`.
+- `/wp-json/melipayamak-otp/v1/auth/password/reset`
+  - JSON: `{ "phone": "...", "challenge_id": "...", "code": "...", "password": "...", "password_confirmation": "..." }`
+  - Requires an exact password/confirmation match at the REST boundary and delegates challenge, phone identity, expiry, attempt, replay, and minimum/maximum password validation to `AuthenticationService::reset_password()`.
+  - Available in every verification mode. On success it changes the WordPress password and invalidates existing sessions, but does not authenticate the visitor.
 
 The routes intentionally have public permission callbacks because visitors must be able to authenticate. The application service enforces validation, mode policy, challenge expiry, one-time consumption, resend cooldown, phone/IP request limits, challenge attempt limits, and password lockout. Do not expose these routes through an alternate endpoint that bypasses the service.
 
@@ -79,6 +84,8 @@ Automated tests must inject fake transports or intercept the WordPress HTTP API;
 ## Security notes
 
 - Account failures use a uniform message and do not disclose whether a phone identity exists.
+- Password-recovery requests for unknown or unverified identities create a non-deliverable challenge with the same accepted response shape; only verified identities receive a code.
+- Recovery requests always use the configured default channel and reject any visitor-supplied channel. Password-reset confirmation mismatch returns the generic authentication failure before challenge consumption.
 - For disabled registration and existing registration identities, the request endpoint creates a non-deliverable dummy challenge so response shape and request throttling remain consistent.
 - The REST controller trusts only the server-provided `REMOTE_ADDR`; it does not trust forwarded IP headers.
 - Public REST routes must remain rate-limited at the service layer. Reverse-proxy deployments should configure the web server's trusted client-address handling rather than trusting arbitrary request headers.
