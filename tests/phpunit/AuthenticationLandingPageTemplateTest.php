@@ -210,7 +210,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertStringContainsString( 'body.mp-otp-authentication-page', $style );
 	}
 
-	public function test_landing_shell_preserves_site_wide_form_width_and_alignment_contract(): void {
+	public function test_landing_shell_preserves_form_width_and_centers_the_form(): void {
 		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
 
 		$this->assertIsString( $style );
