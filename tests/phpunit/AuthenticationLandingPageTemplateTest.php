@@ -7,34 +7,7 @@
 
 declare(strict_types=1);
 
-namespace {
-	if ( ! function_exists( 'wp_is_block_theme' ) ) {
-		function wp_is_block_theme(): bool {
-			return ! empty( $GLOBALS['otp_test_is_block_theme'] );
-		}
-	}
-
-	if ( ! function_exists( 'is_page' ) ) {
-		function is_page(): bool {
-			return ! empty( $GLOBALS['otp_test_is_page'] );
-		}
-	}
-
-	if ( ! function_exists( 'get_page_template_slug' ) ) {
-		function get_page_template_slug(): string {
-			return (string) ( $GLOBALS['otp_test_page_template_slug'] ?? '' );
-		}
-	}
-
-	if ( ! function_exists( 'register_block_template' ) ) {
-		function register_block_template( string $template_name, array $args = array() ) {
-			$GLOBALS['otp_test_registered_page_templates'][ $template_name ] = $args;
-			return true;
-		}
-	}
-}
-
-namespace Melipayamak\Otp\Tests {
+namespace Melipayamak\Otp\Tests;
 
 use Melipayamak\Otp\Frontend\AuthenticationLandingPageTemplate;
 use PHPUnit\Framework\TestCase;
@@ -43,15 +16,44 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 
 	protected function setUp(): void {
 		melipayamak_otp_test_reset_state();
-		$GLOBALS['otp_test_is_block_theme'] = false;
-		$GLOBALS['otp_test_is_page'] = false;
-		$GLOBALS['otp_test_page_template_slug'] = '';
-		unset( $GLOBALS['otp_test_registered_page_templates'] );
+	}
+
+	/**
+	 * Creates a registrar with deterministic WordPress environment callbacks.
+	 *
+	 * @param bool   $is_block_theme Whether the fixture represents a block theme.
+	 * @param bool   $is_page Whether the current request is a page.
+	 * @param string $template_slug Assigned page-template slug.
+	 * @param array  $registered_templates Captured block-template registrations.
+	 */
+	private function create_registrar(
+		bool $is_block_theme = false,
+		bool $is_page = false,
+		string $template_slug = '',
+		?array &$registered_templates = null
+	): AuthenticationLandingPageTemplate {
+		return new AuthenticationLandingPageTemplate(
+			dirname( __DIR__, 2 ),
+			static function () use ( $is_block_theme ): bool {
+				return $is_block_theme;
+			},
+			static function () use ( $is_page ): bool {
+				return $is_page;
+			},
+			static function () use ( $template_slug ): string {
+				return $template_slug;
+			},
+			static function ( string $name, array $args ) use ( &$registered_templates ): void {
+				if ( null === $registered_templates ) {
+					$registered_templates = array();
+				}
+				$registered_templates[ $name ] = $args;
+			}
+		);
 	}
 
 	public function test_registers_classic_and_block_template_adapters_without_theme_file_changes(): void {
-		$plugin_directory = dirname( __DIR__, 2 ) . DIRECTORY_SEPARATOR;
-		$registrar = new AuthenticationLandingPageTemplate( $plugin_directory );
+		$registrar = $this->create_registrar();
 
 		$registrar->register();
 
@@ -67,81 +69,72 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 	}
 
 	public function test_classic_template_is_available_only_for_page_post_type_and_classic_themes(): void {
-		$registrar = new AuthenticationLandingPageTemplate( dirname( __DIR__, 2 ) );
-		$existing = array( 'default.php' => 'Default' );
+		$registrar = $this->create_registrar();
+		$existing  = array( 'default.php' => 'Default' );
 
 		$templates = $registrar->register_classic_template( $existing, null, null, 'page' );
 
 		$this->assertSame( 'Default', $templates['default.php'] );
 		$this->assertSame( __( 'Login/Register', 'melipayamak-otp' ), $templates[ AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE ] );
 
-		$GLOBALS['otp_test_is_block_theme'] = true;
-		if ( wp_is_block_theme() ) {
-			$this->assertSame( $existing, $registrar->register_classic_template( $existing, null, null, 'page' ) );
-		} else {
-			$this->assertArrayHasKey( AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE, $registrar->register_classic_template( $existing, null, null, 'page' ) );
-		}
-
-		$GLOBALS['otp_test_is_block_theme'] = false;
+		$block_theme_registrar = $this->create_registrar( true );
+		$this->assertSame( $existing, $block_theme_registrar->register_classic_template( $existing, null, null, 'page' ) );
 		$this->assertSame( $existing, $registrar->register_classic_template( $existing, null, null, 'post' ) );
 	}
 
 	public function test_block_template_is_registered_for_pages_with_their_content_block(): void {
-		$registrar = new AuthenticationLandingPageTemplate( dirname( __DIR__, 2 ) );
+		$registered_templates = array();
+		$registrar = $this->create_registrar( true, false, '', $registered_templates );
 
 		$registrar->register_block_template();
-		$this->assertSame( array(), $GLOBALS['otp_test_registered_page_templates'] ?? array() );
 
-		$GLOBALS['otp_test_is_block_theme'] = true;
-		$registrar->register_block_template();
-
-		if ( ! wp_is_block_theme() ) {
-			$this->assertSame( array(), $GLOBALS['otp_test_registered_page_templates'] ?? array() );
-			return;
-		}
-
-		if ( ! isset( $GLOBALS['otp_test_registered_page_templates'] ) ) {
-			$this->assertTrue( function_exists( 'register_block_template' ) );
-			return;
-		}
-
-		$plugin_slug = sanitize_key( basename( rtrim( dirname( __DIR__, 2 ), '/\\' ) ) );
+		$plugin_slug    = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
 		$template_name = $plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG;
-		$this->assertArrayHasKey( $template_name, $GLOBALS['otp_test_registered_page_templates'] );
+		$this->assertArrayHasKey( $template_name, $registered_templates );
 
-		$args = $GLOBALS['otp_test_registered_page_templates'][ $template_name ];
+		$args = $registered_templates[ $template_name ];
 		$this->assertSame( __( 'Login/Register', 'melipayamak-otp' ), $args['title'] );
 		$this->assertSame( array( 'page' ), $args['post_types'] );
 		$this->assertSame( '<!-- wp:post-content /-->', $args['content'] );
 		$this->assertSame( $plugin_slug, $args['plugin'] );
 	}
 
+	public function test_classic_template_loader_preserves_block_theme_selected_template_even_with_stale_assignment(): void {
+		$registrar = $this->create_registrar(
+			true,
+			true,
+			AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE
+		);
+		$theme_template = '/theme/templates/page.html';
+
+		$this->assertSame( $theme_template, $registrar->load_classic_template( $theme_template ) );
+	}
+
 	public function test_classic_template_loader_only_replaces_the_assigned_page_template(): void {
 		$plugin_directory = dirname( __DIR__, 2 ) . DIRECTORY_SEPARATOR;
-		$registrar = new AuthenticationLandingPageTemplate( $plugin_directory );
-		$theme_template = '/theme/page.php';
+		$registrar        = $this->create_registrar( false, false, AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE );
+		$theme_template   = '/theme/page.php';
 
-		$GLOBALS['otp_test_is_page'] = false;
-		$GLOBALS['otp_test_page_template_slug'] = AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
 		$this->assertSame( $theme_template, $registrar->load_classic_template( $theme_template ) );
 
-		$GLOBALS['otp_test_is_page'] = true;
-		$GLOBALS['otp_test_page_template_slug'] = 'default.php';
-		$this->assertSame( $theme_template, $registrar->load_classic_template( $theme_template ) );
+		$not_assigned = $this->create_registrar( false, true, 'default.php' );
+		$this->assertSame( $theme_template, $not_assigned->load_classic_template( $theme_template ) );
 
-		$GLOBALS['otp_test_page_template_slug'] = AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
+		$assigned = $this->create_registrar( false, true, AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE );
 		$this->assertSame(
 			$plugin_directory . 'templates/authentication-landing-page.php',
-			$registrar->load_classic_template( $theme_template )
+			$assigned->load_classic_template( $theme_template )
 		);
 	}
 
 	public function test_missing_plugin_template_fails_back_to_the_theme_template(): void {
-		$registrar = new AuthenticationLandingPageTemplate( '/path/that/does/not/exist/' );
-		$GLOBALS['otp_test_is_page'] = true;
-		$GLOBALS['otp_test_page_template_slug'] = AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
+		$registrar = new AuthenticationLandingPageTemplate(
+			'/path/that/does/not/exist/',
+			static function (): bool { return false; },
+			static function (): bool { return true; },
+			static function (): string { return AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE; }
+		);
 
 		$this->assertSame( '/theme/page.php', $registrar->load_classic_template( '/theme/page.php' ) );
 	}
-}
 }
