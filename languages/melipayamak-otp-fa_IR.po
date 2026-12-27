@@ -2641,7 +2641,7 @@ msgid "Enter the full URL on this site, for example https://example.com/login/."
 msgstr "نشانی کامل صفحه را وارد کنید؛ برای نمونه: https://example.com/login/ . این نشانی باید متعلق به همین سایت باشد."
 
 
-#: src/admin/components/SectionPanels.tsx
+#: includes/Frontend/AuthenticationLoginPathController.php
 msgid "MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that only one page uses the Authentication Landing Page template and that page is published."
 msgstr "ملی پیامک OTP: مسیر ورود سفارشی غیرفعال است. معتبر بودن مسیر و تداخل نداشتن آن با مسیرهای دیگر را بررسی کنید و مطمئن شوید فقط یک برگه از قالب «صفحه فرود احراز هویت» استفاده می‌کند و آن برگه منتشر شده است."
 
