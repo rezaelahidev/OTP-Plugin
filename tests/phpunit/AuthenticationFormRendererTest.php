@@ -17,6 +17,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 	protected function setUp(): void {
 		melipayamak_otp_test_reset_state();
+		$_GET = array();
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = Settings::defaults();
 	}
 
@@ -519,5 +520,23 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'قوانین و مقررات', $html );
 	}
 
+
+	public function test_landing_page_uses_only_a_safe_local_redirect_to_query_parameter(): void {
+		$GLOBALS['otp_test_is_page'] = true;
+		$GLOBALS['otp_test_page_template_slug'] = MelipayamakOtpFrontendAuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
+		$_GET['redirect_to'] = '/my-account/';
+
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+		$this->assertStringContainsString( 'data-auth-redirect-url="/my-account/"', $html );
+
+		$_GET['redirect_to'] = 'https://attacker.example/collect';
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+		$this->assertStringNotContainsString( 'data-auth-redirect-url=', $html );
+
+		$GLOBALS['otp_test_is_page'] = false;
+		$_GET['redirect_to'] = '/my-account/';
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+		$this->assertStringNotContainsString( 'data-auth-redirect-url=', $html );
+	}
 
 }
