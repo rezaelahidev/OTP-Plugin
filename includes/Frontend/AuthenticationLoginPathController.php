@@ -331,11 +331,16 @@ final class AuthenticationLoginPathController {
 	 * Checks whether the queried page uses either plugin-owned template adapter.
 	 */
 	private function is_assigned_landing_page(): bool {
-		if ( ! function_exists( 'is_page' ) || ! is_page() || ! function_exists( 'get_page_template_slug' ) ) {
+		if ( ! function_exists( 'is_page' ) || ! function_exists( 'get_queried_object_id' ) || ! function_exists( 'get_page_template_slug' ) ) {
 			return false;
 		}
 
-		$template = (string) get_page_template_slug();
+		$page_id = (int) get_queried_object_id();
+		if ( $page_id <= 0 || ! is_page( $page_id ) ) {
+			return false;
+		}
+
+		$template = (string) get_page_template_slug( $page_id );
 		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
 
 		return in_array(
