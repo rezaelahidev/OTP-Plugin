@@ -18,6 +18,7 @@ The shared `AuthenticationFormRenderer` continues to read the saved `styles` val
 ## Layout contract
 
 - The outer plugin-owned shell remains centered in the viewport, with a responsive content region capped at 1120px.
+- The shell maintains visible breathing room above the form: at least 40px on desktop/tablet and 32px on narrow mobile screens. Vertical centering remains in effect, and the shell retains bottom spacing.
 - The authentication form is centered horizontally within the content region and vertically within the available viewport height whenever the content is shorter than the viewport.
 - The form keeps the existing unified default width (34rem), separate-form default width (64rem), or the configured `--mp-otp-width` value. All variants are capped by the available content width.
 - The shell must not force every form to `width: 100%`; it preserves the renderer's configured/default width while centering the form with automatic inline margins.
@@ -36,7 +37,7 @@ The shared `AuthenticationFormRenderer` continues to read the saved `styles` val
 ## Regression coverage
 
 - PHPUnit source-contract assertions verify that the shell preserves both unified and separate form-width contracts and does not apply the former full-width override.
-- Playwright browser tests load the actual shell and form stylesheets, simulate competing theme rules, and verify configured widths, horizontal and vertical centering, minimum viewport height, and horizontal overflow at desktop, tablet, and mobile widths (including 320px).
+- Playwright browser tests load the actual shell and form stylesheets, simulate competing theme rules, and verify configured widths, horizontal and vertical centering, minimum top spacing, minimum viewport height, and horizontal overflow at desktop, tablet, and mobile widths (including 320px).
 - Browser coverage includes RTL and LTR form roots and keyboard focus visibility with reduced motion enabled.
 - Existing renderer tests continue to verify that saved Styles values become the expected form CSS custom properties.
 
