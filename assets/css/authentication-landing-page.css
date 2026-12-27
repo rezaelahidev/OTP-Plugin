@@ -42,9 +42,9 @@ body.mp-otp-authentication-page .mp-otp-authentication-page__content > * {
 }
 
 /*
- * Center the authentication form in both axes of the viewport. The shell's
- * grid centers the content vertically; this rule centers the form horizontally
- * and intentionally takes precedence over form-alignment margins on this page.
+ * Anchor the authentication form to the main wrapper's bottom edge. The
+ * translate moves the form up by its own height, leaving open space above it.
+ * Inline auto margins keep it horizontally centered on this page.
  */
 body.mp-otp-authentication-page
 	.mp-otp-authentication-page__content
