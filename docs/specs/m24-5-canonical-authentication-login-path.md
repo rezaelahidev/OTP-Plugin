@@ -58,6 +58,7 @@ The focused tests cover:
 - Rejection of absolute URLs, hosts, query/fragment values, backslashes, traversal, encoded separators, and reserved WordPress routes.
 - Canonical page mapping, generated login URL replacement, and fail-closed behavior for missing, draft, or ambiguous template assignments and permalink collisions.
 - Ordinary login GET classification and exclusions for POST, logout, lost-password, registration, interim login, logged-out, confirmation, and malformed actions.
+- Noindex and no-cache behavior for assigned landing pages even when custom routing is disabled.
 - Hook registration and the plugin composition-root connection.
 
 The repository's PHPUnit, PHPCS, WordPress runtime, and browser suites must still be run in the project environment before release. No CI result is claimed.
