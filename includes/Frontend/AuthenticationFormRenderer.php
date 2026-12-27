@@ -228,7 +228,7 @@ final class AuthenticationFormRenderer {
 		}
 
 		$validated = wp_validate_redirect( $redirect, '' );
-		if ( ! is_string( $validated ) || '' === $validated ) {
+		if ( ! is_string( $validated ) || '' === $validated || false !== strpos( $validated, '\\\\' ) || preg_match( '/%(?:2f|5c|2e)/i', $validated ) || preg_match( '/[\\x00-\\x1F\\x7F]/', $validated ) ) {
 			return '';
 		}
 
