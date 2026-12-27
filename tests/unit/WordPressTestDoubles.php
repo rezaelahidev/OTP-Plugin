@@ -339,6 +339,12 @@ if ( ! function_exists( 'is_page' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_queried_object_id' ) ) {
+	function get_queried_object_id(): int {
+		return (int) ( $GLOBALS['otp_test_queried_object_id'] ?? 0 );
+	}
+}
+
 if ( ! function_exists( 'get_page_template_slug' ) ) {
 	function get_page_template_slug( $post = null ): string {
 		return isset( $GLOBALS['otp_test_page_template_slug'] ) ? $GLOBALS['otp_test_page_template_slug'] : '';
@@ -810,6 +816,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_is_checkout'] = false;
 	$GLOBALS['otp_test_is_page'] = false;
 	$GLOBALS['otp_test_page_template_slug'] = '';
+	$GLOBALS['otp_test_queried_object_id'] = 0;
 	$GLOBALS['otp_test_account_url'] = 'https://example.test/my-account/';
 	$GLOBALS['otp_test_registered_blocks'] = array();
 	$GLOBALS['otp_test_shortcodes'] = array();
