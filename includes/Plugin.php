@@ -267,7 +267,14 @@ final class Plugin {
 			$this->authentication_form_renderer,
 			$plugin_directory
 		);
-		$this->authentication_landing_page_template = new AuthenticationLandingPageTemplate( $plugin_directory, null, null, null, null, plugin_dir_url( $plugin_file ) );
+		$this->authentication_landing_page_template = new AuthenticationLandingPageTemplate(
+			$plugin_directory,
+			null,
+			null,
+			null,
+			null,
+			plugin_dir_url( $plugin_file )
+		);
 		$this->elementor_integration = new ElementorIntegration( $this->authentication_form_renderer );
 	}
 
