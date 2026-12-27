@@ -53,7 +53,7 @@ final class AuthenticationLoginPathController {
 	 * @return string|null Normalized path without leading/trailing slashes, or null.
 	 */
 	public static function normalize_path( $value ): ?string {
-		if ( ! is_string( $value ) || '' === trim( $value ) ) {
+		if ( ! is_string( $value ) || '' === trim( $value ) || 200 < strlen( $value ) ) {
 			return null;
 		}
 
@@ -527,7 +527,7 @@ final class AuthenticationLoginPathController {
 		}
 
 		$validated = wp_validate_redirect( $redirect, '' );
-		if ( '' === $validated ) {
+		if ( '' === $validated || false !== strpos( $validated, '\\\\' ) || preg_match( '/%(?:2f|5c|2e)/i', $validated ) || preg_match( '/[\\x00-\\x1F\\x7F]/', $validated ) ) {
 			return '';
 		}
 
