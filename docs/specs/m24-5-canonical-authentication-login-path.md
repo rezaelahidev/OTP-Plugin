@@ -1,0 +1,62 @@
+# M24.5 — Canonical authentication login path
+
+## Purpose
+
+Connect the existing `login_register.login_path_enabled` and `login_register.login_path` settings to the plugin-owned Authentication Landing Page. This is a routing adapter only: the shared `AuthenticationFormRenderer`, authentication service, REST routes, registration policy, visitor delivery-channel policy, and provider boundary remain authoritative.
+
+## Activation contract
+
+Custom routing is active only when all conditions below hold:
+
+1. `login_path_enabled` is the boolean `true`.
+2. `login_path` is a non-empty normalized local path. It may be entered with or without leading/trailing slashes.
+3. Exactly one page in the site is assigned one of the plugin's supported classic/block landing-page templates, counting non-published assignments too.
+4. That page is a published WordPress page and is not password-protected.
+5. The configured path does not resolve to a different existing public page, post, or attachment.
+
+Any missing, unpublished, trashed, password-protected, ambiguous, malformed, reserved, or conflicting configuration fails closed. WordPress's native login URL and login-page handling remain available. Administrators with `manage_options` receive an actionable warning. The controller does not create, edit, or delete pages.
+
+## Path validation
+
+The runtime accepts a relative path only. It rejects schemes, hosts, query strings, fragments, backslashes, percent-encoded input, control characters, empty path segments, dot/traversal segments, and WordPress-reserved root paths (including `wp-admin`, `wp-json`, `wp-content`, `wp-includes`, `wp-login.php`, `wp-cron.php`, and `xmlrpc.php`). Unicode path segments are supported. Invalid stored values are not repaired or silently normalized into a different destination.
+
+The route URL is built with `home_url()` and WordPress's page trailing-slash policy, so a site installed in a subdirectory remains correctly scoped.
+
+## Landing-page resolution and main query
+
+The assigned page is resolved from the `_wp_page_template` metadata for the classic template and both supported block-template slug forms. All assignment states are considered when enforcing uniqueness; a draft or trashed duplicate therefore cannot silently coexist with the active published page.
+
+The canonical path is mapped to the assigned page through the `request` query-variable filter. The resulting request uses the normal WordPress main `WP_Query`, page object, template adapter, and content pipeline. No rewrite rule is persisted or flushed. A collision with another resource disables the route rather than taking ownership of that resource.
+
+When custom routing is active, the page's ordinary permalink redirects to the configured canonical path. Core canonical redirects are suppressed for the configured path to prevent WordPress from sending the visitor back to the page's ordinary permalink. Canonical metadata uses the configured URL and the active landing page receives `noindex,nofollow` robots directives.
+
+## WordPress login integration
+
+- The `login_url` filter returns the canonical URL only while the route is valid and enabled.
+- Direct `wp-login.php` requests redirect only for the ordinary login-page GET action (empty action or `login`).
+- Login POST submissions are never redirected.
+- Logout, lost-password/reset, registration, email confirmation, interim login, logged-out notices, and other core actions remain on `wp-login.php`.
+- Safe local `redirect_to` destinations and the `reauth=1` context are preserved. External or otherwise unsafe redirect destinations are omitted.
+- Admin, AJAX, REST, cron, and XML-RPC requests are not mapped to the public page.
+- The canonical landing-page response sends no-cache headers. No authentication state, challenge, token, or provider data is added to the URL.
+
+## Visitor authentication context
+
+The landing page renders its saved Gutenberg, Elementor, shortcode, or mixed content through the M24.4 native content integration. The existing shared renderer reads the current server-side settings for verification mode, registration availability, custom registration fields, Styles, and enabled visitor delivery channels. The route does not accept page attributes or URL parameters that can change those policies.
+
+Logged-out and already-authenticated visitors continue to receive the same existing renderer/content behavior. M24.5 does not invent a new signed-in redirect or duplicate the renderer's form state. Every authentication action remains subject to the existing server-side service policy.
+
+## Settings UI
+
+The obsolete description that claimed the option was stored without changing login URLs has been replaced with a setup explanation: enabling the feature makes the configured path public, and one published page must use the Authentication Landing Page template. Final catalog extraction and Persian translation synchronization remain part of M24.7.
+
+## Regression coverage
+
+The focused test covers:
+
+- Valid slash-normalization and Unicode paths.
+- Rejection of absolute URLs, hosts, query/fragment values, backslashes, traversal, encoded separators, and reserved WordPress routes.
+- Ordinary login GET classification and exclusions for POST, logout, lost-password, registration, interim login, logged-out, confirmation, and malformed actions.
+- Hook registration and the plugin composition-root connection.
+
+The repository's PHPUnit, PHPCS, WordPress runtime, and browser suites must still be run in the project environment before release. No CI result is claimed.
