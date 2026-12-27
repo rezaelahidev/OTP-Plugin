@@ -706,6 +706,15 @@ if ( ! function_exists( 'wp_check_password' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_set_password' ) ) {
+	function wp_set_password( string $password, int $user_id ): void {
+		$user = get_user_by( 'id', $user_id );
+		if ( $user ) {
+			$user->user_pass = password_hash( $password, PASSWORD_DEFAULT );
+		}
+	}
+}
+
 if ( ! function_exists( 'wp_set_current_user' ) ) {
 	function wp_set_current_user( int $user_id ) {
 		$GLOBALS['otp_test_current_user'] = $user_id;
