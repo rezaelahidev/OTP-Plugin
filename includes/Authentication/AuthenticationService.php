@@ -72,7 +72,7 @@ final class AuthenticationService {
 	 *
 	 * @param mixed  $phone User-supplied phone number.
 	 * @param string $ip_address Remote address used only for a keyed rate-limit hash.
-	 * @param string $purpose login or registration.
+	 * @param string $purpose login, registration, or password_reset.
 	 * @return array|WP_Error
 	 */
 	public function request_otp( $phone, string $ip_address, string $purpose = 'login', $channel = null, $resend_challenge_id = null ) {
@@ -391,7 +391,7 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$settings  = $this->authentication_settings();
+		$settings   = $this->authentication_settings();
 		$phone_hash = $this->keyed_hash( $phone_e164 );
 		$challenge = $this->challenges->find_active( $challenge_id, $phone_hash );
 
