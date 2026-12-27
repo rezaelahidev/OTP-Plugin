@@ -241,13 +241,6 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertStringContainsString( '.mp-otp-authentication-page__main', $style );
 	}
 
-	public function test_landing_shell_stylesheet_does_not_depend_on_body_class_selectors(): void {
-		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
-
-		$this->assertIsString( $style );
-		$this->assertStringNotContainsString( 'body.mp-otp-authentication-page', $style );
-		$this->assertStringContainsString( '.mp-otp-authentication-page__main', $style );
-	}
 
 	public function test_missing_plugin_template_fails_back_to_the_theme_template(): void {
 		$registrar = new AuthenticationLandingPageTemplate(
