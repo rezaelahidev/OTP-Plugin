@@ -158,6 +158,7 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 
 	public function test_assigned_landing_page_is_noindex_and_uncached_even_when_custom_path_is_disabled(): void {
 		$GLOBALS['otp_test_is_page'] = true;
+		$GLOBALS['otp_test_queried_object_id'] = 41;
 		$GLOBALS['otp_test_page_template_slug'] = AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
 		$controller = new AuthenticationLoginPathController();
 
