@@ -84,6 +84,18 @@ final class AuthenticationController {
 				)
 			)
 		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/auth/password/reset',
+			array_merge(
+				$public_route,
+				array(
+					'methods'  => 'POST',
+					'callback' => array( $this, 'reset_password' ),
+				)
+			)
+		);
 	}
 
 	/**
@@ -140,6 +152,35 @@ final class AuthenticationController {
 			isset( $params['phone'] ) ? $params['phone'] : '',
 			isset( $params['password'] ) ? $params['password'] : '',
 			$this->remote_address()
+		);
+	}
+
+	/**
+	 * Resets a password after a password-recovery OTP challenge.
+	 *
+	 * @param WP_REST_Request $request Current request.
+	 * @return array|\\WP_Error
+	 */
+	public function reset_password( WP_REST_Request $request ) {
+		$params = $request->get_json_params();
+		$params = is_array( $params ) ? $params : array();
+
+		$password = isset( $params['password'] ) && is_string( $params['password'] ) ? $params['password'] : null;
+		$confirmation = isset( $params['password_confirmation'] ) && is_string( $params['password_confirmation'] ) ? $params['password_confirmation'] : null;
+
+		if ( null === $password || null === $confirmation || ! hash_equals( $password, $confirmation ) ) {
+			return new \\WP_Error(
+				'authentication_failed',
+				__( 'The phone number or verification details are invalid. Please try again.', 'melipayamak-otp' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		return $this->authentication->reset_password(
+			isset( $params['phone'] ) ? $params['phone'] : '',
+			isset( $params['challenge_id'] ) ? $params['challenge_id'] : '',
+			isset( $params['code'] ) ? $params['code'] : '',
+			$password
 		);
 	}
 
