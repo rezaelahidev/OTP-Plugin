@@ -149,6 +149,13 @@ final class Plugin {
 	private $authentication_landing_page_template;
 
 	/**
+	 * Canonical public authentication URL and WordPress login integration.
+	 *
+	 * @var AuthenticationLoginPathController
+	 */
+	private $authentication_login_path_controller;
+
+	/**
 	 * Optional Elementor delivery adapter.
 	 *
 	 * @var ElementorIntegration
@@ -275,6 +282,7 @@ final class Plugin {
 			null,
 			plugin_dir_url( $plugin_file )
 		);
+		$this->authentication_login_path_controller = new AuthenticationLoginPathController();
 		$this->elementor_integration = new ElementorIntegration( $this->authentication_form_renderer );
 	}
 
@@ -312,6 +320,7 @@ final class Plugin {
 		$this->dashboard_account_overview_controller->register();
 		$this->authentication_embed_controller->register();
 		$this->authentication_landing_page_template->register();
+		$this->authentication_login_path_controller->register();
 		$this->elementor_integration->register();
 		$this->register_woocommerce_bootstrap();
 		register_activation_hook( $this->plugin_file, array( $this->settings, 'activate' ) );
