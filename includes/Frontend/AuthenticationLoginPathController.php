@@ -69,11 +69,39 @@ final class AuthenticationLoginPathController {
 		}
 
 		$parsed = wp_parse_url( $value );
-		if ( false === $parsed || isset( $parsed['scheme'] ) || isset( $parsed['host'] ) || isset( $parsed['query'] ) || isset( $parsed['fragment'] ) ) {
+		if ( false === $parsed || isset( $parsed['query'] ) || isset( $parsed['fragment'] ) || isset( $parsed['user'] ) || isset( $parsed['pass'] ) ) {
 			return null;
 		}
 
-		$path = trim( isset( $parsed['path'] ) ? $parsed['path'] : '', '/' );
+		$path = isset( $parsed['path'] ) ? $parsed['path'] : '';
+		if ( isset( $parsed['scheme'] ) || isset( $parsed['host'] ) || isset( $parsed['port'] ) ) {
+			// Full URLs are accepted only when they point to this site's exact origin.
+			$home = wp_parse_url( home_url( '/' ) );
+			if (
+				! is_array( $home )
+				|| ! isset( $parsed['scheme'], $parsed['host'], $home['scheme'], $home['host'] )
+				|| strtolower( (string) $parsed['scheme'] ) !== strtolower( (string) $home['scheme'] )
+				|| strtolower( (string) $parsed['host'] ) !== strtolower( (string) $home['host'] )
+				|| ( $parsed['port'] ?? null ) !== ( $home['port'] ?? null )
+			) {
+				return null;
+			}
+
+			$home_path = trim( isset( $home['path'] ) ? $home['path'] : '', '/' );
+			if ( '' !== $home_path ) {
+				$prefix = '/' . $home_path . '/';
+				if ( 0 !== strpos( $path, $prefix ) ) {
+					return null;
+				}
+				$path = substr( $path, strlen( $prefix ) );
+			} else {
+				$path = ltrim( $path, '/' );
+			}
+		} elseif ( isset( $parsed['host'] ) || isset( $parsed['port'] ) ) {
+			return null;
+		}
+
+		$path = trim( $path, '/' );
 		if ( '' === $path || false !== strpos( $path, '//' ) ) {
 			return null;
 		}
