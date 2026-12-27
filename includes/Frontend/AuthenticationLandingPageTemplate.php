@@ -208,7 +208,13 @@ final class AuthenticationLandingPageTemplate {
 	 * Loads the isolated shell stylesheet only on the assigned landing page.
 	 */
 	public function enqueue_landing_page_styles(): void {
-		if ( ! $this->is_landing_page() || '' === $this->plugin_url || ! function_exists( 'wp_enqueue_style' ) ) {
+		/*
+		 * Enqueue on frontend requests and scope every rule to the unique
+		 * plugin-template wrapper. Block-template assignment identifiers can
+		 * vary across WordPress/editor contexts, so stylesheet delivery must
+		 * not depend on resolving the page-template post meta here.
+		 */
+		if ( '' === $this->plugin_url || ! function_exists( 'wp_enqueue_style' ) ) {
 			return;
 		}
 
