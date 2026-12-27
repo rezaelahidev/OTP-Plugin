@@ -18,7 +18,7 @@ Any missing, unpublished, trashed, password-protected, ambiguous, malformed, res
 
 ## Path validation
 
-The runtime accepts only a full same-origin URL. Slugs and relative paths are rejected rather than interpreted as URLs. For the full URL, the scheme, host, and port must match the site's configured home URL; any WordPress home subdirectory is removed before routing. URLs for another host, scheme, or port are rejected. Both forms reject query strings, fragments, credentials, backslashes, percent-encoded input, control characters, empty path segments, dot/traversal segments, and WordPress-reserved root paths (including `wp-admin`, `wp-json`, `wp-content`, `wp-includes`, `wp-login.php`, `wp-cron.php`, and `xmlrpc.php`). Unicode path segments are supported. Invalid stored values are not repaired or silently normalized into a different destination.
+The runtime accepts only a full same-origin URL. Slugs and relative paths are rejected rather than interpreted as URLs. For the full URL, the scheme, host, and port must match the site's configured home URL; any WordPress home subdirectory is removed before routing. URLs for another host, scheme, or port are rejected. The URL rejects query strings, fragments, credentials, backslashes, percent-encoded input, control characters, empty path segments, dot/traversal segments, and WordPress-reserved root paths (including `wp-admin`, `wp-json`, `wp-content`, `wp-includes`, `wp-login.php`, `wp-cron.php`, and `xmlrpc.php`). Unicode path segments are supported. Invalid stored values are not repaired or silently normalized into a different destination.
 
 The route URL is built with `home_url()` and WordPress's page trailing-slash policy, so a site installed in a subdirectory remains correctly scoped.
 
