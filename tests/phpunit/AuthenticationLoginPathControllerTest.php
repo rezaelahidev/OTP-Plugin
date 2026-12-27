@@ -57,6 +57,7 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'http://example.test/login/' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'https://example.test/login/?next=admin' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'https://example.test/login/#form' ) );
+		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'https://example.test//login/' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( '//example.test/login' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'login?next=admin' ) );
 		$this->assertNull( AuthenticationLoginPathController::normalize_path( 'login#section' ) );
