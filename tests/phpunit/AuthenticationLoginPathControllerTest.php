@@ -43,7 +43,8 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 		$GLOBALS['otp_test_template_assignments'][ $page_id ] = AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE;
 		$GLOBALS['otp_test_permalink_by_id'][ $page_id ] = 'https://example.test/authentication/';
 		$_SERVER['REQUEST_METHOD'] = 'GET';
-		$_SERVER['REQUEST_URI'] = '/' . trim( $path, '/' ) . '/';
+		$request_path = wp_parse_url( $path, PHP_URL_PATH );
+		$_SERVER['REQUEST_URI'] = '/' . trim( is_string( $request_path ) ? $request_path : $path, '/' ) . '/';
 	}
 
 	public function test_normalizes_local_paths_without_repairing_unsafe_input(): void {
