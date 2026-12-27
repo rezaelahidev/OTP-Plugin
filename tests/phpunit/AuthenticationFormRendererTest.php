@@ -471,6 +471,11 @@ final class AuthenticationFormRendererTest extends TestCase {
 			$this->assertStringNotContainsString( 'data-delivery-selector', $html, $template_id );
 			$this->assertStringNotContainsString( 'name="delivery_channel"', $html, $template_id );
 		}
+
+		$settings['delivery']['channels']['sms']['enabled'] = false;
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$single_channel_html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+		$this->assertStringNotContainsString( 'name="delivery_channel"', $single_channel_html );
 	}
 
 	public function test_both_mode_keeps_the_existing_delivery_selector(): void {
