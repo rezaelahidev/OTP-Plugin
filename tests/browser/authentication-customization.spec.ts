@@ -205,7 +205,7 @@ const landingPageStylesheet = path.resolve(
 	'assets/css/authentication-landing-page.css'
 );
 
-test( 'landing shell preserves configured form widths and alignment across viewport sizes', async ( {
+test( 'landing shell centers configured forms horizontally and vertically across viewport sizes', async ( {
 	page,
 } ) => {
 	await page.setContent( `
@@ -258,12 +258,16 @@ test( 'landing shell preserves configured form widths and alignment across viewp
 				contentRight: contentRect.right,
 				unifiedLeft: unifiedRect.left,
 				unifiedRight: unifiedRect.right,
+				unifiedCenterX: unifiedRect.left + unifiedRect.width / 2,
 				unifiedWidth: unifiedRect.width,
 				unifiedDirection: getComputedStyle( unified ).direction,
 				separateDirection: getComputedStyle( separate ).direction,
 				separateLeft: separateRect.left,
 				separateRight: separateRect.right,
+				separateCenterX: separateRect.left + separateRect.width / 2,
 				separateWidth: separateRect.width,
+				contentCenterY: contentRect.top + contentRect.height / 2,
+				mainCenterY: main.getBoundingClientRect().top + main.getBoundingClientRect().height / 2,
 				mainHeight: main.getBoundingClientRect().height,
 				scrollWidth: document.documentElement.scrollWidth,
 			};
@@ -277,8 +281,10 @@ test( 'landing shell preserves configured form widths and alignment across viewp
 			Math.min( 1024, layout.contentRight - layout.contentLeft ),
 			0
 		);
-		expect( layout.unifiedRight ).toBeCloseTo( layout.contentRight, 0 );
-		expect( layout.separateLeft ).toBeCloseTo( layout.contentLeft, 0 );
+		const contentCenterX = ( layout.contentLeft + layout.contentRight ) / 2;
+		expect( layout.unifiedCenterX ).toBeCloseTo( contentCenterX, 0 );
+		expect( layout.separateCenterX ).toBeCloseTo( contentCenterX, 0 );
+		expect( layout.contentCenterY ).toBeCloseTo( layout.mainCenterY, 0 );
 		expect( layout.unifiedDirection ).toBe( 'rtl' );
 		expect( layout.separateDirection ).toBe( 'ltr' );
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
