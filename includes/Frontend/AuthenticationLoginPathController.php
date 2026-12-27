@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Frontend;
 
-use Melipayamak\Otp\Admin\Settings;
 
 /**
  * Connects the configured login path to the unique plugin-template page.
