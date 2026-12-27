@@ -349,10 +349,14 @@ final class AuthenticationLoginPathController {
 			AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
 			$plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
 		);
+		$page_statuses = get_post_stati();
+		if ( ! is_array( $page_statuses ) || empty( $page_statuses ) ) {
+			$page_statuses = array( 'publish', 'draft', 'pending', 'private', 'future', 'auto-draft', 'trash' );
+		}
 		$pages = get_posts(
 			array(
 				'post_type'              => 'page',
-				'post_status'            => array( 'publish', 'draft', 'pending', 'private', 'future', 'trash' ),
+				'post_status'            => $page_statuses,
 				'posts_per_page'         => -1,
 				'fields'                 => 'ids',
 				'orderby'                => 'ID',
