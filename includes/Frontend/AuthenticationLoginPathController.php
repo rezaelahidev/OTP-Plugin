@@ -265,8 +265,7 @@ final class AuthenticationLoginPathController {
 	 * @return array
 	 */
 	public function filter_robots( array $robots ): array {
-		$route = $this->resolve_route();
-		if ( null !== $route && function_exists( 'is_page' ) && is_page( (int) $route['page_id'] ) ) {
+		if ( $this->is_assigned_landing_page() ) {
 			$robots['noindex'] = true;
 			$robots['nofollow'] = true;
 		}
@@ -278,13 +277,18 @@ final class AuthenticationLoginPathController {
 	 * Redirects the assigned page's ordinary permalink to the canonical path.
 	 */
 	public function handle_landing_page_request(): void {
+		if ( ! $this->is_assigned_landing_page() ) {
+			return;
+		}
+
+		// Authentication output is visitor-specific even when custom routing is disabled.
+		nocache_headers();
 		$route = $this->resolve_route();
-		if ( null === $route || ! function_exists( 'is_page' ) || ! is_page( (int) $route['page_id'] ) ) {
+		if ( null === $route || ! is_page( (int) $route['page_id'] ) ) {
 			return;
 		}
 
 		if ( $this->is_canonical_request_path( $route['path'] ) ) {
-			nocache_headers();
 			return;
 		}
 
@@ -321,6 +325,28 @@ final class AuthenticationLoginPathController {
 				esc_html__( 'MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that only one page uses the Authentication Landing Page template and that page is published.', 'melipayamak-otp' )
 			);
 		}
+	}
+
+	/**
+	 * Checks whether the queried page uses either plugin-owned template adapter.
+	 */
+	private function is_assigned_landing_page(): bool {
+		if ( ! function_exists( 'is_page' ) || ! is_page() || ! function_exists( 'get_page_template_slug' ) ) {
+			return false;
+		}
+
+		$template = (string) get_page_template_slug();
+		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
+
+		return in_array(
+			$template,
+			array(
+				AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE,
+				AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+				$plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+			),
+			true
+		);
 	}
 
 	/**
