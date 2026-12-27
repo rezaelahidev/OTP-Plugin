@@ -494,6 +494,38 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'value="voice"', $html );
 	}
 
+	public function test_password_recovery_is_available_in_every_mode_and_template_without_channel_inputs(): void {
+		foreach ( array( 'otp', 'password', 'both' ) as $mode ) {
+			foreach ( array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ) as $template_id ) {
+				$settings = Settings::defaults();
+				$settings['login_register']['verification_mode'] = $mode;
+				$settings['login_register']['registration_enabled'] = true;
+				$settings['login_register']['template_id'] = $template_id;
+				$settings['advanced']['custom_fields'] = array(
+					array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
+				);
+				$settings['delivery']['channels']['sms']['enabled'] = true;
+				$settings['delivery']['channels']['voice']['enabled'] = true;
+				$settings['delivery']['default_channel'] = 'voice';
+				$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+				$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
+
+				$this->assertSame( 1, substr_count( $html, 'data-password-recovery' ), $mode . '/' . $template_id );
+				$this->assertSame( 1, substr_count( $html, 'data-password-recovery-form' ), $mode . '/' . $template_id );
+				$this->assertSame( 1, substr_count( $html, 'data-auth-forgot-trigger' ), $mode . '/' . $template_id );
+				$this->assertStringContainsString( 'data-auth-main', $html, $mode . '/' . $template_id );
+				$this->assertStringContainsString( 'name="password_confirmation"', $html, $mode . '/' . $template_id );
+
+				preg_match( '/<section class="mp-otp-auth__recovery".*?<\\/section>/s', $html, $matches );
+				$this->assertNotEmpty( $matches, $mode . '/' . $template_id );
+				$this->assertStringNotContainsString( 'delivery_channel', $matches[0], $mode . '/' . $template_id );
+				$this->assertStringContainsString( 'name="phone"', $matches[0], $mode . '/' . $template_id );
+				$this->assertStringContainsString( 'name="code"', $matches[0], $mode . '/' . $template_id );
+			}
+		}
+	}
+
 	public function test_both_verification_mode_has_no_method_selector_and_uses_progressive_password_input(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['verification_mode'] = 'both';
