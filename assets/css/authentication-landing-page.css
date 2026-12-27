@@ -3,7 +3,7 @@
  * All selectors are scoped to this page; ordinary theme pages are untouched.
  */
 body.mp-otp-authentication-page {
-	min-height: 100%;
+	min-height: 100% !important;
 	margin: 0 !important;
 	padding: 0 !important;
 	background: #f5f7fa !important;
@@ -14,36 +14,36 @@ body.mp-otp-authentication-page * {
 	box-sizing: border-box;
 }
 
-.mp-otp-authentication-page__main {
-	min-height: 100vh;
-	min-height: 100svh;
-	width: 100%;
-	display: grid;
-	place-items: center;
-	padding: clamp(24px, 5vw, 64px) 20px;
-	margin: 0;
-	background: #f5f7fa;
+body.mp-otp-authentication-page .mp-otp-authentication-page__main {
+	min-height: 100vh !important;
+	min-height: 100svh !important;
+	width: 100% !important;
+	display: grid !important;
+	place-items: center !important;
+	padding: clamp(24px, 5vw, 64px) 20px !important;
+	margin: 0 !important;
+	background: #f5f7fa !important;
 }
 
-.mp-otp-authentication-page__content {
-	width: min(100%, 1120px);
-	max-width: 1120px;
-	margin-inline: auto;
+body.mp-otp-authentication-page .mp-otp-authentication-page__content {
+	width: min(100%, 1120px) !important;
+	max-width: 1120px !important;
+	margin-inline: auto !important;
 }
 
-.mp-otp-authentication-page__content > * {
+body.mp-otp-authentication-page .mp-otp-authentication-page__content > * {
 	max-width: 100%;
 }
 
-.mp-otp-authentication-page__content .mp-otp-auth {
-	width: 100%;
-	margin-inline: auto;
+body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {
+	width: 100% !important;
+	margin-inline: auto !important;
 }
 
 @media (max-width: 600px) {
-	.mp-otp-authentication-page__main {
-		min-height: 100vh;
-		min-height: 100svh;
-		padding: 20px 12px;
+	body.mp-otp-authentication-page .mp-otp-authentication-page__main {
+		min-height: 100vh !important;
+		min-height: 100svh !important;
+		padding: 20px 12px !important;
 	}
 }
