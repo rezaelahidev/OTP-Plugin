@@ -302,6 +302,12 @@ if ( ! function_exists( 'wp_doing_ajax' ) ) {
 	}
 }
 
+if ( ! function_exists( 'nocache_headers' ) ) {
+	function nocache_headers(): void {
+		$GLOBALS['otp_test_nocache_headers'] = true;
+	}
+}
+
 if ( ! function_exists( 'home_url' ) ) {
 	function home_url( string $path = '/' ): string {
 		return 'https://example.test/' . ltrim( $path, '/' );
@@ -794,6 +800,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_url_to_post_id'] = array();
 	$GLOBALS['otp_test_is_admin'] = false;
 	$GLOBALS['otp_test_is_ajax'] = false;
+	$GLOBALS['otp_test_nocache_headers'] = false;
 	$GLOBALS['otp_test_image_attachments'] = array();
 	$GLOBALS['otp_test_media_enqueued'] = false;
 	$GLOBALS['otp_test_unique_id'] = 0;
