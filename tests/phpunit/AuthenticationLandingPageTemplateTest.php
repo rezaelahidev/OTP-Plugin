@@ -210,32 +210,33 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertStringContainsString( 'body.mp-otp-authentication-page', $style );
 	}
 
-	public function test_landing_shell_preserves_form_width_and_anchors_form_to_main_wrapper_bottom(): void {
+	public function test_landing_shell_centers_template_content_without_targeting_embed_implementations(): void {
 		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
 
 		$this->assertIsString( $style );
-		$this->assertStringContainsString( '.mp-otp-auth:not(.mp-otp-auth--separate)', $style );
-		$this->assertStringContainsString(
-			'width: min(var(--mp-otp-width, 34rem), 100%) !important;',
-			$style
-		);
-		$this->assertStringContainsString( '.mp-otp-auth.mp-otp-auth--separate', $style );
-		$this->assertStringContainsString(
-			'width: min(var(--mp-otp-width, 64rem), 100%) !important;',
-			$style
-		);
-		$this->assertStringNotContainsString(
-			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {',
-			$style
-		);
-		$this->assertStringContainsString( 'position: relative !important;', $style );
-		$this->assertStringContainsString( 'position: absolute !important;', $style );
-		$this->assertStringContainsString( 'top: 100% !important;', $style );
-		$this->assertStringContainsString( 'transform: translateY(-100%) !important;', $style );
-		$this->assertStringContainsString( 'margin-inline: auto !important;', $style );
+		$this->assertStringContainsString( '.mp-otp-authentication-page__main {', $style );
+		$this->assertStringContainsString( 'display: flex !important;', $style );
+		$this->assertStringContainsString( 'align-items: center !important;', $style );
+		$this->assertStringContainsString( 'justify-content: center !important;', $style );
+		$this->assertStringContainsString( 'min-height: 100svh !important;', $style );
 		$this->assertStringContainsString( 'padding: clamp(40px, 6vh, 64px) 20px !important;', $style );
+		$this->assertStringContainsString( '.mp-otp-authentication-page__content {', $style );
+		$this->assertStringContainsString( 'width: min(100%, 1120px) !important;', $style );
+		$this->assertStringContainsString( 'margin-inline: auto !important;', $style );
+		$this->assertStringContainsString( '.mp-otp-authentication-page__content > *', $style );
 		$this->assertStringContainsString( 'padding: 32px 12px !important;', $style );
-		$this->assertStringContainsString( '@media (max-width: 600px)', $style );
+		$this->assertStringNotContainsString( '.mp-otp-auth', $style );
+		$this->assertStringNotContainsString( 'position: absolute', $style );
+		$this->assertStringNotContainsString( 'transform: translateY', $style );
+		$this->assertStringNotContainsString( 'height: 100vh', $style );
+	}
+
+	public function test_landing_shell_stylesheet_does_not_depend_on_body_class_selectors(): void {
+		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
+
+		$this->assertIsString( $style );
+		$this->assertStringNotContainsString( 'body.mp-otp-authentication-page', $style );
+		$this->assertStringContainsString( '.mp-otp-authentication-page__main', $style );
 	}
 
 	public function test_missing_plugin_template_fails_back_to_the_theme_template(): void {
