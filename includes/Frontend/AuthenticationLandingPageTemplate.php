@@ -13,9 +13,9 @@ namespace Melipayamak\Otp\Frontend;
  * Exposes a selectable page template without changing active-theme files.
  *
  * Classic themes use the theme page-template filter and a plugin-owned PHP
- * file. Block themes use WordPress's plugin block-template registration API.
- * The two adapters share the same public template purpose but remain native
- * to their respective WordPress template systems.
+ * document. Block themes use WordPress's plugin block-template registration
+ * API. Both adapters render the assigned page content inside the same
+ * theme-independent, plugin-owned layout.
  */
 final class AuthenticationLandingPageTemplate {
 
@@ -23,12 +23,21 @@ final class AuthenticationLandingPageTemplate {
 
 	public const BLOCK_TEMPLATE_SLUG = 'authentication-landing-page';
 
+	private const STYLE_HANDLE = 'melipayamak-otp-authentication-landing-page';
+
 	/**
 	 * Absolute plugin directory.
 	 *
 	 * @var string
 	 */
 	private $plugin_directory;
+
+	/**
+	 * Plugin base URL.
+	 *
+	 * @var string
+	 */
+	private $plugin_url;
 
 	/**
 	 * Optional environment callbacks, primarily for deterministic integration tests.
@@ -43,19 +52,22 @@ final class AuthenticationLandingPageTemplate {
 	 * @param callable|null $is_page Optional queried-page detector.
 	 * @param callable|null $get_page_template_slug Optional page-template resolver.
 	 * @param callable|null $register_block_template Optional block-template registrar.
+	 * @param string        $plugin_url Plugin base URL.
 	 */
 	public function __construct(
 		string $plugin_directory,
 		?callable $is_block_theme = null,
 		?callable $is_page = null,
 		?callable $get_page_template_slug = null,
-		?callable $register_block_template = null
+		?callable $register_block_template = null,
+		string $plugin_url = ''
 	) {
 		$this->plugin_directory = trailingslashit( $plugin_directory );
+		$this->plugin_url       = trailingslashit( $plugin_url );
 		$this->environment      = array(
-			'is_block_theme'         => $is_block_theme,
-			'is_page'                => $is_page,
-			'get_page_template_slug' => $get_page_template_slug,
+			'is_block_theme'          => $is_block_theme,
+			'is_page'                 => $is_page,
+			'get_page_template_slug'  => $get_page_template_slug,
 			'register_block_template' => $register_block_template,
 		);
 	}
@@ -66,6 +78,8 @@ final class AuthenticationLandingPageTemplate {
 	public function register(): void {
 		add_filter( 'theme_page_templates', array( $this, 'register_classic_template' ), 10, 4 );
 		add_filter( 'template_include', array( $this, 'load_classic_template' ), 99 );
+		add_filter( 'body_class', array( $this, 'add_landing_page_body_class' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_landing_page_styles' ), 20 );
 		add_action( 'init', array( $this, 'register_block_template' ), 20 );
 	}
 
@@ -107,11 +121,11 @@ final class AuthenticationLandingPageTemplate {
 			return;
 		}
 
-		$plugin_slug    = sanitize_key( basename( rtrim( $this->plugin_directory, '/\\' ) ) );
+		$plugin_slug    = $this->plugin_slug();
 		$template_name = $plugin_slug . '//' . self::BLOCK_TEMPLATE_SLUG;
 		$args           = array(
 			'title'      => __( 'Login/Register', 'melipayamak-otp' ),
-			'content'    => '<!-- wp:post-content /-->',
+			'content'    => '<!-- wp:group {"tagName":"main","className":"mp-otp-authentication-page__main"} --><!-- wp:group {"className":"mp-otp-authentication-page__content"} --><!-- wp:post-content /--><!-- /wp:group --><!-- /wp:group -->',
 			'post_types' => array( 'page' ),
 			'plugin'     => $plugin_slug,
 		);
@@ -134,17 +148,51 @@ final class AuthenticationLandingPageTemplate {
 	 * @return string
 	 */
 	public function load_classic_template( string $template ): string {
-		if ( $this->is_block_theme() || ! $this->is_page() ) {
-			return $template;
-		}
-
-		if ( self::CLASSIC_TEMPLATE !== $this->get_page_template_slug() ) {
+		if ( $this->is_block_theme() || ! $this->is_landing_page() ) {
 			return $template;
 		}
 
 		$plugin_template = $this->plugin_directory . 'templates/authentication-landing-page.php';
 
 		return is_readable( $plugin_template ) ? $plugin_template : $template;
+	}
+
+	/**
+	 * Adds a stable body class only to the assigned landing page.
+	 *
+	 * @param array $classes Existing body classes.
+	 * @return array
+	 */
+	public function add_landing_page_body_class( array $classes ): array {
+		if ( ! $this->is_landing_page() ) {
+			return $classes;
+		}
+
+		$classes[] = 'mp-otp-authentication-page';
+
+		return array_values( array_unique( $classes ) );
+	}
+
+	/**
+	 * Loads the isolated shell stylesheet only on the assigned landing page.
+	 */
+	public function enqueue_landing_page_styles(): void {
+		if ( ! $this->is_landing_page() || '' === $this->plugin_url || ! function_exists( 'wp_enqueue_style' ) ) {
+			return;
+		}
+
+		$style_path = $this->plugin_directory . 'assets/css/authentication-landing-page.css';
+		if ( ! is_readable( $style_path ) ) {
+			return;
+		}
+
+		$version = (string) filemtime( $style_path );
+		wp_enqueue_style(
+			self::STYLE_HANDLE,
+			$this->plugin_url . 'assets/css/authentication-landing-page.css',
+			array(),
+			$version
+		);
 	}
 
 	/**
@@ -158,6 +206,21 @@ final class AuthenticationLandingPageTemplate {
 		}
 
 		return function_exists( 'wp_is_block_theme' ) && wp_is_block_theme();
+	}
+
+	/**
+	 * Checks whether the current request is the page assigned the plugin template.
+	 */
+	private function is_landing_page(): bool {
+		if ( ! $this->is_page() ) {
+			return false;
+		}
+
+		$template_slug = $this->get_page_template_slug();
+
+		return self::CLASSIC_TEMPLATE === $template_slug
+			|| self::BLOCK_TEMPLATE_SLUG === $template_slug
+			|| $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG === $template_slug;
 	}
 
 	/**
@@ -186,5 +249,12 @@ final class AuthenticationLandingPageTemplate {
 		}
 
 		return function_exists( 'get_page_template_slug' ) ? (string) get_page_template_slug() : '';
+	}
+
+	/**
+	 * Gets the normalized plugin directory slug used by WordPress block templates.
+	 */
+	private function plugin_slug(): string {
+		return sanitize_key( basename( rtrim( $this->plugin_directory, '/\\' ) ) );
 	}
 }

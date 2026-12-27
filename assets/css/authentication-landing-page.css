@@ -1,0 +1,49 @@
+/**
+ * Theme-independent shell for the plugin-owned authentication landing page.
+ * All selectors are scoped to this page; ordinary theme pages are untouched.
+ */
+body.mp-otp-authentication-page {
+	min-height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: #f5f7fa !important;
+}
+
+body.mp-otp-authentication-page,
+body.mp-otp-authentication-page * {
+	box-sizing: border-box;
+}
+
+body.mp-otp-authentication-page .mp-otp-authentication-page__main {
+	min-height: 100vh !important;
+	min-height: 100svh !important;
+	width: 100% !important;
+	display: grid !important;
+	place-items: center !important;
+	padding: clamp(24px, 5vw, 64px) 20px !important;
+	margin: 0 !important;
+	background: #f5f7fa !important;
+}
+
+body.mp-otp-authentication-page .mp-otp-authentication-page__content {
+	width: min(100%, 1120px) !important;
+	max-width: 1120px !important;
+	margin-inline: auto !important;
+}
+
+body.mp-otp-authentication-page .mp-otp-authentication-page__content > * {
+	max-width: 100%;
+}
+
+body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {
+	width: 100% !important;
+	margin-inline: auto !important;
+}
+
+@media (max-width: 600px) {
+	body.mp-otp-authentication-page .mp-otp-authentication-page__main {
+		min-height: 100vh !important;
+		min-height: 100svh !important;
+		padding: 20px 12px !important;
+	}
+}
