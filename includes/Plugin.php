@@ -37,6 +37,7 @@ use Melipayamak\Otp\Logging\LoggingRepository;
 use Melipayamak\Otp\Logging\LogsController;
 use Melipayamak\Otp\Frontend\AuthenticationEmbedController;
 use Melipayamak\Otp\Frontend\AuthenticationLandingPageTemplate;
+use Melipayamak\Otp\Frontend\AuthenticationLoginPathController;
 use Melipayamak\Otp\Frontend\ElementorIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceIntegration;
 use Melipayamak\Otp\WooCommerce\WooCommerceClassicCheckout;
