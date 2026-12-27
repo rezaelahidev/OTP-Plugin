@@ -19,7 +19,7 @@ The server checks the selected mode on every authentication action. A browser-si
 All routes use POST and return WordPress REST responses:
 
 - `/wp-json/melipayamak-otp/v1/auth/otp/request`
-  - JSON: `{ "phone": "...", "purpose": "login" | "registration", "channel": "sms" | "voice" }`; `channel` is optional for older clients and resolves to the configured default.
+  - JSON: `{ "phone": "...", "purpose": "login" | "registration" | "password_reset", "channel": "sms" | "voice" }`; `channel` is optional for login/registration clients and resolves to the configured default. Password recovery must omit `channel`.
   - Resend requests may include `resend_challenge_id`; the server reads the original channel from that active challenge. A supplied channel must match it and cannot override it.
   - `password_reset` is independent of `verification_mode`; it must omit `channel`, and the service rejects visitor channel overrides. Recovery uses only `delivery.default_channel`.
   - Returns an accepted response with an opaque challenge identifier, expiry duration, resend delay, and resolved visitor channel.
