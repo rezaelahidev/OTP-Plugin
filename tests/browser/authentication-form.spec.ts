@@ -856,9 +856,9 @@ test( 'password-only mode hides delivery controls and registration uses the serv
 	await page.route( '**/auth/password/login', async ( route ) => {
 		passwordPayload = route.request().postDataJSON();
 		await route.fulfill( {
-			status: 200,
+			status: 401,
 			contentType: 'application/json',
-			body: JSON.stringify( { authenticated: true } ),
+			body: JSON.stringify( { code: 'authentication_failed', message: 'Authentication failed.' } ),
 		} );
 	} );
 	await page.route( '**/auth/otp/request', async ( route ) => {
