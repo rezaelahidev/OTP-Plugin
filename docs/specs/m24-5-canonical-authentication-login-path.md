@@ -52,10 +52,11 @@ The obsolete description that claimed the option was stored without changing log
 
 ## Regression coverage
 
-The focused test covers:
+The focused tests cover:
 
 - Valid slash-normalization and Unicode paths.
 - Rejection of absolute URLs, hosts, query/fragment values, backslashes, traversal, encoded separators, and reserved WordPress routes.
+- Canonical page mapping, generated login URL replacement, and fail-closed behavior for missing, draft, or ambiguous template assignments and permalink collisions.
 - Ordinary login GET classification and exclusions for POST, logout, lost-password, registration, interim login, logged-out, confirmation, and malformed actions.
 - Hook registration and the plugin composition-root connection.
 
