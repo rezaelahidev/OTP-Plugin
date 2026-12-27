@@ -232,10 +232,18 @@ final class AuthenticationFormRenderer {
 			return '';
 		}
 
-		$home_host     = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
-		if ( $redirect_host ) {
-			return is_string( $home_host ) && strtolower( $home_host ) === strtolower( (string) $redirect_host ) ? $validated : '';
+		$home = wp_parse_url( home_url( '/' ) );
+		$target = wp_parse_url( $validated );
+		if ( ! is_array( $home ) || ! is_array( $target ) ) {
+			return '';
+		}
+		if ( isset( $target['host'] ) ) {
+			return isset( $home['host'] )
+				&& strtolower( $home['host'] ) === strtolower( $target['host'] )
+				&& ( $target['scheme'] ?? null ) === ( $home['scheme'] ?? null )
+				&& ( $target['port'] ?? null ) === ( $home['port'] ?? null )
+				? $validated
+				: '';
 		}
 
 		return 0 === strpos( $validated, '/' ) && 0 !== strpos( $validated, '//' ) ? $validated : '';
