@@ -155,6 +155,31 @@ final class AuthenticationLoginPathController {
 	}
 
 	/**
+	 * Determines whether a wp-login.php request is the ordinary login-page GET.
+	 *
+	 * @param string $method HTTP request method.
+	 * @param mixed  $action Requested core action.
+	 * @param array  $query Request query parameters.
+	 * @return bool
+	 */
+	public static function is_ordinary_login_get( string $method, $action, array $query ): bool {
+		if ( 'GET' !== strtoupper( $method ) ) {
+			return false;
+		}
+		if ( null !== $action && '' !== $action && 'login' !== $action ) {
+			return false;
+		}
+
+		foreach ( array( 'interim-login', 'loggedout', 'checkemail' ) as $protected_parameter ) {
+			if ( array_key_exists( $protected_parameter, $query ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Redirects only ordinary GET requests to wp-login.php.
 	 *
 	 * Password reset, logout, registration, confirmation, interim, and POST
@@ -167,10 +192,7 @@ final class AuthenticationLoginPathController {
 		}
 
 		$action = isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
-		if ( '' !== $action && 'login' !== $action ) {
-			return;
-		}
-		if ( isset( $_REQUEST['interim-login'] ) || isset( $_REQUEST['loggedout'] ) || isset( $_REQUEST['checkemail'] ) ) {
+		if ( ! self::is_ordinary_login_get( (string) $_SERVER['REQUEST_METHOD'], $action, $_REQUEST ) ) {
 			return;
 		}
 
