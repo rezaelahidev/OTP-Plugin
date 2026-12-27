@@ -74,6 +74,10 @@ final class AuthenticationLoginPathController {
 		}
 
 		$path = isset( $parsed['path'] ) ? $parsed['path'] : '';
+		if ( false !== strpos( $path, '//' ) ) {
+			return null;
+		}
+
 		if ( isset( $parsed['scheme'] ) || isset( $parsed['host'] ) || isset( $parsed['port'] ) ) {
 			// Full URLs are accepted only when they point to this site's exact origin.
 			$home = wp_parse_url( home_url( '/' ) );
