@@ -252,6 +252,12 @@ if ( ! function_exists( 'get_posts' ) ) {
 	}
 }
 
+if ( ! function_exists( 'get_post_stati' ) ) {
+	function get_post_stati(): array {
+		return array( 'publish', 'draft', 'pending', 'private', 'future', 'auto-draft', 'trash' );
+	}
+}
+
 if ( ! function_exists( 'get_post_types' ) ) {
 	function get_post_types( array $arguments = array() ): array {
 		return array( 'page' => 'page', 'post' => 'post', 'attachment' => 'attachment' );
