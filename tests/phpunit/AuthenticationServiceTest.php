@@ -378,6 +378,51 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertNotSame( '', $this->delivery->code );
 	}
 
+	public function test_password_recovery_resend_keeps_the_original_default_channel(): void {
+		$this->add_verified_user( 28, '+989123456782', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'voice';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$first = $this->service->request_otp( '09123456782', '192.0.2.30', 'password_reset' );
+		$this->assertIsArray( $first );
+		$this->database->challenges[ $first['challenge_id'] ]->resend_after = gmdate( 'Y-m-d H:i:s', time() - 1 );
+
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$resend = $this->service->request_otp( '09123456782', '192.0.2.30', 'password_reset', null, $first['challenge_id'] );
+
+		$this->assertIsArray( $resend );
+		$this->assertSame( 'voice', $resend['channel'] );
+		$this->assertSame( 'voice', $this->database->challenges[ $resend['challenge_id'] ]->delivery_channel );
+		$this->assertNotNull( $this->database->challenges[ $first['challenge_id'] ]->consumed_at );
+	}
+
+	public function test_invalid_recovery_code_does_not_change_password(): void {
+		$this->add_verified_user( 29, '+989123456781', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$challenge = $this->service->request_otp( '09123456781', '192.0.2.31', 'password_reset' );
+
+		$result = $this->service->reset_password(
+			'09123456781',
+			$challenge['challenge_id'],
+			'000000',
+			'new-secure-password-456'
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'authentication_failed', $result->get_error_code() );
+		$user = get_user_by( 'id', 29 );
+		$this->assertTrue( wp_check_password( 'old-password-123', $user->user_pass, 29 ) );
+		$this->assertSame( 1, $this->database->challenges[ $challenge['challenge_id'] ]->attempts );
+	}
+
 	public function test_password_recovery_rejects_a_visitor_selected_channel(): void {
 		$settings = Settings::defaults();
 		$settings['login_register']['verification_mode'] = 'password';
