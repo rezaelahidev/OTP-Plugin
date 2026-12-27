@@ -1,8 +1,9 @@
 /**
  * Theme-independent layout for the plugin-owned authentication landing page.
  *
- * The stylesheet is intentionally scoped to the template-owned main wrapper,
- * not to any authentication renderer, block, widget, or shortcode markup.
+ * The layout is applied to the page template's content wrappers. It does not
+ * depend on the authentication renderer, Gutenberg block, Elementor widget,
+ * or shortcode implementation.
  */
 body:has(.mp-otp-authentication-page__main) {
 	margin: 0 !important;
@@ -15,14 +16,13 @@ body:has(.mp-otp-authentication-page__main) {
 }
 
 .mp-otp-authentication-page__main {
-	display: flex !important;
-	align-items: center !important;
-	justify-content: center !important;
+	display: grid !important;
+	place-items: center !important;
 	width: 100vw !important;
 	max-width: none !important;
 	min-height: 100vh !important;
 	min-height: 100svh !important;
-	margin: 0 calc(50% - 50vw) !important;
+	margin-inline: calc(50% - 50vw) !important;
 	padding: clamp(40px, 6vh, 64px) 20px !important;
 	background: #f5f7fa !important;
 }
@@ -38,10 +38,46 @@ body:has(.mp-otp-authentication-page__main) {
 	margin-inline: auto !important;
 }
 
-.mp-otp-authentication-page__content > * {
-	width: 100%;
-	max-width: 100%;
-	min-width: 0;
+/*
+ * Classic template content is wrapped in the article element. Block themes
+ * render the same page content through core/post-content. Both are layout
+ * boundaries owned by this plugin template.
+ */
+.mp-otp-authentication-page__content > .mp-otp-authentication-page__article,
+.mp-otp-authentication-page__content > .wp-block-post-content {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+}
+
+/*
+ * WordPress block themes constrain children of is-layout-constrained
+ * containers to the theme's contentSize. Authentication landing content is
+ * intentionally centered inside this template's own wider content region.
+ */
+.mp-otp-authentication-page__content > .wp-block-post-content.is-layout-constrained {
+	width: 100% !important;
+	max-width: 100% !important;
+	margin-inline: 0 !important;
+}
+
+.mp-otp-authentication-page__content > .mp-otp-authentication-page__article > *,
+.mp-otp-authentication-page__content > .wp-block-post-content > * {
+	width: fit-content !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin-inline: auto !important;
+}
+
+.mp-otp-authentication-page__content > .wp-block-post-content.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+	width: fit-content !important;
+	max-width: 100% !important;
+	margin-inline: auto !important;
 }
 
 @media (max-width: 600px) {
