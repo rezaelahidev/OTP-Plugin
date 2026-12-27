@@ -198,3 +198,115 @@ test( 'keeps per-instance styles isolated and responsive on narrow viewports', a
 	expect( forms[ 0 ].width ).toBeLessThanOrEqual( 359 );
 	expect( forms[ 1 ].width ).toBeLessThanOrEqual( 359 );
 } );
+
+
+const landingPageStylesheet = path.resolve(
+	process.cwd(),
+	'assets/css/authentication-landing-page.css'
+);
+
+test( 'landing shell preserves configured form widths and alignment across viewport sizes', async ( {
+	page,
+} ) => {
+	await page.setContent( `
+		<!doctype html>
+		<html>
+		<head>
+			<style>
+				/* Simulate common theme rules that the plugin-owned shell must contain. */
+				body .mp-otp-auth { width: 100% !important; }
+				main { display: block !important; min-height: 0 !important; padding: 0 !important; }
+			</style>
+		</head>
+		<body class="mp-otp-authentication-page">
+			<main class="mp-otp-authentication-page__main">
+				<div class="mp-otp-authentication-page__content">
+					<div id="unified-form" class="mp-otp-auth mp-otp-auth--unified mp-otp-auth--align-right" dir="rtl" style="--mp-otp-width: 620px">
+						<form class="mp-otp-auth__form"><button class="mp-otp-auth__submit" type="button">Continue</button></form>
+					</div>
+					<div id="separate-form" class="mp-otp-auth mp-otp-auth--separate mp-otp-auth--align-left" dir="ltr">
+						<form class="mp-otp-auth__form"><button class="mp-otp-auth__submit" type="button">Register</button></form>
+					</div>
+				</div>
+			</main>
+		</body>
+		</html>
+	` );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+	await page.addStyleTag( { path: landingPageStylesheet } );
+
+	for ( const viewport of [
+		{ width: 1440, height: 900 },
+		{ width: 768, height: 1024 },
+		{ width: 375, height: 812 },
+		{ width: 320, height: 640 },
+	] ) {
+		await page.setViewportSize( viewport );
+		const layout = await page.evaluate( () => {
+			const content = document.querySelector( '.mp-otp-authentication-page__content' );
+			const main = document.querySelector( '.mp-otp-authentication-page__main' );
+			const unified = document.querySelector( '#unified-form' );
+			const separate = document.querySelector( '#separate-form' );
+			if ( ! content || ! main || ! unified || ! separate ) {
+				throw new Error( 'Landing-page layout fixture is incomplete.' );
+			}
+			const contentRect = content.getBoundingClientRect();
+			const unifiedRect = unified.getBoundingClientRect();
+			const separateRect = separate.getBoundingClientRect();
+			return {
+				contentLeft: contentRect.left,
+				contentRight: contentRect.right,
+				unifiedLeft: unifiedRect.left,
+				unifiedRight: unifiedRect.right,
+				unifiedWidth: unifiedRect.width,
+				separateLeft: separateRect.left,
+				separateRight: separateRect.right,
+				separateWidth: separateRect.width,
+				mainHeight: main.getBoundingClientRect().height,
+				scrollWidth: document.documentElement.scrollWidth,
+			};
+		} );
+
+		expect( layout.unifiedWidth ).toBeCloseTo(
+			Math.min( 620, layout.contentRight - layout.contentLeft ),
+			0
+		);
+		expect( layout.separateWidth ).toBeCloseTo(
+			Math.min( 1024, layout.contentRight - layout.contentLeft ),
+			0
+		);
+		expect( layout.unifiedRight ).toBeCloseTo( layout.contentRight, 0 );
+		expect( layout.separateLeft ).toBeCloseTo( layout.contentLeft, 0 );
+		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
+		expect( layout.scrollWidth ).toBeLessThanOrEqual( viewport.width );
+	}
+} );
+
+test( 'landing shell keeps keyboard focus visible with reduced motion enabled', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 320, height: 480 } );
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.setContent( `
+		<body class="mp-otp-authentication-page">
+			<main class="mp-otp-authentication-page__main">
+				<div class="mp-otp-authentication-page__content">
+					<div class="mp-otp-auth mp-otp-auth--unified">
+						<form class="mp-otp-auth__form"><button class="mp-otp-auth__submit" type="button">Continue</button></form>
+					</div>
+				</div>
+			</main>
+		</body>
+	` );
+	await page.addStyleTag( { path: authenticationStylesheet } );
+	await page.addStyleTag( { path: landingPageStylesheet } );
+	const button = page.getByRole( 'button', { name: 'Continue' } );
+	await button.focus();
+	await expect( button ).toBeFocused();
+	const focusStyle = await button.evaluate( ( element ) => ( {
+		outlineStyle: getComputedStyle( element ).outlineStyle,
+		outlineWidth: getComputedStyle( element ).outlineWidth,
+	} ) );
+	expect( focusStyle.outlineStyle ).not.toBe( 'none' );
+	expect( Number.parseFloat( focusStyle.outlineWidth ) ).toBeGreaterThan( 0 );
+} );
