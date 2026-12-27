@@ -517,7 +517,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 				$this->assertStringContainsString( 'data-auth-main', $html, $mode . '/' . $template_id );
 				$this->assertStringContainsString( 'name="password_confirmation"', $html, $mode . '/' . $template_id );
 
-				preg_match( '/<section class="mp-otp-auth__recovery".*?<\\/section>/s', $html, $matches );
+				preg_match( '/<section class="mp-otp-auth__panel mp-otp-auth__recovery".*?<\\/section>/s', $html, $matches );
 				$this->assertNotEmpty( $matches, $mode . '/' . $template_id );
 				$this->assertStringNotContainsString( 'delivery_channel', $matches[0], $mode . '/' . $template_id );
 				$this->assertStringContainsString( 'name="phone"', $matches[0], $mode . '/' . $template_id );
