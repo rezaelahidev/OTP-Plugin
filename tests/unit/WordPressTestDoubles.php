@@ -9,6 +9,10 @@ declare( strict_types=1 );
 
 require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 
+if ( ! defined( 'OBJECT' ) ) {
+	define( 'OBJECT', 'OBJECT' );
+}
+
 // Plugin constants normally provided by the entry file in a WordPress request.
 define( 'MELI_OTP_VERSION', '0.1.0' );
 define( 'MELI_OTP_FILE', dirname( __DIR__, 2 ) . '/otp-plugin.php' );
@@ -196,19 +200,154 @@ if ( ! function_exists( 'get_bloginfo' ) ) {
 
 if ( ! function_exists( 'get_permalink' ) ) {
 	function get_permalink( int $post_id ): string {
-		return 'https://example.test/terms/?page_id=' . $post_id;
+		return isset( $GLOBALS['otp_test_permalink_by_id'][ $post_id ] )
+			? $GLOBALS['otp_test_permalink_by_id'][ $post_id ]
+			: 'https://example.test/terms/?page_id=' . $post_id;
 	}
 }
 
 if ( ! function_exists( 'get_post_type' ) ) {
 	function get_post_type( int $post_id ): string {
-		return 'page';
+		return isset( $GLOBALS['otp_test_posts'][ $post_id ]->post_type )
+			? $GLOBALS['otp_test_posts'][ $post_id ]->post_type
+			: 'page';
 	}
 }
 
 if ( ! function_exists( 'get_post_status' ) ) {
 	function get_post_status( int $post_id ): string {
-		return 'publish';
+		return isset( $GLOBALS['otp_test_posts'][ $post_id ]->post_status )
+			? $GLOBALS['otp_test_posts'][ $post_id ]->post_status
+			: 'publish';
+	}
+}
+
+if ( ! function_exists( 'get_post' ) ) {
+	function get_post( int $post_id ) {
+		return isset( $GLOBALS['otp_test_posts'][ $post_id ] ) ? $GLOBALS['otp_test_posts'][ $post_id ] : null;
+	}
+}
+
+if ( ! function_exists( 'get_posts' ) ) {
+	function get_posts( array $arguments = array() ): array {
+		$results = array();
+		foreach ( $GLOBALS['otp_test_posts'] as $post_id => $post ) {
+			$post_types = isset( $arguments['post_type'] ) ? (array) $arguments['post_type'] : array( 'post' );
+			$post_statuses = isset( $arguments['post_status'] ) ? (array) $arguments['post_status'] : array( 'publish' );
+			if ( ! in_array( $post->post_type, $post_types, true ) || ! in_array( $post->post_status, $post_statuses, true ) ) {
+				continue;
+			}
+			if ( isset( $arguments['meta_query'][0]['value'] ) ) {
+				$template = $GLOBALS['otp_test_template_assignments'][ $post_id ] ?? '';
+				if ( ! in_array( $template, (array) $arguments['meta_query'][0]['value'], true ) ) {
+					continue;
+				}
+			}
+			if ( isset( $arguments['name'] ) && $arguments['name'] !== ( $post->post_name ?? '' ) ) {
+				continue;
+			}
+			$results[] = 'ids' === ( $arguments['fields'] ?? '' ) ? (int) $post_id : $post;
+		}
+		return $results;
+	}
+}
+
+if ( ! function_exists( 'get_post_stati' ) ) {
+	function get_post_stati(): array {
+		return array( 'publish', 'draft', 'pending', 'private', 'future', 'auto-draft', 'trash' );
+	}
+}
+
+if ( ! function_exists( 'get_post_types' ) ) {
+	function get_post_types( array $arguments = array() ): array {
+		return array( 'page' => 'page', 'post' => 'post', 'attachment' => 'attachment' );
+	}
+}
+
+if ( ! function_exists( 'get_page_by_path' ) ) {
+	function get_page_by_path( string $page_path, $output = 'OBJECT', $post_type = 'page' ) {
+		return isset( $GLOBALS['otp_test_path_collisions'][ trim( $page_path, '/' ) ] )
+			? $GLOBALS['otp_test_path_collisions'][ trim( $page_path, '/' ) ]
+			: false;
+	}
+}
+
+if ( ! function_exists( 'url_to_postid' ) ) {
+	function url_to_postid( string $url ): int {
+		return (int) ( $GLOBALS['otp_test_url_to_post_id'][ $url ] ?? 0 );
+	}
+}
+
+if ( ! function_exists( 'user_trailingslashit' ) ) {
+	function user_trailingslashit( string $string, string $type_of_url = '' ): string {
+		return trailingslashit( $string );
+	}
+}
+
+if ( ! function_exists( 'untrailingslashit' ) ) {
+	function untrailingslashit( string $string ): string {
+		return rtrim( $string, '/\\\\' );
+	}
+}
+
+if ( ! function_exists( 'is_admin' ) ) {
+	function is_admin(): bool {
+		return ! empty( $GLOBALS['otp_test_is_admin'] );
+	}
+}
+
+if ( ! function_exists( 'wp_doing_ajax' ) ) {
+	function wp_doing_ajax(): bool {
+		return ! empty( $GLOBALS['otp_test_is_ajax'] );
+	}
+}
+
+if ( ! function_exists( 'nocache_headers' ) ) {
+	function nocache_headers(): void {
+		$GLOBALS['otp_test_nocache_headers'] = true;
+	}
+}
+
+if ( ! function_exists( 'home_url' ) ) {
+	function home_url( string $path = '/' ): string {
+		return 'https://example.test/' . ltrim( $path, '/' );
+	}
+}
+
+if ( ! function_exists( 'wp_validate_redirect' ) ) {
+	function wp_validate_redirect( string $location, string $default = '' ): string {
+		$parts = parse_url( $location );
+		if ( false === $parts ) {
+			return $default;
+		}
+		if ( isset( $parts['scheme'] ) && ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
+			return $default;
+		}
+		if ( isset( $parts['host'] ) && 'example.test' !== strtolower( $parts['host'] ) ) {
+			return $default;
+		}
+		if ( ! isset( $parts['host'] ) && 0 !== strpos( $location, '/' ) ) {
+			return $default;
+		}
+		return $location;
+	}
+}
+
+if ( ! function_exists( 'is_page' ) ) {
+	function is_page( $page = '' ): bool {
+		return ! empty( $GLOBALS['otp_test_is_page'] );
+	}
+}
+
+if ( ! function_exists( 'get_queried_object_id' ) ) {
+	function get_queried_object_id(): int {
+		return (int) ( $GLOBALS['otp_test_queried_object_id'] ?? 0 );
+	}
+}
+
+if ( ! function_exists( 'get_page_template_slug' ) ) {
+	function get_page_template_slug( $post = null ): string {
+		return isset( $GLOBALS['otp_test_page_template_slug'] ) ? $GLOBALS['otp_test_page_template_slug'] : '';
 	}
 }
 
@@ -334,8 +473,14 @@ if ( ! function_exists( 'wc_get_page_permalink' ) ) {
 }
 
 if ( ! function_exists( 'add_query_arg' ) ) {
-	function add_query_arg( string $key, string $value, string $url ): string {
-		return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . rawurlencode( $key ) . '=' . rawurlencode( $value );
+	function add_query_arg( $key, $value = null, string $url = '' ): string {
+		if ( is_array( $key ) ) {
+			$args = $key;
+			$url = (string) $value;
+		} else {
+			$args = array( (string) $key => $value );
+		}
+		return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args );
 	}
 }
 
@@ -654,6 +799,14 @@ function melipayamak_otp_test_reset_state(): void {
 		'editor'        => array( 'name' => 'Editor', 'capabilities' => array() ),
 	);
 	$GLOBALS['otp_test_pages'] = array();
+	$GLOBALS['otp_test_posts'] = array();
+	$GLOBALS['otp_test_template_assignments'] = array();
+	$GLOBALS['otp_test_permalink_by_id'] = array();
+	$GLOBALS['otp_test_path_collisions'] = array();
+	$GLOBALS['otp_test_url_to_post_id'] = array();
+	$GLOBALS['otp_test_is_admin'] = false;
+	$GLOBALS['otp_test_is_ajax'] = false;
+	$GLOBALS['otp_test_nocache_headers'] = false;
 	$GLOBALS['otp_test_image_attachments'] = array();
 	$GLOBALS['otp_test_media_enqueued'] = false;
 	$GLOBALS['otp_test_unique_id'] = 0;
@@ -661,6 +814,9 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_user_logged_in'] = false;
 	$GLOBALS['otp_test_current_user_id'] = 0;
 	$GLOBALS['otp_test_is_checkout'] = false;
+	$GLOBALS['otp_test_is_page'] = false;
+	$GLOBALS['otp_test_page_template_slug'] = '';
+	$GLOBALS['otp_test_queried_object_id'] = 0;
 	$GLOBALS['otp_test_account_url'] = 'https://example.test/my-account/';
 	$GLOBALS['otp_test_registered_blocks'] = array();
 	$GLOBALS['otp_test_shortcodes'] = array();

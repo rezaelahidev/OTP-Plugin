@@ -213,23 +213,67 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	private function resolve_redirect_url( array $attributes ): string {
-		if ( ! isset( $attributes['redirect_url'] ) || ! is_string( $attributes['redirect_url'] ) || '' === trim( $attributes['redirect_url'] ) ) {
+		$redirect = isset( $attributes['redirect_url'] ) && is_string( $attributes['redirect_url'] )
+			? $attributes['redirect_url']
+			: '';
+
+		// Carry a safe core redirect_to through the plugin-owned landing page.
+		// Ordinary embeds on unrelated pages never inherit this query parameter.
+		if ( '' === trim( $redirect ) && $this->is_authentication_landing_page() && isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ) {
+			$redirect = wp_unslash( $_GET['redirect_to'] );
+		}
+
+		if ( '' === trim( $redirect ) || ! function_exists( 'wp_validate_redirect' ) || ! function_exists( 'home_url' ) || ! function_exists( 'wp_parse_url' ) ) {
 			return '';
 		}
 
-		if ( ! function_exists( 'wp_validate_redirect' ) || ! function_exists( 'home_url' ) || ! function_exists( 'wp_parse_url' ) ) {
+		$validated = wp_validate_redirect( $redirect, '' );
+		if ( ! is_string( $validated ) || '' === $validated || false !== strpos( $validated, '\\\\' ) || preg_match( '/%(?:2f|5c|2e)/i', $validated ) || preg_match( '/[\\x00-\\x1F\\x7F]/', $validated ) ) {
 			return '';
 		}
 
-		$validated = wp_validate_redirect( $attributes['redirect_url'], '' );
-		if ( ! is_string( $validated ) || '' === $validated ) {
+		$home = wp_parse_url( home_url( '/' ) );
+		$target = wp_parse_url( $validated );
+		if ( ! is_array( $home ) || ! is_array( $target ) ) {
 			return '';
 		}
+		if ( isset( $target['host'] ) ) {
+			return isset( $home['host'] )
+				&& strtolower( $home['host'] ) === strtolower( $target['host'] )
+				&& ( $target['scheme'] ?? null ) === ( $home['scheme'] ?? null )
+				&& ( $target['port'] ?? null ) === ( $home['port'] ?? null )
+				? $validated
+				: '';
+		}
 
-		$home_host     = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-		$redirect_host = wp_parse_url( $validated, PHP_URL_HOST );
+		return 0 === strpos( $validated, '/' ) && 0 !== strpos( $validated, '//' ) ? $validated : '';
+	}
 
-		return is_string( $home_host ) && $home_host === $redirect_host ? $validated : '';
+	/**
+	 * Checks whether the current page uses the plugin-owned landing template.
+	 */
+	private function is_authentication_landing_page(): bool {
+		if ( ! function_exists( 'is_page' ) || ! function_exists( 'get_queried_object_id' ) || ! function_exists( 'get_page_template_slug' ) ) {
+			return false;
+		}
+
+		$page_id = (int) get_queried_object_id();
+		if ( $page_id <= 0 || ! is_page( $page_id ) ) {
+			return false;
+		}
+
+		$template = (string) get_page_template_slug( $page_id );
+		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
+
+		return in_array(
+			$template,
+			array(
+				AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE,
+				AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+				$plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
+			),
+			true
+		);
 	}
 
 	/**
