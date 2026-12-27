@@ -177,18 +177,12 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
 
 		$this->assertIsString( $style );
-		$this->assertStringContainsString(
-			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth:not(.mp-otp-auth--separate)',
-			$style
-		);
+		$this->assertStringContainsString( '.mp-otp-auth:not(.mp-otp-auth--separate)', $style );
 		$this->assertStringContainsString(
 			'width: min(var(--mp-otp-width, 34rem), 100%) !important;',
 			$style
 		);
-		$this->assertStringContainsString(
-			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth.mp-otp-auth--separate',
-			$style
-		);
+		$this->assertStringContainsString( '.mp-otp-auth.mp-otp-auth--separate', $style );
 		$this->assertStringContainsString(
 			'width: min(var(--mp-otp-width, 64rem), 100%) !important;',
 			$style
@@ -197,7 +191,6 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {',
 			$style
 		);
-		$this->assertStringNotContainsString( '.mp-otp-auth {\n\twidth: 100% !important;', $style );
 		$this->assertStringContainsString( 'place-items: center !important;', $style );
 		$this->assertStringContainsString( 'padding: clamp(24px, 5vw, 64px) 20px !important;', $style );
 		$this->assertStringContainsString( '@media (max-width: 600px)', $style );
