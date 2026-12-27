@@ -84,7 +84,7 @@ Automated tests must inject fake transports or intercept the WordPress HTTP API;
 ## Security notes
 
 - Account failures use a uniform message and do not disclose whether a phone identity exists.
-- Password-recovery requests for unknown or unverified identities create a non-deliverable challenge with the same accepted response shape; only verified identities receive a code. A rejected or indeterminate provider delivery for a verified identity is converted to the same silent accepted response, preventing delivery outcomes from revealing whether the phone is registered.
+- Password-recovery requests for unknown or unverified identities create a non-deliverable challenge with the same accepted response shape; only verified identities receive a code. A rejected provider delivery for a verified identity is converted to the same silent accepted response; an indeterminate delivery keeps the challenge active and returns that same accepted response shape because the code may already have been delivered. Both paths prevent delivery outcomes from revealing whether the phone is registered.
 - Recovery requests always use the configured default channel and reject any visitor-supplied channel. Password-reset confirmation mismatch returns the generic authentication failure before challenge consumption.
 - For disabled registration and existing registration identities, the request endpoint creates a non-deliverable dummy challenge so response shape and request throttling remain consistent.
 - The REST controller trusts only the server-provided `REMOTE_ADDR`; it does not trust forwarded IP headers.
