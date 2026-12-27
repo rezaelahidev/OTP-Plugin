@@ -2636,7 +2636,7 @@ msgid "انجام درخواست ممکن نشد."
 msgstr "انجام درخواست ممکن نشد."
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "Enter the full URL on this site, for example https://example.com/login/."
 msgstr "نشانی کامل صفحه را وارد کنید؛ برای نمونه: https://example.com/login/ . این نشانی باید متعلق به همین سایت باشد."
 
@@ -2646,6 +2646,6 @@ msgid "MeliPayamak OTP: The custom login path is inactive. Check that the path i
 msgstr "ملی پیامک OTP: مسیر ورود سفارشی غیرفعال است. معتبر بودن مسیر و تداخل نداشتن آن با مسیرهای دیگر را بررسی کنید و مطمئن شوید فقط یک برگه از قالب «صفحه فرود احراز هویت» استفاده می‌کند و آن برگه منتشر شده است."
 
 
-#: src/admin/components/SectionPanels.tsx
+#: build/index.js:1
 msgid "When enabled, ordinary WordPress login-page visits are redirected to this URL. Assign the Authentication Landing Page template to exactly one published page."
 msgstr "با فعال‌کردن این گزینه، بازدیدهای معمول از صفحه ورود وردپرس به این نشانی هدایت می‌شوند. قالب «صفحه فرود احراز هویت» را فقط به یک برگه منتشرشده اختصاص دهید."
