@@ -72,13 +72,13 @@ final class AuthenticationService {
 	 *
 	 * @param mixed  $phone User-supplied phone number.
 	 * @param string $ip_address Remote address used only for a keyed rate-limit hash.
-	 * @param string $purpose login or registration.
+	 * @param string $purpose login, registration, or password_reset.
 	 * @return array|WP_Error
 	 */
 	public function request_otp( $phone, string $ip_address, string $purpose = 'login', $channel = null, $resend_challenge_id = null ) {
 		$phone_e164 = $this->identities->normalize( $phone );
 
-		if ( is_wp_error( $phone_e164 ) || ! in_array( $purpose, array( 'login', 'registration' ), true ) ) {
+		if ( is_wp_error( $phone_e164 ) || ! in_array( $purpose, array( 'login', 'registration', 'password_reset' ), true ) ) {
 			$this->logger->log(
 				'authentication.request_blocked',
 				array(
@@ -87,6 +87,10 @@ final class AuthenticationService {
 					'status'    => 400,
 				)
 			);
+			return $this->generic_failure();
+		}
+
+		if ( 'password_reset' === $purpose && null !== $channel ) {
 			return $this->generic_failure();
 		}
 
@@ -164,6 +168,7 @@ final class AuthenticationService {
 		if (
 			( 'registration' === $purpose && ! is_wp_error( $identity ) && null !== $identity )
 			|| ( 'login' === $purpose && ( ! $enabled || ! empty( $settings['advanced']['custom_fields'] ) ) && ( is_wp_error( $identity ) || null === $identity ) )
+			|| ( 'password_reset' === $purpose && ( is_wp_error( $identity ) || null === $identity ) )
 		) {
 			$silent = $this->create_silent_challenge( $phone_hash, $ip_hash, $purpose, (int) $settings['otp']['expiry_seconds'], $cooldown, $delivery_channel );
 			if ( is_array( $silent ) && null !== $previous_challenge && ! $this->challenges->consume( $resend_challenge_id ) ) {
@@ -287,7 +292,7 @@ final class AuthenticationService {
 
 		$settings  = $this->authentication_settings();
 		$challenge = $this->challenges->find_active( $challenge_id, $this->keyed_hash( $phone_e164 ) );
-		if ( null === $challenge || (int) $challenge->attempts >= (int) $settings['login_register']['max_failed_attempts'] ) {
+		if ( null === $challenge || ! in_array( $challenge->purpose, array( 'login', 'registration' ), true ) || (int) $challenge->attempts >= (int) $settings['login_register']['max_failed_attempts'] ) {
 			$this->logger->log(
 				'authentication.verification_failed',
 				array(
@@ -355,6 +360,87 @@ final class AuthenticationService {
 		}
 
 		return $this->register_verified_phone( $phone_e164, $password );
+	}
+
+	/**
+	 * Resets a verified phone identity's password using a password-reset challenge.
+	 *
+	 * Recovery is independent of the configured login verification mode and never
+	 * establishes an authenticated WordPress session.
+	 *
+	 * @param mixed $phone User-supplied phone.
+	 * @param mixed $challenge_id Recovery challenge identifier.
+	 * @param mixed $code Submitted one-time code.
+	 * @param mixed $password New password.
+	 * @return array|WP_Error
+	 */
+	public function reset_password( $phone, $challenge_id, $code, $password ) {
+		$phone_e164 = $this->identities->normalize( $phone );
+		$code       = $this->normalize_code( $code );
+
+		if (
+			is_wp_error( $phone_e164 ) ||
+			! is_string( $challenge_id ) ||
+			! preg_match( '/^[a-f0-9]{64}$/', $challenge_id ) ||
+			! is_string( $code ) ||
+			strlen( $code ) > 8 ||
+			! is_string( $password ) ||
+			strlen( $password ) < 12 ||
+			strlen( $password ) > self::MAX_PASSWORD_LENGTH
+		) {
+			return $this->generic_failure();
+		}
+
+		$settings   = $this->authentication_settings();
+		$phone_hash = $this->keyed_hash( $phone_e164 );
+		$challenge = $this->challenges->find_active( $challenge_id, $phone_hash );
+
+		if (
+			null === $challenge ||
+			'password_reset' !== $challenge->purpose ||
+			(int) $challenge->attempts >= (int) $settings['login_register']['max_failed_attempts']
+		) {
+			return $this->generic_failure();
+		}
+
+		if ( ! hash_equals( (string) $challenge->code_hash, $this->code_hash( $challenge_id, $code ) ) ) {
+			$this->logger->log(
+				'authentication.password_reset_failed',
+				array(
+					'component' => 'password_reset',
+					'reason'    => 'invalid_code',
+					'status'    => 400,
+				)
+			);
+			$this->challenges->record_failed_attempt( $challenge_id, (int) $settings['login_register']['max_failed_attempts'] );
+			return $this->generic_failure();
+		}
+
+		$identity = $this->identities->find_verified_identity( $phone_e164 );
+		if ( is_wp_error( $identity ) || null === $identity ) {
+			return $this->generic_failure();
+		}
+
+		$user_id = (int) $identity->user_id;
+		$user    = get_user_by( 'id', $user_id );
+		if ( ! $user || ! $this->challenges->consume( $challenge_id ) ) {
+			return $this->generic_failure();
+		}
+
+		wp_set_password( $password, $user_id );
+		\WP_Session_Tokens::get_instance( $user_id )->destroy_all();
+		delete_transient( 'mpotp_' . substr( $phone_hash, 0, 40 ) );
+		do_action( 'password_reset', $user, $password );
+
+		$this->logger->log(
+			'authentication.password_reset_succeeded',
+			array(
+				'component' => 'password_reset',
+				'reason'    => 'verified_phone',
+			)
+		);
+
+		return array( 'reset' => true );
 	}
 
 	/**

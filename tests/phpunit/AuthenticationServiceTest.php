@@ -360,6 +360,152 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertTrue( wp_check_password( 'another-strong-password', $user->user_pass, $user->ID ) );
 	}
 
+	public function test_password_recovery_is_available_in_password_mode_and_uses_the_configured_default_channel(): void {
+		$this->add_verified_user( 25, '+989123456785', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'voice';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$result = $this->service->request_otp( '09123456785', '192.0.2.25', 'password_reset' );
+
+		$this->assertIsArray( $result );
+		$this->assertTrue( $result['accepted'] );
+		$this->assertSame( 'voice', $result['channel'] );
+		$this->assertSame( 'password_reset', $this->database->challenges[ $result['challenge_id'] ]->purpose );
+		$this->assertSame( 'voice', $this->delivery->channel );
+		$this->assertNotSame( '', $this->delivery->code );
+	}
+
+	public function test_password_recovery_resend_keeps_the_original_default_channel(): void {
+		$this->add_verified_user( 28, '+989123456782', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'voice';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$first = $this->service->request_otp( '09123456782', '192.0.2.30', 'password_reset' );
+		$this->assertIsArray( $first );
+		$this->database->challenges[ $first['challenge_id'] ]->resend_after = gmdate( 'Y-m-d H:i:s', time() - 1 );
+
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$resend = $this->service->request_otp( '09123456782', '192.0.2.30', 'password_reset', null, $first['challenge_id'] );
+
+		$this->assertIsArray( $resend );
+		$this->assertSame( 'voice', $resend['channel'] );
+		$this->assertSame( 'voice', $this->database->challenges[ $resend['challenge_id'] ]->delivery_channel );
+		$this->assertNotNull( $this->database->challenges[ $first['challenge_id'] ]->consumed_at );
+	}
+
+	public function test_invalid_recovery_code_does_not_change_password(): void {
+		$this->add_verified_user( 29, '+989123456781', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$challenge = $this->service->request_otp( '09123456781', '192.0.2.31', 'password_reset' );
+
+		$result = $this->service->reset_password(
+			'09123456781',
+			$challenge['challenge_id'],
+			'000000',
+			'new-secure-password-456'
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'authentication_failed', $result->get_error_code() );
+		$user = get_user_by( 'id', 29 );
+		$this->assertTrue( wp_check_password( 'old-password-123', $user->user_pass, 29 ) );
+		$this->assertSame( 1, $this->database->challenges[ $challenge['challenge_id'] ]->attempts );
+	}
+
+	public function test_password_recovery_rejects_a_visitor_selected_channel(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$result = $this->service->request_otp( '09123456785', '192.0.2.26', 'password_reset', 'sms' );
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'authentication_failed', $result->get_error_code() );
+		$this->assertSame( array(), $this->database->challenges );
+		$this->assertSame( '', $this->delivery->code );
+	}
+
+	public function test_unknown_password_recovery_identity_receives_a_non_deliverable_challenge(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$result = $this->service->request_otp( '09123456785', '192.0.2.27', 'password_reset' );
+
+		$this->assertIsArray( $result );
+		$this->assertTrue( $result['accepted'] );
+		$this->assertSame( 'password_reset', $this->database->challenges[ $result['challenge_id'] ]->purpose );
+		$this->assertSame( '', $this->delivery->code );
+	}
+
+	public function test_recovery_challenge_resets_password_without_authenticating_the_user(): void {
+		$this->add_verified_user( 26, '+989123456784', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['login_register']['verification_mode'] = 'password';
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+
+		$challenge = $this->service->request_otp( '09123456784', '192.0.2.28', 'password_reset' );
+		$this->assertIsArray( $challenge );
+
+		$ordinary_verification = $this->service->verify_otp(
+			'09123456784',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'192.0.2.28'
+		);
+		$this->assertInstanceOf( WP_Error::class, $ordinary_verification );
+		$this->assertNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
+
+		$result = $this->service->reset_password(
+			'09123456784',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'new-secure-password-456'
+		);
+
+		$this->assertSame( array( 'reset' => true ), $result );
+		$user = get_user_by( 'id', 26 );
+		$this->assertTrue( wp_check_password( 'new-secure-password-456', $user->user_pass, 26 ) );
+		$this->assertNotNull( $this->database->challenges[ $challenge['challenge_id'] ]->consumed_at );
+		$this->assertEmpty( $GLOBALS['otp_test_auth_cookie'] ?? array() );
+		$this->assertSame( 0, (int) ( $GLOBALS['otp_test_current_user'] ?? 0 ) );
+		$this->assertTrue( $GLOBALS['otp_test_destroyed_sessions'][26] ?? false );
+	}
+
+	public function test_login_challenge_cannot_authorize_password_reset(): void {
+		$this->add_verified_user( 27, '+989123456783', 'old-password-123' );
+		$challenge = $this->service->request_otp( '09123456783', '192.0.2.29', 'login' );
+
+		$result = $this->service->reset_password(
+			'09123456783',
+			$challenge['challenge_id'],
+			$this->delivery->code,
+			'new-secure-password-456'
+		);
+
+		$this->assertInstanceOf( WP_Error::class, $result );
+		$this->assertSame( 'authentication_failed', $result->get_error_code() );
+		$user = get_user_by( 'id', 27 );
+		$this->assertTrue( wp_check_password( 'old-password-123', $user->user_pass, 27 ) );
+	}
+
 	public function test_password_login_only_works_with_verified_identity_and_enabled_mode(): void {
 		$this->add_verified_user( 20, '+989123456787', 'strong-password-123' );
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = array(

@@ -17,6 +17,24 @@ if ( ! defined( 'OBJECT' ) ) {
 define( 'MELI_OTP_VERSION', '0.1.0' );
 define( 'MELI_OTP_FILE', dirname( __DIR__, 2 ) . '/otp-plugin.php' );
 
+if ( ! class_exists( 'WP_Session_Tokens' ) ) {
+	class WP_Session_Tokens {
+		private $user_id;
+
+		public function __construct( int $user_id ) {
+			$this->user_id = $user_id;
+		}
+
+		public static function get_instance( int $user_id ) {
+			return new self( $user_id );
+		}
+
+		public function destroy_all(): void {
+			$GLOBALS['otp_test_destroyed_sessions'][ $this->user_id ] = true;
+		}
+	}
+}
+
 if ( ! class_exists( 'WP_Error' ) ) {
 	class WP_Error {
 		private $code;
@@ -703,6 +721,15 @@ if ( ! function_exists( 'wp_delete_user' ) ) {
 if ( ! function_exists( 'wp_check_password' ) ) {
 	function wp_check_password( string $password, string $hash, int $user_id = 0 ): bool {
 		return password_verify( $password, $hash );
+	}
+}
+
+if ( ! function_exists( 'wp_set_password' ) ) {
+	function wp_set_password( string $password, int $user_id ): void {
+		$user = get_user_by( 'id', $user_id );
+		if ( $user ) {
+			$user->user_pass = password_hash( $password, PASSWORD_DEFAULT );
+		}
 	}
 }
 
