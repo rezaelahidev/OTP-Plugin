@@ -153,6 +153,95 @@ async function loadAuthenticationPage(
 }
 
 
+test( 'completes OTP password recovery without a visitor-selected delivery channel in every verification mode', async ( { page } ) => {
+	let otpPayload: Record< string, unknown > | undefined;
+	let resetPayload: Record< string, unknown > | undefined;
+	let passwordLoginRequests = 0;
+	let otpVerifyRequests = 0;
+
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		otpPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'a'.repeat( 64 ),
+				expires_in: 300,
+				resend_after: 0,
+			} ),
+		} );
+	} );
+	await page.route( '**/auth/password/reset', async ( route ) => {
+		resetPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( { reset: true } ),
+		} );
+	} );
+	await page.route( '**/auth/password/login', async ( route ) => {
+		passwordLoginRequests += 1;
+		await route.fulfill( { status: 401, contentType: 'application/json', body: '{}' } );
+	} );
+	await page.route( '**/auth/otp/verify', async ( route ) => {
+		otpVerifyRequests += 1;
+		await route.fulfill( { status: 401, contentType: 'application/json', body: '{}' } );
+	} );
+
+	for ( const mode of [ 'otp', 'password', 'both' ] as const ) {
+		otpPayload = undefined;
+		resetPayload = undefined;
+		await loadAuthenticationPage(
+			page,
+			createMarkup( { mode, customFields: true, dir: mode === 'both' ? 'rtl' : 'ltr' } )
+		);
+
+		await page.getByRole( 'button', { name: 'گذرواژه را فراموش کرده‌اید؟' } ).click();
+		const recovery = page.locator( '[data-password-recovery]' );
+		await expect( recovery ).toBeVisible();
+		await recovery.getByLabel( 'شماره موبایل' ).fill( '09123456789' );
+		await recovery.getByRole( 'button', { name: 'ارسال کد بازیابی' } ).click();
+
+		await expect.poll( () => otpPayload ).toBeDefined();
+		expect( otpPayload ).toEqual( {
+			phone: '09123456789',
+			purpose: 'password_reset',
+		} );
+		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
+			'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد'
+		);
+
+		await recovery.getByLabel( 'کد بازیابی' ).fill( '123456' );
+		await recovery.getByLabel( 'گذرواژه جدید' ).fill( 'new-recovery-password-123' );
+		await recovery.getByLabel( 'تکرار گذرواژه جدید' ).fill( 'different-recovery-password' );
+		await recovery.getByRole( 'button', { name: 'تغییر گذرواژه' } ).click();
+		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
+			'گذرواژه و تکرار آن یکسان نیستند'
+		);
+		expect( resetPayload ).toBeUndefined();
+
+		await recovery.getByLabel( 'تکرار گذرواژه جدید' ).fill( 'new-recovery-password-123' );
+		await recovery.getByRole( 'button', { name: 'تغییر گذرواژه' } ).click();
+		await expect.poll( () => resetPayload ).toBeDefined();
+		expect( resetPayload ).toEqual( {
+			phone: '09123456789',
+			challenge_id: 'a'.repeat( 64 ),
+			code: '123456',
+			password: 'new-recovery-password-123',
+			password_confirmation: 'new-recovery-password-123',
+		} );
+		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
+			'گذرواژه با موفقیت تغییر کرد'
+		);
+		expect( passwordLoginRequests ).toBe( 0 );
+		expect( otpVerifyRequests ).toBe( 0 );
+		await recovery.getByRole( 'button', { name: 'بازگشت به ورود' } ).click();
+		await expect( recovery ).toBeHidden();
+		await expect( page.locator( '[data-auth-main]' ) ).toBeVisible();
+	}
+} );
+
 test( 'centers phone numbers with letter spacing and stable LTR digit direction in every template', async ( { page } ) => {
 	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
 		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
