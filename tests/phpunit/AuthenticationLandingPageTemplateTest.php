@@ -225,7 +225,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertStringContainsString( 'margin-inline: auto !important;', $style );
 		$this->assertStringContainsString( '.mp-otp-authentication-page__content > *', $style );
 		$this->assertStringContainsString( 'padding: 32px 12px !important;', $style );
-		$this->assertStringNotContainsString( '.mp-otp-auth', $style );
+		$this->assertDoesNotMatchRegularExpression( '/\\.mp-otp-auth(?:[ .:#\\[]|$)/', $style );
 		$this->assertStringNotContainsString( 'position: absolute', $style );
 		$this->assertStringNotContainsString( 'transform: translateY', $style );
 		$this->assertStringNotContainsString( 'height: 100vh', $style );
