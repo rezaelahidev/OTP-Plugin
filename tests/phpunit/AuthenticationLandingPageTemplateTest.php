@@ -173,6 +173,36 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertStringContainsString( 'body.mp-otp-authentication-page', $style );
 	}
 
+	public function test_landing_shell_preserves_site_wide_form_width_and_alignment_contract(): void {
+		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
+
+		$this->assertIsString( $style );
+		$this->assertStringContainsString(
+			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth:not(.mp-otp-auth--separate)',
+			$style
+		);
+		$this->assertStringContainsString(
+			'width: min(var(--mp-otp-width, 34rem), 100%) !important;',
+			$style
+		);
+		$this->assertStringContainsString(
+			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth.mp-otp-auth--separate',
+			$style
+		);
+		$this->assertStringContainsString(
+			'width: min(var(--mp-otp-width, 64rem), 100%) !important;',
+			$style
+		);
+		$this->assertStringNotContainsString(
+			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {',
+			$style
+		);
+		$this->assertStringNotContainsString( 'margin-inline: auto !important;', $style );
+		$this->assertStringContainsString( 'place-items: center !important;', $style );
+		$this->assertStringContainsString( 'padding: clamp(24px, 5vw, 64px) 20px !important;', $style );
+		$this->assertStringContainsString( '@media (max-width: 600px)', $style );
+	}
+
 	public function test_missing_plugin_template_fails_back_to_the_theme_template(): void {
 		$registrar = new AuthenticationLandingPageTemplate(
 			'/path/that/does/not/exist/',
