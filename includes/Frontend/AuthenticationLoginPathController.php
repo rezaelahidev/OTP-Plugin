@@ -150,7 +150,7 @@ final class AuthenticationLoginPathController {
 	 */
 	public function filter_request( array $query_vars ): array {
 		$route = $this->resolve_route();
-		if ( null === $route || ! $this->is_frontend_page_request() || ! $this->is_canonical_request_path( $route['path'] ) ) {
+		if ( null === $route || ! $this->is_frontend_page_request() || ! $this->is_route_request_path( $route['path'] ) ) {
 			return $query_vars;
 		}
 
@@ -442,7 +442,7 @@ final class AuthenticationLoginPathController {
 	 * @param string $path Normalized configured path.
 	 * @return bool
 	 */
-	private function is_canonical_request_path( string $path ): bool {
+	private function is_route_request_path( string $path ): bool {
 		$request_uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
 		$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
 		$home_path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
@@ -459,6 +459,29 @@ final class AuthenticationLoginPathController {
 		}
 
 		return trim( $request_path, '/' ) === $path;
+	}
+
+	/**
+	 * Checks that the current request uses the exact canonical slash policy.
+	 *
+	 * @param string $path Normalized configured path.
+	 * @return bool
+	 */
+	private function is_canonical_request_path( string $path ): bool {
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
+		$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
+		$canonical_url = user_trailingslashit( home_url( '/' . $path . '/' ), 'page' );
+		$canonical_path = wp_parse_url( $canonical_url, PHP_URL_PATH );
+
+		if (
+			! is_string( $request_path )
+			|| ! is_string( $canonical_path )
+			|| preg_match( '/%(?:2f|5c|2e)/i', $request_path )
+		) {
+			return false;
+		}
+
+		return rawurldecode( $request_path ) === rawurldecode( $canonical_path );
 	}
 
 	/**
