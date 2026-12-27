@@ -205,7 +205,7 @@ const landingPageStylesheet = path.resolve(
 	'assets/css/authentication-landing-page.css'
 );
 
-test( 'landing shell anchors configured forms to the main wrapper bottom across viewport sizes', async ( {
+test( 'landing shell centers generic page content across embed types and viewport sizes', async ( {
 	page,
 } ) => {
 	await page.setContent( `
@@ -213,26 +213,23 @@ test( 'landing shell anchors configured forms to the main wrapper bottom across 
 		<html>
 		<head>
 			<style>
-				/* Simulate common theme rules that the plugin-owned shell must contain. */
-				body .mp-otp-auth { width: 100% !important; }
+				/* Simulate theme layout rules that the plugin-owned shell must contain. */
 				main { display: block !important; min-height: 0 !important; padding: 0 !important; }
 			</style>
 		</head>
-		<body class="mp-otp-authentication-page">
+		<body>
 			<main class="mp-otp-authentication-page__main">
 				<div class="mp-otp-authentication-page__content">
-					<div id="unified-form" class="mp-otp-auth mp-otp-auth--unified mp-otp-auth--align-right" dir="rtl" style="--mp-otp-width: 620px">
-						<form class="mp-otp-auth__form"><button class="mp-otp-auth__submit" type="button">Continue</button></form>
-					</div>
-					<div id="separate-form" class="mp-otp-auth mp-otp-auth--separate mp-otp-auth--align-left" dir="ltr">
-						<form class="mp-otp-auth__form"><button class="mp-otp-auth__submit" type="button">Register</button></form>
-					</div>
+					<article class="mp-otp-authentication-page__article">
+						<div id="gutenberg-block" class="wp-block-group" dir="rtl">Gutenberg authentication block</div>
+						<div id="elementor-widget" class="elementor-widget-container" dir="ltr">Elementor authentication widget</div>
+						<div id="shortcode-output">Shortcode authentication output</div>
+					</article>
 				</div>
 			</main>
 		</body>
 		</html>
 	` );
-	await page.addStyleTag( { path: authenticationStylesheet } );
 	await page.addStyleTag( { path: landingPageStylesheet } );
 
 	for ( const viewport of [
@@ -243,62 +240,77 @@ test( 'landing shell anchors configured forms to the main wrapper bottom across 
 	] ) {
 		await page.setViewportSize( viewport );
 		const layout = await page.evaluate( () => {
-			const content = document.querySelector( '.mp-otp-authentication-page__content' );
 			const main = document.querySelector( '.mp-otp-authentication-page__main' );
-			const unified = document.querySelector( '#unified-form' );
-			const separate = document.querySelector( '#separate-form' );
-			if ( ! content || ! main || ! unified || ! separate ) {
-				throw new Error( 'Landing-page layout fixture is incomplete.' );
+			const content = document.querySelector( '.mp-otp-authentication-page__content' );
+			const article = document.querySelector( '.mp-otp-authentication-page__article' );
+			if ( ! main || ! content || ! article ) {
+				throw new Error( 'Landing-page content fixture is incomplete.' );
 			}
+			const mainRect = main.getBoundingClientRect();
 			const contentRect = content.getBoundingClientRect();
-			const unifiedRect = unified.getBoundingClientRect();
-			const separateRect = separate.getBoundingClientRect();
+			const articleRect = article.getBoundingClientRect();
 			return {
+				mainTop: mainRect.top,
+				mainBottom: mainRect.bottom,
+				mainHeight: mainRect.height,
+				contentTop: contentRect.top,
+				contentBottom: contentRect.bottom,
 				contentLeft: contentRect.left,
 				contentRight: contentRect.right,
-				unifiedLeft: unifiedRect.left,
-				unifiedRight: unifiedRect.right,
-				unifiedCenterX: unifiedRect.left + unifiedRect.width / 2,
-				unifiedWidth: unifiedRect.width,
-				unifiedDirection: getComputedStyle( unified ).direction,
-				separateDirection: getComputedStyle( separate ).direction,
-				separateLeft: separateRect.left,
-				separateRight: separateRect.right,
-				separateCenterX: separateRect.left + separateRect.width / 2,
-				separateWidth: separateRect.width,
-				mainTop: main.getBoundingClientRect().top,
-				mainBottom: main.getBoundingClientRect().bottom,
-				unifiedTop: unifiedRect.top,
-				unifiedBottom: unifiedRect.bottom,
-				separateTop: separateRect.top,
-				separateBottom: separateRect.bottom,
-				mainHeight: main.getBoundingClientRect().height,
-				mainPaddingTop: Number.parseFloat( getComputedStyle( main ).paddingTop ),
+				articleWidth: articleRect.width,
+				articleTop: articleRect.top,
+				articleBottom: articleRect.bottom,
 				scrollWidth: document.documentElement.scrollWidth,
 			};
 		} );
 
-		expect( layout.unifiedWidth ).toBeCloseTo(
-			Math.min( 620, layout.contentRight - layout.contentLeft ),
-			0
-		);
-		expect( layout.separateWidth ).toBeCloseTo(
-			Math.min( 1024, layout.contentRight - layout.contentLeft ),
-			0
-		);
-		const contentCenterX = ( layout.contentLeft + layout.contentRight ) / 2;
-		expect( layout.unifiedCenterX ).toBeCloseTo( contentCenterX, 0 );
-		expect( layout.separateCenterX ).toBeCloseTo( contentCenterX, 0 );
-		expect( layout.unifiedBottom ).toBeCloseTo( layout.mainBottom, 0 );
-		expect( layout.separateBottom ).toBeCloseTo( layout.mainBottom, 0 );
-		expect( layout.unifiedTop ).toBeGreaterThan( layout.mainTop );
-		expect( layout.separateTop ).toBeGreaterThan( layout.mainTop );
-		expect( layout.unifiedDirection ).toBe( 'rtl' );
-		expect( layout.separateDirection ).toBe( 'ltr' );
+		const verticalSpaceAbove = layout.contentTop - layout.mainTop;
+		const verticalSpaceBelow = layout.mainBottom - layout.contentBottom;
 		expect( layout.mainHeight ).toBeGreaterThanOrEqual( viewport.height );
-		expect( layout.mainPaddingTop ).toBeGreaterThanOrEqual( viewport.width <= 600 ? 32 : 40 );
+		expect( Math.abs( verticalSpaceAbove - verticalSpaceBelow ) ).toBeLessThanOrEqual( 2 );
+		expect( layout.contentLeft ).toBeGreaterThanOrEqual( 0 );
+		expect( layout.contentRight ).toBeLessThanOrEqual( viewport.width );
+		expect( layout.articleWidth ).toBeLessThanOrEqual( 1120 );
 		expect( layout.scrollWidth ).toBeLessThanOrEqual( viewport.width );
 	}
+} );
+
+test( 'landing shell allows tall generic content to grow and scroll without absolute positioning', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 640 } );
+	await page.setContent( `
+		<!doctype html>
+		<html><body>
+			<main class="mp-otp-authentication-page__main">
+				<div class="mp-otp-authentication-page__content">
+					<div class="third-party-embed" style="min-height: 1200px">Tall authentication content</div>
+				</div>
+			</main>
+		</body></html>
+	` );
+	await page.addStyleTag( { path: landingPageStylesheet } );
+
+	const dimensions = await page.evaluate( () => {
+		const main = document.querySelector( '.mp-otp-authentication-page__main' );
+		const content = document.querySelector( '.mp-otp-authentication-page__content' );
+		if ( ! main || ! content ) {
+			throw new Error( 'Tall-content fixture is incomplete.' );
+		}
+		return {
+			mainHeight: main.getBoundingClientRect().height,
+			contentHeight: content.getBoundingClientRect().height,
+			documentHeight: document.documentElement.scrollHeight,
+			mainPosition: getComputedStyle( main ).position,
+			contentPosition: getComputedStyle( content ).position,
+		};
+	} );
+
+	expect( dimensions.contentHeight ).toBeGreaterThan( 640 );
+	expect( dimensions.mainHeight ).toBeGreaterThan( 640 );
+	expect( dimensions.documentHeight ).toBeGreaterThan( 640 );
+	expect( dimensions.mainPosition ).not.toBe( 'absolute' );
+	expect( dimensions.contentPosition ).not.toBe( 'absolute' );
 } );
 
 test( 'landing shell keeps keyboard focus visible with reduced motion enabled', async ( {
