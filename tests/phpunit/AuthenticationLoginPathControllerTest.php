@@ -40,6 +40,7 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 		$this->assertFalse( AuthenticationLoginPathController::is_ordinary_login_get( 'GET', 'lostpassword', array() ) );
 		$this->assertFalse( AuthenticationLoginPathController::is_ordinary_login_get( 'GET', 'logout', array() ) );
 		$this->assertFalse( AuthenticationLoginPathController::is_ordinary_login_get( 'GET', 'register', array() ) );
+		$this->assertFalse( AuthenticationLoginPathController::is_ordinary_login_get( 'GET', false, array( 'action' => array( 'lostpassword' ) ) ) );
 		$this->assertFalse( AuthenticationLoginPathController::is_ordinary_login_get( 'GET', 'login', array( 'interim-login' => '1' ) ) );
 		$this->assertFalse( AuthenticationLoginPathController::is_ordinary_login_get( 'GET', 'login', array( 'loggedout' => 'true' ) ) );
 		$this->assertFalse( AuthenticationLoginPathController::is_ordinary_login_get( 'GET', 'login', array( 'checkemail' => 'confirm' ) ) );
