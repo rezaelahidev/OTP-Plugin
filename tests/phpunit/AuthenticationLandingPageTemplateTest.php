@@ -133,6 +133,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertSame( __( 'Login/Register', 'melipayamak-otp' ), $args['title'] );
 		$this->assertSame( array( 'page' ), $args['post_types'] );
 		$this->assertStringContainsString( '"tagName":"main"', $args['content'] );
+		$this->assertStringContainsString( '"align":"full"', $args['content'] );
 		$this->assertStringContainsString( 'mp-otp-authentication-page__content', $args['content'] );
 		$this->assertSame( 1, substr_count( $args['content'], '<!-- wp:post-content /-->' ) );
 		$this->assertSame( $plugin_slug, $args['plugin'] );
@@ -207,28 +208,37 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 
 		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
 		$this->assertIsString( $style );
-		$this->assertStringContainsString( 'body.mp-otp-authentication-page', $style );
+		$this->assertStringContainsString( 'body:has(.mp-otp-authentication-page__main)', $style );
 	}
 
-	public function test_landing_shell_centers_template_content_without_targeting_embed_implementations(): void {
+	public function test_landing_shell_centers_real_classic_and_block_content_wrappers(): void {
 		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
 
 		$this->assertIsString( $style );
 		$this->assertStringContainsString( '.mp-otp-authentication-page__main {', $style );
-		$this->assertStringContainsString( 'display: flex !important;', $style );
-		$this->assertStringContainsString( 'align-items: center !important;', $style );
-		$this->assertStringContainsString( 'justify-content: center !important;', $style );
+		$this->assertStringContainsString( 'display: grid !important;', $style );
+		$this->assertStringContainsString( 'place-items: center !important;', $style );
+		$this->assertStringContainsString( 'width: 100vw !important;', $style );
+		$this->assertStringContainsString( 'margin-inline: calc(50% - 50vw) !important;', $style );
 		$this->assertStringContainsString( 'min-height: 100svh !important;', $style );
 		$this->assertStringContainsString( 'padding: clamp(40px, 6vh, 64px) 20px !important;', $style );
-		$this->assertStringContainsString( '.mp-otp-authentication-page__content {', $style );
-		$this->assertStringContainsString( 'width: min(100%, 1120px) !important;', $style );
-		$this->assertStringContainsString( 'margin-inline: auto !important;', $style );
-		$this->assertStringContainsString( '.mp-otp-authentication-page__content > *', $style );
+		$this->assertStringContainsString( '.mp-otp-authentication-page__content > .mp-otp-authentication-page__article', $style );
+		$this->assertStringContainsString( '.mp-otp-authentication-page__content > .wp-block-post-content', $style );
+		$this->assertStringContainsString( '.wp-block-post-content.is-layout-constrained', $style );
+		$this->assertStringContainsString( 'width: fit-content !important;', $style );
 		$this->assertStringContainsString( 'padding: 32px 12px !important;', $style );
 		$this->assertDoesNotMatchRegularExpression( '/\\.mp-otp-auth(?:[ .:#\\[]|$)/', $style );
 		$this->assertStringNotContainsString( 'position: absolute', $style );
 		$this->assertStringNotContainsString( 'transform: translateY', $style );
 		$this->assertStringNotContainsString( 'height: 100vh', $style );
+	}
+
+	public function test_landing_shell_styles_are_scoped_to_the_template_wrapper(): void {
+		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
+
+		$this->assertIsString( $style );
+		$this->assertStringContainsString( 'body:has(.mp-otp-authentication-page__main)', $style );
+		$this->assertStringContainsString( '.mp-otp-authentication-page__main', $style );
 	}
 
 	public function test_landing_shell_stylesheet_does_not_depend_on_body_class_selectors(): void {
