@@ -88,7 +88,7 @@ final class WooCommerceCheckoutBlockTest extends TestCase {
 
 		$response = $adapter->require_authenticated_store_api_checkout( null, null, $request );
 
-		$this->assertInstanceOf( \\WP_Error::class, $response );
+		$this->assertInstanceOf( \WP_Error::class, $response );
 		$this->assertSame( $cart_before, $GLOBALS['otp_test_woocommerce_cart'] );
 		$this->assertSame( $session_before, $GLOBALS['otp_test_woocommerce_session'] );
 	}
