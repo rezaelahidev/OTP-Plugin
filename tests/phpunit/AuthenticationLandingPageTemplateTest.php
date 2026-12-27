@@ -210,7 +210,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertStringContainsString( 'body.mp-otp-authentication-page', $style );
 	}
 
-	public function test_landing_shell_preserves_form_width_and_centers_the_form(): void {
+	public function test_landing_shell_preserves_form_width_and_anchors_form_to_main_wrapper_bottom(): void {
 		$style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
 
 		$this->assertIsString( $style );
@@ -228,8 +228,10 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			'body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {',
 			$style
 		);
-		$this->assertStringContainsString( 'place-items: center !important;', $style );
-		$this->assertStringContainsString( 'align-items: center !important;', $style );
+		$this->assertStringContainsString( 'position: relative !important;', $style );
+		$this->assertStringContainsString( 'position: absolute !important;', $style );
+		$this->assertStringContainsString( 'top: 100% !important;', $style );
+		$this->assertStringContainsString( 'transform: translateY(-100%) !important;', $style );
 		$this->assertStringContainsString( 'margin-inline: auto !important;', $style );
 		$this->assertStringContainsString( 'padding: clamp(40px, 6vh, 64px) 20px !important;', $style );
 		$this->assertStringContainsString( 'padding: 32px 12px !important;', $style );
