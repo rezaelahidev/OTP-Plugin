@@ -1054,9 +1054,6 @@
 		setBusy( busy ) {
 			this.form.setAttribute( 'aria-busy', busy ? 'true' : 'false' );
 			this.submit.disabled = busy;
-			if ( this.resend && ! this.resend.hidden ) {
-				this.resend.disabled = busy || this.resend.disabled;
-			}
 		}
 
 		async request( endpoint, payload ) {
@@ -1096,12 +1093,12 @@
 
 		setRecoveryStep( active ) {
 			this.phoneStep.hidden = active !== 'phone';
-			this.codeStep.hidden = active === 'phone';
-			this.passwordStep.hidden = active === 'phone';
+			this.codeStep.hidden = active === 'phone' || active === 'complete';
+			this.passwordStep.hidden = active === 'phone' || active === 'complete';
 			this.phoneInput.required = active === 'phone';
-			this.codeInput.required = active !== 'phone';
-			this.passwordInput.required = active !== 'phone';
-			this.confirmationInput.required = active !== 'phone';
+			this.codeInput.required = active === 'code';
+			this.passwordInput.required = active === 'code';
+			this.confirmationInput.required = active === 'code';
 			this.submit.hidden = active === 'complete';
 			if ( this.resend ) {
 				this.resend.hidden = active !== 'code';
@@ -1179,7 +1176,10 @@
 				payload.resend_challenge_id = this.challengeInput.value;
 			}
 			const result = await this.request( 'otp/request', payload );
-			this.challengeInput.value = result.challenge_id || '';
+			if ( typeof result.challenge_id !== 'string' || ! /^[a-f0-9]{64}$/.test( result.challenge_id ) ) {
+				throw new Error( t( 'invalid_server_response', 'پاسخ سرور قابل خواندن نبود.' ) );
+			}
+			this.challengeInput.value = result.challenge_id;
 			this.phoneDisplay.textContent = this.phoneInput.value.trim();
 			this.setRecoveryStep( 'code' );
 			this.startResendCooldown( result.resend_after );
@@ -1258,7 +1258,7 @@
 				}
 			} );
 			this.resend.addEventListener( 'click', async () => {
-				if ( this.resend.disabled || ! this.challengeInput.value ) {
+				if ( this.resend.disabled || ! this.challengeInput.value || this.form.getAttribute( 'aria-busy' ) === 'true' ) {
 					return;
 				}
 				this.setBusy( true );
