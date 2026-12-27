@@ -12,7 +12,7 @@ Custom routing is active only when all conditions below hold:
 2. `login_path` is a non-empty normalized local path. It may be entered with or without leading/trailing slashes.
 3. Exactly one page in the site is assigned one of the plugin's supported classic/block landing-page templates, counting non-published assignments too.
 4. That page is a published WordPress page and is not password-protected.
-5. The configured path does not resolve to a different existing public page, post, or attachment.
+5. The configured path does not resolve to a different existing public resource, including pages, posts, attachments, and public custom post types.
 
 Any missing, unpublished, trashed, password-protected, ambiguous, malformed, reserved, or conflicting configuration fails closed. WordPress's native login URL and login-page handling remain available. Administrators with `manage_options` receive an actionable warning. The controller does not create, edit, or delete pages.
 
@@ -26,7 +26,7 @@ The route URL is built with `home_url()` and WordPress's page trailing-slash pol
 
 The assigned page is resolved from the `_wp_page_template` metadata for the classic template and both supported block-template slug forms. All assignment states are considered when enforcing uniqueness; a draft or trashed duplicate therefore cannot silently coexist with the active published page.
 
-The canonical path is mapped to the assigned page through the `request` query-variable filter. The resulting request uses the normal WordPress main `WP_Query`, page object, template adapter, and content pipeline. No rewrite rule is persisted or flushed. A collision with another resource disables the route rather than taking ownership of that resource.
+The canonical path is mapped to the assigned page through the `request` query-variable filter. The resulting request uses the normal WordPress main `WP_Query`, page object, template adapter, and content pipeline. No rewrite rule is persisted or flushed. A collision with another resource disables the route rather than taking ownership of that resource. Candidate public permalinks are compared by their complete normalized path, so a matching final slug under a different parent is not treated as a collision.
 
 When custom routing is active, the page's ordinary permalink redirects temporarily to the configured canonical path with no-cache headers. Core canonical redirects are suppressed for the configured path to prevent WordPress from sending the visitor back to the page's ordinary permalink. Canonical metadata uses the configured URL and the active landing page receives `noindex,nofollow` robots directives.
 
