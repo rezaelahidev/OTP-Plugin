@@ -511,7 +511,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 				$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
 
-				$this->assertSame( 1, substr_count( $html, 'data-password-recovery' ), $mode . '/' . $template_id );
+				$this->assertSame( 1, substr_count( $html, 'data-password-recovery hidden' ), $mode . '/' . $template_id );
 				$this->assertSame( 1, substr_count( $html, 'data-password-recovery-form' ), $mode . '/' . $template_id );
 				$this->assertSame( 1, substr_count( $html, 'data-auth-forgot-trigger' ), $mode . '/' . $template_id );
 				$this->assertStringContainsString( 'data-auth-main', $html, $mode . '/' . $template_id );
