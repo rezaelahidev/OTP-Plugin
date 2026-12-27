@@ -1341,7 +1341,9 @@ msgstr "شناسه بدنه الگوی تأییدشده"
 msgid "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable."
 msgstr "حداقل یک جزء رمز یک‌بارمصرف اضافه کنید. همه اجزای رمز یک‌بارمصرف تکراری از همان کد تولیدشده استفاده می‌کنند. اجزای داخل هر آرگومان به‌ترتیب به هم متصل می‌شوند و هر آرگومان به یک متغیر ارسالی تبدیل می‌شود."
 
+#. translators: %1$d is the one-based position of this argument in the approved pattern.
 #: build/index.js:1
+#, js-format
 msgid "Pattern argument %1$d"
 msgstr "آرگومان الگو %1$d"
 
@@ -1365,11 +1367,15 @@ msgstr "فیلد سفارشی ثبت‌نام"
 msgid "Choose a custom field"
 msgstr "یک فیلد سفارشی انتخاب کنید"
 
+#. translators: %s is the selected dynamic pattern variable type.
 #: build/index.js:1
+#, js-format
 msgid "%s is resolved from WordPress when the OTP is sent."
 msgstr "مقدار «%s» هنگام ارسال رمز یک‌بارمصرف از وردپرس دریافت می‌شود."
 
+#. translators: %1$d is the one-based position of this part within a pattern argument.
 #: build/index.js:1
+#, js-format
 msgid "Part %1$d type"
 msgstr "نوع جزء %1$d"
 
@@ -2295,7 +2301,7 @@ msgstr "وارد کردن خط ارسال الزامی است."
 
 #: build/index.js:1
 msgid "Default"
-msgstr "رمز یکبارمصرف پیش‌فرض"
+msgstr "پیش‌فرض"
 
 #: build/index.js:1
 msgid "Dedicated line"
@@ -2319,7 +2325,7 @@ msgstr "ویرایشگر آزمایشی متغیرهای الگو در پنل آ
 
 #: build/index.js:1
 msgid "Insert verification code"
-msgstr "درج جای‌نگهدار رمز یکبارمصرف در محل نشانگر"
+msgstr "درج کد تایید"
 
 #: build/index.js:1
 msgid "Loading connection status…"
