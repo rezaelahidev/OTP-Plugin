@@ -115,6 +115,14 @@ final class AuthenticationLoginPathControllerTest extends TestCase {
 			'https://example.test/member-login/?redirect_to=%2Fmy-account%2F',
 			$controller->filter_login_url( 'https://example.test/wp-login.php', '/my-account/' )
 		);
+		$this->assertSame(
+			'https://example.test/member-login/',
+			$controller->filter_login_url( 'https://example.test/wp-login.php', '/\\attacker.example' )
+		);
+		$this->assertSame(
+			'https://example.test/member-login/',
+			$controller->filter_login_url( 'https://example.test/wp-login.php', '/%2F%2Fattacker.example' )
+		);
 	}
 
 	public function test_missing_unpublished_or_ambiguous_page_assignment_fails_closed(): void {
