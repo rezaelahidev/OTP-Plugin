@@ -2,43 +2,44 @@
 
 ## Ownership and precedence
 
-The existing **Styles** settings remain the only source of truth for authentication form appearance. The landing-page shell does not add settings, rewrite saved values, or change the shared renderer's existing precedence.
+The existing **Styles** settings remain the only source of truth for authentication form appearance. The landing-page template owns only the outer page-content layout. It does not add settings, rewrite saved values, or change the shared renderer's existing precedence.
 
 | Existing setting | Applied to | Landing-shell behavior |
 |---|---|---|
 | Background, text, accent, and border colors | Form surface, text, actions, and fields | Does not recolor the shell background |
 | Border radius | Form and its controls through renderer CSS variables | No shell radius setting |
-| Form width (`content_width`) | Form width, capped by available content width | Shell content region remains independently centered and capped at 1120px |
+| Form width (`content_width`) | Form width, capped by available content width | Shell content region is independently centered and capped at 1120px |
 | Field spacing and base font size | Form fields and typography | No shell spacing or typography setting |
-| Form alignment | Existing renderer classes remain available | The landing-page shell intentionally centers the authentication form, overriding left/right form alignment margins only on this page |
+| Form alignment | Existing renderer classes remain available | The shell centers the page-content region; it does not target or override form alignment |
 | Logo, site name, copyright, terms page | Existing shared renderer output | No duplicate shell branding |
 
 The shared `AuthenticationFormRenderer` continues to read the saved `styles` values and emit its validated CSS custom properties. Existing embed attributes retain their established per-instance-over-site-wide precedence. The landing page uses the same renderer; it does not introduce a second style resolver.
 
 ## Layout contract
 
-- The outer plugin-owned shell remains centered in the viewport, with a responsive content region capped at 1120px.
-- The shell maintains visible breathing room above the form: at least 40px on desktop/tablet and 32px on narrow mobile screens. Vertical centering remains in effect, and the shell retains bottom spacing.
-- The authentication form is horizontally centered and anchored to the bottom edge of the main wrapper using `position: absolute`, `top: 100%`, and `transform: translateY(-100%)`. This leaves the available vertical space above the form rather than vertically centering it.
-- The form keeps the existing unified default width (34rem), separate-form default width (64rem), or the configured `--mp-otp-width` value. All variants are capped by the available content width.
-- The shell must not force every form to `width: 100%`; it preserves the renderer's configured/default width while centering the form with automatic inline margins.
-- Desktop, tablet, and narrow mobile viewports must not create horizontal page overflow. The form may shrink to the available inline size without clipping controls.
-- RTL and LTR documents use the same centered shell. Text direction and internal form content remain renderer-controlled; the form container itself is centered regardless of its saved left/right alignment setting.
-- Shell background and viewport spacing are part of the theme-independent shell, not the Styles tab. No new user-facing style controls are introduced.
+- The template-owned `.mp-otp-authentication-page__main` wrapper is the layout boundary for the entire page content.
+- The main wrapper uses a responsive minimum viewport height and flex alignment to center its content horizontally and vertically.
+- The inner `.mp-otp-authentication-page__content` region is centered with a maximum width of 1120px and a fluid width on smaller viewports.
+- Layout applies to the whole page content, regardless of whether it contains a Gutenberg block, Elementor widget, shortcode output, or a combination of content blocks.
+- The shell stylesheet must not select `.mp-otp-auth` or depend on any renderer-specific class or markup. Embedded forms and third-party wrappers retain their own width, alignment, and appearance rules.
+- The shell maintains visible breathing room: at least 40px on desktop/tablet and 32px on narrow mobile screens.
+- No fixed height or absolute positioning is used for the content region. If content is taller than the viewport, the main wrapper grows naturally and the document remains scrollable.
+- Desktop, tablet, and narrow mobile viewports must not create horizontal page overflow. RTL and LTR content use the same centered outer layout; text direction remains content-controlled.
+- Shell background and viewport spacing belong to the theme-independent template, not the Styles tab. No new user-facing style controls are introduced.
 
-## Theme isolation and accessibility
+## Theme isolation and stylesheet delivery
 
-- All shell selectors remain scoped to `.mp-otp-authentication-page`.
-- The shell's critical layout declarations outrank common theme rules, while form width is explicitly constrained using the renderer's existing CSS custom property and mode-specific defaults.
-- The main wrapper remains at least viewport-height. The absolutely positioned form is aligned to its bottom edge; content taller than the viewport must remain scrollable and must not be clipped.
+- All CSS selectors are scoped to the unique template-owned main wrapper, so loading the small stylesheet on frontend requests does not change ordinary theme pages.
+- Stylesheet delivery does not depend on resolving the selected block-template identifier from page-template post meta. This avoids missing shell styles when WordPress block-theme/editor contexts expose the assignment differently.
+- The shell does not change the document's normal content flow, impose a fixed-height card, or clip overflowing content.
 - Existing visible focus indicators remain available for keyboard users. No shell animation is introduced; existing form animations continue to honor `prefers-reduced-motion`.
-- Layout uses centered alignment and responsive inline sizing; no fixed-height card or fixed-width form is introduced. If the form/content is taller than the viewport, the page grows and scrolls rather than clipping or forcing vertical centering into a constrained height.
 
 ## Regression coverage
 
-- PHPUnit source-contract assertions verify that the shell preserves both unified and separate form-width contracts and does not apply the former full-width override.
-- Playwright browser tests load the actual shell and form stylesheets, simulate competing theme rules, and verify configured widths, horizontal centering, bottom-edge anchoring, and the available space above the form, minimum viewport height, and horizontal overflow at desktop, tablet, and mobile widths (including 320px).
-- Browser coverage includes RTL and LTR form roots and keyboard focus visibility with reduced motion enabled.
+- PHPUnit source-contract assertions verify that the shell centers the template-owned content wrapper, uses responsive minimum viewport height and spacing, and contains no renderer-specific selectors, absolute positioning, or fixed viewport height.
+- Playwright browser tests load the actual shell stylesheet, simulate competing theme rules, and verify generic Gutenberg-, Elementor-, and shortcode-like content is centered across desktop, tablet, and mobile widths (including 320px).
+- Browser coverage verifies tall third-party content grows the page and remains scrollable instead of being clipped or overlaid.
+- Keyboard focus visibility remains covered with reduced motion enabled.
 - Existing renderer tests continue to verify that saved Styles values become the expected form CSS custom properties.
 
 ## Validation status
