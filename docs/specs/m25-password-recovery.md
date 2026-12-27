@@ -1,7 +1,7 @@
-# M25.1 — Separate Authentication and Password-Recovery Policies
+# M25 — OTP Password Recovery
 
 ## Status
-Implementation in progress.
+M25.1 service policy and M25.2 password-only channel presentation are merged. M25.3 REST and shared frontend implementation is in review.
 
 ## Objective
 Add password recovery as a separate OTP challenge purpose. Password recovery must remain available when `login_register.verification_mode` is `password`, without enabling OTP login in that mode.
@@ -26,9 +26,33 @@ Add password recovery as a separate OTP challenge purpose. Password recovery mus
 - [ ] Wrong, expired, exhausted, consumed, mismatched, or wrong-purpose challenges cannot change a password.
 - [ ] Password reset does not create an authentication cookie or log the user in.
 - [ ] Tests use fake delivery only.
+- [ ] REST password reset rejects missing or mismatched confirmation without consuming a challenge.
+- [ ] The shared forgot-password entry point and flow are available in OTP, Password, and Both modes.
+- [ ] Recovery request and reset payloads contain no visitor-selected channel.
+- [ ] A successful reset can be followed by password login using the new password.
+
+## M25.1 — Service policy
+
+The service accepts a dedicated `password_reset` challenge purpose independent of the configured login verification mode. Requests use only `delivery.default_channel`; an explicit visitor channel is rejected. Unknown or unverified identities receive a silent, non-deliverable challenge with the accepted response shape. Recovery challenges cannot authenticate or register users, and ordinary login/registration challenges cannot authorize password reset.
+
+A successful reset consumes the challenge, updates the password through `wp_set_password()`, invalidates existing WordPress sessions, clears the phone password-login lockout, and fires the standard `password_reset` action. It never authenticates the visitor.
+
+## M25.2 — Password-only presentation
+
+When verification mode is `password`, login and registration forms omit every visitor delivery-channel control, including a one-channel hidden input. Registration ownership OTP remains enabled and omits the visitor channel so the service selects the configured default.
+
+## M25.3 — Public API and visitor flow
+
+- `POST /auth/otp/request` accepts `purpose=password_reset` with `phone`; the browser does not submit `channel`.
+- `POST /auth/password/reset` accepts `phone`, `challenge_id`, `code`, `password`, and `password_confirmation`.
+- The REST controller requires an exact password/confirmation match before calling the service. The service independently validates password length and the active recovery challenge.
+- The shared authentication renderer exposes a forgot-password entry point in OTP, Password, and Both modes, and renders one recovery panel for all templates and embed surfaces.
+- The visitor flow requests a code, then submits the code, new password, and confirmation. It returns to the login form after success; it does not automatically sign the visitor in.
+- Recovery feedback is generic for existing and unknown phone identities. The request payload never includes a visitor-selected delivery channel.
 
 ## Implementation boundaries
-This issue implements the service-layer policy and its focused tests. Public REST routes and the visitor recovery interface belong to M25.3. Password-only channel presentation belongs to M25.2.
+
+M25.1 owns service policy and challenge security. M25.2 owns password-only channel presentation. M25.3 owns the public REST boundary and shared visitor recovery flow. M25.4 owns the final regression/security review and remaining documentation reconciliation.
 
 ## Security invariants
 - Preserve phone normalization, keyed phone/IP digests, OTP HMAC, expiry, attempt limits, resend cooldown, request throttles, privacy-safe logging, and failed-delivery cleanup.
