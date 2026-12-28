@@ -288,6 +288,7 @@
 	border-radius: var(--otp-radius-card);
 	padding: 0;
 	background: transparent;
+	max-width: 1368px;
 }
 
 #otp-plugin-admin-app .otp-app__panel[hidden] {
@@ -1940,6 +1941,7 @@
 	color: var(--mp-neutral-0);
 	font-size: var(--mp-fs-md);
 	font-weight: 400;
+	margin-left: var(--otp-space-2);
 }
 
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__field-action,
