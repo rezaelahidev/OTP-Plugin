@@ -58,6 +58,25 @@ The accepted OTP request response includes `expires_in` and `resend_after`. The 
 
 M25.1 owns service policy and challenge security. M25.2 owns password-only channel presentation. M25.3 owns the public REST boundary and shared visitor recovery flow. M25.4 owns the final regression/security review and remaining documentation reconciliation.
 
+## M25.4 — Verification traceability
+
+| Requirement area | Evidence in repository | Current evidence status |
+|---|---|---|
+| Recovery in OTP, Password, and Both modes | `AuthenticationServiceTest::test_password_recovery_is_independent_of_every_login_verification_mode`; browser test `completes OTP password recovery without a visitor-selected delivery channel in every verification mode` | Tests authored; not executed |
+| Default channel and no visitor override | `test_password_recovery_is_available_in_password_mode_and_uses_the_configured_default_channel`; `test_password_recovery_rejects_a_visitor_selected_channel`; browser request-payload assertions | Tests authored; not executed |
+| Account-enumeration resistance | Known/unknown response-shape test plus rejected and indeterminate delivery regression tests | Tests authored; not executed |
+| Challenge purpose, expiry, attempts, and replay | Wrong-purpose, invalid-code, expired-challenge, replay, and failed-attempt-limit service tests | Tests authored; not executed |
+| No automatic login after reset | `test_recovery_challenge_resets_password_without_authenticating_the_user` | Test authored; not executed |
+| Recovery timing and resend behavior | Browser assertions for `expires_in` and `resend_after`; recovery resend regression asserts code clearing and refreshed countdowns | Tests authored; not executed |
+| Persian localization catalogs | Recovery strings present in POT and PO; PO/POT msgid sets both contain 636 entries; compiled MO contains all 13 recovery strings | Static catalog inspection only; `msgfmt` not run |
+
+### Validation status
+
+- PHPUnit, Playwright, PHP lint, JavaScript lint, and the repository's localization validation commands have not been executed for this task.
+- No CI run has been initiated.
+- The security review in this task is a focused source-code inspection and remediation, not an independent review by a separate agent/context. The independent-review acceptance criterion remains open until a distinct reviewer examines the integrated diff.
+- Automated tests use the repository's fake delivery gateway; no live SMS or voice delivery is part of this work.
+
 ## Security invariants
 - Preserve phone normalization, keyed phone/IP digests, OTP HMAC, expiry, attempt limits, resend cooldown, request throttles, privacy-safe logging, and failed-delivery cleanup.
 - Never expose whether a phone identity exists.
