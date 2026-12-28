@@ -28,17 +28,28 @@ body.mp-otp-authentication-page .mp-otp-authentication-page__main {
 body.mp-otp-authentication-page .mp-otp-authentication-page__content {
 	width: min(100%, 1120px) !important;
 	max-width: 1120px !important;
+	min-width: 0 !important;
 	margin-inline: auto !important;
 }
 
 body.mp-otp-authentication-page .mp-otp-authentication-page__content > * {
 	max-width: 100%;
+	min-width: 0;
 }
 
-body.mp-otp-authentication-page .mp-otp-authentication-page__content .mp-otp-auth {
+/* Keep the post-content wrapper independent from block-theme contentSize. */
+body.mp-otp-authentication-page .mp-otp-authentication-page__content .wp-block-post-content {
 	width: 100% !important;
-	margin-inline: auto !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin-inline: 0 !important;
 }
+
+/*
+ * Do not set width or margins on .mp-otp-auth here.
+ * AuthenticationFormRenderer owns form width and alignment through
+ * --mp-otp-width and the mp-otp-auth--align-* classes.
+ */
 
 @media (max-width: 600px) {
 	body.mp-otp-authentication-page .mp-otp-authentication-page__main {
