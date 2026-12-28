@@ -207,6 +207,7 @@ export interface AdminBootstrap {
 	credentialsSaveAllowed: boolean;
 	roleOptions?: Array< { value: string; label: string } >;
 	pageOptions?: Array< { value: string | number; label: string } >;
+	comingSoonLabel?: string;
 	experimentalProviderCard?: boolean;
 	experimentalPatternVariables?: boolean;
 }

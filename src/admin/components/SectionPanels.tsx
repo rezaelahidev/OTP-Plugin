@@ -2375,6 +2375,10 @@ export function SectionPanels( {
 					</div>
 				</SettingsCard>
 				<SettingsCard
+					badge={
+						window.melipayamakOtpAdmin?.bootstrap.comingSoonLabel ??
+						'Coming soon'
+					}
 					title={ __( 'Fallback methods', 'melipayamak-otp' ) }
 				>
 					<ToggleControl
@@ -2390,22 +2394,6 @@ export function SectionPanels( {
 						onChange={ ( fallbackBaleEnabled ) =>
 							updateLogin( {
 								fallback_bale_enabled: fallbackBaleEnabled,
-							} )
-						}
-					/>
-					<ToggleControl
-						checked={
-							settings.login_register.fallback_voice_enabled
-						}
-						description={ __(
-							'Stored only. Voice delivery is not activated.',
-							'melipayamak-otp'
-						) }
-						id="fallback-voice"
-						label={ __( 'Voice OTP fallback', 'melipayamak-otp' ) }
-						onChange={ ( fallbackVoiceEnabled ) =>
-							updateLogin( {
-								fallback_voice_enabled: fallbackVoiceEnabled,
 							} )
 						}
 					/>
@@ -2925,7 +2913,13 @@ export function SectionPanels( {
 		),
 		advanced: (
 			<>
-				<SettingsCard title={ __( 'Webhook', 'melipayamak-otp' ) }>
+				<SettingsCard
+					badge={
+						window.melipayamakOtpAdmin?.bootstrap.comingSoonLabel ??
+						'Coming soon'
+					}
+					title={ __( 'Webhook', 'melipayamak-otp' ) }
+				>
 					<ToggleControl
 						checked={ settings.advanced.webhook_enabled }
 						description={ __(

@@ -2685,3 +2685,7 @@ msgstr ""
 
 msgid "گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید."
 msgstr ""
+
+#: includes/Admin/Assets.php
+msgid "Coming soon"
+msgstr ""

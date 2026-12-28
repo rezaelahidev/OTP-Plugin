@@ -153,9 +153,22 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
-	for ( const controlId of [ 'fallback-bale', 'fallback-voice' ] ) {
-		await expect( otpPanel.locator( `#${ controlId }` ) ).toBeVisible();
-	}
+	await expect( otpPanel.locator( '#fallback-bale' ) ).toBeVisible();
+	await expect( otpPanel.locator( '#fallback-voice' ) ).toHaveCount( 0 );
+	await expect(
+		otpPanel.getByRole( 'heading', { name: 'Fallback methods' } )
+			.locator( '..' )
+			.getByText( 'Coming soon' )
+	).toBeVisible();
+
+	await adminApp.locator( '#otp-tab-advanced' ).click();
+	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
+	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
+	await expect(
+		advancedPanel.getByRole( 'heading', { name: 'Webhook' } )
+			.locator( '..' )
+			.getByText( 'Coming soon' )
+	).toBeVisible();
 
 	await adminApp.locator( '#otp-tab-general' ).click();
 	const generalPanel = adminApp.locator( '#otp-panel-general' );

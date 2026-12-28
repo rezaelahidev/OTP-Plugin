@@ -312,11 +312,13 @@ export function ToggleControl( {
 export function SettingsCard( {
 	children,
 	title = '',
+	badge,
 	wide = false,
 	className = '',
 }: {
 	title?: string;
 	children: ReactNode;
+	badge?: string;
 	wide?: boolean;
 	className?: string;
 } ) {
@@ -329,6 +331,9 @@ export function SettingsCard( {
 		>
 			<header className="otp-app__card-header">
 				{ title && <h3 className="otp-app__card-title">{ title }</h3> }
+				{ badge && (
+					<span className="otp-app__card-badge">{ badge }</span>
+				) }
 			</header>
 			<div className="otp-app__card-body">{ children }</div>
 		</section>
