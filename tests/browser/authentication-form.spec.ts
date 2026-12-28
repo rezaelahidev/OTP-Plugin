@@ -71,7 +71,26 @@ function renderForm(
 		'<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>' +
 		'<button type="submit" class="mp-otp-auth__submit">' +
 		( purpose === 'registration' ? 'ایجاد حساب کاربری' : 'ارسال کد' ) +
-		'</button><button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
+		'</button>' +
+		( purpose === 'login' ? '<button type="button" data-auth-forgot-trigger>گذرواژه را فراموش کرده‌اید؟</button>' : '' ) +
+		'<button type="button" data-auth-resend hidden disabled>ارسال مجدد رمز</button>' +
+		'</form></section>'
+	);
+}
+
+function renderRecoveryForm(): string {
+	return (
+		'<section class="mp-otp-auth__recovery" data-password-recovery hidden>' +
+		'<h2>بازیابی گذرواژه</h2>' +
+		'<form class="mp-otp-auth__form" data-password-recovery-form>' +
+		'<div data-recovery-phone-step><label for="recovery-phone">شماره موبایل</label><input id="recovery-phone" name="phone" type="tel" required></div>' +
+		'<div data-recovery-code-step hidden><label for="recovery-code">کد بازیابی</label><input id="recovery-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9۰-۹٠-٩]{6}" maxlength="6" data-recovery-code><p class="mp-otp-auth__expiry" data-recovery-expiry></p><p><bdi data-recovery-phone-display></bdi></p><button type="button" data-recovery-change-phone>تغییر شماره</button></div>' +
+		'<div data-recovery-password-step hidden><label for="recovery-password">گذرواژه جدید</label><input id="recovery-password" name="password" type="password" minlength="12" required><label for="recovery-confirmation">تکرار گذرواژه جدید</label><input id="recovery-confirmation" name="password_confirmation" type="password" minlength="12" required data-recovery-confirmation></div>' +
+		'<input type="hidden" name="challenge_id" value="">' +
+		'<p data-recovery-message role="status" aria-live="polite"></p>' +
+		'<button type="submit" data-recovery-submit>ارسال کد بازیابی</button>' +
+		'<button type="button" data-recovery-resend hidden disabled>ارسال مجدد کد بازیابی</button>' +
+		'<button type="button" data-auth-recovery-back>بازگشت به ورود</button>' +
 		'</form></section>'
 	);
 }
@@ -97,11 +116,14 @@ function createMarkup(
 			: '';
 	return (
 		'<div id="otp-auth" class="mp-otp-auth mp-otp-auth--template-' + template + '" dir="' + dir + '" data-rest-base="http://127.0.0.1/wp-json/melipayamak-otp/v1">' +
+		'<div data-auth-main>' +
 		tabs +
 		renderForm( 'login', mode, customFields, options.deliveryChannels || [], options.defaultChannel || 'sms' ) +
 		( customFields
 			? renderForm( 'registration', mode, customFields, options.deliveryChannels || [], options.defaultChannel || 'sms' )
 			: '' ) +
+		'</div>' +
+		renderRecoveryForm() +
 		'</div>'
 	);
 }
@@ -130,6 +152,97 @@ async function loadAuthenticationPage(
 	await page.addScriptTag( { path: authenticationScript } );
 }
 
+
+test( 'completes OTP password recovery without a visitor-selected delivery channel in every verification mode', async ( { page } ) => {
+	let otpPayload: Record< string, unknown > | undefined;
+	let resetPayload: Record< string, unknown > | undefined;
+	let passwordLoginRequests = 0;
+	let otpVerifyRequests = 0;
+
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		otpPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: 'a'.repeat( 64 ),
+				expires_in: 300,
+				resend_after: 30,
+			} ),
+		} );
+	} );
+	await page.route( '**/auth/password/reset', async ( route ) => {
+		resetPayload = route.request().postDataJSON();
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( { reset: true } ),
+		} );
+	} );
+	await page.route( '**/auth/password/login', async ( route ) => {
+		passwordLoginRequests += 1;
+		await route.fulfill( { status: 401, contentType: 'application/json', body: '{}' } );
+	} );
+	await page.route( '**/auth/otp/verify', async ( route ) => {
+		otpVerifyRequests += 1;
+		await route.fulfill( { status: 401, contentType: 'application/json', body: '{}' } );
+	} );
+
+	for ( const mode of [ 'otp', 'password', 'both' ] as const ) {
+		otpPayload = undefined;
+		resetPayload = undefined;
+		await loadAuthenticationPage(
+			page,
+			createMarkup( { mode, customFields: true, dir: mode === 'both' ? 'rtl' : 'ltr' } )
+		);
+
+		await page.getByRole( 'button', { name: 'گذرواژه را فراموش کرده‌اید؟' } ).click();
+		const recovery = page.locator( '[data-password-recovery]' );
+		await expect( recovery ).toBeVisible();
+		await recovery.getByLabel( 'شماره موبایل' ).fill( '09123456789' );
+		await recovery.getByRole( 'button', { name: 'ارسال کد بازیابی' } ).click();
+
+		await expect.poll( () => otpPayload ).toBeDefined();
+		expect( otpPayload ).toEqual( {
+			phone: '09123456789',
+			purpose: 'password_reset',
+		} );
+		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
+			'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد'
+		);
+		await expect( recovery.locator( '[data-recovery-expiry]' ) ).toContainText( '300' );
+		await expect( recovery.getByRole( 'button', { name: /ارسال مجدد تا.*30/ } ) ).toBeDisabled();
+
+		await recovery.getByLabel( 'کد بازیابی' ).fill( '123456' );
+		await recovery.getByLabel( 'گذرواژه جدید' ).fill( 'new-recovery-password-123' );
+		await recovery.getByLabel( 'تکرار گذرواژه جدید' ).fill( 'different-recovery-password' );
+		await recovery.getByRole( 'button', { name: 'تغییر گذرواژه' } ).click();
+		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
+			'گذرواژه و تکرار آن یکسان نیستند'
+		);
+		expect( resetPayload ).toBeUndefined();
+
+		await recovery.getByLabel( 'تکرار گذرواژه جدید' ).fill( 'new-recovery-password-123' );
+		await recovery.getByRole( 'button', { name: 'تغییر گذرواژه' } ).click();
+		await expect.poll( () => resetPayload ).toBeDefined();
+		expect( resetPayload ).toEqual( {
+			phone: '09123456789',
+			challenge_id: 'a'.repeat( 64 ),
+			code: '123456',
+			password: 'new-recovery-password-123',
+			password_confirmation: 'new-recovery-password-123',
+		} );
+		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
+			'گذرواژه با موفقیت تغییر کرد'
+		);
+		expect( passwordLoginRequests ).toBe( 0 );
+		expect( otpVerifyRequests ).toBe( 0 );
+		await recovery.getByRole( 'button', { name: 'بازگشت به ورود' } ).click();
+		await expect( recovery ).toBeHidden();
+		await expect( page.locator( '[data-auth-main]' ) ).toBeVisible();
+	}
+} );
 
 test( 'centers phone numbers with letter spacing and stable LTR digit direction in every template', async ( { page } ) => {
 	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {

@@ -29,6 +29,16 @@ The renderer uses explicit labels, semantic sections, keyboard-operable buttons,
 
 Phone, password, and text/email/phone registration inputs keep their explicit associated labels and present them as floating labels: the label appears inside an empty field and moves above the field on focus or when a value is present. Phone content is right-aligned while its digit direction remains LTR in RTL layouts. Verification uses a separate accessible group of OTP digit controls and does not use this floating-label treatment.
 
+## OTP password recovery (M25)
+
+- Every shared authentication experience exposes a «گذرواژه را فراموش کرده‌اید؟» entry point, regardless of whether login verification mode is OTP, Password, or Both.
+- The recovery panel is rendered once by `AuthenticationFormRenderer` outside the login/registration view container so it can replace the authentication view without being hidden by its parent.
+- Recovery asks for the account phone number, requests an OTP with purpose `password_reset`, then collects the code, new password, and password confirmation.
+- The request body contains only `phone` and `purpose=password_reset`. It never contains a `channel` value or provider transport configuration. The server selects `delivery.default_channel`.
+- The browser displays the same generic accepted message whether or not a verified phone identity exists. The service sends only for a verified identity and creates a silent challenge otherwise.
+- Password and confirmation must match in the browser and again at the REST boundary. The service enforces the password length policy and validates the one-time recovery challenge.
+- A successful reset returns the visitor to the login form. It does not create an authenticated session or redirect as if login succeeded.
+
 ## Delivery and rollout boundary
 
 All templates use the same OTP request route for login, registration, and resend. WordPress validates the private delivery-channel configuration and resolves the selected visitor channel to the server-configured transport through the shared delivery gateway. The browser may submit only `sms` or `voice`; it never selects an SMS sender mode or provider operation. Resend remains bound to the challenge's original channel. Invalid or unavailable configuration uses the delivery-unavailable fallback. See [M23 delivery-channel architecture](m23-delivery-channel-architecture.md) for the current channel/transport contract and [M16.6 sender integration](m16-6-unified-sender-auth-integration.md) for the historical schema-v3 implementation.

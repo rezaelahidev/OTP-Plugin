@@ -173,6 +173,7 @@ final class AuthenticationFormRenderer {
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
+			<div class="mp-otp-auth__main" data-auth-main>
 			<?php if ( $separate ) : ?>
 				<div class="mp-otp-auth__tabs" role="tablist" aria-label="<?php esc_attr_e( 'انتخاب نوع حساب کاربری', 'melipayamak-otp' ); ?>">
 					<button type="button" class="mp-otp-auth__tab is-active" role="tab" id="<?php echo esc_attr( $login_heading_id ); ?>" data-auth-purpose="login" data-auth-tab aria-selected="true" aria-controls="<?php echo esc_attr( $instance_id . '-login-panel' ); ?>" tabindex="0"><?php esc_html_e( 'ورود', 'melipayamak-otp' ); ?></button>
@@ -198,6 +199,8 @@ final class AuthenticationFormRenderer {
 					<button type="button" class="mp-otp-auth__register-link" data-auth-register-trigger><?php esc_html_e( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ); ?></button>
 				<?php endif; ?>
 			<?php endif; ?>
+			</div>
+			<?php echo $this->render_password_recovery_form( $instance_id, $otp_length ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php if ( $show_copyright ) : ?>
 				<footer class="mp-otp-auth__copyright"><?php echo esc_html( $copyright_text ); ?></footer>
 			<?php endif; ?>
@@ -555,6 +558,11 @@ final class AuthenticationFormRenderer {
 				'resend_in'            => __( 'ارسال مجدد تا', 'melipayamak-otp' ),
 				'back_to_login'        => __( 'بازگشت به ورود', 'melipayamak-otp' ),
 				'create_account_cta'   => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
+				'recovery_send_code' => __( 'ارسال کد بازیابی', 'melipayamak-otp' ),
+				'recovery_reset_password' => __( 'تغییر گذرواژه', 'melipayamak-otp' ),
+				'recovery_generic_prompt' => __( 'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد، کد بازیابی برای آن ارسال می‌شود.', 'melipayamak-otp' ),
+				'recovery_password_mismatch' => __( 'گذرواژه و تکرار آن یکسان نیستند.', 'melipayamak-otp' ),
+				'recovery_success' => __( 'گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.', 'melipayamak-otp' ),
 			)
 		);
 		if ( function_exists( 'wp_set_script_translations' ) ) {
@@ -630,6 +638,9 @@ final class AuthenticationFormRenderer {
 			<input type="hidden" name="challenge_id" value="" />
 			<p class="mp-otp-auth__message" data-auth-message role="status" aria-live="polite" tabindex="-1"></p>
 			<button class="mp-otp-auth__submit" type="submit"><?php echo $is_registration ? esc_html__( 'ایجاد حساب کاربری', 'melipayamak-otp' ) : esc_html__( 'ارسال کد', 'melipayamak-otp' ); ?></button>
+			<?php if ( ! $is_registration ) : ?>
+				<button type="button" class="mp-otp-auth__forgot-trigger" data-auth-forgot-trigger><?php esc_html_e( 'گذرواژه را فراموش کرده‌اید؟', 'melipayamak-otp' ); ?></button>
+			<?php endif; ?>
 			<p class="mp-otp-auth__terms">
 				<?php esc_html_e( 'ثبت نام به منزله پذیرش ', 'melipayamak-otp' ); ?>
 				<?php if ( '' !== $terms_url ) : ?>
@@ -643,6 +654,52 @@ final class AuthenticationFormRenderer {
 			</p>
 			<button type="button" class="mp-otp-auth__resend" data-auth-resend hidden disabled><?php esc_html_e( 'ارسال مجدد رمز', 'melipayamak-otp' ); ?></button>
 		</form>
+		<?php
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Renders the shared OTP password-recovery experience.
+	 *
+	 * @param string $instance_id Unique root identifier.
+	 * @param int    $otp_length Configured OTP length.
+	 * @return string
+	 */
+	private function render_password_recovery_form( string $instance_id, int $otp_length ): string {
+		ob_start();
+		?>
+		<section class="mp-otp-auth__recovery" data-password-recovery hidden aria-labelledby="<?php echo esc_attr( 'mp-otp-recovery-heading-' . $instance_id ); ?>">
+			<h2 id="<?php echo esc_attr( 'mp-otp-recovery-heading-' . $instance_id ); ?>"><?php esc_html_e( 'بازیابی گذرواژه', 'melipayamak-otp' ); ?></h2>
+			<p class="mp-otp-auth__recovery-description"><?php esc_html_e( 'شماره موبایل حساب کاربری خود را وارد کنید تا در صورت وجود حساب، کد بازیابی برای شما ارسال شود.', 'melipayamak-otp' ); ?></p>
+			<form method="post" class="mp-otp-auth__form mp-otp-auth__recovery-form" data-password-recovery-form>
+				<div class="mp-otp-auth__field mp-otp-auth__field--floating-label" data-recovery-phone-step>
+					<label for="<?php echo esc_attr( 'mp-otp-recovery-phone-' . $instance_id ); ?>"><?php esc_html_e( 'شماره موبایل', 'melipayamak-otp' ); ?></label>
+					<input id="<?php echo esc_attr( 'mp-otp-recovery-phone-' . $instance_id ); ?>" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required maxlength="32" />
+				</div>
+				<div class="mp-otp-auth__field" data-recovery-code-step hidden>
+					<label for="<?php echo esc_attr( 'mp-otp-recovery-code-' . $instance_id ); ?>"><?php esc_html_e( 'کد بازیابی', 'melipayamak-otp' ); ?></label>
+					<input id="<?php echo esc_attr( 'mp-otp-recovery-code-' . $instance_id ); ?>" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" pattern="[0-9۰-۹٠-٩]{<?php echo esc_attr( (string) $otp_length ); ?>}" maxlength="<?php echo esc_attr( (string) $otp_length ); ?>" data-recovery-code />
+					<p class="mp-otp-auth__expiry" data-recovery-expiry></p>
+					<p class="mp-otp-auth__sent-to"><?php esc_html_e( 'کد بازیابی برای شماره', 'melipayamak-otp' ); ?> <bdi data-recovery-phone-display></bdi> <?php esc_html_e( 'ارسال شده است.', 'melipayamak-otp' ); ?></p>
+					<button type="button" class="mp-otp-auth__change-phone" data-recovery-change-phone><?php esc_html_e( 'تغییر شماره', 'melipayamak-otp' ); ?></button>
+				</div>
+				<div class="mp-otp-auth__recovery-password" data-recovery-password-step hidden>
+					<div class="mp-otp-auth__field mp-otp-auth__field--floating-label">
+						<label for="<?php echo esc_attr( 'mp-otp-recovery-password-' . $instance_id ); ?>"><?php esc_html_e( 'گذرواژه جدید', 'melipayamak-otp' ); ?></label>
+						<input id="<?php echo esc_attr( 'mp-otp-recovery-password-' . $instance_id ); ?>" name="password" type="password" autocomplete="new-password" placeholder=" " minlength="12" maxlength="4096" required />
+					</div>
+					<div class="mp-otp-auth__field mp-otp-auth__field--floating-label">
+						<label for="<?php echo esc_attr( 'mp-otp-recovery-confirmation-' . $instance_id ); ?>"><?php esc_html_e( 'تکرار گذرواژه جدید', 'melipayamak-otp' ); ?></label>
+						<input id="<?php echo esc_attr( 'mp-otp-recovery-confirmation-' . $instance_id ); ?>" name="password_confirmation" type="password" autocomplete="new-password" placeholder=" " minlength="12" maxlength="4096" required data-recovery-confirmation />
+					</div>
+				</div>
+				<input type="hidden" name="challenge_id" value="" />
+				<p class="mp-otp-auth__message" data-recovery-message role="status" aria-live="polite" tabindex="-1"></p>
+				<button class="mp-otp-auth__submit" type="submit" data-recovery-submit><?php esc_html_e( 'ارسال کد بازیابی', 'melipayamak-otp' ); ?></button>
+				<button type="button" class="mp-otp-auth__resend" data-recovery-resend hidden disabled><?php esc_html_e( 'ارسال مجدد کد بازیابی', 'melipayamak-otp' ); ?></button>
+				<button type="button" class="mp-otp-auth__forgot-trigger" data-auth-recovery-back><?php esc_html_e( 'بازگشت به ورود', 'melipayamak-otp' ); ?></button>
+			</form>
+		</section>
 		<?php
 		return (string) ob_get_clean();
 	}
