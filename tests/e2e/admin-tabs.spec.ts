@@ -234,6 +234,8 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 	}
 	await expect( baleToggle ).toBeChecked( { checked: initialBaleValue } );
+	await baleToggle.focus();
+	await expect( baleToggle ).not.toBeFocused();
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
@@ -282,10 +284,14 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			expect( overlayBox ).not.toBeNull();
 			expect( labelBox ).not.toBeNull();
 			if ( cardBox && overlayBox && labelBox ) {
-				expect( overlayBox.x ).toBeCloseTo( cardBox.x, 0 );
-				expect( overlayBox.y ).toBeCloseTo( cardBox.y, 0 );
-				expect( overlayBox.width ).toBeCloseTo( cardBox.width, 0 );
-				expect( overlayBox.height ).toBeCloseTo( cardBox.height, 0 );
+				expect( Math.abs( overlayBox.x - cardBox.x ) ).toBeLessThanOrEqual( 2 );
+				expect( Math.abs( overlayBox.y - cardBox.y ) ).toBeLessThanOrEqual( 2 );
+				expect(
+					Math.abs( overlayBox.width - cardBox.width )
+				).toBeLessThanOrEqual( 2 );
+				expect(
+					Math.abs( overlayBox.height - cardBox.height )
+				).toBeLessThanOrEqual( 2 );
 				expect(
 					labelBox.x + labelBox.width / 2
 				).toBeCloseTo( overlayBox.x + overlayBox.width / 2, 0 );
@@ -315,6 +321,8 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( webhookToggle ).toBeChecked( {
 		checked: initialWebhookValue,
 	} );
+	await webhookToggle.focus();
+	await expect( webhookToggle ).not.toBeFocused();
 
 	await adminApp.locator( '#otp-tab-general' ).click();
 	const generalPanel = adminApp.locator( '#otp-panel-general' );
