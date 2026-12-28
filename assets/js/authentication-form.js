@@ -128,6 +128,7 @@
 			this.deliverySelector = form.querySelector(
 				'[data-delivery-selector]'
 			);
+			this.forgotTrigger = form.querySelector( '[data-auth-forgot-trigger]' );
 			this.resendTimer = null;
 			this.expiryTimer = null;
 			this.expiryMessage = form.querySelector( '[data-auth-expiry]' );
@@ -176,6 +177,9 @@
 					  ( this.model.mode === 'both' &&
 							this.phoneInput.value.trim().length >= 7 );
 			this.passwordField.hidden = ! shouldShow;
+			if ( this.forgotTrigger ) {
+				this.forgotTrigger.hidden = this.model.purpose === 'registration';
+			}
 			if ( this.deliverySelector ) {
 				this.deliverySelector.hidden = this.model.method === 'password';
 			}
@@ -1009,6 +1013,271 @@
 		}
 	}
 
+	class PasswordRecoveryController {
+		constructor( root, section ) {
+			this.root = root;
+			this.section = section;
+			this.form = section.querySelector( '[data-password-recovery-form]' );
+			this.main = root.querySelector( '[data-auth-main]' );
+			this.phoneStep = section.querySelector( '[data-recovery-phone-step]' );
+			this.codeStep = section.querySelector( '[data-recovery-code-step]' );
+			this.passwordStep = section.querySelector( '[data-recovery-password-step]' );
+			this.phoneInput = this.form.querySelector( '[name="phone"]' );
+			this.codeInput = this.form.querySelector( '[name="code"]' );
+			this.passwordInput = this.form.querySelector( '[name="password"]' );
+			this.confirmationInput = this.form.querySelector( '[name="password_confirmation"]' );
+			this.challengeInput = this.form.querySelector( '[name="challenge_id"]' );
+			this.phoneDisplay = section.querySelector( '[data-recovery-phone-display]' );
+			this.message = section.querySelector( '[data-recovery-message]' );
+			this.submitButton = section.querySelector( '[data-recovery-submit]' );
+			this.resend = section.querySelector( '[data-recovery-resend]' );
+			this.back = section.querySelector( '[data-auth-recovery-back]' );
+			this.changePhone = section.querySelector( '[data-recovery-change-phone]' );
+			this.resendTimer = null;
+			this.bind();
+		}
+
+		showMessage( message, error = false ) {
+			if ( ! this.message ) {
+				return;
+			}
+			this.message.textContent = message;
+			this.message.classList.toggle( 'is-error', error );
+			this.message.classList.toggle( 'is-success', ! error && Boolean( message ) );
+			this.message.setAttribute( 'role', error ? 'alert' : 'status' );
+			this.message.setAttribute( 'aria-live', error ? 'assertive' : 'polite' );
+			if ( message ) {
+				this.message.focus();
+			}
+		}
+
+		setBusy( busy ) {
+			this.form.setAttribute( 'aria-busy', busy ? 'true' : 'false' );
+			this.submitButton.disabled = busy;
+		}
+
+		async request( endpoint, payload ) {
+			let response;
+			try {
+				response = await fetch(
+					this.root.dataset.restBase + '/auth/' + endpoint,
+					{
+						method: 'POST',
+						credentials: 'same-origin',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify( payload ),
+					}
+				);
+			} catch ( error ) {
+				throw new Error( t( 'network_error', 'ارتباط با سرور برقرار نشد. دوباره تلاش کنید.' ) );
+			}
+
+			let result = {};
+			try {
+				const parsed = await response.json();
+				result = parsed && typeof parsed === 'object' ? parsed : {};
+			} catch ( error ) {
+				throw new Error( t( 'invalid_server_response', 'پاسخ سرور قابل خواندن نبود.' ) );
+			}
+
+			if ( ! response.ok ) {
+				const message = result.code === 'otp_rate_limited' || response.status === 429
+					? t( 'otp_rate_limited', 'لطفاً پیش از تلاش دوباره کمی صبر کنید.' )
+					: result.code === 'otp_delivery_unavailable'
+						? t( 'otp_delivery_unavailable', 'در حال حاضر امکان ارسال کد وجود ندارد. لطفاً بعداً دوباره تلاش کنید.' )
+						: result.code === 'otp_challenge_unavailable'
+							? t( 'otp_challenge_unavailable', 'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.' )
+							: t( 'authentication_failed', 'اطلاعات واردشده معتبر نیست. لطفاً دوباره بررسی کنید.' );
+				throw new Error( message );
+			}
+			return result;
+		}
+
+		setRecoveryStep( active ) {
+			this.phoneStep.hidden = active !== 'phone';
+			this.codeStep.hidden = active === 'phone' || active === 'complete';
+			this.passwordStep.hidden = active === 'phone' || active === 'complete';
+			this.phoneInput.required = active === 'phone';
+			this.codeInput.required = active === 'code';
+			this.passwordInput.required = active === 'code';
+			this.confirmationInput.required = active === 'code';
+			this.submitButton.hidden = active === 'complete';
+			if ( this.resend ) {
+				this.resend.hidden = active !== 'code';
+			}
+			if ( active === 'phone' ) {
+				this.submitButton.textContent = t( 'recovery_send_code', 'ارسال کد بازیابی' );
+			} else if ( active === 'code' ) {
+				this.submitButton.textContent = t( 'recovery_reset_password', 'تغییر گذرواژه' );
+			}
+		}
+
+		resetForm() {
+			if ( this.resendTimer ) {
+				window.clearTimeout( this.resendTimer );
+				this.resendTimer = null;
+			}
+			this.challengeInput.value = '';
+			this.codeInput.value = '';
+			this.passwordInput.value = '';
+			this.confirmationInput.value = '';
+			this.phoneDisplay.textContent = '';
+			this.setRecoveryStep( 'phone' );
+			this.resend.hidden = true;
+			this.resend.disabled = true;
+			this.showMessage( '', false );
+		}
+
+		showRecovery() {
+			if ( this.main ) {
+				this.main.hidden = true;
+			}
+			this.section.hidden = false;
+			this.resetForm();
+			this.phoneInput.focus();
+		}
+
+		showAuthentication() {
+			this.section.hidden = true;
+			if ( this.main ) {
+				this.main.hidden = false;
+			}
+			this.resetForm();
+			const loginPhone = this.main && this.main.querySelector(
+				'[data-purpose="login"] [name="phone"]'
+			);
+			if ( loginPhone ) {
+				loginPhone.focus();
+			}
+		}
+
+		startResendCooldown( seconds ) {
+			if ( ! this.resend ) {
+				return;
+			}
+			if ( this.resendTimer ) {
+				window.clearTimeout( this.resendTimer );
+			}
+			const delay = Math.max( 0, Number( seconds ) || 0 );
+			this.resend.hidden = false;
+			this.resend.disabled = delay > 0;
+			if ( delay > 0 ) {
+				this.resendTimer = window.setTimeout( () => {
+					this.resend.disabled = false;
+					this.resendTimer = null;
+				}, delay * 1000 );
+			}
+		}
+
+		async requestOtp( resend = false ) {
+			const payload = {
+				phone: this.phoneInput.value.trim(),
+				purpose: 'password_reset',
+			};
+			if ( resend && this.challengeInput.value ) {
+				payload.resend_challenge_id = this.challengeInput.value;
+			}
+			const result = await this.request( 'otp/request', payload );
+			if ( typeof result.challenge_id !== 'string' || ! /^[a-f0-9]{64}$/.test( result.challenge_id ) ) {
+				throw new Error( t( 'invalid_server_response', 'پاسخ سرور قابل خواندن نبود.' ) );
+			}
+			this.challengeInput.value = result.challenge_id;
+			if ( resend ) {
+				this.codeInput.value = '';
+			}
+			this.phoneDisplay.textContent = this.phoneInput.value.trim();
+			this.setRecoveryStep( 'code' );
+			this.startResendCooldown( result.resend_after );
+			this.showMessage(
+				t(
+					'recovery_generic_prompt',
+					'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد، کد بازیابی برای آن ارسال می‌شود.'
+				)
+			);
+			this.codeInput.focus();
+		}
+
+		async resetPassword() {
+			if ( this.passwordInput.value !== this.confirmationInput.value ) {
+				this.showMessage(
+					t( 'recovery_password_mismatch', 'گذرواژه و تکرار آن یکسان نیستند.' ),
+					true
+				);
+				this.confirmationInput.focus();
+				return;
+			}
+			await this.request( 'password/reset', {
+				phone: this.phoneInput.value.trim(),
+				challenge_id: this.challengeInput.value,
+				code: this.codeInput.value.trim(),
+				password: this.passwordInput.value,
+				password_confirmation: this.confirmationInput.value,
+			} );
+			this.setRecoveryStep( 'complete' );
+			this.resend.hidden = true;
+			this.showMessage(
+				t( 'recovery_success', 'گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.' )
+			);
+			this.back.focus();
+		}
+
+		async handleSubmit() {
+			if ( ! this.challengeInput.value ) {
+				await this.requestOtp();
+				return;
+			}
+			await this.resetPassword();
+		}
+
+		bind() {
+			this.root.querySelectorAll( '[data-auth-forgot-trigger]' ).forEach( ( trigger ) => {
+				trigger.addEventListener( 'click', () => this.showRecovery() );
+			} );
+			this.back.addEventListener( 'click', () => this.showAuthentication() );
+			this.changePhone.addEventListener( 'click', () => {
+				this.resetForm();
+				this.phoneInput.focus();
+			} );
+			this.form.addEventListener( 'submit', async ( event ) => {
+				event.preventDefault();
+				if ( this.form.getAttribute( 'aria-busy' ) === 'true' ) {
+					return;
+				}
+				if ( ! this.form.checkValidity() ) {
+					this.form.reportValidity();
+					return;
+				}
+				this.setBusy( true );
+				this.showMessage( '', false );
+				try {
+					await this.handleSubmit();
+				} catch ( error ) {
+					this.showMessage(
+						error instanceof Error
+							? error.message
+							: t( 'request_error', 'انجام درخواست ممکن نشد. دوباره تلاش کنید.' ),
+						true
+					);
+				} finally {
+					this.setBusy( false );
+				}
+			} );
+			this.resend.addEventListener( 'click', async () => {
+				if ( this.resend.disabled || ! this.challengeInput.value || this.form.getAttribute( 'aria-busy' ) === 'true' ) {
+					return;
+				}
+				this.setBusy( true );
+				try {
+					await this.requestOtp( true );
+				} catch ( error ) {
+					this.showMessage( error.message, true );
+				} finally {
+					this.setBusy( false );
+				}
+			} );
+		}
+	}
+
 	const initialize = ( root ) => {
 		if ( root.dataset.authInitialized === 'true' ) {
 			return;
@@ -1018,6 +1287,11 @@
 		root.querySelectorAll( '[data-otp-auth-form]' ).forEach( ( form ) => {
 			new AuthenticationFormController( root, form );
 		} );
+
+		const recovery = root.querySelector( '[data-password-recovery]' );
+		if ( recovery ) {
+			new PasswordRecoveryController( root, recovery );
+		}
 
 		const tabs = root.querySelectorAll(
 			'[data-auth-purpose][data-auth-tab]'
