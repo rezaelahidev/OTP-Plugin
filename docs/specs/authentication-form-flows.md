@@ -35,9 +35,10 @@ Phone, password, and text/email/phone registration inputs keep their explicit as
 - The recovery panel is rendered once by `AuthenticationFormRenderer` outside the login/registration view container so it can replace the authentication view without being hidden by its parent.
 - Recovery asks for the account phone number, requests an OTP with purpose `password_reset`, then collects the code, new password, and password confirmation.
 - The request body contains only `phone` and `purpose=password_reset`. It never contains a `channel` value or provider transport configuration. The server selects `delivery.default_channel`.
-- The browser displays the same generic accepted message whether or not a verified phone identity exists. The service sends only for a verified identity and creates a silent challenge otherwise.
+- The browser displays the same generic accepted message whether or not a verified phone identity exists. The service sends only for a verified identity and creates a silent challenge otherwise. Definitively rejected delivery is normalized to a silent challenge; indeterminate delivery keeps the possibly delivered challenge active while preserving the same accepted response shape.
 - Password and confirmation must match in the browser and again at the REST boundary. The service enforces the password length policy and validates the one-time recovery challenge.
 - A successful reset returns the visitor to the login form. It does not create an authenticated session or redirect as if login succeeded.
+- The recovery request response supplies `expires_in` and `resend_after`; the form displays the expiry countdown and disables resend until the server-provided resend delay elapses. A successful resend clears the previously entered code and refreshes both countdowns from the new response.
 
 ## Delivery and rollout boundary
 
