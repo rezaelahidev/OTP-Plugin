@@ -220,4 +220,21 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 
 		$this->assertSame( '/theme/page.php', $registrar->load_classic_template( '/theme/page.php' ) );
 	}
+
+	public function test_landing_shell_preserves_renderer_owned_form_width_and_alignment(): void {
+		$shell_style = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-landing-page.css' );
+		$form_style  = file_get_contents( dirname( __DIR__, 2 ) . '/assets/css/authentication-form.css' );
+
+		$this->assertIsString( $shell_style );
+		$this->assertIsString( $form_style );
+		$this->assertStringContainsString( 'width: min(var(--mp-otp-width, 34rem), 100%)', $form_style );
+		$this->assertStringContainsString( 'width: min(var(--mp-otp-width, 64rem), 100%)', $form_style );
+		$this->assertStringContainsString( '.mp-otp-auth--align-left', $form_style );
+		$this->assertStringContainsString( '.mp-otp-auth--align-center', $form_style );
+		$this->assertStringContainsString( '.mp-otp-auth--align-right', $form_style );
+		$this->assertStringNotContainsString( '.mp-otp-auth {', $shell_style );
+		$this->assertStringContainsString( '.wp-block-post-content', $shell_style );
+		$this->assertStringContainsString( 'max-width: 100% !important;', $shell_style );
+	}
+
 }

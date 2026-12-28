@@ -6,6 +6,7 @@ import {
 
 const baseUrl = getLocalBaseUrl();
 const pageId = process.env.WP_E2E_PAGE_ID;
+const landingPageId = process.env.WP_E2E_LANDING_PAGE_ID;
 
 test.beforeEach( async ( { page } ) => {
 	await assertLocalTargetResolvesLocally( baseUrl );
@@ -102,4 +103,95 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 		)
 	);
 	expect( authenticationStylesheetLoaded ).toBe( true );
+} );
+
+
+test( 'landing page shell preserves saved Styles width against block-theme constraints', async ( {
+	page,
+} ) => {
+	test.skip(
+		! landingPageId,
+		'WP_E2E_LANDING_PAGE_ID is provided by the wp-env fixture setup.'
+	);
+
+	const response = await page.goto(
+		new URL( `/?page_id=${ encodeURIComponent( landingPageId as string ) }`, baseUrl ).href
+	);
+	expect(
+		response?.ok(),
+		`Landing page request failed: ${ response?.status() ?? 'no response' }`
+	).toBeTruthy();
+
+	await expect( page.locator( 'body' ) ).toHaveClass( /mp-otp-authentication-page/ );
+	await expect( page.locator( '.mp-otp-authentication-page__main' ) ).toBeVisible();
+	await expect( page.locator( '.mp-otp-authentication-page__content .wp-block-post-content' ) ).toBeVisible();
+
+	// Simulate common block-theme constraints and broad theme layout rules.
+	await page.addStyleTag( {
+		content: `
+			body { margin: 8px !important; padding: 24px !important; }
+			main { display: block !important; min-height: 0 !important; padding: 0 !important; }
+			.wp-block-post-content {
+				width: 650px !important;
+				max-width: 650px !important;
+				margin-inline: auto !important;
+			}
+		`,
+	} );
+
+	const form = page.locator( '.mp-otp-auth' ).first();
+	await expect( form ).toHaveClass( /mp-otp-auth--unified/ );
+
+	for ( const direction of [ 'ltr', 'rtl' ] ) {
+		await page.evaluate( ( dir ) => {
+			document.documentElement.dir = dir;
+		}, direction );
+
+		for ( const viewportWidth of [ 1440, 768, 390, 360, 320 ] ) {
+			await page.setViewportSize( { width: viewportWidth, height: 900 } );
+
+			const metrics = await page.evaluate( () => {
+				const main = document.querySelector( '.mp-otp-authentication-page__main' );
+				const content = document.querySelector( '.mp-otp-authentication-page__content' );
+				const postContent = document.querySelector( '.wp-block-post-content' );
+				const formElement = document.querySelector( '.mp-otp-auth' );
+				if ( ! main || ! content || ! postContent || ! formElement ) {
+					throw new Error( 'Landing page layout elements are missing.' );
+				}
+				const mainRect = main.getBoundingClientRect();
+				const contentRect = content.getBoundingClientRect();
+				const formRect = formElement.getBoundingClientRect();
+				const mainStyle = getComputedStyle( main );
+				return {
+					mainDisplay: mainStyle.display,
+					mainMinHeight: mainStyle.minHeight,
+					contentWidth: contentRect.width,
+					formWidth: formRect.width,
+					formCenter: formRect.left + formRect.width / 2,
+					contentCenter: contentRect.left + contentRect.width / 2,
+					documentWidth: document.documentElement.clientWidth,
+					documentScrollWidth: document.documentElement.scrollWidth,
+					formVariable: getComputedStyle( formElement ).getPropertyValue( '--mp-otp-width' ).trim(),
+				};
+			} );
+
+			expect( metrics.mainDisplay ).toBe( 'grid' );
+			expect( metrics.mainMinHeight ).not.toBe( '0px' );
+			expect( metrics.formVariable ).toBe( '720px' );
+			expect( Math.abs( metrics.formCenter - metrics.contentCenter ) ).toBeLessThanOrEqual( 1 );
+			expect( metrics.documentScrollWidth ).toBeLessThanOrEqual( metrics.documentWidth );
+			expect( metrics.formWidth ).toBeLessThanOrEqual( metrics.contentWidth );
+		}
+	}
+
+	await page.setViewportSize( { width: 1440, height: 900 } );
+	const desktopWidth = await form.evaluate( ( element ) => element.getBoundingClientRect().width );
+	expect( desktopWidth ).toBeCloseTo( 720, 0 );
+
+	const shellStylesheetLoaded = await page.evaluate( () =>
+		Array.from( document.styleSheets ).some( ( stylesheet ) =>
+			stylesheet.href?.includes( 'authentication-landing-page.css' )
+		)
+	);
+	expect( shellStylesheetLoaded ).toBe( true );
 } );

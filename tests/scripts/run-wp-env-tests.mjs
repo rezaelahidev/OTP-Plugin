@@ -4,6 +4,7 @@ import { readFile, writeFile, unlink } from 'node:fs/promises';
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const npxCommand = process.platform === 'win32' ? 'npx.cmd' : 'npx';
 const pageSlug = 'otp-auth-e2e';
+const landingPageSlug = 'otp-auth-landing-e2e';
 const pageContent =
 	'[melipayamak_otp_auth] ' +
 	'[melipayamak_otp_auth template="snapp" content_width="620" accent_color="#1769aa"] ' +
@@ -74,6 +75,7 @@ async function getPublishedPageId( slug ) {
 let environmentMayBeRunning = false;
 let fixtureId = '';
 let blockFixtureId = '';
+let landingFixtureId = '';
 let logsSeeded = false;
 let originalEnvFile = null;
 let envFileExisted = false;
@@ -161,6 +163,45 @@ try {
 		`wp post update ${ blockFixtureId } --post_content='${ shellSafeBlockPageContent }'`,
 	] );
 
+
+	console.log( '\n[wp-env] Creating the temporary authentication landing-page test fixture.' );
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'post',
+		'create',
+		'--post_type=page',
+		'--post_status=publish',
+		`--post_name=${ landingPageSlug }`,
+		'--post_title=OTP Authentication Landing E2E',
+		'--post_content=[melipayamak_otp_auth]',
+	] );
+	landingFixtureId = await getPublishedPageId( landingPageSlug );
+
+	if ( ! /^\d+$/.test( landingFixtureId ) ) {
+		throw new Error( `Could not determine the landing-page fixture ID for "${ landingPageSlug }".` );
+	}
+
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'post',
+		'meta',
+		'update',
+		landingFixtureId,
+		'_wp_page_template',
+		'otp-plugin//authentication-landing-page',
+	] );
+	await wpEnv( [
+		'run',
+		'cli',
+		'wp',
+		'eval',
+		"$settings = get_option( 'melipayamak_otp_settings', array() ); if ( ! is_array( $settings ) ) { $settings = array(); } if ( ! isset( $settings['styles'] ) || ! is_array( $settings['styles'] ) ) { $settings['styles'] = array(); } $settings['styles']['content_width'] = 720; update_option( 'melipayamak_otp_settings', $settings );",
+	] );
+
 	console.log( '\n[wp-env] Seeding a synthetic operational log record.' );
 	await wpEnv( [
 		'run',
@@ -182,6 +223,7 @@ try {
 				WP_ADMIN_PASSWORD: process.env.WP_ADMIN_PASSWORD || 'password',
 				WP_E2E_PAGE_ID: fixtureId,
 				WP_E2E_BLOCK_PAGE_ID: blockFixtureId,
+				WP_E2E_LANDING_PAGE_ID: landingFixtureId,
 			},
 		}
 	);
@@ -207,6 +249,17 @@ try {
 				process.exitCode = 1;
 			}
 		}
+
+		if ( landingFixtureId ) {
+			try {
+				console.log( '\n[wp-env] Removing the temporary authentication landing-page fixture.' );
+				await wpEnv( [ 'run', 'cli', 'wp', 'post', 'delete', landingFixtureId, '--force' ] );
+			} catch ( error ) {
+				console.error( 'Could not remove the authentication landing-page fixture:', error );
+				process.exitCode = 1;
+			}
+		}
+
 		if ( blockFixtureId ) {
 			try {
 				console.log( '\n[wp-env] Removing the temporary block editor test page.' );
