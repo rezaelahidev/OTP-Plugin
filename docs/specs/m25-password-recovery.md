@@ -1,7 +1,7 @@
 # M25 — OTP Password Recovery
 
 ## Status
-M25.1 service policy and M25.2 password-only channel presentation are merged. M25.3 REST and shared frontend implementation is in review.
+M25.1 service policy, M25.2 password-only channel presentation, and M25.3 REST/shared frontend implementation are merged. M25.4 security, regression, localization, and documentation verification remains in progress.
 
 ## Objective
 Add password recovery as a separate OTP challenge purpose. Password recovery must remain available when `login_register.verification_mode` is `password`, without enabling OTP login in that mode.
@@ -11,7 +11,7 @@ Add password recovery as a separate OTP challenge purpose. Password recovery mus
 - Recovery requests use only `delivery.default_channel`; a visitor-supplied channel is rejected.
 - Resends remain bound to the channel stored on the original challenge.
 - Only a verified phone identity may receive a deliverable recovery code.
-- Unknown or unverified identities receive a non-deliverable challenge with the same accepted response shape, preserving account-enumeration resistance.
+- Unknown or unverified identities receive a non-deliverable challenge. If delivery for a verified identity is definitively rejected, the service substitutes the same silent challenge; if delivery is indeterminate, it keeps the possibly delivered challenge active. Both recovery outcomes return the same accepted response shape, preserving account-enumeration resistance.
 - A recovery challenge can authorize only a password reset. It cannot authenticate a user or register an account.
 - A login or registration challenge cannot authorize a password reset.
 - A successful reset uses WordPress password/session APIs, consumes the challenge once, and does not sign the visitor in.
@@ -50,7 +50,39 @@ When verification mode is `password`, login and registration forms omit every vi
 - The visitor flow requests a code, then submits the code, new password, and confirmation. It returns to the login form after success; it does not automatically sign the visitor in.
 - Recovery feedback is generic for existing and unknown phone identities. The request payload never includes a visitor-selected delivery channel.
 
+## Recovery timing feedback
+
+The accepted OTP request response includes `expires_in` and `resend_after`. The shared recovery panel displays the expiry countdown and disables its resend action for the configured resend delay, then enables it when the countdown reaches zero. These values are server-provided durations; the browser does not infer or hardcode the OTP policy. Browser regression coverage asserts both displayed values.
+
 ## Implementation boundaries
+
+M25.1 owns service policy and challenge security. M25.2 owns password-only channel presentation. M25.3 owns the public REST boundary and shared visitor recovery flow. M25.4 owns the final regression/security review and remaining documentation reconciliation.
+
+## M25.4 — Verification traceability
+
+| Requirement area | Evidence in repository | Current evidence status |
+|---|---|---|
+| Recovery in OTP, Password, and Both modes | `AuthenticationServiceTest::test_password_recovery_is_independent_of_every_login_verification_mode`; browser test `completes OTP password recovery without a visitor-selected delivery channel in every verification mode` | Tests authored; not executed |
+| Default channel and no visitor override | `test_password_recovery_is_available_in_password_mode_and_uses_the_configured_default_channel`; `test_password_recovery_rejects_a_visitor_selected_channel`; browser request-payload assertions | Tests authored; not executed |
+| Account-enumeration resistance | Known/unknown response-shape test plus rejected and indeterminate delivery regression tests | Tests authored; not executed |
+| Challenge purpose, expiry, attempts, and replay | Wrong-purpose, invalid-code, expired-challenge, replay, and failed-attempt-limit service tests | Tests authored; not executed |
+| No automatic login after reset | `test_recovery_challenge_resets_password_without_authenticating_the_user` | Test authored; not executed |
+| Recovery timing and resend behavior | Browser assertions for `expires_in` and `resend_after`; recovery resend regression asserts code clearing and refreshed countdowns | Tests authored; not executed |
+| Persian localization catalogs | Recovery strings present in POT and PO; PO/POT msgid sets both contain 636 entries; compiled MO contains all 13 recovery strings | Static catalog inspection only; `msgfmt` not run |
+
+### Validation status
+
+- PHPUnit, Playwright, PHP lint, JavaScript lint, and the repository's localization validation commands have not been executed for this task.
+- No CI run has been initiated.
+- The security review in this task is a focused source-code inspection and remediation, not an independent review by a separate agent/context. The independent-review acceptance criterion remains open until a distinct reviewer examines the integrated diff.
+- Automated tests use the repository's fake delivery gateway; no live SMS or voice delivery is part of this work.
+
+## Security invariants
+- Preserve phone normalization, keyed phone/IP digests, OTP HMAC, expiry, attempt limits, resend cooldown, request throttles, privacy-safe logging, and failed-delivery cleanup.
+- Never expose whether a phone identity exists.
+- Never log phone numbers, passwords, OTP values, or challenge identifiers.
+- Never invoke a live SMS or voice provider from automated tests.
+
 
 M25.1 owns service policy and challenge security. M25.2 owns password-only channel presentation. M25.3 owns the public REST boundary and shared visitor recovery flow. M25.4 owns the final regression/security review and remaining documentation reconciliation.
 

@@ -492,6 +492,43 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->assertSame( $delivered_code, $this->delivery->code );
 	}
 
+	public function test_rejected_recovery_delivery_returns_the_same_accepted_shape_as_an_unknown_identity(): void {
+		$this->add_verified_user( 36, '+989123456775', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->delivery->fail = true;
+
+		$known = $this->service->request_otp( '09123456775', '192.0.2.36', 'password_reset' );
+		$unknown = $this->service->request_otp( '09123456774', '192.0.2.37', 'password_reset' );
+
+		$this->assertIsArray( $known );
+		$this->assertIsArray( $unknown );
+		$this->assertSame( array_keys( $unknown ), array_keys( $known ) );
+		$this->assertTrue( $known['accepted'] );
+		$this->assertSame( 'password_reset', $this->database->challenges[ $known['challenge_id'] ]->purpose );
+		$this->assertSame( '', $this->delivery->code );
+		$this->assertCount( 2, $this->database->challenges );
+	}
+
+	public function test_indeterminate_recovery_delivery_keeps_the_challenge_and_returns_an_accepted_shape(): void {
+		$this->add_verified_user( 37, '+989123456773', 'old-password-123' );
+		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->delivery->indeterminate = true;
+
+		$result = $this->service->request_otp( '09123456773', '192.0.2.38', 'password_reset' );
+
+		$this->assertIsArray( $result );
+		$this->assertTrue( $result['accepted'] );
+		$this->assertSame( 'password_reset', $this->database->challenges[ $result['challenge_id'] ]->purpose );
+		$this->assertNull( $this->database->challenges[ $result['challenge_id'] ]->consumed_at );
+		$this->assertSame( '', $this->delivery->code );
+	}
+
 	public function test_recovery_challenge_resets_password_without_authenticating_the_user(): void {
 		$this->add_verified_user( 26, '+989123456784', 'old-password-123' );
 		$settings = Settings::defaults();

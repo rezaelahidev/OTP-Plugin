@@ -1235,6 +1235,10 @@
 				throw new Error( t( 'invalid_server_response', 'پاسخ سرور قابل خواندن نبود.' ) );
 			}
 			this.challengeInput.value = result.challenge_id;
+			if ( resend ) {
+				// A replacement challenge invalidates the previously entered code.
+				this.codeInput.value = '';
+			}
 			this.phoneDisplay.textContent = this.phoneInput.value.trim();
 			this.setRecoveryStep( 'code' );
 			this.startResendCountdown( result.resend_after );
