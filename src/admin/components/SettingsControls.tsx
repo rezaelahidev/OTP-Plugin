@@ -1,4 +1,6 @@
+import { ColorPicker } from '@wordpress/components';
 import { useEffect, useRef, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 import type { ChangeEvent, ReactNode } from 'react';
 
 type FieldProps = {
@@ -100,6 +102,96 @@ export function TextControl( {
 				type={ type }
 				value={ value }
 			/>
+		</SettingsField>
+	);
+}
+
+type ColorPickerControlProps = {
+	id: string;
+	label: string;
+	value: string;
+	onChange: ( value: string ) => void;
+	error?: string;
+};
+
+/**
+ * Accessible color control that keeps the empty value as template inheritance.
+ *
+ * The picker is mounted only when opened, so its default color is never saved
+ * unless the user actively chooses a color.
+ */
+export function ColorPickerControl( {
+	id,
+	label,
+	value,
+	onChange,
+	error,
+}: ColorPickerControlProps ) {
+	const [ isOpen, setIsOpen ] = useState( false );
+	const pickerId = `${ id }-picker`;
+
+	const handleColorChange = ( color: string ) => {
+		if ( /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test( color ) ) {
+			onChange( color.toLowerCase() );
+		}
+	};
+
+	const resetColor = () => {
+		onChange( '' );
+		setIsOpen( false );
+	};
+
+	return (
+		<SettingsField error={ error } id={ id } label={ label }>
+			<div className="otp-app__color-control">
+				<div className="otp-app__color-actions">
+					<button
+						aria-controls={ pickerId }
+						aria-describedby={ error ? `${ id }-error` : undefined }
+						aria-expanded={ isOpen }
+						aria-invalid={ error ? true : undefined }
+						className="otp-app__color-trigger"
+						id={ id }
+						onClick={ () => setIsOpen( ! isOpen ) }
+						type="button"
+					>
+						<span
+							aria-hidden="true"
+							className={ `otp-app__color-swatch ${ value ? '' : 'otp-app__color-swatch--inherited' }` }
+							style={ value ? { backgroundColor: value } : undefined }
+						/>
+						<span className="otp-app__color-value">
+							{ value || '—' }
+						</span>
+					</button>
+					{ value && (
+						<button
+							className="otp-app__color-reset"
+							onClick={ resetColor }
+							type="button"
+						>
+							{ __( 'Reset', 'melipayamak-otp' ) }
+						</button>
+					) }
+				</div>
+				<div
+					aria-label={ label }
+					className="otp-app__color-picker"
+					hidden={ ! isOpen }
+					id={ pickerId }
+					role="region"
+				>
+					{ isOpen && (
+						<ColorPicker
+							color={ value || undefined }
+							copyFormat="hex"
+							defaultValue="#000000"
+							enableAlpha={ false }
+							onChange={ handleColorChange }
+						/>
+					) }
+				</div>
+			</div>
 		</SettingsField>
 	);
 }

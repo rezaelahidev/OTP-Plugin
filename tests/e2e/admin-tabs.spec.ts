@@ -136,6 +136,27 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( adminApp.locator( `#${ controlId }` ) ).toBeVisible();
 	}
 
+	const colorControlIds = [
+		'style-background-color',
+		'style-text-color',
+		'style-accent-color',
+		'style-border-color',
+	];
+
+	for ( const colorControlId of colorControlIds ) {
+		const trigger = adminApp.locator( `#${ colorControlId }` );
+		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
+		await trigger.click();
+		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'true' );
+		await expect(
+			adminApp.locator(
+				`#${ colorControlId }-picker .react-colorful`
+			)
+		).toBeVisible();
+		await trigger.click();
+		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
+	}
+
 	await expect(
 		adminApp.locator( '#authentication-template' )
 	).toHaveValue( 'basic' );
@@ -683,7 +704,6 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 	}
 } );
 
-
 test( 'Logs opt-in preference persists and explains its local-only behavior', async ( {
 	page,
 } ) => {
@@ -727,7 +747,6 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
 	await expect( toggle ).toBeChecked( { checked: initialEnabled } );
 } );
-
 
 test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-all', async ( {
 	page,
@@ -1244,9 +1263,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests[ requests.length - 1 ]?.nonce ).toBeTruthy();
 } );
 
-
-
-
 test( 'Logs date filters use Gregorian pickers for an English site locale', async ( {
 	page,
 } ) => {
@@ -1335,7 +1351,6 @@ test( 'Logs tab reads and clears a persisted record through real WordPress REST'
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 } );
 
-
 test( 'Logs tab shows a generic error and recovers on retry', async ( {
 	page,
 } ) => {
@@ -1382,7 +1397,6 @@ test( 'Logs tab shows a generic error and recovers on retry', async ( {
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 	expect( attempts ).toBe( 2 );
 } );
-
 
 test( 'Logs tab preserves loaded rows and labels them stale when pagination fails', async ( {
 	page,
