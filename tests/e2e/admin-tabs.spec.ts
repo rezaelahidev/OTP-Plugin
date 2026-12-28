@@ -155,20 +155,38 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
 	await expect( otpPanel.locator( '#fallback-bale' ) ).toBeVisible();
 	await expect( otpPanel.locator( '#fallback-voice' ) ).toHaveCount( 0 );
+	const fallbackCard = otpPanel
+		.locator( '.otp-app__card' )
+		.filter( {
+			has: otpPanel.getByRole( 'heading', { name: 'Fallback methods' } ),
+		} );
 	await expect(
-		otpPanel.getByRole( 'heading', { name: 'Fallback methods' } )
-			.locator( '..' )
-			.getByText( 'Coming soon' )
-	).toBeVisible();
+		fallbackCard.locator( '.otp-app__card-overlay' )
+	).toHaveText( 'Coming soon' );
+	await expect(
+		fallbackCard.locator( '.otp-app__card-body' )
+	).toHaveAttribute( 'inert', '' );
+	await expect(
+		fallbackCard.locator( '.otp-app__card-body' )
+	).toHaveAttribute( 'aria-hidden', 'true' );
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
+	const webhookCard = advancedPanel
+		.locator( '.otp-app__card' )
+		.filter( {
+			has: advancedPanel.getByRole( 'heading', { name: 'Webhook' } ),
+		} );
 	await expect(
-		advancedPanel.getByRole( 'heading', { name: 'Webhook' } )
-			.locator( '..' )
-			.getByText( 'Coming soon' )
-	).toBeVisible();
+		webhookCard.locator( '.otp-app__card-overlay' )
+	).toHaveText( 'Coming soon' );
+	await expect(
+		webhookCard.locator( '.otp-app__card-body' )
+	).toHaveAttribute( 'inert', '' );
+	await expect(
+		webhookCard.locator( '.otp-app__card-body' )
+	).toHaveAttribute( 'aria-hidden', 'true' );
 
 	await adminApp.locator( '#otp-tab-general' ).click();
 	const generalPanel = adminApp.locator( '#otp-panel-general' );
