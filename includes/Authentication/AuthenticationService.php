@@ -224,9 +224,8 @@ final class AuthenticationService {
 		}
 
 		if ( ! $sent instanceof OtpDeliveryResult || ! $sent->is_accepted() ) {
-			$reason = $sent instanceof OtpDeliveryResult && $sent->is_indeterminate()
-				? 'delivery_indeterminate'
-				: 'delivery_rejected';
+			$indeterminate = $sent instanceof OtpDeliveryResult && $sent->is_indeterminate();
+			$reason        = $indeterminate ? 'delivery_indeterminate' : 'delivery_rejected';
 			$this->logger->log(
 				'authentication.delivery_failed',
 				array(
@@ -235,6 +234,42 @@ final class AuthenticationService {
 					'status'    => 503,
 				)
 			);
+
+			if ( 'password_reset' === $purpose ) {
+				if ( $indeterminate ) {
+					// The provider may already have delivered this code. Keep its
+					// challenge active and return the same response shape as a silent
+					// challenge so the result cannot reveal account existence.
+					if ( null !== $previous_challenge ) {
+						$this->challenges->consume( $resend_challenge_id );
+					}
+					return array(
+						'accepted'     => true,
+						'challenge_id' => $id,
+						'expires_in'   => $expires,
+						'resend_after' => $cooldown,
+						'channel'      => $delivery_channel,
+					);
+				}
+
+				// A definitive rejection means no code was delivered. Replace the
+				// challenge with a silent one, matching unknown/unverified phones.
+				$this->challenges->delete( $id );
+				$silent = $this->create_silent_challenge(
+					$phone_hash,
+					$ip_hash,
+					$purpose,
+					$expires,
+					$cooldown,
+					$delivery_channel
+				);
+				if ( is_array( $silent ) && null !== $previous_challenge && ! $this->challenges->consume( $resend_challenge_id ) ) {
+					$this->challenges->delete( $silent['challenge_id'] );
+					return $this->generic_failure();
+				}
+				return $silent;
+			}
+
 			$this->challenges->delete( $id );
 			return new WP_Error( 'otp_delivery_unavailable', __( 'Verification delivery is temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 503 ) );
 		}
