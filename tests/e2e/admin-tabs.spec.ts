@@ -289,8 +289,12 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			expect( overlayBox ).not.toBeNull();
 			expect( labelBox ).not.toBeNull();
 			if ( cardBox && overlayBox && labelBox ) {
-				expect( Math.abs( overlayBox.x - cardBox.x ) ).toBeLessThanOrEqual( 2 );
-				expect( Math.abs( overlayBox.y - cardBox.y ) ).toBeLessThanOrEqual( 2 );
+				expect(
+					Math.abs( overlayBox.x - cardBox.x )
+				).toBeLessThanOrEqual( 2 );
+				expect(
+					Math.abs( overlayBox.y - cardBox.y )
+				).toBeLessThanOrEqual( 2 );
 				expect(
 					Math.abs( overlayBox.width - cardBox.width )
 				).toBeLessThanOrEqual( 2 );
