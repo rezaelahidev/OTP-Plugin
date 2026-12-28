@@ -88,6 +88,10 @@ Settings schema version 3 migrates recognized older installations in place. Vers
 
 See the [M16.8 final sender review](docs/audits/m16-8-final-sender-review.md), [M16.8 implementation lessons](docs/lessons/m16-8-final-sender-review.md), [authentication embeds](docs/specs/authentication-embeds.md), [admin settings](docs/specs/admin-settings-panel.md), [provider runtime](docs/specs/melipayamak-provider-runtime.md), [authentication backend](docs/specs/authentication-backend.md), and [phone identity](docs/specs/phone-identity-contract.md) for detailed contracts.
 
+### Authentication Landing Page
+
+The optional [Authentication Landing Page guide](docs/guides/authentication-landing-page.md) explains how to assign the plugin-owned page template, embed the existing authentication form, and configure the optional canonical WordPress login path. The template works with classic and block themes without editing theme files. Existing authentication policy and Styles settings remain authoritative.
+
 ## WooCommerce integration
 
 WooCommerce is an optional dependency. The core authentication plugin continues to work when WooCommerce is not installed or active. The integration currently provides separate checkout authentication and billing-phone compatibility features; all three options are disabled by default.
