@@ -119,6 +119,8 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const styleControlIds = [
 		'authentication-template',
 		'logo-enabled',
+		'logo-alignment',
+		'site-name-position',
 		'copyright-enabled',
 		'copyright-text',
 		'style-background-color',
@@ -178,9 +180,38 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 	}
 
+	const templateSelector = adminApp.locator( '#authentication-template' );
+	await expect( templateSelector.getByRole( 'radio' ) ).toHaveCount( 5 );
+	await expect( templateSelector.locator( '.otp-app__template-preview' ) ).toHaveCount( 5 );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'display', 'grid' );
 	await expect(
-		adminApp.locator( '#authentication-template' )
-	).toHaveValue( 'basic' );
+		templateSelector.getByRole( 'radio', { name: 'Basic' } )
+	).toBeChecked();
+	const tapsiTemplate = templateSelector.getByRole( 'radio', { name: 'Tapsi-inspired' } );
+	await tapsiTemplate.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( tapsiTemplate ).toBeChecked();
+	await templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } ).check();
+	await expect(
+		templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } )
+	).toBeChecked();
+	await templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } ).check();
+	await expect(
+		templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } )
+	).toBeChecked();
+	await templateSelector.getByRole( 'radio', { name: 'Basic' } ).check();
+
+	const logoAlignment = adminApp.locator( '#logo-alignment' );
+	await expect( logoAlignment.getByRole( 'radio' ) ).toHaveCount( 3 );
+	await expect( logoAlignment.getByRole( 'radio', { name: 'Center' } ) ).toBeChecked();
+	await logoAlignment.getByRole( 'radio', { name: 'Left' } ).check();
+
+	const siteNamePosition = adminApp.locator( '#site-name-position' );
+	await expect( siteNamePosition.getByRole( 'radio' ) ).toHaveCount( 4 );
+	await expect( siteNamePosition.getByRole( 'radio', { name: 'After logo' } ) ).toBeChecked();
+	await siteNamePosition.getByRole( 'radio', { name: 'Above logo' } ).check();
+
+	await expect( adminApp.locator( '#copyright-text' ) ).toHaveAttribute( 'maxlength', '250' );
 	const contentWidth = adminApp.locator( '#style-content-width' );
 	const borderRadius = adminApp.locator( '#style-border-radius' );
 	await expect(
