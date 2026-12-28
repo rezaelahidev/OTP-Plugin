@@ -2375,7 +2375,7 @@ export function SectionPanels( {
 					</div>
 				</SettingsCard>
 				<SettingsCard
-					badge={
+					comingSoon={
 						window.melipayamakOtpAdmin?.bootstrap.comingSoonLabel ??
 						'Coming soon'
 					}
@@ -2914,7 +2914,7 @@ export function SectionPanels( {
 		advanced: (
 			<>
 				<SettingsCard
-					badge={
+					comingSoon={
 						window.melipayamakOtpAdmin?.bootstrap.comingSoonLabel ??
 						'Coming soon'
 					}
