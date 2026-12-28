@@ -14,8 +14,10 @@ Communicate that Webhook and Bale Bot fallback settings are visible for planning
 
 ## 2. Approved scope
 
-- Add an optional `badge` presentation prop to the shared `SettingsCard`.
-- Display a localized **Coming soon** badge on the Webhook card and the Fallback methods card containing Bale Bot fallback.
+- Add an optional `comingSoon` presentation prop to the shared `SettingsCard` that renders a full-card availability overlay.
+- Display the localized **Coming soon** overlay on the Webhook card and the Fallback methods card containing Bale Bot fallback.
+- Blur and visually subdue the complete card beneath a translucent overlay, with the label centered in both axes.
+- Make the covered card content inert and hidden from assistive technology while the overlay is active; the overlay must intercept pointer interaction and prevent keyboard access to underlying controls.
 - Remove only the Voice OTP Fallback toggle from the admin settings panel.
 - Add focused E2E regression assertions for both badges and the removed voice fallback control.
 - Preserve the existing Custom Fields card and its configuration, registration behavior, labels, and presentation unchanged.
@@ -26,19 +28,21 @@ Communicate that Webhook and Bale Bot fallback settings are visible for planning
 - Do not change Webhook or Bale option keys, defaults, persistence, validation, REST contracts, or runtime behavior. The settings remain stored-only; this work does not activate requests or provider integration.
 - Do not remove, rename, migrate, or rewrite the existing `fallback_voice_enabled` option. Its stored value, default, schema, and runtime behavior remain unchanged; only the admin toggle is removed.
 - Do not change voice-call delivery channels, provider transport configuration, or authentication behavior.
-- Do not add dependencies, remote assets, dates, countdowns, or interactive behavior to the badge.
+- Do not add dependencies, remote assets, dates, countdowns, or interactive behavior in the overlay.
 
 ## 4. UX and accessibility contract
 
-- The badge is informational, non-interactive text adjacent to the card title.
-- Use a restrained neutral treatment consistent with UI Kit tokens; do not rely on color alone to convey the status.
-- Keep the title and badge readable when they wrap, in both RTL and LTR layouts and at narrow widths.
+- The overlay is informational and non-interactive; it covers the entire card, including its heading and controls.
+- Use a restrained translucent neutral surface with backdrop blur and a centered status label; do not rely on color alone to convey the status.
+- Keep the centered label readable in both RTL and LTR layouts and at narrow widths.
+- Underlying content must be inert for pointer and keyboard interaction and marked `aria-hidden`; the overlay remains exposed as a status message.
 - Use logical layout properties and preserve the existing card structure and spacing.
-- The badge label is translated in the PHP-localized admin bootstrap using the plugin text domain; keep the Persian PO and compiled MO artifacts synchronized.
+- The overlay label is translated in the PHP-localized admin bootstrap using the plugin text domain; keep the Persian PO and compiled MO artifacts synchronized.
 
 ## 5. Verification
 
-- E2E: Webhook and Bale cards show the Coming soon label.
+- E2E: Webhook and Bale cards render the full-card Coming soon overlay.
+- E2E: Each overlay covers the card body and the underlying controls are inert and `aria-hidden`.
 - E2E: Voice OTP Fallback control is absent.
 - Existing custom-field registration coverage remains unchanged and continues to assert the existing UI.
 - Source review confirms no changes to the persisted voice option or webhook/Bale runtime paths.
