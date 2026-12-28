@@ -389,8 +389,8 @@
 	padding: var(--mp-space-5);
 	background: rgb(255 255 255 / 68%);
 	background: color-mix(in srgb, var(--mp-neutral-0) 72%, transparent);
-	-webkit-backdrop-filter: blur(5px);
-	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(1px);
+	backdrop-filter: blur(1px);
 	cursor: not-allowed;
 }
 
