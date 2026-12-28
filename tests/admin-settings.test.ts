@@ -228,6 +228,7 @@ describe( 'OTP admin settings draft state', () => {
 		const otp = resetSettingsTab( initial, 'otp-settings' );
 		expect( otp.otp.sender_line ).toBe( '30001234' );
 		expect( otp.login_register.fallback_bale_enabled ).toBe( false );
+		expect( otp.login_register.fallback_voice_enabled ).toBe( true );
 		expect( otp.advanced.custom_fields ).toEqual( initial.advanced.custom_fields );
 		expect( otp.advanced.webhook_enabled ).toBe( true );
 

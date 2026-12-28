@@ -425,8 +425,6 @@ export function resetSettingsTab(
 			next.otp.resend_delay_seconds = defaults.otp.resend_delay_seconds;
 			next.login_register.fallback_bale_enabled =
 				defaults.login_register.fallback_bale_enabled;
-			next.login_register.fallback_voice_enabled =
-				defaults.login_register.fallback_voice_enabled;
 			break;
 		case 'styles':
 			next.styles = { ...defaults.styles };

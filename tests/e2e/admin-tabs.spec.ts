@@ -148,6 +148,29 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		loginPanel.getByRole( 'button', { name: 'Add custom field' } )
 	).toBeVisible();
+	const customFieldsCard = loginPanel
+		.locator( '.otp-app__card' )
+		.filter( {
+			has: loginPanel.getByRole( 'heading', { name: 'Custom fields' } ),
+		} );
+	await expect( customFieldsCard ).toBeVisible();
+	await expect( customFieldsCard ).not.toHaveClass(
+		/otp-app__card--coming-soon/
+	);
+	await expect( customFieldsCard ).not.toHaveAttribute(
+		'aria-disabled',
+		'true'
+	);
+	await expect(
+		customFieldsCard.locator( '.otp-app__card-overlay' )
+	).toHaveCount( 0 );
+	await expect(
+		customFieldsCard.locator( '.otp-app__card-body' )
+	).not.toHaveAttribute( 'inert' );
+	await expect(
+		customFieldsCard.locator( '.otp-app__card-body' )
+	).not.toHaveAttribute( 'aria-hidden' );
+
 	await loginPanel.getByRole( 'button', { name: 'Add custom field' } ).click();
 	await expect( loginPanel.locator( '#custom-field-0-label' ) ).toBeVisible();
 
@@ -155,6 +178,35 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
 	await expect( otpPanel.locator( '#fallback-bale' ) ).toBeVisible();
 	await expect( otpPanel.locator( '#fallback-voice' ) ).toHaveCount( 0 );
+	const voiceFallbackCompatibility = await adminApp.evaluate( () => {
+		const adminWindow = window as Window & {
+			melipayamakOtpAdmin?: {
+				bootstrap?: {
+					settings?: {
+						login_register?: {
+							fallback_voice_enabled?: unknown;
+						};
+					};
+				};
+			};
+		};
+		const loginSettings =
+			adminWindow.melipayamakOtpAdmin?.bootstrap?.settings?.login_register;
+
+		return {
+			hasStoredOption:
+				loginSettings !== undefined &&
+				Object.prototype.hasOwnProperty.call(
+					loginSettings,
+					'fallback_voice_enabled'
+				),
+			valueType: typeof loginSettings?.fallback_voice_enabled,
+		};
+	} );
+	expect( voiceFallbackCompatibility ).toEqual( {
+		hasStoredOption: true,
+		valueType: 'boolean',
+	} );
 	const fallbackCard = otpPanel
 		.locator( '.otp-app__card' )
 		.filter( {
@@ -169,6 +221,26 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		fallbackCard.locator( '.otp-app__card-body' )
 	).toHaveAttribute( 'aria-hidden', 'true' );
+	await expect( fallbackCard ).toHaveAttribute( 'aria-disabled', 'true' );
+	await expect(
+		fallbackCard.locator( '[role="status"]' )
+	).toHaveText( 'Coming soon' );
+	await expect(
+		fallbackCard.locator( '[role="status"]' )
+	).toHaveAttribute( 'aria-live', 'polite' );
+	const baleToggle = fallbackCard.locator( '#fallback-bale' );
+	const initialBaleValue = await baleToggle.isChecked();
+	const baleToggleBox = await baleToggle.boundingBox();
+	expect( baleToggleBox ).not.toBeNull();
+	if ( baleToggleBox ) {
+		await page.mouse.click(
+			baleToggleBox.x + baleToggleBox.width / 2,
+			baleToggleBox.y + baleToggleBox.height / 2
+		);
+	}
+	await expect( baleToggle ).toBeChecked( { checked: initialBaleValue } );
+	await baleToggle.focus();
+	await expect( baleToggle ).not.toBeFocused();
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
@@ -187,6 +259,79 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		webhookCard.locator( '.otp-app__card-body' )
 	).toHaveAttribute( 'aria-hidden', 'true' );
+	await expect( webhookCard ).toHaveAttribute( 'aria-disabled', 'true' );
+	await expect(
+		webhookCard.locator( '[role="status"]' )
+	).toHaveText( 'Coming soon' );
+	await expect(
+		webhookCard.locator( '[role="status"]' )
+	).toHaveAttribute( 'aria-live', 'polite' );
+
+	const webhookToggle = webhookCard.locator( '#webhook-enabled' );
+	const initialWebhookValue = await webhookToggle.isChecked();
+	for ( const viewport of [
+		{ width: 1280, height: 900 },
+		{ width: 390, height: 844 },
+	] ) {
+		await page.setViewportSize( viewport );
+		for ( const direction of [ 'ltr', 'rtl' ] ) {
+			await adminApp.evaluate( ( element, dir ) => {
+				element.setAttribute( 'dir', dir );
+			}, direction );
+			const cardBox = await webhookCard.boundingBox();
+			const overlayBox = await webhookCard
+				.locator( '.otp-app__card-overlay' )
+				.boundingBox();
+			const labelBox = await webhookCard
+				.locator( '.otp-app__card-overlay-label' )
+				.boundingBox();
+			expect( cardBox ).not.toBeNull();
+			expect( overlayBox ).not.toBeNull();
+			expect( labelBox ).not.toBeNull();
+			if ( cardBox && overlayBox && labelBox ) {
+				expect(
+					Math.abs( overlayBox.x - cardBox.x )
+				).toBeLessThanOrEqual( 2 );
+				expect(
+					Math.abs( overlayBox.y - cardBox.y )
+				).toBeLessThanOrEqual( 2 );
+				expect(
+					Math.abs( overlayBox.width - cardBox.width )
+				).toBeLessThanOrEqual( 2 );
+				expect(
+					Math.abs( overlayBox.height - cardBox.height )
+				).toBeLessThanOrEqual( 2 );
+				expect(
+					labelBox.x + labelBox.width / 2
+				).toBeCloseTo( overlayBox.x + overlayBox.width / 2, 0 );
+				expect(
+					labelBox.y + labelBox.height / 2
+				).toBeCloseTo( overlayBox.y + overlayBox.height / 2, 0 );
+				expect( labelBox.x ).toBeGreaterThanOrEqual( overlayBox.x );
+				expect(
+					labelBox.x + labelBox.width
+				).toBeLessThanOrEqual( overlayBox.x + overlayBox.width );
+			}
+		}
+	}
+
+	await page.setViewportSize( { width: 1280, height: 900 } );
+	await adminApp.evaluate( ( element ) => {
+		element.setAttribute( 'dir', 'ltr' );
+	} );
+	const toggleBox = await webhookToggle.boundingBox();
+	expect( toggleBox ).not.toBeNull();
+	if ( toggleBox ) {
+		await page.mouse.click(
+			toggleBox.x + toggleBox.width / 2,
+			toggleBox.y + toggleBox.height / 2
+		);
+	}
+	await expect( webhookToggle ).toBeChecked( {
+		checked: initialWebhookValue,
+	} );
+	await webhookToggle.focus();
+	await expect( webhookToggle ).not.toBeFocused();
 
 	await adminApp.locator( '#otp-tab-general' ).click();
 	const generalPanel = adminApp.locator( '#otp-panel-general' );
