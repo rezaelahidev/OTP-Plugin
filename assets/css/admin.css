@@ -404,7 +404,7 @@
 	padding: var(--mp-space-2) var(--mp-space-5);
 	background: var(--mp-neutral-0);
 	box-shadow: var(--mp-shadow-card);
-	color: var(--mp-neutral-800);
+	color: var(--mp-neutral-700);
 	font-size: var(--mp-fs-md);
 	font-weight: 600;
 	line-height: 1.5;
