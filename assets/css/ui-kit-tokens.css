@@ -10,7 +10,8 @@
 /* stylelint-disable value-keyword-case, @stylistic/number-leading-zero */
 #otp-plugin-admin-app,
 .otp-app__modal,
-.otp-app__logs-filter-modal {
+.otp-app__logs-filter-modal,
+.otp-app__color-popover {
 	--mp-brand-50: #f3fbf4;
 	--mp-brand-100: #ecf7e8;
 	--mp-brand-500: #6ac847;

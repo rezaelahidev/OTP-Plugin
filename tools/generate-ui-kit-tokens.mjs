@@ -11,6 +11,7 @@ const scopes = [
 	'#otp-plugin-admin-app',
 	'.otp-app__modal',
 	'.otp-app__logs-filter-modal',
+	'.otp-app__color-popover',
 ];
 const builderScopes = [
 	'.otp-auth-block__inspector',
