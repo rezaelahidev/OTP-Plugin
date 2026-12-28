@@ -1572,6 +1572,45 @@ msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright
 msgstr "فقط متن ساده، حداکثر ۲۵۰ نویسه. مقدار غیرخالی copyright_text در بلوک یا شورت‌کد، این مقدار را جایگزین می‌کند."
 
 #: build/index.js:1
+msgid "Available colors"
+msgstr "رنگ‌های موجود"
+
+#: build/index.js:1
+msgid "Brand"
+msgstr "رنگ برند"
+
+#: build/index.js:1
+msgid "Brand dark"
+msgstr "رنگ تیره برند"
+
+#: build/index.js:1
+msgid "Brand light"
+msgstr "رنگ روشن برند"
+
+#: build/index.js:1
+msgid "Orange"
+msgstr "نارنجی"
+
+#: build/index.js:1
+msgid "Neutral 50"
+msgstr "خنثی ۵۰"
+
+#: build/index.js:1
+msgid "Neutral 200"
+msgstr "خنثی ۲۰۰"
+
+#: build/index.js:1
+msgid "Neutral 400"
+msgstr "خنثی ۴۰۰"
+
+#: build/index.js:1
+msgid "Neutral 700"
+msgstr "خنثی ۷۰۰"
+
+#: build/index.js:1
+msgid "Neutral 900"
+msgstr "خنثی ۹۰۰"
+
 msgid "Default colors"
 msgstr "رنگ‌های پیش‌فرض"
 
@@ -2599,11 +2638,11 @@ msgstr "چیدمان و شکل"
 msgid "The template radius is used when this value is reset."
 msgstr "با بازنشانی این مقدار، شعاع گوشه‌های پیش‌فرض قالب استفاده می‌شود."
 
-#: blocks/authentication/index.js:409
+#: src/admin/components/SectionPanels.tsx:2695
 msgid "Use template default radius"
 msgstr "استفاده از شعاع پیش‌فرض قالب"
 
-#: blocks/authentication/index.js:428
+#: src/admin/components/SectionPanels.tsx:2721
 msgid "Use template width"
 msgstr "استفاده از عرض قالب"
 
@@ -2688,3 +2727,6 @@ msgstr "گذرواژه با موفقیت تغییر کرد. اکنون می‌ت
 #: includes/Admin/Assets.php
 msgid "Coming soon"
 msgstr "به‌زودی"
+#: src/admin/components/SettingsControls.tsx
+msgid "Custom color"
+msgstr "رنگ سفارشی"

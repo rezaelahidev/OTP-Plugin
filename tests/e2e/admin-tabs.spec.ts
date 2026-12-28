@@ -148,11 +148,32 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 		await trigger.click();
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'true' );
-		await expect(
-			adminApp.locator(
-				`#${ colorControlId }-picker .react-colorful`
-			)
-		).toBeVisible();
+		const picker = page.locator( `#${ colorControlId }-picker` );
+		await expect( picker ).toBeVisible();
+		const popoverSurface = page.locator(
+			'.otp-app__color-popover .components-popover__content'
+		);
+		await expect( popoverSurface ).toHaveCSS(
+			'background-color',
+			'rgb(255, 255, 255)'
+		);
+		await expect( popoverSurface ).toHaveCSS( 'border-radius', '5px' );
+		await expect( popoverSurface ).not.toHaveCSS( 'box-shadow', 'none' );
+		await expect( page.locator( '.otp-app__color-popover' ) ).toHaveCSS(
+			'font-family',
+			/Melipayamak OTP IRANSans/
+		);
+		const colorFields = adminApp.locator( '.otp-app__color-fields' );
+		await expect( colorFields ).toHaveCSS( 'display', 'grid' );
+		const colorFieldColumns = await colorFields.evaluate(
+			( element ) => getComputedStyle( element ).gridTemplateColumns
+		);
+		await expect( colorFieldColumns.split( ' ' ) ).toHaveLength( 2 );
+		const swatches = picker.locator( '.otp-app__color-swatches' );
+		await expect( swatches ).toHaveCSS( 'display', 'grid' );
+		await expect( swatches.locator( '.otp-app__color-option' ) ).toHaveCount( 12 );
+		await picker.getByRole( 'button', { name: 'Custom color' } ).click();
+		await expect( picker.locator( '.components-color-picker' ) ).toBeVisible();
 		await trigger.click();
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 	}
@@ -160,8 +181,63 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		adminApp.locator( '#authentication-template' )
 	).toHaveValue( 'basic' );
-	await expect( adminApp.locator( '#style-content-width' ) ).toHaveValue( '0' );
-	await expect( adminApp.locator( '#style-border-radius' ) ).toHaveValue( '-1' );
+	const contentWidth = adminApp.locator( '#style-content-width' );
+	const borderRadius = adminApp.locator( '#style-border-radius' );
+	await expect(
+		contentWidth.locator( '.otp-app__number-special' )
+	).toHaveAttribute( 'aria-pressed', 'true' );
+	await expect(
+		borderRadius.locator( '.otp-app__number-special' )
+	).toHaveAttribute( 'aria-pressed', 'true' );
+	await expect(
+		contentWidth.locator( '.otp-app__number-special' )
+	).toHaveText( 'Use template width' );
+	await expect(
+		borderRadius.locator( '.otp-app__number-special' )
+	).toHaveText( 'Use template default radius' );
+
+	await contentWidth.locator( '.otp-app__number-special' ).click();
+	await expect(
+		contentWidth.locator( 'input[type="range"]' )
+	).toBeVisible();
+	await expect(
+		contentWidth.locator( 'input[type="number"]' )
+	).toHaveAttribute( 'min', '280' );
+	await contentWidth.locator( '.otp-app__number-special' ).click();
+	await expect(
+		contentWidth.locator( '.otp-app__number-special' )
+	).toHaveAttribute( 'aria-pressed', 'true' );
+
+	await borderRadius.locator( '.otp-app__number-special' ).click();
+	await expect(
+		borderRadius.locator( 'input[type="range"]' )
+	).toBeVisible();
+	await expect(
+		borderRadius.locator( 'input[type="number"]' )
+	).toHaveAttribute( 'min', '0' );
+
+	for ( const rangeId of [ 'style-spacing', 'style-font-size' ] ) {
+		await expect(
+			adminApp.locator( `#${ rangeId } input[type="range"]` )
+		).toBeVisible();
+		await expect(
+			adminApp.locator( `#${ rangeId } input[type="number"]` )
+		).toBeVisible();
+	}
+
+	const alignment = adminApp.locator( '#style-alignment' );
+	await expect( alignment.getByRole( 'radio' ) ).toHaveCount( 3 );
+	await expect(
+		alignment.getByRole( 'radio', { name: 'Center' } )
+	).toBeChecked();
+	await alignment.getByRole( 'radio', { name: 'Left' } ).check();
+	await expect(
+		alignment.getByRole( 'radio', { name: 'Left' } )
+	).toBeChecked();
+	const rightAlignment = alignment.getByRole( 'radio', { name: 'Right' } );
+	await rightAlignment.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( rightAlignment ).toBeChecked();
 
 	await adminApp.locator( '#otp-tab-login-register' ).click();
 	const loginPanel = adminApp.locator( '#otp-panel-login-register' );

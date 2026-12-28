@@ -2,16 +2,64 @@ jest.mock( '@wordpress/i18n', () => ( {
 	__: ( message: string ) => message,
 } ) );
 
-jest.mock( '@wordpress/components', () => ( {
-	ColorPicker: jest.fn( () => null ),
-} ) );
+jest.mock( '@wordpress/components', () => {
+	const React = require( 'react' );
+
+	return {
+		ColorPicker: jest.fn( () => null ),
+		Dropdown: jest.fn(
+			( {
+				contentClassName,
+				open,
+				onToggle,
+				renderContent,
+				renderToggle,
+			}: {
+				contentClassName?: string;
+				open: boolean;
+				onToggle: ( nextOpen: boolean ) => void;
+				renderContent: ( props: {
+					isOpen: boolean;
+					onToggle: () => void;
+					onClose: () => void;
+				} ) => ReactNode;
+				renderToggle: ( props: {
+					isOpen: boolean;
+					onToggle: () => void;
+					onClose: () => void;
+				} ) => ReactNode;
+			} ) => {
+				const props = {
+					isOpen: open,
+					onToggle: () => onToggle( ! open ),
+					onClose: () => onToggle( false ),
+				};
+
+				return React.createElement(
+					'div',
+					{ className: 'otp-app__color-dropdown' },
+					renderToggle( props ),
+					open
+						? React.createElement(
+								'div',
+								{ className: contentClassName },
+								renderContent( props )
+							)
+						: null
+				);
+			}
+		),
+	};
+} );
 
 import { act } from 'react';
+import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ColorPicker } from '@wordpress/components';
+import { ColorPicker, Dropdown } from '@wordpress/components';
 import { ColorPickerControl } from '../src/admin/components/SettingsControls';
 
 const mockedColorPicker = jest.mocked( ColorPicker );
+const mockedDropdown = jest.mocked( Dropdown );
 
 let previousActEnvironment: boolean | undefined;
 
@@ -68,6 +116,7 @@ describe( 'ColorPickerControl', () => {
 		document.body.appendChild( container );
 		root = createRoot( container );
 		mockedColorPicker.mockClear();
+		mockedDropdown.mockClear();
 	} );
 
 	afterEach( () => {
@@ -86,13 +135,28 @@ describe( 'ColorPickerControl', () => {
 		act( () => trigger.click() );
 
 		expect( trigger.getAttribute( 'aria-expanded' ) ).toBe( 'true' );
-		expect( mockedColorPicker ).toHaveBeenCalledTimes( 1 );
-		const pickerProps = mockedColorPicker.mock.calls[ 0 ][ 0 ];
-		expect( pickerProps.color ).toBeUndefined();
-		expect( pickerProps.enableAlpha ).toBe( false );
-		expect( pickerProps.copyFormat ).toBe( 'hex' );
+		expect( mockedColorPicker ).not.toHaveBeenCalled();
+		const dropdownProps = mockedDropdown.mock.calls[ 0 ][ 0 ];
+		expect( dropdownProps.popoverProps ).toMatchObject( {
+			className: 'otp-app__color-popover',
+			placement: 'bottom-start',
+			noArrow: true,
+		} );
+		expect( dropdownProps.contentClassName ).toBe(
+			'otp-app__color-popover-content'
+		);
+		expect( container.querySelectorAll( '.otp-app__color-option' ) ).toHaveLength( 12 );
+		expect( mockedColorPicker ).not.toHaveBeenCalled();
+		expect(
+			container.querySelector( '.otp-app__color-picker-title' )?.textContent
+		).toBe( 'Available colors' );
 		expect( onChange ).not.toHaveBeenCalled();
 
+		const customToggle = container.querySelector( '.otp-app__color-custom-toggle' ) as HTMLButtonElement;
+		act( () => customToggle.click() );
+		const pickerProps = mockedColorPicker.mock.calls[ 0 ][ 0 ];
+		expect( pickerProps.color ).toBe( '#000000' );
+		expect( pickerProps.enableAlpha ).toBe( false );
 		act( () => pickerProps.onChange?.( '#ABCDEF' ) );
 
 		expect( onChange ).toHaveBeenCalledTimes( 1 );
@@ -104,6 +168,8 @@ describe( 'ColorPickerControl', () => {
 
 		act( () => trigger.click() );
 
+		const customToggle = container.querySelector( '.otp-app__color-custom-toggle' ) as HTMLButtonElement;
+		act( () => customToggle.click() );
 		const pickerProps = mockedColorPicker.mock.calls[ 0 ][ 0 ];
 		expect( pickerProps.color ).toBe( '#123456' );
 
@@ -135,6 +201,8 @@ describe( 'ColorPickerControl', () => {
 		const { trigger, onChange } = renderControl();
 
 		act( () => trigger.click() );
+		const customToggle = container.querySelector( '.otp-app__color-custom-toggle' ) as HTMLButtonElement;
+		act( () => customToggle.click() );
 		const pickerProps = mockedColorPicker.mock.calls[ 0 ][ 0 ];
 
 		act( () => pickerProps.onChange?.( 'rgba(0, 0, 0, 0.5)' ) );

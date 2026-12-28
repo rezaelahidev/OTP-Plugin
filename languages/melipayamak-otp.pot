@@ -1037,11 +1037,11 @@ msgstr ""
 msgid "The template radius is used when this value is reset."
 msgstr ""
 
-#: blocks/authentication/index.js:409
+#: src/admin/components/SectionPanels.tsx:2695
 msgid "Use template default radius"
 msgstr ""
 
-#: blocks/authentication/index.js:428
+#: src/admin/components/SectionPanels.tsx:2721
 msgid "Use template width"
 msgstr ""
 
@@ -2344,6 +2344,45 @@ msgid "Plain text only, up to 250 characters. A non-empty per-instance copyright
 msgstr ""
 
 #: build/index.js:1
+msgid "Available colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Brand"
+msgstr ""
+
+#: build/index.js:1
+msgid "Brand dark"
+msgstr ""
+
+#: build/index.js:1
+msgid "Brand light"
+msgstr ""
+
+#: build/index.js:1
+msgid "Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Neutral 50"
+msgstr ""
+
+#: build/index.js:1
+msgid "Neutral 200"
+msgstr ""
+
+#: build/index.js:1
+msgid "Neutral 400"
+msgstr ""
+
+#: build/index.js:1
+msgid "Neutral 700"
+msgstr ""
+
+#: build/index.js:1
+msgid "Neutral 900"
+msgstr ""
+
 msgid "Default colors"
 msgstr ""
 
@@ -2688,4 +2727,7 @@ msgstr ""
 
 #: includes/Admin/Assets.php
 msgid "Coming soon"
+msgstr ""
+#: src/admin/components/SettingsControls.tsx
+msgid "Custom color"
 msgstr ""

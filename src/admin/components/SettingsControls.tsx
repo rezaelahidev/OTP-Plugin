@@ -1,4 +1,9 @@
-import { ColorPicker } from '@wordpress/components';
+import {
+	ColorPicker,
+	Dropdown,
+	RadioControl,
+	RangeControl,
+} from '@wordpress/components';
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { ChangeEvent, ReactNode } from 'react';
@@ -35,7 +40,11 @@ export function SettingsField( {
 		<div
 			className={ flex ? `otp-app__field flex-field` : 'otp-app__field' }
 		>
-			<label className="otp-app__field-label" htmlFor={ id }>
+			<label
+				className="otp-app__field-label"
+				htmlFor={ id }
+				id={ `${ id }-label` }
+			>
 				{ label }
 			</label>
 			{ description && (
@@ -114,12 +123,22 @@ type ColorPickerControlProps = {
 	error?: string;
 };
 
-/**
- * Accessible color control that keeps the empty value as template inheritance.
- *
- * The picker is mounted only when opened, so its default color is never saved
- * unless the user actively chooses a color.
- */
+const STYLE_COLOR_PALETTE = [
+	{ name: __( 'Brand', 'melipayamak-otp' ), color: '#6ac847' },
+	{ name: __( 'Brand dark', 'melipayamak-otp' ), color: '#5ebe56' },
+	{ name: __( 'Brand light', 'melipayamak-otp' ), color: '#ecf7e8' },
+	{ name: __( 'Orange', 'melipayamak-otp' ), color: '#ffb931' },
+	{ name: __( 'Blue', 'melipayamak-otp' ), color: '#1f94ce' },
+	{ name: __( 'Red', 'melipayamak-otp' ), color: '#ff5e5e' },
+	{ name: __( 'White', 'melipayamak-otp' ), color: '#ffffff' },
+	{ name: __( 'Neutral 50', 'melipayamak-otp' ), color: '#f7f9fc' },
+	{ name: __( 'Neutral 200', 'melipayamak-otp' ), color: '#eaeff5' },
+	{ name: __( 'Neutral 400', 'melipayamak-otp' ), color: '#949494' },
+	{ name: __( 'Neutral 700', 'melipayamak-otp' ), color: '#5e6168' },
+	{ name: __( 'Neutral 900', 'melipayamak-otp' ), color: '#474b53' },
+];
+
+/** Color selector with a single popover layer; custom editing stays inline. */
 export function ColorPickerControl( {
 	id,
 	label,
@@ -128,6 +147,7 @@ export function ColorPickerControl( {
 	error,
 }: ColorPickerControlProps ) {
 	const [ isOpen, setIsOpen ] = useState( false );
+	const [ isCustomPickerOpen, setIsCustomPickerOpen ] = useState( false );
 	const pickerId = `${ id }-picker`;
 
 	const handleColorChange = ( color: string ) => {
@@ -139,56 +159,99 @@ export function ColorPickerControl( {
 	const resetColor = () => {
 		onChange( '' );
 		setIsOpen( false );
+		setIsCustomPickerOpen( false );
 	};
 
 	return (
 		<SettingsField error={ error } id={ id } label={ label }>
 			<div className="otp-app__color-control">
 				<div className="otp-app__color-actions">
-					<button
-						aria-controls={ pickerId }
-						aria-describedby={ error ? `${ id }-error` : undefined }
-						aria-expanded={ isOpen }
-						aria-invalid={ error ? true : undefined }
-						className="otp-app__color-trigger"
-						id={ id }
-						onClick={ () => setIsOpen( ! isOpen ) }
-						type="button"
-					>
-						<span
-							aria-hidden="true"
-							className={ `otp-app__color-swatch ${ value ? '' : 'otp-app__color-swatch--inherited' }` }
-							style={ value ? { backgroundColor: value } : undefined }
-						/>
-						<span className="otp-app__color-value">
-							{ value || '—' }
-						</span>
-					</button>
+					<Dropdown
+						className="otp-app__color-dropdown"
+						contentClassName="otp-app__color-popover-content"
+						onToggle={ ( nextOpen ) => {
+							setIsOpen( nextOpen );
+							if ( ! nextOpen ) setIsCustomPickerOpen( false );
+						} }
+						open={ isOpen }
+						popoverProps={ {
+							className: 'otp-app__color-popover',
+							placement: 'bottom-start',
+							noArrow: true,
+						} }
+						renderContent={ () => (
+							<div
+								aria-label={ __( 'Available colors', 'melipayamak-otp' ) }
+								className="otp-app__color-picker"
+								id={ pickerId }
+								role="region"
+							>
+								<p className="otp-app__color-picker-title">
+									{ __( 'Available colors', 'melipayamak-otp' ) }
+								</p>
+								<div className="otp-app__color-swatches">
+									{ STYLE_COLOR_PALETTE.map( ( item ) => (
+										<button
+											aria-label={ item.name }
+											aria-pressed={ value.toLowerCase() === item.color }
+											className="otp-app__color-option"
+											key={ item.color }
+											onClick={ () => {
+												onChange( item.color );
+												setIsOpen( false );
+											} }
+											style={ { backgroundColor: item.color } }
+											title={ item.name }
+											type="button"
+										/>
+									) ) }
+								</div>
+								<div className="otp-app__color-custom">
+									<button
+										aria-expanded={ isCustomPickerOpen }
+										className="otp-app__color-custom-toggle"
+										onClick={ () => setIsCustomPickerOpen( ! isCustomPickerOpen ) }
+										type="button"
+									>
+										{ __( 'Custom color', 'melipayamak-otp' ) }
+									</button>
+									{ isCustomPickerOpen && (
+										<div className="otp-app__color-custom-editor">
+											<ColorPicker
+												color={ value || '#000000' }
+												enableAlpha={ false }
+												onChange={ handleColorChange }
+											/>
+										</div>
+									) }
+								</div>
+							</div>
+						) }
+						renderToggle={ ( { isOpen: dropdownIsOpen, onToggle } ) => (
+							<button
+								aria-controls={ pickerId }
+								aria-describedby={ error ? `${ id }-error` : undefined }
+								aria-expanded={ dropdownIsOpen }
+								aria-haspopup="dialog"
+								aria-invalid={ error ? true : undefined }
+								className="otp-app__color-trigger"
+								id={ id }
+								onClick={ onToggle }
+								type="button"
+							>
+								<span
+									aria-hidden="true"
+									className={ `otp-app__color-swatch ${ value ? '' : 'otp-app__color-swatch--inherited' }` }
+									style={ value ? { backgroundColor: value } : undefined }
+								/>
+								<span className="otp-app__color-value">{ value || '—' }</span>
+							</button>
+						) }
+					/>
 					{ value && (
-						<button
-							className="otp-app__color-reset"
-							onClick={ resetColor }
-							type="button"
-						>
+						<button className="otp-app__color-reset" onClick={ resetColor } type="button">
 							{ __( 'Reset', 'melipayamak-otp' ) }
 						</button>
-					) }
-				</div>
-				<div
-					aria-label={ label }
-					className="otp-app__color-picker"
-					hidden={ ! isOpen }
-					id={ pickerId }
-					role="region"
-				>
-					{ isOpen && (
-						<ColorPicker
-							color={ value || undefined }
-							copyFormat="hex"
-							defaultValue="#000000"
-							enableAlpha={ false }
-							onChange={ handleColorChange }
-						/>
 					) }
 				</div>
 			</div>
@@ -206,6 +269,11 @@ type NumberControlProps = {
 	unit?: string;
 	error?: string;
 	description?: string;
+	rangeMin?: number;
+	rangeMax?: number;
+	rangeStep?: number;
+	specialValue?: number;
+	specialLabel?: string;
 };
 
 export function NumberControl( {
@@ -218,37 +286,139 @@ export function NumberControl( {
 	unit,
 	error,
 	description,
+	rangeMin,
+	rangeMax,
+	rangeStep = 1,
+	specialValue,
+	specialLabel,
 }: NumberControlProps ) {
+	const hasRange = rangeMin !== undefined && rangeMax !== undefined;
+	const isSpecialValue =
+		specialValue !== undefined && value === specialValue;
+
 	return (
 		<SettingsField
-			description={ description }
-			error={ error }
+			description={ hasRange && ! isSpecialValue ? undefined : description }
+			error={ hasRange && ! isSpecialValue ? undefined : error }
 			id={ id }
 			label={ label }
 		>
-			<div className="otp-app__number-control">
-				<input
-					aria-describedby={ descriptionId( id, description, error ) }
+			{ hasRange ? (
+				<div
 					aria-invalid={ error ? true : undefined }
-					className="otp-app__input"
+					className={ `otp-app__number-control otp-app__number-control--range ${ error ? 'otp-app__number-control--invalid' : '' }` }
 					id={ id }
-					max={ max }
-					min={ min }
-					onChange={ ( event: ChangeEvent< HTMLInputElement > ) =>
-						onChange(
-							event.currentTarget.value === ''
-								? 0
-								: Number( event.currentTarget.value )
-						)
-					}
-					type="number"
-					value={ value }
-				/>
-				{ unit && (
-					<span className="otp-app__input-unit">{ unit }</span>
-				) }
-			</div>
+				>
+					{ specialValue !== undefined && specialLabel && (
+						<button
+							aria-pressed={ isSpecialValue }
+							className="otp-app__number-special"
+							onClick={ () =>
+								onChange(
+									isSpecialValue ? rangeMin : specialValue
+								)
+							}
+							type="button"
+						>
+							{ specialLabel }
+						</button>
+					) }
+					{ ! isSpecialValue && (
+						<div className="otp-app__number-range">
+							<RangeControl
+								aria-invalid={ error ? true : undefined }
+								aria-labelledby={ `${ id }-label` }
+								color="var(--mp-brand-500)"
+								help={ error || description }
+								hideLabelFromVision
+								id={ `${ id }-range` }
+								label={ label }
+								max={ rangeMax }
+								min={ rangeMin }
+								onChange={ ( nextValue ) => {
+									if (
+										typeof nextValue === 'number' &&
+										Number.isFinite( nextValue )
+									) {
+										onChange( nextValue );
+									}
+								} }
+								step={ rangeStep }
+								value={ value }
+							/>
+							{ unit && (
+								<span className="otp-app__input-unit">
+									{ unit }
+								</span>
+							) }
+						</div>
+					) }
+				</div>
+			) : (
+				<div className="otp-app__number-control">
+					<input
+						aria-describedby={ descriptionId( id, description, error ) }
+						aria-invalid={ error ? true : undefined }
+						className="otp-app__input"
+						id={ id }
+						max={ max }
+						min={ min }
+						onChange={ ( event: ChangeEvent< HTMLInputElement > ) =>
+							onChange(
+								event.currentTarget.value === ''
+									? 0
+									: Number( event.currentTarget.value )
+							)
+						}
+						type="number"
+						value={ value }
+					/>
+					{ unit && (
+						<span className="otp-app__input-unit">{ unit }</span>
+					) }
+				</div>
+			) }
 		</SettingsField>
+	);
+}
+
+type RadioChoiceOption = {
+	value: string;
+	label: string;
+};
+
+export function RadioChoiceControl( {
+	id,
+	label,
+	value,
+	options,
+	onChange,
+	description,
+	error,
+}: {
+	id: string;
+	label: string;
+	value: string;
+	options: RadioChoiceOption[];
+	onChange: ( value: string ) => void;
+	description?: string;
+	error?: string;
+} ) {
+	return (
+		<div
+			aria-invalid={ error ? true : undefined }
+			className={ `otp-app__radio-control ${ error ? 'otp-app__radio-control--invalid' : '' }` }
+			id={ id }
+		>
+			<RadioControl
+				aria-invalid={ error ? true : undefined }
+				help={ error || description }
+				label={ label }
+				onChange={ onChange }
+				options={ options }
+				selected={ value }
+			/>
+		</div>
 	);
 }
 

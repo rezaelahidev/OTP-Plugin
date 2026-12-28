@@ -1,1299 +1,1347 @@
 {
-  "translation-revision-date": "2026-12-27T07:20:00+00:00",
-  "generator": "WP-CLI/2.12.0",
-  "source": "build/index.js",
-  "domain": "messages",
-  "locale_data": {
-    "messages": {
-      "": {
-        "domain": "messages",
-        "lang": "fa_IR",
-        "plural-forms": "nplurals=1; plural=0;"
-      },
-      "قدرت‌گرفته از ملی پیامک": [
-        "قدرت‌گرفته از ملی پیامک"
-      ],
-      "Choose one of the available authentication templates.": [
-        "یکی از قالب‌های احراز هویت موجود را انتخاب کنید."
-      ],
-      "Choose a valid image from the media library.": [
-        "یک تصویر معتبر از کتابخانه رسانه انتخاب کنید."
-      ],
-      "The OTP placeholder value must remain empty.": [
-        "مقدار جای‌نگهدار رمز یک‌بارمصرف باید خالی بماند."
-      ],
-      "Choose an available registration custom field.": [
-        "یک فیلد سفارشی ثبت‌نامِ موجود انتخاب کنید."
-      ],
-      "Dynamic pattern variables do not accept a custom value.": [
-        "برای متغیرهای پویای الگو نمی‌توان مقدار دلخواه تعیین کرد."
-      ],
-      "An approved pattern must contain at least one OTP placeholder.": [
-        "الگوی تأییدشده باید حداقل یک جای‌نگهدار رمز یک‌بارمصرف داشته باشد."
-      ],
-      "This setting is required.": [
-        "این تنظیم الزامی است."
-      ],
-      "Basic": [
-        "پایه"
-      ],
-      "Digikala-inspired": [
-        "با الهام از دیجی‌کالا"
-      ],
-      "Snapp-inspired": [
-        "با الهام از اسنپ"
-      ],
-      "Tapsi-inspired": [
-        "با الهام از تپسی"
-      ],
-      "Background color": [
-        "رنگ پس‌زمینه"
-      ],
-      "Text color": [
-        "رنگ متن"
-      ],
-      "Accent and button color": [
-        "رنگ تأکیدی و دکمه"
-      ],
-      "Field and border color": [
-        "رنگ فیلد و کادر"
-      ],
-      "Border radius": [
-        "گردی گوشه‌ها"
-      ],
-      "Form width": [
-        "عرض فرم"
-      ],
-      "Form alignment": [
-        "تراز فرم"
-      ],
-      "Left": [
-        "چپ"
-      ],
-      "Center": [
-        "وسط"
-      ],
-      "Right": [
-        "راست"
-      ],
-      "Field spacing": [
-        "فاصله بین فیلدها"
-      ],
-      "Base font size": [
-        "اندازه پایه قلم"
-      ],
-      "Dashboard": [
-        "پیشخوان"
-      ],
-      "A preview of the dashboard sections planned for this plugin.": [
-        "پیش‌نمایش بخش‌های پیشخوان برنامه‌ریزی‌شده برای این افزونه."
-      ],
-      "Dashboard checklist": [
-        "فهرست پیشخوان"
-      ],
-      "Connection status": [
-        "وضعیت اتصال"
-      ],
-      "Today SMS sent (counter)": [
-        "پیامک‌های ارسال‌شده امروز (شمارنده)"
-      ],
-      "General": [
-        "عمومی"
-      ],
-      "A preview of general messaging options planned for this plugin.": [
-        "پیش‌نمایش گزینه‌های عمومی پیام‌رسانی برنامه‌ریزی‌شده برای این افزونه."
-      ],
-      "General checklist": [
-        "فهرست عمومی"
-      ],
-      "Login/Register": [
-        "ورود/ثبت‌نام"
-      ],
-      "A preview of login and registration sections planned for this plugin.": [
-        "پیش‌نمایش بخش‌های ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
-      ],
-      "Login and registration checklist": [
-        "فهرست ورود و ثبت‌نام"
-      ],
-      "Base section: template ID and line number": [
-        "بخش پایه: شناسه الگو و شماره خط"
-      ],
-      "Login behavior and WordPress login path": [
-        "رفتار ورود و مسیر ورود وردپرس"
-      ],
-      "Default user role after registration": [
-        "نقش پیش‌فرض کاربر پس از ثبت‌نام"
-      ],
-      "Security settings and login attempt limits": [
-        "تنظیمات امنیت و محدودیت تلاش‌های ورود"
-      ],
-      "Fallback login or registration methods": [
-        "روش‌های جایگزین ورود یا ثبت‌نام"
-      ],
-      "OTP Settings": [
-        "تنظیمات OTP"
-      ],
-      "A preview of one-time passcode options planned for this plugin.": [
-        "پیش‌نمایش گزینه‌های رمز یک‌بارمصرف برنامه‌ریزی‌شده برای این افزونه."
-      ],
-      "OTP settings checklist": [
-        "فهرست تنظیمات OTP"
-      ],
-      "OTP length": [
-        "طول OTP"
-      ],
-      "OTP expiration time": [
-        "زمان انقضای OTP"
-      ],
-      "Resend delay": [
-        "تأخیر ارسال مجدد"
-      ],
-      "Styles": [
-        "استایل‌ها"
-      ],
-      "A preview of login and registration appearance options planned for this plugin.": [
-        "پیش‌نمایش گزینه‌های ظاهری ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
-      ],
-      "Styles checklist": [
-        "فهرست استایل‌ها"
-      ],
-      "Enable or disable the logo": [
-        "فعال یا غیرفعال‌کردن نشان"
-      ],
-      "Enable or disable MeliPayamak copyright on login and registration forms": [
-        "فعال یا غیرفعال‌کردن حق نشر ملی پیامک در فرم‌های ورود و ثبت‌نام"
-      ],
-      "Select style variations": [
-        "انتخاب گونه‌های ظاهری"
-      ],
-      "WooCommerce Compatibility": [
-        "سازگاری با ووکامرس"
-      ],
-      "A preview of possible WooCommerce-related settings. No WooCommerce behavior is active.": [
-        "پیش‌نمایش تنظیمات احتمالی ووکامرس. هیچ قابلیتی برای ووکامرس فعال نیست."
-      ],
-      "WooCommerce checklist": [
-        "فهرست ووکامرس"
-      ],
-      "Change WooCommerce checkout behavior": [
-        "تغییر رفتار تسویه‌حساب ووکامرس"
-      ],
-      "Compatibility with WooCommerce billing phone metadata": [
-        "سازگاری با داده شماره تلفن صورتحساب ووکامرس"
-      ],
-      "Require login before checkout": [
-        "الزام ورود پیش از تسویه‌حساب"
-      ],
-      "Logs": [
-        "گزارش‌ها"
-      ],
-      "A preview of error reporting planned for future support workflows.": [
-        "پیش‌نمایش گزارش خطا برای فرایندهای پشتیبانی آینده."
-      ],
-      "Logs checklist": [
-        "فهرست گزارش‌ها"
-      ],
-      "Error reports to help debug end-user website issues": [
-        "گزارش خطا برای کمک به اشکال‌زدایی مشکلات وب‌سایت کاربران"
-      ],
-      "Test": [
-        "آزمایش"
-      ],
-      "A preview of an SMS delivery test panel. No test form or delivery action is available.": [
-        "پیش‌نمایش پنل آزمایش ارسال پیامک. فرم آزمایش یا عملیات ارسال در دسترس نیست."
-      ],
-      "Test checklist": [
-        "فهرست آزمایش"
-      ],
-      "SMS delivery test for administrators": [
-        "آزمایش ارسال پیامک برای مدیران"
-      ],
-      "Advanced": [
-        "پیشرفته"
-      ],
-      "A preview of advanced options planned for this plugin.": [
-        "پیش‌نمایش گزینه‌های پیشرفته برنامه‌ریزی‌شده برای این افزونه."
-      ],
-      "Advanced checklist": [
-        "فهرست پیشرفته"
-      ],
-      "Custom fields for login and registration forms": [
-        "فیلدهای سفارشی برای فرم‌های ورود و ثبت‌نام"
-      ],
-      "Webhook during login or registration": [
-        "وب‌هوک هنگام ورود یا ثبت‌نام"
-      ],
-      "Redirect after login": [
-        "تغییر مسیر پس از ورود"
-      ],
-      "Selected image attachment": [
-        "تصویر پیوست‌شده انتخاب‌شده"
-      ],
-      "No logo selected. The default MeliPayamak wordmark will be used.": [
-        "هیچ نشانی انتخاب نشده است. از نشان نوشتاری پیش‌فرض ملی پیامک استفاده خواهد شد."
-      ],
-      "Select a logo": [
-        "انتخاب نشان"
-      ],
-      "Use this image": [
-        "استفاده از این تصویر"
-      ],
-      "Change image": [
-        "تغییر تصویر"
-      ],
-      "Choose image": [
-        "انتخاب تصویر"
-      ],
-      "Remove image": [
-        "حذف تصویر"
-      ],
-      "This profile will be cleared when you save settings.": [
-        "این نمایه هنگام ذخیره تنظیمات پاک خواهد شد."
-      ],
-      "Undo staged clear": [
-        "لغو پاک‌سازی در انتظار ذخیره"
-      ],
-      "Clear profile credentials": [
-        "پاک‌کردن اطلاعات ورود نمایه"
-      ],
-      "Not configured": [
-        "پیکربندی نشده"
-      ],
-      "Service or shared line": [
-        "خط سرویس یا اشتراکی"
-      ],
-      "Smart with backup lines": [
-        "هوشمند با خطوط پشتیبان"
-      ],
-      "Generated OTP code": [
-        "کد رمز یک‌بارمصرف تولیدشده"
-      ],
-      "Fixed text": [
-        "متن ثابت"
-      ],
-      "User — Username": [
-        "کاربر — نام کاربری"
-      ],
-      "User — Display name": [
-        "کاربر — نام نمایشی"
-      ],
-      "User — First name": [
-        "کاربر — نام"
-      ],
-      "User — Last name": [
-        "کاربر — نام خانوادگی"
-      ],
-      "User — Nickname": [
-        "کاربر — نام مستعار"
-      ],
-      "User — Role": [
-        "کاربر — نقش"
-      ],
-      "User — OTP-Plugin custom field": [
-        "کاربر — فیلد سفارشی افزونه OTP"
-      ],
-      "WooCommerce — Billing first name": [
-        "ووکامرس — نام صورتحساب"
-      ],
-      "WooCommerce — Billing last name": [
-        "ووکامرس — نام خانوادگی صورتحساب"
-      ],
-      "WooCommerce — Billing company": [
-        "ووکامرس — شرکت صورتحساب"
-      ],
-      "Site — Site name": [
-        "سایت — نام سایت"
-      ],
-      "Site — Description": [
-        "سایت — توضیحات"
-      ],
-      "Backup line 1": [
-        "خط پشتیبان ۱"
-      ],
-      "Backup line 2": [
-        "خط پشتیبان ۲"
-      ],
-      "Unavailable": [
-        "در دسترس نیست"
-      ],
-      "MeliPayamak Authentication": [
-        "احراز هویت ملی پیامک"
-      ],
-      "Active authentication profile": [
-        "نمایه احراز هویت فعال"
-      ],
-      "Legacy WebService": [
-        "وب‌سرویس قدیمی"
-      ],
-      "Console REST Auth Token": [
-        "توکن احراز هویت REST کنسول"
-      ],
-      "MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile.": [
-        "ارسال رمز یک‌بارمصرف ملی پیامک از طریق وب‌سرویس از نمایه Legacy WebService استفاده می‌کند. نمایه Console REST Auth Token جداگانه نگهداری می‌شود."
-      ],
-      "Leave blank to keep the saved username.": [
-        "برای حفظ نام کاربری ذخیره‌شده، این فیلد را خالی بگذارید."
-      ],
-      "Username": [
-        "نام کاربری"
-      ],
-      "Leave blank to keep the saved password / API key.": [
-        "برای حفظ گذرواژه / کلید API ذخیره‌شده، این فیلد را خالی بگذارید."
-      ],
-      "Password / API key": [
-        "گذرواژه / کلید API"
-      ],
-      "Auth Token": [
-        "توکن احراز هویت"
-      ],
-      "Leave blank to keep the saved Auth Token.": [
-        "برای حفظ توکن احراز هویت ذخیره‌شده، این فیلد را خالی بگذارید."
-      ],
-      "Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted.": [
-        "اطلاعات ورود بدون رمزنگاری در پایگاه داده وردپرس ذخیره می‌شوند. مقادیر ذخیره‌شده هرگز به مرورگر بازگردانده نمی‌شوند. هیچ اتصالی برقرار نمی‌شود."
-      ],
-      "Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development.": [
-        "تغییر اطلاعات ورود در دسترس نیست، زیرا این سایت از HTTPS استفاده نمی‌کند و به‌عنوان محیط توسعه محلی تأیید نشده است."
-      ],
-      "OTP delivery provider": [
-        "سرویس‌دهنده ارسال رمز یک‌بارمصرف"
-      ],
-      "Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.": [
-        "برای فعال‌سازی این تنظیمات، نمایه احراز هویت Legacy WebService را انتخاب کنید. اطلاعات Console REST در این اتصال وب‌سرویس استفاده نمی‌شود."
-      ],
-      "Approved pattern body ID": [
-        "شناسه بدنه الگوی تأییدشده"
-      ],
-      "Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable.": [
-        "حداقل یک جزء رمز یک‌بارمصرف اضافه کنید. همه اجزای رمز یک‌بارمصرف تکراری از همان کد تولیدشده استفاده می‌کنند. اجزای داخل هر آرگومان به‌ترتیب به هم متصل می‌شوند و هر آرگومان به یک متغیر ارسالی تبدیل می‌شود."
-      ],
-      "Pattern argument %1$d": [
-        "آرگومان الگو %1$d"
-      ],
-      "Parts are concatenated in order and sent as one pattern value.": [
-        "اجزا به‌ترتیب به هم متصل شده و به‌عنوان یک مقدار الگو ارسال می‌شوند."
-      ],
-      "Generated by the authentication service": [
-        "تولیدشده توسط سرویس احراز هویت"
-      ],
-      "Fixed text value": [
-        "مقدار متن ثابت"
-      ],
-      "Registration custom field": [
-        "فیلد سفارشی ثبت‌نام"
-      ],
-      "Choose a custom field": [
-        "یک فیلد سفارشی انتخاب کنید"
-      ],
-      "%s is resolved from WordPress when the OTP is sent.": [
-        "مقدار «%s» هنگام ارسال رمز یک‌بارمصرف از وردپرس دریافت می‌شود."
-      ],
-      "Part %1$d type": [
-        "نوع جزء %1$d"
-      ],
-      "Move part up": [
-        "انتقال جزء به بالا"
-      ],
-      "Move part down": [
-        "انتقال جزء به پایین"
-      ],
-      "Remove part": [
-        "حذف جزء"
-      ],
-      "Add part to this argument": [
-        "افزودن جزء به این آرگومان"
-      ],
-      "Move argument up": [
-        "انتقال آرگومان به بالا"
-      ],
-      "Move argument down": [
-        "انتقال آرگومان به پایین"
-      ],
-      "Remove argument": [
-        "حذف آرگومان"
-      ],
-      "Add pattern argument": [
-        "افزودن آرگومان الگو"
-      ],
-      "Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons.": [
-        "ارسال الگوی تأییدشده از متد REST استاندارد BaseServiceNumber با مقادیر جداشده با نقطه‌ویرگول استفاده می‌کند. متغیرها را مطابق ترتیب الگو وارد کنید؛ مقادیر متنی ثابت نباید شامل نقطه‌ویرگول باشند."
-      ],
-      "Authentication behavior": [
-        "رفتار احراز هویت"
-      ],
-      "Verification method": [
-        "روش تأیید هویت"
-      ],
-      "The server enforces this mode for every authentication request.": [
-        "سرور این حالت را برای همه درخواست‌های احراز هویت اعمال می‌کند."
-      ],
-      "OTP only": [
-        "فقط رمز یک‌بارمصرف"
-      ],
-      "Password only": [
-        "فقط گذرواژه"
-      ],
-      "Allow OTP or password": [
-        "امکان استفاده از رمز یک‌بارمصرف یا گذرواژه"
-      ],
-      "Enable new account registration": [
-        "فعال‌کردن ثبت‌نام حساب کاربری جدید"
-      ],
-      "Disabling registration leaves existing-account login available and prevents new account creation.": [
-        "با غیرفعال‌کردن ثبت‌نام، ورود کاربران فعلی همچنان امکان‌پذیر است و ایجاد حساب جدید انجام نمی‌شود."
-      ],
-      "Login path": [
-        "مسیر ورود"
-      ],
-      "Enable custom login path": [
-        "فعال‌کردن مسیر سفارشی ورود"
-      ],
-      "Custom login path": [
-        "مسیر سفارشی ورود"
-      ],
-      "Registration and security": [
-        "ثبت‌نام و امنیت"
-      ],
-      "Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server.": [
-        "فقط نقش‌های ارائه‌شده توسط سرور در دسترس هستند. نقش مدیر و سایر نقش‌های ناامن توسط سرور حذف می‌شوند."
-      ],
-      "Default registration role": [
-        "نقش پیش‌فرض ثبت‌نام"
-      ],
-      "Choose an eligible role": [
-        "یک نقش مجاز انتخاب کنید"
-      ],
-      "No safe roles were provided.": [
-        "هیچ نقش امنی ارائه نشده است."
-      ],
-      "The saved role is not in the current safe role list. Choose an available role to replace it.": [
-        "نقش ذخیره‌شده در فهرست نقش‌های امن فعلی نیست. برای جایگزینی آن یک نقش موجود انتخاب کنید."
-      ],
-      "Role choices are unavailable until the server supplies safe role options.": [
-        "تا زمانی که سرور گزینه‌های نقش امن را ارائه نکند، انتخاب نقش در دسترس نیست."
-      ],
-      "Maximum failed attempts": [
-        "حداکثر تلاش ناموفق"
-      ],
-      "Temporary lockout duration": [
-        "مدت قفل موقت"
-      ],
-      "minutes": [
-        "دقیقه"
-      ],
-      "Fallback methods": [
-        "روش‌های جایگزین"
-      ],
-      "Stored only. No Bale Bot connection or message is activated.": [
-        "فقط ذخیره می‌شود. هیچ اتصالی به ربات بله یا پیامی فعال نمی‌شود."
-      ],
-      "Bale Bot fallback": [
-        "روش جایگزین ربات بله"
-      ],
-      "Stored only. Voice delivery is not activated.": [
-        "فقط ذخیره می‌شود. ارسال صوتی فعال نیست."
-      ],
-      "Voice OTP fallback": [
-        "روش جایگزین رمز صوتی"
-      ],
-      "Code timing and security": [
-        "زمان‌بندی و امنیت کد"
-      ],
-      "digits": [
-        "رقم"
-      ],
-      "OTP expiry": [
-        "انقضای رمز یک‌بارمصرف"
-      ],
-      "seconds": [
-        "ثانیه"
-      ],
-      "Template and branding": [
-        "قالب و نشان تجاری"
-      ],
-      "Authentication template": [
-        "قالب احراز هویت"
-      ],
-      "Used as the site-wide default. A block or shortcode can override visibility for its own instance.": [
-        "این مقدار به‌عنوان پیش‌فرض سراسری سایت استفاده می‌شود. بلوک یا شورت‌کد می‌تواند نمایش را برای نمونه خود تغییر دهد."
-      ],
-      "Show logo by default": [
-        "نمایش پیش‌فرض لوگو"
-      ],
-      "Choose a local Media Library image. A per-instance logo ID overrides this site-wide image.": [
-        "یک تصویر از کتابخانه رسانه همین سایت انتخاب کنید. شناسه لوگوی هر نمونه می‌تواند این تصویر سراسری را جایگزین کند."
-      ],
-      "Default logo image": [
-        "تصویر پیش‌فرض لوگو"
-      ],
-      "Show copyright by default": [
-        "نمایش پیش‌فرض متن حق نشر"
-      ],
-      "Default copyright text": [
-        "متن پیش‌فرض حق نشر"
-      ],
-      "Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value.": [
-        "فقط متن ساده، حداکثر ۲۵۰ نویسه. مقدار غیرخالی copyright_text در بلوک یا شورت‌کد، این مقدار را جایگزین می‌کند."
-      ],
-      "Default colors": [
-        "رنگ‌های پیش‌فرض"
-      ],
-      "Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults.": [
-        "یک رنگ هگزادسیمال سه یا شش رقمی وارد کنید. برای استفاده از رنگ قالب انتخاب‌شده، فیلد را خالی بگذارید. رنگ‌های صریح بلوک یا شورت‌کد بر این پیش‌فرض‌ها اولویت دارند."
-      ],
-      "Default layout and typography": [
-        "چیدمان و تایپوگرافی پیش‌فرض"
-      ],
-      "Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels.": [
-        "برای استفاده از شعاع گوشه‌های قالب انتخاب‌شده، مقدار ‎-1‎ را وارد کنید؛ در غیر این صورت عددی بین ۰ تا ۴۰ پیکسل وارد کنید."
-      ],
-      "Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width.": [
-        "برای استفاده از عرض قالب، مقدار ۰ را وارد کنید؛ در غیر این صورت عرضی بین ۲۸۰ تا ۱۰۰۰ پیکسل تعیین کنید. عرض نهایی در هر حال از عرض ظرف والد بیشتر نخواهد شد."
-      ],
-      "WooCommerce settings": [
-        "تنظیمات ووکامرس"
-      ],
-      "These preferences are stored only. No WooCommerce hooks or checkout behavior are active.": [
-        "این ترجیحات فقط ذخیره می‌شوند. هیچ هوک یا رفتاری برای تسویه‌حساب ووکامرس فعال نیست."
-      ],
-      "Billing phone metadata compatibility": [
-        "سازگاری فراداده تلفن صورتحساب"
-      ],
-      "Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.": [
-        "ثبت رویدادهای عملیاتی محلی را فقط با فیلدهای مجاز فعال می‌کند. شماره تلفن، رمزهای یک‌بارمصرف، گذرواژه‌ها، اطلاعات ورود، توکن‌ها و نشانی‌ها هرگز ثبت نمی‌شوند و گزارش‌دهی از راه دور فعال نخواهد شد."
-      ],
-      "Enable privacy-safe operational logs": [
-        "فعال‌کردن گزارش‌های عملیاتی با رعایت حریم خصوصی"
-      ],
-      "Test OTP delivery": [
-        "آزمایش ارسال رمز یک‌بارمصرف"
-      ],
-      "Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control.": [
-        "ارسال کد آزمایشی با سرویس‌دهنده پیامک ارتباط برقرار می‌کند و ممکن است هزینه پیامک داشته باشد. ابتدا تنظیمات سرویس‌دهنده را ذخیره کنید و از شماره‌ای استفاده کنید که در اختیار شماست."
-      ],
-      "Recipient phone number": [
-        "شماره تلفن گیرنده"
-      ],
-      "Enter an Iranian mobile number, for example 09121234567.": [
-        "شماره موبایل ایران را وارد کنید؛ برای نمونه 09121234567."
-      ],
-      "Configure the Legacy WebService credentials and a valid delivery method before sending a test code.": [
-        "پیش از ارسال کد آزمایشی، اطلاعات Legacy WebService و روش ارسال معتبر را تنظیم کنید."
-      ],
-      "The test code could not be sent.": [
-        "ارسال کد آزمایشی انجام نشد."
-      ],
-      "The test code was accepted by the SMS provider.": [
-        "کد آزمایشی توسط سرویس‌دهنده پیامک پذیرفته شد."
-      ],
-      "The test service is unavailable. Refresh the page and try again.": [
-        "سرویس آزمایش در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
-      ],
-      "Sending…": [
-        "در حال ارسال…"
-      ],
-      "Send test code": [
-        "ارسال کد آزمایشی"
-      ],
-      "Custom fields": [
-        "فیلدهای سفارشی"
-      ],
-      "Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.": [
-        "فیلدهای سفارشی فقط در فرم‌های ثبت‌نام نمایش داده می‌شوند و توسط سرویس احراز هویت اعتبارسنجی می‌شوند. این فیلدها در فرم ورود نمایش داده نمی‌شوند."
-      ],
-      "Custom field": [
-        "فیلد سفارشی"
-      ],
-      "Label": [
-        "برچسب"
-      ],
-      "Machine key": [
-        "کلید ماشینی"
-      ],
-      "Field type": [
-        "نوع فیلد"
-      ],
-      "Text": [
-        "متن"
-      ],
-      "Email": [
-        "ایمیل"
-      ],
-      "Phone": [
-        "تلفن"
-      ],
-      "Select": [
-        "انتخاب"
-      ],
-      "Checkbox": [
-        "چک‌باکس"
-      ],
-      "Required field": [
-        "فیلد الزامی"
-      ],
-      "Select choices": [
-        "گزینه‌های فهرست"
-      ],
-      "Choice": [
-        "گزینه"
-      ],
-      "Remove choice": [
-        "حذف گزینه"
-      ],
-      "Add choice": [
-        "افزودن گزینه"
-      ],
-      "Remove field": [
-        "حذف فیلد"
-      ],
-      "Add custom field": [
-        "افزودن فیلد سفارشی"
-      ],
-      "Webhook": [
-        "وب‌هوک"
-      ],
-      "Stored only. No webhook requests are made.": [
-        "فقط ذخیره می‌شود. هیچ درخواستی به وب‌هوک ارسال نمی‌شود."
-      ],
-      "Enable webhook": [
-        "فعال‌کردن وب‌هوک"
-      ],
-      "Webhook URL": [
-        "نشانی وب‌هوک"
-      ],
-      "After-login destination": [
-        "مقصد پس از ورود"
-      ],
-      "Only local page choices supplied by WordPress are listed. No external page destinations are accepted.": [
-        "فقط صفحات محلی ارائه‌شده توسط وردپرس فهرست می‌شوند. مقصدهای خارجی پذیرفته نمی‌شوند."
-      ],
-      "Redirect page": [
-        "صفحه مقصد"
-      ],
-      "Saved page is not in the local page list.": [
-        "صفحه ذخیره‌شده در فهرست صفحات محلی نیست."
-      ],
-      "No destination": [
-        "بدون مقصد"
-      ],
-      "Local page choices are unavailable until the server supplies page options.": [
-        "تا زمانی که سرور گزینه‌های صفحه را ارائه نکند، انتخاب صفحه محلی در دسترس نیست."
-      ],
-      "Cancel": [
-        "لغو"
-      ],
-      "Reset this tab": [
-        "بازنشانی این زبانه"
-      ],
-      "Reset all": [
-        "بازنشانی همه"
-      ],
-      "Sender mode": [
-        "حالت فرستنده"
-      ],
-      "Sender line": [
-        "خط فرستنده"
-      ],
-      "Choose a sender mode when you are ready to configure a line. No provider connection is attempted.": [
-        "هر زمان آماده پیکربندی خط بودید، حالت فرستنده را انتخاب کنید. هیچ اتصالی به ارائه‌دهنده برقرار نمی‌شود."
-      ],
-      "Saving settings…": [
-        "در حال ذخیره تنظیمات…"
-      ],
-      "Settings saved.": [
-        "تنظیمات ذخیره شدند."
-      ],
-      "Settings were not saved.": [
-        "تنظیمات ذخیره نشدند."
-      ],
-      "You have unsaved changes.": [
-        "تغییرات ذخیره‌نشده دارید."
-      ],
-      "No unsaved changes.": [
-        "تغییر ذخیره‌نشده‌ای وجود ندارد."
-      ],
-      "Save settings": [
-        "ذخیره تنظیمات"
-      ],
-      "Saving…": [
-        "در حال ذخیره…"
-      ],
-      "Saved": [
-        "ذخیره شد"
-      ],
-      "MeliPayamak": [
-        "ملی پیامک"
-      ],
-      "OTP plugin": [
-        "افزونه OTP"
-      ],
-      "Settings sections": [
-        "بخش‌های تنظیمات"
-      ],
-      "Settings are unavailable.": [
-        "تنظیمات در دسترس نیست."
-      ],
-      "Enter a whole number within the allowed range.": [
-        "یک عدد صحیح در محدوده مجاز وارد کنید."
-      ],
-      "Enter the approved pattern body ID.": [
-        "شناسه بدنه الگوی تأییدشده را وارد کنید."
-      ],
-      "Use a root-relative path without a domain or URL scheme.": [
-        "از مسیر نسبی ریشه بدون دامنه یا طرح نشانی استفاده کنید."
-      ],
-      "Administrator cannot be used as the automatic registration role.": [
-        "نقش مدیر نمی‌تواند به‌عنوان نقش خودکار ثبت‌نام انتخاب شود."
-      ],
-      "Remove custom fields until there are no more than 20.": [
-        "تعداد فیلدهای سفارشی را به حداکثر ۲۰ مورد کاهش دهید."
-      ],
-      "Keep copyright text within 250 characters.": [
-        "متن حق نشر باید حداکثر ۲۵۰ نویسه باشد."
-      ],
-      "Enter a label for this custom field.": [
-        "برای این فیلد سفارشی یک برچسب وارد کنید."
-      ],
-      "Each custom field key must be unique.": [
-        "کلید هر فیلد سفارشی باید یکتا باشد."
-      ],
-      "Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores.": [
-        "کلیدی یکتا وارد کنید که با حرف کوچک آغاز شود و فقط شامل حروف کوچک، عدد و زیرخط باشد."
-      ],
-      "A select field can have no more than 50 choices.": [
-        "هر فیلد انتخابی حداکثر ۵۰ گزینه می‌تواند داشته باشد."
-      ],
-      "Enter a value for every select choice.": [
-        "برای همه گزینه‌های فهرست انتخابی مقدار وارد کنید."
-      ],
-      "Choose a valid local page destination.": [
-        "یک صفحه محلی معتبر برای مقصد انتخاب کنید."
-      ],
-      "The settings could not be saved. Try again.": [
-        "تنظیمات ذخیره نشدند. دوباره تلاش کنید."
-      ],
-      "The server returned an invalid settings response. Your draft is still available.": [
-        "پاسخ تنظیمات دریافتی از سرور معتبر نیست. پیش‌نویس شما همچنان در دسترس است."
-      ],
-      "The settings could not be saved because the request failed. Your draft is still available.": [
-        "به‌دلیل ناموفق‌بودن درخواست، تنظیمات ذخیره نشدند. پیش‌نویس شما همچنان در دسترس است."
-      ],
-      "Back to sections": [
-        "بازگشت به بخش‌ها"
-      ],
-      "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator.": [
-        "تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. با مدیر سایت تماس بگیرید."
-      ],
-      "Clear this credential profile? The change will remain unsaved until you choose Save settings.": [
-        "اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
-      ],
-      "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.": [
-        "همه تنظیمات به مقادیر پیش‌فرض افزونه بازنشانی شوند؟ تغییرات تا زمان انتخاب «ذخیره تنظیمات» ذخیره نخواهند شد."
-      ],
-      "Above logo": [
-        "بالای لوگو"
-      ],
-      "After logo": [
-        "بعد از لوگو"
-      ],
-      "Before logo": [
-        "قبل از لوگو"
-      ],
-      "Below logo": [
-        "پایین لوگو"
-      ],
-      "Do not link to a page": [
-        "بدون پیوند به صفحه"
-      ],
-      "Leave empty to use the WordPress site title. A block or shortcode can override this text.": [
-        "برای استفاده از عنوان سایت وردپرس خالی بگذارید. بلوک یا کد کوتاه می‌تواند این متن را بازنویسی کند."
-      ],
-      "Logo alignment": [
-        "تراز لوگو"
-      ],
-      "Occasion-based (Yalda)": [
-        "مناسبتی (یلدا)"
-      ],
-      "Operational logs could not be cleared. Please try again.": [
-        "گزارش‌های عملیاتی پاک نشدند. لطفاً دوباره تلاش کنید."
-      ],
-      "Site name beside the logo": [
-        "نام سایت در کنار لوگو"
-      ],
-      "Site-name position": [
-        "موقعیت نام سایت"
-      ],
-      "Terms and conditions page": [
-        "صفحه قوانین و مقررات"
-      ],
-      "Actions": [
-        "اقدامات"
-      ],
-      "All categories": [
-        "همه دسته‌ها"
-      ],
-      "All events": [
-        "همه رویدادها"
-      ],
-      "All severities": [
-        "همه سطوح شدت"
-      ],
-      "Apply filters": [
-        "اعمال فیلترها"
-      ],
-      "Authentication": [
-        "احراز هویت"
-      ],
-      "Authentication mode disabled": [
-        "حالت احراز هویت غیرفعال است"
-      ],
-      "Authentication mode or input invalid": [
-        "حالت احراز هویت یا ورودی نامعتبر است"
-      ],
-      "Authentication request blocked": [
-        "درخواست احراز هویت مسدود شد"
-      ],
-      "Authentication succeeded": [
-        "احراز هویت با موفقیت انجام شد"
-      ],
-      "Batch": [
-        "دسته"
-      ],
-      "Category": [
-        "دسته‌بندی"
-      ],
-      "Category / event": [
-        "دسته‌بندی / رویداد"
-      ],
-      "Challenge unavailable": [
-        "چالش در دسترس نیست"
-      ],
-      "Choose both dates and ensure the range is no longer than 31 days.": [
-        "هر دو تاریخ را انتخاب کنید و مطمئن شوید بازه بیشتر از ۳۱ روز نیست."
-      ],
-      "Clear all logs": [
-        "پاک کردن همه گزارش‌ها"
-      ],
-      "Clear all operational logs?": [
-        "همه گزارش‌های عملیاتی پاک شوند؟"
-      ],
-      "Clearing…": [
-        "در حال پاک‌سازی…"
-      ],
-      "Component": [
-        "مؤلفه"
-      ],
-      "Confirm clear all": [
-        "تأیید پاک‌سازی همه"
-      ],
-      "Count": [
-        "تعداد"
-      ],
-      "Date and time": [
-        "تاریخ و زمان"
-      ],
-      "Delivery": [
-        "ارسال"
-      ],
-      "Delivery metadata could not be saved": [
-        "اطلاعات رسید ارسال ذخیره نشد"
-      ],
-      "Delivery outcome could not be determined": [
-        "نتیجه ارسال قابل تشخیص نیست"
-      ],
-      "Duplicate phone candidate": [
-        "نامزد شماره تکراری"
-      ],
-      "Error": [
-        "خطا"
-      ],
-      "Event": [
-        "رویداد"
-      ],
-      "Identity": [
-        "هویت"
-      ],
-      "Identity claim conflict": [
-        "تعارض مالکیت هویت"
-      ],
-      "Identity conflict": [
-        "تعارض هویت"
-      ],
-      "Info": [
-        "اطلاعات"
-      ],
-      "Invalid credentials": [
-        "اطلاعات ورود نامعتبر است"
-      ],
-      "Invalid request": [
-        "درخواست نامعتبر"
-      ],
-      "Invalid verification code": [
-        "کد تأیید نامعتبر"
-      ],
-      "Load more": [
-        "بارگذاری بیشتر"
-      ],
-      "Loading operational logs…": [
-        "در حال بارگذاری گزارش‌های عملیاتی…"
-      ],
-      "Loading…": [
-        "در حال بارگذاری…"
-      ],
-      "Log filters": [
-        "فیلترهای گزارش"
-      ],
-      "Log record details": [
-        "جزئیات رکورد گزارش"
-      ],
-      "Migration": [
-        "مهاجرت"
-      ],
-      "No additional safe context": [
-        "اطلاعات تکمیلی امن وجود ندارد"
-      ],
-      "No log records found": [
-        "هیچ رکورد گزارشی یافت نشد"
-      ],
-      "No operational events have been recorded yet. Enable privacy-safe operational logs to record future events.": [
-        "هنوز رویداد عملیاتی ثبت نشده است. برای ثبت رویدادهای آینده، گزارش‌های عملیاتی امن را فعال کنید."
-      ],
-      "No records match the selected filters. Adjust the filters and try again.": [
-        "هیچ رکوردی با فیلترهای انتخاب‌شده مطابقت ندارد. فیلترها را تغییر دهید و دوباره تلاش کنید."
-      ],
-      "OTP delivery failed": [
-        "ارسال کد یک‌بارمصرف ناموفق بود"
-      ],
-      "Operational log history": [
-        "تاریخچه گزارش‌های عملیاتی"
-      ],
-      "Operational logs are temporarily unavailable. Please try again.": [
-        "گزارش‌های عملیاتی موقتاً در دسترس نیستند. لطفاً دوباره تلاش کنید."
-      ],
-      "Operational logs were cleared successfully.": [
-        "گزارش‌های عملیاتی با موفقیت پاک شدند."
-      ],
-      "Phone identity conflict": [
-        "تعارض هویت شماره تلفن"
-      ],
-      "Phone migration batch completed": [
-        "دسته مهاجرت شماره تلفن تکمیل شد"
-      ],
-      "Phone migration conflict": [
-        "تعارض در مهاجرت شماره تلفن"
-      ],
-      "Provider receipt could not be saved": [
-        "رسید ارائه‌دهنده ذخیره نشد"
-      ],
-      "Provider rejected the delivery request": [
-        "ارائه‌دهنده درخواست ارسال را رد کرد"
-      ],
-      "Rate limited": [
-        "محدودیت تعداد درخواست‌ها اعمال شد"
-      ],
-      "Reason": [
-        "دلیل"
-      ],
-      "Record ID": [
-        "شناسه رکورد"
-      ],
-      "Registration succeeded": [
-        "ثبت‌نام با موفقیت انجام شد"
-      ],
-      "Reset": [
-        "بازنشانی"
-      ],
-      "Retry": [
-        "تلاش دوباره"
-      ],
-      "Severity": [
-        "سطح شدت"
-      ],
-      "Showing": [
-        "نمایش"
-      ],
-      "Status": [
-        "وضعیت"
-      ],
-      "Status code": [
-        "کد وضعیت"
-      ],
-      "Summary": [
-        "خلاصه"
-      ],
-      "The log service is unavailable. Refresh this page and try again.": [
-        "سرویس گزارش‌ها در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
-      ],
-      "The server returned an invalid log response.": [
-        "سرور پاسخ نامعتبر برای گزارش‌ها برگرداند."
-      ],
-      "This permanently clears all records that exist when the operation begins. It does not change the logging preference or stop future events from being recorded.": [
-        "این عملیات همه رکوردهایی را که هنگام شروع عملیات وجود دارند برای همیشه پاک می‌کند. این کار تنظیمات ثبت گزارش را تغییر نمی‌دهد و مانع ثبت رویدادهای آینده نمی‌شود."
-      ],
-      "Verification failed": [
-        "تأیید ناموفق بود"
-      ],
-      "Verified identity": [
-        "هویت تأییدشده"
-      ],
-      "Verified phone": [
-        "شماره تلفن تأییدشده"
-      ],
-      "View details": [
-        "مشاهده جزئیات"
-      ],
-      "Warning": [
-        "هشدار"
-      ],
-      "Your administrator session or security nonce has expired. Refresh this page and try again.": [
-        "نشست مدیر یا nonce امنیتی منقضی شده است. صفحه را تازه‌سازی و دوباره تلاش کنید."
-      ],
-      "records": [
-        "رکورد"
-      ],
-      "Completed": [
-        "تکمیل‌شده"
-      ],
-      "Finalizing": [
-        "در حال نهایی‌سازی"
-      ],
-      "Needs review": [
-        "نیازمند بازبینی"
-      ],
-      "OTP": [
-        "رمز یک‌بارمصرف"
-      ],
-      "Password": [
-        "گذرواژه"
-      ],
-      "Registration": [
-        "ثبت‌نام"
-      ],
-      "Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.": [
-        "ثبت گزارش فعال است. رویدادهای جدید و امن از نظر حریم خصوصی به‌صورت محلی ذخیره می‌شوند؛ رکوردهای قبلی همچنان مشمول سیاست نگهداری هستند."
-      ],
-      "Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.": [
-        "ثبت گزارش غیرفعال است. رویداد عملیاتی جدیدی ثبت نمی‌شود؛ رکوردهای قبلی تا پایان دوره نگهداری یا پاک‌سازی دستی در دسترس می‌مانند."
-      ],
-      "Previously loaded records remain visible. Some older records may be missing until you retry.": [
-        "رکوردهای بارگذاری‌شده قبلی همچنان نمایش داده می‌شوند. ممکن است برخی رکوردهای قدیمی‌تر تا زمان تلاش دوباره نمایش داده نشوند."
-      ],
-      "From date (Jalali)": [
-        "تاریخ شروع (شمسی)"
-      ],
-      "To date (Jalali)": [
-        "تاریخ پایان (شمسی)"
-      ],
-      "From date (Gregorian)": [
-        "تاریخ شروع (میلادی)"
-      ],
-      "To date (Gregorian)": [
-        "تاریخ پایان (میلادی)"
-      ],
-      "Previous month": [
-        "ماه قبل"
-      ],
-      "Next month": [
-        "ماه بعد"
-      ],
-      "Month": [
-        "ماه"
-      ],
-      "Year": [
-        "سال"
-      ],
-      "A sender line is required.": [
-        "وارد کردن خط ارسال الزامی است."
-      ],
-      "The custom message must contain the {{otp}} placeholder.": [
-        "پیام سفارشی باید شامل جای‌نگهدار {{otp}} باشد."
-      ],
-      "Default": [
-        "پیش‌فرض"
-      ],
-      "Dedicated line": [
-        "خط اختصاصی"
-      ],
-      "Custom SMS message": [
-        "متن پیامک سفارشی"
-      ],
-      "Pattern variables (experimental)": [
-        "متغیرهای الگو (آزمایشی)"
-      ],
-      "Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending.": [
-        "ارسال پیامک سفارشی REST، متن کامل را با تنظیمات این فرستنده ارسال می‌کند و درست پیش از ارسال، جای‌نگهدار {{otp}} را با کد تولیدشده جایگزین می‌کند."
-      ],
-      "Experimental pattern-variable editor is enabled in the experimental provider panel.": [
-        "ویرایشگر آزمایشی متغیرهای الگو در پنل آزمایشی ارائه‌دهنده فعال است."
-      ],
-      "Insert verification code": [
-        "درج کد تایید"
-      ],
-      "Loading connection status…": [
-        "در حال بارگذاری وضعیت اتصال…"
-      ],
-      "Could not load status": [
-        "بارگذاری وضعیت اتصال انجام نشد"
-      ],
-      "Could not verify": [
-        "تأیید اتصال ممکن نیست"
-      ],
-      "Connection status has not been loaded.": [
-        "وضعیت اتصال هنوز بارگذاری نشده است."
-      ],
-      "Try again": [
-        "تلاش مجدد"
-      ],
-      "The count below is reported by the provider.": [
-        "تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
-      ],
-      "Account credit": [
-        "اعتبار حساب"
-      ],
-      "Dedicated lines": [
-        "خطوط اختصاصی"
-      ],
-      "MeliPayamak connection": [
-        "وضعیت اتصال به ملی پیامک"
-      ],
-      "Connection established": [
-        "اتصال برقرار است"
-      ],
-      "Your website is connected to your MeliPayamak account.": [
-        "وب‌سایت شما به حساب ملی پیامک متصل است."
-      ],
-      "Login details were not accepted": [
-        "اطلاعات ورود پذیرفته نشد"
-      ],
-      "MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings.": [
-        "اطلاعات ورود ذخیره‌شده توسط ملی پیامک پذیرفته نشد. نام کاربری و رمز عبور وب‌سرویس را در تنظیمات عمومی بررسی کنید."
-      ],
-      "Account details not entered": [
-        "اطلاعات حساب وارد نشده است"
-      ],
-      "Enter your MeliPayamak web-service username and password in General settings to view your account information.": [
-        "برای مشاهده اطلاعات حساب، نام کاربری و رمز عبور وب‌سرویس ملی پیامک را در تنظیمات عمومی وارد کنید."
-      ],
-      "Connection could not be checked": [
-        "امکان بررسی اتصال وجود ندارد"
-      ],
-      "MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later.": [
-        "پاسخ دریافتی از ملی پیامک قابل بررسی نبود. لطفاً کمی بعد دوباره تلاش کنید."
-      ],
-      "Connection status unavailable": [
-        "وضعیت اتصال در دسترس نیست"
-      ],
-      "We could not reach MeliPayamak to check your account. Please try again in a little while.": [
-        "در حال حاضر ارتباط با ملی پیامک برقرار نشد. لطفاً کمی بعد دوباره تلاش کنید."
-      ],
-      "We could not load your account information. Please try again.": [
-        "دریافت اطلاعات حساب انجام نشد. لطفاً دوباره تلاش کنید."
-      ],
-      "We could not confirm this information with MeliPayamak. Please try again.": [
-        "امکان تأیید این اطلاعات از ملی پیامک وجود ندارد. لطفاً دوباره تلاش کنید."
-      ],
-      "The latest update was not successful. The last saved account information is shown instead.": [
-        "به‌روزرسانی اخیر انجام نشد؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود."
-      ],
-      "Open MeliPayamak settings": [
-        "رفتن به تنظیمات ملی پیامک"
-      ],
-      "Updating account information…": [
-        "در حال به‌روزرسانی اطلاعات حساب…"
-      ],
-      "Update account information": [
-        "به‌روزرسانی اطلاعات حساب"
-      ],
-      "Dedicated sender numbers": [
-        "شماره‌های اختصاصی"
-      ],
-      "No dedicated sender numbers are registered for this account.": [
-        "برای این حساب، شماره اختصاصی ثبت نشده است."
-      ],
-      "The list of dedicated sender numbers is not available right now.": [
-        "در حال حاضر دریافت فهرست شماره‌های اختصاصی امکان‌پذیر نیست."
-      ],
-      "Dedicated sender numbers registered for your MeliPayamak account are shown here.": [
-        "شماره‌های اختصاصی ثبت‌شده برای حساب ملی پیامک شما در این بخش نمایش داده می‌شوند."
-      ],
-      "SMS messages sent today": [
-        "تعداد پیامک‌های ارسال‌شده امروز"
-      ],
-      "Today's sent-message count is not available right now.": [
-        "در حال حاضر آمار پیامک‌های ارسال‌شده امروز در دسترس نیست."
-      ],
-      "The number of SMS messages sent today from your MeliPayamak account.": [
-        "تعداد پیامک‌هایی که امروز از حساب ملی پیامک شما ارسال شده است."
-      ],
-      "Account balance": [
-        "موجودی حساب"
-      ],
-      "Rials": [
-        "ریال"
-      ],
-      "Your account balance is not available right now.": [
-        "در حال حاضر امکان دریافت موجودی حساب وجود ندارد."
-      ],
-      "This is the remaining balance in your MeliPayamak account.": [
-        "این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است ."
-      ],
-      "Choose an enabled delivery channel as the default.": [
-        "یکی از روش‌های فعال دریافت کد را به‌عنوان روش پیش‌فرض انتخاب کنید."
-      ],
-      "Configure an SMS sender method before enabling SMS delivery.": [
-        "پیش از فعال‌کردن پیامک، روش ارسال پیامک را در بخش بالا پیکربندی کنید."
-      ],
-      "Visitor delivery channels": [
-        "روش‌های دریافت کد برای کاربران"
-      ],
-      "Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above.": [
-        "مشخص کنید کاربران بتوانند کد تأیید را از چه روش‌هایی دریافت کنند. این گزینه‌ها مستقل از روش فنی ارسال پیامک هستند که در بالا پیکربندی شده است."
-      ],
-      "SMS text message": [
-        "پیامک"
-      ],
-      "First configure an SMS sender method above.": [
-        "ابتدا روش ارسال پیامک را در بخش بالا پیکربندی کنید."
-      ],
-      "Visitors can request their code by text message.": [
-        "کاربران می‌توانند کد تأیید را از طریق پیامک دریافت کنند."
-      ],
-      "Voice call": [
-        "تماس صوتی"
-      ],
-      "Visitors can receive their code in an automated voice call.": [
-        "کاربران می‌توانند کد تأیید را از طریق تماس صوتی خودکار دریافت کنند."
-      ],
-      "Default delivery method": [
-        "روش پیش‌فرض دریافت کد"
-      ],
-      "The preselected option shown to visitors when more than one delivery method is available.": [
-        "اگر بیش از یک روش فعال باشد، این روش به‌صورت پیش‌فرض برای کاربران انتخاب می‌شود."
-      ],
-      "Save both Legacy WebService username and password before enabling voice delivery.": [
-        "برای فعال‌کردن تماس صوتی، ابتدا نام کاربری و رمز عبور وب‌سرویس قدیمی را ذخیره کنید."
-      ],
-      "Select the Legacy WebService profile above to enable voice calls.": [
-        "برای فعال‌کردن تماس صوتی، پروفایل وب‌سرویس قدیمی را در بخش بالا انتخاب کنید."
-      ],
-      "Select the Legacy WebService profile above before enabling SMS delivery.": [
-        "برای فعال‌کردن دریافت کد با پیامک، پروفایل وب‌سرویس قدیمی را در بخش بالا انتخاب کنید."
-      ],
-      "Save both Legacy WebService username and password before enabling SMS delivery.": [
-        "برای فعال‌کردن دریافت کد با پیامک، ابتدا نام کاربری و رمز عبور وب‌سرویس قدیمی را ذخیره کنید."
-      ],
-      "Rows per page": [
-        "تعداد ردیف‌ها در هر صفحه"
-      ],
-      "Select the Legacy WebService profile before enabling voice delivery.": [
-        "برای فعال‌کردن دریافت کد با تماس صوتی، ابتدا پروفایل وب‌سرویس قدیمی را انتخاب کنید."
-      ],
-      "When enabled, ordinary WordPress login-page visits are redirected to this URL. Assign the Authentication Landing Page template to exactly one published page.": [
-        "با فعال‌کردن این گزینه، بازدیدهای معمول از صفحه ورود وردپرس به این نشانی هدایت می‌شوند. قالب «صفحه فرود احراز هویت» را فقط به یک برگه منتشرشده اختصاص دهید."
-      ],
-      "Enter the full URL on this site, for example https://example.com/login/.": [
-        "نشانی کامل صفحه را وارد کنید؛ برای نمونه: https://example.com/login/ . این نشانی باید متعلق به همین سایت باشد."
-      ]
-    }
-  }
+	"translation-revision-date": "2026-12-27T07:20:00+00:00",
+	"generator": "WP-CLI/2.12.0",
+	"source": "build/index.js",
+	"domain": "messages",
+	"locale_data": {
+		"messages": {
+			"": {
+				"domain": "messages",
+				"lang": "fa_IR",
+				"plural-forms": "nplurals=1; plural=0;"
+			},
+			"قدرت‌گرفته از ملی پیامک": [
+				"قدرت‌گرفته از ملی پیامک"
+			],
+			"Choose one of the available authentication templates.": [
+				"یکی از قالب‌های احراز هویت موجود را انتخاب کنید."
+			],
+			"Choose a valid image from the media library.": [
+				"یک تصویر معتبر از کتابخانه رسانه انتخاب کنید."
+			],
+			"The OTP placeholder value must remain empty.": [
+				"مقدار جای‌نگهدار رمز یک‌بارمصرف باید خالی بماند."
+			],
+			"Choose an available registration custom field.": [
+				"یک فیلد سفارشی ثبت‌نامِ موجود انتخاب کنید."
+			],
+			"Dynamic pattern variables do not accept a custom value.": [
+				"برای متغیرهای پویای الگو نمی‌توان مقدار دلخواه تعیین کرد."
+			],
+			"An approved pattern must contain at least one OTP placeholder.": [
+				"الگوی تأییدشده باید حداقل یک جای‌نگهدار رمز یک‌بارمصرف داشته باشد."
+			],
+			"This setting is required.": [
+				"این تنظیم الزامی است."
+			],
+			"Basic": [
+				"پایه"
+			],
+			"Digikala-inspired": [
+				"با الهام از دیجی‌کالا"
+			],
+			"Snapp-inspired": [
+				"با الهام از اسنپ"
+			],
+			"Tapsi-inspired": [
+				"با الهام از تپسی"
+			],
+			"Background color": [
+				"رنگ پس‌زمینه"
+			],
+			"Text color": [
+				"رنگ متن"
+			],
+			"Accent and button color": [
+				"رنگ تأکیدی و دکمه"
+			],
+			"Field and border color": [
+				"رنگ فیلد و کادر"
+			],
+			"Border radius": [
+				"گردی گوشه‌ها"
+			],
+			"Form width": [
+				"عرض فرم"
+			],
+			"Form alignment": [
+				"تراز فرم"
+			],
+			"Left": [
+				"چپ"
+			],
+			"Center": [
+				"وسط"
+			],
+			"Right": [
+				"راست"
+			],
+			"Field spacing": [
+				"فاصله بین فیلدها"
+			],
+			"Base font size": [
+				"اندازه پایه قلم"
+			],
+			"Dashboard": [
+				"پیشخوان"
+			],
+			"A preview of the dashboard sections planned for this plugin.": [
+				"پیش‌نمایش بخش‌های پیشخوان برنامه‌ریزی‌شده برای این افزونه."
+			],
+			"Dashboard checklist": [
+				"فهرست پیشخوان"
+			],
+			"Connection status": [
+				"وضعیت اتصال"
+			],
+			"Today SMS sent (counter)": [
+				"پیامک‌های ارسال‌شده امروز (شمارنده)"
+			],
+			"General": [
+				"عمومی"
+			],
+			"A preview of general messaging options planned for this plugin.": [
+				"پیش‌نمایش گزینه‌های عمومی پیام‌رسانی برنامه‌ریزی‌شده برای این افزونه."
+			],
+			"General checklist": [
+				"فهرست عمومی"
+			],
+			"Login/Register": [
+				"ورود/ثبت‌نام"
+			],
+			"A preview of login and registration sections planned for this plugin.": [
+				"پیش‌نمایش بخش‌های ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
+			],
+			"Login and registration checklist": [
+				"فهرست ورود و ثبت‌نام"
+			],
+			"Base section: template ID and line number": [
+				"بخش پایه: شناسه الگو و شماره خط"
+			],
+			"Login behavior and WordPress login path": [
+				"رفتار ورود و مسیر ورود وردپرس"
+			],
+			"Default user role after registration": [
+				"نقش پیش‌فرض کاربر پس از ثبت‌نام"
+			],
+			"Security settings and login attempt limits": [
+				"تنظیمات امنیت و محدودیت تلاش‌های ورود"
+			],
+			"Fallback login or registration methods": [
+				"روش‌های جایگزین ورود یا ثبت‌نام"
+			],
+			"OTP Settings": [
+				"تنظیمات OTP"
+			],
+			"A preview of one-time passcode options planned for this plugin.": [
+				"پیش‌نمایش گزینه‌های رمز یک‌بارمصرف برنامه‌ریزی‌شده برای این افزونه."
+			],
+			"OTP settings checklist": [
+				"فهرست تنظیمات OTP"
+			],
+			"OTP length": [
+				"طول OTP"
+			],
+			"OTP expiration time": [
+				"زمان انقضای OTP"
+			],
+			"Resend delay": [
+				"تأخیر ارسال مجدد"
+			],
+			"Styles": [
+				"استایل‌ها"
+			],
+			"A preview of login and registration appearance options planned for this plugin.": [
+				"پیش‌نمایش گزینه‌های ظاهری ورود و ثبت‌نام برنامه‌ریزی‌شده برای این افزونه."
+			],
+			"Styles checklist": [
+				"فهرست استایل‌ها"
+			],
+			"Enable or disable the logo": [
+				"فعال یا غیرفعال‌کردن نشان"
+			],
+			"Enable or disable MeliPayamak copyright on login and registration forms": [
+				"فعال یا غیرفعال‌کردن حق نشر ملی پیامک در فرم‌های ورود و ثبت‌نام"
+			],
+			"Select style variations": [
+				"انتخاب گونه‌های ظاهری"
+			],
+			"WooCommerce Compatibility": [
+				"سازگاری با ووکامرس"
+			],
+			"A preview of possible WooCommerce-related settings. No WooCommerce behavior is active.": [
+				"پیش‌نمایش تنظیمات احتمالی ووکامرس. هیچ قابلیتی برای ووکامرس فعال نیست."
+			],
+			"WooCommerce checklist": [
+				"فهرست ووکامرس"
+			],
+			"Change WooCommerce checkout behavior": [
+				"تغییر رفتار تسویه‌حساب ووکامرس"
+			],
+			"Compatibility with WooCommerce billing phone metadata": [
+				"سازگاری با داده شماره تلفن صورتحساب ووکامرس"
+			],
+			"Require login before checkout": [
+				"الزام ورود پیش از تسویه‌حساب"
+			],
+			"Logs": [
+				"گزارش‌ها"
+			],
+			"A preview of error reporting planned for future support workflows.": [
+				"پیش‌نمایش گزارش خطا برای فرایندهای پشتیبانی آینده."
+			],
+			"Logs checklist": [
+				"فهرست گزارش‌ها"
+			],
+			"Error reports to help debug end-user website issues": [
+				"گزارش خطا برای کمک به اشکال‌زدایی مشکلات وب‌سایت کاربران"
+			],
+			"Test": [
+				"آزمایش"
+			],
+			"A preview of an SMS delivery test panel. No test form or delivery action is available.": [
+				"پیش‌نمایش پنل آزمایش ارسال پیامک. فرم آزمایش یا عملیات ارسال در دسترس نیست."
+			],
+			"Test checklist": [
+				"فهرست آزمایش"
+			],
+			"SMS delivery test for administrators": [
+				"آزمایش ارسال پیامک برای مدیران"
+			],
+			"Advanced": [
+				"پیشرفته"
+			],
+			"A preview of advanced options planned for this plugin.": [
+				"پیش‌نمایش گزینه‌های پیشرفته برنامه‌ریزی‌شده برای این افزونه."
+			],
+			"Advanced checklist": [
+				"فهرست پیشرفته"
+			],
+			"Custom fields for login and registration forms": [
+				"فیلدهای سفارشی برای فرم‌های ورود و ثبت‌نام"
+			],
+			"Webhook during login or registration": [
+				"وب‌هوک هنگام ورود یا ثبت‌نام"
+			],
+			"Redirect after login": [
+				"تغییر مسیر پس از ورود"
+			],
+			"Selected image attachment": [
+				"تصویر پیوست‌شده انتخاب‌شده"
+			],
+			"No logo selected. The default MeliPayamak wordmark will be used.": [
+				"هیچ نشانی انتخاب نشده است. از نشان نوشتاری پیش‌فرض ملی پیامک استفاده خواهد شد."
+			],
+			"Select a logo": [
+				"انتخاب نشان"
+			],
+			"Use this image": [
+				"استفاده از این تصویر"
+			],
+			"Change image": [
+				"تغییر تصویر"
+			],
+			"Choose image": [
+				"انتخاب تصویر"
+			],
+			"Remove image": [
+				"حذف تصویر"
+			],
+			"This profile will be cleared when you save settings.": [
+				"این نمایه هنگام ذخیره تنظیمات پاک خواهد شد."
+			],
+			"Undo staged clear": [
+				"لغو پاک‌سازی در انتظار ذخیره"
+			],
+			"Clear profile credentials": [
+				"پاک‌کردن اطلاعات ورود نمایه"
+			],
+			"Not configured": [
+				"پیکربندی نشده"
+			],
+			"Service or shared line": [
+				"خط سرویس یا اشتراکی"
+			],
+			"Smart with backup lines": [
+				"هوشمند با خطوط پشتیبان"
+			],
+			"Generated OTP code": [
+				"کد رمز یک‌بارمصرف تولیدشده"
+			],
+			"Fixed text": [
+				"متن ثابت"
+			],
+			"User — Username": [
+				"کاربر — نام کاربری"
+			],
+			"User — Display name": [
+				"کاربر — نام نمایشی"
+			],
+			"User — First name": [
+				"کاربر — نام"
+			],
+			"User — Last name": [
+				"کاربر — نام خانوادگی"
+			],
+			"User — Nickname": [
+				"کاربر — نام مستعار"
+			],
+			"User — Role": [
+				"کاربر — نقش"
+			],
+			"User — OTP-Plugin custom field": [
+				"کاربر — فیلد سفارشی افزونه OTP"
+			],
+			"WooCommerce — Billing first name": [
+				"ووکامرس — نام صورتحساب"
+			],
+			"WooCommerce — Billing last name": [
+				"ووکامرس — نام خانوادگی صورتحساب"
+			],
+			"WooCommerce — Billing company": [
+				"ووکامرس — شرکت صورتحساب"
+			],
+			"Site — Site name": [
+				"سایت — نام سایت"
+			],
+			"Site — Description": [
+				"سایت — توضیحات"
+			],
+			"Backup line 1": [
+				"خط پشتیبان ۱"
+			],
+			"Backup line 2": [
+				"خط پشتیبان ۲"
+			],
+			"Unavailable": [
+				"در دسترس نیست"
+			],
+			"MeliPayamak Authentication": [
+				"احراز هویت ملی پیامک"
+			],
+			"Active authentication profile": [
+				"نمایه احراز هویت فعال"
+			],
+			"Legacy WebService": [
+				"وب‌سرویس قدیمی"
+			],
+			"Console REST Auth Token": [
+				"توکن احراز هویت REST کنسول"
+			],
+			"MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile.": [
+				"ارسال رمز یک‌بارمصرف ملی پیامک از طریق وب‌سرویس از نمایه Legacy WebService استفاده می‌کند. نمایه Console REST Auth Token جداگانه نگهداری می‌شود."
+			],
+			"Leave blank to keep the saved username.": [
+				"برای حفظ نام کاربری ذخیره‌شده، این فیلد را خالی بگذارید."
+			],
+			"Username": [
+				"نام کاربری"
+			],
+			"Leave blank to keep the saved password / API key.": [
+				"برای حفظ گذرواژه / کلید API ذخیره‌شده، این فیلد را خالی بگذارید."
+			],
+			"Password / API key": [
+				"گذرواژه / کلید API"
+			],
+			"Auth Token": [
+				"توکن احراز هویت"
+			],
+			"Leave blank to keep the saved Auth Token.": [
+				"برای حفظ توکن احراز هویت ذخیره‌شده، این فیلد را خالی بگذارید."
+			],
+			"Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted.": [
+				"اطلاعات ورود بدون رمزنگاری در پایگاه داده وردپرس ذخیره می‌شوند. مقادیر ذخیره‌شده هرگز به مرورگر بازگردانده نمی‌شوند. هیچ اتصالی برقرار نمی‌شود."
+			],
+			"Credential changes are unavailable because this site is not using HTTPS and has not been verified as local development.": [
+				"تغییر اطلاعات ورود در دسترس نیست، زیرا این سایت از HTTPS استفاده نمی‌کند و به‌عنوان محیط توسعه محلی تأیید نشده است."
+			],
+			"OTP delivery provider": [
+				"سرویس‌دهنده ارسال رمز یک‌بارمصرف"
+			],
+			"Select the Legacy WebService authentication profile to activate this provider configuration. Console REST credentials are not used by this WebService adapter.": [
+				"برای فعال‌سازی این تنظیمات، نمایه احراز هویت Legacy WebService را انتخاب کنید. اطلاعات Console REST در این اتصال وب‌سرویس استفاده نمی‌شود."
+			],
+			"Approved pattern body ID": [
+				"شناسه بدنه الگوی تأییدشده"
+			],
+			"Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable.": [
+				"حداقل یک جزء رمز یک‌بارمصرف اضافه کنید. همه اجزای رمز یک‌بارمصرف تکراری از همان کد تولیدشده استفاده می‌کنند. اجزای داخل هر آرگومان به‌ترتیب به هم متصل می‌شوند و هر آرگومان به یک متغیر ارسالی تبدیل می‌شود."
+			],
+			"Pattern argument %1$d": [
+				"آرگومان الگو %1$d"
+			],
+			"Parts are concatenated in order and sent as one pattern value.": [
+				"اجزا به‌ترتیب به هم متصل شده و به‌عنوان یک مقدار الگو ارسال می‌شوند."
+			],
+			"Generated by the authentication service": [
+				"تولیدشده توسط سرویس احراز هویت"
+			],
+			"Fixed text value": [
+				"مقدار متن ثابت"
+			],
+			"Registration custom field": [
+				"فیلد سفارشی ثبت‌نام"
+			],
+			"Choose a custom field": [
+				"یک فیلد سفارشی انتخاب کنید"
+			],
+			"%s is resolved from WordPress when the OTP is sent.": [
+				"مقدار «%s» هنگام ارسال رمز یک‌بارمصرف از وردپرس دریافت می‌شود."
+			],
+			"Part %1$d type": [
+				"نوع جزء %1$d"
+			],
+			"Move part up": [
+				"انتقال جزء به بالا"
+			],
+			"Move part down": [
+				"انتقال جزء به پایین"
+			],
+			"Remove part": [
+				"حذف جزء"
+			],
+			"Add part to this argument": [
+				"افزودن جزء به این آرگومان"
+			],
+			"Move argument up": [
+				"انتقال آرگومان به بالا"
+			],
+			"Move argument down": [
+				"انتقال آرگومان به پایین"
+			],
+			"Remove argument": [
+				"حذف آرگومان"
+			],
+			"Add pattern argument": [
+				"افزودن آرگومان الگو"
+			],
+			"Pattern delivery uses the standard REST BaseServiceNumber operation with semicolon-separated values. Keep variables in pattern order; fixed text values cannot contain semicolons.": [
+				"ارسال الگوی تأییدشده از متد REST استاندارد BaseServiceNumber با مقادیر جداشده با نقطه‌ویرگول استفاده می‌کند. متغیرها را مطابق ترتیب الگو وارد کنید؛ مقادیر متنی ثابت نباید شامل نقطه‌ویرگول باشند."
+			],
+			"Authentication behavior": [
+				"رفتار احراز هویت"
+			],
+			"Verification method": [
+				"روش تأیید هویت"
+			],
+			"The server enforces this mode for every authentication request.": [
+				"سرور این حالت را برای همه درخواست‌های احراز هویت اعمال می‌کند."
+			],
+			"OTP only": [
+				"فقط رمز یک‌بارمصرف"
+			],
+			"Password only": [
+				"فقط گذرواژه"
+			],
+			"Allow OTP or password": [
+				"امکان استفاده از رمز یک‌بارمصرف یا گذرواژه"
+			],
+			"Enable new account registration": [
+				"فعال‌کردن ثبت‌نام حساب کاربری جدید"
+			],
+			"Disabling registration leaves existing-account login available and prevents new account creation.": [
+				"با غیرفعال‌کردن ثبت‌نام، ورود کاربران فعلی همچنان امکان‌پذیر است و ایجاد حساب جدید انجام نمی‌شود."
+			],
+			"Login path": [
+				"مسیر ورود"
+			],
+			"Enable custom login path": [
+				"فعال‌کردن مسیر سفارشی ورود"
+			],
+			"Custom login path": [
+				"مسیر سفارشی ورود"
+			],
+			"Registration and security": [
+				"ثبت‌نام و امنیت"
+			],
+			"Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server.": [
+				"فقط نقش‌های ارائه‌شده توسط سرور در دسترس هستند. نقش مدیر و سایر نقش‌های ناامن توسط سرور حذف می‌شوند."
+			],
+			"Default registration role": [
+				"نقش پیش‌فرض ثبت‌نام"
+			],
+			"Choose an eligible role": [
+				"یک نقش مجاز انتخاب کنید"
+			],
+			"No safe roles were provided.": [
+				"هیچ نقش امنی ارائه نشده است."
+			],
+			"The saved role is not in the current safe role list. Choose an available role to replace it.": [
+				"نقش ذخیره‌شده در فهرست نقش‌های امن فعلی نیست. برای جایگزینی آن یک نقش موجود انتخاب کنید."
+			],
+			"Role choices are unavailable until the server supplies safe role options.": [
+				"تا زمانی که سرور گزینه‌های نقش امن را ارائه نکند، انتخاب نقش در دسترس نیست."
+			],
+			"Maximum failed attempts": [
+				"حداکثر تلاش ناموفق"
+			],
+			"Temporary lockout duration": [
+				"مدت قفل موقت"
+			],
+			"minutes": [
+				"دقیقه"
+			],
+			"Fallback methods": [
+				"روش‌های جایگزین"
+			],
+			"Stored only. No Bale Bot connection or message is activated.": [
+				"فقط ذخیره می‌شود. هیچ اتصالی به ربات بله یا پیامی فعال نمی‌شود."
+			],
+			"Bale Bot fallback": [
+				"روش جایگزین ربات بله"
+			],
+			"Stored only. Voice delivery is not activated.": [
+				"فقط ذخیره می‌شود. ارسال صوتی فعال نیست."
+			],
+			"Voice OTP fallback": [
+				"روش جایگزین رمز صوتی"
+			],
+			"Code timing and security": [
+				"زمان‌بندی و امنیت کد"
+			],
+			"digits": [
+				"رقم"
+			],
+			"OTP expiry": [
+				"انقضای رمز یک‌بارمصرف"
+			],
+			"seconds": [
+				"ثانیه"
+			],
+			"Template and branding": [
+				"قالب و نشان تجاری"
+			],
+			"Authentication template": [
+				"قالب احراز هویت"
+			],
+			"Used as the site-wide default. A block or shortcode can override visibility for its own instance.": [
+				"این مقدار به‌عنوان پیش‌فرض سراسری سایت استفاده می‌شود. بلوک یا شورت‌کد می‌تواند نمایش را برای نمونه خود تغییر دهد."
+			],
+			"Show logo by default": [
+				"نمایش پیش‌فرض لوگو"
+			],
+			"Choose a local Media Library image. A per-instance logo ID overrides this site-wide image.": [
+				"یک تصویر از کتابخانه رسانه همین سایت انتخاب کنید. شناسه لوگوی هر نمونه می‌تواند این تصویر سراسری را جایگزین کند."
+			],
+			"Default logo image": [
+				"تصویر پیش‌فرض لوگو"
+			],
+			"Show copyright by default": [
+				"نمایش پیش‌فرض متن حق نشر"
+			],
+			"Default copyright text": [
+				"متن پیش‌فرض حق نشر"
+			],
+			"Plain text only, up to 250 characters. A non-empty per-instance copyright_text overrides this value.": [
+				"فقط متن ساده، حداکثر ۲۵۰ نویسه. مقدار غیرخالی copyright_text در بلوک یا شورت‌کد، این مقدار را جایگزین می‌کند."
+			],
+			"Default colors": [
+				"رنگ‌های پیش‌فرض"
+			],
+			"Enter a three- or six-digit hexadecimal color. Leave a field empty to use the selected template color. Explicit block or shortcode colors override these defaults.": [
+				"یک رنگ هگزادسیمال سه یا شش رقمی وارد کنید. برای استفاده از رنگ قالب انتخاب‌شده، فیلد را خالی بگذارید. رنگ‌های صریح بلوک یا شورت‌کد بر این پیش‌فرض‌ها اولویت دارند."
+			],
+			"Default layout and typography": [
+				"چیدمان و تایپوگرافی پیش‌فرض"
+			],
+			"Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels.": [
+				"برای استفاده از شعاع گوشه‌های قالب انتخاب‌شده، مقدار ‎-1‎ را وارد کنید؛ در غیر این صورت عددی بین ۰ تا ۴۰ پیکسل وارد کنید."
+			],
+			"Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width.": [
+				"برای استفاده از عرض قالب، مقدار ۰ را وارد کنید؛ در غیر این صورت عرضی بین ۲۸۰ تا ۱۰۰۰ پیکسل تعیین کنید. عرض نهایی در هر حال از عرض ظرف والد بیشتر نخواهد شد."
+			],
+			"WooCommerce settings": [
+				"تنظیمات ووکامرس"
+			],
+			"These preferences are stored only. No WooCommerce hooks or checkout behavior are active.": [
+				"این ترجیحات فقط ذخیره می‌شوند. هیچ هوک یا رفتاری برای تسویه‌حساب ووکامرس فعال نیست."
+			],
+			"Billing phone metadata compatibility": [
+				"سازگاری فراداده تلفن صورتحساب"
+			],
+			"Enables local operational events with allowlisted fields only. Phone numbers, OTPs, passwords, credentials, tokens, and URLs are never logged; no remote reporting is enabled.": [
+				"ثبت رویدادهای عملیاتی محلی را فقط با فیلدهای مجاز فعال می‌کند. شماره تلفن، رمزهای یک‌بارمصرف، گذرواژه‌ها، اطلاعات ورود، توکن‌ها و نشانی‌ها هرگز ثبت نمی‌شوند و گزارش‌دهی از راه دور فعال نخواهد شد."
+			],
+			"Enable privacy-safe operational logs": [
+				"فعال‌کردن گزارش‌های عملیاتی با رعایت حریم خصوصی"
+			],
+			"Test OTP delivery": [
+				"آزمایش ارسال رمز یک‌بارمصرف"
+			],
+			"Sending a test code contacts the SMS provider and may incur message charges. Save provider settings first and use a number you control.": [
+				"ارسال کد آزمایشی با سرویس‌دهنده پیامک ارتباط برقرار می‌کند و ممکن است هزینه پیامک داشته باشد. ابتدا تنظیمات سرویس‌دهنده را ذخیره کنید و از شماره‌ای استفاده کنید که در اختیار شماست."
+			],
+			"Recipient phone number": [
+				"شماره تلفن گیرنده"
+			],
+			"Enter an Iranian mobile number, for example 09121234567.": [
+				"شماره موبایل ایران را وارد کنید؛ برای نمونه 09121234567."
+			],
+			"Configure the Legacy WebService credentials and a valid delivery method before sending a test code.": [
+				"پیش از ارسال کد آزمایشی، اطلاعات Legacy WebService و روش ارسال معتبر را تنظیم کنید."
+			],
+			"The test code could not be sent.": [
+				"ارسال کد آزمایشی انجام نشد."
+			],
+			"The test code was accepted by the SMS provider.": [
+				"کد آزمایشی توسط سرویس‌دهنده پیامک پذیرفته شد."
+			],
+			"The test service is unavailable. Refresh the page and try again.": [
+				"سرویس آزمایش در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+			],
+			"Sending…": [
+				"در حال ارسال…"
+			],
+			"Send test code": [
+				"ارسال کد آزمایشی"
+			],
+			"Custom fields": [
+				"فیلدهای سفارشی"
+			],
+			"Custom fields are rendered only in registration forms and validated by the authentication service. They never appear in login forms.": [
+				"فیلدهای سفارشی فقط در فرم‌های ثبت‌نام نمایش داده می‌شوند و توسط سرویس احراز هویت اعتبارسنجی می‌شوند. این فیلدها در فرم ورود نمایش داده نمی‌شوند."
+			],
+			"Custom field": [
+				"فیلد سفارشی"
+			],
+			"Label": [
+				"برچسب"
+			],
+			"Machine key": [
+				"کلید ماشینی"
+			],
+			"Field type": [
+				"نوع فیلد"
+			],
+			"Text": [
+				"متن"
+			],
+			"Email": [
+				"ایمیل"
+			],
+			"Phone": [
+				"تلفن"
+			],
+			"Select": [
+				"انتخاب"
+			],
+			"Checkbox": [
+				"چک‌باکس"
+			],
+			"Required field": [
+				"فیلد الزامی"
+			],
+			"Select choices": [
+				"گزینه‌های فهرست"
+			],
+			"Choice": [
+				"گزینه"
+			],
+			"Remove choice": [
+				"حذف گزینه"
+			],
+			"Add choice": [
+				"افزودن گزینه"
+			],
+			"Remove field": [
+				"حذف فیلد"
+			],
+			"Add custom field": [
+				"افزودن فیلد سفارشی"
+			],
+			"Webhook": [
+				"وب‌هوک"
+			],
+			"Stored only. No webhook requests are made.": [
+				"فقط ذخیره می‌شود. هیچ درخواستی به وب‌هوک ارسال نمی‌شود."
+			],
+			"Enable webhook": [
+				"فعال‌کردن وب‌هوک"
+			],
+			"Webhook URL": [
+				"نشانی وب‌هوک"
+			],
+			"After-login destination": [
+				"مقصد پس از ورود"
+			],
+			"Only local page choices supplied by WordPress are listed. No external page destinations are accepted.": [
+				"فقط صفحات محلی ارائه‌شده توسط وردپرس فهرست می‌شوند. مقصدهای خارجی پذیرفته نمی‌شوند."
+			],
+			"Redirect page": [
+				"صفحه مقصد"
+			],
+			"Saved page is not in the local page list.": [
+				"صفحه ذخیره‌شده در فهرست صفحات محلی نیست."
+			],
+			"No destination": [
+				"بدون مقصد"
+			],
+			"Local page choices are unavailable until the server supplies page options.": [
+				"تا زمانی که سرور گزینه‌های صفحه را ارائه نکند، انتخاب صفحه محلی در دسترس نیست."
+			],
+			"Cancel": [
+				"لغو"
+			],
+			"Reset this tab": [
+				"بازنشانی این زبانه"
+			],
+			"Reset all": [
+				"بازنشانی همه"
+			],
+			"Sender mode": [
+				"حالت فرستنده"
+			],
+			"Sender line": [
+				"خط فرستنده"
+			],
+			"Choose a sender mode when you are ready to configure a line. No provider connection is attempted.": [
+				"هر زمان آماده پیکربندی خط بودید، حالت فرستنده را انتخاب کنید. هیچ اتصالی به ارائه‌دهنده برقرار نمی‌شود."
+			],
+			"Saving settings…": [
+				"در حال ذخیره تنظیمات…"
+			],
+			"Settings saved.": [
+				"تنظیمات ذخیره شدند."
+			],
+			"Settings were not saved.": [
+				"تنظیمات ذخیره نشدند."
+			],
+			"You have unsaved changes.": [
+				"تغییرات ذخیره‌نشده دارید."
+			],
+			"No unsaved changes.": [
+				"تغییر ذخیره‌نشده‌ای وجود ندارد."
+			],
+			"Save settings": [
+				"ذخیره تنظیمات"
+			],
+			"Saving…": [
+				"در حال ذخیره…"
+			],
+			"Saved": [
+				"ذخیره شد"
+			],
+			"MeliPayamak": [
+				"ملی پیامک"
+			],
+			"OTP plugin": [
+				"افزونه OTP"
+			],
+			"Settings sections": [
+				"بخش‌های تنظیمات"
+			],
+			"Settings are unavailable.": [
+				"تنظیمات در دسترس نیست."
+			],
+			"Enter a whole number within the allowed range.": [
+				"یک عدد صحیح در محدوده مجاز وارد کنید."
+			],
+			"Enter the approved pattern body ID.": [
+				"شناسه بدنه الگوی تأییدشده را وارد کنید."
+			],
+			"Use a root-relative path without a domain or URL scheme.": [
+				"از مسیر نسبی ریشه بدون دامنه یا طرح نشانی استفاده کنید."
+			],
+			"Administrator cannot be used as the automatic registration role.": [
+				"نقش مدیر نمی‌تواند به‌عنوان نقش خودکار ثبت‌نام انتخاب شود."
+			],
+			"Remove custom fields until there are no more than 20.": [
+				"تعداد فیلدهای سفارشی را به حداکثر ۲۰ مورد کاهش دهید."
+			],
+			"Keep copyright text within 250 characters.": [
+				"متن حق نشر باید حداکثر ۲۵۰ نویسه باشد."
+			],
+			"Enter a label for this custom field.": [
+				"برای این فیلد سفارشی یک برچسب وارد کنید."
+			],
+			"Each custom field key must be unique.": [
+				"کلید هر فیلد سفارشی باید یکتا باشد."
+			],
+			"Use a unique key starting with a lowercase letter and containing only lowercase letters, numbers, and underscores.": [
+				"کلیدی یکتا وارد کنید که با حرف کوچک آغاز شود و فقط شامل حروف کوچک، عدد و زیرخط باشد."
+			],
+			"A select field can have no more than 50 choices.": [
+				"هر فیلد انتخابی حداکثر ۵۰ گزینه می‌تواند داشته باشد."
+			],
+			"Enter a value for every select choice.": [
+				"برای همه گزینه‌های فهرست انتخابی مقدار وارد کنید."
+			],
+			"Choose a valid local page destination.": [
+				"یک صفحه محلی معتبر برای مقصد انتخاب کنید."
+			],
+			"The settings could not be saved. Try again.": [
+				"تنظیمات ذخیره نشدند. دوباره تلاش کنید."
+			],
+			"The server returned an invalid settings response. Your draft is still available.": [
+				"پاسخ تنظیمات دریافتی از سرور معتبر نیست. پیش‌نویس شما همچنان در دسترس است."
+			],
+			"The settings could not be saved because the request failed. Your draft is still available.": [
+				"به‌دلیل ناموفق‌بودن درخواست، تنظیمات ذخیره نشدند. پیش‌نویس شما همچنان در دسترس است."
+			],
+			"Back to sections": [
+				"بازگشت به بخش‌ها"
+			],
+			"Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator.": [
+				"تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. با مدیر سایت تماس بگیرید."
+			],
+			"Clear this credential profile? The change will remain unsaved until you choose Save settings.": [
+				"اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
+			],
+			"Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings.": [
+				"همه تنظیمات به مقادیر پیش‌فرض افزونه بازنشانی شوند؟ تغییرات تا زمان انتخاب «ذخیره تنظیمات» ذخیره نخواهند شد."
+			],
+			"Above logo": [
+				"بالای لوگو"
+			],
+			"After logo": [
+				"بعد از لوگو"
+			],
+			"Before logo": [
+				"قبل از لوگو"
+			],
+			"Below logo": [
+				"پایین لوگو"
+			],
+			"Do not link to a page": [
+				"بدون پیوند به صفحه"
+			],
+			"Leave empty to use the WordPress site title. A block or shortcode can override this text.": [
+				"برای استفاده از عنوان سایت وردپرس خالی بگذارید. بلوک یا کد کوتاه می‌تواند این متن را بازنویسی کند."
+			],
+			"Logo alignment": [
+				"تراز لوگو"
+			],
+			"Occasion-based (Yalda)": [
+				"مناسبتی (یلدا)"
+			],
+			"Operational logs could not be cleared. Please try again.": [
+				"گزارش‌های عملیاتی پاک نشدند. لطفاً دوباره تلاش کنید."
+			],
+			"Site name beside the logo": [
+				"نام سایت در کنار لوگو"
+			],
+			"Site-name position": [
+				"موقعیت نام سایت"
+			],
+			"Terms and conditions page": [
+				"صفحه قوانین و مقررات"
+			],
+			"Actions": [
+				"اقدامات"
+			],
+			"All categories": [
+				"همه دسته‌ها"
+			],
+			"All events": [
+				"همه رویدادها"
+			],
+			"All severities": [
+				"همه سطوح شدت"
+			],
+			"Apply filters": [
+				"اعمال فیلترها"
+			],
+			"Authentication": [
+				"احراز هویت"
+			],
+			"Authentication mode disabled": [
+				"حالت احراز هویت غیرفعال است"
+			],
+			"Authentication mode or input invalid": [
+				"حالت احراز هویت یا ورودی نامعتبر است"
+			],
+			"Authentication request blocked": [
+				"درخواست احراز هویت مسدود شد"
+			],
+			"Authentication succeeded": [
+				"احراز هویت با موفقیت انجام شد"
+			],
+			"Batch": [
+				"دسته"
+			],
+			"Category": [
+				"دسته‌بندی"
+			],
+			"Category / event": [
+				"دسته‌بندی / رویداد"
+			],
+			"Challenge unavailable": [
+				"چالش در دسترس نیست"
+			],
+			"Choose both dates and ensure the range is no longer than 31 days.": [
+				"هر دو تاریخ را انتخاب کنید و مطمئن شوید بازه بیشتر از ۳۱ روز نیست."
+			],
+			"Clear all logs": [
+				"پاک کردن همه گزارش‌ها"
+			],
+			"Clear all operational logs?": [
+				"همه گزارش‌های عملیاتی پاک شوند؟"
+			],
+			"Clearing…": [
+				"در حال پاک‌سازی…"
+			],
+			"Component": [
+				"مؤلفه"
+			],
+			"Confirm clear all": [
+				"تأیید پاک‌سازی همه"
+			],
+			"Count": [
+				"تعداد"
+			],
+			"Date and time": [
+				"تاریخ و زمان"
+			],
+			"Delivery": [
+				"ارسال"
+			],
+			"Delivery metadata could not be saved": [
+				"اطلاعات رسید ارسال ذخیره نشد"
+			],
+			"Delivery outcome could not be determined": [
+				"نتیجه ارسال قابل تشخیص نیست"
+			],
+			"Duplicate phone candidate": [
+				"نامزد شماره تکراری"
+			],
+			"Error": [
+				"خطا"
+			],
+			"Event": [
+				"رویداد"
+			],
+			"Identity": [
+				"هویت"
+			],
+			"Identity claim conflict": [
+				"تعارض مالکیت هویت"
+			],
+			"Identity conflict": [
+				"تعارض هویت"
+			],
+			"Info": [
+				"اطلاعات"
+			],
+			"Invalid credentials": [
+				"اطلاعات ورود نامعتبر است"
+			],
+			"Invalid request": [
+				"درخواست نامعتبر"
+			],
+			"Invalid verification code": [
+				"کد تأیید نامعتبر"
+			],
+			"Load more": [
+				"بارگذاری بیشتر"
+			],
+			"Loading operational logs…": [
+				"در حال بارگذاری گزارش‌های عملیاتی…"
+			],
+			"Loading…": [
+				"در حال بارگذاری…"
+			],
+			"Log filters": [
+				"فیلترهای گزارش"
+			],
+			"Log record details": [
+				"جزئیات رکورد گزارش"
+			],
+			"Migration": [
+				"مهاجرت"
+			],
+			"No additional safe context": [
+				"اطلاعات تکمیلی امن وجود ندارد"
+			],
+			"No log records found": [
+				"هیچ رکورد گزارشی یافت نشد"
+			],
+			"No operational events have been recorded yet. Enable privacy-safe operational logs to record future events.": [
+				"هنوز رویداد عملیاتی ثبت نشده است. برای ثبت رویدادهای آینده، گزارش‌های عملیاتی امن را فعال کنید."
+			],
+			"No records match the selected filters. Adjust the filters and try again.": [
+				"هیچ رکوردی با فیلترهای انتخاب‌شده مطابقت ندارد. فیلترها را تغییر دهید و دوباره تلاش کنید."
+			],
+			"OTP delivery failed": [
+				"ارسال کد یک‌بارمصرف ناموفق بود"
+			],
+			"Operational log history": [
+				"تاریخچه گزارش‌های عملیاتی"
+			],
+			"Operational logs are temporarily unavailable. Please try again.": [
+				"گزارش‌های عملیاتی موقتاً در دسترس نیستند. لطفاً دوباره تلاش کنید."
+			],
+			"Operational logs were cleared successfully.": [
+				"گزارش‌های عملیاتی با موفقیت پاک شدند."
+			],
+			"Phone identity conflict": [
+				"تعارض هویت شماره تلفن"
+			],
+			"Phone migration batch completed": [
+				"دسته مهاجرت شماره تلفن تکمیل شد"
+			],
+			"Phone migration conflict": [
+				"تعارض در مهاجرت شماره تلفن"
+			],
+			"Provider receipt could not be saved": [
+				"رسید ارائه‌دهنده ذخیره نشد"
+			],
+			"Provider rejected the delivery request": [
+				"ارائه‌دهنده درخواست ارسال را رد کرد"
+			],
+			"Rate limited": [
+				"محدودیت تعداد درخواست‌ها اعمال شد"
+			],
+			"Reason": [
+				"دلیل"
+			],
+			"Record ID": [
+				"شناسه رکورد"
+			],
+			"Registration succeeded": [
+				"ثبت‌نام با موفقیت انجام شد"
+			],
+			"Reset": [
+				"بازنشانی"
+			],
+			"Retry": [
+				"تلاش دوباره"
+			],
+			"Severity": [
+				"سطح شدت"
+			],
+			"Showing": [
+				"نمایش"
+			],
+			"Status": [
+				"وضعیت"
+			],
+			"Status code": [
+				"کد وضعیت"
+			],
+			"Summary": [
+				"خلاصه"
+			],
+			"The log service is unavailable. Refresh this page and try again.": [
+				"سرویس گزارش‌ها در دسترس نیست. صفحه را تازه‌سازی و دوباره تلاش کنید."
+			],
+			"The server returned an invalid log response.": [
+				"سرور پاسخ نامعتبر برای گزارش‌ها برگرداند."
+			],
+			"This permanently clears all records that exist when the operation begins. It does not change the logging preference or stop future events from being recorded.": [
+				"این عملیات همه رکوردهایی را که هنگام شروع عملیات وجود دارند برای همیشه پاک می‌کند. این کار تنظیمات ثبت گزارش را تغییر نمی‌دهد و مانع ثبت رویدادهای آینده نمی‌شود."
+			],
+			"Verification failed": [
+				"تأیید ناموفق بود"
+			],
+			"Verified identity": [
+				"هویت تأییدشده"
+			],
+			"Verified phone": [
+				"شماره تلفن تأییدشده"
+			],
+			"View details": [
+				"مشاهده جزئیات"
+			],
+			"Warning": [
+				"هشدار"
+			],
+			"Your administrator session or security nonce has expired. Refresh this page and try again.": [
+				"نشست مدیر یا nonce امنیتی منقضی شده است. صفحه را تازه‌سازی و دوباره تلاش کنید."
+			],
+			"records": [
+				"رکورد"
+			],
+			"Completed": [
+				"تکمیل‌شده"
+			],
+			"Finalizing": [
+				"در حال نهایی‌سازی"
+			],
+			"Needs review": [
+				"نیازمند بازبینی"
+			],
+			"OTP": [
+				"رمز یک‌بارمصرف"
+			],
+			"Password": [
+				"گذرواژه"
+			],
+			"Registration": [
+				"ثبت‌نام"
+			],
+			"Logging is enabled. New privacy-safe events are stored locally; existing records remain subject to retention.": [
+				"ثبت گزارش فعال است. رویدادهای جدید و امن از نظر حریم خصوصی به‌صورت محلی ذخیره می‌شوند؛ رکوردهای قبلی همچنان مشمول سیاست نگهداری هستند."
+			],
+			"Logging is disabled. No new operational events are recorded; existing records remain available until retention or manual clearing.": [
+				"ثبت گزارش غیرفعال است. رویداد عملیاتی جدیدی ثبت نمی‌شود؛ رکوردهای قبلی تا پایان دوره نگهداری یا پاک‌سازی دستی در دسترس می‌مانند."
+			],
+			"Previously loaded records remain visible. Some older records may be missing until you retry.": [
+				"رکوردهای بارگذاری‌شده قبلی همچنان نمایش داده می‌شوند. ممکن است برخی رکوردهای قدیمی‌تر تا زمان تلاش دوباره نمایش داده نشوند."
+			],
+			"From date (Jalali)": [
+				"تاریخ شروع (شمسی)"
+			],
+			"To date (Jalali)": [
+				"تاریخ پایان (شمسی)"
+			],
+			"From date (Gregorian)": [
+				"تاریخ شروع (میلادی)"
+			],
+			"To date (Gregorian)": [
+				"تاریخ پایان (میلادی)"
+			],
+			"Previous month": [
+				"ماه قبل"
+			],
+			"Next month": [
+				"ماه بعد"
+			],
+			"Month": [
+				"ماه"
+			],
+			"Year": [
+				"سال"
+			],
+			"A sender line is required.": [
+				"وارد کردن خط ارسال الزامی است."
+			],
+			"The custom message must contain the {{otp}} placeholder.": [
+				"پیام سفارشی باید شامل جای‌نگهدار {{otp}} باشد."
+			],
+			"Default": [
+				"پیش‌فرض"
+			],
+			"Dedicated line": [
+				"خط اختصاصی"
+			],
+			"Custom SMS message": [
+				"متن پیامک سفارشی"
+			],
+			"Pattern variables (experimental)": [
+				"متغیرهای الگو (آزمایشی)"
+			],
+			"Custom REST SMS sends the complete message from this sender configuration and replaces the {{otp}} token immediately before sending.": [
+				"ارسال پیامک سفارشی REST، متن کامل را با تنظیمات این فرستنده ارسال می‌کند و درست پیش از ارسال، جای‌نگهدار {{otp}} را با کد تولیدشده جایگزین می‌کند."
+			],
+			"Experimental pattern-variable editor is enabled in the experimental provider panel.": [
+				"ویرایشگر آزمایشی متغیرهای الگو در پنل آزمایشی ارائه‌دهنده فعال است."
+			],
+			"Insert verification code": [
+				"درج کد تایید"
+			],
+			"Loading connection status…": [
+				"در حال بارگذاری وضعیت اتصال…"
+			],
+			"Could not load status": [
+				"بارگذاری وضعیت اتصال انجام نشد"
+			],
+			"Could not verify": [
+				"تأیید اتصال ممکن نیست"
+			],
+			"Connection status has not been loaded.": [
+				"وضعیت اتصال هنوز بارگذاری نشده است."
+			],
+			"Try again": [
+				"تلاش مجدد"
+			],
+			"The count below is reported by the provider.": [
+				"تعداد زیر بر اساس گزارش ارائه‌دهنده نمایش داده می‌شود."
+			],
+			"Account credit": [
+				"اعتبار حساب"
+			],
+			"Dedicated lines": [
+				"خطوط اختصاصی"
+			],
+			"MeliPayamak connection": [
+				"وضعیت اتصال به ملی پیامک"
+			],
+			"Connection established": [
+				"اتصال برقرار است"
+			],
+			"Your website is connected to your MeliPayamak account.": [
+				"وب‌سایت شما به حساب ملی پیامک متصل است."
+			],
+			"Login details were not accepted": [
+				"اطلاعات ورود پذیرفته نشد"
+			],
+			"MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings.": [
+				"اطلاعات ورود ذخیره‌شده توسط ملی پیامک پذیرفته نشد. نام کاربری و رمز عبور وب‌سرویس را در تنظیمات عمومی بررسی کنید."
+			],
+			"Account details not entered": [
+				"اطلاعات حساب وارد نشده است"
+			],
+			"Enter your MeliPayamak web-service username and password in General settings to view your account information.": [
+				"برای مشاهده اطلاعات حساب، نام کاربری و رمز عبور وب‌سرویس ملی پیامک را در تنظیمات عمومی وارد کنید."
+			],
+			"Connection could not be checked": [
+				"امکان بررسی اتصال وجود ندارد"
+			],
+			"MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later.": [
+				"پاسخ دریافتی از ملی پیامک قابل بررسی نبود. لطفاً کمی بعد دوباره تلاش کنید."
+			],
+			"Connection status unavailable": [
+				"وضعیت اتصال در دسترس نیست"
+			],
+			"We could not reach MeliPayamak to check your account. Please try again in a little while.": [
+				"در حال حاضر ارتباط با ملی پیامک برقرار نشد. لطفاً کمی بعد دوباره تلاش کنید."
+			],
+			"We could not load your account information. Please try again.": [
+				"دریافت اطلاعات حساب انجام نشد. لطفاً دوباره تلاش کنید."
+			],
+			"We could not confirm this information with MeliPayamak. Please try again.": [
+				"امکان تأیید این اطلاعات از ملی پیامک وجود ندارد. لطفاً دوباره تلاش کنید."
+			],
+			"The latest update was not successful. The last saved account information is shown instead.": [
+				"به‌روزرسانی اخیر انجام نشد؛ آخرین اطلاعات ذخیره‌شده نمایش داده می‌شود."
+			],
+			"Open MeliPayamak settings": [
+				"رفتن به تنظیمات ملی پیامک"
+			],
+			"Updating account information…": [
+				"در حال به‌روزرسانی اطلاعات حساب…"
+			],
+			"Update account information": [
+				"به‌روزرسانی اطلاعات حساب"
+			],
+			"Dedicated sender numbers": [
+				"شماره‌های اختصاصی"
+			],
+			"No dedicated sender numbers are registered for this account.": [
+				"برای این حساب، شماره اختصاصی ثبت نشده است."
+			],
+			"The list of dedicated sender numbers is not available right now.": [
+				"در حال حاضر دریافت فهرست شماره‌های اختصاصی امکان‌پذیر نیست."
+			],
+			"Dedicated sender numbers registered for your MeliPayamak account are shown here.": [
+				"شماره‌های اختصاصی ثبت‌شده برای حساب ملی پیامک شما در این بخش نمایش داده می‌شوند."
+			],
+			"SMS messages sent today": [
+				"تعداد پیامک‌های ارسال‌شده امروز"
+			],
+			"Today's sent-message count is not available right now.": [
+				"در حال حاضر آمار پیامک‌های ارسال‌شده امروز در دسترس نیست."
+			],
+			"The number of SMS messages sent today from your MeliPayamak account.": [
+				"تعداد پیامک‌هایی که امروز از حساب ملی پیامک شما ارسال شده است."
+			],
+			"Account balance": [
+				"موجودی حساب"
+			],
+			"Rials": [
+				"ریال"
+			],
+			"Your account balance is not available right now.": [
+				"در حال حاضر امکان دریافت موجودی حساب وجود ندارد."
+			],
+			"This is the remaining balance in your MeliPayamak account.": [
+				"این مبلغ، اعتبار باقی‌مانده حساب شما در ملی پیامک است ."
+			],
+			"Choose an enabled delivery channel as the default.": [
+				"یکی از روش‌های فعال دریافت کد را به‌عنوان روش پیش‌فرض انتخاب کنید."
+			],
+			"Configure an SMS sender method before enabling SMS delivery.": [
+				"پیش از فعال‌کردن پیامک، روش ارسال پیامک را در بخش بالا پیکربندی کنید."
+			],
+			"Visitor delivery channels": [
+				"روش‌های دریافت کد برای کاربران"
+			],
+			"Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above.": [
+				"مشخص کنید کاربران بتوانند کد تأیید را از چه روش‌هایی دریافت کنند. این گزینه‌ها مستقل از روش فنی ارسال پیامک هستند که در بالا پیکربندی شده است."
+			],
+			"SMS text message": [
+				"پیامک"
+			],
+			"First configure an SMS sender method above.": [
+				"ابتدا روش ارسال پیامک را در بخش بالا پیکربندی کنید."
+			],
+			"Visitors can request their code by text message.": [
+				"کاربران می‌توانند کد تأیید را از طریق پیامک دریافت کنند."
+			],
+			"Voice call": [
+				"تماس صوتی"
+			],
+			"Visitors can receive their code in an automated voice call.": [
+				"کاربران می‌توانند کد تأیید را از طریق تماس صوتی خودکار دریافت کنند."
+			],
+			"Default delivery method": [
+				"روش پیش‌فرض دریافت کد"
+			],
+			"The preselected option shown to visitors when more than one delivery method is available.": [
+				"اگر بیش از یک روش فعال باشد، این روش به‌صورت پیش‌فرض برای کاربران انتخاب می‌شود."
+			],
+			"Save both Legacy WebService username and password before enabling voice delivery.": [
+				"برای فعال‌کردن تماس صوتی، ابتدا نام کاربری و رمز عبور وب‌سرویس قدیمی را ذخیره کنید."
+			],
+			"Select the Legacy WebService profile above to enable voice calls.": [
+				"برای فعال‌کردن تماس صوتی، پروفایل وب‌سرویس قدیمی را در بخش بالا انتخاب کنید."
+			],
+			"Select the Legacy WebService profile above before enabling SMS delivery.": [
+				"برای فعال‌کردن دریافت کد با پیامک، پروفایل وب‌سرویس قدیمی را در بخش بالا انتخاب کنید."
+			],
+			"Save both Legacy WebService username and password before enabling SMS delivery.": [
+				"برای فعال‌کردن دریافت کد با پیامک، ابتدا نام کاربری و رمز عبور وب‌سرویس قدیمی را ذخیره کنید."
+			],
+			"Rows per page": [
+				"تعداد ردیف‌ها در هر صفحه"
+			],
+			"Select the Legacy WebService profile before enabling voice delivery.": [
+				"برای فعال‌کردن دریافت کد با تماس صوتی، ابتدا پروفایل وب‌سرویس قدیمی را انتخاب کنید."
+			],
+			"When enabled, ordinary WordPress login-page visits are redirected to this URL. Assign the Authentication Landing Page template to exactly one published page.": [
+				"با فعال‌کردن این گزینه، بازدیدهای معمول از صفحه ورود وردپرس به این نشانی هدایت می‌شوند. قالب «صفحه فرود احراز هویت» را فقط به یک برگه منتشرشده اختصاص دهید."
+			],
+			"Enter the full URL on this site, for example https://example.com/login/.": [
+				"نشانی کامل صفحه را وارد کنید؛ برای نمونه: https://example.com/login/ . این نشانی باید متعلق به همین سایت باشد."
+			],
+			"Available colors": [
+				"رنگ‌های موجود"
+			],
+			"Brand": [
+				"رنگ برند"
+			],
+			"Brand dark": [
+				"رنگ تیره برند"
+			],
+			"Brand light": [
+				"رنگ روشن برند"
+			],
+			"Orange": [
+				"نارنجی"
+			],
+			"Blue": [
+				"آبی"
+			],
+			"Red": [
+				"قرمز"
+			],
+			"White": [
+				"سفید"
+			],
+			"Neutral 50": [
+				"خنثی ۵۰"
+			],
+			"Neutral 200": [
+				"خنثی ۲۰۰"
+			],
+			"Neutral 400": [
+				"خنثی ۴۰۰"
+			],
+			"Neutral 700": [
+				"خنثی ۷۰۰"
+			],
+			"Neutral 900": [
+				"خنثی ۹۰۰"
+			],
+			"Use template default radius": [
+				"استفاده از شعاع پیش‌فرض قالب"
+			],
+			"Use template width": [
+				"استفاده از عرض قالب"
+			]
+		}
+	},
+	"Custom color": [
+		"رنگ سفارشی"
+	]
 }
