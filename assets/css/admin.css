@@ -374,6 +374,44 @@
 	margin-block-end: var(--otp-space-4);
 }
 
+#otp-plugin-admin-app .otp-app__card--coming-soon {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+}
+
+#otp-plugin-admin-app .otp-app__card-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	display: grid;
+	place-items: center;
+	padding: var(--mp-space-5);
+	background: rgb(255 255 255 / 68%);
+	background: color-mix(in srgb, var(--mp-neutral-0) 72%, transparent);
+	-webkit-backdrop-filter: blur(1px);
+	backdrop-filter: blur(1px);
+	cursor: not-allowed;
+}
+
+#otp-plugin-admin-app .otp-app__card-overlay-label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 100%;
+	border: 1px solid var(--mp-neutral-200);
+	border-radius: var(--mp-radius-pill);
+	padding: var(--mp-space-2) var(--mp-space-5);
+	background: var(--mp-neutral-0);
+	box-shadow: var(--mp-shadow-card);
+	color: var(--mp-neutral-700);
+	font-size: var(--mp-fs-md);
+	font-weight: 600;
+	line-height: 1.5;
+	text-align: center;
+	white-space: normal;
+}
+
 #otp-plugin-admin-app .otp-app__card-title {
 	margin: 0;
 	color: var(--mp-neutral-900);

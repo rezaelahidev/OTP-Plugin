@@ -105,6 +105,7 @@ final class Assets {
 					'credentialsSaveAllowed' => Settings::credentials_may_be_saved_over_current_transport(),
 					'roleOptions'            => Settings::get_allowed_role_options(),
 					'pageOptions'            => $this->get_page_options(),
+					'comingSoonLabel'        => __( 'Coming soon', 'melipayamak-otp' ),
 					'experimentalProviderCard' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' ),
 					'experimentalPatternVariables' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' ),
 				),
