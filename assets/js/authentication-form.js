@@ -1157,6 +1157,13 @@
 			}
 		}
 
+		formatCountdownNumber( value ) {
+			const locale = document.documentElement.lang || 'en';
+			return new Intl.NumberFormat( locale, {
+				useGrouping: false,
+			} ).format( value );
+		}
+
 		startExpiryCountdown( seconds ) {
 			if ( ! this.expiryMessage ) {
 				return;
