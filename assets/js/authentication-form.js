@@ -1029,7 +1029,7 @@
 			this.challengeInput = this.form.querySelector( '[name="challenge_id"]' );
 			this.phoneDisplay = section.querySelector( '[data-recovery-phone-display]' );
 			this.message = section.querySelector( '[data-recovery-message]' );
-			this.submit = section.querySelector( '[data-recovery-submit]' );
+			this.submitButton = section.querySelector( '[data-recovery-submit]' );
 			this.resend = section.querySelector( '[data-recovery-resend]' );
 			this.back = section.querySelector( '[data-auth-recovery-back]' );
 			this.changePhone = section.querySelector( '[data-recovery-change-phone]' );
@@ -1053,7 +1053,7 @@
 
 		setBusy( busy ) {
 			this.form.setAttribute( 'aria-busy', busy ? 'true' : 'false' );
-			this.submit.disabled = busy;
+			this.submitButton.disabled = busy;
 		}
 
 		async request( endpoint, payload ) {
@@ -1099,14 +1099,14 @@
 			this.codeInput.required = active === 'code';
 			this.passwordInput.required = active === 'code';
 			this.confirmationInput.required = active === 'code';
-			this.submit.hidden = active === 'complete';
+			this.submitButton.hidden = active === 'complete';
 			if ( this.resend ) {
 				this.resend.hidden = active !== 'code';
 			}
 			if ( active === 'phone' ) {
-				this.submit.textContent = t( 'recovery_send_code', 'ارسال کد بازیابی' );
+				this.submitButton.textContent = t( 'recovery_send_code', 'ارسال کد بازیابی' );
 			} else if ( active === 'code' ) {
-				this.submit.textContent = t( 'recovery_reset_password', 'تغییر گذرواژه' );
+				this.submitButton.textContent = t( 'recovery_reset_password', 'تغییر گذرواژه' );
 			}
 		}
 
@@ -1216,7 +1216,7 @@
 			this.back.focus();
 		}
 
-		async submit() {
+		async handleSubmit() {
 			if ( ! this.challengeInput.value ) {
 				await this.requestOtp();
 				return;
@@ -1245,7 +1245,7 @@
 				this.setBusy( true );
 				this.showMessage( '', false );
 				try {
-					await this.submit();
+					await this.handleSubmit();
 				} catch ( error ) {
 					this.showMessage(
 						error instanceof Error
