@@ -19,7 +19,7 @@ Communicate that Webhook and Bale Bot fallback settings are visible for planning
 - Blur and visually subdue the complete card beneath a translucent overlay, with the label centered in both axes.
 - Make the covered card content inert and hidden from assistive technology while the overlay is active; the overlay must intercept pointer interaction and prevent keyboard access to underlying controls.
 - Remove only the Voice OTP Fallback toggle from the admin settings panel.
-- Add focused E2E regression assertions for both badges and the removed voice fallback control.
+- Add focused E2E regression assertions for both availability overlays, blocked card content, and the removed voice fallback control.
 - Preserve the existing Custom Fields card and its configuration, registration behavior, labels, and presentation unchanged.
 
 ## 3. Explicit exclusions and compatibility
