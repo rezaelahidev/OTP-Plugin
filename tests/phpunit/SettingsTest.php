@@ -797,6 +797,41 @@ final class SettingsTest extends TestCase {
 		);
 	}
 
+	public function test_style_inheritance_sentinels_and_numeric_boundaries_round_trip(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$cases = array(
+			array( 'background_color' => '#ABC', 'text_color' => '#123456', 'accent_color' => '', 'border_color' => '#FfA', 'border_radius' => -1, 'content_width' => 0, 'spacing' => 8, 'font_size' => 12 ),
+			array( 'background_color' => '#abcdef', 'text_color' => '#000', 'accent_color' => '#FFF', 'border_color' => '', 'border_radius' => 40, 'content_width' => 1000, 'spacing' => 48, 'font_size' => 24 ),
+		);
+		foreach ( $cases as $case ) {
+			$submitted = Settings::defaults();
+			$submitted['styles'] = array_merge( $submitted['styles'], $case );
+			$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertIsArray( $result );
+			foreach ( array( 'background_color', 'text_color', 'accent_color', 'border_color' ) as $field ) {
+				$this->assertSame( strtolower( $case[ $field ] ), $result['styles'][ $field ], $field );
+			}
+			foreach ( array( 'border_radius', 'content_width', 'spacing', 'font_size' ) as $field ) {
+				$this->assertSame( $case[ $field ], $result['styles'][ $field ], $field );
+			}
+			$this->assertSame( $result, Settings::get_settings(), 'Saved Styles values must survive a fresh settings read.' );
+		}
+	}
+
+	public function test_style_numeric_values_below_the_supported_minimum_are_rejected(): void {
+		$settings = new Settings();
+		$settings->activate();
+		$invalid_values = array( 'border_radius' => -2, 'content_width' => 279, 'spacing' => 7, 'font_size' => 11 );
+		foreach ( $invalid_values as $field => $value ) {
+			$submitted = Settings::defaults();
+			$submitted['styles'][ $field ] = $value;
+			$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertInstanceOf( WP_Error::class, $error, $field );
+			$this->assertSame( 'styles.' . $field, $error->get_error_data()['field'], $field );
+		}
+	}
+
 	public function test_invalid_sitewide_presentation_values_are_rejected_with_field_errors(): void {
 		$settings = new Settings();
 		$settings->activate();
