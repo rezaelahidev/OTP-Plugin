@@ -312,30 +312,51 @@ export function ToggleControl( {
 export function SettingsCard( {
 	children,
 	title = '',
-	badge,
+	comingSoon,
 	wide = false,
 	className = '',
 }: {
 	title?: string;
 	children: ReactNode;
-	badge?: string;
+	comingSoon?: string;
 	wide?: boolean;
 	className?: string;
 } ) {
+	const isComingSoon = Boolean( comingSoon );
+
 	return (
 		<section
+			aria-disabled={ isComingSoon ? true : undefined }
 			aria-label={ title ?? '' }
 			className={ `otp-app__card ${
 				wide ? 'otp-app__card--wide' : ''
-			} ${ className }` }
+			} ${ isComingSoon ? 'otp-app__card--coming-soon' : '' } ${ className }` }
 		>
 			<header className="otp-app__card-header">
 				{ title && <h3 className="otp-app__card-title">{ title }</h3> }
-				{ badge && (
-					<span className="otp-app__card-badge">{ badge }</span>
-				) }
 			</header>
-			<div className="otp-app__card-body">{ children }</div>
+			<div
+				aria-hidden={ isComingSoon ? true : undefined }
+				className="otp-app__card-body"
+				ref={ ( element ) => {
+					if ( element ) {
+						element.inert = isComingSoon;
+					}
+				} }
+			>
+				{ children }
+			</div>
+			{ isComingSoon && (
+				<div
+					aria-live="polite"
+					className="otp-app__card-overlay"
+					role="status"
+				>
+					<span className="otp-app__card-overlay-label">
+						{ comingSoon }
+					</span>
+				</div>
+			) }
 		</section>
 	);
 }
