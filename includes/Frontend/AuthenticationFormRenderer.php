@@ -679,6 +679,7 @@ final class AuthenticationFormRenderer {
 				<div class="mp-otp-auth__field" data-recovery-code-step hidden>
 					<label for="<?php echo esc_attr( 'mp-otp-recovery-code-' . $instance_id ); ?>"><?php esc_html_e( 'کد بازیابی', 'melipayamak-otp' ); ?></label>
 					<input id="<?php echo esc_attr( 'mp-otp-recovery-code-' . $instance_id ); ?>" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" pattern="[0-9۰-۹٠-٩]{<?php echo esc_attr( (string) $otp_length ); ?>}" maxlength="<?php echo esc_attr( (string) $otp_length ); ?>" data-recovery-code />
+					<p class="mp-otp-auth__expiry" data-recovery-expiry></p>
 					<p class="mp-otp-auth__sent-to"><?php esc_html_e( 'کد بازیابی برای شماره', 'melipayamak-otp' ); ?> <bdi data-recovery-phone-display></bdi> <?php esc_html_e( 'ارسال شده است.', 'melipayamak-otp' ); ?></p>
 					<button type="button" class="mp-otp-auth__change-phone" data-recovery-change-phone><?php esc_html_e( 'تغییر شماره', 'melipayamak-otp' ); ?></button>
 				</div>

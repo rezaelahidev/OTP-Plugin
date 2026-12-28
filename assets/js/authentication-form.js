@@ -1034,6 +1034,8 @@
 			this.back = section.querySelector( '[data-auth-recovery-back]' );
 			this.changePhone = section.querySelector( '[data-recovery-change-phone]' );
 			this.resendTimer = null;
+			this.expiryTimer = null;
+			this.expiryMessage = section.querySelector( '[data-recovery-expiry]' );
 			this.bind();
 		}
 
@@ -1103,6 +1105,9 @@
 			if ( this.resend ) {
 				this.resend.hidden = active !== 'code';
 			}
+			if ( this.expiryMessage ) {
+				this.expiryMessage.hidden = active !== 'code';
+			}
 			if ( active === 'phone' ) {
 				this.submitButton.textContent = t( 'recovery_send_code', 'ارسال کد بازیابی' );
 			} else if ( active === 'code' ) {
@@ -1111,9 +1116,12 @@
 		}
 
 		resetForm() {
-			if ( this.resendTimer ) {
-				window.clearTimeout( this.resendTimer );
-				this.resendTimer = null;
+			window.clearInterval( this.resendTimer );
+			window.clearInterval( this.expiryTimer );
+			this.resendTimer = null;
+			this.expiryTimer = null;
+			if ( this.expiryMessage ) {
+				this.expiryMessage.textContent = '';
 			}
 			this.challengeInput.value = '';
 			this.codeInput.value = '';
@@ -1149,21 +1157,61 @@
 			}
 		}
 
-		startResendCooldown( seconds ) {
+		startExpiryCountdown( seconds ) {
+			if ( ! this.expiryMessage ) {
+				return;
+			}
+			window.clearInterval( this.expiryTimer );
+			let remaining = Math.max( 0, Number( seconds ) || 0 );
+			const secondsLabel = wp.i18n.__(
+				'ثانیه مانده تا پایان اعتبار این کد.',
+				'melipayamak-otp'
+			);
+			const expiredLabel = wp.i18n.__(
+				'اعتبار این کد به پایان رسیده است.',
+				'melipayamak-otp'
+			);
+			const update = () => {
+				this.expiryMessage.setAttribute( 'aria-live', remaining > 0 ? 'off' : 'polite' );
+				this.expiryMessage.textContent = remaining > 0
+					? this.formatCountdownNumber( remaining ) + ' ' + secondsLabel
+					: expiredLabel;
+				if ( remaining <= 0 ) {
+					window.clearInterval( this.expiryTimer );
+					this.expiryTimer = null;
+				}
+				remaining -= 1;
+			};
+			update();
+			if ( remaining >= 0 ) {
+				this.expiryTimer = window.setInterval( update, 1000 );
+			}
+		}
+
+		startResendCountdown( seconds ) {
 			if ( ! this.resend ) {
 				return;
 			}
-			if ( this.resendTimer ) {
-				window.clearTimeout( this.resendTimer );
-			}
-			const delay = Math.max( 0, Number( seconds ) || 0 );
-			this.resend.hidden = false;
-			this.resend.disabled = delay > 0;
-			if ( delay > 0 ) {
-				this.resendTimer = window.setTimeout( () => {
-					this.resend.disabled = false;
+			window.clearInterval( this.resendTimer );
+			let remaining = Math.max( 0, Number( seconds ) || 0 );
+			const label = t( 'resend_code', wp.i18n.__( 'ارسال مجدد رمز', 'melipayamak-otp' ) );
+			const resendIn = t( 'resend_in', wp.i18n.__( 'ارسال مجدد تا', 'melipayamak-otp' ) );
+			const secondsLabel = wp.i18n.__( 'ثانیه', 'melipayamak-otp' );
+			const update = () => {
+				this.resend.disabled = remaining > 0;
+				const formattedRemaining = this.formatCountdownNumber( remaining );
+				this.resend.textContent = remaining > 0
+					? `${ resendIn } ${ formattedRemaining } ${ secondsLabel }`
+					: label;
+				if ( remaining <= 0 ) {
+					window.clearInterval( this.resendTimer );
 					this.resendTimer = null;
-				}, delay * 1000 );
+				}
+				remaining -= 1;
+			};
+			update();
+			if ( remaining >= 0 ) {
+				this.resendTimer = window.setInterval( update, 1000 );
 			}
 		}
 
@@ -1182,7 +1230,8 @@
 			this.challengeInput.value = result.challenge_id;
 			this.phoneDisplay.textContent = this.phoneInput.value.trim();
 			this.setRecoveryStep( 'code' );
-			this.startResendCooldown( result.resend_after );
+			this.startResendCountdown( result.resend_after );
+			this.startExpiryCountdown( result.expires_in );
 			this.showMessage(
 				t(
 					'recovery_generic_prompt',
@@ -1209,6 +1258,10 @@
 				password_confirmation: this.confirmationInput.value,
 			} );
 			this.setRecoveryStep( 'complete' );
+			window.clearInterval( this.resendTimer );
+			window.clearInterval( this.expiryTimer );
+			this.resendTimer = null;
+			this.expiryTimer = null;
 			this.resend.hidden = true;
 			this.showMessage(
 				t( 'recovery_success', 'گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.' )

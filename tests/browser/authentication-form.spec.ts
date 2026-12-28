@@ -84,7 +84,7 @@ function renderRecoveryForm(): string {
 		'<h2>بازیابی گذرواژه</h2>' +
 		'<form class="mp-otp-auth__form" data-password-recovery-form>' +
 		'<div data-recovery-phone-step><label for="recovery-phone">شماره موبایل</label><input id="recovery-phone" name="phone" type="tel" required></div>' +
-		'<div data-recovery-code-step hidden><label for="recovery-code">کد بازیابی</label><input id="recovery-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9۰-۹٠-٩]{6}" maxlength="6" data-recovery-code><p><bdi data-recovery-phone-display></bdi></p><button type="button" data-recovery-change-phone>تغییر شماره</button></div>' +
+		'<div data-recovery-code-step hidden><label for="recovery-code">کد بازیابی</label><input id="recovery-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9۰-۹٠-٩]{6}" maxlength="6" data-recovery-code><p class="mp-otp-auth__expiry" data-recovery-expiry></p><p><bdi data-recovery-phone-display></bdi></p><button type="button" data-recovery-change-phone>تغییر شماره</button></div>' +
 		'<div data-recovery-password-step hidden><label for="recovery-password">گذرواژه جدید</label><input id="recovery-password" name="password" type="password" minlength="12" required><label for="recovery-confirmation">تکرار گذرواژه جدید</label><input id="recovery-confirmation" name="password_confirmation" type="password" minlength="12" required data-recovery-confirmation></div>' +
 		'<input type="hidden" name="challenge_id" value="">' +
 		'<p data-recovery-message role="status" aria-live="polite"></p>' +
@@ -168,7 +168,7 @@ test( 'completes OTP password recovery without a visitor-selected delivery chann
 				accepted: true,
 				challenge_id: 'a'.repeat( 64 ),
 				expires_in: 300,
-				resend_after: 0,
+				resend_after: 30,
 			} ),
 		} );
 	} );
@@ -211,6 +211,8 @@ test( 'completes OTP password recovery without a visitor-selected delivery chann
 		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
 			'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد'
 		);
+		await expect( recovery.locator( '[data-recovery-expiry]' ) ).toContainText( '300' );
+		await expect( recovery.getByRole( 'button', { name: /ارسال مجدد تا.*30/ } ) ).toBeDisabled();
 
 		await recovery.getByLabel( 'کد بازیابی' ).fill( '123456' );
 		await recovery.getByLabel( 'گذرواژه جدید' ).fill( 'new-recovery-password-123' );
