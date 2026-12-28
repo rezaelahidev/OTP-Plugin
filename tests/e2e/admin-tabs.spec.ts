@@ -154,8 +154,13 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			has: loginPanel.getByRole( 'heading', { name: 'Custom fields' } ),
 		} );
 	await expect( customFieldsCard ).toBeVisible();
-	await expect( customFieldsCard ).not.toHaveClass( /otp-app__card--coming-soon/ );
-	await expect( customFieldsCard ).not.toHaveAttribute( 'aria-disabled', 'true' );
+	await expect( customFieldsCard ).not.toHaveClass(
+		/otp-app__card--coming-soon/
+	);
+	await expect( customFieldsCard ).not.toHaveAttribute(
+		'aria-disabled',
+		'true'
+	);
 	await expect(
 		customFieldsCard.locator( '.otp-app__card-overlay' )
 	).toHaveCount( 0 );
