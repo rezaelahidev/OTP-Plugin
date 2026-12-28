@@ -244,6 +244,44 @@ test( 'completes OTP password recovery without a visitor-selected delivery chann
 	}
 } );
 
+test( 'recovery resend clears the previous code and refreshes server-provided timing', async ( { page } ) => {
+	const requests: Array< Record< string, unknown > > = [];
+	let requestCount = 0;
+	await page.route( '**/auth/otp/request', async ( route ) => {
+		requests.push( route.request().postDataJSON() );
+		requestCount += 1;
+		await route.fulfill( {
+			status: 200,
+			contentType: 'application/json',
+			body: JSON.stringify( {
+				accepted: true,
+				challenge_id: requestCount === 1 ? 'a'.repeat( 64 ) : 'b'.repeat( 64 ),
+				expires_in: requestCount === 1 ? 300 : 240,
+				resend_after: requestCount === 1 ? 0 : 45,
+			} ),
+		} );
+	} );
+
+	await loadAuthenticationPage( page, createMarkup() );
+	await page.getByRole( 'button', { name: 'گذرواژه را فراموش کرده‌اید؟' } ).click();
+	const recovery = page.locator( '[data-password-recovery]' );
+	await recovery.getByLabel( 'شماره موبایل' ).fill( '09123456789' );
+	await recovery.getByRole( 'button', { name: 'ارسال کد بازیابی' } ).click();
+	await expect.poll( () => requestCount ).toBe( 1 );
+	await recovery.getByLabel( 'کد بازیابی' ).fill( '123456' );
+
+	await recovery.getByRole( 'button', { name: 'ارسال مجدد رمز' } ).click();
+	await expect.poll( () => requestCount ).toBe( 2 );
+	expect( requests[ 1 ] ).toEqual( {
+		phone: '09123456789',
+		purpose: 'password_reset',
+		resend_challenge_id: 'a'.repeat( 64 ),
+	} );
+	await expect( recovery.getByLabel( 'کد بازیابی' ) ).toHaveValue( '' );
+	await expect( recovery.locator( '[data-recovery-expiry]' ) ).toContainText( '240' );
+	await expect( recovery.getByRole( 'button', { name: /ارسال مجدد تا.*45/ } ) ).toBeDisabled();
+} );
+
 test( 'centers phone numbers with letter spacing and stable LTR digit direction in every template', async ( { page } ) => {
 	for ( const template of [ 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' ] as const ) {
 		await loadAuthenticationPage( page, createMarkup( { template, dir: 'rtl' } ) );
