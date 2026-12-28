@@ -216,6 +216,24 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		fallbackCard.locator( '.otp-app__card-body' )
 	).toHaveAttribute( 'aria-hidden', 'true' );
+	await expect( fallbackCard ).toHaveAttribute( 'aria-disabled', 'true' );
+	await expect(
+		fallbackCard.locator( '[role="status"]' )
+	).toHaveText( 'Coming soon' );
+	await expect(
+		fallbackCard.locator( '[role="status"]' )
+	).toHaveAttribute( 'aria-live', 'polite' );
+	const baleToggle = fallbackCard.locator( '#fallback-bale' );
+	const initialBaleValue = await baleToggle.isChecked();
+	const baleToggleBox = await baleToggle.boundingBox();
+	expect( baleToggleBox ).not.toBeNull();
+	if ( baleToggleBox ) {
+		await page.mouse.click(
+			baleToggleBox.x + baleToggleBox.width / 2,
+			baleToggleBox.y + baleToggleBox.height / 2
+		);
+	}
+	await expect( baleToggle ).toBeChecked( { checked: initialBaleValue } );
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
