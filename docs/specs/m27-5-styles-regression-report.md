@@ -28,7 +28,17 @@ M27 modernizes admin controls only. It must not change the frontend authenticati
 | Instance override isolation | `tests/phpunit/AuthenticationFormRendererTest.php` | New test covers selected presentation overrides and saved-settings immutability; not executed. |
 | Responsive template grid | `tests/e2e/admin-tabs.spec.ts` | New assertions cover 700px and 390px viewports; not executed. |
 
-This report intentionally does not claim that every Styles setting, every supported template, every embed integration, or all accessibility scenarios have been exhaustively regression-tested. Existing tests outside the M27 additions still need a separate coverage review against the full M27.1 inventory.
+The following pre-existing tests were also checked against the M27.1 inventory during this recovery audit:
+
+| Contract | Existing evidence |
+|---|---|
+| Defaults and reset ownership | `tests/admin-settings.test.ts` covers resetting the Styles tab (including the template) to defaults without mutating persisted state; `tests/phpunit/SettingsTest.php` covers activation defaults and legacy safe defaults. |
+| Persisted style values and validation | `tests/phpunit/SettingsTest.php` covers site-wide style persistence, invalid style values, template/branding allowlists, and non-image logo rejection. |
+| Frontend templates and presentation | `tests/phpunit/AuthenticationFormRendererTest.php` covers shared markup across supported templates, template fallback, branding toggles, selected logo/copyright rendering, Persian visible copy, RTL/LTR markup, and mobile style rules. |
+| Per-instance block/shortcode overrides | `tests/phpunit/AuthenticationEmbedControllerTest.php` covers presentation overrides through block and shortcode; `AuthenticationFormRendererTest.php` covers override precedence and inherited values. |
+| Frontend embedding | `tests/e2e/authentication-frontend.spec.ts` covers real shortcode instances and the landing-page shell's width behavior. |
+
+This is a source-level coverage audit, not proof that the suites pass. It also does not establish that every control has been exercised in a live browser or that every visual template preview exactly matches its frontend template.
 
 ## 3. Additional tests restored in this recovery
 
@@ -55,6 +65,8 @@ Manual visual acceptance remains necessary in a supported WordPress admin runtim
 ## 6. Known limitations
 
 - The M27 test additions do not yet constitute exhaustive regression coverage for every Styles setting and every supported frontend template.
+- A dedicated end-to-end save → reload → verify cycle for edited Styles values is not yet demonstrated; the PHP settings test verifies save/readback, while the admin E2E suite covers the broader save workflow.
+- Template cards are schematic visual previews; a manual comparison against each real frontend template is still required.
 - Component/E2E tests do not replace a manual screen-reader audit.
 - This report does not claim runtime compatibility is proven on every supported WordPress version.
 - The local `test:wp-env` workflow has previously encountered an environment/bootstrap response parsing failure; if it recurs, report the exact failure rather than treating the suite as passed.
