@@ -223,6 +223,9 @@ final class AuthenticationFormRenderer {
 		// Carry a safe core redirect_to through the plugin-owned landing page.
 		// Ordinary embeds on unrelated pages never inherit this query parameter.
 		if ( '' === trim( $redirect ) && $this->is_authentication_landing_page() && isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ) {
+			if ( false !== strpos( $_GET['redirect_to'], '\\' ) ) {
+				return '';
+			}
 			$redirect = wp_unslash( $_GET['redirect_to'] );
 		}
 
