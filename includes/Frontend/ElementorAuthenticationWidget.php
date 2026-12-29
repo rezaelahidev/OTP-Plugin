@@ -526,7 +526,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 	 *
 	 * @param array  $settings Elementor widget settings.
 	 * @param string $key Setting key.
-	 * @param int    $default Default value.
+	 * @param int    $default_value Default value.
 	 * @param int    $minimum Minimum allowed value.
 	 * @param int    $maximum Maximum allowed value.
 	 * @return int Bounded setting value.
