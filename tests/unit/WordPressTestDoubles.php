@@ -613,6 +613,20 @@ if ( ! function_exists( 'add_menu_page' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_register_script' ) ) {
+	function wp_register_script( ...$arguments ): bool {
+		$GLOBALS['otp_test_registered_scripts'][] = $arguments;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_register_style' ) ) {
+	function wp_register_style( ...$arguments ): bool {
+		$GLOBALS['otp_test_registered_styles'][] = $arguments;
+		return true;
+	}
+}
+
 if ( ! function_exists( 'wp_enqueue_script' ) ) {
 	function wp_enqueue_script( ...$arguments ): void {
 		$GLOBALS['otp_test_scripts'][] = $arguments;
@@ -953,6 +967,8 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_registered_blocks'] = array();
 	$GLOBALS['otp_test_shortcodes'] = array();
 	$GLOBALS['otp_test_scripts']      = array();
+	$GLOBALS['otp_test_registered_scripts'] = array();
+	$GLOBALS['otp_test_registered_styles'] = array();
 	$GLOBALS['otp_test_styles']       = array();
 	$GLOBALS['otp_test_style_data']   = array();
 	$GLOBALS['otp_test_translations'] = array();
