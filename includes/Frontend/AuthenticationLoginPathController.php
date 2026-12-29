@@ -239,6 +239,8 @@ final class AuthenticationLoginPathController {
 			return;
 		}
 
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// This branch handles GET-only login navigation and does not mutate state.
 		$request = wp_unslash( $_REQUEST );
 		$request = is_array( $request ) ? $request : array();
 		$action  = null;
@@ -261,6 +263,7 @@ final class AuthenticationLoginPathController {
 			$args['redirect_to'] = $redirect;
 		}
 		$reauth = isset( $_REQUEST['reauth'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['reauth'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		if ( '1' === $reauth ) {
 			$args['reauth'] = '1';
 		}
@@ -275,7 +278,7 @@ final class AuthenticationLoginPathController {
 	 * Prevents core canonical redirects from changing the configured route.
 	 *
 	 * @param string|false $redirect_url Canonical redirect URL.
-	 * @param string       $requested_url Requested URL.
+	 * @param string       $_requested_url Requested URL.
 	 * @return string|false
 	 */
 	public function filter_redirect_canonical( $redirect_url, string $requested_url ) {
@@ -338,13 +341,15 @@ final class AuthenticationLoginPathController {
 		}
 
 		$destination = $route['url'];
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// Read-only redirect query parameter; no state-changing operation occurs.
 		$redirect_to = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] )
 			? sanitize_text_field( wp_unslash( $_GET['redirect_to'] ) )
 			: '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		if ( false !== strpos( $redirect_to, '\\' ) ) {
 			$redirect_to = '';
 		}
-		$redirect_to = sanitize_text_field( $redirect_to );
 		$redirect    = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
 		if ( '' !== $redirect ) {
 			$destination = add_query_arg( 'redirect_to', $redirect, $destination );
@@ -449,6 +454,7 @@ final class AuthenticationLoginPathController {
 				'suppress_filters'       => true,
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Bounded published-page lookup returning IDs for a unique plugin landing page.
 				'meta_query'             => array(
 					array(
 						'key'     => '_wp_page_template',
