@@ -230,10 +230,27 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( logoAlignment.getByRole( 'radio', { name: 'Center' } ) ).toBeChecked();
 	await logoAlignment.getByRole( 'radio', { name: 'Left' } ).check();
 
+	await logoAlignment.getByRole( 'radio', { name: 'Left' } ).focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( logoAlignment.getByRole( 'radio', { name: 'Center' } ) ).toBeChecked();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( logoAlignment.getByRole( 'radio', { name: 'Right' } ) ).toBeChecked();
+
 	const siteNamePosition = adminApp.locator( '#site-name-position' );
 	await expect( siteNamePosition.getByRole( 'radio' ) ).toHaveCount( 4 );
 	await expect( siteNamePosition.getByRole( 'radio', { name: 'After logo' } ) ).toBeChecked();
 	await siteNamePosition.getByRole( 'radio', { name: 'Above logo' } ).check();
+
+	await siteNamePosition.getByRole( 'radio', { name: 'After logo' } ).focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( siteNamePosition.getByRole( 'radio', { name: 'Above logo' } ) ).toBeChecked();
+
+	const formAlignment = adminApp.locator( '#style-alignment' );
+	await expect( formAlignment.getByRole( 'radio' ) ).toHaveCount( 3 );
+	await formAlignment.getByRole( 'radio', { name: 'Center' } ).focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( formAlignment.getByRole( 'radio', { name: 'Right' } ) ).toBeChecked();
+	await formAlignment.getByRole( 'radio', { name: 'Center' } ).check();
 
 	await expect( adminApp.locator( '#copyright-text' ) ).toHaveAttribute( 'maxlength', '250' );
 	const contentWidth = adminApp.locator( '#style-content-width' );
