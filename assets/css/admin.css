@@ -273,7 +273,11 @@
     width: 43%;
 	z-index: 1;
     transform: skewX(10deg);
-    background: linear-gradient(-35deg, var(--mp-brand-gradient-start), var(--mp-brand-gradient-end));
+    background: linear-gradient(
+		-35deg,
+		var(--mp-brand-gradient-start),
+		var(--mp-brand-gradient-end)
+	);
 } */
 
 #otp-plugin-admin-app .otp-app__page-header,
@@ -310,8 +314,8 @@
 	gap: var(--otp-space-4);
 	margin-block-end: var(--otp-space-5);
 	position: absolute;
-    top: 32px;
-    right: clamp(20px, 4vw, 56px);
+	top: 32px;
+	right: clamp(20px, 4vw, 56px);
 }
 
 #otp-plugin-admin-app .otp-app__panel-heading h2 {
@@ -368,9 +372,9 @@
 
 #otp-plugin-admin-app .otp-app__card .otp-app__card-body .otp-app__field-actions {
 	display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--otp-space-2);
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--otp-space-2);
 }
 
 #otp-plugin-admin-app .otp-app__panel-content {
@@ -476,7 +480,7 @@
 	gap: var(--otp-space-3);
 }
 
-#otp-plugin-admin-app .otp-app__field.flex-field .otp-app__field-label {
+:where(#otp-plugin-admin-app) .otp-app__field.flex-field .otp-app__field-label {
 	min-width: fit-content;
 }
 
@@ -583,7 +587,7 @@
 }
 
 /* M27 color controls: single-layer popover with a plugin-owned palette. */
-/* stylelint-disable no-descending-specificity -- WordPress popovers are rendered in a portal outside the admin root. */
+/* stylelint-disable no-descending-specificity -- Portaled WordPress popovers. */
 .otp-app__color-popover,
 .otp-app__color-popover *,
 .otp-app__color-popover-content,
@@ -868,11 +872,12 @@
 }
 
 #otp-plugin-admin-app .otp-app__color-swatch--inherited {
-	background-image: repeating-linear-gradient(
-		135deg,
-		var(--mp-neutral-0) 0 4px,
-		var(--mp-neutral-50) 4px 8px
-	);
+	background-image:
+		repeating-linear-gradient(
+			135deg,
+			var(--mp-neutral-0) 0 4px,
+			var(--mp-neutral-50) 4px 8px
+		);
 }
 
 #otp-plugin-admin-app .otp-app__color-value {
@@ -1285,7 +1290,7 @@
 	mask-image: url(../icons/creator/melipayamak-mark-white.svg);
 	-webkit-mask-image: url(../icons/creator/melipayamak-mark-white.svg);
 	width: 45px !important;
-    height: 45px !important;
+	height: 45px !important;
 	opacity: 1;
 }
 
@@ -1376,7 +1381,7 @@
 .components-modal__icon-container {
 	margin-right: 10px;
 	align-items: center;
-    display: flex;
+	display: flex;
 }
 
 .otp-app__modal .components-modal__content .otp-app__reset-modal-icon {
