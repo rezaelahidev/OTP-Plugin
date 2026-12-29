@@ -123,7 +123,15 @@ test( 'landing page shell preserves saved Styles width against block-theme const
 	).toBeTruthy();
 
 	await expect( page.locator( 'body' ) ).toHaveClass( /mp-otp-authentication-page/ );
-	await expect( page.locator( '.mp-otp-authentication-page__main' ) ).toBeVisible();
+	const landingMain = page.locator( '.mp-otp-authentication-page__main' );
+	if ( 0 === await landingMain.count() ) {
+		const diagnostic = await page.locator( 'body' ).evaluate( ( body ) => ( {
+			className: body.className,
+			markup: body.innerHTML.slice( 0, 5000 ),
+		} ) );
+		console.log( '[landing-page-render-diagnostic]', JSON.stringify( diagnostic ) );
+	}
+	await expect( landingMain ).toBeVisible();
 	await expect( page.locator( '.mp-otp-authentication-page__content .wp-block-post-content' ) ).toBeVisible();
 
 	// Simulate common block-theme constraints and broad theme layout rules.

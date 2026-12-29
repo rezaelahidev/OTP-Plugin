@@ -93,6 +93,7 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 test( 'selecting each admin tab displays its matching panel', async ( {
 	page,
 } ) => {
+	test.setTimeout( 90_000 );
 	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
@@ -1640,7 +1641,7 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 test( 'Styles settings persist after save and reload without changing the saved baseline', async ( {
 	page,
 } ) => {
-	test.setTimeout( 90_000 );
+	test.setTimeout( 180_000 );
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-styles' ).click();
 

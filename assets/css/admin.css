@@ -94,6 +94,10 @@
 	min-height: 48px !important;
 }
 
+#otp-plugin-admin-app .components-button.button.otp-app__logs-icon-button {
+	min-height: 38px !important;
+}
+
 #otp-plugin-admin-app .otp-app {
 	height: 100%;
 	min-height: 0;
@@ -1854,11 +1858,16 @@
 }
 
 :where(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .otp-app__logs-filter-actions {
-	display: flex;
-	justify-content: end;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--otp-space-3);
 	padding-block-start: var(--otp-space-5);
 	border-block-start: 1px solid var(--otp-neutral-200);
+}
+
+:where(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .otp-app__logs-filter-actions .button {
+	width: 100%;
+	justify-content: center;
 }
 
 @media (max-width: 600px) {

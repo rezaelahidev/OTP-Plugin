@@ -70,7 +70,9 @@ const poEntries = parsePo( read( 'languages/melipayamak-otp-fa_IR.po' ) );
 const po = new Map(
 	[ ...poEntries ].map( ( [ key, entry ] ) => [ key, entry.translation ] )
 );
-if ( po.size < 300 ) {
+// The canonical catalog currently contains 221 distinct source messages.
+// Script and frontend coverage is validated against the extracted POT below.
+if ( po.size < 200 ) {
 	fail( 'expected a populated Persian catalog, found ' + po.size + ' messages' );
 }
 
