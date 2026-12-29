@@ -26,10 +26,6 @@ final class ElementorIntegration {
 	 *
 	 * @param AuthenticationFormRenderer $renderer Shared authentication renderer.
 	 */
-	 * Creates the optional Elementor integration adapter.
-	 *
-	 * @param AuthenticationFormRenderer $renderer Shared authentication renderer.
-	 */
 	public function __construct( AuthenticationFormRenderer $renderer ) {
 		$this->renderer = $renderer;
 	}
