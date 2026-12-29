@@ -64,8 +64,11 @@ msgstr "ذخیره تنظیمات انجام نشد. لطفاً دوباره ت�
 
 #: includes/Frontend/AuthenticationFormRenderer.php:100
 #: includes/Frontend/AuthenticationFormRenderer.php:301
-#: build/index.js:1
 msgid "قدرت‌گرفته از ملی پیامک"
+msgstr "قدرت‌گرفته از ملی پیامک"
+
+#: build/index.js:1
+msgid "Powered by MeliPayamak"
 msgstr "قدرت‌گرفته از ملی پیامک"
 
 #: includes/Admin/Settings.php:665

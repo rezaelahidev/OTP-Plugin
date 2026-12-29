@@ -206,7 +206,7 @@ try {
 		'cli',
 		'wp',
 		'eval',
-		`$id = ${landingFixtureId}; $slug = get_page_template_slug( $id ); $template = function_exists( 'get_block_template' ) ? get_block_template( $slug, 'wp_template' ) : null; echo 'LANDING_TEMPLATE_DIAGNOSTIC=' . wp_json_encode( array( 'block_theme' => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(), 'slug' => $slug, 'found' => is_object( $template ), 'template_name' => is_object( $template ) ? $template->name : '', 'content_has_shell' => is_object( $template ) && false !== strpos( $template->content, 'mp-otp-authentication-page__main' ) ) ) . PHP_EOL;`,
+		`$id = ${landingFixtureId}; $slug = get_page_template_slug( $id ); $template = function_exists( 'get_block_template' ) ? get_block_template( $slug, 'wp_template' ) : null; echo 'LANDING_TEMPLATE_DIAGNOSTIC=' . wp_json_encode( array( 'block_theme' => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(), 'slug' => $slug, 'found' => is_object( $template ), 'template_id' => is_object( $template ) ? $template->id : '', 'content_has_shell' => is_object( $template ) && false !== strpos( $template->content, 'mp-otp-authentication-page__main' ) ) ) . PHP_EOL;`,
 	] );
 	await wpEnv( [
 		'run',
