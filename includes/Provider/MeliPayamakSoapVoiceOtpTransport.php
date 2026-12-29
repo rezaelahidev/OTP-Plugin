@@ -4,6 +4,7 @@
  *
  * @package MelipayamakOTP
  */
+
 declare(strict_types=1);
 
 namespace Melipayamak\Otp\Provider;
