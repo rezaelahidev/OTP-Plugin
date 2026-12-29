@@ -177,7 +177,7 @@ final class Assets {
 		}
 		foreach ( $lines as $line ) {
 			$parts = explode( '=', $line, 2 );
-			if ( 2 !== count( $parts ) || $name !== trim( $parts[0] ) ) {
+			if ( 2 !== count( $parts ) || trim( $parts[0] ) !== $name ) {
 				continue;
 			}
 			$flag = trim( $parts[1] );
