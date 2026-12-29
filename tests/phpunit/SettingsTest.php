@@ -935,7 +935,6 @@ final class SettingsTest extends TestCase {
 		);
 	}
 
-
 	public function test_styles_choice_values_and_branding_limits_round_trip(): void {
 		$settings = new Settings();
 		$settings->activate();
@@ -989,10 +988,10 @@ final class SettingsTest extends TestCase {
 		$invalid_values = array(
 			'alignment'         => array( 'justify', 'styles.alignment' ),
 			'logo_alignment'    => array( 'justify', 'styles.logo_alignment' ),
-			'site_name_position'=> array( 'middle', 'styles.site_name_position' ),
+			'site_name_position' => array( 'middle', 'styles.site_name_position' ),
 			'site_name'         => array( str_repeat( 'S', 101 ), 'styles.site_name' ),
 			'copyright_text'    => array( str_repeat( 'C', 251 ), 'styles.copyright_text' ),
-			'logo_attachment_id'=> array( -1, 'styles.logo_attachment_id' ),
+			'logo_attachment_id' => array( -1, 'styles.logo_attachment_id' ),
 		);
 		foreach ( $invalid_values as $field => $case ) {
 			$submitted = Settings::defaults();
