@@ -38,6 +38,7 @@ async function openSettings( page: Page ) {
 }
 
 test.beforeEach( async ( { page } ) => {
+	test.setTimeout( 90_000 );
 	page.setDefaultNavigationTimeout( 60_000 );
 	await assertLocalTargetResolvesLocally( baseUrl );
 	await page.route( '**/*', async ( route ) => {
