@@ -15,7 +15,11 @@ use WP_REST_Request;
 /** REST boundary for operational log retrieval and clearing. */
 final class LogsController {
 	private const REST_NAMESPACE = 'melipayamak-otp/v1';
-	/** @var LoggingRepository */
+	/**
+	 * Structured operational log repository.
+	 *
+	 * @var LoggingRepository
+	 */
 	private $repository;
 
 	/**
