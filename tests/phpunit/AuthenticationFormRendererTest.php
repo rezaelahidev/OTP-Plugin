@@ -648,7 +648,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
 		$this->assertStringNotContainsString( 'data-auth-redirect-url=', $html );
 
-		$_GET['redirect_to'] = '/\\attacker.example';
+		$_GET['redirect_to'] = '/\\\\attacker.example';
 		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
 		$this->assertStringNotContainsString( 'data-auth-redirect-url=', $html );
 
