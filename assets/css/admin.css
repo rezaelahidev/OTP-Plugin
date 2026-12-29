@@ -464,6 +464,10 @@
 	gap: var(--otp-space-4);
 }
 
+:where(#otp-plugin-admin-app) .otp-app__field.flex-field .otp-app__field-label {
+	min-width: fit-content;
+}
+
 #otp-plugin-admin-app .otp-app__field-label,
 #otp-plugin-admin-app .otp-app__toggle-label {
 	display: block;
@@ -478,10 +482,6 @@
 	display: flex;
 	align-items: center;
 	gap: var(--otp-space-3);
-}
-
-:where(#otp-plugin-admin-app) .otp-app__field.flex-field .otp-app__field-label {
-	min-width: fit-content;
 }
 
 #otp-plugin-admin-app .otp-app__field {
@@ -587,7 +587,7 @@
 }
 
 /* M27 color controls: single-layer popover with a plugin-owned palette. */
-/* stylelint-disable no-descending-specificity -- Portaled WordPress popovers. */
+/* stylelint-disable no-descending-specificity -- Portaled popovers. */
 .otp-app__color-popover,
 .otp-app__color-popover *,
 .otp-app__color-popover-content,
@@ -872,12 +872,9 @@
 }
 
 #otp-plugin-admin-app .otp-app__color-swatch--inherited {
-	background-image:
-		repeating-linear-gradient(
-			135deg,
-			var(--mp-neutral-0) 0 4px,
-			var(--mp-neutral-50) 4px 8px
-		);
+	background-image: repeating-linear-gradient(135deg,
+		var(--mp-neutral-0) 0 4px,
+		var(--mp-neutral-50) 4px 8px);
 }
 
 #otp-plugin-admin-app .otp-app__color-value {
