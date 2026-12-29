@@ -126,6 +126,14 @@ See [M21.1 architecture](docs/specs/m21-1-woocommerce-integration-architecture.m
 - Docker with Docker Compose v2.
 - No host PHP, Composer, MySQL, or WordPress installation is required for the integrated test command. wp-env supplies the PHP runtime, Composer, PHPUnit, WP-CLI, and WordPress test library in its CLI container.
 
+Create a production-ready WordPress plugin ZIP:
+
+```sh
+npm run build:zip
+```
+
+The command builds the admin assets, stages only runtime files, installs Composer production dependencies (without development packages), and writes `dist/melipayamak-otp.zip`. It requires PHP 8.3+, Composer, and the system `zip` utility. Development files such as tests, docs, Node dependencies, Git metadata, and local configuration are not included. The ZIP contains a `melipayamak-otp/` root directory suitable for WordPress plugin installation.
+
 Install dependencies and build the admin assets:
 
 ```sh
