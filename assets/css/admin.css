@@ -1336,7 +1336,7 @@
 
 #otp-plugin-admin-app .otp-app__save-button {
 	width: 100%;
-	min-height: 46px;
+	min-height: 46px !important;
 	border-radius: var(--mp-radius-pill);
 	padding-inline: 28px;
 }
