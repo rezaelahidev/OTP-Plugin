@@ -1010,4 +1010,43 @@ final class SettingsTest extends TestCase {
 		}
 	}
 
+
+	public function test_terms_page_selection_accepts_only_an_existing_published_local_page(): void {
+		$settings = new Settings();
+		$settings->activate();
+
+		$GLOBALS['otp_test_posts'][701] = (object) array(
+			'ID'          => 701,
+			'post_type'   => 'page',
+			'post_status' => 'publish',
+		);
+		$submitted = Settings::defaults();
+		$submitted['styles']['terms_page_id'] = 701;
+		$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+
+		$this->assertIsArray( $result );
+		$this->assertSame( 701, $result['styles']['terms_page_id'] );
+		$this->assertSame( 701, Settings::get_settings()['styles']['terms_page_id'] );
+
+		$GLOBALS['otp_test_posts'][702] = (object) array(
+			'ID'          => 702,
+			'post_type'   => 'page',
+			'post_status' => 'draft',
+		);
+		$submitted['styles']['terms_page_id'] = 702;
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'styles.terms_page_id', $error->get_error_data()['field'] );
+
+		$GLOBALS['otp_test_posts'][703] = (object) array(
+			'ID'          => 703,
+			'post_type'   => 'post',
+			'post_status' => 'publish',
+		);
+		$submitted['styles']['terms_page_id'] = 703;
+		$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+		$this->assertInstanceOf( WP_Error::class, $error );
+		$this->assertSame( 'styles.terms_page_id', $error->get_error_data()['field'] );
+	}
+
 }

@@ -1626,4 +1626,126 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
 	).toHaveCount( 0 );
 	expect( pageRequests ).toBe( 2 );
+
+
+test( 'Styles settings persist after save and reload without changing the saved baseline', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	await adminApp.locator( '#otp-tab-styles' ).click();
+
+	const template = adminApp.locator( '#authentication-template' );
+	const logoAlignment = adminApp.locator( '#logo-alignment' );
+	const siteNamePosition = adminApp.locator( '#site-name-position' );
+	const formAlignment = adminApp.locator( '#style-alignment' );
+	const saveButton = adminApp.locator( '.otp-app__save-button' );
+
+	const original = await page.evaluate( () => {
+		const value = ( selector: string ) =>
+			( document.querySelector( selector ) as HTMLInputElement ).value;
+		const checkedValue = ( selector: string ) =>
+			( document.querySelector( selector + ' input:checked' ) as HTMLInputElement ).value;
+		const checked = ( selector: string ) =>
+			( document.querySelector( selector ) as HTMLInputElement ).checked;
+
+		return {
+			template: checkedValue( '#authentication-template' ),
+			logoAlignment: checkedValue( '#logo-alignment' ),
+			siteNamePosition: checkedValue( '#site-name-position' ),
+			formAlignment: checkedValue( '#style-alignment' ),
+			logoEnabled: checked( '#logo-enabled' ),
+			copyrightEnabled: checked( '#copyright-enabled' ),
+			siteName: value( '#site-name' ),
+			copyrightText: value( '#copyright-text' ),
+			spacing: value( '#style-spacing input[type="number"]' ),
+			fontSize: value( '#style-font-size input[type="number"]' ),
+			borderRadius: document.querySelector( '#style-border-radius input[type="number"]' )?.value ?? '',
+			contentWidth: document.querySelector( '#style-content-width input[type="number"]' )?.value ?? '',
+			borderRadiusSpecial: document.querySelector( '#style-border-radius .otp-app__number-special' )?.getAttribute( 'aria-pressed' ) === 'true',
+			contentWidthSpecial: document.querySelector( '#style-content-width .otp-app__number-special' )?.getAttribute( 'aria-pressed' ) === 'true',
+		};
+	} );
+
+	const saveAndReload = async () => {
+		await saveButton.click();
+		await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
+		await page.reload();
+		await expect( adminApp ).toBeVisible();
+		await adminApp.locator( '#otp-tab-styles' ).click();
+	};
+
+	const restoreOriginal = async () => {
+		await page.reload();
+		await expect( adminApp ).toBeVisible();
+		await adminApp.locator( '#otp-tab-styles' ).click();
+		await template.locator( `input[type="radio"][value="${ original.template }"]` ).check();
+		await logoAlignment.locator( `input[type="radio"][value="${ original.logoAlignment }"]` ).check();
+		await siteNamePosition.locator( `input[type="radio"][value="${ original.siteNamePosition }"]` ).check();
+		await formAlignment.locator( `input[type="radio"][value="${ original.formAlignment }"]` ).check();
+		await adminApp.locator( '#logo-enabled' ).setChecked( original.logoEnabled );
+		await adminApp.locator( '#copyright-enabled' ).setChecked( original.copyrightEnabled );
+		await adminApp.locator( '#site-name' ).fill( original.siteName );
+		await adminApp.locator( '#copyright-text' ).fill( original.copyrightText );
+		await adminApp.locator( '#style-spacing input[type="number"]' ).fill( original.spacing );
+		await adminApp.locator( '#style-font-size input[type="number"]' ).fill( original.fontSize );
+		if ( original.borderRadiusSpecial ) {
+			await adminApp.locator( '#style-border-radius .otp-app__number-special' ).click();
+		} else {
+			await adminApp.locator( '#style-border-radius input[type="number"]' ).fill( original.borderRadius );
+		}
+		if ( original.contentWidthSpecial ) {
+			await adminApp.locator( '#style-content-width .otp-app__number-special' ).click();
+		} else {
+			await adminApp.locator( '#style-content-width input[type="number"]' ).fill( original.contentWidth );
+		}
+		await saveButton.click();
+		await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
+	};
+
+	try {
+		await template.locator( 'input[type="radio"][value="snapp"]' ).check();
+		await logoAlignment.locator( 'input[type="radio"][value="left"]' ).check();
+		await siteNamePosition.locator( 'input[type="radio"][value="below"]' ).check();
+		await formAlignment.locator( 'input[type="radio"][value="right"]' ).check();
+		await adminApp.locator( '#logo-enabled' ).setChecked( ! original.logoEnabled );
+		await adminApp.locator( '#copyright-enabled' ).setChecked( ! original.copyrightEnabled );
+		await adminApp.locator( '#site-name' ).fill( 'M27 persistence verification' );
+		await adminApp.locator( '#copyright-text' ).fill( 'M27 regression persistence verification' );
+		await adminApp.locator( '#style-spacing input[type="number"]' ).fill( '28' );
+		await adminApp.locator( '#style-font-size input[type="number"]' ).fill( '18' );
+		const radiusSpecial = adminApp.locator( '#style-border-radius .otp-app__number-special' );
+		const widthSpecial = adminApp.locator( '#style-content-width .otp-app__number-special' );
+		if ( await radiusSpecial.getAttribute( 'aria-pressed' ) === 'true' ) {
+			await radiusSpecial.click();
+		}
+		if ( await widthSpecial.getAttribute( 'aria-pressed' ) === 'true' ) {
+			await widthSpecial.click();
+		}
+		await adminApp.locator( '#style-border-radius input[type="number"]' ).fill( '14' );
+		await adminApp.locator( '#style-content-width input[type="number"]' ).fill( '640' );
+
+		await saveAndReload();
+
+		await expect( template.locator( 'input[type="radio"][value="snapp"]' ) ).toBeChecked();
+		await expect( logoAlignment.locator( 'input[type="radio"][value="left"]' ) ).toBeChecked();
+		await expect( siteNamePosition.locator( 'input[type="radio"][value="below"]' ) ).toBeChecked();
+		await expect( formAlignment.locator( 'input[type="radio"][value="right"]' ) ).toBeChecked();
+		await expect( adminApp.locator( '#logo-enabled' ) ).toBeChecked( { checked: ! original.logoEnabled } );
+		await expect( adminApp.locator( '#copyright-enabled' ) ).toBeChecked( { checked: ! original.copyrightEnabled } );
+		await expect( adminApp.locator( '#site-name' ) ).toHaveValue( 'M27 persistence verification' );
+		await expect( adminApp.locator( '#copyright-text' ) ).toHaveValue( 'M27 regression persistence verification' );
+		await expect( adminApp.locator( '#style-spacing input[type="number"]' ) ).toHaveValue( '28' );
+		await expect( adminApp.locator( '#style-font-size input[type="number"]' ) ).toHaveValue( '18' );
+		await expect( adminApp.locator( '#style-border-radius input[type="number"]' ) ).toHaveValue( '14' );
+		await expect( adminApp.locator( '#style-content-width input[type="number"]' ) ).toHaveValue( '640' );
+	} finally {
+		await restoreOriginal();
+		await page.reload();
+		await expect( adminApp ).toBeVisible();
+		await adminApp.locator( '#otp-tab-styles' ).click();
+		await expect( adminApp.locator( '#site-name' ) ).toHaveValue( original.siteName );
+		await expect( adminApp.locator( '#copyright-text' ) ).toHaveValue( original.copyrightText );
+	}
+} );
+
 } );
