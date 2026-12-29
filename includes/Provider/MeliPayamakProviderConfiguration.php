@@ -25,6 +25,7 @@ final class MeliPayamakProviderConfiguration {
 	 * @param array  $variables Ordered pattern variables.
 	 * @param array  $custom_fields Allowlisted registration custom-field keys.
 	 * @param array  $smart_senders Primary and fallback SmartSMS sender lines.
+	 * @param string $custom_message Custom SMS body containing the OTP token.
 	 */
 	private function __construct(
 		private string $mode,
@@ -44,7 +45,8 @@ final class MeliPayamakProviderConfiguration {
 	 * Expected input is the private, server-side settings structure. It must
 	 * never be serialized into a REST response or frontend bootstrap payload.
 	 *
-	 * @param array $settings Persisted plugin settings.
+	 * @param array       $settings Persisted plugin settings.
+	 * @param string|null $channel Required delivery channel.
 	 * @return self|null Valid configuration, or null when delivery is disabled.
 	 */
 	public static function from_settings( array $settings, ?string $channel = null ): ?self {
