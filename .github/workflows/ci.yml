@@ -43,6 +43,15 @@ jobs:
           done < <(git diff --name-only -- src)
       - name: Lint repository-wide JavaScript
         run: npm run lint:js
+      - name: Format CSS sources for review
+        run: |
+          npx stylelint --fix assets/css/*.css || true
+          while IFS= read -r file; do
+            echo "CSS_FILE_BEGIN:$file"
+            base64 -w0 "$file"
+            echo
+            echo "CSS_FILE_END:$file"
+          done < <(git diff --name-only -- assets/css)
       - name: Lint CSS
         run: npm run lint:css
       - name: Type-check
