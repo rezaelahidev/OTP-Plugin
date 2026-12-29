@@ -118,7 +118,7 @@ final class WooCommerceBillingPhoneCompatibility {
 		}
 
 		$user_id = (int) $customer->get_id();
-		if ( 1 > $user_id || $user_id !== (int) get_current_user_id() ) {
+		if ( 1 > $user_id || (int) get_current_user_id() !== $user_id ) {
 			return $billing_phone;
 		}
 
