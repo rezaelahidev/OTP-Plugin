@@ -18,13 +18,13 @@ final class OtpDeliveryResult {
 	public const REJECTED      = 'rejected';
 	public const INDETERMINATE = 'indeterminate';
 
-	/** @var string */
+	/** @var string Delivery outcome status. */
 	private $status;
 
-	/** @var string|null */
+	/** @var string|null Stable internal failure reason. */
 	private $reason_code;
 
-	/** @var string|null */
+	/** @var string|null Provider receipt identifier for internal correlation. */
 	private $receipt_id;
 
 	/**
