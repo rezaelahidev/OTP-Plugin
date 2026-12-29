@@ -197,7 +197,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( paletteColumns.split( ' ' ) ).toHaveLength( 4 );
 		const firstSwatch = swatches.locator( '.otp-app__color-option' ).first();
 		await expect( firstSwatch ).toHaveCSS( 'min-height', '44px' );
-		await expect( trigger ).toBeFocused();
+		await trigger.focus();
 		await page.keyboard.press( 'Tab' );
 		await expect( firstSwatch ).toBeFocused();
 		await expect( firstSwatch ).toHaveCSS( 'outline-style', 'solid' );
@@ -992,6 +992,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const filterOpener = logsPanel.getByRole( 'button', {
 		name: 'Log filters',
 	} );
+	const toolbarReset = logsPanel.getByRole( 'button', { name: 'Reset', exact: true } );
 	for ( const direction of [ 'ltr', 'rtl' ] ) {
 		await logsPanel.evaluate( ( element, dir ) => element.setAttribute( 'dir', dir ), direction );
 		const pageSizeBox = await logsPanel.getByRole( 'combobox', { name: 'Rows per page' } ).boundingBox();

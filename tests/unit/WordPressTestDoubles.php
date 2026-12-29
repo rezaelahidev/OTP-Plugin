@@ -962,6 +962,8 @@ if ( ! defined( 'DAY_IN_SECONDS' ) ) {
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_filters']      = array();
+	$GLOBALS['otp_test_http_stub_called'] = false;
+	unset( $GLOBALS['otp_test_http_last_retrieved_body'], $GLOBALS['otp_test_http_stub_response_body'] );
 	$GLOBALS['otp_test_fired_actions'] = array();
 	$GLOBALS['otp_test_transients'] = array();
 	$GLOBALS['otp_test_users'] = array();
