@@ -872,8 +872,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__color-swatch--inherited {
-	background-image:
-	repeating-linear-gradient(135deg, var(--mp-neutral-0) 0 4px, var(--mp-neutral-50) 4px 8px);
+	background-image: repeating-linear-gradient(135deg, var(--mp-neutral-0) 0 4px, var(--mp-neutral-50) 4px 8px);
 }
 
 #otp-plugin-admin-app .otp-app__color-value {
