@@ -460,7 +460,7 @@ function DashboardAccountOverviewCards( {
 	function getMetricDescription(
 		status: DashboardMetricStatus | undefined,
 		unavailableMessage: string,
-		availableMessage = __(
+		availableMessage: string = __(
 			'The count below is reported by the provider.',
 			'melipayamak-otp'
 		)
