@@ -17,7 +17,7 @@ use Melipayamak\Otp\Phone\PhoneIdentityService;
  */
 final class WooCommerceBillingPhoneCompatibility {
 
-	/** @var WooCommerceIntegration */
+	/** @var WooCommerceIntegration WooCommerce feature configuration. */
 	private $integration;
 
 	/** @var PhoneIdentityService */
