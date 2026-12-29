@@ -18,24 +18,24 @@ use Melipayamak\Otp\Phone\PhoneIdentityService;
 final class WooCommerceBillingPhoneCompatibility {
 
 		/**
-	 * WooCommerce feature configuration.
-	 *
-	 * @var WooCommerceIntegration
-	 */
+		 * WooCommerce feature configuration.
+		 *
+		 * @var WooCommerceIntegration
+		 */
 	private $integration;
 
 		/**
-	 * Authoritative verified phone identity service.
-	 *
-	 * @var PhoneIdentityService
-	 */
+		 * Authoritative verified phone identity service.
+		 *
+		 * @var PhoneIdentityService
+		 */
 	private $identity_service;
 
 		/**
-	 * Whether the current request is a Store API checkout read.
-	 *
-	 * @var bool
-	 */
+		 * Whether the current request is a Store API checkout read.
+		 *
+		 * @var bool
+		 */
 	private $store_api_checkout_read = false;
 
 	/**
