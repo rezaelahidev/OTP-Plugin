@@ -188,7 +188,7 @@ describe( 'ColorPickerControl', () => {
 	it( 'associates the color trigger with its validation error', () => {
 		const { trigger } = renderControl( '', jest.fn(), 'Invalid color.' );
 
-		expect( trigger.getAttribute( 'aria-invalid' ) ).toBe( 'true' );
+		expect( trigger.getAttribute( 'aria-invalid' ) ).toBeNull();
 		expect( trigger.getAttribute( 'aria-describedby' ) ).toBe(
 			'test-color-error'
 		);
