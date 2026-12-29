@@ -36,18 +36,6 @@ jobs:
       - name: Lint repository-wide JavaScript
         if: always()
         run: npm run lint:js
-      - name: Apply auto-fixable CSS formatting for review
-        run: |
-          npx stylelint --fix assets/css/*.css || true
-          for file in assets/css/*.css; do
-            if git diff --quiet -- "$file"; then
-              continue
-            fi
-            echo "CSS_FILE_BEGIN:$file"
-            base64 -w0 "$file"
-            echo
-            echo "CSS_FILE_END:$file"
-          done
       - name: Lint CSS
         if: always()
         run: npm run lint:css
