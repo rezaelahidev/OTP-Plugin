@@ -251,14 +251,14 @@ final class AuthenticationLoginPathController {
 			return;
 		}
 
-		$args        = array();
+		$args       = array();
 		$redirect_to = isset( $_REQUEST['redirect_to'] ) && is_string( $_REQUEST['redirect_to'] )
 			? sanitize_text_field( wp_unslash( $_REQUEST['redirect_to'] ) )
 			: '';
 		if ( false !== strpos( $redirect_to, '\\' ) ) {
 			$redirect_to = '';
 		}
-		$redirect    = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
+		$redirect = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
 		if ( '' !== $redirect ) {
 			$args['redirect_to'] = $redirect;
 		}
