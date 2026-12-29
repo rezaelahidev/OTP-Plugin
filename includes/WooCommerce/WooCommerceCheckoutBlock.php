@@ -18,10 +18,10 @@ final class WooCommerceCheckoutBlock {
 	private const LOGIN_QUERY_ARG = 'mp_otp_checkout_login';
 
 		/**
-	 * Checkout feature configuration.
-	 *
-	 * @var WooCommerceIntegration
-	 */
+		 * Checkout feature configuration.
+		 *
+		 * @var WooCommerceIntegration
+		 */
 	private $integration;
 
 	/**
