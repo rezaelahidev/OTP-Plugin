@@ -1083,11 +1083,21 @@
 			}
 
 			if ( ! response.ok ) {
-				const message = result.code === 'otp_rate_limited' || response.status === 429
-					? t( 'otp_rate_limited', 'لطفاً پیش از تلاش دوباره کمی صبر کنید.' )
-					: result.code === 'otp_delivery_unavailable'
-						? t( 'otp_delivery_unavailable', 'در حال حاضر امکان ارسال کد وجود ندارد. لطفاً بعداً دوباره تلاش کنید.' )
-						: t( 'authentication_failed', 'اطلاعات واردشده معتبر نیست. لطفاً دوباره بررسی کنید.' );
+				let message = t(
+					'authentication_failed',
+					'اطلاعات واردشده معتبر نیست. لطفاً دوباره بررسی کنید.'
+				);
+				if ( result.code === 'otp_rate_limited' || response.status === 429 ) {
+					message = t(
+						'otp_rate_limited',
+						'لطفاً پیش از تلاش دوباره کمی صبر کنید.'
+					);
+				} else if ( result.code === 'otp_delivery_unavailable' ) {
+					message = t(
+						'otp_delivery_unavailable',
+						'در حال حاضر امکان ارسال کد وجود ندارد. لطفاً بعداً دوباره تلاش کنید.'
+					);
+				}
 				throw new Error( message );
 			}
 			return result;
