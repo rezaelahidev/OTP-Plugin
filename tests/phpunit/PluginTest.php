@@ -52,15 +52,21 @@ final class PluginTest extends TestCase {
 			$this->assertContains( $hook, $registered_hooks );
 		}
 
-		$enqueue_action = array_values(
-			array_filter(
-				$GLOBALS['otp_test_actions'],
-				static function ( array $action ): bool {
-					return 'wp_enqueue_scripts' === $action[0];
-				}
+		$enqueue_callbacks = array_map(
+			static function ( array $action ): string {
+				return $action[1][1];
+			},
+			array_values(
+				array_filter(
+					$GLOBALS['otp_test_actions'],
+					static function ( array $action ): bool {
+						return 'wp_enqueue_scripts' === $action[0];
+					}
+				)
 			)
-		)[0];
-		$this->assertSame( 'enqueue_assets', $enqueue_action[1][1] );
+		);
+		$this->assertContains( 'enqueue_assets', $enqueue_callbacks );
+		$this->assertContains( 'enqueue_landing_page_styles', $enqueue_callbacks );
 
 		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
 		$this->assertCount( 5, $GLOBALS['otp_test_activation_hooks'] );
