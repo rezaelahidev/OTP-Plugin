@@ -432,7 +432,6 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( baleToggle ).not.toBeFocused();
 
 	await adminApp.locator( '#otp-tab-advanced' ).click();
-	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
 	const webhookCard = advancedPanel
 		.locator( '.otp-app__card' )
