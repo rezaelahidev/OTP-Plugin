@@ -900,16 +900,16 @@ if ( ! function_exists( 'sanitize_textarea_field' ) ) {
 
 if ( ! function_exists( 'wp_remote_post' ) ) {
 	function wp_remote_post( string $url, array $arguments = array() ) {
+		$preempt = false;
 		foreach ( $GLOBALS['otp_test_filters'] as $filter ) {
 			if ( 'pre_http_request' !== $filter[0] ) {
 				continue;
 			}
-			$preempt = call_user_func( $filter[1], false, $arguments, $url );
-			if ( false !== $preempt ) {
-				return $preempt;
-			}
+			$preempt = call_user_func( $filter[1], $preempt, $arguments, $url );
 		}
-		return new WP_Error( 'http_request_failed', 'No synthetic HTTP response was configured.' );
+		return false !== $preempt
+			? $preempt
+			: new WP_Error( 'http_request_failed', 'No synthetic HTTP response was configured.' );
 	}
 }
 
