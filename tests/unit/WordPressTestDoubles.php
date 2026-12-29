@@ -900,7 +900,6 @@ if ( ! function_exists( 'sanitize_textarea_field' ) ) {
 
 if ( ! function_exists( 'wp_remote_post' ) ) {
 	function wp_remote_post( string $url, array $arguments = array() ) {
-		$GLOBALS['otp_test_http_stub_called'] = true;
 		$preempt = false;
 		foreach ( $GLOBALS['otp_test_filters'] as $filter ) {
 			if ( 'pre_http_request' !== $filter[0] ) {
@@ -908,26 +907,6 @@ if ( ! function_exists( 'wp_remote_post' ) ) {
 			}
 			$preempt = call_user_func( $filter[1], $preempt, $arguments, $url );
 		}
-		// Provider transport tests use this explicit fixture as the final response source.
-		// Run filters first so they can still capture the request URL and arguments.
-		if ( array_key_exists( 'otp_test_http_response_body', $GLOBALS ) ) {
-			$GLOBALS['otp_test_http_stub_response_body'] = $GLOBALS['otp_test_http_response_body'];
-			if ( ! empty( $GLOBALS['otp_test_http_error'] ) ) {
-				return new WP_Error( 'http_request_failed', 'Simulated network failure.' );
-			}
-
-			return array(
-				'headers'  => array(),
-				'body'     => $GLOBALS['otp_test_http_response_body'],
-				'response' => array(
-					'code'    => $GLOBALS['otp_test_http_response_code'] ?? 200,
-					'message' => 'OK',
-				),
-				'cookies'  => array(),
-				'filename' => null,
-			);
-		}
-
 		return false !== $preempt
 			? $preempt
 			: new WP_Error( 'http_request_failed', 'No synthetic HTTP response was configured.' );
@@ -936,9 +915,7 @@ if ( ! function_exists( 'wp_remote_post' ) ) {
 
 if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
 	function wp_remote_retrieve_body( $response ): string {
-		$body = is_array( $response ) && isset( $response['body'] ) ? (string) $response['body'] : '';
-		$GLOBALS['otp_test_http_last_retrieved_body'] = $body;
-		return $body;
+		return is_array( $response ) && isset( $response['body'] ) ? (string) $response['body'] : '';
 	}
 }
 
@@ -962,8 +939,6 @@ if ( ! defined( 'DAY_IN_SECONDS' ) ) {
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_filters']      = array();
-	$GLOBALS['otp_test_http_stub_called'] = false;
-	unset( $GLOBALS['otp_test_http_last_retrieved_body'], $GLOBALS['otp_test_http_stub_response_body'] );
 	$GLOBALS['otp_test_fired_actions'] = array();
 	$GLOBALS['otp_test_transients'] = array();
 	$GLOBALS['otp_test_users'] = array();

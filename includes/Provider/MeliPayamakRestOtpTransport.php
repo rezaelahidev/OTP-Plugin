@@ -346,9 +346,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 
 		$code_map = $common;
 		if ( in_array( $operation, array( 'SendOTP', 'SendSMS' ), true ) ) {
-			$code_map = array_merge( $code_map, $direct );
+			$code_map += $direct;
 		} elseif ( 'BaseServiceNumber' === $operation ) {
-			$code_map = array_merge( $code_map, $pattern );
+			$code_map += $pattern;
 		}
 
 		$error_code = 'melipayamak_' . ( isset( $code_map[ (string) $provider_code ] ) ? $code_map[ (string) $provider_code ] : $kind );
