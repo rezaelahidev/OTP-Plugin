@@ -56,9 +56,7 @@ final class AdminPageTest extends TestCase {
 		$this->assertSame( 'melipayamak-otp', $GLOBALS['otp_test_menu_pages'][0][3] );
 		$this->assertSame( array( $page, 'render' ), $GLOBALS['otp_test_menu_pages'][0][4] );
 		$this->assertSame(
-			'data:image/svg+xml;base64,' . base64_encode(
-				'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 49 55"></svg>'
-			),
+			'dashicons-smartphone',
 			$GLOBALS['otp_test_menu_pages'][0][5]
 		);
 	}
