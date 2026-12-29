@@ -205,6 +205,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 	}
 
 	public function test_authentication_template_uses_persian_for_all_builtin_visible_copy(): void {
+		$GLOBALS['otp_test_is_rtl'] = true;
 		$settings = Settings::defaults();
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'نام نمایشی', 'key' => 'display_name', 'type' => 'text', 'required' => false, 'options' => array() ),
