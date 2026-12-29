@@ -106,7 +106,7 @@ final class WooCommerceBillingPhoneCompatibility {
 		}
 
 		$user_id = (int) $customer->get_id();
-		if ( $user_id < 1 || $user_id !== (int) get_current_user_id() ) {
+		if ( 1 > $user_id || $user_id !== (int) get_current_user_id() ) {
 			return $billing_phone;
 		}
 
@@ -115,7 +115,7 @@ final class WooCommerceBillingPhoneCompatibility {
 			return $billing_phone;
 		}
 
-		if ( $is_classic_checkout && isset( $_POST['billing_phone'] ) ) {
+		if ( $is_classic_checkout && isset( $_POST['billing_phone'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only detection; WooCommerce validates the checkout nonce.
 			return $billing_phone;
 		}
 
