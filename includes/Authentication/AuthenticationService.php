@@ -769,6 +769,7 @@ final class AuthenticationService {
 	 * @param string $purpose Challenge purpose.
 	 * @param int    $expires Challenge lifetime.
 	 * @param int    $cooldown Resend delay.
+	 * @param string $delivery_channel Requested delivery channel.
 	 * @return array|WP_Error
 	 */
 	private function create_silent_challenge( string $phone_hash, string $ip_hash, string $purpose, int $expires, int $cooldown, string $delivery_channel ) {
