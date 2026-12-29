@@ -138,7 +138,16 @@ const STYLE_COLOR_PALETTE = [
 	{ name: __( 'Neutral 900', 'melipayamak-otp' ), color: '#474b53' },
 ];
 
-/** Color selector with a single popover layer; custom editing stays inline. */
+/**
+ * Color selector with a single popover layer; custom editing stays inline.
+ *
+ * @param {ColorPickerControlProps} root0 Field properties.
+ * @param {string} root0.id Control identifier.
+ * @param {string} root0.label Visible field label.
+ * @param {string} root0.value Selected color.
+ * @param {(value: string) => void} root0.onChange Selection callback.
+ * @param {string} [root0.error] Optional validation message.
+ */
 export function ColorPickerControl( {
 	id,
 	label,
@@ -171,7 +180,9 @@ export function ColorPickerControl( {
 						contentClassName="otp-app__color-popover-content"
 						onToggle={ ( nextOpen ) => {
 							setIsOpen( nextOpen );
-							if ( ! nextOpen ) setIsCustomPickerOpen( false );
+							if ( ! nextOpen ) {
+								setIsCustomPickerOpen( false );
+							}
 						} }
 						open={ isOpen }
 						popoverProps={ {
@@ -233,7 +244,6 @@ export function ColorPickerControl( {
 								aria-describedby={ error ? `${ id }-error` : undefined }
 								aria-expanded={ dropdownIsOpen }
 								aria-haspopup="dialog"
-								aria-invalid={ error ? true : undefined }
 								className="otp-app__color-trigger"
 								id={ id }
 								onClick={ onToggle }
@@ -588,7 +598,6 @@ export function SettingsCard( {
 
 	return (
 		<section
-			aria-disabled={ isComingSoon ? true : undefined }
 			aria-label={ title ?? '' }
 			className={ `otp-app__card ${
 				wide ? 'otp-app__card--wide' : ''
