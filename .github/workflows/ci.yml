@@ -53,11 +53,31 @@ jobs:
       fail-fast: false
       matrix:
         php-version: ['8.3', '8.4']
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
     env:
       WP_ENV_PHP_VERSION: ${{ matrix.php-version }}
+      WP_DEVELOP_DIR: ${{ github.workspace }}/wordpress-develop
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Check out WordPress core test suite
+        uses: actions/checkout@v4
+        with:
+          repository: WordPress/wordpress-develop
+          ref: trunk
+          path: wordpress-develop
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -68,18 +88,30 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           tools: composer:v2
+          extensions: mysqli, mbstring, intl
           coverage: none
+      - name: Configure disposable WordPress test database
+        run: |
+          cp wordpress-develop/wp-tests-config-sample.php wordpress-develop/wp-tests-config.php
+          sed -i "s/youremptytestdbnamehere/wordpress_test/" wordpress-develop/wp-tests-config.php
+          sed -i "s/yourusernamehere/root/" wordpress-develop/wp-tests-config.php
+          sed -i "s/yourpasswordhere/root/" wordpress-develop/wp-tests-config.php
+          sed -i "s/localhost/127.0.0.1/" wordpress-develop/wp-tests-config.php
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Lint all PHP source and test files
+        run: find . -path './vendor' -prune -o -path './node_modules' -prune -o -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Run isolated PHP unit tests
         run: composer run phpunit:unit
+      - name: Run WordPress PHPUnit integration tests
+        run: composer run phpunit:integration
       - name: Run PHP coding standards
         run: composer run phpcs
       - name: Install JavaScript dependencies
         run: npm ci
       - name: Install Chromium for WordPress E2E tests
         run: npx playwright install --with-deps chromium
-      - name: Run isolated WordPress PHPUnit, PHPCS, and Playwright E2E suites
+      - name: Run WordPress E2E tests
         run: npm run test:wp-env
 
   localization:
