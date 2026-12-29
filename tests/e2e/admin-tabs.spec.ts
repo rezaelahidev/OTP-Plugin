@@ -161,6 +161,23 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		);
 		await expect( popoverSurface ).toHaveCSS( 'border-radius', '5px' );
 		await expect( popoverSurface ).not.toHaveCSS( 'box-shadow', 'none' );
+		const popoverTokens = await page
+			.locator( '.otp-app__color-popover' )
+			.evaluate( ( element ) => {
+				const styles = getComputedStyle( element );
+				return {
+					brand: styles.getPropertyValue( '--mp-brand-500' ).trim(),
+					spacing: styles.getPropertyValue( '--mp-space-4' ).trim(),
+					surface: styles.getPropertyValue( '--mp-neutral-0' ).trim(),
+					shadow: styles.getPropertyValue( '--mp-shadow-floating' ).trim(),
+				};
+			} );
+		expect( popoverTokens ).toEqual( {
+			brand: '#6ac847',
+			spacing: '15px',
+			surface: '#fff',
+			shadow: '0 10px 50px rgba(28, 76, 156, .15)',
+		} );
 		await expect( page.locator( '.otp-app__color-popover' ) ).toHaveCSS(
 			'font-family',
 			/Melipayamak OTP IRANSans/
@@ -180,6 +197,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 	}
 
+	const initialViewport = page.viewportSize();
 	const templateSelector = adminApp.locator( '#authentication-template' );
 	await expect( templateSelector.getByRole( 'radio' ) ).toHaveCount( 5 );
 	await expect( templateSelector.locator( '.otp-app__template-preview' ) ).toHaveCount( 5 );
@@ -200,6 +218,12 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } )
 	).toBeChecked();
 	await templateSelector.getByRole( 'radio', { name: 'Basic' } ).check();
+
+	await page.setViewportSize( { width: 700, height: 900 } );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /\d+px\s+\d+px/ );
+	await page.setViewportSize( { width: 390, height: 844 } );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /^\d+px$/ );
+	await page.setViewportSize( initialViewport ?? { width: 1280, height: 900 } );
 
 	const logoAlignment = adminApp.locator( '#logo-alignment' );
 	await expect( logoAlignment.getByRole( 'radio' ) ).toHaveCount( 3 );
