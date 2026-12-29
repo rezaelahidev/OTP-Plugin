@@ -993,7 +993,9 @@ final class Settings {
 	/**
 	 * Validates the MeliPayamak approved-pattern configuration.
 	 *
-	 * @param mixed $settings Submitted provider settings.
+	 * @param mixed  $settings Submitted provider settings.
+	 * @param array  $available_custom_fields Allowlisted registration fields.
+	 * @param string $sender_mode Configured sender mode.
 	 * @return array|WP_Error Normalized provider settings or a field error.
 	 */
 	private function validate_provider_settings(
@@ -1649,7 +1651,9 @@ final class Settings {
 	/**
 	 * Restricts page destinations to existing local WordPress pages.
 	 *
-	 * @param mixed $page_id Submitted page ID.
+	 * @param mixed  $page_id Submitted page ID.
+	 * @param string $field Settings field path for errors.
+	 * @param bool   $published_only Whether only published pages are accepted.
 	 * @return true|WP_Error Whether the destination is valid.
 	 */
 	private function validate_page_id(
