@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const root = process.cwd();
@@ -66,10 +67,9 @@ function parsePo( source ) {
 	return catalog;
 }
 
-// Use the msgmerge snapshot created before Jed JSON generation. Some
-// generators normalize their working PO copy while emitting script catalogs;
-// the validated snapshot remains the canonical source for translation checks.
-const canonicalPoPath = '/tmp/melipayamak-otp-current.po';
+// Read the source catalog captured before build and Jed JSON generation.
+// This keeps stale-but-still-shipped script messages available for comparison.
+const canonicalPoPath = path.join( tmpdir(), 'melipayamak-otp-fa_IR-source.po' );
 const canonicalPo = existsSync( canonicalPoPath )
 	? readFileSync( canonicalPoPath, 'utf8' )
 	: read( 'languages/melipayamak-otp-fa_IR.po' );
@@ -77,7 +77,7 @@ const poEntries = parsePo( canonicalPo );
 const po = new Map(
 	[ ...poEntries ].map( ( [ key, entry ] ) => [ key, entry.translation ] )
 );
-if ( po.size < 200 ) {
+if ( po.size < 300 ) {
 	fail( 'expected a populated Persian catalog, found ' + po.size + ' messages' );
 }
 
