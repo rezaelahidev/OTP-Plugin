@@ -597,7 +597,6 @@
 }
 .otp-app__color-popover-content {
 	box-sizing: border-box;
-	width: 100%;
 	min-width: 0;
 	padding: var(--mp-space-4);
 	border-radius: inherit;
