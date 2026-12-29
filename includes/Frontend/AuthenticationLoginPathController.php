@@ -445,7 +445,7 @@ final class AuthenticationLoginPathController {
 			array(
 				'post_type'              => 'page',
 				'post_status'            => $page_statuses,
-				'posts_per_page'         => -1,
+				'posts_per_page'         => 2,
 				'fields'                 => 'ids',
 				'orderby'                => 'ID',
 				'order'                  => 'ASC',
