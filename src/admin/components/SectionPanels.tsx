@@ -35,6 +35,7 @@ import { MediaPickerControl } from './MediaPickerControl';
 import {
 	ColorPickerControl,
 	NumberControl,
+	RadioChoiceControl,
 	RepeatableFieldset,
 	SelectControl,
 	SettingsCard,
@@ -2685,6 +2686,13 @@ export function SectionPanels( {
 						value={ settings.styles.border_radius }
 						min={ -1 }
 						max={ 40 }
+						rangeMin={ 0 }
+						rangeMax={ 40 }
+						specialValue={ -1 }
+						specialLabel={ __(
+							'Use template default radius',
+							'melipayamak-otp'
+						) }
 						unit="px"
 						description={ __(
 							'Use -1 to inherit the selected template radius; otherwise enter 0–40 pixels.',
@@ -2704,6 +2712,13 @@ export function SectionPanels( {
 						value={ settings.styles.content_width }
 						min={ 0 }
 						max={ 1000 }
+						rangeMin={ 280 }
+						rangeMax={ 1000 }
+						specialValue={ 0 }
+						specialLabel={ __(
+							'Use template width',
+							'melipayamak-otp'
+						) }
 						unit="px"
 						description={ __(
 							'Use 0 for the template width or 280–1000 pixels. The frontend remains capped by its container width.',
@@ -2723,9 +2738,11 @@ export function SectionPanels( {
 						value={ settings.styles.spacing }
 						min={ 8 }
 						max={ 48 }
+						rangeMin={ 8 }
+						rangeMax={ 48 }
 						unit="px"
-						error={ getFieldError( fieldErrors, 'styles.spacing' ) }
-						onChange={ ( spacing ) => updateStyles( { spacing } ) }
+					error={ getFieldError( fieldErrors, 'styles.spacing' ) }
+					onChange={ ( spacing ) => updateStyles( { spacing } ) }
 					/>
 					<NumberControl
 						id="style-font-size"
@@ -2733,6 +2750,8 @@ export function SectionPanels( {
 						value={ settings.styles.font_size }
 						min={ 12 }
 						max={ 24 }
+						rangeMin={ 12 }
+						rangeMax={ 24 }
 						unit="px"
 						error={ getFieldError(
 							fieldErrors,
@@ -2742,7 +2761,7 @@ export function SectionPanels( {
 							updateStyles( { font_size: fontSize } )
 						}
 					/>
-					<SelectControl
+					<RadioChoiceControl
 						id="style-alignment"
 						label={ __( 'Form alignment', 'melipayamak-otp' ) }
 						value={ settings.styles.alignment }
@@ -2760,6 +2779,10 @@ export function SectionPanels( {
 								label: __( 'Right', 'melipayamak-otp' ),
 							},
 						] }
+						error={ getFieldError(
+							fieldErrors,
+							'styles.alignment'
+						) }
 						onChange={ ( alignment ) =>
 							updateStyles( {
 								alignment:
