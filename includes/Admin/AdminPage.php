@@ -51,7 +51,7 @@ final class AdminPage {
 			$icon_svg = file_get_contents( $icon_path );
 			if ( false !== $icon_svg ) {
 				// Match WordPress' standard 20px admin-menu icon dimensions.
-				$icon_svg  = str_replace( array( 'width="49"', 'height="55"' ), array( 'width="20"', 'height="20"' ), $icon_svg );
+				$icon_svg = str_replace( array( 'width="49"', 'height="55"' ), array( 'width="20"', 'height="20"' ), $icon_svg );
 				// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Encodes the bundled SVG as a menu-icon data URI; it is not executable code.
 				$menu_icon = 'data:image/svg+xml;base64,' . base64_encode( $icon_svg );
 			}
