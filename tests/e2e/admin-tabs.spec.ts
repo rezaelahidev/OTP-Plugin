@@ -180,6 +180,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 	}
 
+	const initialViewport = page.viewportSize();
 	const templateSelector = adminApp.locator( '#authentication-template' );
 	await expect( templateSelector.getByRole( 'radio' ) ).toHaveCount( 5 );
 	await expect( templateSelector.locator( '.otp-app__template-preview' ) ).toHaveCount( 5 );
@@ -200,6 +201,12 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } )
 	).toBeChecked();
 	await templateSelector.getByRole( 'radio', { name: 'Basic' } ).check();
+
+	await page.setViewportSize( { width: 700, height: 900 } );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /\d+px\s+\d+px/ );
+	await page.setViewportSize( { width: 390, height: 844 } );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /^\d+px$/ );
+	await page.setViewportSize( initialViewport ?? { width: 1280, height: 900 } );
 
 	const logoAlignment = adminApp.locator( '#logo-alignment' );
 	await expect( logoAlignment.getByRole( 'radio' ) ).toHaveCount( 3 );
