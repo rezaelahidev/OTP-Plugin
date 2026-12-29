@@ -592,6 +592,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 
 	public function test_terms_link_and_site_branding_are_configurable(): void {
+		$GLOBALS['otp_test_is_rtl'] = true;
 		$settings = Settings::defaults();
 		$settings['styles']['site_name'] = '';
 		$settings['styles']['logo_alignment'] = 'center';
