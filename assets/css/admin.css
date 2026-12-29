@@ -2474,3 +2474,234 @@
 		flex-wrap: wrap;
 	}
 }
+
+/* M27.4 — visual template choices and branding radio controls. */
+#otp-plugin-admin-app .otp-app__template-selector {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+#otp-plugin-admin-app .otp-app__template-selector > legend {
+	margin-block-end: var(--mp-space-3);
+	padding: 0;
+}
+
+#otp-plugin-admin-app .otp-app__template-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--mp-space-3);
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__template-choice {
+	position: relative;
+	min-width: 0;
+}
+
+#otp-plugin-admin-app .otp-app__template-radio {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	op: var(--mp-space-3);
+	inset-inline-start: var(--mp-space-3);
+	opacity: 0;
+}
+
+#otp-plugin-admin-app .otp-app__template-card {
+	display: grid;
+	gap: var(--mp-space-2);
+	min-width: 0;
+	height: 100%;
+	border: 1px solid var(--mp-neutral-200);
+	border-radius: var(--mp-radius-card);
+	padding: var(--mp-space-2);
+	background: var(--mp-neutral-0);
+	cursor: pointer;
+	transition: border-color var(--mp-fast) var(--mp-ease), box-shadow var(--mp-fast) var(--mp-ease), background var(--mp-fast) var(--mp-ease);
+}
+
+#otp-plugin-admin-app .otp-app__template-radio:checked + .otp-app__template-card {
+	border-color: var(--mp-brand-500);
+	background: var(--mp-brand-50);
+	box-shadow: 0 0 0 2px var(--mp-brand-100);
+}
+
+#otp-plugin-admin-app .otp-app__template-radio:focus-visible + .otp-app__template-card {
+	outline: 2px solid var(--mp-brand-600);
+	outline-offset: 3px;
+}
+
+#otp-plugin-admin-app .otp-app__template-card:hover {
+	border-color: var(--mp-brand-500);
+}
+
+#otp-plugin-admin-app .otp-app__template-preview {
+	--otp-template-accent: #1769aa;
+	--otp-template-surface: #ffffff;
+	--otp-template-canvas: #ffffff;
+	--otp-template-ink: #303846;
+	--otp-template-radius: 5px;
+	box-sizing: border-box;
+	display: flex;
+	min-width: 0;
+	min-height: 126px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border: 1px solid rgba(31, 41, 55, 0.08);
+	border-radius: var(--otp-template-radius);
+	padding: 10px;
+	background: var(--otp-template-canvas);
+	overflow: hidden;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview--digikala {
+	--otp-template-accent: #e5322a;
+	--otp-template-canvas: #fff7f7;
+	--otp-template-radius: 3px;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview--snapp {
+	--otp-template-accent: #16a34a;
+	--otp-template-canvas: #f3fbf5;
+	--otp-template-radius: 12px;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview--tapsi {
+	--otp-template-accent: #f5a623;
+	--otp-template-surface: #293445;
+	--otp-template-canvas: #202938;
+	--otp-template-ink: #ffffff;
+	--otp-template-radius: 4px;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview--occasion {
+	--otp-template-accent: #ed5260;
+	--otp-template-canvas: #fff8f5;
+	--otp-template-radius: 9px;
+	position: relative;
+	isolation: isolate;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview--occasion::before {
+	position: absolute;
+	z-index: -1;
+	inset-block-start: 4px;
+	inset-inline-end: 8px;
+	width: 46px;
+	height: 28px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 28% 42%, #ed5260 0 25%, transparent 27%), radial-gradient(circle at 65% 58%, #b92e4c 0 28%, transparent 30%), radial-gradient(circle at 50% 35%, #f6a0a0 0 12%, transparent 14%);
+	content: "";
+}
+
+#otp-plugin-admin-app .otp-app__template-preview-brand {
+	display: flex;
+	width: 72%;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview-mark {
+	width: 9px;
+	height: 9px;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	background: var(--otp-template-accent);
+}
+
+#otp-plugin-admin-app .otp-app__template-preview-name {
+	width: 35%;
+	height: 4px;
+	border-radius: var(--mp-radius-pill);
+	background: var(--otp-template-ink);
+	opacity: 0.7;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview-heading {
+	width: 54%;
+	height: 6px;
+	border-radius: var(--mp-radius-pill);
+	background: var(--otp-template-ink);
+	opacity: 0.82;
+}
+
+#otp-plugin-admin-app .otp-app__template-preview-field {
+	width: 76%;
+	height: 19px;
+	border: 1px solid rgba(127, 139, 154, 0.35);
+	border-radius: var(--otp-template-radius);
+	background: var(--otp-template-surface);
+}
+
+#otp-plugin-admin-app .otp-app__template-preview-action {
+	width: 76%;
+	height: 17px;
+	border-radius: var(--otp-template-radius);
+	background: var(--otp-template-accent);
+}
+
+#otp-plugin-admin-app .otp-app__template-preview-footer {
+	width: 35%;
+	height: 3px;
+	border-radius: var(--mp-radius-pill);
+	background: var(--otp-template-ink);
+	opacity: 0.35;
+}
+
+#otp-plugin-admin-app .otp-app__template-card-label {
+	font-size: var(--mp-fs-xs);
+	font-weight: 600;
+	line-height: 1.5;
+	text-align: center;
+}
+
+#otp-plugin-admin-app .otp-app__branding-radio .components-radio-control__group-wrapper {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: var(--mp-space-2);
+}
+
+#otp-plugin-admin-app .otp-app__branding-radio .components-radio-control__option {
+	display: inline-flex;
+	min-width: 92px;
+	min-height: 40px;
+	align-items: center;
+	gap: var(--mp-space-2);
+	border: 1px solid var(--mp-neutral-200);
+	border-radius: var(--mp-radius-input);
+	padding: var(--mp-space-2) var(--mp-space-3);
+	background: var(--mp-neutral-0);
+	color: var(--mp-neutral-700);
+}
+
+#otp-plugin-admin-app .otp-app__branding-radio .components-radio-control__option:focus-within {
+	border-color: var(--mp-brand-500);
+	box-shadow: 0 0 0 3px var(--mp-brand-100);
+}
+
+#otp-plugin-admin-app .otp-app__branding-radio .components-radio-control__input {
+	margin: 0;
+	accent-color: var(--mp-brand-600);
+}
+
+@media (max-width: 782px) {
+	#otp-plugin-admin-app .otp-app__template-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 480px) {
+	#otp-plugin-admin-app .otp-app__template-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	#otp-plugin-admin-app .otp-app__template-preview {
+		min-height: 112px;
+	}
+}
