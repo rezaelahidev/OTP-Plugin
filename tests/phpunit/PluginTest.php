@@ -60,7 +60,7 @@ final class PluginTest extends TestCase {
 				}
 			)
 		)[0];
-		$this->assertSame( 'register_assets', $enqueue_action[1][1] );
+		$this->assertSame( 'enqueue_assets', $enqueue_action[1][1] );
 
 		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
 		$this->assertCount( 5, $GLOBALS['otp_test_activation_hooks'] );
