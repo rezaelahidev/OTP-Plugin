@@ -72,9 +72,9 @@ async function getPublishedPageId( slug ) {
 		{ capture: true }
 	);
 	const pageId = output
-		.split( /\\r?\\n/ )
+		.split( /\r?\n/ )
 		.map( ( value ) => value.trim() )
-		.find( ( value ) => /^\\d+$/.test( value ) );
+		.find( ( value ) => /^\d+$/.test( value ) );
 
 	return pageId ?? '';
 }
