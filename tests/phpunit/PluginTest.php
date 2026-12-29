@@ -70,10 +70,9 @@ final class PluginTest extends TestCase {
 		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
 		$this->assertCount( 4, $GLOBALS['otp_test_activation_hooks'] );
 		$this->assertSame( 'activate', $GLOBALS['otp_test_activation_hooks'][0][1][1] );
-		$this->assertSame( 'activate', $GLOBALS['otp_test_activation_hooks'][1][1][1] );
+		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][1][1][1] );
 		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][2][1][1] );
 		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][3][1][1] );
-		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][4][1][1] );
 		$this->assertCount( 1, $GLOBALS['otp_test_deactivation_hooks'] );
 		$this->assertSame( 'deactivate', $GLOBALS['otp_test_deactivation_hooks'][0][1][1] );
 	}
