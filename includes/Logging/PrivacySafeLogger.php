@@ -76,6 +76,11 @@ final class PrivacySafeLogger {
 		),
 	);
 
+	/**
+	 * Optional structured log repository.
+	 *
+	 * @var LoggingRepository|null
+	 */
 	private $repository;
 
 	/**
