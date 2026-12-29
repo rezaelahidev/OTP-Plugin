@@ -865,7 +865,7 @@ if ( ! function_exists( 'remove_filter' ) ) {
 
 if ( ! function_exists( 'sanitize_textarea_field' ) ) {
 	function sanitize_textarea_field( string $value ): string {
-		$value = str_replace( array( "\\r\\n", "\\r" ), "\\n", $value );
+		$value = str_replace( array( "\r\n", "\r" ), "\n", $value );
 		return trim( preg_replace( '/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/u', '', strip_tags( $value ) ) );
 	}
 }
