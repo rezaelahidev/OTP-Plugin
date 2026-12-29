@@ -31,20 +31,28 @@ jobs:
         if: always()
         run: npm ci
       - name: Lint M11 frontend assets
+        if: always()
         run: npm run lint:js:legacy
       - name: Lint repository-wide JavaScript
+        if: always()
         run: npm run lint:js
       - name: Lint CSS
+        if: always()
         run: npm run lint:css
       - name: Type-check
+        if: always()
         run: npm run typecheck
       - name: Build admin assets
+        if: always()
         run: npm run build
       - name: Run JavaScript tests
+        if: always()
         run: npm test
       - name: Install Chromium for authentication browser tests
+        if: always()
         run: npx playwright install --with-deps chromium
       - name: Run frontend authentication browser tests
+        if: always()
         run: npm run test:auth-browser
 
   wordpress:
@@ -102,8 +110,10 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
       - name: Lint all PHP source and test files
+        if: always()
         run: find . -path './vendor' -prune -o -path './node_modules' -prune -o -path './wordpress-develop' -prune -o -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Run isolated PHP unit tests
+        if: always()
         run: composer run phpunit:unit
       - name: Run WordPress PHPUnit integration tests
         if: always()
