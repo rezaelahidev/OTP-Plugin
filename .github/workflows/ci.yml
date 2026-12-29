@@ -28,6 +28,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install JavaScript dependencies
+        if: always()
         run: npm ci
       - name: Lint M11 frontend assets
         run: npm run lint:js:legacy
@@ -104,14 +105,18 @@ jobs:
       - name: Run isolated PHP unit tests
         run: composer run phpunit:unit
       - name: Run WordPress PHPUnit integration tests
+        if: always()
         run: composer run phpunit:integration
       - name: Run PHP coding standards
+        if: always()
         run: composer run phpcs
       - name: Install JavaScript dependencies
         run: npm ci
       - name: Install Chromium for WordPress E2E tests
+        if: always()
         run: npx playwright install --with-deps chromium
       - name: Run WordPress E2E tests
+        if: always()
         run: npm run test:wp-env
 
   localization:
