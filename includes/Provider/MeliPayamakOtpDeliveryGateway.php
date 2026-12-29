@@ -18,12 +18,16 @@ use WP_Error;
  */
 final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
+	/** @var MeliPayamakPatternVariableResolver Pattern-variable resolver. */
 	private MeliPayamakPatternVariableResolver $variable_resolver;
 
+	/** @var MeliPayamakVoiceOtpTransport Voice OTP transport. */
 	private MeliPayamakVoiceOtpTransport $voice_transport;
 
+	/** @var MeliPayamakProviderConfiguration|null SMS provider configuration. */
 	private ?MeliPayamakProviderConfiguration $sms_configuration;
 
+	/** @var MeliPayamakProviderConfiguration|null Voice provider configuration. */
 	private ?MeliPayamakProviderConfiguration $voice_configuration;
 
 	/**
@@ -34,6 +38,8 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param MeliPayamakRecipientFormatter           $recipient_formatter Formats canonical destinations.
 	 * @param MeliPayamakPatternVariableResolver|null $variable_resolver Resolves approved dynamic values.
 	 * @param MeliPayamakVoiceOtpTransport|null       $voice_transport Isolated Voice SOAP transport.
+	 * @param MeliPayamakProviderConfiguration|null $sms_configuration Optional SMS-specific configuration.
+	 * @param MeliPayamakProviderConfiguration|null $voice_configuration Optional voice-specific configuration.
 	 */
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
@@ -55,18 +61,25 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	}
 
 	/**
-	 * Dispatch the existing authentication challenge to the configured method.
+	 * Checks whether the requested delivery channel has a provider configuration.
 	 *
-	 * @param string   $phone_e164 Canonical destination.
-	 * @param string   $code Generated OTP.
-	 * @param bool     $is_test Test delivery flag.
-	 * @param int|null $user_id Verified recipient account, when known.
-	 * @return OtpDeliveryResult
+	 * @param string $channel Requested delivery channel.
+	 * @return bool Whether the channel is available.
 	 */
 	public function is_available( string $channel ): bool {
 		return 'sms' === $channel ? null !== $this->sms_configuration : ( 'voice' === $channel && null !== $this->voice_configuration );
 	}
 
+	/**
+	 * Dispatches the existing authentication challenge to the configured method.
+	 *
+	 * @param string      $phone_e164 Canonical destination.
+	 * @param string      $code Generated OTP.
+	 * @param bool        $is_test Test delivery flag.
+	 * @param int|null    $user_id Verified recipient account, when known.
+	 * @param string|null $channel Requested delivery channel.
+	 * @return OtpDeliveryResult Provider-independent delivery outcome.
+	 */
 	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null, ?string $channel = null ): OtpDeliveryResult {
 		$channel       = null === $channel ? ( 'voice' === $this->configuration->mode() ? 'voice' : 'sms' ) : $channel;
 		$configuration = 'voice' === $channel ? $this->voice_configuration : ( 'sms' === $channel ? $this->sms_configuration : null );
