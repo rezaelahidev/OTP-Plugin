@@ -116,13 +116,18 @@ const authenticationTemplateOptions: TemplatePreviewOption[] = [
 /**
  * Compact, presentation-only previews communicate each template's visual
  * direction without duplicating the frontend form markup or behavior.
+ * @param root0
+ * @param root0.value
+ * @param root0.onChange
  */
 function AuthenticationTemplateSelector( {
 	value,
 	onChange,
 }: {
 	value: OtpSettings[ 'login_register' ][ 'template_id' ];
-	onChange: ( value: OtpSettings[ 'login_register' ][ 'template_id' ] ) => void;
+	onChange: (
+		value: OtpSettings[ 'login_register' ][ 'template_id' ]
+	) => void;
 } ) {
 	return (
 		<fieldset
@@ -135,7 +140,10 @@ function AuthenticationTemplateSelector( {
 			</legend>
 			<div className="otp-app__template-grid">
 				{ authenticationTemplateOptions.map( ( option ) => (
-					<div className="otp-app__template-choice" key={ option.value }>
+					<div
+						className="otp-app__template-choice"
+						key={ option.value }
+					>
 						<input
 							checked={ value === option.value }
 							className="otp-app__template-radio"
@@ -147,7 +155,7 @@ function AuthenticationTemplateSelector( {
 						/>
 						<label
 							className="otp-app__template-card"
-							 htmlFor={ `authentication-template-${ option.value }` }
+							htmlFor={ `authentication-template-${ option.value }` }
 						>
 							<span
 								aria-hidden="true"
@@ -2527,9 +2535,18 @@ export function SectionPanels( {
 						label={ __( 'Logo alignment', 'melipayamak-otp' ) }
 						selected={ settings.styles.logo_alignment }
 						options={ [
-							{ value: 'left', label: __( 'Left', 'melipayamak-otp' ) },
-							{ value: 'center', label: __( 'Center', 'melipayamak-otp' ) },
-							{ value: 'right', label: __( 'Right', 'melipayamak-otp' ) },
+							{
+								value: 'left',
+								label: __( 'Left', 'melipayamak-otp' ),
+							},
+							{
+								value: 'center',
+								label: __( 'Center', 'melipayamak-otp' ),
+							},
+							{
+								value: 'right',
+								label: __( 'Right', 'melipayamak-otp' ),
+							},
 						] }
 						onChange={ ( logoAlignment ) =>
 							updateStyles( {
@@ -2560,10 +2577,22 @@ export function SectionPanels( {
 						label={ __( 'Site-name position', 'melipayamak-otp' ) }
 						selected={ settings.styles.site_name_position }
 						options={ [
-							{ value: 'before', label: __( 'Before logo', 'melipayamak-otp' ) },
-							{ value: 'after', label: __( 'After logo', 'melipayamak-otp' ) },
-							{ value: 'above', label: __( 'Above logo', 'melipayamak-otp' ) },
-							{ value: 'below', label: __( 'Below logo', 'melipayamak-otp' ) },
+							{
+								value: 'before',
+								label: __( 'Before logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'after',
+								label: __( 'After logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'above',
+								label: __( 'Above logo', 'melipayamak-otp' ),
+							},
+							{
+								value: 'below',
+								label: __( 'Below logo', 'melipayamak-otp' ),
+							},
 						] }
 						onChange={ ( siteNamePosition ) =>
 							updateStyles( {
@@ -2638,60 +2667,67 @@ export function SectionPanels( {
 							'melipayamak-otp'
 						) }
 					</p>
-					<ColorPickerControl
-						id="style-background-color"
-						label={ __( 'Background color', 'melipayamak-otp' ) }
-						value={ settings.styles.background_color }
-						onChange={ ( backgroundColor ) =>
-							updateStyles( { background_color: backgroundColor } )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.background_color'
-						) }
-					/>
-					<ColorPickerControl
-						id="style-text-color"
-						label={ __( 'Text color', 'melipayamak-otp' ) }
-						value={ settings.styles.text_color }
-						onChange={ ( textColor ) =>
-							updateStyles( { text_color: textColor } )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.text_color'
-						) }
-					/>
-					<ColorPickerControl
-						id="style-accent-color"
-						label={ __(
-							'Accent and button color',
-							'melipayamak-otp'
-						) }
-						value={ settings.styles.accent_color }
-						onChange={ ( accentColor ) =>
-							updateStyles( { accent_color: accentColor } )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.accent_color'
-						) }
-					/>
-					<ColorPickerControl
-						id="style-border-color"
-						label={ __(
-							'Field and border color',
-							'melipayamak-otp'
-						) }
-						value={ settings.styles.border_color }
-						onChange={ ( borderColor ) =>
-							updateStyles( { border_color: borderColor } )
-						}
-						error={ getFieldError(
-							fieldErrors,
-							'styles.border_color'
-						) }
-					/>
+					<div className="otp-app__template-grid col-2">
+						<ColorPickerControl
+							id="style-background-color"
+							label={ __(
+								'Background color',
+								'melipayamak-otp'
+							) }
+							value={ settings.styles.background_color }
+							onChange={ ( backgroundColor ) =>
+								updateStyles( {
+									background_color: backgroundColor,
+								} )
+							}
+							error={ getFieldError(
+								fieldErrors,
+								'styles.background_color'
+							) }
+						/>
+						<ColorPickerControl
+							id="style-text-color"
+							label={ __( 'Text color', 'melipayamak-otp' ) }
+							value={ settings.styles.text_color }
+							onChange={ ( textColor ) =>
+								updateStyles( { text_color: textColor } )
+							}
+							error={ getFieldError(
+								fieldErrors,
+								'styles.text_color'
+							) }
+						/>
+						<ColorPickerControl
+							id="style-accent-color"
+							label={ __(
+								'Accent and button color',
+								'melipayamak-otp'
+							) }
+							value={ settings.styles.accent_color }
+							onChange={ ( accentColor ) =>
+								updateStyles( { accent_color: accentColor } )
+							}
+							error={ getFieldError(
+								fieldErrors,
+								'styles.accent_color'
+							) }
+						/>
+						<ColorPickerControl
+							id="style-border-color"
+							label={ __(
+								'Field and border color',
+								'melipayamak-otp'
+							) }
+							value={ settings.styles.border_color }
+							onChange={ ( borderColor ) =>
+								updateStyles( { border_color: borderColor } )
+							}
+							error={ getFieldError(
+								fieldErrors,
+								'styles.border_color'
+							) }
+						/>
+					</div>
 				</SettingsCard>
 				<SettingsCard
 					title={ __(
@@ -2760,8 +2796,8 @@ export function SectionPanels( {
 						rangeMin={ 8 }
 						rangeMax={ 48 }
 						unit="px"
-					error={ getFieldError( fieldErrors, 'styles.spacing' ) }
-					onChange={ ( spacing ) => updateStyles( { spacing } ) }
+						error={ getFieldError( fieldErrors, 'styles.spacing' ) }
+						onChange={ ( spacing ) => updateStyles( { spacing } ) }
 					/>
 					<NumberControl
 						id="style-font-size"

@@ -191,8 +191,28 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		const swatches = picker.locator( '.otp-app__color-swatches' );
 		await expect( swatches ).toHaveCSS( 'display', 'grid' );
 		await expect( swatches.locator( '.otp-app__color-option' ) ).toHaveCount( 12 );
+		const paletteColumns = await swatches.evaluate(
+			( element ) => getComputedStyle( element ).gridTemplateColumns
+		);
+		await expect( paletteColumns.split( ' ' ) ).toHaveLength( 4 );
+		const firstSwatch = swatches.locator( '.otp-app__color-option' ).first();
+		await expect( firstSwatch ).toHaveCSS( 'min-height', '44px' );
+		await firstSwatch.focus();
+		await expect( firstSwatch ).toBeFocused();
+		await expect( firstSwatch ).toHaveCSS( 'outline-style', 'solid' );
 		await picker.getByRole( 'button', { name: 'Custom color' } ).click();
 		await expect( picker.locator( '.components-color-picker' ) ).toBeVisible();
+		const customEditor = picker.locator( '.otp-app__color-custom-editor' );
+		await expect( customEditor.locator( '.react-colorful' ) ).toBeVisible();
+		const editorBox = await customEditor.boundingBox();
+		if ( ! editorBox ) {
+			throw new Error( 'The custom color editor must have a measurable layout.' );
+		}
+		expect( editorBox.width ).toBeGreaterThan( 200 );
+		expect( editorBox.x ).toBeGreaterThanOrEqual( 0 );
+		expect( editorBox.x + editorBox.width ).toBeLessThanOrEqual(
+			( await page.evaluate( () => window.innerWidth ) ) + 1
+		);
 		await trigger.click();
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 	}
