@@ -799,6 +799,111 @@ if ( ! function_exists( 'add_shortcode' ) ) {
 	}
 }
 
+
+if ( ! class_exists( 'WP_REST_Response' ) ) {
+	class WP_REST_Response {
+		private $data;
+		private $status;
+
+		public function __construct( $data = null, int $status = 200 ) {
+			$this->data = $data;
+			$this->status = $status;
+		}
+
+		public function get_data() {
+			return $this->data;
+		}
+
+		public function get_status(): int {
+			return $this->status;
+		}
+	}
+}
+
+if ( ! function_exists( 'checked' ) ) {
+	function checked( $checked, $current = true, bool $display = true ): string {
+		$result = (string) $checked === (string) $current ? "checked='checked'" : '';
+		if ( $display ) {
+			echo $result;
+		}
+		return $result;
+	}
+}
+
+if ( ! function_exists( 'delete_option' ) ) {
+	function delete_option( string $option ): bool {
+		$exists = array_key_exists( $option, $GLOBALS['otp_test_options'] );
+		unset( $GLOBALS['otp_test_options'][ $option ] );
+		return $exists;
+	}
+}
+
+if ( ! function_exists( 'get_userdata' ) ) {
+	function get_userdata( int $user_id ) {
+		return get_user_by( 'id', $user_id );
+	}
+}
+
+if ( ! function_exists( 'remove_filter' ) ) {
+	function remove_filter( string $hook, $callback, int $priority = 10 ): bool {
+		$removed = false;
+		$GLOBALS['otp_test_filters'] = array_values(
+			array_filter(
+				$GLOBALS['otp_test_filters'],
+				static function ( array $filter ) use ( $hook, $callback, $priority, &$removed ): bool {
+					$matches = $filter[0] === $hook && $filter[1] === $callback && $filter[2] === $priority;
+					if ( $matches ) {
+						$removed = true;
+					}
+					return ! $matches;
+				}
+			)
+		);
+		return $removed;
+	}
+}
+
+if ( ! function_exists( 'sanitize_textarea_field' ) ) {
+	function sanitize_textarea_field( string $value ): string {
+		$value = str_replace( array( "\\r\\n", "\\r" ), "\\n", $value );
+		return trim( preg_replace( '/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/u', '', strip_tags( $value ) ) );
+	}
+}
+
+if ( ! function_exists( 'wp_remote_post' ) ) {
+	function wp_remote_post( string $url, array $arguments = array() ) {
+		foreach ( $GLOBALS['otp_test_filters'] as $filter ) {
+			if ( 'pre_http_request' !== $filter[0] ) {
+				continue;
+			}
+			$preempt = call_user_func( $filter[1], false, $arguments, $url );
+			if ( false !== $preempt ) {
+				return $preempt;
+			}
+		}
+		return new WP_Error( 'http_request_failed', 'No synthetic HTTP response was configured.' );
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
+	function wp_remote_retrieve_body( $response ): string {
+		return is_array( $response ) && isset( $response['body'] ) ? (string) $response['body'] : '';
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
+	function wp_remote_retrieve_response_code( $response ): int {
+		return is_array( $response ) && isset( $response['response']['code'] ) ? (int) $response['response']['code'] : 0;
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_header' ) ) {
+	function wp_remote_retrieve_header( $response, string $header ) {
+		$headers = is_array( $response ) && isset( $response['headers'] ) ? $response['headers'] : array();
+		return $headers[ strtolower( $header ) ] ?? '';
+	}
+}
+
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_filters']      = array();
