@@ -217,7 +217,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'انتخاب نوع حساب کاربری', $html );
 		$this->assertStringContainsString( 'ورود', $html );
 		$this->assertStringContainsString( 'ایجاد حساب کاربری', $html );
-		$this->assertStringContainsString( 'شماره تلفن همراه', $html );
+		$this->assertStringContainsString( 'شماره موبایل', $html );
 		$this->assertStringContainsString( 'کد تأیید', $html );
 		$this->assertStringContainsString( 'ادامه', $html );
 		$this->assertStringContainsString( 'ارسال مجدد رمز', $html );
@@ -596,7 +596,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$settings['styles']['logo_alignment'] = 'center';
 		$settings['styles']['site_name_position'] = 'after';
 		$settings['styles']['terms_page_id'] = 55;
-		$GLOBALS['otp_test_permalink_by_id'][55] = 'https://example.test/terms/';
+		$GLOBALS['otp_test_permalink_by_id'][55] = 'https://example.test/terms/?page_id=55';
 		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
 
 		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render();
