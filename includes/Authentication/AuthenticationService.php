@@ -70,8 +70,8 @@ final class AuthenticationService {
 	 * Registration ownership checks may use OTP even when password is the selected
 	 * login method. OTP-based login itself is still controlled by verification_mode.
 	 *
-	 * @param mixed  $phone User-supplied phone number.
-	 * @param string $ip_address Remote address used only for a keyed rate-limit hash.
+	 * @param mixed       $phone User-supplied phone number.
+	 * @param string      $ip_address Remote address used only for a keyed rate-limit hash.
 	 * @param string      $purpose login, registration, or password_reset.
 	 * @param string|null $channel Requested delivery channel.
 	 * @param string|null $resend_challenge_id Existing challenge identifier for a resend.
