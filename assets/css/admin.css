@@ -1217,10 +1217,16 @@
 }
 
 .otp-app__icon--melipayamak-mark-color {
-	mask-image: url(../img/melipayamak-mark-white.svg);
-	-webkit-mask-image: url(../img/melipayamak-mark-white.svg);
 	width: 45px !important;
-    height: 45px !important;
+	height: 45px !important;
+	flex-basis: 45px;
+	background-color: transparent;
+	background-image: url(../icons/creator/melipayamak-mark-color.svg);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: contain;
+	mask-image: none;
+	-webkit-mask-image: none;
 	opacity: 1;
 }
 
