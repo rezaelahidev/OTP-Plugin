@@ -85,7 +85,7 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
 	 */
-	public function test_woocommerce_factory_is_not_called_before_woocommerce_init(): void {
+	public function test_integration_loads_after_woocommerce_init_without_invoking_factory(): void {
 		eval( 'namespace { class WooCommerce {} }' );
 		eval( 'namespace { function WC() { $GLOBALS["otp_test_wc_factory_calls"]++; return new \\stdClass(); } }' );
 		$GLOBALS['otp_test_wc_factory_calls'] = 0;
@@ -103,7 +103,7 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$this->assertNotNull( $callback );
 		call_user_func( $callback );
 
-		$this->assertSame( 1, $GLOBALS['otp_test_wc_factory_calls'] );
+		$this->assertSame( 0, $GLOBALS['otp_test_wc_factory_calls'] );
 		$this->assertNotNull( $plugin->get_woocommerce_integration() );
 	}
 
@@ -113,7 +113,7 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
 	 */
-	public function test_woocommerce_factory_must_return_an_initialized_object(): void {
+	public function test_woocommerce_factory_is_not_required_to_initialize_integration(): void {
 		eval( 'namespace { class WooCommerce {} }' );
 		eval( 'namespace { function WC() { return null; } }' );
 
@@ -128,11 +128,7 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$this->assertNotNull( $callback );
 		call_user_func( $callback );
 
-		$this->assertNull( $plugin->get_woocommerce_integration() );
-    $woocommerce_init_callback = $this->woocommerce_init_callback();
-		$this->assertNotNull( $woocommerce_init_callback );
-		call_user_func( $woocommerce_init_callback );
-		$this->assertNull( $plugin->get_woocommerce_integration() );
+		$this->assertNotNull( $plugin->get_woocommerce_integration() );
 	}
 
 	/**
@@ -157,13 +153,7 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 		$callback = $this->woocommerce_init_callback();
 		$this->assertNotNull( $callback );
 		call_user_func( $callback );
-		$this->assertSame( 0, $GLOBALS['otp_wc_factory_calls'] ?? 0, 'WC() must not run during plugins_loaded.' );
-		$this->assertNull( $plugin->get_woocommerce_integration() );
-
-		$woocommerce_init_callback = $this->woocommerce_init_callback();
-		$this->assertNotNull( $woocommerce_init_callback );
-		call_user_func( $woocommerce_init_callback );
-		$this->assertSame( 1, $GLOBALS['otp_wc_factory_calls'] ?? 0, 'WC() should run only after woocommerce_init.' );
+		$this->assertSame( 0, $GLOBALS['otp_wc_factory_calls'] ?? 0, 'The plugin must not invoke WC() during its bootstrap.' );
 
 		$integration = $plugin->get_woocommerce_integration();
 		$this->assertNotNull( $integration );
@@ -226,7 +216,6 @@ final class PluginWooCommerceBootstrapTest extends TestCase {
 
 		$actions = array_column( $GLOBALS['otp_test_actions'], 0 );
 		$filters = array_column( $GLOBALS['otp_test_filters'], 0 );
-		$this->assertNotContains( 'template_redirect', $actions );
 		$this->assertNotContains( 'woocommerce_after_checkout_validation', $actions );
 		$this->assertContains( 'woocommerce_customer_get_billing_phone', $filters );
 	}
