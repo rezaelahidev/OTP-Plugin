@@ -330,6 +330,8 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 
 	private function settings( string $delivery_method ): array {
 		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
 		$settings['credentials'] = array(
 			'auth_model'        => 'legacy_webservice',
 			'legacy_webservice' => array(
