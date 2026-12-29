@@ -1746,5 +1746,3 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		await expect( adminApp.locator( '#copyright-text' ) ).toHaveValue( original.copyrightText );
 	}
 } );
-
-} );
