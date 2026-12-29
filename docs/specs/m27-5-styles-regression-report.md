@@ -36,6 +36,7 @@ This report intentionally does not claim that every Styles setting, every suppor
 - Numeric validation test rejects values below each supported minimum and checks the field-specific error path.
 - Renderer test verifies instance-level template, color, radius, width, spacing, font size, and alignment overrides while checking that saved site-wide settings remain unchanged.
 - E2E assertions verify the template grid at tablet and narrow mobile widths.
+- E2E keyboard assertions exercise arrow-key navigation in logo alignment, site-name position, and form alignment radio groups; template selection also has a keyboard interaction assertion.
 
 ## 4. Documentation authority
 
