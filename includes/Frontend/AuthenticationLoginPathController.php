@@ -231,33 +231,38 @@ final class AuthenticationLoginPathController {
 	 * handlers remain on WordPress's native endpoint.
 	 */
 	public function redirect_ordinary_login_request(): void {
-		$route = $this->resolve_route();
-		if ( null === $route || 'GET' !== strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
+		$route          = $this->resolve_route();
+		$request_method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) )
+			: '';
+		if ( null === $route || 'GET' !== strtoupper( $request_method ) ) {
 			return;
 		}
 
-		$action = null;
-		if ( array_key_exists( 'action', $_REQUEST ) ) {
-			$action = is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : false;
+		$request = wp_unslash( $_REQUEST );
+		$request = is_array( $request ) ? $request : array();
+		$action  = null;
+		if ( array_key_exists( 'action', $request ) ) {
+			$action = is_string( $request['action'] ) ? sanitize_key( $request['action'] ) : false;
 		}
-		if ( ! self::is_ordinary_login_get( (string) $_SERVER['REQUEST_METHOD'], $action, $_REQUEST ) ) {
+		if ( ! self::is_ordinary_login_get( $request_method, $action, $request ) ) {
 			return;
 		}
 
-		$args        = array();
-		$redirect_to = isset( $_REQUEST['redirect_to'] ) && is_string( $_REQUEST['redirect_to'] )
-			? $_REQUEST['redirect_to']
+		$args            = array();
+		$raw_redirect_to = isset( $_REQUEST['redirect_to'] ) && is_string( $_REQUEST['redirect_to'] )
+			? $_REQUEST['redirect_to'] // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Check raw backslashes before unslashing.
 			: '';
-		if ( false !== strpos( $redirect_to, '\\' ) ) {
-			$redirect_to = '';
+		if ( false !== strpos( $raw_redirect_to, '\\' ) ) {
+			$raw_redirect_to = '';
 		}
-		$redirect = '' !== $redirect_to
-			? $this->safe_local_redirect( wp_unslash( $redirect_to ) )
-			: '';
+		$redirect_to = sanitize_text_field( wp_unslash( $raw_redirect_to ) );
+		$redirect    = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
 		if ( '' !== $redirect ) {
 			$args['redirect_to'] = $redirect;
 		}
-		if ( isset( $_REQUEST['reauth'] ) && '1' === (string) $_REQUEST['reauth'] ) {
+		$reauth = isset( $request['reauth'] ) ? sanitize_text_field( $request['reauth'] ) : '';
+		if ( '1' === $reauth ) {
 			$args['reauth'] = '1';
 		}
 
@@ -333,10 +338,15 @@ final class AuthenticationLoginPathController {
 			return;
 		}
 
-		$destination = $route['url'];
-		$redirect    = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] )
-			? $this->safe_local_redirect( wp_unslash( $_GET['redirect_to'] ) )
+		$destination    = $route['url'];
+		$raw_redirect   = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] )
+			? $_GET['redirect_to'] // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Check raw backslashes before unslashing.
 			: '';
+		if ( false !== strpos( $raw_redirect, '\\' ) ) {
+			$raw_redirect = '';
+		}
+		$redirect_to = sanitize_text_field( wp_unslash( $raw_redirect ) );
+		$redirect    = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
 		if ( '' !== $redirect ) {
 			$destination = add_query_arg( 'redirect_to', $redirect, $destination );
 		}
@@ -538,7 +548,10 @@ final class AuthenticationLoginPathController {
 			return false;
 		}
 
-		$method = strtoupper( (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) );
+		$request_method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) )
+			: 'GET';
+		$method = strtoupper( $request_method );
 		return in_array( $method, array( 'GET', 'HEAD' ), true );
 	}
 
@@ -549,7 +562,9 @@ final class AuthenticationLoginPathController {
 	 * @return bool
 	 */
 	private function is_route_request_path( string $path ): bool {
-		$request_uri  = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
+		$request_uri  = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) )
+			: '';
 		$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
 		$home_path    = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 		if ( ! is_string( $request_path ) || preg_match( '/%(?:2f|5c|2e)/i', $request_path ) ) {
@@ -574,7 +589,9 @@ final class AuthenticationLoginPathController {
 	 * @return bool
 	 */
 	private function is_canonical_request_path( string $path ): bool {
-		$request_uri    = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
+		$request_uri    = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) )
+			: '';
 		$request_path   = wp_parse_url( $request_uri, PHP_URL_PATH );
 		$canonical_url  = user_trailingslashit( home_url( '/' . $path . '/' ), 'page' );
 		$canonical_path = wp_parse_url( $canonical_url, PHP_URL_PATH );
