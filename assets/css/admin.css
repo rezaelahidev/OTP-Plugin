@@ -1217,12 +1217,11 @@
 }
 
 .otp-app__icon--melipayamak-mark-color {
-	mask-image: url(../img/melipayamak-mark-color.svg);
-	-webkit-mask-image: url(../img/melipayamak-mark-color.svg);
+	mask-image: url(../img/melipayamak-mark-white.svg);
+	-webkit-mask-image: url(../img/melipayamak-mark-white.svg);
 	width: 45px !important;
     height: 45px !important;
 	opacity: 1;
-	/* background-color: unset !important; */
 }
 
 #otp-plugin-admin-app .otp-app__icon--layout-dashboard {
