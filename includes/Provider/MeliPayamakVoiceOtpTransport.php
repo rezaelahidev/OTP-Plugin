@@ -16,8 +16,8 @@ interface MeliPayamakVoiceOtpTransport {
 	 * Send a generated code through the provider's Voice OTP operation.
 	 *
 	 * @param MeliPayamakProviderConfiguration $configuration Validated credentials.
-	 * @param string $destination Provider-compatible recipient.
-	 * @param string $code Generated OTP.
+	 * @param string                           $destination Provider-compatible recipient.
+	 * @param string                           $code Generated OTP.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	public function send_voice_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code );

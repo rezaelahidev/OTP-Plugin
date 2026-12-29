@@ -105,8 +105,8 @@ final class Settings {
 			if ( isset( $otp['sender_mode'] ) && 'specific' === $otp['sender_mode'] ) {
 				$otp['sender_mode'] = 'default';
 			}
-			$otp['custom_message'] = isset( $otp['custom_message'] ) && is_string( $otp['custom_message'] ) ? $otp['custom_message'] : '';
-			$settings['otp'] = $otp;
+			$otp['custom_message']      = isset( $otp['custom_message'] ) && is_string( $otp['custom_message'] ) ? $otp['custom_message'] : '';
+			$settings['otp']            = $otp;
 			$settings['schema_version'] = 3;
 			update_option( self::OPTION_NAME, $settings, false );
 			self::maybe_upgrade();
@@ -114,16 +114,16 @@ final class Settings {
 		}
 
 		if ( 3 === $version ) {
-			$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] ) ? $settings['otp'] : array();
-			$mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] ) ? $otp['sender_mode'] : 'unconfigured';
+			$otp   = isset( $settings['otp'] ) && is_array( $settings['otp'] ) ? $settings['otp'] : array();
+			$mode  = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] ) ? $otp['sender_mode'] : 'unconfigured';
 			$voice = 'voice' === $mode;
-			$sms = in_array( $mode, array( 'default', 'specific', 'service', 'smart' ), true );
+			$sms   = in_array( $mode, array( 'default', 'specific', 'service', 'smart' ), true );
 			if ( $voice || ! $sms ) {
 				$otp['sender_mode'] = 'unconfigured';
 			}
-			$settings['otp'] = $otp;
-			$settings['delivery'] = array(
-				'channels' => array(
+			$settings['otp']            = $otp;
+			$settings['delivery']       = array(
+				'channels'        => array(
 					'sms'   => array( 'enabled' => $sms ),
 					'voice' => array( 'enabled' => $voice ),
 				),
@@ -134,10 +134,10 @@ final class Settings {
 			return;
 		}
 
-		$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] )
+		$otp            = isset( $settings['otp'] ) && is_array( $settings['otp'] )
 			? $settings['otp']
 			: array();
-		$provider = isset( $settings['provider'] ) && is_array( $settings['provider'] )
+		$provider       = isset( $settings['provider'] ) && is_array( $settings['provider'] )
 			? $settings['provider']
 			: array();
 		$login_register = isset( $settings['login_register'] ) && is_array( $settings['login_register'] )
@@ -170,7 +170,7 @@ final class Settings {
 
 		$otp['sender_mode'] = $mode;
 		$otp['sender_line'] = $sender_line;
-		$settings['otp'] = $otp;
+		$settings['otp']    = $otp;
 
 		if ( isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ) {
 			unset( $settings['login_register']['line_number'] );
@@ -403,8 +403,8 @@ final class Settings {
 	public static function defaults(): array {
 		return array(
 			'schema_version' => 4,
-			'delivery'        => array(
-				'channels' => array(
+			'delivery'       => array(
+				'channels'        => array(
 					'sms'   => array( 'enabled' => false ),
 					'voice' => array( 'enabled' => false ),
 				),
@@ -426,7 +426,14 @@ final class Settings {
 				'pattern_body_id'   => 0,
 				'pattern_variant'   => 'base_number2',
 				'pattern_variables' => array(
-					array( 'parts' => array( array( 'type' => 'otp', 'value' => '' ) ) ),
+					array(
+						'parts' => array(
+							array(
+								'type'  => 'otp',
+								'value' => '',
+							),
+						),
+					),
 				),
 			),
 			'otp'            => array(
@@ -449,9 +456,9 @@ final class Settings {
 				'border_color'       => '',
 				'border_radius'      => -1,
 				'content_width'      => 0,
-				'spacing'             => 16,
-				'font_size'           => 16,
-				'alignment'           => 'center',
+				'spacing'            => 16,
+				'font_size'          => 16,
+				'alignment'          => 'center',
 				'logo_alignment'     => 'center',
 				'site_name'          => '',
 				'site_name_position' => 'after',
@@ -515,7 +522,7 @@ final class Settings {
 		if ( is_wp_error( $channels ) ) {
 			return $channels;
 		}
-		$sms_channel = $this->validate_group( $channels['sms'], array( 'enabled' ), 'delivery.channels.sms' );
+		$sms_channel   = $this->validate_group( $channels['sms'], array( 'enabled' ), 'delivery.channels.sms' );
 		$voice_channel = $this->validate_group( $channels['voice'], array( 'enabled' ), 'delivery.channels.voice' );
 		if ( is_wp_error( $sms_channel ) ) {
 			return $sms_channel;
@@ -567,7 +574,7 @@ final class Settings {
 		}
 
 		$available_custom_fields = isset( $settings['advanced']['custom_fields'] ) && is_array( $settings['advanced']['custom_fields'] ) ? $settings['advanced']['custom_fields'] : array();
-		$provider = $this->validate_provider_settings(
+		$provider                = $this->validate_provider_settings(
 			$settings['provider'],
 			$available_custom_fields,
 			$otp['sender_mode']
@@ -907,9 +914,9 @@ final class Settings {
 
 		return array(
 			'schema_version' => 4,
-			'delivery' => array(
-				'channels' => array(
-					'sms' => array( 'enabled' => $sms_channel['enabled'] ),
+			'delivery'       => array(
+				'channels'        => array(
+					'sms'   => array( 'enabled' => $sms_channel['enabled'] ),
 					'voice' => array( 'enabled' => $voice_channel['enabled'] ),
 				),
 				'default_channel' => $default_channel,
@@ -947,9 +954,9 @@ final class Settings {
 				'border_color'       => $styles['border_color'],
 				'border_radius'      => $styles['border_radius'],
 				'content_width'      => $styles['content_width'],
-				'spacing'             => $styles['spacing'],
-				'font_size'           => $styles['font_size'],
-				'alignment'           => $styles['alignment'],
+				'spacing'            => $styles['spacing'],
+				'font_size'          => $styles['font_size'],
+				'alignment'          => $styles['alignment'],
 				'logo_alignment'     => $styles['logo_alignment'],
 				'site_name'          => $styles['site_name'],
 				'site_name_position' => $styles['site_name_position'],
@@ -1016,12 +1023,22 @@ final class Settings {
 		}
 
 		$normalized_variables = array();
-		$otp_count = 0;
-		$allowed_types = array(
-			'otp', 'text', 'user_login', 'user_display_name', 'user_first_name',
-			'user_last_name', 'user_nickname', 'user_role', 'user_custom_field',
-			'user_billing_first_name', 'user_billing_last_name', 'user_billing_company',
-			'site_name', 'site_description',
+		$otp_count            = 0;
+		$allowed_types        = array(
+			'otp',
+			'text',
+			'user_login',
+			'user_display_name',
+			'user_first_name',
+			'user_last_name',
+			'user_nickname',
+			'user_role',
+			'user_custom_field',
+			'user_billing_first_name',
+			'user_billing_last_name',
+			'user_billing_company',
+			'site_name',
+			'site_description',
 		);
 		foreach ( $variables as $index => $variable ) {
 			$field = 'provider.pattern_variables.' . $index;
@@ -1044,7 +1061,7 @@ final class Settings {
 					! in_array( $part['type'], $allowed_types, true ) ) {
 					return $this->invalid_setting( $part_field, __( 'Choose a supported pattern variable type and provide a string value.', 'melipayamak-otp' ) );
 				}
-				$type = $part['type'];
+				$type  = $part['type'];
 				$value = $part['value'];
 				if ( 'otp' === $type ) {
 					++$otp_count;
@@ -1059,8 +1076,8 @@ final class Settings {
 					if ( ! \Melipayamak\Otp\Provider\MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) {
 						return $this->invalid_setting( $part_field . '.value', __( 'Fixed text must be non-empty and cannot contain semicolons.', 'melipayamak-otp' ) );
 					}
-			} elseif ( 'user_custom_field' === $type ) {
-					$value = $this->bounded_text( $value, $part_field . '.value', 50 );
+				} elseif ( 'user_custom_field' === $type ) {
+					$value          = $this->bounded_text( $value, $part_field . '.value', 50 );
 					$available_keys = array();
 					foreach ( $available_custom_fields as $custom_field ) {
 						if ( is_array( $custom_field ) && isset( $custom_field['key'] ) && is_string( $custom_field['key'] ) ) {
@@ -1073,7 +1090,10 @@ final class Settings {
 				} elseif ( '' !== $value ) {
 					return $this->invalid_setting( $part_field . '.value', __( 'Dynamic pattern variables do not accept a custom value.', 'melipayamak-otp' ) );
 				}
-				$normalized_parts[] = array( 'type' => $type, 'value' => $value );
+				$normalized_parts[] = array(
+					'type'  => $type,
+					'value' => $value,
+				);
 			}
 			$normalized_variables[] = array( 'parts' => $normalized_parts );
 		}
@@ -1339,10 +1359,14 @@ final class Settings {
 			$normalized = array();
 			foreach ( $public['provider']['pattern_variables'] as $argument ) {
 				if ( is_array( $argument ) && isset( $argument['type'], $argument['value'] ) && ! isset( $argument['parts'] ) ) {
-					$normalized[] = array( 'parts' => array( array(
-						'type' => $argument['type'],
-						'value' => $argument['value'],
-					) ) );
+					$normalized[] = array(
+						'parts' => array(
+							array(
+								'type'  => $argument['type'],
+								'value' => $argument['value'],
+							),
+						),
+					);
 				} elseif ( is_array( $argument ) && isset( $argument['parts'] ) && is_array( $argument['parts'] ) ) {
 					$parts = array();
 					foreach ( $argument['parts'] as $part ) {

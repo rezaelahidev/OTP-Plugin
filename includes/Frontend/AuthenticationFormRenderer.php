@@ -46,13 +46,13 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	public function render( array $attributes = array() ): string {
-		$settings    = Settings::get_settings();
-		$model       = new AuthenticationFormModel( $settings );
-		$fields      = $model->custom_fields();
-		$mode        = $model->verification_mode();
-		$template_id = $model->template_id( $attributes );
-		$enabled     = $model->registration_enabled();
-		$otp_length  = isset( $settings['otp']['length'] ) ? max( 4, min( 8, (int) $settings['otp']['length'] ) ) : 6;
+		$settings          = Settings::get_settings();
+		$model             = new AuthenticationFormModel( $settings );
+		$fields            = $model->custom_fields();
+		$mode              = $model->verification_mode();
+		$template_id       = $model->template_id( $attributes );
+		$enabled           = $model->registration_enabled();
+		$otp_length        = isset( $settings['otp']['length'] ) ? max( 4, min( 8, (int) $settings['otp']['length'] ) ) : 6;
 		$delivery_channels = $model->delivery_channels();
 		$default_channel   = $model->default_delivery_channel();
 		if ( 'hide' === ( isset( $attributes['registration_visibility'] ) ? $attributes['registration_visibility'] : '' ) ) {
@@ -61,18 +61,18 @@ final class AuthenticationFormRenderer {
 		$separate = $enabled && $model->uses_separate_forms();
 
 		$this->enqueue_assets();
-		$direction       = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
-		$base_url        = rest_url( 'melipayamak-otp/v1' );
-		$redirect_url    = $this->resolve_redirect_url( $attributes );
+		$direction          = function_exists( 'is_rtl' ) && is_rtl() ? 'rtl' : 'ltr';
+		$base_url           = rest_url( 'melipayamak-otp/v1' );
+		$redirect_url       = $this->resolve_redirect_url( $attributes );
 		$redirect_attribute = '' !== $redirect_url ? ' data-auth-redirect-url="' . esc_url( $redirect_url ) . '"' : '';
-		$layout_class    = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
-		$styles          = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
-		$presentation    = $this->resolve_presentation( $attributes, $styles );
-		$show_logo       = $presentation['logo_enabled'];
-		$show_copyright  = $presentation['copyright_enabled'];
-		$logo_id         = $presentation['logo_attachment_id'];
-		$site_name       = $presentation['site_name'];
-		$terms_page_id = $presentation['terms_page_id'];
+		$layout_class       = $separate ? 'mp-otp-auth--separate' : 'mp-otp-auth--unified';
+		$styles             = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+		$presentation       = $this->resolve_presentation( $attributes, $styles );
+		$show_logo          = $presentation['logo_enabled'];
+		$show_copyright     = $presentation['copyright_enabled'];
+		$logo_id            = $presentation['logo_attachment_id'];
+		$site_name          = $presentation['site_name'];
+		$terms_page_id      = $presentation['terms_page_id'];
 		if (
 			$terms_page_id > 0
 			&& function_exists( 'get_post_type' )
@@ -80,8 +80,8 @@ final class AuthenticationFormRenderer {
 		) {
 			$terms_page_id = 0;
 		}
-		$terms_url = $terms_page_id > 0 ? get_permalink( $terms_page_id ) : '';
-		$terms_url = is_string( $terms_url ) ? $terms_url : '';
+		$terms_url       = $terms_page_id > 0 ? get_permalink( $terms_page_id ) : '';
+		$terms_url       = is_string( $terms_url ) ? $terms_url : '';
 		$inline_style    = $this->build_inline_style( $presentation );
 		$alignment_class = 'mp-otp-auth--align-' . $presentation['alignment'];
 		$classes         = 'mp-otp-auth ' . $layout_class . ' mp-otp-auth--template-' . $template_id . ' ' . $alignment_class;
@@ -238,7 +238,7 @@ final class AuthenticationFormRenderer {
 			return '';
 		}
 
-		$home = wp_parse_url( home_url( '/' ) );
+		$home   = wp_parse_url( home_url( '/' ) );
 		$target = wp_parse_url( $validated );
 		if ( ! is_array( $home ) || ! is_array( $target ) ) {
 			return '';
@@ -268,7 +268,7 @@ final class AuthenticationFormRenderer {
 			return false;
 		}
 
-		$template = (string) get_page_template_slug( $page_id );
+		$template    = (string) get_page_template_slug( $page_id );
 		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
 
 		return in_array(
@@ -494,8 +494,8 @@ final class AuthenticationFormRenderer {
 	 * Registers the shared frontend assets before Elementor resolves widget dependencies.
 	 */
 	public function register_assets(): void {
-		$fonts_path = dirname( \MELI_OTP_FILE ) . '/assets/css/fonts.css';
-		$style_path = dirname( \MELI_OTP_FILE ) . '/assets/css/authentication-form.css';
+		$fonts_path  = dirname( \MELI_OTP_FILE ) . '/assets/css/fonts.css';
+		$style_path  = dirname( \MELI_OTP_FILE ) . '/assets/css/authentication-form.css';
 		$script_path = dirname( \MELI_OTP_FILE ) . '/assets/js/authentication-form.js';
 
 		wp_register_style(
@@ -531,41 +531,41 @@ final class AuthenticationFormRenderer {
 			'melipayamak-otp-authentication',
 			'melipayamakOtpAuth',
 			array(
-				'continue'             => __( 'ادامه', 'melipayamak-otp' ),
-				'send_code'            => __( 'ارسال کد', 'melipayamak-otp' ),
-				'login'                => __( 'ورود', 'melipayamak-otp' ),
-				'create_account'       => __( 'ایجاد حساب کاربری', 'melipayamak-otp' ),
-				'verify_code'          => __( 'تأیید', 'melipayamak-otp' ),
-				'otp_incomplete'       => __( 'لطفاً کد تأیید را کامل وارد کنید.', 'melipayamak-otp' ),
-				'code_expires_in'      => __( 'ثانیه مانده تا پایان اعتبار این کد.', 'melipayamak-otp' ),
-				'code_expired'         => __( 'اعتبار این کد به پایان رسیده است.', 'melipayamak-otp' ),
-				'otp_prompt'           => __( 'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.', 'melipayamak-otp' ),
-				'login_success'        => __( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' ),
-				'registration_success' => __( 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.', 'melipayamak-otp' ),
-				'request_error'        => __( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'network_error' => __( 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'invalid_server_response' => __( 'پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'continue'                           => __( 'ادامه', 'melipayamak-otp' ),
+				'send_code'                          => __( 'ارسال کد', 'melipayamak-otp' ),
+				'login'                              => __( 'ورود', 'melipayamak-otp' ),
+				'create_account'                     => __( 'ایجاد حساب کاربری', 'melipayamak-otp' ),
+				'verify_code'                        => __( 'تأیید', 'melipayamak-otp' ),
+				'otp_incomplete'                     => __( 'لطفاً کد تأیید را کامل وارد کنید.', 'melipayamak-otp' ),
+				'code_expires_in'                    => __( 'ثانیه مانده تا پایان اعتبار این کد.', 'melipayamak-otp' ),
+				'code_expired'                       => __( 'اعتبار این کد به پایان رسیده است.', 'melipayamak-otp' ),
+				'otp_prompt'                         => __( 'رمز یک‌بارمصرف ارسال‌شده به شماره تلفنتان را وارد کنید.', 'melipayamak-otp' ),
+				'login_success'                      => __( 'با موفقیت وارد حساب کاربری خود شدید.', 'melipayamak-otp' ),
+				'registration_success'               => __( 'حساب کاربری شما با موفقیت ایجاد شد و وارد شدید.', 'melipayamak-otp' ),
+				'request_error'                      => __( 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'network_error'                      => __( 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'invalid_server_response'            => __( 'پاسخ سرور قابل خواندن نبود. لطفاً چند لحظه دیگر دوباره تلاش کنید.', 'melipayamak-otp' ),
 				'authentication_service_unavailable' => __( 'سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'otp_rate_limited' => __( 'درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید.', 'melipayamak-otp' ),
-				'otp_challenge_unavailable' => __( 'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'otp_delivery_unavailable' => __( 'در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'registration_password_required' => __( 'برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید.', 'melipayamak-otp' ),
-				'registration_password_invalid' => __( 'گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد.', 'melipayamak-otp' ),
-				'registration_role_unavailable' => __( 'ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'registration_fields_invalid' => __( 'اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید.', 'melipayamak-otp' ),
-				'registration_field_unknown' => __( 'یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید.', 'melipayamak-otp' ),
-				'registration_field_invalid' => __( 'مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید.', 'melipayamak-otp' ),
-				'authentication_failed' => __( 'شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید.', 'melipayamak-otp' ),
-				'field_error'          => __( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' ),
-				'resend_code'          => __( 'ارسال مجدد رمز', 'melipayamak-otp' ),
-				'resend_in'            => __( 'ارسال مجدد تا', 'melipayamak-otp' ),
-				'back_to_login'        => __( 'بازگشت به ورود', 'melipayamak-otp' ),
-				'create_account_cta'   => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
-				'recovery_send_code' => __( 'ارسال کد بازیابی', 'melipayamak-otp' ),
-				'recovery_reset_password' => __( 'تغییر گذرواژه', 'melipayamak-otp' ),
-				'recovery_generic_prompt' => __( 'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد، کد بازیابی برای آن ارسال می‌شود.', 'melipayamak-otp' ),
-				'recovery_password_mismatch' => __( 'گذرواژه و تکرار آن یکسان نیستند.', 'melipayamak-otp' ),
-				'recovery_success' => __( 'گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.', 'melipayamak-otp' ),
+				'otp_rate_limited'                   => __( 'درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید.', 'melipayamak-otp' ),
+				'otp_challenge_unavailable'          => __( 'در حال حاضر امکان ایجاد درخواست تأیید وجود ندارد. لطفاً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'otp_delivery_unavailable'           => __( 'در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'registration_password_required'     => __( 'برای تکمیل ثبت‌نام، یک گذرواژه انتخاب کنید.', 'melipayamak-otp' ),
+				'registration_password_invalid'      => __( 'گذرواژه باید دست‌کم ۱۲ نویسه داشته باشد.', 'melipayamak-otp' ),
+				'registration_role_unavailable'      => __( 'ثبت‌نام در حال حاضر امکان‌پذیر نیست. لطفاً بعداً دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'registration_fields_invalid'        => __( 'اطلاعات ثبت‌نام معتبر نیست. لطفاً فیلدهای فرم را بررسی کنید.', 'melipayamak-otp' ),
+				'registration_field_unknown'         => __( 'یکی از فیلدهای ثبت‌نام شناسایی نشد. فرم را تازه‌سازی و دوباره تلاش کنید.', 'melipayamak-otp' ),
+				'registration_field_invalid'         => __( 'مقدار این فیلد معتبر نیست. لطفاً آن را اصلاح کنید.', 'melipayamak-otp' ),
+				'authentication_failed'              => __( 'شماره تلفن یا اطلاعات تأیید صحیح نیست. لطفاً دوباره بررسی کنید.', 'melipayamak-otp' ),
+				'field_error'                        => __( 'لطفاً این فیلد را بررسی کنید.', 'melipayamak-otp' ),
+				'resend_code'                        => __( 'ارسال مجدد رمز', 'melipayamak-otp' ),
+				'resend_in'                          => __( 'ارسال مجدد تا', 'melipayamak-otp' ),
+				'back_to_login'                      => __( 'بازگشت به ورود', 'melipayamak-otp' ),
+				'create_account_cta'                 => __( 'تازه به جمع ما پیوسته‌اید؟ حساب کاربری بسازید', 'melipayamak-otp' ),
+				'recovery_send_code'                 => __( 'ارسال کد بازیابی', 'melipayamak-otp' ),
+				'recovery_reset_password'            => __( 'تغییر گذرواژه', 'melipayamak-otp' ),
+				'recovery_generic_prompt'            => __( 'اگر این شماره به حساب کاربری تأییدشده‌ای متصل باشد، کد بازیابی برای آن ارسال می‌شود.', 'melipayamak-otp' ),
+				'recovery_password_mismatch'         => __( 'گذرواژه و تکرار آن یکسان نیستند.', 'melipayamak-otp' ),
+				'recovery_success'                   => __( 'گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.', 'melipayamak-otp' ),
 			)
 		);
 		if ( function_exists( 'wp_set_script_translations' ) ) {
@@ -575,10 +575,10 @@ final class AuthenticationFormRenderer {
 	/**
 	 * Renders one form, keeping custom fields exclusive to registration.
 	 *
-	 * @param string $purpose Form purpose.
-	 * @param array  $fields Configured registration fields.
-	 * @param string $mode Configured login verification mode.
-	 * @param bool   $registration_enabled Whether registration is enabled.
+	 * @param string   $purpose Form purpose.
+	 * @param array    $fields Configured registration fields.
+	 * @param string   $mode Configured login verification mode.
+	 * @param bool     $registration_enabled Whether registration is enabled.
 	 * @param string   $instance_id Unique root identifier.
 	 * @param int      $otp_length Configured OTP length.
 	 * @param string   $terms_url Validated terms URL.
@@ -630,7 +630,7 @@ final class AuthenticationFormRenderer {
 				<label id="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'کد تأیید', 'melipayamak-otp' ); ?></label>
 				<div class="mp-otp-auth__otp-inputs" role="group" aria-labelledby="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>" dir="ltr" data-otp-inputs style="--mp-otp-code-length: <?php echo esc_attr( (string) $otp_length ); ?>">
 					<?php for ( $digit = 0; $digit < $otp_length; $digit++ ) : ?>
-						<input class="mp-otp-auth__otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="<?php echo 0 === $digit ? 'one-time-code' : 'off'; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'رقم %d از %d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length ) ); ?>" data-otp-digit />
+						<input class="mp-otp-auth__otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="<?php echo 0 === $digit ? 'one-time-code' : 'off'; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'رقم %1$d از %2$d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length ) ); ?>" data-otp-digit />
 					<?php endfor; ?>
 				</div>
 				<input type="hidden" name="code" value="" data-otp-code />
@@ -771,7 +771,7 @@ final class AuthenticationFormRenderer {
 	 * @return string
 	 */
 	private function render_custom_field( array $field, string $instance_id ): string {
-		$key      = (string) $field['key'];
+		$key            = (string) $field['key'];
 		$type           = (string) $field['type'];
 		$required       = ! empty( $field['required'] );
 		$id             = 'mp-otp-field-' . $key . '-' . $instance_id;

@@ -17,16 +17,16 @@ namespace Melipayamak\Otp\Provider;
  */
 final class MeliPayamakAccountOverviewService {
 
-	private const CACHE_PREFIX         = 'melipayamak_otp_account_overview_v4_';
-	private const LAST_SUCCESS_PREFIX  = 'melipayamak_otp_account_overview_success_v4_';
-	private const CACHE_TTL            = 300;
-	private const FAILURE_CACHE_TTL    = 30;
-	private const REQUEST_TIMEOUT      = 8;
-	private const MAX_RESPONSE_SIZE    = 16384;
-	private const CREDIT_ENDPOINT      = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit2';
+	private const CACHE_PREFIX             = 'melipayamak_otp_account_overview_v4_';
+	private const LAST_SUCCESS_PREFIX      = 'melipayamak_otp_account_overview_success_v4_';
+	private const CACHE_TTL                = 300;
+	private const FAILURE_CACHE_TTL        = 30;
+	private const REQUEST_TIMEOUT          = 8;
+	private const MAX_RESPONSE_SIZE        = 16384;
+	private const CREDIT_ENDPOINT          = 'https://rest.payamak-panel.com/api/SendSMS/GetCredit2';
 	private const DEDICATED_LINES_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/GetUserNumbers';
-	private const TODAY_SENT_ENDPOINT  = 'https://api.payamak-panel.com/post/actions.asmx';
-	private const SOAP_NAMESPACE       = 'http://tempuri.org/';
+	private const TODAY_SENT_ENDPOINT      = 'https://api.payamak-panel.com/post/actions.asmx';
+	private const SOAP_NAMESPACE           = 'http://tempuri.org/';
 
 	/**
 	 * Returns a cached account overview or fetches a fresh provider snapshot.
@@ -49,8 +49,8 @@ final class MeliPayamakAccountOverviewService {
 			$credentials['username'] . "\0" . $credentials['password'],
 			wp_salt( 'auth' )
 		);
-		$cache_key   = self::CACHE_PREFIX . $cache_suffix;
-		$success_key = self::LAST_SUCCESS_PREFIX . $cache_suffix;
+		$cache_key    = self::CACHE_PREFIX . $cache_suffix;
+		$success_key  = self::LAST_SUCCESS_PREFIX . $cache_suffix;
 
 		if ( $force_refresh ) {
 			delete_transient( $cache_key );
@@ -80,10 +80,10 @@ final class MeliPayamakAccountOverviewService {
 			return $snapshot;
 		}
 
-		$now      = gmdate( 'c' );
-		$snapshot = $this->empty_snapshot( 'connected' );
+		$now                                  = gmdate( 'c' );
+		$snapshot                             = $this->empty_snapshot( 'connected' );
 		$snapshot['connection']['checked_at'] = $now;
-		$snapshot['credits'] = array(
+		$snapshot['credits']                  = array(
 			'status' => 'available',
 			'amount' => $credit_result['amount'],
 			'unit'   => $credit_result['unit'],
@@ -519,7 +519,7 @@ final class MeliPayamakAccountOverviewService {
 		$unavailable = array( 'status' => 'unavailable' );
 
 		return array(
-			'connection' => array(
+			'connection'      => array(
 				'status'     => $connection_status,
 				'checked_at' => null,
 			),
@@ -527,19 +527,19 @@ final class MeliPayamakAccountOverviewService {
 				$unavailable,
 				array( 'items' => array() )
 			),
-			'today_sent' => array_merge(
+			'today_sent'      => array_merge(
 				$unavailable,
 				array( 'count' => null )
 			),
-			'credits' => array_merge(
+			'credits'         => array_merge(
 				$unavailable,
 				array(
 					'amount' => null,
 					'unit'   => null,
 				)
 			),
-			'fetched_at' => gmdate( 'c' ),
-			'stale'      => false,
+			'fetched_at'      => gmdate( 'c' ),
+			'stale'           => false,
 		);
 	}
 
@@ -557,7 +557,7 @@ final class MeliPayamakAccountOverviewService {
 			return $previous;
 		}
 
-		$snapshot = $this->empty_snapshot( $status );
+		$snapshot                             = $this->empty_snapshot( $status );
 		$snapshot['connection']['checked_at'] = gmdate( 'c' );
 		$snapshot['credits']['status']        = $status;
 

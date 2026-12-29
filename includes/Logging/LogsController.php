@@ -37,13 +37,13 @@ final class LogsController {
 			'/logs',
 			array(
 				array(
-					'methods' => 'GET',
-					'callback' => array( $this, 'list_logs' ),
+					'methods'             => 'GET',
+					'callback'            => array( $this, 'list_logs' ),
 					'permission_callback' => array( $this, 'permissions_check' ),
 				),
 				array(
-					'methods' => 'DELETE',
-					'callback' => array( $this, 'clear_logs' ),
+					'methods'             => 'DELETE',
+					'callback'            => array( $this, 'clear_logs' ),
 					'permission_callback' => array( $this, 'permissions_check' ),
 				),
 			)
@@ -63,7 +63,7 @@ final class LogsController {
 
 	/** Returns a validated, bounded page of structured records. */
 	public function list_logs( WP_REST_Request $request ) {
-		$filters = array();
+		$filters  = array();
 		$metadata = PrivacySafeLogger::get_event_metadata();
 		foreach ( array( 'severity', 'category', 'event' ) as $field ) {
 			$value = $request->get_param( $field );
@@ -112,7 +112,7 @@ final class LogsController {
 		}
 		if ( isset( $filters['date_from'], $filters['date_to'] ) ) {
 			$from = new \DateTimeImmutable( $filters['date_from'], new \DateTimeZone( 'UTC' ) );
-			$to = new \DateTimeImmutable( $filters['date_to'], new \DateTimeZone( 'UTC' ) );
+			$to   = new \DateTimeImmutable( $filters['date_to'], new \DateTimeZone( 'UTC' ) );
 			if ( $from > $to || $from->diff( $to )->days > 31 ) {
 				return $this->invalid_filter( 'date_range' );
 			}
@@ -138,12 +138,22 @@ final class LogsController {
 			$code = isset( $result['error'] ) && 'clear_in_progress' === $result['error'] ? 'logs_clear_in_progress' : 'logs_clear_failed';
 			return new WP_Error( $code, __( 'Operational logs could not be cleared. Please try again.', 'melipayamak-otp' ), array( 'status' => 500 ) );
 		}
-		return array( 'success' => true, 'cleared' => (int) $result['cleared'] );
+		return array(
+			'success' => true,
+			'cleared' => (int) $result['cleared'],
+		);
 	}
 
 	/** Creates a generic validation error without echoing submitted values. */
 	private function invalid_filter( string $field ): WP_Error {
-		return new WP_Error( 'invalid_log_filter', __( 'One or more log filters are invalid.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => $field ) );
+		return new WP_Error(
+			'invalid_log_filter',
+			__( 'One or more log filters are invalid.', 'melipayamak-otp' ),
+			array(
+				'status' => 400,
+				'field'  => $field,
+			)
+		);
 	}
 
 	/** Creates a generic storage error without exposing database details. */
@@ -153,7 +163,7 @@ final class LogsController {
 
 	/** Validates a strict UTC calendar date. */
 	private function is_valid_date( string $value ): bool {
-		$date = \DateTimeImmutable::createFromFormat( '!Y-m-d', $value, new \DateTimeZone( 'UTC' ) );
+		$date   = \DateTimeImmutable::createFromFormat( '!Y-m-d', $value, new \DateTimeZone( 'UTC' ) );
 		$errors = \DateTimeImmutable::getLastErrors();
 		return false !== $date && ( false === $errors || ( 0 === $errors['warning_count'] && 0 === $errors['error_count'] ) ) && $date->format( 'Y-m-d' ) === $value;
 	}

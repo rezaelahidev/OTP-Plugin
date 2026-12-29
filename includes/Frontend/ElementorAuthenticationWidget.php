@@ -106,10 +106,10 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$this->add_control(
 			'registration_visibility',
 			array(
-				'label'   => __( 'Registration form', 'melipayamak-otp' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => '',
-				'options' => $this->visibility_options(),
+				'label'       => __( 'Registration form', 'melipayamak-otp' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => '',
+				'options'     => $this->visibility_options(),
 				'description' => __(
 					'The site-wide setting remains authoritative and can disable registration globally.',
 					'melipayamak-otp'
@@ -130,10 +130,10 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$this->add_control(
 			'logo_id',
 			array(
-				'label'      => __( 'Instance logo', 'melipayamak-otp' ),
-				'type'       => Controls_Manager::MEDIA,
-				'default'    => array( 'url' => '' ),
-				'media_type' => 'image',
+				'label'       => __( 'Instance logo', 'melipayamak-otp' ),
+				'type'        => Controls_Manager::MEDIA,
+				'default'     => array( 'url' => '' ),
+				'media_type'  => 'image',
 				'description' => __(
 					'Choose an image for this widget only. Leave empty to inherit the site logo.',
 					'melipayamak-otp'
@@ -250,11 +250,19 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$this->add_control(
 			'border_radius',
 			array(
-				'label'      => __( 'Border radius', 'melipayamak-otp' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px' ),
-				'range'      => array( 'px' => array( 'min' => -1, 'max' => 40 ) ),
-				'default'    => array( 'size' => -1, 'unit' => 'px' ),
+				'label'       => __( 'Border radius', 'melipayamak-otp' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min' => -1,
+						'max' => 40,
+					),
+				),
+				'default'     => array(
+					'size' => -1,
+					'unit' => 'px',
+				),
 				'description' => __( 'Use -1 to inherit the selected template radius.', 'melipayamak-otp' ),
 			)
 		);
@@ -262,11 +270,19 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$this->add_responsive_control(
 			'content_width',
 			array(
-				'label'      => __( 'Form width', 'melipayamak-otp' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px' ),
-				'range'      => array( 'px' => array( 'min' => 0, 'max' => 1000 ) ),
-				'default'    => array( 'size' => 0, 'unit' => 'px' ),
+				'label'       => __( 'Form width', 'melipayamak-otp' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 1000,
+					),
+				),
+				'default'     => array(
+					'size' => 0,
+					'unit' => 'px',
+				),
 				'description' => __(
 					'Use 0 to inherit the template width. Responsive overrides apply to this widget instance.',
 					'melipayamak-otp'
@@ -277,11 +293,19 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$this->add_responsive_control(
 			'spacing',
 			array(
-				'label'      => __( 'Field spacing', 'melipayamak-otp' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px' ),
-				'range'      => array( 'px' => array( 'min' => 0, 'max' => 48 ) ),
-				'default'    => array( 'size' => 0, 'unit' => 'px' ),
+				'label'       => __( 'Field spacing', 'melipayamak-otp' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 48,
+					),
+				),
+				'default'     => array(
+					'size' => 0,
+					'unit' => 'px',
+				),
 				'description' => __( 'Use 0 to inherit the site-wide spacing.', 'melipayamak-otp' ),
 			)
 		);
@@ -289,11 +313,19 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		$this->add_responsive_control(
 			'font_size',
 			array(
-				'label'      => __( 'Base font size', 'melipayamak-otp' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px' ),
-				'range'      => array( 'px' => array( 'min' => 0, 'max' => 24 ) ),
-				'default'    => array( 'size' => 0, 'unit' => 'px' ),
+				'label'       => __( 'Base font size', 'melipayamak-otp' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 24,
+					),
+				),
+				'default'     => array(
+					'size' => 0,
+					'unit' => 'px',
+				),
 				'description' => __( 'Use 0 to inherit the site-wide font size.', 'melipayamak-otp' ),
 			)
 		);
@@ -360,7 +392,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 	 * Renders through the same server-side form renderer as Gutenberg and shortcode.
 	 */
 	protected function render(): void {
-		$settings = $this->get_settings_for_display();
+		$settings   = $this->get_settings_for_display();
 		$attributes = array();
 
 		$scalar_controls = array(
@@ -390,7 +422,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 			}
 		}
 
-		$logo = isset( $settings['logo_id'] ) && is_array( $settings['logo_id'] ) ? $settings['logo_id'] : array();
+		$logo    = isset( $settings['logo_id'] ) && is_array( $settings['logo_id'] ) ? $settings['logo_id'] : array();
 		$logo_id = isset( $logo['id'] )
 			? absint( $logo['id'] )
 			: ( isset( $settings['logo_id'] ) && is_numeric( $settings['logo_id'] )
@@ -405,8 +437,8 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 
 		$attributes['border_radius'] = $this->control_number( $settings, 'border_radius', -1, -1, 40 );
 		$attributes['content_width'] = $this->control_number( $settings, 'content_width', 0, 0, 1000 );
-		$attributes['spacing'] = $this->control_number( $settings, 'spacing', 0, 0, 48 );
-		$attributes['font_size'] = $this->control_number( $settings, 'font_size', 0, 0, 24 );
+		$attributes['spacing']       = $this->control_number( $settings, 'spacing', 0, 0, 48 );
+		$attributes['font_size']     = $this->control_number( $settings, 'font_size', 0, 0, 24 );
 
 		if ( ! self::$shared_renderer instanceof AuthenticationFormRenderer ) {
 			return;
@@ -454,7 +486,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 	 */
 	private function published_page_options(): array {
 		$options = array( '0' => __( 'Use site default', 'melipayamak-otp' ) );
-		$pages = get_pages(
+		$pages   = get_pages(
 			array(
 				'post_status' => 'publish',
 				'sort_column' => 'post_title',
@@ -507,7 +539,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 			return;
 		}
 
-		$properties = array(
+		$properties  = array(
 			'content_width' => array( '--mp-otp-width', 280, 1000 ),
 			'spacing'       => array( '--mp-otp-spacing', 8, 48 ),
 			'font_size'     => array( '--mp-otp-font-size', 12, 24 ),
@@ -516,7 +548,7 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 			'tablet' => 1024,
 			'mobile' => 767,
 		);
-		$css = '';
+		$css         = '';
 
 		foreach ( $breakpoints as $device => $max_width ) {
 			$declarations = array();
@@ -535,14 +567,14 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 					continue;
 				}
 
-				$number = (int) round( (float) $value );
-				$number = min( $property[2], max( $property[1], $number ) );
+				$number         = (int) round( (float) $value );
+				$number         = min( $property[2], max( $property[1], $number ) );
 				$declarations[] = $property[0] . ':' . $number . 'px !important';
 			}
 
 			if ( ! empty( $declarations ) ) {
 				$selector = '.elementor-element-' . $widget_id . ' .mp-otp-auth';
-				$css .= '@media (max-width:' . (int) $max_width . 'px){' . $selector . '{' . implode( ';', $declarations ) . '}}';
+				$css     .= '@media (max-width:' . (int) $max_width . 'px){' . $selector . '{' . implode( ';', $declarations ) . '}}';
 			}
 		}
 

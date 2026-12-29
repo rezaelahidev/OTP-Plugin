@@ -29,11 +29,11 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	/**
 	 * Creates the provider delivery gateway.
 	 *
-	 * @param MeliPayamakProviderConfiguration $configuration Validated provider configuration.
-	 * @param MeliPayamakOtpTransport          $transport Provider transport implementation.
-	 * @param MeliPayamakRecipientFormatter    $recipient_formatter Formats canonical destinations.
+	 * @param MeliPayamakProviderConfiguration        $configuration Validated provider configuration.
+	 * @param MeliPayamakOtpTransport                 $transport Provider transport implementation.
+	 * @param MeliPayamakRecipientFormatter           $recipient_formatter Formats canonical destinations.
 	 * @param MeliPayamakPatternVariableResolver|null $variable_resolver Resolves approved dynamic values.
-	 * @param MeliPayamakVoiceOtpTransport|null $voice_transport Isolated Voice SOAP transport.
+	 * @param MeliPayamakVoiceOtpTransport|null       $voice_transport Isolated Voice SOAP transport.
 	 */
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
@@ -44,20 +44,20 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		?MeliPayamakProviderConfiguration $sms_configuration = null,
 		?MeliPayamakProviderConfiguration $voice_configuration = null
 	) {
-		$this->variable_resolver = $variable_resolver instanceof MeliPayamakPatternVariableResolver
+		$this->variable_resolver   = $variable_resolver instanceof MeliPayamakPatternVariableResolver
 			? $variable_resolver
 			: new MeliPayamakPatternVariableResolver();
-		$this->voice_transport = $voice_transport instanceof MeliPayamakVoiceOtpTransport
+		$this->voice_transport     = $voice_transport instanceof MeliPayamakVoiceOtpTransport
 			? $voice_transport
 			: new MeliPayamakSoapVoiceOtpTransport();
-		$this->sms_configuration = $sms_configuration ?? ( 'voice' !== $configuration->mode() ? $configuration : null );
+		$this->sms_configuration   = $sms_configuration ?? ( 'voice' !== $configuration->mode() ? $configuration : null );
 		$this->voice_configuration = $voice_configuration ?? ( 'voice' === $configuration->mode() ? $configuration : null );
 	}
 
 	/**
 	 * Dispatch the existing authentication challenge to the configured method.
 	 *
-	 * @param string $phone_e164 Canonical destination.
+	 * @param string   $phone_e164 Canonical destination.
 	 * @param string   $code Generated OTP.
 	 * @param bool     $is_test Test delivery flag.
 	 * @param int|null $user_id Verified recipient account, when known.
@@ -68,7 +68,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	}
 
 	public function deliver( string $phone_e164, string $code, bool $is_test = false, ?int $user_id = null, ?string $channel = null ): OtpDeliveryResult {
-		$channel = null === $channel ? ( 'voice' === $this->configuration->mode() ? 'voice' : 'sms' ) : $channel;
+		$channel       = null === $channel ? ( 'voice' === $this->configuration->mode() ? 'voice' : 'sms' ) : $channel;
 		$configuration = 'voice' === $channel ? $this->voice_configuration : ( 'sms' === $channel ? $this->sms_configuration : null );
 		if ( null === $configuration ) {
 			return OtpDeliveryResult::rejected( 'melipayamak_delivery_channel_unavailable' );
@@ -171,7 +171,7 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 		}
 
 		if ( is_wp_error( $result ) ) {
-			$error_code = $result->get_error_code();
+			$error_code           = $result->get_error_code();
 			$indeterminate_errors = array(
 				'melipayamak_transport_failed',
 				'melipayamak_http_failed',

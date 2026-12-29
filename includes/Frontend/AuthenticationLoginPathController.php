@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Melipayamak\Otp\Frontend;
 
-
 /**
  * Connects the configured login path to the unique plugin-template page.
  *
@@ -168,8 +167,8 @@ final class AuthenticationLoginPathController {
 			return $login_url;
 		}
 
-		$url = $route['url'];
-		$args = array();
+		$url           = $route['url'];
+		$args          = array();
 		$safe_redirect = $this->safe_local_redirect( $redirect );
 		if ( '' !== $safe_redirect ) {
 			$args['redirect_to'] = $safe_redirect;
@@ -245,7 +244,7 @@ final class AuthenticationLoginPathController {
 			return;
 		}
 
-		$args = array();
+		$args        = array();
 		$redirect_to = isset( $_REQUEST['redirect_to'] ) && is_string( $_REQUEST['redirect_to'] )
 			? $_REQUEST['redirect_to']
 			: '';
@@ -308,7 +307,7 @@ final class AuthenticationLoginPathController {
 	 */
 	public function filter_robots( array $robots ): array {
 		if ( $this->is_assigned_landing_page() ) {
-			$robots['noindex'] = true;
+			$robots['noindex']  = true;
 			$robots['nofollow'] = true;
 		}
 
@@ -335,7 +334,7 @@ final class AuthenticationLoginPathController {
 		}
 
 		$destination = $route['url'];
-		$redirect = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] )
+		$redirect    = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] )
 			? $this->safe_local_redirect( wp_unslash( $_GET['redirect_to'] ) )
 			: '';
 		if ( '' !== $redirect ) {
@@ -356,7 +355,7 @@ final class AuthenticationLoginPathController {
 		}
 
 		$settings = $this->stored_settings();
-		$login = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
+		$login    = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
 		if ( empty( $login['login_path_enabled'] ) ) {
 			return;
 		}
@@ -382,7 +381,7 @@ final class AuthenticationLoginPathController {
 			return false;
 		}
 
-		$template = (string) get_page_template_slug( $page_id );
+		$template    = (string) get_page_template_slug( $page_id );
 		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
 
 		return in_array(
@@ -406,10 +405,10 @@ final class AuthenticationLoginPathController {
 			return $this->route;
 		}
 		$this->route_resolved = true;
-		$this->route = null;
+		$this->route          = null;
 
 		$settings = $this->stored_settings();
-		$login = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
+		$login    = isset( $settings['login_register'] ) && is_array( $settings['login_register'] ) ? $settings['login_register'] : array();
 		if ( empty( $login['login_path_enabled'] ) ) {
 			return null;
 		}
@@ -419,13 +418,13 @@ final class AuthenticationLoginPathController {
 			return null;
 		}
 
-		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
+		$plugin_slug     = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
 		$template_values = array(
 			AuthenticationLandingPageTemplate::CLASSIC_TEMPLATE,
 			AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
 			$plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG,
 		);
-		$page_statuses = get_post_stati();
+		$page_statuses   = get_post_stati();
 		if ( ! is_array( $page_statuses ) || empty( $page_statuses ) ) {
 			$page_statuses = array( 'publish', 'draft', 'pending', 'private', 'future', 'auto-draft', 'trash' );
 		}
@@ -456,26 +455,26 @@ final class AuthenticationLoginPathController {
 		}
 
 		$page_id = (int) reset( $pages );
-		$page = get_post( $page_id );
+		$page    = get_post( $page_id );
 		if ( ! $page || 'page' !== $page->post_type || 'publish' !== $page->post_status || '' !== (string) $page->post_password ) {
 			return null;
 		}
 
-		$url = user_trailingslashit( home_url( '/' . $path . '/' ), 'page' );
+		$url         = user_trailingslashit( home_url( '/' . $path . '/' ), 'page' );
 		$existing_id = (int) url_to_postid( $url );
 		if ( $existing_id > 0 && $existing_id !== $page_id ) {
 			return null;
 		}
 
 		$public_post_types = get_post_types( array( 'public' => true ) );
-		$existing = get_page_by_path( $path, OBJECT, $public_post_types );
+		$existing          = get_page_by_path( $path, OBJECT, $public_post_types );
 		if ( $existing && (int) $existing->ID !== $page_id ) {
 			return null;
 		}
 
-		$path_segments = explode( '/', $path );
-		$slug = (string) end( $path_segments );
-		$candidates = get_posts(
+		$path_segments  = explode( '/', $path );
+		$slug           = (string) end( $path_segments );
+		$candidates     = get_posts(
 			array(
 				'post_type'              => $public_post_types,
 				'post_status'            => 'publish',
@@ -493,7 +492,7 @@ final class AuthenticationLoginPathController {
 			if ( (int) $candidate_id === $page_id ) {
 				continue;
 			}
-			$candidate_url = get_permalink( (int) $candidate_id );
+			$candidate_url  = get_permalink( (int) $candidate_id );
 			$candidate_path = is_string( $candidate_url ) ? rawurldecode( (string) wp_parse_url( $candidate_url, PHP_URL_PATH ) ) : '';
 			if ( '' !== $candidate_path && untrailingslashit( $candidate_path ) === untrailingslashit( $canonical_path ) ) {
 				return null;
@@ -550,14 +549,14 @@ final class AuthenticationLoginPathController {
 	 * @return bool
 	 */
 	private function is_route_request_path( string $path ): bool {
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
+		$request_uri  = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
 		$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
-		$home_path = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$home_path    = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 		if ( ! is_string( $request_path ) || preg_match( '/%(?:2f|5c|2e)/i', $request_path ) ) {
 			return false;
 		}
 		$request_path = rawurldecode( $request_path );
-		$home_path = is_string( $home_path ) ? untrailingslashit( $home_path ) : '';
+		$home_path    = is_string( $home_path ) ? untrailingslashit( $home_path ) : '';
 
 		if ( '' !== $home_path && 0 === strpos( $request_path, $home_path . '/' ) ) {
 			$request_path = substr( $request_path, strlen( $home_path ) );
@@ -575,9 +574,9 @@ final class AuthenticationLoginPathController {
 	 * @return bool
 	 */
 	private function is_canonical_request_path( string $path ): bool {
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
-		$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
-		$canonical_url = user_trailingslashit( home_url( '/' . $path . '/' ), 'page' );
+		$request_uri    = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '';
+		$request_path   = wp_parse_url( $request_uri, PHP_URL_PATH );
+		$canonical_url  = user_trailingslashit( home_url( '/' . $path . '/' ), 'page' );
 		$canonical_path = wp_parse_url( $canonical_url, PHP_URL_PATH );
 
 		if (
@@ -607,7 +606,7 @@ final class AuthenticationLoginPathController {
 			return '';
 		}
 
-		$home = wp_parse_url( home_url( '/' ) );
+		$home   = wp_parse_url( home_url( '/' ) );
 		$target = wp_parse_url( $validated );
 		if ( ! is_array( $home ) || ! is_array( $target ) ) {
 			return '';

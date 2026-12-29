@@ -141,7 +141,7 @@ final class AuthenticationSchema {
 	 */
 	private function backfill_delivery_channels( $database, string $table_name ): bool {
 		$settings = get_option( 'melipayamak_otp_settings', array() );
-		$channel = is_array( $settings ) && isset( $settings['delivery']['default_channel'] ) && is_string( $settings['delivery']['default_channel'] )
+		$channel  = is_array( $settings ) && isset( $settings['delivery']['default_channel'] ) && is_string( $settings['delivery']['default_channel'] )
 			? $settings['delivery']['default_channel']
 			: '';
 

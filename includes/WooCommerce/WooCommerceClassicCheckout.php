@@ -31,7 +31,7 @@ final class WooCommerceClassicCheckout {
 	/**
 	 * Creates the classic checkout adapter.
 	 *
-	 * @param WooCommerceIntegration       $integration Feature configuration.
+	 * @param WooCommerceIntegration     $integration Feature configuration.
 	 * @param AuthenticationFormRenderer $renderer Shared authentication UI.
 	 */
 	public function __construct( WooCommerceIntegration $integration, AuthenticationFormRenderer $renderer ) {
@@ -61,7 +61,7 @@ final class WooCommerceClassicCheckout {
 	 *
 	 * @since 0.1.0
 	 */
-	public function remove_default_checkout_form () {
+	public function remove_default_checkout_form() {
 		ob_get_clean();
 	}
 
@@ -75,7 +75,7 @@ final class WooCommerceClassicCheckout {
 			return;
 		}
 
-		$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '';
+		$account_url  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '';
 		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';
 		if ( ! is_string( $account_url ) || '' === $account_url || ! is_string( $checkout_url ) || '' === $checkout_url ) {
 			return;
@@ -105,7 +105,7 @@ final class WooCommerceClassicCheckout {
 		}
 
 		$registration_allowed = 'yes' === get_option( 'woocommerce_enable_myaccount_registration', 'no' );
-		$attributes = array(
+		$attributes           = array(
 			'redirect_url' => $checkout_url,
 		);
 		if ( ! $registration_allowed ) {
@@ -143,7 +143,7 @@ final class WooCommerceClassicCheckout {
 	 * This protects direct POST requests even if the visitor bypasses the page
 	 * redirect or disables browser-side navigation.
 	 *
-	 * @param array    $data   Validated checkout data.
+	 * @param array     $data   Validated checkout data.
 	 * @param WC_Errors $errors Checkout validation errors.
 	 */
 	public function validate_classic_checkout_customer( $data, $errors ): void {

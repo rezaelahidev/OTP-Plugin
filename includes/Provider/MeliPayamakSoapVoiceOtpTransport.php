@@ -18,21 +18,21 @@ use WP_Error;
  */
 final class MeliPayamakSoapVoiceOtpTransport implements MeliPayamakVoiceOtpTransport {
 
-	private const ENDPOINT   = 'https://api.payamak-panel.com/post/Voice.asmx';
+	private const ENDPOINT       = 'https://api.payamak-panel.com/post/Voice.asmx';
 	private const SOAP_NAMESPACE = 'http://tempuri.org/';
-	private const TIMEOUT    = 15;
-	private const MAX_LENGTH = 16384;
+	private const TIMEOUT        = 15;
+	private const MAX_LENGTH     = 16384;
 
 	/**
 	 * Send a Voice OTP through the SOAP 1.1 endpoint.
 	 *
 	 * @param MeliPayamakProviderConfiguration $configuration Validated credentials.
-	 * @param string $destination Provider-compatible recipient.
-	 * @param string $code Generated OTP.
+	 * @param string                           $destination Provider-compatible recipient.
+	 * @param string                           $code Generated OTP.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	public function send_voice_otp( MeliPayamakProviderConfiguration $configuration, string $destination, string $code ) {
-		$body = $this->build_envelope( $configuration->username(), $configuration->password(), $destination, $code );
+		$body     = $this->build_envelope( $configuration->username(), $configuration->password(), $destination, $code );
 		$response = wp_remote_post(
 			self::ENDPOINT,
 			array(
@@ -47,7 +47,7 @@ final class MeliPayamakSoapVoiceOtpTransport implements MeliPayamakVoiceOtpTrans
 					'Content-Type' => 'text/xml; charset=utf-8',
 					'SOAPAction'   => '"' . self::SOAP_NAMESPACE . 'SendVoiceOtp"',
 				),
-				'body' => $body,
+				'body'                => $body,
 			)
 		);
 
