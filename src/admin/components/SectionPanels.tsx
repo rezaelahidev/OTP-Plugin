@@ -33,6 +33,7 @@ import type {
 } from '../settings';
 import { MediaPickerControl } from './MediaPickerControl';
 import {
+	ColorPickerControl,
 	NumberControl,
 	RepeatableFieldset,
 	SelectControl,
@@ -2617,21 +2618,19 @@ export function SectionPanels( {
 							'melipayamak-otp'
 						) }
 					</p>
-					<TextControl
+					<ColorPickerControl
 						id="style-background-color"
 						label={ __( 'Background color', 'melipayamak-otp' ) }
 						value={ settings.styles.background_color }
 						onChange={ ( backgroundColor ) =>
-							updateStyles( {
-								background_color: backgroundColor,
-							} )
+							updateStyles( { background_color: backgroundColor } )
 						}
 						error={ getFieldError(
 							fieldErrors,
 							'styles.background_color'
 						) }
 					/>
-					<TextControl
+					<ColorPickerControl
 						id="style-text-color"
 						label={ __( 'Text color', 'melipayamak-otp' ) }
 						value={ settings.styles.text_color }
@@ -2643,7 +2642,7 @@ export function SectionPanels( {
 							'styles.text_color'
 						) }
 					/>
-					<TextControl
+					<ColorPickerControl
 						id="style-accent-color"
 						label={ __(
 							'Accent and button color',
@@ -2658,7 +2657,7 @@ export function SectionPanels( {
 							'styles.accent_color'
 						) }
 					/>
-					<TextControl
+					<ColorPickerControl
 						id="style-border-color"
 						label={ __(
 							'Field and border color',
