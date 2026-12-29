@@ -166,3 +166,21 @@ jobs:
           grep -R -n -F 'قدرت‌گرفته از ملی پیامک' src build || true
       - name: Extract localization sources and validate Persian catalog
         run: npm run i18n:check
+      - name: Inspect generated Persian script catalog
+        if: ${{ !cancelled() }}
+        run: |
+          node <<'NODE'
+          const fs = require( 'fs' );
+          const crypto = require( 'crypto' );
+          const { execFileSync } = require( 'child_process' );
+          const source = 'build/index.js';
+          const hash = crypto.createHash( 'md5' ).update( fs.readFileSync( source ) ).digest( 'hex' );
+          const file = 'languages/melipayamak-otp-fa_IR-' + hash + '.json';
+          const generated = JSON.parse( fs.readFileSync( file, 'utf8' ) );
+          const tracked = JSON.parse( execFileSync( 'git', [ 'show', 'HEAD:' + file ], { encoding: 'utf8' } ) );
+          const matches = ( catalog ) => Object.entries( catalog.locale_data.messages ).filter( ( [ key ] ) => key.includes( 'قدرت' ) );
+          console.log( 'Generated catalog:', file );
+          console.log( 'Generated entries:', JSON.stringify( matches( generated ) ) );
+          console.log( 'Tracked entries:', JSON.stringify( matches( tracked ) ) );
+          NODE
+          git diff -- languages/*.json || true
