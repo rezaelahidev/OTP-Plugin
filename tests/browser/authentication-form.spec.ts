@@ -215,7 +215,7 @@ test( 'completes OTP password recovery without a visitor-selected delivery chann
 		await expect( recovery.getByRole( 'button', { name: /ارسال مجدد تا.*30/ } ) ).toBeDisabled();
 
 		await recovery.getByLabel( 'کد بازیابی' ).fill( '123456' );
-		await recovery.getByLabel( 'گذرواژه جدید' ).fill( 'new-recovery-password-123' );
+		await recovery.getByLabel( 'گذرواژه جدید', { exact: true } ).fill( 'new-recovery-password-123' );
 		await recovery.getByLabel( 'تکرار گذرواژه جدید' ).fill( 'different-recovery-password' );
 		await recovery.getByRole( 'button', { name: 'تغییر گذرواژه' } ).click();
 		await expect( recovery.locator( '[data-recovery-message]' ) ).toContainText(
@@ -401,7 +401,7 @@ test( 'submits the selected delivery channel and binds resend to the issued chal
 		purpose: 'login',
 		channel: 'voice',
 	} );
-	await expect( page.locator( '[data-delivery-selector]' ) ).toBeDisabled();
+	await expect( page.locator( '[data-delivery-selector] input' ) ).toBeDisabled();
 	await page.locator( '[data-auth-resend]' ).click();
 	await expect.poll( () => requests.length ).toBe( 2 );
 	expect( requests[ 1 ] ).toEqual( {
@@ -690,9 +690,9 @@ test( 'routes login and registration OTP requests through the same provider-inde
 
 		await expect.poll( () => requests, { message: template } ).toEqual( [
 			{ phone: '09123456789', purpose: 'login' },
-			{ phone: '09123456789', purpose: 'login' },
+			{ phone: '09123456789', purpose: 'login', resend_challenge_id: 'unified-sender-1' },
 			{ phone: '09123456788', purpose: 'registration' },
-			{ phone: '09123456788', purpose: 'registration' },
+			{ phone: '09123456788', purpose: 'registration', resend_challenge_id: 'unified-sender-3' },
 		] );
 		await expect( registrationResend ).toBeEnabled();
 	}
@@ -757,7 +757,9 @@ test( 'supports full-code paste and changing the destination phone number', asyn
 	await page.getByRole( 'button', { name: 'تغییر شماره' } ).click();
 	await expect( page.locator( '[data-otp-step]' ) ).toBeHidden();
 	await expect( page.getByLabel( 'شماره تلفن همراه' ) ).toBeEnabled();
-	await expect( page.locator( '[name="challenge_id"]' ) ).toHaveValue( '' );
+	await expect(
+		page.locator( 'form' ).filter( { has: page.getByLabel( 'شماره تلفن همراه' ) } ).locator( '[name="challenge_id"]' )
+	).toHaveValue( '' );
 
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09111111111' );
 	await expect.poll( () => requests ).toHaveLength( 2 );
@@ -1096,7 +1098,7 @@ test( 'combined OTP/password mode progressively reveals password without a metho
 
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
 	await expect( page.locator( '[data-password-step]' ) ).toBeVisible();
-	await page.getByLabel( 'گذرواژه' ).fill( 'a-long-password-value' );
+	await page.getByLabel( 'گذرواژه', { exact: true } ).fill( 'a-long-password-value' );
 	await page.getByRole( 'button', { name: 'ورود' } ).click();
 	await expect.poll( () => passwordPayload ).toBeDefined();
 
@@ -1119,7 +1121,7 @@ test( 'collapses an empty authentication message and grows only for visible feed
 	await expect( message ).toContainText( 'یک پیام برای کاربر' );
 } );
 
-test( 'shows a delivery-specific Persian error for a rejected OTP delivery request', async ( { page } ) => {
+test( 'shows the configured Persian message for an unavailable OTP delivery request', async ( { page } ) => {
 	await page.addInitScript( () => {
 		( window as Window & { melipayamakOtpAuth?: Record< string, string > } ).melipayamakOtpAuth = {
 			otp_delivery_unavailable: 'در حال حاضر امکان ارسال کد تأیید وجود ندارد. لطفاً بعداً دوباره تلاش کنید.',
@@ -1140,7 +1142,7 @@ test( 'shows a delivery-specific Persian error for a rejected OTP delivery reque
 	await loadAuthenticationPage( page, createMarkup() );
 	await page.getByLabel( 'شماره تلفن همراه' ).fill( '09123456789' );
 	const message = page.locator( '[data-auth-message]' );
-	await expect( message ).toContainText( 'ارسال پیامک تأیید با مشکل روبه‌رو شد' );
+	await expect( message ).toContainText( 'در حال حاضر امکان ارسال کد تأیید وجود ندارد' );
 	await expect( message ).not.toContainText( 'انجام درخواست ممکن نشد' );
 } );
 
