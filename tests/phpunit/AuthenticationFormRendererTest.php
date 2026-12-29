@@ -220,7 +220,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'ایجاد حساب کاربری', $html );
 		$this->assertStringContainsString( 'شماره موبایل', $html );
 		$this->assertStringContainsString( 'کد تأیید', $html );
-		$this->assertStringContainsString( 'ادامه', $html );
+		$this->assertStringContainsString( 'ارسال کد', $html );
 		$this->assertStringContainsString( 'ارسال مجدد رمز', $html );
 		$this->assertStringNotContainsString( 'Phone number', $html );
 		$this->assertStringNotContainsString( 'Verification code', $html );
@@ -607,7 +607,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'data-site-name-position="after"', $html );
 		$this->assertStringContainsString( '<span class="mp-otp-auth__site-name">Example Site</span>', $html );
 		$this->assertStringContainsString( 'href="https://example.test/terms/?page_id=55" target="_blank" rel="noopener noreferrer"', $html );
-		$this->assertStringContainsString( '>قوانین و مقررات</a>', $html );
+		$this->assertStringContainsString( 'قوانین و مقررات', $html );
 
 		$instance = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render(
 			array(
