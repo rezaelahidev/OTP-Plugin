@@ -1217,8 +1217,8 @@
 }
 
 .otp-app__icon--melipayamak-mark-color {
-	mask-image: url(../img/melipayamak-mark-white.svg);
-	-webkit-mask-image: url(../img/melipayamak-mark-white.svg);
+	mask-image: url(../icons/creator/melipayamak-mark-white.svg);
+	-webkit-mask-image: url(../icons/creator/melipayamak-mark-white.svg);
 	width: 45px !important;
     height: 45px !important;
 	opacity: 1;
