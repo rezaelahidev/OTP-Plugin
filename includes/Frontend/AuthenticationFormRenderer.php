@@ -640,7 +640,7 @@ final class AuthenticationFormRenderer {
 					<?php for ( $digit = 0; $digit < $otp_length; $digit++ ) : ?>
 						<?php
 						/* translators: 1: current OTP digit, 2: total number of OTP digits. */
-						$digit_label = sprintf( __( 'رقم %1$d از %2$d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length );
+						$digit_label = sprintf( __( 'رقم %d از %d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length );
 						?>
 						<input class="mp-otp-auth__otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="<?php echo 0 === $digit ? 'one-time-code' : 'off'; ?>" aria-label="<?php echo esc_attr( $digit_label ); ?>" data-otp-digit />
 					<?php endfor; ?>
