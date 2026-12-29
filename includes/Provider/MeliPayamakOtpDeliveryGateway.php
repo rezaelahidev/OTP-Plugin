@@ -18,16 +18,32 @@ use WP_Error;
  */
 final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 
-	/** @var MeliPayamakPatternVariableResolver Pattern-variable resolver. */
+	/**
+	 * Pattern-variable resolver.
+	 *
+	 * @var MeliPayamakPatternVariableResolver
+	 */
 	private MeliPayamakPatternVariableResolver $variable_resolver;
 
-	/** @var MeliPayamakVoiceOtpTransport Voice OTP transport. */
+	/**
+	 * Voice OTP transport.
+	 *
+	 * @var MeliPayamakVoiceOtpTransport
+	 */
 	private MeliPayamakVoiceOtpTransport $voice_transport;
 
-	/** @var MeliPayamakProviderConfiguration|null SMS provider configuration. */
+	/**
+	 * SMS provider configuration.
+	 *
+	 * @var MeliPayamakProviderConfiguration|null
+	 */
 	private ?MeliPayamakProviderConfiguration $sms_configuration;
 
-	/** @var MeliPayamakProviderConfiguration|null Voice provider configuration. */
+	/**
+	 * Voice provider configuration.
+	 *
+	 * @var MeliPayamakProviderConfiguration|null
+	 */
 	private ?MeliPayamakProviderConfiguration $voice_configuration;
 
 	/**
