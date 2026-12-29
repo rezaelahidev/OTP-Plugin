@@ -25,6 +25,12 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	private $http_error = false;
 
 	protected function setUp(): void {
+		$this->request_url    = '';
+		$this->request_args  = array();
+		$this->response_body = '{"Value":"1234567890123456","RetStatus":1,"StrRetStatus":"Ok"}';
+		$this->response_code = 200;
+		$this->http_error    = false;
+
 		melipayamak_otp_test_reset_state();
 		add_filter( 'pre_http_request', array( $this, 'intercept_http_request' ), 10, 3 );
 	}
