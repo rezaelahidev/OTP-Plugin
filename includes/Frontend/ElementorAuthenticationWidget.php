@@ -532,13 +532,13 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 	 * @return int Bounded setting value.
 	 */
 	private function control_number( array $settings, string $key, int $default_value_value, int $minimum, int $maximum ): int {
-		$value = isset( $settings[ $key ] ) ? $settings[ $key ] : $default_value;
+		$value = isset( $settings[ $key ] ) ? $settings[ $key ] : $default_value_value;
 		if ( is_array( $value ) ) {
-			$value = isset( $value['size'] ) ? $value['size'] : $default_value;
+			$value = isset( $value['size'] ) ? $value['size'] : $default_value_value;
 		}
 
 		if ( ! is_numeric( $value ) ) {
-			return $default_value;
+			return $default_value_value;
 		}
 
 		$value = (int) round( (float) $value );
