@@ -159,3 +159,12 @@ jobs:
           sudo mv wp-cli.phar /usr/local/bin/wp
       - name: Extract localization sources and validate Persian catalog
         run: npm run i18n:check
+      - name: Diagnose generated Persian script message
+        if: always()
+        run: |
+          echo '--- Extracted POT entries ---'
+          grep -n -B 2 -A 2 -F 'قدرت‌گرفته از ' /tmp/melipayamak-otp-audit.pot || true
+          echo '--- Built JavaScript entries ---'
+          grep -R -n -F 'قدرت‌گرفته از ' build || true
+          echo '--- Generated script catalog entries ---'
+          grep -R -n -F 'قدرت‌گرفته از ' languages/*.json || true
