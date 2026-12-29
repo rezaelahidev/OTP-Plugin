@@ -59,7 +59,6 @@ final class LogsController {
 	/**
 	 * Enforces administrator capability and a valid REST cookie nonce.
 	 *
-	 * @param WP_REST_Request $_request Current REST request.
 	 * @return true|WP_Error Permission result.
 	 */
 	public function permissions_check( WP_REST_Request $request ) {
@@ -149,7 +148,7 @@ final class LogsController {
 	 * @param WP_REST_Request $request Current REST request.
 	 * @return array|WP_Error Clear result or a REST error.
 	 */
-	public function clear_logs( WP_REST_Request $_request ) {
+	public function clear_logs() {
 		try {
 			$result = $this->repository->clear_all();
 		} catch ( \Throwable $exception ) {
