@@ -14,9 +14,14 @@ namespace Melipayamak\Otp\Frontend;
  */
 final class ElementorIntegration {
 
-	/** @var AuthenticationFormRenderer */
+	/** @var AuthenticationFormRenderer Shared authentication form renderer. */
 	private $renderer;
 
+	/**
+	 * Creates the optional Elementor integration adapter.
+	 *
+	 * @param AuthenticationFormRenderer $renderer Shared authentication renderer.
+	 */
 	public function __construct( AuthenticationFormRenderer $renderer ) {
 		$this->renderer = $renderer;
 	}
