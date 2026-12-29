@@ -190,8 +190,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 *
 	 * @param string $operation Fixed provider operation name.
 	 * @param array  $body Provider request parameters.
-	 * @param bool   $form_encoded Send form-encoded parameters instead of JSON.
 	 * @param bool   $require_long_receipt Whether this operation requires a 16-digit receipt.
+	 * @param bool   $form_encoded Send form-encoded parameters instead of JSON.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	private function request( string $operation, array $body, bool $require_long_receipt, bool $form_encoded = false ) {
