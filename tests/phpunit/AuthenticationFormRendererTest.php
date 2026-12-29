@@ -322,6 +322,37 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertStringContainsString( 'mp-otp-auth--align-left', $html );
 	}
 
+	public function test_instance_presentation_overrides_do_not_mutate_saved_sitewide_styles(): void {
+		$settings = Settings::defaults();
+		$settings['login_register']['template_id'] = 'digikala';
+		$settings['styles'] = array_merge( $settings['styles'], array(
+			'background_color' => '#f8fafc', 'accent_color' => '#16a34a', 'border_radius' => 12,
+			'content_width' => 640, 'spacing' => 20, 'font_size' => 18, 'alignment' => 'center',
+		) );
+		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render( array(
+			'template' => 'tapsi', 'background_color' => '#ffffff', 'accent_color' => '#ffb931',
+			'border_radius' => 24, 'content_width' => 820, 'spacing' => 32, 'font_size' => 22, 'alignment' => 'right',
+		) );
+		$this->assertStringContainsString( 'data-template-id="tapsi"', $html );
+		$this->assertStringContainsString( '--mp-otp-bg:#ffffff', $html );
+		$this->assertStringContainsString( '--mp-otp-accent:#ffb931', $html );
+		$this->assertStringContainsString( '--mp-otp-radius:24px', $html );
+		$this->assertStringContainsString( '--mp-otp-width:820px', $html );
+		$this->assertStringContainsString( '--mp-otp-spacing:32px', $html );
+		$this->assertStringContainsString( '--mp-otp-font-size:22px', $html );
+		$this->assertStringContainsString( 'mp-otp-auth--align-right', $html );
+		$saved = Settings::get_settings();
+		$this->assertSame( 'digikala', $saved['login_register']['template_id'] );
+		$this->assertSame( '#f8fafc', $saved['styles']['background_color'] );
+		$this->assertSame( '#16a34a', $saved['styles']['accent_color'] );
+		$this->assertSame( 12, $saved['styles']['border_radius'] );
+		$this->assertSame( 640, $saved['styles']['content_width'] );
+		$this->assertSame( 20, $saved['styles']['spacing'] );
+		$this->assertSame( 18, $saved['styles']['font_size'] );
+		$this->assertSame( 'center', $saved['styles']['alignment'] );
+	}
+
 	public function test_invalid_embed_style_values_are_safely_normalized(): void {
 		$html = ( new AuthenticationFormRenderer( 'https://example.test/plugins/otp' ) )->render(
 			array(
