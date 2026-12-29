@@ -678,7 +678,7 @@ final class AuthenticationServiceTest extends TestCase {
 			array( 'label' => 'Plan', 'key' => 'plan', 'type' => 'select', 'required' => true, 'options' => array( 'Basic', 'Pro' ) ),
 			array( 'label' => 'Terms', 'key' => 'accept_terms', 'type' => 'checkbox', 'required' => true, 'options' => array() ),
 		);
-		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->set_auth_settings( $settings );
 
 		$challenge = $this->service->request_otp( '09123456786', '192.0.2.20', 'registration' );
 		$result = $this->service->verify_otp(
@@ -709,7 +709,7 @@ final class AuthenticationServiceTest extends TestCase {
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Plan', 'key' => 'plan', 'type' => 'select', 'required' => true, 'options' => array( 'Basic', 'Pro' ) ),
 		);
-		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->set_auth_settings( $settings );
 
 		$challenge = $this->service->request_otp( '09123456785', '192.0.2.21', 'registration' );
 		$result = $this->service->verify_otp(
@@ -736,7 +736,7 @@ final class AuthenticationServiceTest extends TestCase {
 		$settings['advanced']['custom_fields'] = array(
 			array( 'label' => 'Display name', 'key' => 'display_name', 'type' => 'text', 'required' => true, 'options' => array() ),
 		);
-		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->set_auth_settings( $settings );
 
 		$challenge = $this->service->request_otp( '09123456784', '192.0.2.22', 'login' );
 		$this->assertSame( '', $this->delivery->code );
@@ -843,7 +843,7 @@ final class AuthenticationServiceTest extends TestCase {
 		$this->add_verified_user( 33, '+989123456783', 'strong-password-123' );
 		$settings = Settings::defaults();
 		$settings['login_register']['max_failed_attempts'] = 2;
-		$GLOBALS['otp_test_options']['melipayamak_otp_settings'] = $settings;
+		$this->set_auth_settings( $settings );
 
 		$challenge = $this->service->request_otp( '09123456783', '192.0.2.33' );
 		$id        = $challenge['challenge_id'];
