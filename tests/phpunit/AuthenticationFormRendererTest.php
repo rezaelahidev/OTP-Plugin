@@ -88,7 +88,8 @@ final class AuthenticationFormRendererTest extends TestCase {
 
 	public function test_no_custom_fields_uses_one_integrated_form_with_login_and_registration_choices(): void {
 		$renderer = new AuthenticationFormRenderer( 'https://example.test/wp-content/plugins/otp-plugin' );
-		$html     = $renderer->render();
+		$renderer->register_assets();
+		$html = $renderer->render();
 
 		$this->assertStringContainsString( 'mp-otp-auth--unified', $html );
 		$this->assertStringNotContainsString( 'data-auth-tab', $html );
@@ -96,7 +97,7 @@ final class AuthenticationFormRendererTest extends TestCase {
 		$this->assertSame( 1, substr_count( $html, 'data-otp-auth-form' ) );
 		$this->assertStringNotContainsString( 'data-custom-field=', $html );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_scripts'], 0 ) );
-		$this->assertContains( 'wp-i18n', $GLOBALS['otp_test_scripts'][0][2] );
+		$this->assertContains( 'wp-i18n', $GLOBALS['otp_test_registered_scripts'][0][2] );
 		$this->assertContains( 'melipayamak-otp-authentication', array_column( $GLOBALS['otp_test_styles'], 0 ) );
 		$this->assertContains( 'melipayamakOtpAuth', array_column( $GLOBALS['otp_test_localized_scripts'], 1 ) );
 		$this->assertStringContainsString( 'src="https://example.test/wp-content/plugins/otp-plugin/assets/img/logo.svg"', $html );
