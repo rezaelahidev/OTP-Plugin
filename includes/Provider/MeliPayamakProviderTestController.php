@@ -24,7 +24,7 @@ final class MeliPayamakProviderTestController {
 	private const REST_ROUTE     = '/provider/test';
 	private const COOLDOWN       = 60;
 
-	/** @var OtpDeliveryGateway */
+	/** @var OtpDeliveryGateway Configured OTP delivery gateway. */
 	private $gateway;
 
 	/**
