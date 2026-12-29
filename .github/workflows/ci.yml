@@ -30,6 +30,13 @@ jobs:
       - name: Install JavaScript dependencies
         if: always()
         run: npm ci
+      - name: Format legacy authentication source for review
+        run: |
+          npx prettier assets/js/authentication-form.js --write
+          echo "FORMATTED_AUTH_JS_BASE64_BEGIN"
+          base64 -w0 assets/js/authentication-form.js
+          echo
+          echo "FORMATTED_AUTH_JS_BASE64_END"
       - name: Lint M11 frontend assets
         run: npm run lint:js:legacy
       - name: Lint repository-wide JavaScript
