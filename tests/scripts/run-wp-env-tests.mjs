@@ -56,20 +56,27 @@ const baseUrl =
 	`http://localhost:${ process.env.WP_ENV_PORT ?? '8888' }`;
 
 async function getPublishedPageId( slug ) {
-	const url = new URL( '/wp-json/wp/v2/pages', baseUrl );
-	url.searchParams.set( 'slug', slug );
+	const output = await wpEnv(
+		[
+			'run',
+			'cli',
+			'wp',
+			'post',
+			'list',
+			'--post_type=page',
+			'--post_status=publish',
+			`--name=${ slug }`,
+			'--field=ID',
+			'--format=ids',
+		],
+		{ capture: true }
+	);
+	const pageId = output
+		.trim()
+		.split( /\\s+/ )
+		.find( ( value ) => /^\\d+$/.test( value ) );
 
-	const response = await fetch( url );
-	const responseBody = await response.text();
-	if ( ! response.ok ) {
-		throw new Error(
-			`Could not look up the E2E fixture page (${ response.status }): ${ responseBody.slice( 0, 1000 ) }`
-		);
-	}
-
-	const pages = JSON.parse( responseBody );
-	const page = pages.find( ( item ) => item.slug === slug );
-	return page ? String( page.id ) : '';
+	return pageId ?? '';
 }
 
 let environmentMayBeRunning = false;
