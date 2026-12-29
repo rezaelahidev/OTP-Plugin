@@ -251,12 +251,11 @@ final class AuthenticationLoginPathController {
 
 		$args        = array();
 		$redirect_to = isset( $_REQUEST['redirect_to'] ) && is_string( $_REQUEST['redirect_to'] )
-			? wp_unslash( $_REQUEST['redirect_to'] )
+			? sanitize_text_field( wp_unslash( $_REQUEST['redirect_to'] ) )
 			: '';
 		if ( false !== strpos( $redirect_to, '\\' ) ) {
 			$redirect_to = '';
 		}
-		$redirect_to = sanitize_text_field( $redirect_to );
 		$redirect    = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
 		if ( '' !== $redirect ) {
 			$args['redirect_to'] = $redirect;
@@ -340,12 +339,11 @@ final class AuthenticationLoginPathController {
 
 		$destination = $route['url'];
 		$redirect_to = isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] )
-			? wp_unslash( $_GET['redirect_to'] )
+			? sanitize_text_field( wp_unslash( $_GET['redirect_to'] ) )
 			: '';
 		if ( false !== strpos( $redirect_to, '\\' ) ) {
 			$redirect_to = '';
 		}
-		$redirect_to = sanitize_text_field( $redirect_to );
 		$redirect    = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
 		if ( '' !== $redirect ) {
 			$destination = add_query_arg( 'redirect_to', $redirect, $destination );
