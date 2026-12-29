@@ -165,12 +165,14 @@
 }
 
 @media (max-width: 420px) {
+
 	.mp-otp-auth__delivery-options {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.mp-otp-auth__delivery-option {
 		transition: none;
 	}

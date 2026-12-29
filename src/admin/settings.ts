@@ -385,7 +385,13 @@ export function resetSettingsTab(
 
 	switch ( tabId ) {
 		case 'general':
-			next.delivery = { ...defaults.delivery, channels: { sms: { ...defaults.delivery.channels.sms }, voice: { ...defaults.delivery.channels.voice } } };
+			next.delivery = {
+				...defaults.delivery,
+				channels: {
+					sms: { ...defaults.delivery.channels.sms },
+					voice: { ...defaults.delivery.channels.voice },
+				},
+			};
 			next.otp.sender_mode = defaults.otp.sender_mode;
 			next.otp.sender_line = defaults.otp.sender_line;
 			next.otp.custom_message = defaults.otp.custom_message;
@@ -475,7 +481,9 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isBoolean( settings.delivery.channels.sms.enabled ) &&
 		isRecord( settings.delivery.channels.voice ) &&
 		isBoolean( settings.delivery.channels.voice.enabled ) &&
-		[ '', 'sms', 'voice' ].includes( settings.delivery.default_channel as string ) &&
+		[ '', 'sms', 'voice' ].includes(
+			settings.delivery.default_channel as string
+		) &&
 		isRecord( settings.credentials ) &&
 		typeof settings.credentials.auth_model === 'string' &&
 		[
@@ -557,13 +565,9 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isNumber( settings.otp.expiry_seconds ) &&
 		isNumber( settings.otp.resend_delay_seconds ) &&
 		typeof settings.otp.sender_mode === 'string' &&
-		[
-			'unconfigured',
-			'default',
-			'specific',
-			'service',
-			'smart',
-		].includes( settings.otp.sender_mode ) &&
+		[ 'unconfigured', 'default', 'specific', 'service', 'smart' ].includes(
+			settings.otp.sender_mode
+		) &&
 		isString( settings.otp.sender_line ) &&
 		isString( settings.otp.custom_message ) &&
 		Array.isArray( settings.otp.smart_backup_lines ) &&
@@ -615,26 +619,83 @@ export function validateSettings(
 		settings.delivery.channels.sms.enabled ? 'sms' : '',
 		settings.delivery.channels.voice.enabled ? 'voice' : '',
 	].filter( Boolean );
-	if ( enabledChannels.length === 0 && settings.delivery.default_channel !== '' ) {
-		errors[ 'delivery.default_channel' ] = __( 'Choose an enabled delivery channel as the default.', 'melipayamak-otp' );
-	} else if ( enabledChannels.length > 0 && ! enabledChannels.includes( settings.delivery.default_channel ) ) {
-		errors[ 'delivery.default_channel' ] = __( 'Choose an enabled delivery channel as the default.', 'melipayamak-otp' );
+	if (
+		enabledChannels.length === 0 &&
+		settings.delivery.default_channel !== ''
+	) {
+		errors[ 'delivery.default_channel' ] = __(
+			'Choose an enabled delivery channel as the default.',
+			'melipayamak-otp'
+		);
+	} else if (
+		enabledChannels.length > 0 &&
+		! enabledChannels.includes( settings.delivery.default_channel )
+	) {
+		errors[ 'delivery.default_channel' ] = __(
+			'Choose an enabled delivery channel as the default.',
+			'melipayamak-otp'
+		);
 	}
-	if ( settings.delivery.channels.sms.enabled && settings.otp.sender_mode === 'unconfigured' ) {
-		errors[ 'delivery.channels.sms.enabled' ] = __( 'Configure an SMS sender method before enabling SMS delivery.', 'melipayamak-otp' );
-	} else if ( settings.delivery.channels.sms.enabled && settings.credentials.auth_model !== 'legacy_webservice' ) {
-		errors[ 'delivery.channels.sms.enabled' ] = __( 'Select the Legacy WebService profile above before enabling SMS delivery.', 'melipayamak-otp' );
-	} else if ( settings.delivery.channels.sms.enabled && ( ! settings.credentials.legacy_webservice.username_configured || ! settings.credentials.legacy_webservice.password_configured ) ) {
-		errors[ 'delivery.channels.sms.enabled' ] = __( 'Save both Legacy WebService username and password before enabling SMS delivery.', 'melipayamak-otp' );
-	} else if ( settings.delivery.channels.sms.enabled && settings.credentials.auth_model !== 'legacy_webservice' ) {
-		errors[ 'delivery.channels.sms.enabled' ] = __( 'Select the Legacy WebService profile above before enabling SMS delivery.', 'melipayamak-otp' );
-	} else if ( settings.delivery.channels.sms.enabled && ( ! settings.credentials.legacy_webservice.username_configured || ! settings.credentials.legacy_webservice.password_configured ) ) {
-		errors[ 'delivery.channels.sms.enabled' ] = __( 'Save both Legacy WebService username and password before enabling SMS delivery.', 'melipayamak-otp' );
+	if (
+		settings.delivery.channels.sms.enabled &&
+		settings.otp.sender_mode === 'unconfigured'
+	) {
+		errors[ 'delivery.channels.sms.enabled' ] = __(
+			'Configure an SMS sender method before enabling SMS delivery.',
+			'melipayamak-otp'
+		);
+	} else if (
+		settings.delivery.channels.sms.enabled &&
+		settings.credentials.auth_model !== 'legacy_webservice'
+	) {
+		errors[ 'delivery.channels.sms.enabled' ] = __(
+			'Select the Legacy WebService profile above before enabling SMS delivery.',
+			'melipayamak-otp'
+		);
+	} else if (
+		settings.delivery.channels.sms.enabled &&
+		( ! settings.credentials.legacy_webservice.username_configured ||
+			! settings.credentials.legacy_webservice.password_configured )
+	) {
+		errors[ 'delivery.channels.sms.enabled' ] = __(
+			'Save both Legacy WebService username and password before enabling SMS delivery.',
+			'melipayamak-otp'
+		);
+	} else if (
+		settings.delivery.channels.sms.enabled &&
+		settings.credentials.auth_model !== 'legacy_webservice'
+	) {
+		errors[ 'delivery.channels.sms.enabled' ] = __(
+			'Select the Legacy WebService profile above before enabling SMS delivery.',
+			'melipayamak-otp'
+		);
+	} else if (
+		settings.delivery.channels.sms.enabled &&
+		( ! settings.credentials.legacy_webservice.username_configured ||
+			! settings.credentials.legacy_webservice.password_configured )
+	) {
+		errors[ 'delivery.channels.sms.enabled' ] = __(
+			'Save both Legacy WebService username and password before enabling SMS delivery.',
+			'melipayamak-otp'
+		);
 	}
-	if ( settings.delivery.channels.voice.enabled && settings.credentials.auth_model !== 'legacy_webservice' ) {
-		errors[ 'delivery.channels.voice.enabled' ] = __( 'Select the Legacy WebService profile before enabling voice delivery.', 'melipayamak-otp' );
-	} else if ( settings.delivery.channels.voice.enabled && ( ! settings.credentials.legacy_webservice.username_configured || ! settings.credentials.legacy_webservice.password_configured ) ) {
-		errors[ 'delivery.channels.voice.enabled' ] = __( 'Save both Legacy WebService username and password before enabling voice delivery.', 'melipayamak-otp' );
+	if (
+		settings.delivery.channels.voice.enabled &&
+		settings.credentials.auth_model !== 'legacy_webservice'
+	) {
+		errors[ 'delivery.channels.voice.enabled' ] = __(
+			'Select the Legacy WebService profile before enabling voice delivery.',
+			'melipayamak-otp'
+		);
+	} else if (
+		settings.delivery.channels.voice.enabled &&
+		( ! settings.credentials.legacy_webservice.username_configured ||
+			! settings.credentials.legacy_webservice.password_configured )
+	) {
+		errors[ 'delivery.channels.voice.enabled' ] = __(
+			'Save both Legacy WebService username and password before enabling voice delivery.',
+			'melipayamak-otp'
+		);
 	}
 	const checkInteger = (
 		path: string,

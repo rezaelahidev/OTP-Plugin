@@ -71,7 +71,10 @@ function ProviderDescriptionList( {
 
 function getSmsDeliveryDescription( settings: OtpSettings ): string {
 	if ( settings.otp.sender_mode === 'unconfigured' ) {
-		return __( 'First configure an SMS sender method above.', 'melipayamak-otp' );
+		return __(
+			'First configure an SMS sender method above.',
+			'melipayamak-otp'
+		);
 	}
 	if ( settings.credentials.auth_model !== 'legacy_webservice' ) {
 		return __(
@@ -88,7 +91,10 @@ function getSmsDeliveryDescription( settings: OtpSettings ): string {
 			'melipayamak-otp'
 		);
 	}
-	return __( 'Visitors can request their code by text message.', 'melipayamak-otp' );
+	return __(
+		'Visitors can request their code by text message.',
+		'melipayamak-otp'
+	);
 }
 
 function getVoiceDeliveryDescription( settings: OtpSettings ): string {
@@ -672,11 +678,16 @@ function DashboardAccountOverviewCards( {
 					aria-live="polite"
 				>
 					{ loading && __( 'Loading…', 'melipayamak-otp' ) }
-					{ ! loading && ( loadError || ! snapshot ) && __( 'Unavailable', 'melipayamak-otp' ) }
-					{ ! loading && ! loadError && snapshot && renderMetricValue(
-						snapshot.today_sent.status,
-						snapshot.today_sent.count
-					) }
+					{ ! loading &&
+						( loadError || ! snapshot ) &&
+						__( 'Unavailable', 'melipayamak-otp' ) }
+					{ ! loading &&
+						! loadError &&
+						snapshot &&
+						renderMetricValue(
+							snapshot.today_sent.status,
+							snapshot.today_sent.count
+						) }
 				</p>
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
@@ -707,7 +718,9 @@ function DashboardAccountOverviewCards( {
 					aria-live="polite"
 				>
 					{ loading && __( 'Loading…', 'melipayamak-otp' ) }
-					{ ! loading && ( loadError || ! snapshot ) && __( 'Unavailable', 'melipayamak-otp' ) }
+					{ ! loading &&
+						( loadError || ! snapshot ) &&
+						__( 'Unavailable', 'melipayamak-otp' ) }
 					{ ! loading &&
 						! loadError &&
 						snapshot &&
@@ -715,7 +728,9 @@ function DashboardAccountOverviewCards( {
 						snapshot.credits.amount !== null && (
 							<>
 								<bdi dir="ltr">
-									{ formatCreditAmount( snapshot.credits.amount ) }
+									{ formatCreditAmount(
+										snapshot.credits.amount
+									) }
 								</bdi>{ ' ' }
 								{ __( 'Rials', 'melipayamak-otp' ) }
 							</>
