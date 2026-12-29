@@ -860,7 +860,10 @@ if ( ! function_exists( 'get_userdata' ) ) {
 		$user = get_user_by( 'id', $user_id );
 		if ( $user ) {
 			foreach ( array( 'first_name', 'last_name', 'display_name', 'nickname', 'user_email' ) as $property ) {
-				if ( ! isset( $user->{$property} ) ) {
+				$meta_value = get_user_meta( $user_id, $property, true );
+				if ( '' !== $meta_value ) {
+					$user->{$property} = $meta_value;
+				} elseif ( ! isset( $user->{$property} ) ) {
 					$user->{$property} = '';
 				}
 			}
