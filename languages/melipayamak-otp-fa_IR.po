@@ -2730,3 +2730,7 @@ msgstr "به‌زودی"
 #: src/admin/components/SettingsControls.tsx
 msgid "Custom color"
 msgstr "رنگ سفارشی"
+
+#: build/index.js
+msgid "قدرت‌گرفته از "
+msgstr "قدرت‌گرفته از "
