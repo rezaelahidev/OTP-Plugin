@@ -278,10 +278,9 @@ final class AuthenticationLoginPathController {
 	 * Prevents core canonical redirects from changing the configured route.
 	 *
 	 * @param string|false $redirect_url Canonical redirect URL.
-	 * @param string       $_requested_url Requested URL.
 	 * @return string|false
 	 */
-	public function filter_redirect_canonical( $redirect_url, string $requested_url ) {
+	public function filter_redirect_canonical( $redirect_url ) {
 		$route = $this->resolve_route();
 		if ( null !== $route && $this->is_canonical_request_path( $route['path'] ) ) {
 			return false;
