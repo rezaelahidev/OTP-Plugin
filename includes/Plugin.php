@@ -177,13 +177,25 @@ final class Plugin {
 	 */
 	private $privacy_safe_logger;
 
-	/** Operational log schema lifecycle. @var LoggingSchema */
+	/**
+	 * Operational log schema lifecycle.
+	 *
+	 * @var LoggingSchema
+	 */
 	private $logging_schema;
 
-	/** Structured operational log repository. @var LoggingRepository */
+	/**
+	 * Structured operational log repository.
+	 *
+	 * @var LoggingRepository
+	 */
 	private $logging_repository;
 
-	/** Administrator-only log REST controller. @var LogsController */
+	/**
+	 * Administrator-only log REST controller.
+	 *
+	 * @var LogsController
+	 */
 	private $logs_controller;
 
 	/**
@@ -193,7 +205,11 @@ final class Plugin {
 	 */
 	private $provider_test_controller;
 
-	/** Administrator-only dashboard account overview endpoint. @var DashboardAccountOverviewController */
+	/**
+	 * Administrator-only dashboard account overview endpoint.
+	 *
+	 * @var DashboardAccountOverviewController
+	 */
 	private $dashboard_account_overview_controller;
 
 	/**
