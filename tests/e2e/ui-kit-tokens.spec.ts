@@ -121,7 +121,7 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 	const dangerButton = app.locator( '#otp-panel-general .otp-app__button--danger' ).first();
 	await expect( dangerButton ).toBeEnabled();
 	await expect( dangerButton ).toHaveCSS( 'border-radius', '50px' );
-	await expect( dangerButton ).toHaveCSS( 'background-color', 'rgb(255, 245, 245)' );
+	await expect( dangerButton ).toHaveCSS( 'background-color', 'rgb(255, 94, 94)' );
 
 	await app.locator( '#otp-tab-logs' ).click();
 	const compactButton = app.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup="dialog"]' );
