@@ -578,7 +578,10 @@ if ( ! function_exists( 'esc_attr_e' ) ) {
 
 if ( ! function_exists( 'is_rtl' ) ) {
 	function is_rtl(): bool {
-		return ! empty( $GLOBALS['otp_test_is_rtl'] );
+		if ( null !== $GLOBALS['otp_test_is_rtl'] ) {
+			return (bool) $GLOBALS['otp_test_is_rtl'];
+		}
+		return (bool) preg_match( '/^(ar|fa|he|ur)(_|$)/i', get_locale() );
 	}
 }
 
@@ -854,7 +857,15 @@ if ( ! function_exists( 'delete_option' ) ) {
 
 if ( ! function_exists( 'get_userdata' ) ) {
 	function get_userdata( int $user_id ) {
-		return get_user_by( 'id', $user_id );
+		$user = get_user_by( 'id', $user_id );
+		if ( $user ) {
+			foreach ( array( 'first_name', 'last_name', 'display_name', 'nickname', 'user_email' ) as $property ) {
+				if ( ! isset( $user->{$property} ) ) {
+					$user->{$property} = '';
+				}
+			}
+		}
+		return $user;
 	}
 }
 
@@ -918,6 +929,10 @@ if ( ! function_exists( 'wp_remote_retrieve_header' ) ) {
 	}
 }
 
+if ( ! defined( 'DAY_IN_SECONDS' ) ) {
+	define( 'DAY_IN_SECONDS', 86400 );
+}
+
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_filters']      = array();
@@ -956,7 +971,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_image_attachments'] = array();
 	$GLOBALS['otp_test_media_enqueued'] = false;
 	$GLOBALS['otp_test_unique_id'] = 0;
-	$GLOBALS['otp_test_is_rtl'] = false;
+	$GLOBALS['otp_test_is_rtl'] = null;
 	$GLOBALS['otp_test_user_logged_in'] = false;
 	$GLOBALS['otp_test_current_user_id'] = 0;
 	$GLOBALS['otp_test_is_checkout'] = false;
