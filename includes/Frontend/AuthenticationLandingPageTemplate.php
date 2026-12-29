@@ -47,6 +47,8 @@ final class AuthenticationLandingPageTemplate {
 	private $environment;
 
 	/**
+	 * Creates the plugin-owned landing-page template adapter.
+	 *
 	 * @param string        $plugin_directory Absolute plugin directory.
 	 * @param callable|null $is_block_theme Optional block-theme detector.
 	 * @param callable|null $is_page Optional queried-page detector.
