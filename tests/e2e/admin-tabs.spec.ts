@@ -119,6 +119,8 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	const styleControlIds = [
 		'authentication-template',
 		'logo-enabled',
+		'logo-alignment',
+		'site-name-position',
 		'copyright-enabled',
 		'copyright-text',
 		'style-background-color',
@@ -136,11 +138,178 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( adminApp.locator( `#${ controlId }` ) ).toBeVisible();
 	}
 
+	const colorControlIds = [
+		'style-background-color',
+		'style-text-color',
+		'style-accent-color',
+		'style-border-color',
+	];
+
+	for ( const colorControlId of colorControlIds ) {
+		const trigger = adminApp.locator( `#${ colorControlId }` );
+		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
+		await trigger.click();
+		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'true' );
+		const picker = page.locator( `#${ colorControlId }-picker` );
+		await expect( picker ).toBeVisible();
+		const popoverSurface = page.locator(
+			'.otp-app__color-popover .components-popover__content'
+		);
+		await expect( popoverSurface ).toHaveCSS(
+			'background-color',
+			'rgb(255, 255, 255)'
+		);
+		await expect( popoverSurface ).toHaveCSS( 'border-radius', '5px' );
+		await expect( popoverSurface ).not.toHaveCSS( 'box-shadow', 'none' );
+		const popoverTokens = await page
+			.locator( '.otp-app__color-popover' )
+			.evaluate( ( element ) => {
+				const styles = getComputedStyle( element );
+				return {
+					brand: styles.getPropertyValue( '--mp-brand-500' ).trim(),
+					spacing: styles.getPropertyValue( '--mp-space-4' ).trim(),
+					surface: styles.getPropertyValue( '--mp-neutral-0' ).trim(),
+					shadow: styles.getPropertyValue( '--mp-shadow-floating' ).trim(),
+				};
+			} );
+		expect( popoverTokens ).toEqual( {
+			brand: '#6ac847',
+			spacing: '15px',
+			surface: '#fff',
+			shadow: '0 10px 50px rgba(28, 76, 156, .15)',
+		} );
+		await expect( page.locator( '.otp-app__color-popover' ) ).toHaveCSS(
+			'font-family',
+			/Melipayamak OTP IRANSans/
+		);
+		const colorFields = adminApp.locator( '.otp-app__color-fields' );
+		await expect( colorFields ).toHaveCSS( 'display', 'grid' );
+		const colorFieldColumns = await colorFields.evaluate(
+			( element ) => getComputedStyle( element ).gridTemplateColumns
+		);
+		await expect( colorFieldColumns.split( ' ' ) ).toHaveLength( 2 );
+		const swatches = picker.locator( '.otp-app__color-swatches' );
+		await expect( swatches ).toHaveCSS( 'display', 'grid' );
+		await expect( swatches.locator( '.otp-app__color-option' ) ).toHaveCount( 12 );
+		await picker.getByRole( 'button', { name: 'Custom color' } ).click();
+		await expect( picker.locator( '.components-color-picker' ) ).toBeVisible();
+		await trigger.click();
+		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
+	}
+
+	const initialViewport = page.viewportSize();
+	const templateSelector = adminApp.locator( '#authentication-template' );
+	await expect( templateSelector.getByRole( 'radio' ) ).toHaveCount( 5 );
+	await expect( templateSelector.locator( '.otp-app__template-preview' ) ).toHaveCount( 5 );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'display', 'grid' );
 	await expect(
-		adminApp.locator( '#authentication-template' )
-	).toHaveValue( 'basic' );
-	await expect( adminApp.locator( '#style-content-width' ) ).toHaveValue( '0' );
-	await expect( adminApp.locator( '#style-border-radius' ) ).toHaveValue( '-1' );
+		templateSelector.getByRole( 'radio', { name: 'Basic' } )
+	).toBeChecked();
+	const tapsiTemplate = templateSelector.getByRole( 'radio', { name: 'Tapsi-inspired' } );
+	await tapsiTemplate.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( tapsiTemplate ).toBeChecked();
+	await templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } ).check();
+	await expect(
+		templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } )
+	).toBeChecked();
+	await templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } ).check();
+	await expect(
+		templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } )
+	).toBeChecked();
+	await templateSelector.getByRole( 'radio', { name: 'Basic' } ).check();
+
+	await page.setViewportSize( { width: 700, height: 900 } );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /\d+px\s+\d+px/ );
+	await page.setViewportSize( { width: 390, height: 844 } );
+	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /^\d+px$/ );
+	await page.setViewportSize( initialViewport ?? { width: 1280, height: 900 } );
+
+	const logoAlignment = adminApp.locator( '#logo-alignment' );
+	await expect( logoAlignment.getByRole( 'radio' ) ).toHaveCount( 3 );
+	await expect( logoAlignment.getByRole( 'radio', { name: 'Center' } ) ).toBeChecked();
+	await logoAlignment.getByRole( 'radio', { name: 'Left' } ).check();
+
+	await logoAlignment.getByRole( 'radio', { name: 'Left' } ).focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( logoAlignment.getByRole( 'radio', { name: 'Center' } ) ).toBeChecked();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( logoAlignment.getByRole( 'radio', { name: 'Right' } ) ).toBeChecked();
+
+	const siteNamePosition = adminApp.locator( '#site-name-position' );
+	await expect( siteNamePosition.getByRole( 'radio' ) ).toHaveCount( 4 );
+	await expect( siteNamePosition.getByRole( 'radio', { name: 'After logo' } ) ).toBeChecked();
+	await siteNamePosition.getByRole( 'radio', { name: 'Above logo' } ).check();
+
+	await siteNamePosition.getByRole( 'radio', { name: 'After logo' } ).focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( siteNamePosition.getByRole( 'radio', { name: 'Above logo' } ) ).toBeChecked();
+
+	const formAlignment = adminApp.locator( '#style-alignment' );
+	await expect( formAlignment.getByRole( 'radio' ) ).toHaveCount( 3 );
+	await formAlignment.getByRole( 'radio', { name: 'Center' } ).focus();
+	await page.keyboard.press( 'ArrowRight' );
+	await expect( formAlignment.getByRole( 'radio', { name: 'Right' } ) ).toBeChecked();
+	await formAlignment.getByRole( 'radio', { name: 'Center' } ).check();
+
+	await expect( adminApp.locator( '#copyright-text' ) ).toHaveAttribute( 'maxlength', '250' );
+	const contentWidth = adminApp.locator( '#style-content-width' );
+	const borderRadius = adminApp.locator( '#style-border-radius' );
+	await expect(
+		contentWidth.locator( '.otp-app__number-special' )
+	).toHaveAttribute( 'aria-pressed', 'true' );
+	await expect(
+		borderRadius.locator( '.otp-app__number-special' )
+	).toHaveAttribute( 'aria-pressed', 'true' );
+	await expect(
+		contentWidth.locator( '.otp-app__number-special' )
+	).toHaveText( 'Use template width' );
+	await expect(
+		borderRadius.locator( '.otp-app__number-special' )
+	).toHaveText( 'Use template default radius' );
+
+	await contentWidth.locator( '.otp-app__number-special' ).click();
+	await expect(
+		contentWidth.locator( 'input[type="range"]' )
+	).toBeVisible();
+	await expect(
+		contentWidth.locator( 'input[type="number"]' )
+	).toHaveAttribute( 'min', '280' );
+	await contentWidth.locator( '.otp-app__number-special' ).click();
+	await expect(
+		contentWidth.locator( '.otp-app__number-special' )
+	).toHaveAttribute( 'aria-pressed', 'true' );
+
+	await borderRadius.locator( '.otp-app__number-special' ).click();
+	await expect(
+		borderRadius.locator( 'input[type="range"]' )
+	).toBeVisible();
+	await expect(
+		borderRadius.locator( 'input[type="number"]' )
+	).toHaveAttribute( 'min', '0' );
+
+	for ( const rangeId of [ 'style-spacing', 'style-font-size' ] ) {
+		await expect(
+			adminApp.locator( `#${ rangeId } input[type="range"]` )
+		).toBeVisible();
+		await expect(
+			adminApp.locator( `#${ rangeId } input[type="number"]` )
+		).toBeVisible();
+	}
+
+	const alignment = adminApp.locator( '#style-alignment' );
+	await expect( alignment.getByRole( 'radio' ) ).toHaveCount( 3 );
+	await expect(
+		alignment.getByRole( 'radio', { name: 'Center' } )
+	).toBeChecked();
+	await alignment.getByRole( 'radio', { name: 'Left' } ).check();
+	await expect(
+		alignment.getByRole( 'radio', { name: 'Left' } )
+	).toBeChecked();
+	const rightAlignment = alignment.getByRole( 'radio', { name: 'Right' } );
+	await rightAlignment.focus();
+	await page.keyboard.press( 'Space' );
+	await expect( rightAlignment ).toBeChecked();
 
 	await adminApp.locator( '#otp-tab-login-register' ).click();
 	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
@@ -683,7 +852,6 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 	}
 } );
 
-
 test( 'Logs opt-in preference persists and explains its local-only behavior', async ( {
 	page,
 } ) => {
@@ -727,7 +895,6 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
 	await expect( toggle ).toBeChecked( { checked: initialEnabled } );
 } );
-
 
 test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-all', async ( {
 	page,
@@ -1244,9 +1411,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests[ requests.length - 1 ]?.nonce ).toBeTruthy();
 } );
 
-
-
-
 test( 'Logs date filters use Gregorian pickers for an English site locale', async ( {
 	page,
 } ) => {
@@ -1335,7 +1499,6 @@ test( 'Logs tab reads and clears a persisted record through real WordPress REST'
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 } );
 
-
 test( 'Logs tab shows a generic error and recovers on retry', async ( {
 	page,
 } ) => {
@@ -1382,7 +1545,6 @@ test( 'Logs tab shows a generic error and recovers on retry', async ( {
 	await expect( logsPanel.getByText( 'No log records found' ) ).toBeVisible();
 	expect( attempts ).toBe( 2 );
 } );
-
 
 test( 'Logs tab preserves loaded rows and labels them stale when pagination fails', async ( {
 	page,
