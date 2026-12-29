@@ -30,13 +30,6 @@ jobs:
       - name: Install JavaScript dependencies
         if: always()
         run: npm ci
-      - name: Format legacy authentication source for review
-        run: |
-          npx eslint --fix assets/js/authentication-form.js
-          echo "FORMATTED_AUTH_JS_BASE64_BEGIN"
-          base64 -w0 assets/js/authentication-form.js
-          echo
-          echo "FORMATTED_AUTH_JS_BASE64_END"
       - name: Lint M11 frontend assets
         run: npm run lint:js:legacy
       - name: Lint repository-wide JavaScript
@@ -77,6 +70,7 @@ jobs:
     env:
       WP_ENV_PHP_VERSION: ${{ matrix.php-version }}
       WP_DEVELOP_DIR: ${{ github.workspace }}/wordpress-develop
+      WP_TESTS_DIR: ${{ github.workspace }}/wordpress-develop/tests/phpunit
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -118,6 +112,7 @@ jobs:
         if: always()
         run: composer run phpcs
       - name: Install JavaScript dependencies
+        if: always()
         run: npm ci
       - name: Install Chromium for WordPress E2E tests
         if: always()
