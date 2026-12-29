@@ -16,7 +16,12 @@ use WP_Error;
  */
 final class UnavailableOtpDeliveryGateway implements OtpDeliveryGateway {
 
-	/** Checks whether a delivery channel is configured and available. */
+	/**
+	 * Checks whether a delivery channel is configured and available.
+	 *
+	 * @param string $channel Requested delivery channel.
+	 * @return bool Always false for the unconfigured gateway.
+	 */
 	public function is_available( string $channel ): bool {
 		return false;
 	}
