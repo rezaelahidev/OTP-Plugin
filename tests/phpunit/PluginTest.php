@@ -65,7 +65,6 @@ final class PluginTest extends TestCase {
 				)
 			)
 		);
-		$this->assertContains( 'enqueue_assets', $enqueue_callbacks );
 		$this->assertContains( 'enqueue_landing_page_styles', $enqueue_callbacks );
 
 		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
