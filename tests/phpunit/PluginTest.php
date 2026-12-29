@@ -68,7 +68,7 @@ final class PluginTest extends TestCase {
 		$this->assertContains( 'enqueue_landing_page_styles', $enqueue_callbacks );
 
 		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
-		$this->assertCount( 5, $GLOBALS['otp_test_activation_hooks'] );
+		$this->assertCount( 4, $GLOBALS['otp_test_activation_hooks'] );
 		$this->assertSame( 'activate', $GLOBALS['otp_test_activation_hooks'][0][1][1] );
 		$this->assertSame( 'activate', $GLOBALS['otp_test_activation_hooks'][1][1][1] );
 		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][2][1][1] );
