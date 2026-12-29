@@ -4,6 +4,7 @@
  *
  * @package MelipayamakOTP
  */
+
 declare(strict_types=1);
 
 namespace Melipayamak\Otp\Logging;
@@ -27,6 +28,7 @@ final class LoggingRepository {
 	 * Creates the repository.
 	 *
 	 * @param object|null $database Optional wpdb-compatible connection for tests.
+	 * @throws \InvalidArgumentException When the database connection is unavailable.
 	 */
 	public function __construct( $database = null ) {
 		if ( null === $database ) {
@@ -44,7 +46,12 @@ final class LoggingRepository {
 		return $this->database->prefix . LoggingSchema::TABLE_SUFFIX;
 	}
 
-	/** Persists only the fixed record DTO supplied by the logger. */
+	/**
+	 * Persists only the fixed record DTO supplied by the logger.
+	 *
+	 * @param array $record Validated operational log record.
+	 * @return bool Whether the record was stored.
+	 */
 	public function insert( array $record ): bool {
 		$data    = array(
 			'created_at'   => $record['created_at'],
@@ -62,7 +69,12 @@ final class LoggingRepository {
 		return false !== $this->database->insert( $this->get_table_name(), $data, $formats );
 	}
 
-	/** Returns a bounded newest-first cursor page. */
+	/**
+	 * Returns a bounded newest-first cursor page.
+	 *
+	 * @param array $filters Validated query filters.
+	 * @return array|WP_Error Result page or a storage error.
+	 */
 	public function query( array $filters = array() ) {
 		$where = array( '1=1' );
 		$args  = array();
@@ -113,7 +125,13 @@ final class LoggingRepository {
 		);
 	}
 
-	/** Deletes at most the requested number of expired records. */
+	/**
+	 * Deletes at most the requested number of expired records.
+	 *
+	 * @param string $cutoff UTC expiration cutoff.
+	 * @param int    $batch_size Maximum rows to delete.
+	 * @return int Number of deleted rows.
+	 */
 	public function cleanup_expired( string $cutoff, int $batch_size = 500 ): int {
 		$batch_size = max( 1, min( 500, $batch_size ) );
 		$sql        = $this->database->prepare(
@@ -125,7 +143,13 @@ final class LoggingRepository {
 		return false === $result ? 0 : (int) $result;
 	}
 
-	/** Removes oldest rows in a bounded batch when the site cap is exceeded. */
+	/**
+	 * Removes oldest rows in a bounded batch when the site cap is exceeded.
+	 *
+	 * @param int $maximum Maximum retained rows.
+	 * @param int $batch_size Maximum rows to delete.
+	 * @return int Number of deleted rows.
+	 */
 	public function trim_to_limit( int $maximum = 10000, int $batch_size = 500 ): int {
 		$maximum    = max( 1, $maximum );
 		$batch_size = max( 1, min( 500, $batch_size ) );
@@ -143,7 +167,14 @@ final class LoggingRepository {
 		return false === $result ? 0 : (int) $result;
 	}
 
-	/** Runs one retention and capacity pass under the shared management lock. */
+	/**
+	 * Runs one retention and capacity pass under the shared management lock.
+	 *
+	 * @param string $cutoff UTC expiration cutoff.
+	 * @param int    $maximum Maximum retained rows.
+	 * @param int    $batch_size Maximum rows to process.
+	 * @return bool Whether the cleanup lock was acquired and the pass completed.
+	 */
 	public function cleanup( string $cutoff, int $maximum = 10000, int $batch_size = 500 ): bool {
 		$token = $this->acquire_management_lock();
 		if ( false === $token ) {
@@ -158,7 +189,12 @@ final class LoggingRepository {
 		}
 	}
 
-	/** Indicates whether expired records remain after a bounded cleanup pass. */
+	/**
+	 * Indicates whether expired records remain after a bounded cleanup pass.
+	 *
+	 * @param string $cutoff UTC expiration cutoff.
+	 * @return bool Whether expired records remain.
+	 */
 	public function has_expired_before( string $cutoff ): bool {
 		$sql = $this->database->prepare(
 			'SELECT id FROM ' . $this->get_table_name() . ' WHERE created_at < %s LIMIT 1',
@@ -167,14 +203,25 @@ final class LoggingRepository {
 		return null !== $this->database->get_var( $sql );
 	}
 
-	/** Indicates whether the site is still above its configured row cap. */
+	/**
+	 * Indicates whether the site is still above its configured row cap.
+	 *
+	 * @param int $maximum Maximum retained rows.
+	 * @return bool Whether the row cap is exceeded.
+	 */
 	public function is_over_limit( int $maximum = 10000 ): bool {
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- The table name is derived from the trusted wpdb prefix and fixed suffix.
 		$count = (int) $this->database->get_var( 'SELECT COUNT(*) FROM ' . $this->get_table_name() );
 		return $count > $maximum;
 	}
 
-	/** Checks whether another bounded cleanup pass is required. */
+	/**
+	 * Checks whether another bounded cleanup pass is required.
+	 *
+	 * @param string $cutoff UTC expiration cutoff.
+	 * @param int    $maximum Maximum retained rows.
+	 * @return bool Whether more cleanup work remains.
+	 */
 	public function has_cleanup_work( string $cutoff, int $maximum = 10000 ): bool {
 		return $this->has_expired_before( $cutoff ) || $this->is_over_limit( $maximum );
 	}
@@ -246,7 +293,12 @@ final class LoggingRepository {
 		return $token;
 	}
 
-	/** Releases the shared lock only when this operation still owns it. */
+	/**
+	 * Releases the shared lock only when this operation still owns it.
+	 *
+	 * @param string $token Lock ownership token.
+	 * @return void
+	 */
 	private function release_management_lock( string $token ): void {
 		$lock_name = 'melipayamak_otp_logs_management_lock';
 		$current   = get_option( $lock_name, false );
