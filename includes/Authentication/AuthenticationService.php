@@ -72,7 +72,9 @@ final class AuthenticationService {
 	 *
 	 * @param mixed  $phone User-supplied phone number.
 	 * @param string $ip_address Remote address used only for a keyed rate-limit hash.
-	 * @param string $purpose login, registration, or password_reset.
+	 * @param string      $purpose login, registration, or password_reset.
+	 * @param string|null $channel Requested delivery channel.
+	 * @param string|null $resend_challenge_id Existing challenge identifier for a resend.
 	 * @return array|WP_Error
 	 */
 	public function request_otp( $phone, string $ip_address, string $purpose = 'login', $channel = null, $resend_challenge_id = null ) {
