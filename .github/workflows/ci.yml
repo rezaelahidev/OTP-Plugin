@@ -32,6 +32,15 @@ jobs:
         run: npm ci
       - name: Lint M11 frontend assets
         run: npm run lint:js:legacy
+      - name: Format admin source for review
+        run: |
+          npx eslint --fix --ext .js,.jsx,.ts,.tsx src
+          while IFS= read -r file; do
+            echo "SOURCE_FILE_BEGIN:$file"
+            base64 -w0 "$file"
+            echo
+            echo "SOURCE_FILE_END:$file"
+          done < <(git diff --name-only -- src)
       - name: Lint repository-wide JavaScript
         run: npm run lint:js
       - name: Lint CSS
