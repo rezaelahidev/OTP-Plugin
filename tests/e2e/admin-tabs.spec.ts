@@ -1659,8 +1659,10 @@ test( 'Styles settings persist after save and reload without changing the saved 
 			copyrightText: value( '#copyright-text' ),
 			spacing: value( '#style-spacing input[type="number"]' ),
 			fontSize: value( '#style-font-size input[type="number"]' ),
-			borderRadius: value( '#style-border-radius input[type="number"]' ),
-			contentWidth: value( '#style-content-width input[type="number"]' ),
+			borderRadius: document.querySelector( '#style-border-radius input[type="number"]' )?.value ?? '',
+			contentWidth: document.querySelector( '#style-content-width input[type="number"]' )?.value ?? '',
+			borderRadiusSpecial: document.querySelector( '#style-border-radius .otp-app__number-special' )?.getAttribute( 'aria-pressed' ) === 'true',
+			contentWidthSpecial: document.querySelector( '#style-content-width .otp-app__number-special' )?.getAttribute( 'aria-pressed' ) === 'true',
 		};
 	} );
 
@@ -1686,8 +1688,16 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		await adminApp.locator( '#copyright-text' ).fill( original.copyrightText );
 		await adminApp.locator( '#style-spacing input[type="number"]' ).fill( original.spacing );
 		await adminApp.locator( '#style-font-size input[type="number"]' ).fill( original.fontSize );
-		await adminApp.locator( '#style-border-radius input[type="number"]' ).fill( original.borderRadius );
-		await adminApp.locator( '#style-content-width input[type="number"]' ).fill( original.contentWidth );
+		if ( original.borderRadiusSpecial ) {
+			await adminApp.locator( '#style-border-radius .otp-app__number-special' ).click();
+		} else {
+			await adminApp.locator( '#style-border-radius input[type="number"]' ).fill( original.borderRadius );
+		}
+		if ( original.contentWidthSpecial ) {
+			await adminApp.locator( '#style-content-width .otp-app__number-special' ).click();
+		} else {
+			await adminApp.locator( '#style-content-width input[type="number"]' ).fill( original.contentWidth );
+		}
 		await saveButton.click();
 		await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
 	};
@@ -1703,6 +1713,14 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		await adminApp.locator( '#copyright-text' ).fill( 'M27 regression persistence verification' );
 		await adminApp.locator( '#style-spacing input[type="number"]' ).fill( '28' );
 		await adminApp.locator( '#style-font-size input[type="number"]' ).fill( '18' );
+		const radiusSpecial = adminApp.locator( '#style-border-radius .otp-app__number-special' );
+		const widthSpecial = adminApp.locator( '#style-content-width .otp-app__number-special' );
+		if ( await radiusSpecial.getAttribute( 'aria-pressed' ) === 'true' ) {
+			await radiusSpecial.click();
+		}
+		if ( await widthSpecial.getAttribute( 'aria-pressed' ) === 'true' ) {
+			await widthSpecial.click();
+		}
 		await adminApp.locator( '#style-border-radius input[type="number"]' ).fill( '14' );
 		await adminApp.locator( '#style-content-width input[type="number"]' ).fill( '640' );
 
