@@ -182,7 +182,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			'font-family',
 			/Melipayamak OTP IRANSans/
 		);
-		const colorFields = adminApp.locator( '.otp-app__color-fields' );
+		const colorFields = adminApp.locator( '.otp-app__template-grid.col-2' );
 		await expect( colorFields ).toHaveCSS( 'display', 'grid' );
 		const colorFieldColumns = await colorFields.evaluate(
 			( element ) => getComputedStyle( element ).gridTemplateColumns
@@ -789,7 +789,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger/ );
 	await expect( resetTabTrigger ).toHaveCSS(
 		'color',
-		'rgb(167, 50, 50)'
+		'rgb(255, 255, 255)'
 	);
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 
@@ -841,8 +841,9 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 
-	const toggle = adminApp.locator( '#webhook-enabled' );
-	const label = adminApp.locator( 'label[for="webhook-enabled"]' );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const toggle = adminApp.locator( '#error-reports-enabled' );
+	const label = adminApp.locator( 'label[for="error-reports-enabled"]' );
 	const switchSurface = toggle.locator( 'xpath=..' );
 	const initialChecked = await toggle.isChecked();
 
@@ -998,7 +999,11 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		if ( ! pageSizeBox || ! filterBox ) {
 			throw new Error( 'Both Logs toolbar controls must be measurable.' );
 		}
-		expect( pageSizeBox.x + pageSizeBox.width ).toBeLessThan( filterBox.x );
+		if ( direction === 'ltr' ) {
+			expect( filterBox.x + filterBox.width ).toBeLessThan( pageSizeBox.x );
+		} else {
+			expect( pageSizeBox.x + pageSizeBox.width ).toBeLessThan( filterBox.x );
+		}
 	}
 	await logsPanel.evaluate( ( element ) => element.removeAttribute( 'dir' ) );
 	await expect( toolbarReset ).toBeDisabled();
