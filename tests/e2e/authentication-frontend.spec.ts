@@ -46,7 +46,7 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	const forms = page.locator( '.mp-otp-auth' );
 	await expect( forms ).toHaveCount( 3 );
 	await expect( forms.nth( 0 ).locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
-	await expect( forms.nth( 0 ).locator( 'input[type="tel"]' ) ).toBeVisible();
+	await expect( forms.nth( 0 ).locator( 'input[type="tel"]:visible' ) ).toBeVisible();
 
 	const customizedForm = forms.nth( 1 );
 	await expect( customizedForm ).toHaveClass( /mp-otp-auth--template-snapp/ );
