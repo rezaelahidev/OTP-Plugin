@@ -149,7 +149,7 @@ final class LoggingSchema {
 		global $wpdb;
 		$table = $this->get_table_name();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- The table name is derived from the trusted wpdb prefix and fixed suffix.
-		$count = $wpdb->get_var( "SELECT id FROM {$table} LIMIT 1" );
+		$count = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i LIMIT 1', $table ) );
 		return null !== $count;
 	}
 }
