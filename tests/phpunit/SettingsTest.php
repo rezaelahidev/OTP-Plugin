@@ -935,4 +935,80 @@ final class SettingsTest extends TestCase {
 		);
 	}
 
+
+	public function test_styles_choice_values_and_branding_limits_round_trip(): void {
+		$settings = new Settings();
+		$settings->activate();
+
+		$templates = array( 'basic', 'digikala', 'snapp', 'tapsi', 'occasion' );
+		foreach ( $templates as $template ) {
+			$submitted = Settings::defaults();
+			$submitted['login_register']['template_id'] = $template;
+			$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertIsArray( $result, $template );
+			$this->assertSame( $template, $result['login_register']['template_id'] );
+			$this->assertSame( $result, Settings::get_settings() );
+		}
+
+		$choices = array(
+			array( 'alignment' => 'left', 'logo_alignment' => 'center', 'site_name_position' => 'before' ),
+			array( 'alignment' => 'center', 'logo_alignment' => 'right', 'site_name_position' => 'after' ),
+			array( 'alignment' => 'right', 'logo_alignment' => 'left', 'site_name_position' => 'above' ),
+			array( 'alignment' => 'left', 'logo_alignment' => 'right', 'site_name_position' => 'below' ),
+		);
+		foreach ( $choices as $choice ) {
+			$submitted = Settings::defaults();
+			$submitted['styles'] = array_merge(
+				$submitted['styles'],
+				$choice,
+				array(
+					'logo_enabled'      => false,
+					'copyright_enabled' => false,
+					'site_name'         => str_repeat( 'S', 100 ),
+					'copyright_text'    => str_repeat( 'C', 250 ),
+				)
+			);
+
+			$result = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertIsArray( $result );
+			foreach ( $choice as $field => $value ) {
+				$this->assertSame( $value, $result['styles'][ $field ], $field );
+			}
+			$this->assertFalse( $result['styles']['logo_enabled'] );
+			$this->assertFalse( $result['styles']['copyright_enabled'] );
+			$this->assertSame( str_repeat( 'S', 100 ), $result['styles']['site_name'] );
+			$this->assertSame( str_repeat( 'C', 250 ), $result['styles']['copyright_text'] );
+			$this->assertSame( $result, Settings::get_settings() );
+		}
+	}
+
+	public function test_styles_reject_invalid_choice_values_boolean_types_and_text_overflow(): void {
+		$settings = new Settings();
+		$settings->activate();
+
+		$invalid_values = array(
+			'alignment'         => array( 'justify', 'styles.alignment' ),
+			'logo_alignment'    => array( 'justify', 'styles.logo_alignment' ),
+			'site_name_position'=> array( 'middle', 'styles.site_name_position' ),
+			'site_name'         => array( str_repeat( 'S', 101 ), 'styles.site_name' ),
+			'copyright_text'    => array( str_repeat( 'C', 251 ), 'styles.copyright_text' ),
+			'logo_attachment_id'=> array( -1, 'styles.logo_attachment_id' ),
+		);
+		foreach ( $invalid_values as $field => $case ) {
+			$submitted = Settings::defaults();
+			$submitted['styles'][ $field ] = $case[0];
+			$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertInstanceOf( WP_Error::class, $error, $field );
+			$this->assertSame( $case[1], $error->get_error_data()['field'], $field );
+		}
+
+		foreach ( array( 'logo_enabled', 'copyright_enabled' ) as $field ) {
+			$submitted = Settings::defaults();
+			$submitted['styles'][ $field ] = 'false';
+			$error = $settings->save_settings( new WP_REST_Request( $submitted ) );
+			$this->assertInstanceOf( WP_Error::class, $error, $field );
+			$this->assertSame( 'styles.' . $field, $error->get_error_data()['field'], $field );
+		}
+	}
+
 }
