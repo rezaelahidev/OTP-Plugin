@@ -67,9 +67,8 @@ function parsePo( source ) {
 	return catalog;
 }
 
-// Read the source catalog captured before build and Jed JSON generation.
-// This keeps stale-but-still-shipped script messages available for comparison.
-const canonicalPoPath = path.join( tmpdir(), 'melipayamak-otp-fa_IR-source.po' );
+// Use the active, msgmerge-updated catalog for both Jed generation and validation.
+const canonicalPoPath = path.join( tmpdir(), 'melipayamak-otp-current.po' );
 const canonicalPo = existsSync( canonicalPoPath )
 	? readFileSync( canonicalPoPath, 'utf8' )
 	: read( 'languages/melipayamak-otp-fa_IR.po' );
