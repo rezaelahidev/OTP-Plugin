@@ -73,16 +73,23 @@ function isCountMetric( value: unknown ): value is DashboardCountMetric {
 	}
 
 	const metric = value as Partial< DashboardCountMetric >;
-	return (
-		[ 'available', 'unavailable', 'error' ].includes(
+	if (
+		! [ 'available', 'unavailable', 'error' ].includes(
 			metric.status as string
-		) &&
-		( metric.count === null ||
-			( Number.isSafeInteger( metric.count ) && metric.count >= 0 ) ) &&
-		( metric.status === 'available'
-			? metric.count !== null
-			: metric.count === null )
-	);
+		)
+	) {
+		return false;
+	}
+
+	if ( metric.status === 'available' ) {
+		return (
+			typeof metric.count === 'number' &&
+			Number.isSafeInteger( metric.count ) &&
+			metric.count >= 0
+		);
+	}
+
+	return metric.count === null;
 }
 
 function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
