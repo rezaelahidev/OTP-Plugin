@@ -109,8 +109,12 @@ final class AuthenticationFormRenderer {
 
 		ob_start();
 		?>
-		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>"<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute is assembled with esc_url() above.
-			echo $redirect_attribute; ?>>
+		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>"
+		<?php
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute is assembled with esc_url() above.
+			echo $redirect_attribute;
+		?>
+			>
 			<?php if ( 'occasion' === $template_id ) : ?>
 				<div class="mp-otp-auth__occasion-art" aria-hidden="true">
 					<svg class="mp-otp-auth__yalda-scene" viewBox="0 0 640 220" preserveAspectRatio="xMidYMin slice" focusable="false">
