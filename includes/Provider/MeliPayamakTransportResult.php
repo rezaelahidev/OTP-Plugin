@@ -15,10 +15,10 @@ namespace Melipayamak\Otp\Provider;
 final class MeliPayamakTransportResult {
 
 		/**
-	 * Provider-assigned receipt identifier.
-	 *
-	 * @var string
-	 */
+		 * Provider-assigned receipt identifier.
+		 *
+		 * @var string
+		 */
 	private $receipt_id;
 
 	/**
