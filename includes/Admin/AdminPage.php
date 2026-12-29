@@ -43,7 +43,7 @@ final class AdminPage {
 	 */
 	public function add_menu_page(): void {
 		$icon_relative_path = 'assets/icons/creator/melipayamak-mark-white.svg';
-		$icon_path = $this->plugin_directory . $icon_relative_path;
+		$icon_path          = $this->plugin_directory . $icon_relative_path;
 		$menu_icon          = 'dashicons-smartphone';
 
 		if ( is_readable( $icon_path ) ) {
