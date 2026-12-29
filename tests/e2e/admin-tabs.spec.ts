@@ -1641,7 +1641,9 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 test( 'Styles settings persist after save and reload without changing the saved baseline', async ( {
 	page,
 } ) => {
-	test.setTimeout( 180_000 );
+	test.setTimeout( 120_000 );
+	page.setDefaultTimeout( 15_000 );
+	page.setDefaultNavigationTimeout( 30_000 );
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-styles' ).click();
 

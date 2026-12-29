@@ -187,7 +187,7 @@ export function ColorPickerControl( {
 						open={ isOpen }
 						popoverProps={ {
 							className: 'otp-app__color-popover',
-							placement: 'bottom-start',
+							placement: 'top-start',
 							noArrow: true,
 						} }
 						renderContent={ () => (

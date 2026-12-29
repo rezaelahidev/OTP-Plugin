@@ -2304,14 +2304,25 @@
 	margin-left: var(--otp-space-2);
 }
 
-:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__field-action,
-:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__button--compact-secondary {
+:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__field-action {
 	border: 2px solid var(--mp-brand-500);
 	border-radius: var(--mp-radius-pill);
 	padding: 7px var(--mp-space-5);
 	background: var(--otp-brand-500);
 	box-shadow: none;
 	color: var(--otp-neutral-0);
+	font-size: var(--mp-fs-body);
+	font-weight: 400;
+	line-height: 1.5;
+}
+
+:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__button--compact-secondary {
+	border: 2px solid var(--mp-brand-500);
+	border-radius: var(--mp-radius-pill);
+	padding: 7px var(--mp-space-5);
+	background: var(--mp-neutral-0);
+	box-shadow: none;
+	color: var(--mp-brand-500);
 	font-size: var(--mp-fs-body);
 	font-weight: 400;
 	line-height: 1.5;
@@ -2355,6 +2366,10 @@
 	color: var(--mp-neutral-700);
 	font-size: var(--mp-fs-md);
 	font-weight: 400;
+}
+
+:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .components-button.button.otp-app__logs-icon-button {
+	min-height: 38px !important;
 }
 
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__logs-icon-button {

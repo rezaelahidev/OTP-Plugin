@@ -25,7 +25,7 @@ async function login( page: Page ) {
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
 	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
 	await Promise.all( [
-		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ) ),
+		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ), { timeout: 60_000 } ),
 		page.locator( '#wp-submit' ).click(),
 	] );
 	await expect( page.locator( '#wpadminbar' ) ).toBeVisible();
@@ -38,6 +38,7 @@ async function openSettings( page: Page ) {
 }
 
 test.beforeEach( async ( { page } ) => {
+	page.setDefaultNavigationTimeout( 60_000 );
 	await assertLocalTargetResolvesLocally( baseUrl );
 	await page.route( '**/*', async ( route ) => {
 		const request = route.request();

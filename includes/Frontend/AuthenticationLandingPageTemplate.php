@@ -82,6 +82,7 @@ final class AuthenticationLandingPageTemplate {
 		add_filter( 'template_include', array( $this, 'load_classic_template' ), 99 );
 		add_filter( 'body_class', array( $this, 'add_landing_page_body_class' ) );
 		add_filter( 'get_block_templates', array( $this, 'normalize_registered_block_template_indexes' ), PHP_INT_MAX, 3 );
+		add_filter( 'pre_get_block_template', array( $this, 'resolve_registered_block_template' ), 10, 3 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_landing_page_styles' ), 20 );
 		add_action( 'init', array( $this, 'register_block_template' ), 20 );
 	}
@@ -139,6 +140,40 @@ final class AuthenticationLandingPageTemplate {
 		}
 
 		register_block_template( $template_name, $args );
+	}
+
+	/**
+	 * Resolves the plugin-owned landing template before a same-slug theme template.
+	 *
+	 * Block themes resolve page-template metadata through the active theme namespace.
+	 * Intercept that lookup so a theme database template cannot replace this plugin's
+	 * theme-independent shell with the theme's generic page layout.
+	 *
+	 * @param mixed  $template Existing template result, when one was resolved earlier.
+	 * @param string $template_id Requested template identifier.
+	 * @param string $template_type Requested template type.
+	 * @return mixed
+	 */
+	public function resolve_registered_block_template( $template, string $template_id, string $template_type ) {
+		if ( 'wp_template' !== $template_type || ! class_exists( '\\WP_Block_Templates_Registry' ) ) {
+			return $template;
+		}
+
+		$template_parts = explode( '//', $template_id, 2 );
+		if ( 2 !== count( $template_parts ) || self::BLOCK_TEMPLATE_SLUG !== $template_parts[1] ) {
+			return $template;
+		}
+
+		$registry       = \\WP_Block_Templates_Registry::get_instance();
+		$template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
+
+		if ( ! method_exists( $registry, 'get_registered' ) ) {
+			return $template;
+		}
+
+		$registered_template = $registry->get_registered( $template_name );
+
+		return is_object( $registered_template ) ? $registered_template : $template;
 	}
 
 	/**

@@ -63,6 +63,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertContains( 'theme_page_templates', $filters );
 		$this->assertContains( 'template_include', $filters );
 		$this->assertContains( 'get_block_templates', $filters );
+		$this->assertContains( 'pre_get_block_template', $filters );
 		$this->assertContains( 'init', $actions );
 		$this->assertSame( array(), $GLOBALS['otp_test_options'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_activation_hooks'] );

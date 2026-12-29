@@ -745,17 +745,6 @@ export function LogsPanel() {
 						</div>
 						<div className="otp-app__logs-filter-actions">
 							<Button
-								variant="tertiary"
-								className="button otp-app__field-action otp-app__button--compact-secondary"
-								onClick={ resetFilters }
-								disabled={ loading }
-							>
-								<LogsTablerIcon name="refresh" />
-								<span>
-									{ __( 'Reset', 'melipayamak-otp' ) }
-								</span>
-							</Button>
-							<Button
 								variant="primary"
 								className="button button-primary"
 								onClick={ () => {
@@ -768,6 +757,17 @@ export function LogsPanel() {
 								<LogsTablerIcon name="check" />
 								<span>
 									{ __( 'Apply filters', 'melipayamak-otp' ) }
+								</span>
+							</Button>
+							<Button
+								variant="tertiary"
+								className="button otp-app__field-action otp-app__button--compact-secondary"
+								onClick={ resetFilters }
+								disabled={ loading }
+							>
+								<LogsTablerIcon name="refresh" />
+								<span>
+									{ __( 'Reset', 'melipayamak-otp' ) }
 								</span>
 							</Button>
 						</div>
