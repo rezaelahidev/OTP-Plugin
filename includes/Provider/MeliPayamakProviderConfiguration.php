@@ -78,7 +78,7 @@ final class MeliPayamakProviderConfiguration {
 			: 'unconfigured';
 		$delivery = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
 		if ( isset( $delivery['channels'] ) && is_array( $delivery['channels'] ) ) {
-			$legacy_implicit_channel = null === $channel && empty( $delivery['default_channel'] );
+			$legacy_implicit_channel = null === $channel && ! array_key_exists( 'default_channel', $delivery );
 			$channel = null === $channel && isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
 				? $delivery['default_channel']
 				: $channel;
