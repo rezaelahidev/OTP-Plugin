@@ -20,7 +20,11 @@ use Elementor\Widget_Base;
  */
 final class ElementorAuthenticationWidget extends Widget_Base {
 
-	/** @var AuthenticationFormRenderer|null Shared service survives Elementor-created widget instances. */
+	/**
+	 * Shared service survives Elementor-created widget instances.
+	 *
+	 * @var AuthenticationFormRenderer|null
+	 */
 	private static $shared_renderer;
 
 	/**
@@ -504,6 +508,13 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 
 	/**
 	 * Reads Elementor slider values and applies a bounded integer range.
+	 *
+	 * @param array  $settings Elementor widget settings.
+	 * @param string $key Setting key.
+	 * @param int    $default Default value.
+	 * @param int    $minimum Minimum allowed value.
+	 * @param int    $maximum Maximum allowed value.
+	 * @return int Bounded setting value.
 	 */
 	private function control_number( array $settings, string $key, int $default, int $minimum, int $maximum ): int {
 		$value = isset( $settings[ $key ] ) ? $settings[ $key ] : $default;
@@ -528,6 +539,8 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 	 *
 	 * Desktop values are passed through the shared renderer. Breakpoint values
 	 * are applied as scoped overrides without changing any other widget instance.
+	 *
+	 * @param array $settings Elementor widget settings.
 	 */
 	private function add_responsive_instance_styles( array $settings ): void {
 		if ( ! function_exists( 'wp_add_inline_style' ) ) {
