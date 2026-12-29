@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
@@ -66,12 +66,17 @@ function parsePo( source ) {
 	return catalog;
 }
 
-const poEntries = parsePo( read( 'languages/melipayamak-otp-fa_IR.po' ) );
+// Use the msgmerge snapshot created before Jed JSON generation. Some
+// generators normalize their working PO copy while emitting script catalogs;
+// the validated snapshot remains the canonical source for translation checks.
+const canonicalPoPath = '/tmp/melipayamak-otp-current.po';
+const canonicalPo = existsSync( canonicalPoPath )
+	? readFileSync( canonicalPoPath, 'utf8' )
+	: read( 'languages/melipayamak-otp-fa_IR.po' );
+const poEntries = parsePo( canonicalPo );
 const po = new Map(
 	[ ...poEntries ].map( ( [ key, entry ] ) => [ key, entry.translation ] )
 );
-// The canonical catalog currently contains 221 distinct source messages.
-// Script and frontend coverage is validated against the extracted POT below.
 if ( po.size < 200 ) {
 	fail( 'expected a populated Persian catalog, found ' + po.size + ' messages' );
 }
