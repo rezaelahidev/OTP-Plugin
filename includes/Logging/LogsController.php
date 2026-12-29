@@ -183,7 +183,7 @@ final class LogsController {
 	}
 
 	/** Creates a generic storage error without exposing database details. */
-	private function storage_error(): WP_Error {
+	private function storage_error( $value = null ): WP_Error {
 		return new WP_Error( 'logs_storage_unavailable', __( 'Operational logs are temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 500 ) );
 	}
 
