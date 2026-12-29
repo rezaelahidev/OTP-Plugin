@@ -98,6 +98,8 @@ final class WooCommerceClassicCheckout {
 	 * Renders the shared OTP form only on the My Account login page reached from checkout.
 	 */
 	public function render_checkout_authentication_form(): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// Read-only query marker; this path does not process or mutate submitted form data.
 		if (
 			is_user_logged_in()
 			|| ! isset( $_GET[ self::LOGIN_QUERY_ARG ] )
@@ -106,6 +108,7 @@ final class WooCommerceClassicCheckout {
 		) {
 			return;
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';
 		if ( ! is_string( $checkout_url ) || '' === $checkout_url ) {
@@ -131,6 +134,8 @@ final class WooCommerceClassicCheckout {
 	 * @return void
 	 */
 	public function render_checkout_login_redirect_field(): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// Read-only query marker; this path does not process or mutate submitted form data.
 		if (
 			! isset( $_GET[ self::LOGIN_QUERY_ARG ] )
 			|| ! is_string( $_GET[ self::LOGIN_QUERY_ARG ] )
@@ -138,6 +143,7 @@ final class WooCommerceClassicCheckout {
 		) {
 			return;
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';
 		if ( is_string( $checkout_url ) && '' !== $checkout_url ) {
