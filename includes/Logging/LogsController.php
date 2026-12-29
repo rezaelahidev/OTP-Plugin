@@ -182,12 +182,21 @@ final class LogsController {
 		);
 	}
 
-	/** Creates a generic storage error without exposing database details. */
-	private function storage_error( $value = null ): WP_Error {
+	/**
+	 * Creates a generic storage error without exposing database details.
+	 *
+	 * @return WP_Error Safe storage error.
+	 */
+	private function storage_error(): WP_Error {
 		return new WP_Error( 'logs_storage_unavailable', __( 'Operational logs are temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 500 ) );
 	}
 
-	/** Validates a strict UTC calendar date. */
+	/**
+	 * Validates a strict UTC calendar date.
+	 *
+	 * @param string $value Date value to validate.
+	 * @return bool Whether the value is a real UTC calendar date.
+	 */
 	private function is_valid_date( string $value ): bool {
 		$date   = \DateTimeImmutable::createFromFormat( '!Y-m-d', $value, new \DateTimeZone( 'UTC' ) );
 		$errors = \DateTimeImmutable::getLastErrors();
