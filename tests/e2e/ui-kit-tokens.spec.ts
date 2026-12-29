@@ -124,7 +124,7 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 	await expect( dangerButton ).toHaveCSS( 'background-color', 'rgb(255, 94, 94)' );
 
 	await app.locator( '#otp-tab-logs' ).click();
-	const compactButton = app.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup="dialog"]' );
+	const compactButton = app.locator( '.otp-app__logs-toolbar button[aria-haspopup="dialog"]' );
 	await expect( compactButton ).toHaveCSS( 'min-height', '38px' );
 	await expect( compactButton ).toHaveCSS( 'border-radius', '50px' );
 	await expect( compactButton ).toHaveCSS( 'border-top-width', '2px' );
@@ -179,7 +179,7 @@ test( 'admin panels and log filters fit supported viewports without horizontal o
 
 			if ( tabId === 'logs' && width <= 390 ) {
 				await app
-					.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup="dialog"]' )
+					.locator( '.otp-app__logs-toolbar button[aria-haspopup="dialog"]' )
 					.click();
 				const dialog = page.getByRole( 'dialog' );
 				await expect( dialog ).toBeVisible();

@@ -209,6 +209,8 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 
 		$result = $transport->send_direct_otp( $configuration, '09121234567', '654321' );
 
+		$this->assertTrue( $GLOBALS['otp_test_http_stub_called'] ?? false, 'The isolated HTTP stub must handle provider requests.' );
+		$this->assertSame( '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}', $GLOBALS['otp_test_http_last_retrieved_body'] ?? null );
 		$this->assertInstanceOf( WP_Error::class, $result );
 		$this->assertSame( 'melipayamak_insufficient_credit', $result->get_error_code() );
 		$this->assertStringNotContainsString( 'test-api-key', $result->get_error_message() );

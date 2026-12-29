@@ -900,6 +900,7 @@ if ( ! function_exists( 'sanitize_textarea_field' ) ) {
 
 if ( ! function_exists( 'wp_remote_post' ) ) {
 	function wp_remote_post( string $url, array $arguments = array() ) {
+		$GLOBALS['otp_test_http_stub_called'] = true;
 		$preempt = false;
 		foreach ( $GLOBALS['otp_test_filters'] as $filter ) {
 			if ( 'pre_http_request' !== $filter[0] ) {
@@ -910,6 +911,7 @@ if ( ! function_exists( 'wp_remote_post' ) ) {
 		// Provider transport tests use this explicit fixture as the final response source.
 		// Run filters first so they can still capture the request URL and arguments.
 		if ( array_key_exists( 'otp_test_http_response_body', $GLOBALS ) ) {
+			$GLOBALS['otp_test_http_stub_response_body'] = $GLOBALS['otp_test_http_response_body'];
 			if ( ! empty( $GLOBALS['otp_test_http_error'] ) ) {
 				return new WP_Error( 'http_request_failed', 'Simulated network failure.' );
 			}
@@ -934,7 +936,9 @@ if ( ! function_exists( 'wp_remote_post' ) ) {
 
 if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
 	function wp_remote_retrieve_body( $response ): string {
-		return is_array( $response ) && isset( $response['body'] ) ? (string) $response['body'] : '';
+		$body = is_array( $response ) && isset( $response['body'] ) ? (string) $response['body'] : '';
+		$GLOBALS['otp_test_http_last_retrieved_body'] = $body;
+		return $body;
 	}
 }
 

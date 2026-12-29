@@ -157,5 +157,12 @@ jobs:
           php wp-cli.phar --info
           chmod +x wp-cli.phar
           sudo mv wp-cli.phar /usr/local/bin/wp
+      - name: Diagnose Persian script translation source
+        run: |
+          npm run build
+          echo '--- Persian source fragments ---'
+          grep -R -n -F 'قدرت‌گرفته از ' src build || true
+          echo '--- Full Persian phrase ---'
+          grep -R -n -F 'قدرت‌گرفته از ملی پیامک' src build || true
       - name: Extract localization sources and validate Persian catalog
         run: npm run i18n:check

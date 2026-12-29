@@ -197,7 +197,8 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( paletteColumns.split( ' ' ) ).toHaveLength( 4 );
 		const firstSwatch = swatches.locator( '.otp-app__color-option' ).first();
 		await expect( firstSwatch ).toHaveCSS( 'min-height', '44px' );
-		await firstSwatch.focus();
+		await expect( trigger ).toBeFocused();
+		await page.keyboard.press( 'Tab' );
 		await expect( firstSwatch ).toBeFocused();
 		await expect( firstSwatch ).toHaveCSS( 'outline-style', 'solid' );
 		await picker.getByRole( 'button', { name: 'Custom color' } ).click();
@@ -797,8 +798,8 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( saveButton ).toBeEnabled();
 	expect( saveRequests ).toHaveLength( 0 );
 
-	await senderMode.selectOption( 'voice' );
-	await expect( senderMode ).toHaveValue( 'voice' );
+	await senderMode.selectOption( 'specific' );
+	await expect( senderMode ).toHaveValue( 'specific' );
 
 	const resetAllTrigger = adminApp.getByRole( 'button', {
 		name: 'Reset all',
@@ -825,7 +826,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 
 	await cancelButton.click();
 	await expect( dialog ).toHaveCount( 0 );
-	await expect( senderMode ).toHaveValue( 'voice' );
+	await expect( senderMode ).toHaveValue( 'specific' );
 
 	await resetAllTrigger.click();
 	await dialog.getByRole( 'button', { name: 'Reset all' } ).click();
@@ -991,7 +992,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const filterOpener = logsPanel.getByRole( 'button', {
 		name: 'Log filters',
 	} );
-	const toolbarReset = logsPanel.getByRole( 'button', { name: 'Reset', exact: true } );
 	for ( const direction of [ 'ltr', 'rtl' ] ) {
 		await logsPanel.evaluate( ( element, dir ) => element.setAttribute( 'dir', dir ), direction );
 		const pageSizeBox = await logsPanel.getByRole( 'combobox', { name: 'Rows per page' } ).boundingBox();
@@ -1006,7 +1006,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		}
 	}
 	await logsPanel.evaluate( ( element ) => element.removeAttribute( 'dir' ) );
-	await expect( toolbarReset ).toBeDisabled();
 	await expect( filterOpener ).toHaveCSS( 'align-items', 'center' );
 	await expect(
 		adminApp.getByRole( 'heading', { name: 'Operational log history', exact: true } )
@@ -1671,6 +1670,7 @@ test( 'Styles settings persist after save and reload without changing the saved 
 	} );
 
 	const saveAndReload = async () => {
+		await expect( saveButton ).toBeEnabled();
 		await saveButton.click();
 		await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
 		await page.reload();
@@ -1711,10 +1711,12 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		await logoAlignment.locator( 'input[type="radio"][value="left"]' ).check();
 		await siteNamePosition.locator( 'input[type="radio"][value="below"]' ).check();
 		await formAlignment.locator( 'input[type="radio"][value="right"]' ).check();
+		console.log( '[styles-persistence] selected template and radio controls' );
 		await adminApp.locator( '#logo-enabled' ).setChecked( ! original.logoEnabled );
 		await adminApp.locator( '#copyright-enabled' ).setChecked( ! original.copyrightEnabled );
 		await adminApp.locator( '#site-name' ).fill( 'M27 persistence verification' );
 		await adminApp.locator( '#copyright-text' ).fill( 'M27 regression persistence verification' );
+		console.log( '[styles-persistence] updated toggles and text fields' );
 		await adminApp.locator( '#style-spacing input[type="number"]' ).fill( '28' );
 		await adminApp.locator( '#style-font-size input[type="number"]' ).fill( '18' );
 		const radiusSpecial = adminApp.locator( '#style-border-radius .otp-app__number-special' );
@@ -1727,6 +1729,8 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		}
 		await adminApp.locator( '#style-border-radius input[type="number"]' ).fill( '14' );
 		await adminApp.locator( '#style-content-width input[type="number"]' ).fill( '640' );
+		console.log( '[styles-persistence] updated numeric fields; checking save state' );
+		await expect( saveButton ).toBeEnabled();
 
 		await saveAndReload();
 

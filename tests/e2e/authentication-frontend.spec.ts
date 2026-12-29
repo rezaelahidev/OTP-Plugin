@@ -78,7 +78,7 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 			fontSize: styles.getPropertyValue( '--mp-otp-font-size' ).trim(),
 		};
 	} );
-	const occasionFieldBorder = await occasionForm.locator( '[name="phone"]' ).evaluate(
+	const occasionFieldBorder = await occasionForm.locator( 'input[id^="mp-otp-phone-login-"]' ).evaluate(
 		( element ) => getComputedStyle( element ).borderTopColor
 	);
 	const occasionActionBackground = await occasionForm.locator( '.mp-otp-auth__submit' ).evaluate(
