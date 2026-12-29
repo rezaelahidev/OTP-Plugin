@@ -4,6 +4,7 @@
  *
  * @package MelipayamakOTP
  */
+
 declare(strict_types=1);
 
 namespace Melipayamak\Otp\Logging;
@@ -14,6 +15,7 @@ use WP_REST_Request;
 /** REST boundary for operational log retrieval and clearing. */
 final class LogsController {
 	private const REST_NAMESPACE = 'melipayamak-otp/v1';
+	/** @var LoggingRepository */
 	private $repository;
 
 	/**
@@ -50,7 +52,12 @@ final class LogsController {
 		);
 	}
 
-	/** Enforces administrator capability and a valid REST cookie nonce. */
+	/**
+	 * Enforces administrator capability and a valid REST cookie nonce.
+	 *
+	 * @param WP_REST_Request $request Current REST request.
+	 * @return true|WP_Error Permission result.
+	 */
 	public function permissions_check( WP_REST_Request $request ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error( 'rest_forbidden', __( 'You are not allowed to manage operational logs.', 'melipayamak-otp' ), array( 'status' => 403 ) );
@@ -61,7 +68,12 @@ final class LogsController {
 		return true;
 	}
 
-	/** Returns a validated, bounded page of structured records. */
+	/**
+	 * Returns a validated, bounded page of structured records.
+	 *
+	 * @param WP_REST_Request $request Current REST request.
+	 * @return array|WP_Error Page data or a REST error.
+	 */
 	public function list_logs( WP_REST_Request $request ) {
 		$filters  = array();
 		$metadata = PrivacySafeLogger::get_event_metadata();
@@ -127,7 +139,12 @@ final class LogsController {
 		return is_wp_error( $result ) ? $this->storage_error() : $result;
 	}
 
-	/** Clears records that existed when the operation began. */
+	/**
+	 * Clears records that existed when the operation began.
+	 *
+	 * @param WP_REST_Request $request Current REST request.
+	 * @return array|WP_Error Clear result or a REST error.
+	 */
 	public function clear_logs( WP_REST_Request $request ) {
 		try {
 			$result = $this->repository->clear_all();
@@ -144,7 +161,12 @@ final class LogsController {
 		);
 	}
 
-	/** Creates a generic validation error without echoing submitted values. */
+	/**
+	 * Creates a generic validation error without echoing submitted values.
+	 *
+	 * @param string $field Invalid filter field.
+	 * @return WP_Error Validation error.
+	 */
 	private function invalid_filter( string $field ): WP_Error {
 		return new WP_Error(
 			'invalid_log_filter',
