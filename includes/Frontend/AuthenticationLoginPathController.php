@@ -344,6 +344,7 @@ final class AuthenticationLoginPathController {
 		if ( false !== strpos( $redirect_to, '\\' ) ) {
 			$redirect_to = '';
 		}
+		$redirect_to = sanitize_text_field( $redirect_to );
 		$redirect    = '' !== $redirect_to ? $this->safe_local_redirect( $redirect_to ) : '';
 		if ( '' !== $redirect ) {
 			$destination = add_query_arg( 'redirect_to', $redirect, $destination );
@@ -549,7 +550,7 @@ final class AuthenticationLoginPathController {
 		$request_method = isset( $_SERVER['REQUEST_METHOD'] )
 			? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) )
 			: 'GET';
-		$method = strtoupper( $request_method );
+		$method         = strtoupper( $request_method );
 		return in_array( $method, array( 'GET', 'HEAD' ), true );
 	}
 
