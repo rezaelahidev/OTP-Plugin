@@ -773,8 +773,8 @@ msgstr "درخواست ارسال رمز بیش از حد مجاز است. لط�
 
 #: includes/Frontend/AuthenticationFormRenderer.php:578
 #, php-format
-msgid "رقم %d از %d کد تأیید"
-msgstr "رقم %d از %d کد تأیید"
+msgid "رقم %1$d از %2$d کد تأیید"
+msgstr "رقم %1$d از %2$d کد تأیید"
 
 #: includes/Frontend/AuthenticationFormRenderer.php:490
 msgid "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
