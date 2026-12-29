@@ -167,6 +167,8 @@ final class MeliPayamakVoiceOtpTransportTest extends TestCase {
 
 	private function voice_configuration(): MeliPayamakProviderConfiguration {
 		$settings = Settings::defaults();
+		$settings['delivery']['channels']['voice']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'voice';
 		$settings['credentials'] = array(
 			'auth_model' => 'legacy_webservice',
 			'legacy_webservice' => array( 'username' => 'test-user', 'password' => 'test-api-key' ),
