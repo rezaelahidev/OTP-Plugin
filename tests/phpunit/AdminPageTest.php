@@ -73,6 +73,8 @@ final class AdminPageTest extends TestCase {
 
 	public function test_render_outputs_rtl_mount_for_persian_locale(): void {
 		$GLOBALS['otp_test_locale'] = 'fa_IR';
+		$GLOBALS['otp_test_user_locale'] = 'fa_IR';
+		$GLOBALS['otp_test_is_rtl'] = true;
 		$page                       = new AdminPage( $this->plugin_directory );
 
 		ob_start();
