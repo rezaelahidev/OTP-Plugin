@@ -907,6 +907,25 @@ if ( ! function_exists( 'wp_remote_post' ) ) {
 			}
 			$preempt = call_user_func( $filter[1], $preempt, $arguments, $url );
 		}
+		// Provider transport tests use this explicit fixture as the final response source.
+		// Run filters first so they can still capture the request URL and arguments.
+		if ( array_key_exists( 'otp_test_http_response_body', $GLOBALS ) ) {
+			if ( ! empty( $GLOBALS['otp_test_http_error'] ) ) {
+				return new WP_Error( 'http_request_failed', 'Simulated network failure.' );
+			}
+
+			return array(
+				'headers'  => array(),
+				'body'     => $GLOBALS['otp_test_http_response_body'],
+				'response' => array(
+					'code'    => $GLOBALS['otp_test_http_response_code'] ?? 200,
+					'message' => 'OK',
+				),
+				'cookies'  => array(),
+				'filename' => null,
+			);
+		}
+
 		return false !== $preempt
 			? $preempt
 			: new WP_Error( 'http_request_failed', 'No synthetic HTTP response was configured.' );
