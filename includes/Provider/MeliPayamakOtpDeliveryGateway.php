@@ -54,8 +54,8 @@ final class MeliPayamakOtpDeliveryGateway implements OtpDeliveryGateway {
 	 * @param MeliPayamakRecipientFormatter           $recipient_formatter Formats canonical destinations.
 	 * @param MeliPayamakPatternVariableResolver|null $variable_resolver Resolves approved dynamic values.
 	 * @param MeliPayamakVoiceOtpTransport|null       $voice_transport Isolated Voice SOAP transport.
-	 * @param MeliPayamakProviderConfiguration|null $sms_configuration Optional SMS-specific configuration.
-	 * @param MeliPayamakProviderConfiguration|null $voice_configuration Optional voice-specific configuration.
+	 * @param MeliPayamakProviderConfiguration|null   $sms_configuration Optional SMS-specific configuration.
+	 * @param MeliPayamakProviderConfiguration|null   $voice_configuration Optional voice-specific configuration.
 	 */
 	public function __construct(
 		private MeliPayamakProviderConfiguration $configuration,
