@@ -26,6 +26,8 @@ M27 modernizes admin controls only. It must not change the frontend authenticati
 | Template and branding controls | `tests/admin-media-picker.test.tsx`, `tests/e2e/admin-tabs.spec.ts` | Tests authored; not executed. |
 | Settings persistence and numeric validation | `tests/phpunit/SettingsTest.php` | New round-trip, inheritance sentinel, numeric boundary, and below-minimum tests authored; not executed. |
 | Choice and branding validation | `tests/phpunit/SettingsTest.php` | Added round-trip coverage for all five template IDs, all form/logo alignment values, all site-name positions, both visibility toggles, and the 100-/250-character text limits; invalid enums, boolean types, over-limit text, and negative logo IDs are rejected in tests. Authored; not executed. |
+| Terms-page selection validation | `tests/phpunit/SettingsTest.php` | Added positive published-page selection and rejection coverage for draft pages and non-page post types. Authored; not executed. |
+| Styles save/reload persistence | `tests/e2e/admin-tabs.spec.ts` | Added a browser test that saves changed template, branding, alignment, and numeric values, reloads the admin page, verifies persisted values, and restores the original settings. Authored; not executed. |
 | Instance override isolation | `tests/phpunit/AuthenticationFormRendererTest.php` | New test covers selected presentation overrides and saved-settings immutability; not executed. |
 | Responsive template grid | `tests/e2e/admin-tabs.spec.ts` | New assertions cover 700px and 390px viewports; not executed. |
 
@@ -48,6 +50,8 @@ This is a source-level coverage audit, not proof that the suites pass. It also d
 - Numeric validation test rejects values below each supported minimum and checks the field-specific error path.
 - Renderer test verifies instance-level template, color, radius, width, spacing, font size, and alignment overrides while checking that saved site-wide settings remain unchanged.
 - E2E assertions verify the template grid at tablet and narrow mobile widths.
+- A dedicated Styles E2E scenario now changes template, branding text/toggles, alignment, and numeric values; saves through the real settings endpoint; reloads the admin page; verifies the persisted values; and restores the original settings.
+- Terms-page validation tests now accept a published local page and reject draft pages and non-page post types.
 - E2E keyboard assertions exercise arrow-key navigation in logo alignment, site-name position, and form alignment radio groups; template selection also has a keyboard interaction assertion.
 
 ## 4. Documentation authority
@@ -66,8 +70,8 @@ Manual visual acceptance remains necessary in a supported WordPress admin runtim
 
 ## 6. Known limitations
 
-- The M27 test additions do not yet constitute exhaustive regression coverage for every Styles setting and every supported frontend template; positive terms-page selection and the full Media Library interaction lifecycle still require dedicated runtime coverage.
-- A dedicated end-to-end save → reload → verify cycle for edited Styles values is not yet demonstrated; the PHP settings test verifies save/readback, while the admin E2E suite covers the broader save workflow.
+- The M27 test additions do not yet constitute exhaustive regression coverage for every Styles setting and every supported frontend template. The MediaPickerControl tests use a mocked WordPress media frame; a real Media Library interaction still requires dedicated runtime verification.
+- The dedicated Styles save → reload → verify E2E scenario is now authored but has not been executed. It does not yet verify persisted color-picker values or exercise a real Media Library modal session.
 - Template cards are schematic visual previews; a manual comparison against each real frontend template is still required.
 - Component/E2E tests do not replace a manual screen-reader audit.
 - This report does not claim runtime compatibility is proven on every supported WordPress version.
