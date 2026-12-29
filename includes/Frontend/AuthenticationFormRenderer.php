@@ -109,7 +109,7 @@ final class AuthenticationFormRenderer {
 
 		ob_start();
 		?>
-		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>"<?php echo $redirect_attribute; ?>>
+		<div lang="fa" id="<?php echo esc_attr( $instance_id ); ?>" class="<?php echo esc_attr( $classes ); ?>" dir="<?php echo esc_attr( $direction ); ?>" style="<?php echo esc_attr( $inline_style ); ?>" data-template-id="<?php echo esc_attr( $template_id ); ?>" data-rest-base="<?php echo esc_url( $base_url ); ?>"<?php echo $redirect_attribute; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Attribute is assembled with esc_url() above. ?>>
 			<?php if ( 'occasion' === $template_id ) : ?>
 				<div class="mp-otp-auth__occasion-art" aria-hidden="true">
 					<svg class="mp-otp-auth__yalda-scene" viewBox="0 0 640 220" preserveAspectRatio="xMidYMin slice" focusable="false">
@@ -223,10 +223,11 @@ final class AuthenticationFormRenderer {
 		// Carry a safe core redirect_to through the plugin-owned landing page.
 		// Ordinary embeds on unrelated pages never inherit this query parameter.
 		if ( '' === trim( $redirect ) && $this->is_authentication_landing_page() && isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ) {
-			if ( false !== strpos( $_GET['redirect_to'], '\\' ) ) {
+			$raw_redirect = $_GET['redirect_to']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Inspect raw backslashes before unslashing to prevent redirect bypasses.
+			if ( false !== strpos( $raw_redirect, '\\' ) ) {
 				return '';
 			}
-			$redirect = wp_unslash( $_GET['redirect_to'] );
+			$redirect = sanitize_text_field( wp_unslash( $raw_redirect ) );
 		}
 
 		if ( '' === trim( $redirect ) || ! function_exists( 'wp_validate_redirect' ) || ! function_exists( 'home_url' ) || ! function_exists( 'wp_parse_url' ) ) {
@@ -630,7 +631,8 @@ final class AuthenticationFormRenderer {
 				<label id="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>"><?php esc_html_e( 'کد تأیید', 'melipayamak-otp' ); ?></label>
 				<div class="mp-otp-auth__otp-inputs" role="group" aria-labelledby="<?php echo esc_attr( 'mp-otp-code-label-' . $purpose . '-' . $instance_id ); ?>" dir="ltr" data-otp-inputs style="--mp-otp-code-length: <?php echo esc_attr( (string) $otp_length ); ?>">
 					<?php for ( $digit = 0; $digit < $otp_length; $digit++ ) : ?>
-						<input class="mp-otp-auth__otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="<?php echo 0 === $digit ? 'one-time-code' : 'off'; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'رقم %1$d از %2$d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length ) ); ?>" data-otp-digit />
+						<?php /* translators: 1: current OTP digit, 2: total number of OTP digits. */ ?>
+					<input class="mp-otp-auth__otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="<?php echo 0 === $digit ? 'one-time-code' : 'off'; ?>" aria-label="<?php echo esc_attr( sprintf( __( 'رقم %1$d از %2$d کد تأیید', 'melipayamak-otp' ), $digit + 1, $otp_length ) ); ?>" data-otp-digit />
 					<?php endfor; ?>
 				</div>
 				<input type="hidden" name="code" value="" data-otp-code />
