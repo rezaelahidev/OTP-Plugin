@@ -40,18 +40,30 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		self::$shared_renderer = $renderer;
 	}
 
+	/**
+	 * Returns the stable Elementor widget identifier.
+	 */
 	public function get_name(): string {
 		return 'melipayamak-otp-authentication';
 	}
 
+	/**
+	 * Returns the widget title shown in Elementor.
+	 */
 	public function get_title(): string {
 		return __( 'MeliPayamak Login/Register', 'melipayamak-otp' );
 	}
 
+	/**
+	 * Returns the Elementor icon identifier.
+	 */
 	public function get_icon(): string {
 		return 'eicon-lock-user';
 	}
 
+	/**
+	 * Returns the Elementor widget categories.
+	 */
 	public function get_categories(): array {
 		return array( 'general' );
 	}
@@ -74,6 +86,9 @@ final class ElementorAuthenticationWidget extends Widget_Base {
 		return array( 'melipayamak-otp-authentication' );
 	}
 
+	/**
+	 * Returns searchable terms for the widget.
+	 */
 	public function get_keywords(): array {
 		return array( 'melipayamak', 'otp', 'login', 'register', 'authentication' );
 	}
