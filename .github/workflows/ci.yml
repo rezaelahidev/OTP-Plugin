@@ -178,6 +178,15 @@ jobs:
           sed -n '630,645p' /tmp/melipayamak-otp-current.po || true
           echo "=== Existing translation JSON files ==="
           find languages -maxdepth 1 -name '*.json' -printf '%f\n' | sort
+      - name: Reproduce localization PO merge diagnostics
+        if: always()
+        run: |
+          msgmerge --no-fuzzy-matching --no-wrap --output-file=/tmp/melipayamak-otp-debug-merged.po languages/melipayamak-otp-fa_IR.po /tmp/melipayamak-otp-audit.pot || true
+          msgattrib --no-obsolete --output-file=/tmp/melipayamak-otp-debug-current.po /tmp/melipayamak-otp-debug-merged.po || true
+          echo "=== Reproduced merged PO around line 638 ==="
+          sed -n '630,645p' /tmp/melipayamak-otp-debug-current.po || true
+          echo "=== Reproduced msgcmp ==="
+          msgcmp /tmp/melipayamak-otp-debug-current.po /tmp/melipayamak-otp-audit.pot || true
       - name: Export generated localization catalogs for review
         if: always()
         run: |
