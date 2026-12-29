@@ -1625,7 +1625,7 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
 	).toHaveCount( 0 );
 	expect( pageRequests ).toBe( 2 );
-
+} );
 
 test( 'Styles settings persist after save and reload without changing the saved baseline', async ( {
 	page,
