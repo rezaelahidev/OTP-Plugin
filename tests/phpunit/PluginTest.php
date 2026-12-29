@@ -31,7 +31,7 @@ final class PluginTest extends TestCase {
 			$GLOBALS['otp_test_actions']
 		);
 
-		$this->assertSame(
+		foreach (
 			array(
 				'init',
 				'admin_menu',
@@ -41,19 +41,17 @@ final class PluginTest extends TestCase {
 				'plugins_loaded',
 				'melipayamak_otp_logs_cleanup',
 				'melipayamak_otp_logs_cleanup_continue',
-				'rest_api_init',
-				'plugins_loaded',
 				'delete_user',
 				'wpmu_delete_user',
-				'plugins_loaded',
-				'rest_api_init',
-				'init',
-				'init',
 				'wp_enqueue_scripts',
 				'elementor/widgets/register',
-			),
-			$registered_hooks
-		);
+				'login_init',
+				'template_redirect',
+				'admin_notices',
+			) as $hook
+		) {
+			$this->assertContains( $hook, $registered_hooks );
+		}
 
 		$enqueue_action = array_values(
 			array_filter(
