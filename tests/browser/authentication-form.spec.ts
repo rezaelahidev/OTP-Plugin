@@ -401,7 +401,7 @@ test( 'submits the selected delivery channel and binds resend to the issued chal
 		purpose: 'login',
 		channel: 'voice',
 	} );
-	await expect( page.locator( '[data-delivery-selector] input' ) ).toBeDisabled();
+	await expect( page.locator( '[data-delivery-selector] input' ).first() ).toBeDisabled();
 	await page.locator( '[data-auth-resend]' ).click();
 	await expect.poll( () => requests.length ).toBe( 2 );
 	expect( requests[ 1 ] ).toEqual( {
