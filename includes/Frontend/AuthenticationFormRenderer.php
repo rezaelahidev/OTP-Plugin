@@ -224,12 +224,11 @@ final class AuthenticationFormRenderer {
 		// Carry a safe core redirect_to through the plugin-owned landing page.
 		// Ordinary embeds on unrelated pages never inherit this query parameter.
 		if ( '' === trim( $redirect ) && $this->is_authentication_landing_page() && isset( $_GET['redirect_to'] ) && is_string( $_GET['redirect_to'] ) ) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Inspect raw backslashes before unslashing to prevent redirect bypasses.
-			$raw_redirect = $_GET['redirect_to'];
-			if ( false !== strpos( $raw_redirect, '\\' ) ) {
+			$redirect = wp_unslash( $_GET['redirect_to'] );
+			if ( false !== strpos( $redirect, '\\' ) ) {
 				return '';
 			}
-			$redirect = sanitize_text_field( wp_unslash( $raw_redirect ) );
+			$redirect = sanitize_text_field( $redirect );
 		}
 
 		if ( '' === trim( $redirect ) || ! function_exists( 'wp_validate_redirect' ) || ! function_exists( 'home_url' ) || ! function_exists( 'wp_parse_url' ) ) {
