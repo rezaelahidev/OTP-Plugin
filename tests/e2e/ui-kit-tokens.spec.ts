@@ -243,7 +243,7 @@ test( 'log filter portal consumes tokens without changing filter state', async (
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 	await app.locator( '#otp-tab-logs' ).click();
-	const trigger = app.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup=dialog]' );
+	const trigger = app.locator( '.otp-app__logs-toolbar button[aria-haspopup=dialog]' );
 	await trigger.click();
 	const dialog = page.getByRole( 'dialog' );
 	await expect( dialog ).toBeVisible();
@@ -270,7 +270,7 @@ test( 'Jalali calendar body portal inherits kit tokens independently of the filt
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 	await app.locator( '#otp-tab-logs' ).click();
-	await app.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup=dialog]' ).click();
+	await app.locator( '.otp-app__logs-toolbar button[aria-haspopup=dialog]' ).click();
 	const dialog = page.getByRole( 'dialog' );
 	const trigger = dialog.locator( '#otp-logs-filter-date-from' );
 	await trigger.click();
