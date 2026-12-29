@@ -21,7 +21,7 @@ final class AuthenticationLandingPageTemplate {
 
 	public const CLASSIC_TEMPLATE = 'melipayamak-otp-authentication-landing-page.php';
 
-	public const BLOCK_TEMPLATE_SLUG = 'authentication-landing-page';
+	public const BLOCK_TEMPLATE_SLUG = 'melipayamak-otp-authentication-landing-page';
 
 	private const STYLE_HANDLE = 'melipayamak-otp-authentication-landing-page';
 

@@ -81,7 +81,7 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	const occasionFieldBorder = await occasionForm.locator( 'input[id^="mp-otp-phone-login-"]' ).evaluate(
 		( element ) => getComputedStyle( element ).borderTopColor
 	);
-	const occasionActionBackground = await occasionForm.locator( '.mp-otp-auth__submit' ).evaluate(
+	const occasionActionBackground = await occasionForm.locator( 'button.mp-otp-auth__submit:not([data-recovery-submit])' ).evaluate(
 		( element ) => getComputedStyle( element ).backgroundColor
 	);
 	expect( occasionFieldBorder ).toBe( 'rgb(68, 85, 102)' );

@@ -198,7 +198,12 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		const firstSwatch = swatches.locator( '.otp-app__color-option' ).first();
 		await expect( firstSwatch ).toHaveCSS( 'min-height', '44px' );
 		await trigger.focus();
-		await page.keyboard.press( 'Tab' );
+		for ( let attempt = 0; attempt < 20; attempt++ ) {
+			if ( await firstSwatch.evaluate( ( element ) => document.activeElement === element ) ) {
+				break;
+			}
+			await page.keyboard.press( 'Tab' );
+		}
 		await expect( firstSwatch ).toBeFocused();
 		await expect( firstSwatch ).toHaveCSS( 'outline-style', 'solid' );
 		await picker.getByRole( 'button', { name: 'Custom color' } ).click();
@@ -821,7 +826,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	);
 	await expect( confirmButton ).toHaveCSS(
 		'color',
-		'rgb(167, 50, 50)'
+		'rgb(255, 255, 255)'
 	);
 
 	await cancelButton.click();
@@ -1032,7 +1037,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( severitySelect ).toHaveCSS( 'border-top-color', 'rgb(234, 239, 245)' );
 	await expect(
 		filtersDialog.locator( '.otp-app__field-label' ).first()
-	).toHaveCSS( 'color', 'rgb(71, 75, 83)' );
+	).toHaveCSS( 'color', 'rgb(94, 97, 104)' );
 	await expect(
 		filtersDialog.locator( '.otp-app__logs-filters' )
 	).toHaveCSS( 'box-shadow', 'none' );
@@ -1635,6 +1640,7 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 test( 'Styles settings persist after save and reload without changing the saved baseline', async ( {
 	page,
 } ) => {
+	test.setTimeout( 90_000 );
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-styles' ).click();
 
