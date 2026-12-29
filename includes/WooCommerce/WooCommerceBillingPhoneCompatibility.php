@@ -24,10 +24,18 @@ final class WooCommerceBillingPhoneCompatibility {
 	 */
 	private $integration;
 
-	/** @var PhoneIdentityService */
+		/**
+	 * Authoritative verified phone identity service.
+	 *
+	 * @var PhoneIdentityService
+	 */
 	private $identity_service;
 
-	/** @var bool Whether the current request is a Store API checkout read. */
+		/**
+	 * Whether the current request is a Store API checkout read.
+	 *
+	 * @var bool
+	 */
 	private $store_api_checkout_read = false;
 
 	/**
