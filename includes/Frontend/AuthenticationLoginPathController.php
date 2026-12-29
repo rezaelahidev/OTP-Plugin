@@ -597,7 +597,7 @@ final class AuthenticationLoginPathController {
 		}
 
 		$validated = wp_validate_redirect( $redirect, '' );
-		if ( '' === $validated || false !== strpos( $validated, '\\\\' ) || preg_match( '/%(?:2f|5c|2e)/i', $validated ) || preg_match( '/[\\x00-\\x1F\\x7F]/', $validated ) ) {
+		if ( '' === $validated || false !== strpos( $validated, '\\' ) || preg_match( '/%(?:2f|5c|2e)/i', $validated ) || preg_match( '/[\\x00-\\x1F\\x7F]/', $validated ) ) {
 			return '';
 		}
 
