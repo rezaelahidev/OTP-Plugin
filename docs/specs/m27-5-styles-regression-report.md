@@ -24,7 +24,8 @@ M27 modernizes admin controls only. It must not change the frontend authenticati
 | Color selection | `tests/admin-color-picker.test.tsx`, `tests/e2e/admin-tabs.spec.ts` | Tests authored; not executed. |
 | Numeric controls and sentinels | `tests/admin-styles-layout-controls.test.tsx`, `tests/phpunit/SettingsTest.php` | Tests authored; not executed. |
 | Template and branding controls | `tests/admin-media-picker.test.tsx`, `tests/e2e/admin-tabs.spec.ts` | Tests authored; not executed. |
-| Settings persistence and numeric validation | `tests/phpunit/SettingsTest.php` | New round-trip and below-minimum tests authored; not executed. |
+| Settings persistence and numeric validation | `tests/phpunit/SettingsTest.php` | New round-trip, inheritance sentinel, numeric boundary, and below-minimum tests authored; not executed. |
+| Choice and branding validation | `tests/phpunit/SettingsTest.php` | Added round-trip coverage for all five template IDs, all form/logo alignment values, all site-name positions, both visibility toggles, and the 100-/250-character text limits; invalid enums, boolean types, over-limit text, and negative logo IDs are rejected in tests. Authored; not executed. |
 | Instance override isolation | `tests/phpunit/AuthenticationFormRendererTest.php` | New test covers selected presentation overrides and saved-settings immutability; not executed. |
 | Responsive template grid | `tests/e2e/admin-tabs.spec.ts` | New assertions cover 700px and 390px viewports; not executed. |
 
@@ -43,6 +44,7 @@ This is a source-level coverage audit, not proof that the suites pass. It also d
 ## 3. Additional tests restored in this recovery
 
 - Settings round-trip test covers empty and explicit colors, both inheritance sentinels, and lower/upper numeric boundaries; it re-reads saved settings after each case.
+- Additional settings tests cover every allowed template ID, every form/logo alignment value, every site-name position, logo/copyright visibility booleans, maximum site-name/copyright lengths, and invalid values for these contracts.
 - Numeric validation test rejects values below each supported minimum and checks the field-specific error path.
 - Renderer test verifies instance-level template, color, radius, width, spacing, font size, and alignment overrides while checking that saved site-wide settings remain unchanged.
 - E2E assertions verify the template grid at tablet and narrow mobile widths.
@@ -64,7 +66,7 @@ Manual visual acceptance remains necessary in a supported WordPress admin runtim
 
 ## 6. Known limitations
 
-- The M27 test additions do not yet constitute exhaustive regression coverage for every Styles setting and every supported frontend template.
+- The M27 test additions do not yet constitute exhaustive regression coverage for every Styles setting and every supported frontend template; positive terms-page selection and the full Media Library interaction lifecycle still require dedicated runtime coverage.
 - A dedicated end-to-end save → reload → verify cycle for edited Styles values is not yet demonstrated; the PHP settings test verifies save/readback, while the admin E2E suite covers the broader save workflow.
 - Template cards are schematic visual previews; a manual comparison against each real frontend template is still required.
 - Component/E2E tests do not replace a manual screen-reader audit.
