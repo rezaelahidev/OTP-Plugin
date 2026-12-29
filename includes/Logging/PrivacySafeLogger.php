@@ -154,6 +154,7 @@ final class PrivacySafeLogger {
 			}
 		} catch ( \Throwable $exception ) {
 			// A diagnostics failure must never affect authentication or expose DB details.
+			unset( $exception );
 		}
 	}
 
