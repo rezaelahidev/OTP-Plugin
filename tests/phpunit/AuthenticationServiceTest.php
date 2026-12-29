@@ -409,6 +409,7 @@ final class AuthenticationServiceTest extends TestCase {
 		$first = $this->service->request_otp( '09123456782', '192.0.2.30', 'password_reset' );
 		$this->assertIsArray( $first );
 		$this->database->challenges[ $first['challenge_id'] ]->resend_after = gmdate( 'Y-m-d H:i:s', time() - 1 );
+		$this->database->challenges[ $first['challenge_id'] ]->created_at = gmdate( 'Y-m-d H:i:s', time() - $settings['otp']['resend_delay_seconds'] - 1 );
 
 		$settings['delivery']['channels']['sms']['enabled'] = true;
 		$settings['delivery']['default_channel'] = 'sms';
