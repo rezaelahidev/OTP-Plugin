@@ -592,7 +592,7 @@
 .otp-app__color-popover *,
 .otp-app__color-popover-content,
 .otp-app__color-popover-content * {
-	font-family: var(--otp-font-sans), sans-serif !important;
+	font-family: var(--otp-font-sans, "Melipayamak OTP IRANSans"), sans-serif !important;
 }
 
 .otp-app__color-popover {
