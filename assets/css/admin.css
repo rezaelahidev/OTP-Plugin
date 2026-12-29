@@ -2705,3 +2705,133 @@
 		min-height: 112px;
 	}
 }
+
+/* M27 follow-up — accessible, spacious color-picker popover. */
+.otp-app__color-popover .components-popover__content {
+	width: 360px;
+	max-width: min(360px, calc(100vw - 24px));
+	max-height: calc(100vh - 32px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.otp-app__color-popover-content {
+	padding: var(--mp-space-4);
+}
+
+.otp-app__color-picker {
+	gap: var(--mp-space-4);
+}
+
+.otp-app__color-picker-title {
+	padding-block-end: var(--mp-space-3);
+	font-size: var(--mp-fs-md);
+	line-height: 1.5;
+}
+
+.otp-app__color-swatches {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	justify-items: stretch;
+	gap: var(--mp-space-3);
+}
+
+.otp-app__color-option {
+	position: relative;
+	width: 100%;
+	min-width: 44px;
+	min-height: 44px;
+	height: 44px;
+	border: 2px solid rgba(71, 75, 83, 0.18);
+	border-radius: var(--mp-radius-input);
+	box-shadow: none;
+}
+
+.otp-app__color-option:hover {
+	transform: translateY(-1px);
+	border-color: var(--mp-neutral-700);
+	box-shadow: 0 2px 6px rgba(31, 41, 55, 0.14);
+}
+
+.otp-app__color-option[aria-pressed="true"] {
+	border-color: var(--mp-neutral-900);
+	outline: 2px solid var(--mp-brand-500);
+	outline-offset: 2px;
+	box-shadow: inset 0 0 0 2px var(--mp-neutral-0);
+}
+
+.otp-app__color-option:focus-visible,
+.otp-app__color-custom-toggle:focus-visible {
+	z-index: 1;
+	outline: 3px solid var(--mp-brand-600);
+	outline-offset: 3px;
+}
+
+.otp-app__color-custom {
+	gap: var(--mp-space-3);
+	padding-block-start: var(--mp-space-4);
+}
+
+.otp-app__color-custom-toggle {
+	width: 100%;
+	min-height: 44px;
+	justify-self: stretch;
+	text-align: center;
+	font-size: var(--mp-fs-sm);
+	font-weight: 600;
+}
+
+.otp-app__color-custom-editor {
+	padding: var(--mp-space-4);
+}
+
+.otp-app__color-custom-editor .components-color-picker {
+	max-width: 100%;
+}
+
+.otp-app__color-custom-editor .react-colorful {
+	height: 176px;
+}
+
+.otp-app__color-custom-editor .components-color-picker__inputs-wrapper {
+	align-items: end;
+	margin-block-start: var(--mp-space-3);
+}
+
+.otp-app__color-custom-editor .components-base-control,
+.otp-app__color-custom-editor .components-input-control {
+	min-width: 0;
+	flex: 1 1 88px;
+}
+
+.otp-app__color-custom-editor label {
+	font-size: var(--mp-fs-xs);
+	line-height: 1.5;
+}
+
+.otp-app__color-custom-editor input {
+	min-height: 40px;
+}
+
+@media (max-width: 420px) {
+	.otp-app__color-popover .components-popover__content {
+		width: calc(100vw - 24px);
+		max-width: calc(100vw - 24px);
+		max-height: calc(100vh - 24px);
+	}
+
+	.otp-app__color-popover-content {
+		padding: var(--mp-space-3);
+	}
+
+	.otp-app__color-custom-editor {
+		padding: var(--mp-space-3);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.otp-app__color-option {
+		transition: none;
+	}
+}
