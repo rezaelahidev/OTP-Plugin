@@ -22,10 +22,18 @@ final class WooCommerceClassicCheckout {
 
 	private const LOGIN_QUERY_ARG = 'mp_otp_checkout_login';
 
-	/** @var WooCommerceIntegration Checkout feature configuration. */
+		/**
+	 * Checkout feature configuration.
+	 *
+	 * @var WooCommerceIntegration
+	 */
 	private $integration;
 
-	/** @var AuthenticationFormRenderer Shared authentication form renderer. */
+		/**
+	 * Shared authentication form renderer.
+	 *
+	 * @var AuthenticationFormRenderer
+	 */
 	private $renderer;
 
 	/**
