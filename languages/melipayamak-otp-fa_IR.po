@@ -2731,6 +2731,3 @@ msgstr "به‌زودی"
 msgid "Custom color"
 msgstr "رنگ سفارشی"
 
-#: build/index.js
-msgid "قدرت‌گرفته از "
-msgstr "قدرت‌گرفته از "
