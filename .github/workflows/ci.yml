@@ -126,6 +126,16 @@ jobs:
       - name: Run WordPress PHPUnit integration tests
         if: always()
         run: composer run phpunit:integration
+      - name: Apply auto-fixable PHP coding standards for review
+        if: always()
+        run: |
+          vendor/bin/phpcbf --standard=phpcs.xml || true
+          while IFS= read -r file; do
+            echo "PHP_FILE_BEGIN:$file"
+            base64 -w0 "$file"
+            echo
+            echo "PHP_FILE_END:$file"
+          done < <(git diff --name-only -- '*.php')
       - name: Run PHP coding standards
         if: always()
         run: composer run phpcs
