@@ -34,6 +34,7 @@ export function SettingsActionBar( {
 	const triggerRef = useRef< HTMLButtonElement | null >( null );
 	const firstItemRef = useRef< HTMLButtonElement | null >( null );
 	const focusMenuOnOpenRef = useRef( false );
+	const openedByHoverRef = useRef( false );
 	const canResetTab = ! [ 'dashboard', 'test' ].includes( activeTabId );
 
 	useEffect( () => {
@@ -70,10 +71,37 @@ export function SettingsActionBar( {
 	}, [ menuOpen ] );
 
 	function closeMenu( restoreFocus = false ): void {
+		openedByHoverRef.current = false;
 		setMenuOpen( false );
 		if ( restoreFocus ) {
 			triggerRef.current?.focus();
 		}
+	}
+
+	function handleResetMenuMouseEnter(): void {
+		if ( ! menuOpen ) {
+			openedByHoverRef.current = true;
+			setMenuOpen( true );
+		}
+	}
+
+	function handleResetMenuMouseLeave(): void {
+		openedByHoverRef.current = false;
+		if ( ! menuRootRef.current?.contains( document.activeElement ) ) {
+			setMenuOpen( false );
+		}
+	}
+
+	function handleResetTriggerClick(): void {
+		// Pointer entry opens the menu before click. Keep it open for that first
+		// click; subsequent clicks still toggle it normally.
+		if ( openedByHoverRef.current ) {
+			openedByHoverRef.current = false;
+			setMenuOpen( true );
+			return;
+		}
+
+		setMenuOpen( ( open ) => ! open );
 	}
 
 	function handleTriggerKeyDown(
@@ -159,23 +187,15 @@ export function SettingsActionBar( {
 				<div
 					className="otp-app__reset-menu"
 					ref={ menuRootRef }
-					onMouseEnter={ () => setMenuOpen( true ) }
-					onMouseLeave={ () => {
-						if (
-							! menuRootRef.current?.contains(
-								document.activeElement
-							)
-						) {
-							setMenuOpen( false );
-						}
-					} }
+					onMouseEnter={ handleResetMenuMouseEnter }
+					onMouseLeave={ handleResetMenuMouseLeave }
 				>
 					<button
 						aria-controls="otp-settings-reset-menu"
 						aria-expanded={ menuOpen }
 						aria-haspopup="menu"
 						className="button otp-app__reset-menu-trigger"
-						onClick={ () => setMenuOpen( ( open ) => ! open ) }
+						onClick={ handleResetTriggerClick }
 						onKeyDown={ handleTriggerKeyDown }
 						ref={ triggerRef }
 						type="button"
