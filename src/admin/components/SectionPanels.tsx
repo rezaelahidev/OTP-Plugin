@@ -1299,10 +1299,9 @@ export function SectionPanels( {
 							);
 
 							// Temporary remove the auth model selectbox, and render legacy webservice fields by default.
-							if (
-								'legacy_webservice' === authModel ||
-								! authModel
-							) {
+							// The profile selector is temporarily hidden. Keep Legacy WebService
+							// fields visible for the default unconfigured profile too.
+							if ( 'console_rest_auth_token' !== authModel ) {
 								return legacy;
 							}
 
@@ -1386,101 +1385,7 @@ export function SectionPanels( {
 							} }
 						/>
 					</div>
-					<div className="otp-divider">
-						<span className="otp-divider__label">
-							{ __(
-								'Visitor delivery channels',
-								'melipayamak-otp'
-							) }
-						</span>
-						<p className="otp-app__field-description">
-							{ __(
-								'Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above.',
-								'melipayamak-otp'
-							) }
-						</p>
-						<ToggleControl
-							id="delivery-channel-sms"
-							label={ __(
-								'SMS text message',
-								'melipayamak-otp'
-							) }
-							checked={ settings.delivery.channels.sms.enabled }
-							description={ getSmsDeliveryDescription(
-								settings
-							) }
-							onChange={ ( enabled ) =>
-								updateDeliveryChannel( 'sms', enabled )
-							}
-						/>
-						<ToggleControl
-							id="delivery-channel-voice"
-							label={ __( 'Voice call', 'melipayamak-otp' ) }
-							checked={ settings.delivery.channels.voice.enabled }
-							description={ getVoiceDeliveryDescription(
-								settings
-							) }
-							onChange={ ( enabled ) =>
-								updateDeliveryChannel( 'voice', enabled )
-							}
-						/>
-						<SelectControl
-							id="delivery-default-channel"
-							label={ __(
-								'Default delivery method',
-								'melipayamak-otp'
-							) }
-							value={ settings.delivery.default_channel }
-							disabled={
-								! settings.delivery.channels.sms.enabled &&
-								! settings.delivery.channels.voice.enabled
-							}
-							options={ [
-								...( settings.delivery.channels.sms.enabled
-									? [
-											{
-												value: 'sms',
-												label: __(
-													'SMS text message',
-													'melipayamak-otp'
-												),
-											},
-									  ]
-									: [] ),
-								...( settings.delivery.channels.voice.enabled
-									? [
-											{
-												value: 'voice',
-												label: __(
-													'Voice call',
-													'melipayamak-otp'
-												),
-											},
-									  ]
-									: [] ),
-							] }
-							description={ __(
-								'The preselected option shown to visitors when more than one delivery method is available.',
-								'melipayamak-otp'
-							) }
-							onChange={ setDefaultDeliveryChannel }
-						/>
-						{ ( fieldErrors[ 'delivery.default_channel' ] ||
-							fieldErrors[ 'delivery.channels.sms.enabled' ] ||
-							fieldErrors[
-								'delivery.channels.voice.enabled'
-							] ) && (
-							<p className="otp-app__field-error" role="alert">
-								{ fieldErrors[ 'delivery.default_channel' ] ||
-									fieldErrors[
-										'delivery.channels.sms.enabled'
-									] ||
-									fieldErrors[
-										'delivery.channels.voice.enabled'
-									] }
-							</p>
-						) }
-					</div>
+
 				</SettingsCard>
 				{ experimentalProviderCard && (
 					<SettingsCard
@@ -2523,6 +2428,103 @@ export function SectionPanels( {
 								} )
 							}
 						/>
+					</div>
+				</SettingsCard>
+				<SettingsCard>
+					<div className="otp-divider">
+						<span className="otp-divider__label">
+							{ __(
+								'Visitor delivery channels',
+								'melipayamak-otp'
+							) }
+						</span>
+						<p className="otp-app__field-description">
+							{ __(
+								'Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above.',
+								'melipayamak-otp'
+							) }
+						</p>
+						<ToggleControl
+							id="delivery-channel-sms"
+							label={ __(
+								'SMS text message',
+								'melipayamak-otp'
+							) }
+							checked={ settings.delivery.channels.sms.enabled }
+							description={ getSmsDeliveryDescription(
+								settings
+							) }
+							onChange={ ( enabled ) =>
+								updateDeliveryChannel( 'sms', enabled )
+							}
+						/>
+						<ToggleControl
+							id="delivery-channel-voice"
+							label={ __( 'Voice call', 'melipayamak-otp' ) }
+							checked={ settings.delivery.channels.voice.enabled }
+							description={ getVoiceDeliveryDescription(
+								settings
+							) }
+							onChange={ ( enabled ) =>
+								updateDeliveryChannel( 'voice', enabled )
+							}
+						/>
+						<SelectControl
+							id="delivery-default-channel"
+							label={ __(
+								'Default delivery method',
+								'melipayamak-otp'
+							) }
+							value={ settings.delivery.default_channel }
+							disabled={
+								! settings.delivery.channels.sms.enabled &&
+								! settings.delivery.channels.voice.enabled
+							}
+							options={ [
+								...( settings.delivery.channels.sms.enabled
+									? [
+											{
+												value: 'sms',
+												label: __(
+													'SMS text message',
+													'melipayamak-otp'
+												),
+											},
+									  ]
+									: [] ),
+								...( settings.delivery.channels.voice.enabled
+									? [
+											{
+												value: 'voice',
+												label: __(
+													'Voice call',
+													'melipayamak-otp'
+												),
+											},
+									  ]
+									: [] ),
+							] }
+							description={ __(
+								'The preselected option shown to visitors when more than one delivery method is available.',
+								'melipayamak-otp'
+							) }
+							onChange={ setDefaultDeliveryChannel }
+						/>
+						{ ( fieldErrors[ 'delivery.default_channel' ] ||
+							fieldErrors[ 'delivery.channels.sms.enabled' ] ||
+							fieldErrors[
+								'delivery.channels.voice.enabled'
+							] ) && (
+							<p className="otp-app__field-error" role="alert">
+								{ fieldErrors[ 'delivery.default_channel' ] ||
+									fieldErrors[
+										'delivery.channels.sms.enabled'
+									] ||
+									fieldErrors[
+										'delivery.channels.voice.enabled'
+									] }
+							</p>
+						) }
 					</div>
 				</SettingsCard>
 			</>

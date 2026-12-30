@@ -384,13 +384,6 @@ export function resetSettingsTab(
 
 	switch ( tabId ) {
 		case 'general':
-			next.delivery = {
-				...defaults.delivery,
-				channels: {
-					sms: { ...defaults.delivery.channels.sms },
-					voice: { ...defaults.delivery.channels.voice },
-				},
-			};
 			next.otp.sender_mode = defaults.otp.sender_mode;
 			next.otp.sender_line = defaults.otp.sender_line;
 			next.otp.custom_message = defaults.otp.custom_message;
@@ -425,6 +418,13 @@ export function resetSettingsTab(
 			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
 		case 'otp-settings':
+			next.delivery = {
+				...defaults.delivery,
+				channels: {
+					sms: { ...defaults.delivery.channels.sms },
+					voice: { ...defaults.delivery.channels.voice },
+				},
+			};
 			next.otp.length = defaults.otp.length;
 			next.otp.expiry_seconds = defaults.otp.expiry_seconds;
 			next.otp.resend_delay_seconds = defaults.otp.resend_delay_seconds;
@@ -497,8 +497,11 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isBoolean(
 			settings.credentials.legacy_webservice.password_configured
 		) &&
+		isString( settings.credentials.legacy_webservice.username_masked ) &&
+		isString( settings.credentials.legacy_webservice.password_masked ) &&
 		isRecord( settings.credentials.console_rest ) &&
 		isBoolean( settings.credentials.console_rest.auth_token_configured ) &&
+		isString( settings.credentials.console_rest.auth_token_masked ) &&
 		isRecord( settings.provider ) &&
 		isNumber( settings.provider.pattern_body_id ) &&
 		Number.isInteger( settings.provider.pattern_body_id ) &&

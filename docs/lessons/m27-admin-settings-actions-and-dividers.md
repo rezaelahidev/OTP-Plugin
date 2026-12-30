@@ -52,3 +52,9 @@ status: active
 
 - When moving the fallback brand mark, update the renderer path, both relevant authentication-template specifications, and test fixtures together.
 - PHPUnit fixtures must create the exact nested directory used by the renderer and remove that same directory tree during teardown. A stale assets/img fixture directory can hide a broken setup and leave the new nested path missing.
+
+
+## Visitor delivery channel placement
+
+- Keep the Visitor delivery channels section as the third and final card in OTP Settings, separate from provider transport controls in General.
+- Align current-tab reset ownership with the visible panel: OTP Settings reset clears visitor channel toggles and default selection; General reset must preserve them.

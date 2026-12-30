@@ -67,9 +67,9 @@ Use the task's checklist names as the source for coverage. A blank optional valu
 | Tab | Controls and behavior in this milestone |
 |---|---|
 | Dashboard | Non-editable connection state explains that saved credentials remain unverified and integration is inactive. Account lines, SMS counters, and credit/entitlement values show an unavailable/not connected state; no fabricated live metrics. |
-| General | Store SendVoiceLogic and SmartSMSLogic choices, sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
+| General | Store sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
 | Login/Register | Line number; disabled-by-default custom login-path toggle and path field; default registration role selected from installed non-administrator roles; failed-attempt limit and temporary-lockout duration; stored-only fallback toggles for Bale Bot and Voice OTP. The site-wide authentication template is configured in Styles. |
-| OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode (specific line, service/shared line, smart with three backup-line inputs, or voice), and conditional sender/line inputs. All values are configuration only. |
+| OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode and conditional sender/line inputs, plus the Visitor delivery channels card as the third and final card. All values are configuration only. |
 | Styles | Site-wide authentication template; logo visibility and Media Library attachment; copyright visibility and text; background, text, accent, and border colors; border radius, form width, field spacing, base font size, and alignment. These values are applied by the shared frontend renderer as defaults; explicit block/shortcode values take precedence. |
 | WooCommerce Compatibility | Stored toggles for checkout-system change, billing-phone metadata compatibility, and login-before-checkout. No WooCommerce hooks or behavior are activated. |
 | Logs | Stored opt-in setting for future error reporting. No new logging, retention, or remote reporting is enabled. |
@@ -308,16 +308,16 @@ The M15.3 presentation layer keeps the existing nine-tab navigation and the same
 
 | Visible panel | Settings ownership |
 |---|---|
-| General | Authentication profiles and credential entry, delivery method, approved pattern body and variables |
+| General | Authentication profiles and credential entry, SMS sender transport mode, approved pattern body and variables |
 | Login/Register | Verification and registration behavior, login path, safe role/security settings, registration custom fields, post-login destination |
-| OTP Settings | OTP timing and sender controls, SendVoiceLogic/SmartSMSLogic, legacy sender line, Bale Bot fallback. The legacy Voice OTP fallback option remains in storage/schema for compatibility but is not exposed as a control. |
+| OTP Settings | OTP timing and sender controls, visitor delivery channels (third/final card), SendVoiceLogic/SmartSMSLogic, legacy sender line, Bale Bot fallback. The legacy Voice OTP fallback option remains in storage/schema for compatibility but is not exposed as a control. |
 | Styles | Template selection and all visual customization controls |
 | Advanced | Webhook enablement and URL only |
 | WooCommerce Compatibility / Logs / Test | Existing behavior and controls remain in their current panels |
 
 Presentation ownership is independent from storage ownership. Existing keys such as general.send_voice_logic, general.smart_sms_logic, login_register.line_number, login_register.fallback_bale_enabled, login_register.fallback_voice_enabled, advanced.custom_fields, advanced.redirect_page_id, and login_register.template_id are not renamed or migrated. In particular, hiding the Voice OTP Fallback control does not remove its option from the PHP/TypeScript schema or runtime. Resetting the visible OTP Settings tab must preserve that hidden option; Reset All may still reset the complete settings object.
 
-Current-panel reset follows visible ownership, not the underlying storage namespace. Reset is staged in the draft and is persisted only after Save. General reset preserves saved credential-configured flags while resetting the active authentication profile and provider configuration. Advanced reset affects only webhook settings.
+Current-panel reset follows visible ownership, not the underlying storage namespace. Reset is staged in the draft and is persisted only after Save. General reset preserves saved credential-configured flags while resetting the active authentication profile and provider configuration. OTP Settings reset also resets visitor delivery channels and their default selection. Advanced reset affects only webhook settings.
 
 
 ## M16.2 — Unified OTP sender settings (schema v2)
@@ -345,7 +345,7 @@ A failed or malformed dashboard request is rendered as a generic load error. The
 
 ## M23 — Visitor-facing delivery channel settings (schema v4)
 
-The current General tab separates visitor-facing delivery availability from the provider transport configuration:
+The current OTP Settings tab separates visitor-facing delivery availability from provider transport configuration. The **Visitor delivery channels** section is the third and final card in that tab:
 
 - SMS and voice-call availability are independently controlled under **Visitor delivery channels**.
 - The SMS provider transport remains configured separately through `otp.sender_mode` (`default`, `specific`, `service`, or `smart`). The visitor-facing control never exposes these transport operations.

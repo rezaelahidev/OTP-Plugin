@@ -198,6 +198,8 @@ describe( 'OTP admin settings draft state', () => {
 	it( 'resets relocated settings according to their visible panel ownership', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
 		initial.otp.sender_line = '30001234';
+		initial.delivery.channels.sms.enabled = true;
+		initial.delivery.default_channel = 'sms';
 		initial.login_register.fallback_bale_enabled = true;
 		initial.login_register.fallback_voice_enabled = true;
 		initial.login_register.template_id = 'snapp';
@@ -217,6 +219,8 @@ describe( 'OTP admin settings draft state', () => {
 		const general = resetSettingsTab( initial, 'general' );
 		expect( general.provider ).toEqual( DEFAULT_SETTINGS.provider );
 		expect( general.otp.sender_line ).toBe( '' );
+		expect( general.delivery.channels.sms.enabled ).toBe( true );
+		expect( general.delivery.default_channel ).toBe( 'sms' );
 
 		const login = resetSettingsTab( initial, 'login-register' );
 		expect( login.advanced.custom_fields ).toEqual( [] );
@@ -226,6 +230,7 @@ describe( 'OTP admin settings draft state', () => {
 		expect( login.login_register.fallback_bale_enabled ).toBe( true );
 
 		const otp = resetSettingsTab( initial, 'otp-settings' );
+		expect( otp.delivery ).toEqual( DEFAULT_SETTINGS.delivery );
 		expect( otp.otp.sender_line ).toBe( '30001234' );
 		expect( otp.login_register.fallback_bale_enabled ).toBe( false );
 		expect( otp.login_register.fallback_voice_enabled ).toBe( true );

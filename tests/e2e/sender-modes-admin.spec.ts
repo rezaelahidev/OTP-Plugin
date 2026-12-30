@@ -146,6 +146,10 @@ test( 'saved credential fields show server-masked previews without exposing stor
 			let html = await response.text();
 			html = html
 				.replace(
+					/"auth_model"\s*:\s*"[^"]*"/,
+					'"auth_model":"unconfigured"'
+				)
+				.replace(
 					/"username_configured"\s*:\s*false/g,
 					'"username_configured":true'
 				)
@@ -161,6 +165,7 @@ test( 'saved credential fields show server-masked previews without exposing stor
 					/"password_masked"\s*:\s*""/g,
 					'"password_masked":"pa********rd"'
 				);
+			expect( html ).toMatch( /"auth_model"\s*:\s*"unconfigured"/ );
 			expect( html ).toMatch( /"username_configured"\s*:\s*true/ );
 			expect( html ).toMatch( /"password_configured"\s*:\s*true/ );
 			expect( html ).not.toContain( 'synthetic-secret-fixture' );
@@ -188,6 +193,32 @@ test( 'saved credential fields show server-masked previews without exposing stor
 	await password.fill( 'replacement-password' );
 	await expect( password ).toHaveValue( 'replacement-password' );
 	await expect( password ).toHaveAttribute( 'type', 'password' );
+	await password.blur();
+	await expect( password ).toHaveValue( 'replacement-password' );
+} );
+
+
+test( 'Visitor delivery channels are the final card in OTP Settings', async ( {
+	page,
+} ) => {
+	const app = await openAdminSettings( page );
+	const general = app.locator( '#otp-panel-general' );
+	const otpSettings = app.locator( '#otp-panel-otp-settings' );
+
+	await expect(
+		general.getByText( 'Visitor delivery channels', { exact: true } )
+	).toHaveCount( 0 );
+	await app.locator( '#otp-tab-otp-settings' ).click();
+
+	const cards = otpSettings.locator( '.otp-app__card' );
+	await expect( cards ).toHaveCount( 3 );
+	const deliveryCard = cards.nth( 2 );
+	await expect(
+		deliveryCard.locator( '.otp-divider__label' )
+	).toHaveText( 'Visitor delivery channels' );
+	await expect( deliveryCard.locator( '#delivery-channel-sms' ) ).toBeVisible();
+	await expect( deliveryCard.locator( '#delivery-channel-voice' ) ).toBeVisible();
+	await expect( deliveryCard.locator( '#delivery-default-channel' ) ).toBeVisible();
 } );
 
 test( 'experimental provider controls are gated, sender settings persist, and the panel follows locale direction', async ( {
