@@ -2351,9 +2351,10 @@
 	font-weight: 400;
 }
 
-#otp-plugin-admin-app .button.otp-app__button--danger.warning {
-	background-color: var(--otp-danger-500) !important;
-	border-color: var(--otp-danger-500) !important;
+:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__button--danger-soft {
+	border-color: var(--otp-danger-200);
+	background: var(--otp-danger-50);
+	color: var(--otp-danger-800);
 }
 
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__button--neutral {
@@ -2446,6 +2447,12 @@
 	border-color: var(--otp-danger-500);
 	background: var(--otp-danger-500);
 	color: var(--otp-neutral-0);
+}
+
+:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__button--danger-soft:hover:not(:disabled) {
+	border-color: var(--otp-danger-300);
+	background: var(--otp-danger-100);
+	color: var(--otp-danger-900);
 }
 
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__button--neutral:hover:not(:disabled) {
