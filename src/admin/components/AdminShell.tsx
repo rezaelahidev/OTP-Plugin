@@ -14,7 +14,6 @@ import {
 	isOtpSettings,
 	validateSettings,
 	type ClearCredentialProfiles,
-	type CredentialProfile,
 	type CredentialUpdates,
 } from '../settings';
 import {
@@ -166,46 +165,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 				console_rest: false,
 			} ) );
 		}
-		markDraftEdited();
-	}
-
-	function clearProfile( profile: CredentialProfile ): void {
-		// eslint-disable-next-line no-alert -- Clearing saved credentials requires explicit confirmation.
-		const confirmed = window.confirm(
-			__(
-				'Clear this credential profile? The change will remain unsaved until you choose Save settings.',
-				'melipayamak-otp'
-			)
-		);
-		if ( ! confirmed ) {
-			return;
-		}
-
-		setCredentialUpdates( ( current ) => ( {
-			...current,
-			[ profile ]:
-				profile === 'legacy_webservice'
-					? { username: '', password: '' }
-					: { auth_token: '' },
-		} ) );
-		const hasSavedCredentials =
-			profile === 'legacy_webservice'
-				? state.draft.credentials.legacy_webservice
-						.username_configured ||
-				  state.draft.credentials.legacy_webservice.password_configured
-				: state.draft.credentials.console_rest.auth_token_configured;
-		setClearProfiles( ( current ) => ( {
-			...current,
-			[ profile ]: hasSavedCredentials,
-		} ) );
-		markDraftEdited();
-	}
-
-	function cancelClearProfile( profile: CredentialProfile ): void {
-		setClearProfiles( ( current ) => ( {
-			...current,
-			[ profile ]: false,
-		} ) );
 		markDraftEdited();
 	}
 
@@ -384,7 +343,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							dirty={ dirty }
 							lifecycle={ state.lifecycle }
 							saveDisabled={ saveDisabled }
-						saveNotice={ saveNotice }
+							saveNotice={ saveNotice }
 							onSave={ saveSettings }
 							onResetAll={ openResetAll }
 							onResetTab={ openResetActiveTab }
@@ -411,21 +370,17 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						) }
 						settings={ state.draft }
 						credentialUpdates={ credentialUpdates }
-						clearProfiles={ clearProfiles }
 						credentialsSaveAllowed={
 							bootstrap?.credentialsSaveAllowed ?? false
 						}
 						credentialSaving={ state.lifecycle === 'saving' }
 						onLegacyCredentialChange={ updateLegacyCredential }
 						onConsoleAuthTokenChange={ updateConsoleAuthToken }
-						onClearProfile={ clearProfile }
-						onCancelClearProfile={ cancelClearProfile }
 						onChange={ ( draft ) => {
 							setSaveNotice( null );
 							dispatch( { type: 'update', draft } );
 						} }
 					/>
-
 				</main>
 			</div>
 			{ resetIntent && (
