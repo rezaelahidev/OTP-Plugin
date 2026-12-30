@@ -109,58 +109,34 @@ test( 'supported sender modes expose only their own controls and insert OTP at t
 	await expect( message ).toHaveCount( 0 );
 } );
 
-test( 'authentication profile selector shows only the selected credentials and preserves pending edits', async ( {
+test( 'default authentication fields remain visible without the temporary profile selector', async ( {
 	page,
 } ) => {
 	const app = await openAdminSettings( page );
 	await app.locator( '#otp-tab-general' ).click();
 
 	const panel = app.locator( '#otp-panel-general' );
-	const authModel = panel.locator( '#provider-auth-model' );
+	await expect( panel.locator( '#provider-auth-model' ) ).toHaveCount( 0 );
 	const legacyUsername = panel.locator( '#legacy-webservice-username' );
 	const legacyPassword = panel.locator( '#legacy-webservice-password' );
-	const consoleAuthToken = panel.locator( '#console-rest-auth-token' );
 
-	await authModel.selectOption( 'unconfigured' );
-	await expect( legacyUsername ).toHaveCount( 0 );
-	await expect( legacyPassword ).toHaveCount( 0 );
-	await expect( consoleAuthToken ).toHaveCount( 0 );
-
-	await authModel.selectOption( 'legacy_webservice' );
 	await expect( legacyUsername ).toBeVisible();
 	await expect( legacyPassword ).toBeVisible();
 	await expect( legacyPassword ).toHaveAttribute( 'type', 'password' );
-	await expect( consoleAuthToken ).toHaveCount( 0 );
+	await expect( panel.locator( '#console-rest-auth-token' ) ).toHaveCount( 0 );
 	await legacyUsername.fill( 'fixture-user' );
 	await legacyPassword.fill( 'fixture-password' );
-
-	await authModel.selectOption( 'console_rest_auth_token' );
-	await expect( legacyUsername ).toHaveCount( 0 );
-	await expect( legacyPassword ).toHaveCount( 0 );
-	await expect( consoleAuthToken ).toBeVisible();
-	await expect( consoleAuthToken ).toHaveAttribute( 'type', 'password' );
-	await consoleAuthToken.fill( 'fixture-auth-token' );
-
-	await authModel.selectOption( 'legacy_webservice' );
 	await expect( legacyUsername ).toHaveValue( 'fixture-user' );
 	await expect( legacyPassword ).toHaveValue( 'fixture-password' );
-
-	await authModel.selectOption( 'console_rest_auth_token' );
-	await expect( consoleAuthToken ).toHaveValue( 'fixture-auth-token' );
 	await expect(
 		panel.getByRole( 'button', { name: /clear/i } )
 	).toHaveCount( 0 );
-
-	await authModel.selectOption( 'unconfigured' );
-	await expect( legacyUsername ).toHaveCount( 0 );
-	await expect( legacyPassword ).toHaveCount( 0 );
-	await expect( consoleAuthToken ).toHaveCount( 0 );
 	await expect( panel.locator( '#delivery-channel-sms' ) ).toBeEnabled();
 	await expect( panel.locator( '#delivery-channel-voice' ) ).toBeEnabled();
 	await expect( app.locator( '.otp-app__save-button' ) ).toBeEnabled();
 } );
 
-test( 'saved credential fields show fixed masks without exposing stored values', async ( {
+test( 'saved credential fields show server-masked previews without exposing stored values', async ( {
 	page,
 } ) => {
 	await page.route(
@@ -170,32 +146,24 @@ test( 'saved credential fields show fixed masks without exposing stored values',
 			let html = await response.text();
 			html = html
 				.replace(
-					/"username_configured"\s*:\s*false/g,
+					/"username_configured"\\s*:\\s*false/g,
 					'"username_configured":true'
 				)
 				.replace(
-					/"password_configured"\s*:\s*false/g,
+					/"password_configured"\\s*:\\s*false/g,
 					'"password_configured":true'
 				)
 				.replace(
-					/"auth_token_configured"\s*:\s*false/g,
-					'"auth_token_configured":true'
-				)
-				.replace(
-					/"username_masked"\s*:\s*""/g,
+					/"username_masked"\\s*:\\s*""/g,
 					'"username_masked":"us********er"'
 				)
 				.replace(
-					/"password_masked"\s*:\s*""/g,
+					/"password_masked"\\s*:\\s*""/g,
 					'"password_masked":"pa********rd"'
-				)
-				.replace(
-					/"auth_token_masked"\s*:\s*""/g,
-					'"auth_token_masked":"to********en"'
 				);
-			expect( html ).toMatch( /"username_configured"\s*:\s*true/ );
-			expect( html ).toMatch( /"password_configured"\s*:\s*true/ );
-			expect( html ).toMatch( /"auth_token_configured"\s*:\s*true/ );
+			expect( html ).toMatch( /"username_configured"\\s*:\\s*true/ );
+			expect( html ).toMatch( /"password_configured"\\s*:\\s*true/ );
+			expect( html ).not.toContain( 'synthetic-secret-fixture' );
 			await route.fulfill( { response, body: html } );
 		}
 	);
@@ -203,12 +171,9 @@ test( 'saved credential fields show fixed masks without exposing stored values',
 	const app = await openAdminSettings( page );
 	await app.locator( '#otp-tab-general' ).click();
 	const panel = app.locator( '#otp-panel-general' );
-	const authModel = panel.locator( '#provider-auth-model' );
 	const username = panel.locator( '#legacy-webservice-username' );
 	const password = panel.locator( '#legacy-webservice-password' );
-	const authToken = panel.locator( '#console-rest-auth-token' );
 
-	await authModel.selectOption( 'legacy_webservice' );
 	await expect( username ).toHaveValue( 'us********er' );
 	await expect( password ).toHaveValue( 'pa********rd' );
 	await expect( username ).toHaveAttribute( 'type', 'text' );
@@ -216,10 +181,7 @@ test( 'saved credential fields show fixed masks without exposing stored values',
 
 	await password.fill( 'replacement-password' );
 	await expect( password ).toHaveValue( 'replacement-password' );
-
-	await authModel.selectOption( 'console_rest_auth_token' );
-	await expect( authToken ).toHaveValue( 'to********en' );
-	await expect( authToken ).toHaveAttribute( 'type', 'text' );
+	await expect( password ).toHaveAttribute( 'type', 'password' );
 } );
 
 test( 'experimental provider controls are gated, sender settings persist, and the panel follows locale direction', async ( {
