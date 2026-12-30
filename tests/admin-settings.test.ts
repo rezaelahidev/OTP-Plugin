@@ -283,29 +283,22 @@ describe( 'OTP admin settings draft state', () => {
 		} );
 	} );
 
-	it( 'treats credential input and staged profile clears as dirty changes', () => {
+	it( 'treats pending credential inputs as dirty changes', () => {
 		const updates = {
 			legacy_webservice: { username: '', password: '' },
 			console_rest: { auth_token: '' },
 		};
-		const clearProfiles = {
-			legacy_webservice: false,
-			console_rest: false,
-		};
-		expect( hasCredentialChanges( updates, clearProfiles ) ).toBe( false );
+		expect( hasCredentialChanges( updates ) ).toBe( false );
 		expect(
-			hasCredentialChanges(
-				{
-					...updates,
-					console_rest: { auth_token: 'temporary-token' },
-				},
-				clearProfiles
-			)
+			hasCredentialChanges( {
+				...updates,
+				console_rest: { auth_token: 'temporary-token' },
+			} )
 		).toBe( true );
 		expect(
-			hasCredentialChanges( updates, {
-				...clearProfiles,
-				legacy_webservice: true,
+			hasCredentialChanges( {
+				...updates,
+				legacy_webservice: { username: 'fixture-user', password: '' },
 			} )
 		).toBe( true );
 	} );
