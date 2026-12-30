@@ -120,7 +120,7 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 	await expect( field ).toHaveCSS( 'border-radius', '3px' );
 	await expect( field ).toHaveCSS( 'border-top-color', 'rgb(234, 239, 245)' );
 
-	const dangerButton = app.locator( '#otp-panel-general .otp-app__button--danger' ).first();
+	const dangerButton = app.getByRole( 'button', { name: 'Reset all' } );
 	await expect( dangerButton ).toBeEnabled();
 	await expect( dangerButton ).toHaveCSS( 'border-radius', '50px' );
 	await expect( dangerButton ).toHaveCSS( 'background-color', 'rgb(255, 94, 94)' );
