@@ -158,6 +158,58 @@ test( 'authentication profile selector shows only the selected credentials and p
 	await expect( app.locator( '.otp-app__save-button' ) ).toBeEnabled();
 } );
 
+test( 'saved credential fields show fixed masks without exposing stored values', async ( {
+	page,
+} ) => {
+	await page.route(
+		'**/wp-admin/admin.php?page=melipayamak-otp',
+		async ( route ) => {
+			const response = await route.fetch();
+			let html = await response.text();
+			html = html
+				.replace(
+					/"username_configured"\s*:\s*false/g,
+					'"username_configured":true'
+				)
+				.replace(
+					/"password_configured"\s*:\s*false/g,
+					'"password_configured":true'
+				)
+				.replace(
+					/"auth_token_configured"\s*:\s*false/g,
+					'"auth_token_configured":true'
+				);
+			expect( html ).toMatch( /"username_configured"\s*:\s*true/ );
+			expect( html ).toMatch( /"password_configured"\s*:\s*true/ );
+			expect( html ).toMatch( /"auth_token_configured"\s*:\s*true/ );
+			await route.fulfill( { response, body: html } );
+		}
+	);
+
+	const app = await openAdminSettings( page );
+	await app.locator( '#otp-tab-general' ).click();
+	const panel = app.locator( '#otp-panel-general' );
+	const authModel = panel.locator( '#provider-auth-model' );
+	const username = panel.locator( '#legacy-webservice-username' );
+	const password = panel.locator( '#legacy-webservice-password' );
+	const authToken = panel.locator( '#console-rest-auth-token' );
+
+	await authModel.selectOption( 'legacy_webservice' );
+	await expect( username ).toHaveAttribute( 'placeholder', '••••••••••••' );
+	await expect( password ).toHaveAttribute( 'placeholder', '••••••••••••' );
+	await expect( password ).toHaveAttribute( 'type', 'password' );
+	await expect( username ).toHaveValue( '' );
+	await expect( password ).toHaveValue( '' );
+
+	await password.fill( 'replacement-password' );
+	await expect( password ).toHaveValue( 'replacement-password' );
+
+	await authModel.selectOption( 'console_rest_auth_token' );
+	await expect( authToken ).toHaveAttribute( 'placeholder', '••••••••••••' );
+	await expect( authToken ).toHaveAttribute( 'type', 'password' );
+	await expect( authToken ).toHaveValue( '' );
+} );
+
 test( 'experimental provider controls are gated, sender settings persist, and the panel follows locale direction', async ( {
 	page,
 } ) => {
