@@ -3,7 +3,6 @@ import {
 	DEFAULT_SETTINGS,
 	resetSettingsTab,
 	settingsEqual,
-	type ClearCredentialProfiles,
 	type CredentialUpdates,
 	type OtpSettings,
 } from './settings';
@@ -19,15 +18,12 @@ export interface SettingsState {
 }
 
 export function hasCredentialChanges(
-	updates: CredentialUpdates,
-	clearProfiles: ClearCredentialProfiles
+	updates: CredentialUpdates
 ): boolean {
 	return Boolean(
 		updates.legacy_webservice.username ||
 			updates.legacy_webservice.password ||
-			updates.console_rest.auth_token ||
-			clearProfiles.legacy_webservice ||
-			clearProfiles.console_rest
+			updates.console_rest.auth_token
 	);
 }
 
