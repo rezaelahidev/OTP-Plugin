@@ -1,8 +1,8 @@
 # M15.5 — Professional Authentication Templates, Occasion Theme & Motion
 
-**Status:** Implementation in progress — user-approved  
-**Issue:** [#55](https://github.com/rezaelahidev/OTP-Plugin/issues/55)  
-**Milestone:** M15 — MeliPayamak Provider & UX Refinements  
+**Status:** Implementation in progress — user-approved
+**Issue:** [#55](https://github.com/rezaelahidev/OTP-Plugin/issues/55)
+**Milestone:** M15 — MeliPayamak Provider & UX Refinements
 **Branch:** `feat/m15-5-professional-authentication-templates`
 
 ## 1. Goal
@@ -76,7 +76,7 @@ The phone-entry and OTP-verification screenshots supplied by the user on 2026-12
 
 ### 3.3 Branding
 
-- Replace the fallback `.mp-otp-auth__brand-mark` text treatment with the bundled `assets/img/logo.svg` image.
+- Replace the fallback `.mp-otp-auth__brand-mark` text treatment with the bundled `assets/icons/creator/melipayamak-mark-color.svg` image.
 - Continue to prefer a valid administrator-selected Media Library logo.
 - If the attachment is absent, invalid, or cannot render, fall back to the bundled SVG.
 - Preserve logo visibility, attachment-ID persistence, copyright visibility/text, global settings, and per-instance override behavior.

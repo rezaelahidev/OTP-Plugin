@@ -20,7 +20,7 @@ The templates are implemented as isolated root modifier classes in `assets/css/a
 
 All variations reuse the same server-rendered fields, custom-field validation contract, OTP/password JavaScript, REST endpoints, status region, labels, focus handling, and keyboard-operable controls. The root direction follows WordPress RTL state. Styles are scoped beneath `.mp-otp-auth` and use responsive layout rules.
 
-The Styles settings control whether the logo and copyright line are displayed. A valid administrator-selected Media Library image remains the preferred logo; when none is available, the renderer uses the bundled `assets/img/logo.svg`. The Occasion-based template is selectable in both the site-wide Styles panel and the block inspector. Basic remains the default and safe fallback. M11.7 adds administrator-editable branding and template selection controls. An unknown template identifier safely falls back to Basic.
+The Styles settings control whether the logo and copyright line are displayed. A valid administrator-selected Media Library image remains the preferred logo; when none is available, the renderer uses the bundled `assets/icons/creator/melipayamak-mark-color.svg`. The Occasion-based template is selectable in both the site-wide Styles panel and the block inspector. Basic remains the default and safe fallback. M11.7 adds administrator-editable branding and template selection controls. An unknown template identifier safely falls back to Basic.
 
 ## Asset and security boundaries
 
