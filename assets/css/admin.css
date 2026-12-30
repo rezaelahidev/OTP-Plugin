@@ -287,7 +287,7 @@
 #otp-plugin-admin-app .otp-app__page-header,
 #otp-plugin-admin-app .otp-app__error-notice {
 	margin: 0 0 var(--otp-space-7) var(--otp-space-5);
-	max-width: 1240px;
+	/* max-width: 1240px; */
 }
 
 #otp-plugin-admin-app .otp-app__page-header h1 {
@@ -304,7 +304,7 @@
 	border-radius: var(--otp-radius-card);
 	padding: 0;
 	background: transparent;
-	max-width: 1368px;
+	/* max-width: 1368px; */
 }
 
 #otp-plugin-admin-app .otp-app__panel[hidden] {
@@ -2850,7 +2850,7 @@
 	flex: 0 0 auto;
 	justify-items: end;
 	gap: var(--otp-space-2);
-	margin: 0;
+	margin: 0 var(--otp-space-5);
 	border: 0;
 	padding: 0;
 	background: transparent;
