@@ -1251,6 +1251,12 @@ export function SectionPanels( {
 											'Username',
 											'melipayamak-otp'
 										) }
+										placeholder={
+											settings.credentials.legacy_webservice
+												.username_configured
+												? '••••••••••••'
+												: ''
+										}
 										value={
 											credentialUpdates.legacy_webservice
 												.username
@@ -1281,6 +1287,12 @@ export function SectionPanels( {
 											'Password / API key',
 											'melipayamak-otp'
 										) }
+										placeholder={
+											settings.credentials.legacy_webservice
+												.password_configured
+												? '••••••••••••'
+												: ''
+										}
 										type="password"
 										value={
 											credentialUpdates.legacy_webservice
@@ -1321,6 +1333,12 @@ export function SectionPanels( {
 											'Auth Token',
 											'melipayamak-otp'
 										) }
+										placeholder={
+											settings.credentials.console_rest
+												.auth_token_configured
+												? '••••••••••••'
+												: ''
+										}
 										type="password"
 										value={
 											credentialUpdates.console_rest
