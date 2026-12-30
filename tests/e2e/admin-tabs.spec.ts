@@ -792,10 +792,18 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	} );
 	await resetTabTrigger.click();
 	await page.mouse.move( 0, 0 );
-	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger/ );
+	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger-soft/ );
+	await expect( resetTabTrigger ).toHaveCSS(
+		'background-color',
+		'rgb(255, 245, 245)'
+	);
+	await expect( resetTabTrigger ).toHaveCSS(
+		'border-top-color',
+		'rgb(255, 201, 201)'
+	);
 	await expect( resetTabTrigger ).toHaveCSS(
 		'color',
-		'rgb(255, 255, 255)'
+		'rgb(167, 50, 50)'
 	);
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 
@@ -823,6 +831,10 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( cancelButton ).toHaveCSS(
 		'color',
 		'rgb(94, 97, 104)'
+	);
+	await expect( confirmButton ).toHaveCSS(
+		'background-color',
+		'rgb(255, 94, 94)'
 	);
 	await expect( confirmButton ).toHaveCSS(
 		'color',
