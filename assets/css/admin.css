@@ -113,7 +113,7 @@
 	padding: var(--mp-space-2) var(--mp-space-3);
 	background-color: var(--otp-neutral-0);
 	font-weight: 600;
-	font-size: var(--mp-fs-lg);
+	font-size: var(--mp-fs-body);
 }
 
 .col-2 {
@@ -165,7 +165,7 @@
 	margin-block-end: var(--mp-space-1);
 	margin-inline-start: 10px;
 	inset-block-start: -17px;
-	color: var(--mp-brand-500);
+	color: var(--mp-neutral-0);
 	font-size: var(--mp-fs-lg);
 	font-weight: 600;
 	letter-spacing: 0.04em;
