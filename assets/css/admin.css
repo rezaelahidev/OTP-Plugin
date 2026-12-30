@@ -1099,18 +1099,6 @@
 	color: var(--otp-danger-800);
 }
 
-#otp-plugin-admin-app .otp-app__credential-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--otp-space-3);
-	margin-block-start: var(--otp-space-3);
-}
-
-#otp-plugin-admin-app .otp-app__credential-actions .otp-app__field-description {
-	margin: 0;
-}
-
 #otp-plugin-admin-app .otp-app__repeatable {
 	min-width: 0;
 	margin: 0 0 var(--mp-space-4);
