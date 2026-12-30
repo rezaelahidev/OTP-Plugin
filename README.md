@@ -1,6 +1,6 @@
 # MeliPayamak OTP Plugin
 
-A WordPress authentication plugin with canonical phone identity persistence, legacy phone metadata migration, shared OTP/password login and registration workflows, five presentation templates, a Gutenberg block, and a shortcode.
+A WordPress authentication plugin with canonical phone identity persistence, legacy phone metadata migration, shared OTP/password login and registration workflows, five presentation templates, a Gutenberg block, and a shortcode. **Requirements:** WordPress 7.0 or later and PHP 8.3 or later.
 
 OTP delivery is implemented through one provider-independent `OtpDeliveryGateway`. The selected sender mode is validated from private server-side settings and dispatched by the MeliPayamak infrastructure adapter. Authentication policy and challenge lifecycle remain in `AuthenticationService`; provider transports do not create or verify challenges. Credentials are stored in the non-autoloaded `melipayamak_otp_settings` option and are never returned to the browser.
 
