@@ -149,33 +149,6 @@ export function SettingsActionBar( {
 
 	return (
 		<footer className="otp-app__action-bar">
-			<div className="otp-app__action-feedback">
-				{ saveNotice && (
-					<div
-						className={ `otp-app__save-feedback is-${ saveNotice.status }` }
-						role={ saveNotice.status === 'error' ? 'alert' : 'status' }
-						aria-live={
-							saveNotice.status === 'error' ? 'assertive' : 'polite'
-						}
-					>
-						<span
-							aria-hidden="true"
-							className={ `otp-app__action-icon otp-app__action-icon--${ saveNotice.status }` }
-						/>
-						<span>{ saveNotice.message }</span>
-					</div>
-				) }
-				{ ! saveNotice && lifecycle === 'saving' && (
-					<p
-						className="otp-app__save-feedback is-saving"
-						role="status"
-						aria-live="polite"
-					>
-						{ __( 'Saving settings…', 'melipayamak-otp' ) }
-					</p>
-				) }
-			</div>
-
 			<div className="otp-app__action-controls">
 				<Button
 					className={
@@ -260,6 +233,33 @@ export function SettingsActionBar( {
 						</div>
 					) }
 				</div>
+			</div>
+
+			<div className="otp-app__action-feedback">
+				{ saveNotice && (
+					<div
+						className={ `otp-app__save-feedback is-${ saveNotice.status }` }
+						role={ saveNotice.status === 'error' ? 'alert' : 'status' }
+						aria-live={
+							saveNotice.status === 'error' ? 'assertive' : 'polite'
+						}
+					>
+						<span
+							aria-hidden="true"
+							className={ `otp-app__action-icon otp-app__action-icon--${ saveNotice.status }` }
+						/>
+						<span>{ saveNotice.message }</span>
+					</div>
+				) }
+				{ ! saveNotice && lifecycle === 'saving' && (
+					<p
+						className="otp-app__save-feedback is-saving"
+						role="status"
+						aria-live="polite"
+					>
+						{ __( 'Saving settings…', 'melipayamak-otp' ) }
+					</p>
+				) }
 			</div>
 		</footer>
 	);
