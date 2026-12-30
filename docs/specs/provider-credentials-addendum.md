@@ -27,7 +27,7 @@ The two credential profiles belong to MeliPayamak. No other provider or webservi
 | Profile persistence | Allow both credential profiles to be configured and stored at the same time. |
 | Selected model | Add a selector for future use; default it to `unconfigured` until an administrator chooses. Selection alone has no runtime effect. |
 | Admin placement | Add a dedicated MeliPayamak authentication section in the existing General tab; do not add a new tab. |
-| Secret display | Do not return or prefill saved secrets in page bootstrap, REST responses, or status text. Show configured/not-configured state only. |
+| Secret display | Never return or prefill a saved credential. Return only a display preview generated on the server: at most the first and last two characters with a fixed eight-asterisk center mask (or eight asterisks for values of four characters or fewer). The preview does not reveal the original length. |
 | Secret input | Inputs load blank. A blank input preserves the stored value. Replacing a secret requires entering a new value. |
 | Clear action | A separate Clear action requires confirmation, stages the deletion in the unsaved draft, and persists only when the existing global Save settings action succeeds. |
 | Reset behavior | General/Reset All returns the selected model to `unconfigured` and discards unsaved credential edits, but does not delete already saved credentials. Only the confirmed Clear action deletes saved values. |
@@ -68,7 +68,7 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 - Keep all credential controls within General > MeliPayamak Authentication, preserving the existing nine-tab shell.
 - Provide the authentication-model selector with `Unconfigured`, `Legacy WebService`, and `Console REST/Auth Token` choices.
 - Allow entry of both profiles regardless of which model is selected, because both profiles may be stored together.
-- Use password-type inputs for secret values. Never render saved secret values or reversible masks.
+- Show a server-generated masked preview inside each configured credential field: retain at most the first and last two characters and replace the center with eight asterisks. The preview is display-only and never contains the full credential. On focus, clear the preview and allow entry of a replacement; if left untouched, restore the preview and preserve the stored value. Password/API key and Auth Token fields switch to password input while editing.
 - Show a truthful configured/not-configured indicator for each credential field/profile, and label all credentials unverified.
 - Blank fields preserve saved values. A separate Clear action confirms and stages removal; the global Save settings control persists it.
 - Do not introduce a connection button, test send, live request, API status claim, or message action.
@@ -98,3 +98,16 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 - Source implementation, CI workflow updates, test-source changes, credential persistence, and transport checks are authorized within the approved scope.
 - No local test runs, commits, pushes, PR creation, live API calls, SMS/voice messages, or production operations are authorized by this addendum.
 - The parent specification remains the base admin-panel contract; reconcile this approved addendum into it after implementation and review.
+
+
+## 10. Current admin UI follow-up — 2026-12-30
+
+This section records the current General-tab presentation and supersedes the earlier UI-only decisions in sections 2, 4, and 6 where they conflict. The persisted credential profiles and REST security contract are unchanged.
+
+- The current branch temporarily renders Legacy WebService fields by default, including when the stored auth model is `unconfigured`; the Config Type selector is not currently rendered. Preserve both profiles separately in storage and do not restore the selector unless requested.
+- Both profiles remain separate in the settings data model and may remain stored at the same time. Do not delete the other profile's saved values or discard its pending edits when changing the active auth model through settings or code.
+- Configured fields display a server-generated preview with the first and last two characters and a fixed eight-asterisk center mask; short values display eight asterisks. This preview is not the credential and does not expose its length. Focusing the field clears the preview for replacement entry; leaving it untouched preserves the saved value. The actual credential is never returned to the browser.
+- The user-facing **Clear credentials** actions have been removed. There is currently no credential-deletion action in the admin UI. Reset General and Reset All return the selected auth model to its default and discard unsaved credential edits; they do not delete already stored credentials.
+- The server-side save contract still accepts its existing credential-clear field for compatibility, but the current admin interface does not expose a workflow that submits a non-empty clear request. Do not describe the backend capability as an available user-facing feature.
+- If credential deletion is needed in a future release, specify and approve a dedicated user-facing flow, including confirmation, dirty-state behavior, and clear success/failure feedback, before restoring such controls.
+- E2E coverage should verify conditional profile visibility, password input types, preservation of pending edits when switching profiles, absence of Clear actions, and the shared Save/Reset behavior. Use synthetic values only; never use real provider credentials in tests.

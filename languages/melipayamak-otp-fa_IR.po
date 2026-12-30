@@ -774,11 +774,6 @@ msgstr "در حال حاضر امکان ایجاد درخواست تأیید و�
 msgid "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 msgstr "درخواست ارسال رمز بیش از حد مجاز است. لطفاً پیش از تلاش دوباره کمی صبر کنید."
 
-#: includes/Frontend/AuthenticationFormRenderer.php:578
-#, php-format
-msgid "رقم %1$d از %2$d کد تأیید"
-msgstr "رقم %1$d از %2$d کد تأیید"
-
 #: includes/Frontend/AuthenticationFormRenderer.php:490
 msgid "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
 msgstr "سرویس احراز هویت موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید."
@@ -1185,18 +1180,6 @@ msgid "Remove image"
 msgstr "حذف تصویر"
 
 #: build/index.js:1
-msgid "This profile will be cleared when you save settings."
-msgstr "این نمایه هنگام ذخیره تنظیمات پاک خواهد شد."
-
-#: build/index.js:1
-msgid "Undo staged clear"
-msgstr "لغو پاک‌سازی در انتظار ذخیره"
-
-#: build/index.js:1
-msgid "Clear profile credentials"
-msgstr "پاک‌کردن اطلاعات ورود نمایه"
-
-#: build/index.js:1
 msgid "Not configured"
 msgstr "پیکربندی نشده"
 
@@ -1282,19 +1265,23 @@ msgstr "احراز هویت ملی پیامک"
 
 #: build/index.js:1
 msgid "Active authentication profile"
-msgstr "نمایه احراز هویت فعال"
+msgstr "حساب کاربری"
+
+#: build/index.js:1
+msgid "Config Type"
+msgstr "نوع پیکربندی"
 
 #: build/index.js:1
 msgid "Legacy WebService"
-msgstr "وب‌سرویس قدیمی"
+msgstr "نام کاربری و API Key"
 
 #: build/index.js:1
 msgid "Console REST Auth Token"
-msgstr "توکن احراز هویت REST کنسول"
+msgstr "از طریق API Key"
 
 #: build/index.js:1
 msgid "MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile."
-msgstr "ارسال رمز یک‌بارمصرف ملی پیامک از طریق وب‌سرویس از نمایه Legacy WebService استفاده می‌کند. نمایه Console REST Auth Token جداگانه نگهداری می‌شود."
+msgstr "شما میتوانید حساب کاربری خود را در قسمت با استفاده از نام کاربری و API Key یا فقط API Key تنظیم کنید."
 
 #: build/index.js:1
 msgid "Leave blank to keep the saved username."
@@ -1671,7 +1658,7 @@ msgstr "شماره موبایل ایران را وارد کنید؛ برای ن�
 
 #: build/index.js:1
 msgid "Configure the Legacy WebService credentials and a valid delivery method before sending a test code."
-msgstr "پیش از ارسال کد آزمایشی، اطلاعات Legacy WebService و روش ارسال معتبر را تنظیم کنید."
+msgstr "پیش از ارسال کد آزمایشی، اطلاعات حساب کاربری و روش ارسال معتبر را تنظیم کنید."
 
 #: build/index.js:1
 msgid "The test code could not be sent."
@@ -1944,10 +1931,6 @@ msgstr "بازگشت به بخش‌ها"
 #: build/index.js:1
 msgid "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator."
 msgstr "تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. با مدیر سایت تماس بگیرید."
-
-#: build/index.js:1
-msgid "Clear this credential profile? The change will remain unsaved until you choose Save settings."
-msgstr "اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
 
 #: build/index.js:1
 msgid "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings."
@@ -2515,7 +2498,7 @@ msgstr "یکی از روش‌های فعال دریافت کد را به‌عن�
 
 #: build/index.js:1
 msgid "Visitor delivery channels"
-msgstr "روش‌های دریافت کد برای کاربران"
+msgstr "نحوه ارسال کد تایید"
 
 #: build/index.js:1
 msgid "Choose which ways visitors can receive their one-time code. These options are separate from the provider sending method configured above."
@@ -2673,16 +2656,13 @@ msgstr "ثانیه"
 msgid "انجام درخواست ممکن نشد."
 msgstr "انجام درخواست ممکن نشد."
 
-
 #: build/index.js:1
 msgid "Enter the full URL on this site, for example https://example.com/login/."
 msgstr "نشانی کامل صفحه را وارد کنید؛ برای نمونه: https://example.com/login/ . این نشانی باید متعلق به همین سایت باشد."
 
-
 #: includes/Frontend/AuthenticationLoginPathController.php
 msgid "MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that only one page uses the Authentication Landing Page template and that page is published."
 msgstr "ملی پیامک OTP: مسیر ورود سفارشی غیرفعال است. معتبر بودن مسیر و تداخل نداشتن آن با مسیرهای دیگر را بررسی کنید و مطمئن شوید فقط یک برگه از قالب «صفحه فرود احراز هویت» استفاده می‌کند و آن برگه منتشر شده است."
-
 
 #: build/index.js:1
 msgid "When enabled, ordinary WordPress login-page visits are redirected to this URL. Assign the Authentication Landing Page template to exactly one published page."
@@ -2728,9 +2708,11 @@ msgid "گذرواژه با موفقیت تغییر کرد. اکنون می‌ت�
 msgstr "گذرواژه با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید."
 
 #: includes/Admin/Assets.php
-msgid "Coming soon"
-msgstr "به‌زودی"
 #: src/admin/components/SettingsControls.tsx
 msgid "Custom color"
 msgstr "رنگ سفارشی"
 
+#: includes/Frontend/AuthenticationFormRenderer.php:578
+#, php-format
+msgid "رقم %d از %d کد تأیید"
+msgstr ""

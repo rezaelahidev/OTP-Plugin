@@ -396,6 +396,8 @@ final class SettingsTest extends TestCase {
 		$this->assertTrue( $result['credentials']['legacy_webservice']['username_configured'] );
 		$this->assertTrue( $result['credentials']['legacy_webservice']['password_configured'] );
 		$this->assertTrue( $result['credentials']['console_rest']['auth_token_configured'] );
+		$this->assertSame( 'sy********re', $result['credentials']['legacy_webservice']['username_masked'] );
+		$this->assertSame( 'sy********re', $result['credentials']['console_rest']['auth_token_masked'] );
 		$this->assertStringNotContainsString( 'synthetic-user-fixture', serialize( $result ) );
 		$this->assertStringNotContainsString( 'synthetic-password-fixture', serialize( $result ) );
 		$this->assertStringNotContainsString( 'synthetic-auth-token-fixture', serialize( $result ) );

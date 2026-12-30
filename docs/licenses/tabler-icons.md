@@ -11,6 +11,7 @@ The icons listed below are copied from the official [Tabler Icons repository](ht
 | settings.svg | General navigation tab |
 | users.svg | Login/Register navigation tab |
 | shield-check.svg | OTP Settings navigation tab |
+| shield-lock.svg | Security navigation tab |
 | palette.svg | Styles navigation tab and Gutenberg Colors inspector |
 | shopping-bag.svg | WooCommerce Compatibility navigation tab |
 | file-text.svg | Logs navigation tab and Gutenberg Copyright and attribution inspector |
@@ -21,10 +22,12 @@ The icons listed below are copied from the official [Tabler Icons repository](ht
 | typography.svg | Gutenberg Typography and spacing inspector |
 | adjustments-horizontal.svg | Logs filter modal opener |
 | check.svg | Apply Logs filters action |
-| refresh.svg | Reset This Tab confirmation modal and Logs filter reset action |
-| refresh-alert.svg | Reset All Settings confirmation modal |
+| refresh.svg | Reset This Tab dropdown item and Logs filter reset action |
+| refresh-alert.svg | Reset All Settings confirmation modal and Reset All dropdown item |
+| chevron-down.svg | Reset dropdown trigger |
 
-Icons are used for navigation, the six Gutenberg inspector headings, and the two reset confirmation modals. The design intentionally avoids decorative icon use in cards, save controls, media controls, and ordinary actions.
+
+Icons are used for navigation, the six Gutenberg inspector headings, reset actions, and the Reset dropdown trigger. The design intentionally avoids decorative icon use in cards, save controls, and media controls.
 
 ## License
 

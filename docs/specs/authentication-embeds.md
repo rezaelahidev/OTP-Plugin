@@ -39,7 +39,7 @@ An empty site-wide color inherits the selected template's color. Border radius `
 
 Logo alignment defaults to center. When the site-name override is empty, the renderer uses the current WordPress site title (`get_bloginfo('name')`). The default site-name position is after the logo; block and shortcode values override site-wide settings when supplied. Terms-page ID `0` leaves the terms text unlinked; otherwise the renderer links only to a published local page and opens it in a new tab with `noopener noreferrer`.
 
-The old `styles.variation` value is retained in the settings DTO and storage for backward compatibility only. The bundled `assets/img/logo.svg` is the fallback brand image when no administrator-selected Media Library logo is available. It is not shown in the admin UI and has no effect on frontend output. The template selector is the only supported site-wide template control.
+The old `styles.variation` value is retained in the settings DTO and storage for backward compatibility only. The bundled `assets/icons/creator/melipayamak-mark-color.svg` is the fallback brand image when no administrator-selected Media Library logo is available. It is not shown in the admin UI and has no effect on frontend output. The template selector is the only supported site-wide template control.
 
 ## Gutenberg React editor
 

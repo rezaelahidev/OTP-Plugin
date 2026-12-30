@@ -67,9 +67,10 @@ Use the task's checklist names as the source for coverage. A blank optional valu
 | Tab | Controls and behavior in this milestone |
 |---|---|
 | Dashboard | Non-editable connection state explains that saved credentials remain unverified and integration is inactive. Account lines, SMS counters, and credit/entitlement values show an unavailable/not connected state; no fabricated live metrics. |
-| General | Store SendVoiceLogic and SmartSMSLogic choices, sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
-| Login/Register | Line number; disabled-by-default custom login-path toggle and path field; default registration role selected from installed non-administrator roles; failed-attempt limit and temporary-lockout duration; stored-only fallback toggles for Bale Bot and Voice OTP. The site-wide authentication template is configured in Styles. |
-| OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode (specific line, service/shared line, smart with three backup-line inputs, or voice), and conditional sender/line inputs. All values are configuration only. |
+| General | Store sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
+| Login/Register | Authentication behavior, verification method, custom login-path toggle and path field, stored-only fallback toggles for Bale Bot and Voice OTP, post-login destination, and registration custom fields. The site-wide authentication template is configured in Styles. |
+| Security | Default registration role selected from installed non-administrator roles; maximum failed-attempt limit and temporary-lockout duration. |
+| OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode and conditional sender/line inputs, plus the Visitor delivery channels card as the third and final card. All values are configuration only. |
 | Styles | Site-wide authentication template; logo visibility and Media Library attachment; copyright visibility and text; background, text, accent, and border colors; border radius, form width, field spacing, base font size, and alignment. These values are applied by the shared frontend renderer as defaults; explicit block/shortcode values take precedence. |
 | WooCommerce Compatibility | Stored toggles for checkout-system change, billing-phone metadata compatibility, and login-before-checkout. No WooCommerce hooks or behavior are activated. |
 | Logs | Stored opt-in setting for future error reporting. No new logging, retention, or remote reporting is enabled. |
@@ -162,7 +163,7 @@ The option is versioned and has one owner. Test-tab recipient/message fields are
 }
 ```
 
-This is the internal persisted shape. The localized and REST response DTO replaces each credential value with a configured boolean and never returns credential contents. Server-side validation must enforce the contract for every nested group and reject unknown keys. The administrator role is not permitted as the automatic registration role. Line values remain strings to preserve leading zeroes. Bound custom-field collections to 20 entries and select choices to 50 entries; require unique sanitized machine keys and non-empty labels. Numeric values must stay within the user-approved bounds listed above.
+This is the internal persisted shape. The localized and REST response DTO exposes configured booleans and server-generated masked display previews; it never returns credential contents. Server-side validation must enforce the contract for every nested group and reject unknown keys. The administrator role is not permitted as the automatic registration role. Line values remain strings to preserve leading zeroes. Bound custom-field collections to 20 entries and select choices to 50 entries; require unique sanitized machine keys and non-empty labels. Numeric values must stay within the user-approved bounds listed above.
 
 ## 5. Contracts and quality requirements
 
@@ -170,7 +171,7 @@ This is the internal persisted shape. The localized and REST response DTO replac
 
 - Store settings in one namespaced WordPress option, `melipayamak_otp_settings`, as a versionable associative object.
 - Register the option only if absent during plugin activation. Never reset an existing value during activation or upgrade.
-- Localize redacted `settings`, `saveUrl`, the WordPress REST `nonce`, the credential transport allowance, and safe role/page options inside a nested `bootstrap` object on `window.melipayamakOtpAdmin`. Nesting preserves JSON booleans through WordPress script localization. The React app uses that initial snapshot and sends the complete normalized settings object plus explicit credential updates/clear flags as the JSON body to the local authenticated save endpoint.
+- Localize redacted `settings`, `saveUrl`, the WordPress REST `nonce`, the credential transport allowance, and safe role/page options inside a nested `bootstrap` object on `window.melipayamakOtpAdmin`. Nesting preserves JSON booleans through WordPress script localization. The React app uses that initial snapshot and sends the complete normalized settings object plus explicit credential updates as the JSON body to the local authenticated save endpoint. The current UI does not send credential-clear flags; the server retains optional clear-profile handling for compatibility, but no user-facing control exposes it.
 - Register `POST /wp-json/melipayamak-otp/v1/settings` with a `permission_callback` that checks `manage_options`; require WordPress cookie authentication and the `X-WP-Nonce` REST nonce header.
 - Return the normalized persisted settings object directly on success. Return field-specific REST errors on invalid input; do not partially update the stored option.
 - Validate the complete submitted settings object against allowlisted keys, types, enums, ranges, and collection limits before updating the option. Reject invalid input with field-specific errors; do not silently coerce invalid requests into success. Presentation colors accept empty or 3/6-digit hex values; border radius accepts `-1` or 0–40; width accepts `0` or 280–1000; spacing accepts 8–48; font size accepts 12–24; alignment is left/center/right. The legacy `styles.variation` key remains accepted for existing saved settings but is not exposed or used by the frontend.
@@ -304,20 +305,21 @@ Regression coverage must verify label activation and switch-surface activation i
 
 ## M15.3 — Admin settings presentation and visible ownership
 
-The M15.3 presentation layer keeps the existing nine-tab navigation and the same persisted settings schema. Fields may be presented under a more useful tab, but their existing option keys, defaults, validation, and server-side behavior remain unchanged.
+The M15.3 presentation layer keeps the existing ten-tab navigation and the same persisted settings schema. Fields may be presented under a more useful tab, but their existing option keys, defaults, validation, and server-side behavior remain unchanged.
 
 | Visible panel | Settings ownership |
 |---|---|
-| General | Authentication profiles and credential entry, delivery method, approved pattern body and variables |
-| Login/Register | Verification and registration behavior, login path, safe role/security settings, registration custom fields, post-login destination |
-| OTP Settings | OTP timing and sender controls, SendVoiceLogic/SmartSMSLogic, legacy sender line, Bale Bot fallback. The legacy Voice OTP fallback option remains in storage/schema for compatibility but is not exposed as a control. |
+| General | Authentication profiles and credential entry, SMS sender transport mode, approved pattern body and variables |
+| Login/Register | Verification and registration behavior, login path, registration custom fields, post-login destination |
+| Security | Safe registration role and login-attempt/temporary-lockout protection settings |
+| OTP Settings | OTP timing and sender controls, visitor delivery channels (third/final card), SendVoiceLogic/SmartSMSLogic, legacy sender line, Bale Bot fallback. The legacy Voice OTP fallback option remains in storage/schema for compatibility but is not exposed as a control. |
 | Styles | Template selection and all visual customization controls |
 | Advanced | Webhook enablement and URL only |
 | WooCommerce Compatibility / Logs / Test | Existing behavior and controls remain in their current panels |
 
 Presentation ownership is independent from storage ownership. Existing keys such as general.send_voice_logic, general.smart_sms_logic, login_register.line_number, login_register.fallback_bale_enabled, login_register.fallback_voice_enabled, advanced.custom_fields, advanced.redirect_page_id, and login_register.template_id are not renamed or migrated. In particular, hiding the Voice OTP Fallback control does not remove its option from the PHP/TypeScript schema or runtime. Resetting the visible OTP Settings tab must preserve that hidden option; Reset All may still reset the complete settings object.
 
-Current-panel reset follows visible ownership, not the underlying storage namespace. Reset is staged in the draft and is persisted only after Save. General reset preserves saved credential-configured flags while resetting the active authentication profile and provider configuration. Advanced reset affects only webhook settings.
+Current-panel reset follows visible ownership, not the underlying storage namespace. Reset is staged in the draft and is persisted only after Save. General reset preserves saved credential-configured flags while resetting the active authentication profile and provider configuration. OTP Settings reset also resets visitor delivery channels and their default selection. Advanced reset affects only webhook settings.
 
 
 ## M16.2 — Unified OTP sender settings (schema v2)
@@ -345,7 +347,7 @@ A failed or malformed dashboard request is rendered as a generic load error. The
 
 ## M23 — Visitor-facing delivery channel settings (schema v4)
 
-The current General tab separates visitor-facing delivery availability from the provider transport configuration:
+The current OTP Settings tab separates visitor-facing delivery availability from provider transport configuration. The **Visitor delivery channels** section is the third and final card in that tab:
 
 - SMS and voice-call availability are independently controlled under **Visitor delivery channels**.
 - The SMS provider transport remains configured separately through `otp.sender_mode` (`default`, `specific`, `service`, or `smart`). The visitor-facing control never exposes these transport operations.
@@ -358,3 +360,32 @@ The source of truth for the new settings shape, validation and migration behavio
 
 
 M23.2 also requires the Legacy WebService profile and both saved server-side credentials before either visitor channel can be enabled. SMS additionally requires a configured SMS transport mode. Redacted credential-state flags guide the admin UI only; server-side validation checks actual persisted credential values after applying credential updates, so submitted status booleans cannot authorize delivery.
+
+
+## M27 — Admin settings presentation reconciliation (2026-12-30)
+
+The current admin settings presentation uses a consistent card-and-divider structure without changing the underlying settings schema or save contract:
+
+- Related controls are grouped within their existing `SettingsCard`; the local `otp-divider` wrapper provides a dashed section boundary and a localized label. Use semantic headings/labels and logical CSS properties so the same structure follows RTL and LTR direction.
+- The Dashboard retains four independent provider-backed account cards. Their labels and provider data contract are specified in [M22 Dashboard Account Data](./m22-dashboard-account-data.md).
+- The current branch renders Legacy WebService credential fields by default; the Config Type selector is temporarily not rendered. Keep credential profiles separate in storage and do not expose credential-clear actions; see [Credential Profiles](./provider-credentials-addendum.md).
+- Save and Reset are presented in the active page header beside the tab title. The shared action bar is transparent and unboxed; save feedback sits below its controls. The Reset dropdown contains Reset All and, where applicable, Reset {active tab}; reset actions remain draft-only and do not persist automatically. See [M15.4 Save Interaction](./m15-4-wordpress-native-save-interaction.md) for the full interaction contract.
+- Keep provider requests, REST authorization, validation, settings ownership, persistence, and default values independent of these presentation wrappers. A visual regrouping must not silently change a field's settings key, default, conditional behavior, or save lifecycle.
+
+
+### Saved credential field presentation
+
+The admin bootstrap and REST DTO expose only configured booleans plus a server-generated display preview, never the stored credential. The preview retains at most the first and last two characters and replaces the center with eight asterisks; values of four characters or fewer display eight asterisks. It is not the credential and does not expose its length. Focusing the field clears the preview for replacement entry; if the field is left untouched, the saved value is preserved. Password/API key and Auth Token fields use password input while editing.
+
+
+### Delivery toggle interaction
+
+The SMS and voice delivery toggles remain editable even when their prerequisites are not yet configured. Their adjacent descriptions explain the missing sender mode, authentication profile, or saved credentials. Do not disable the controls solely because prerequisites are missing; server-side settings validation remains authoritative and rejects enabling an unsupported delivery configuration. This keeps the draft editable without weakening the persistence/runtime checks.
+
+
+The **Visitor delivery channels** card also contains the sender-mode setup guidance: “Choose a sender mode when you are ready to configure a line. No provider connection is attempted.” Keep this guidance with the visitor delivery card rather than displaying it conditionally in the sender-mode controls in General.
+
+
+### M27 — Security tab ownership
+
+The **Registration and security** card is presented in the dedicated **Security** tab. It owns the default registration role, maximum failed attempts, and temporary lockout duration. The Login/Register tab retains authentication behavior, login-path, post-login destination, and custom registration-field controls. Reset This Tab follows this visible ownership: resetting Login/Register must preserve the Security values, while resetting Security restores only its three controls. The Security navigation item uses the Tabler `shield-lock` outline icon.

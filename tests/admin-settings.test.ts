@@ -198,6 +198,8 @@ describe( 'OTP admin settings draft state', () => {
 	it( 'resets relocated settings according to their visible panel ownership', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
 		initial.otp.sender_line = '30001234';
+		initial.delivery.channels.sms.enabled = true;
+		initial.delivery.default_channel = 'sms';
 		initial.login_register.fallback_bale_enabled = true;
 		initial.login_register.fallback_voice_enabled = true;
 		initial.login_register.template_id = 'snapp';
@@ -217,6 +219,8 @@ describe( 'OTP admin settings draft state', () => {
 		const general = resetSettingsTab( initial, 'general' );
 		expect( general.provider ).toEqual( DEFAULT_SETTINGS.provider );
 		expect( general.otp.sender_line ).toBe( '' );
+		expect( general.delivery.channels.sms.enabled ).toBe( true );
+		expect( general.delivery.default_channel ).toBe( 'sms' );
 
 		const login = resetSettingsTab( initial, 'login-register' );
 		expect( login.advanced.custom_fields ).toEqual( [] );
@@ -226,6 +230,7 @@ describe( 'OTP admin settings draft state', () => {
 		expect( login.login_register.fallback_bale_enabled ).toBe( true );
 
 		const otp = resetSettingsTab( initial, 'otp-settings' );
+		expect( otp.delivery ).toEqual( DEFAULT_SETTINGS.delivery );
 		expect( otp.otp.sender_line ).toBe( '30001234' );
 		expect( otp.login_register.fallback_bale_enabled ).toBe( false );
 		expect( otp.login_register.fallback_voice_enabled ).toBe( true );
@@ -241,6 +246,25 @@ describe( 'OTP admin settings draft state', () => {
 		expect( advanced.advanced.webhook_url ).toBe( '' );
 		expect( advanced.advanced.custom_fields ).toEqual( initial.advanced.custom_fields );
 		expect( advanced.advanced.redirect_page_id ).toBe( 42 );
+	} );
+
+	it( 'resets security controls only from the Security tab', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.login_register.default_role = 'editor';
+		initial.login_register.max_failed_attempts = 12;
+		initial.login_register.lockout_minutes = 45;
+
+		const login = resetSettingsTab( initial, 'login-register' );
+		expect( login.login_register.default_role ).toBe( 'editor' );
+		expect( login.login_register.max_failed_attempts ).toBe( 12 );
+		expect( login.login_register.lockout_minutes ).toBe( 45 );
+
+		const security = resetSettingsTab( initial, 'security' );
+		expect( security.login_register.default_role ).toBe( DEFAULT_SETTINGS.login_register.default_role );
+		expect( security.login_register.max_failed_attempts ).toBe( DEFAULT_SETTINGS.login_register.max_failed_attempts );
+		expect( security.login_register.lockout_minutes ).toBe( DEFAULT_SETTINGS.login_register.lockout_minutes );
+		expect( security.login_register.registration_enabled ).toBe( initial.login_register.registration_enabled );
+		expect( security.login_register.login_path_enabled ).toBe( initial.login_register.login_path_enabled );
 	} );
 
 	it( 'stages Reset All as a draft change only', () => {
@@ -283,29 +307,22 @@ describe( 'OTP admin settings draft state', () => {
 		} );
 	} );
 
-	it( 'treats credential input and staged profile clears as dirty changes', () => {
+	it( 'treats pending credential inputs as dirty changes', () => {
 		const updates = {
 			legacy_webservice: { username: '', password: '' },
 			console_rest: { auth_token: '' },
 		};
-		const clearProfiles = {
-			legacy_webservice: false,
-			console_rest: false,
-		};
-		expect( hasCredentialChanges( updates, clearProfiles ) ).toBe( false );
+		expect( hasCredentialChanges( updates ) ).toBe( false );
 		expect(
-			hasCredentialChanges(
-				{
-					...updates,
-					console_rest: { auth_token: 'temporary-token' },
-				},
-				clearProfiles
-			)
+			hasCredentialChanges( {
+				...updates,
+				console_rest: { auth_token: 'temporary-token' },
+			} )
 		).toBe( true );
 		expect(
-			hasCredentialChanges( updates, {
-				...clearProfiles,
-				legacy_webservice: true,
+			hasCredentialChanges( {
+				...updates,
+				legacy_webservice: { username: 'fixture-user', password: '' },
 			} )
 		).toBe( true );
 	} );

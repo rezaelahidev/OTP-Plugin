@@ -339,3 +339,17 @@ The implementation and issue tracker are reconciled as follows:
 4. **Quality checks:** Run only the repository-approved checks when authorized and record exact commands/results. This document does not claim that build, tests, or CI have passed. Compiled .mo catalogs remain outside the completed source/catalog audit.
 
 The remaining site-side checks cannot be truthfully completed from repository access alone because this workflow has neither the target site's saved provider credentials nor its WordPress browser session.
+
+
+## 21. Dashboard card presentation follow-up — 2026-12-30
+
+The current admin UI groups each of the four approved account-overview concepts in its own `SettingsCard`. Each card uses the shared `otp-divider` presentation with a visible, localized section label:
+
+1. MeliPayamak connection
+2. Dedicated sender numbers
+3. SMS messages sent today
+4. Account balance
+
+This is a presentation-only refactor. It does not change the normalized account-overview DTO, provider endpoints, validation rules, cache behavior, refresh authorization/rate limit, stale-state handling, or the one-request frontend data flow. Today Received SMS and purchased credentials/entitlements remain outside the Dashboard.
+
+The divider label must follow the admin app's inline direction in Persian RTL and English LTR. Keep the dashed radius as an OTP-Plugin-local CSS value when the pinned UI Kit does not define an equivalent token; never add a guessed `--mp-*` token to the generated distribution. E2E coverage asserts the four card labels and their order. Browser-based RTL/LTR visual acceptance remains a separate runtime check.

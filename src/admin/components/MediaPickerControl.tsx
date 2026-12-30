@@ -69,7 +69,7 @@ export function MediaPickerControl( {
 	}
 
 	return (
-		<div className="otp-app__field otp-app__media-picker">
+		<div className="otp-app__field otp-app__media-picker spacer">
 			<span className="otp-app__field-label" id={ id + '-label' }>
 				{ label }
 			</span>

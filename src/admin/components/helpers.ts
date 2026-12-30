@@ -8,7 +8,6 @@ import { __ } from '@wordpress/i18n';
  */
 import {
 	type AdminOption,
-	type ClearCredentialProfiles,
 	type CredentialUpdates,
 } from '../settings';
 
@@ -17,10 +16,6 @@ export function emptyCredentialUpdates(): CredentialUpdates {
 		legacy_webservice: { username: '', password: '' },
 		console_rest: { auth_token: '' },
 	};
-}
-
-export function emptyClearProfiles(): ClearCredentialProfiles {
-	return { legacy_webservice: false, console_rest: false };
 }
 
 export function getErrorDetails( data: unknown ): {

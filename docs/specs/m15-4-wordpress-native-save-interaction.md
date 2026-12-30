@@ -56,6 +56,16 @@ Reset This Tab is intentionally immediate and does not require confirmation. It 
 - Keep visible text labels; icons are supportive and must not replace action text.
 - Preserve Persian translations, RTL/LTR layout, and keyboard accessibility.
 
+### Approved settings action bar refinement
+
+- Move Save settings out of the navigation sidebar and place it beside a single secondary **Reset** dropdown inside the active page header, aligned with the tab H1. The action bar is not sticky or fixed to the bottom of the settings panel.
+- Keep the action bar visually unboxed: transparent background, no backdrop filter, border, or shadow. Render save feedback beneath the Save and Reset controls.
+- The Reset trigger uses a trailing local Tabler `chevron-down` icon. Its keyboard-, pointer-, and touch-operable menu opens below the trigger, has a minimum width of 250px, and contains **Reset all** and, except on Dashboard and Test, **Reset {active tab label}**. Use a soft entrance animation and respect reduced-motion preferences.
+- Reset This Tab remains immediate and draft-only; Reset All retains its confirmation modal and draft-only behavior. Hovering the trigger opens the menu without breaking pointer movement into menu items; click toggling, keyboard navigation, Escape, and outside-interaction dismissal remain supported.
+- Redesign the disabled Save state to be intentionally neutral and legible rather than a faded primary button. The primary brand treatment is reserved for dirty/enabled state. Saving shows a busy state; failures retain dirty state and keep Save available for retry.
+- Replace the legacy WordPress Notice banner above the panels with compact feedback beneath the action controls. Confirmed success is announced politely and auto-dismisses; saving uses concise progress feedback; errors use accessible alert semantics and remain visible until edited or superseded.
+- Preserve the existing REST request, validation, credential handling, reset ownership, settings schema, and persistence semantics. No new runtime dependency is introduced.
+
 ## Affected boundaries
 
 | Boundary | Expected work |
@@ -64,7 +74,7 @@ Reset This Tab is intentionally immediate and does not require confirmation. It 
 | Save state | Accurate dirty tracking across settings and credential changes; preserve edits on failure |
 | REST contract | Verify route, capability, nonce, response, and error semantics; change only when evidence requires |
 | Notifications | Accessible WordPress-native success/error notice with appropriate dismissal |
-| Reset UI | Shared or focused WordPress Modal implementation for Reset This Tab and Reset All |
+| Reset UI | Shared accessible Reset dropdown; Reset This Tab is immediate/draft-only, while Reset All uses the confirmation modal |
 | Icons | Local official Tabler outline SVG assets and inventory/license record |
 | Localization | Add English source strings and update Persian translation/catalog artifacts using project conventions |
 | Tests | Reducer/component tests, save request tests, reset modal behavior, and WordPress Playwright E2E |
@@ -169,3 +179,31 @@ Implementation and test results will be appended here as work is completed. No p
 - **Reset all** retains the stronger solid `--otp-danger-500` treatment with white text, reflecting its broader configuration impact and confirmation step.
 - Both actions retain the shared semantic danger class, button geometry, focus treatment, and existing reset behavior. The change is presentation-only.
 - Updated WordPress E2E assertions to verify the two distinct intensity levels and made the UI Kit button check target Reset All explicitly.
+
+
+### Superseded intermediate layout — unified save/reset action bar
+
+- An intermediate implementation placed the shared Save/Reset controls in a sticky footer at the bottom of the main settings scroll area.
+- That placement was superseded by the final header-aligned refinement below. Do not reintroduce a sticky/fixed bottom action bar.
+- The shared dropdown, save feedback states, neutral clean Save state, brand dirty Save state, Reset All confirmation, and draft-only reset semantics remain part of the final behavior.
+
+
+### Follow-up refinement — header-aligned actions
+
+- The final action bar lives in the page header beside the active tab H1, not at the bottom of the panel.
+- The action bar is transparent and unboxed; save feedback is rendered below its controls.
+- The Reset menu opens below its trigger, is at least 250px wide, and uses a soft motion-reduced entrance. An invisible pointer bridge preserves the visible gap without interrupting hover interaction.
+- The trigger supports hover and click; the first click after hover leaves the already-open menu open, while subsequent clicks toggle it. Keyboard focus, Escape, and outside dismissal remain supported.
+- Responsive layout stacks the title and actions on narrow screens.
+- Place the shared Save/Reset action bar inside the active page header, aligned with the tab H1 rather than fixed to the bottom of the settings panel.
+- The action bar itself must remain visually unboxed: transparent background, no backdrop filter, border, or shadow.
+- Render save feedback beneath the Save and Reset controls.
+- Open the Reset menu below its trigger with a soft entrance animation and a minimum width of 250px; disable the animation when reduced motion is requested.
+- Keep the header responsive so the title and actions stack cleanly on narrow screens.
+
+
+### Final branch reconciliation — 2026-12-30
+
+- The current implementation is the header-aligned action bar described above. The earlier sticky-footer iteration is historical only.
+- E2E source coverage includes hover-to-menu pointer movement, click toggling, keyboard dismissal/focus restoration, active-tab reset ownership, and draft-only reset behavior.
+- CI execution is intentionally deferred for this PR; this specification does not claim that CI or the E2E suite passed. The agreed validation target is the base branch and PR #225 after this PR is merged.

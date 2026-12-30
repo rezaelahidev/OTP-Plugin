@@ -4,7 +4,7 @@
  * Description: A WordPress plugin for OTP and password-based login and registration.
  * Version: 0.1.0
  * Author: Melipayamak
- * Requires at least: 7.1.5
+ * Requires at least: 7.0
  * Requires PHP: 8.3
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html

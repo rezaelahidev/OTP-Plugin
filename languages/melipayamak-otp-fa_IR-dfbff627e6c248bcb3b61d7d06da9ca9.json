@@ -65,7 +65,10 @@
 				"اقدامات"
 			],
 			"Active authentication profile": [
-				"نمایه احراز هویت فعال"
+				"حساب کاربری"
+			],
+			"Config Type": [
+				"نوع پیکربندی"
 			],
 			"Add at least one OTP part. Repeated OTP parts all use the same generated code. Parts inside an argument are concatenated in order; each argument becomes one provider variable.": [
 				"حداقل یک جزء رمز یک‌بارمصرف اضافه کنید. همه اجزای رمز یک‌بارمصرف تکراری از همان کد تولیدشده استفاده می‌کنند. اجزای داخل هر آرگومان به‌ترتیب به هم متصل می‌شوند و هر آرگومان به یک متغیر ارسالی تبدیل می‌شود."
@@ -265,12 +268,6 @@
 			"Clear all operational logs?": [
 				"همه گزارش‌های عملیاتی پاک شوند؟"
 			],
-			"Clear profile credentials": [
-				"پاک‌کردن اطلاعات ورود نمایه"
-			],
-			"Clear this credential profile? The change will remain unsaved until you choose Save settings.": [
-				"اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
-			],
 			"Clearing…": [
 				"در حال پاک‌سازی…"
 			],
@@ -290,7 +287,7 @@
 				"پیش از فعال‌کردن پیامک، روش ارسال پیامک را در بخش بالا پیکربندی کنید."
 			],
 			"Configure the Legacy WebService credentials and a valid delivery method before sending a test code.": [
-				"پیش از ارسال کد آزمایشی، اطلاعات Legacy WebService و روش ارسال معتبر را تنظیم کنید."
+				"پیش از ارسال کد آزمایشی، اطلاعات حساب کاربری و روش ارسال معتبر را تنظیم کنید."
 			],
 			"Confirm clear all": [
 				"تأیید پاک‌سازی همه"
@@ -311,7 +308,7 @@
 				"وضعیت اتصال در دسترس نیست"
 			],
 			"Console REST Auth Token": [
-				"توکن احراز هویت REST کنسول"
+				"از طریق API Key"
 			],
 			"Could not load status": [
 				"بارگذاری وضعیت اتصال انجام نشد"
@@ -578,7 +575,7 @@
 				"چپ"
 			],
 			"Legacy WebService": [
-				"وب‌سرویس قدیمی"
+				"نام کاربری و API Key"
 			],
 			"Load more": [
 				"بارگذاری بیشتر"
@@ -644,7 +641,7 @@
 				"احراز هویت ملی پیامک"
 			],
 			"MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile.": [
-				"ارسال رمز یک‌بارمصرف ملی پیامک از طریق وب‌سرویس از نمایه Legacy WebService استفاده می‌کند. نمایه Console REST Auth Token جداگانه نگهداری می‌شود."
+				"شما میتوانید حساب کاربری خود را در قسمت با استفاده از نام کاربری و API Key یا فقط API Key تنظیم کنید."
 			],
 			"MeliPayamak connection": [
 				"وضعیت اتصال به ملی پیامک"
@@ -1156,9 +1153,6 @@
 			"This permanently clears all records that exist when the operation begins. It does not change the logging preference or stop future events from being recorded.": [
 				"این عملیات همه رکوردهایی را که هنگام شروع عملیات وجود دارند برای همیشه پاک می‌کند. این کار تنظیمات ثبت گزارش را تغییر نمی‌دهد و مانع ثبت رویدادهای آینده نمی‌شود."
 			],
-			"This profile will be cleared when you save settings.": [
-				"این نمایه هنگام ذخیره تنظیمات پاک خواهد شد."
-			],
 			"This setting is required.": [
 				"این تنظیم الزامی است."
 			],
@@ -1179,9 +1173,6 @@
 			],
 			"Unavailable": [
 				"در دسترس نیست"
-			],
-			"Undo staged clear": [
-				"لغو پاک‌سازی در انتظار ذخیره"
 			],
 			"Update account information": [
 				"به‌روزرسانی اطلاعات حساب"
@@ -1253,7 +1244,7 @@
 				"مشاهده جزئیات"
 			],
 			"Visitor delivery channels": [
-				"روش‌های دریافت کد برای کاربران"
+				"نحوه ارسال کد تایید"
 			],
 			"Visitors can receive their code in an automated voice call.": [
 				"کاربران می‌توانند کد تأیید را از طریق تماس صوتی خودکار دریافت کنند."

@@ -41,3 +41,11 @@ Apply these lessons to every future OTP-Plugin design-system task.
 - Browser checks should cover relevant admin/editor surfaces, modal portals, responsive widths, RTL/LTR, theme interference and frontend isolation. Do not report skipped tests as passed.
 - A merged PR or clean build is not visual acceptance. Record exactly what was executed, what was inspected, what was skipped, and what remains unverified.
 - Update the design-system guide, relevant specs, README pointers and this lesson when the implementation contract changes. Keep historical audit evidence intact and append dated reconciliation rather than silently rewriting past results.
+
+
+## Local section dividers and nested settings groups
+
+- Use the existing `SettingsCard` as the card boundary and the plugin-local `otp-divider` wrapper only for related sections inside that card. Do not turn a visual divider into a new settings owner or change field keys/defaults while regrouping controls.
+- Position divider labels with logical properties (`inset-block-start`, `inset-inline-start/end`) and use logical spacing so Persian RTL and English LTR share one rule set.
+- The pinned UI Kit does not define a dashed-border radius token. Keep that value as a plugin-local `--otp-radius-dashed`; do not add `--mp-radius-dashed` to the generated token artifact or alter the upstream pin to legitimize a local presentation value.
+- Keep generated `--mp-*` tokens limited to canonical upstream tokens actually consumed by the stylesheets. The token generator's unknown-token check is an architectural guard, not a cosmetic check.

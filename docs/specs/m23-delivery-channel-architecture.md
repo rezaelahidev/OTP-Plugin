@@ -162,7 +162,7 @@ The schema-v4 settings contract is implemented as an independent `delivery` grou
 - `delivery.default_channel` accepts `sms`, `voice`, or an empty value only when no channel is enabled. A non-empty default must identify an enabled channel.
 - SMS can be enabled only after an SMS transport mode other than `unconfigured` has been selected. The existing `otp.sender_mode` remains limited to the four SMS transports.
 - Voice can be enabled only while the Legacy WebService authentication profile is selected; credentials and provider operations remain server-side.
-- The General settings tab owns a dedicated visitor-facing delivery card, separate from the provider transport controls. Disabling the current default selects the remaining enabled channel, or clears the default when none remain.
+- The OTP Settings tab owns the visitor-facing delivery card as its third and final card, separate from provider transport controls in General. Disabling the current default selects the remaining enabled channel, or clears the default when none remain.
 - The controls use the existing WordPress settings components and UI Kit styling, with explanatory Persian translations in the locale catalog.
 
 ### Schema-v3 migration

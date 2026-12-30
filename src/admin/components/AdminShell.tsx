@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { Button, Modal, Notice } from '@wordpress/components';
+import { Button, Modal } from '@wordpress/components';
 import { useEffect, useReducer, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
@@ -13,8 +13,6 @@ import {
 	DEFAULT_SETTINGS,
 	isOtpSettings,
 	validateSettings,
-	type ClearCredentialProfiles,
-	type CredentialProfile,
 	type CredentialUpdates,
 } from '../settings';
 import {
@@ -25,7 +23,6 @@ import {
 } from '../settingsState';
 import {
 	getErrorDetails,
-	emptyClearProfiles,
 	getLocalizedOptions,
 	emptyCredentialUpdates,
 	getLocalizedPageOptions,
@@ -33,6 +30,7 @@ import {
 import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
+import { SettingsActionBar } from './SettingsActionBar';
 
 type TextDirection = 'ltr' | 'rtl';
 
@@ -71,8 +69,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	);
 	const [ credentialUpdates, setCredentialUpdates ] =
 		useState< CredentialUpdates >( emptyCredentialUpdates );
-	const [ clearProfiles, setClearProfiles ] =
-		useState< ClearCredentialProfiles >( emptyClearProfiles );
 	const [ activeTabId, setActiveTabId ] = useState( () =>
 		resolveActiveTabId( window.location.hash.slice( 1 ) )
 	);
@@ -85,10 +81,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
-	const credentialsDirty = hasCredentialChanges(
-		credentialUpdates,
-		clearProfiles
-	);
+	const credentialsDirty = hasCredentialChanges( credentialUpdates );
 	const dirty = isSettingsDirty( state ) || credentialsDirty;
 
 	useEffect( () => {
@@ -113,6 +106,15 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		previousMobilePanelVisible.current = mobilePanelVisible;
 	}, [ mobilePanelVisible ] );
 
+	useEffect( () => {
+		if ( saveNotice?.status !== 'success' ) {
+			return undefined;
+		}
+
+		const timeout = window.setTimeout( () => setSaveNotice( null ), 4000 );
+		return () => window.clearTimeout( timeout );
+	}, [ saveNotice ] );
+
 	function activateTab( tabId: string ): void {
 		const safeTabId = resolveActiveTabId( tabId );
 		setActiveTabId( safeTabId );
@@ -136,12 +138,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 				[ field ]: value,
 			},
 		} ) );
-		if ( value ) {
-			setClearProfiles( ( current ) => ( {
-				...current,
-				legacy_webservice: false,
-			} ) );
-		}
 		markDraftEdited();
 	}
 
@@ -149,52 +145,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		setCredentialUpdates( ( current ) => ( {
 			...current,
 			console_rest: { auth_token: value },
-		} ) );
-		if ( value ) {
-			setClearProfiles( ( current ) => ( {
-				...current,
-				console_rest: false,
-			} ) );
-		}
-		markDraftEdited();
-	}
-
-	function clearProfile( profile: CredentialProfile ): void {
-		// eslint-disable-next-line no-alert -- Clearing saved credentials requires explicit confirmation.
-		const confirmed = window.confirm(
-			__(
-				'Clear this credential profile? The change will remain unsaved until you choose Save settings.',
-				'melipayamak-otp'
-			)
-		);
-		if ( ! confirmed ) {
-			return;
-		}
-
-		setCredentialUpdates( ( current ) => ( {
-			...current,
-			[ profile ]:
-				profile === 'legacy_webservice'
-					? { username: '', password: '' }
-					: { auth_token: '' },
-		} ) );
-		const hasSavedCredentials =
-			profile === 'legacy_webservice'
-				? state.draft.credentials.legacy_webservice
-						.username_configured ||
-				  state.draft.credentials.legacy_webservice.password_configured
-				: state.draft.credentials.console_rest.auth_token_configured;
-		setClearProfiles( ( current ) => ( {
-			...current,
-			[ profile ]: hasSavedCredentials,
-		} ) );
-		markDraftEdited();
-	}
-
-	function cancelClearProfile( profile: CredentialProfile ): void {
-		setClearProfiles( ( current ) => ( {
-			...current,
-			[ profile ]: false,
 		} ) );
 		markDraftEdited();
 	}
@@ -227,7 +177,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		const payload = {
 			...submitted,
 			credential_updates: credentialUpdates,
-			clear_profiles: clearProfiles,
 		};
 		saveInFlightRef.current = true;
 		setSaveNotice( null );
@@ -284,11 +233,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					? emptyCredentialUpdates()
 					: current
 			);
-			setClearProfiles( ( current ) =>
-				JSON.stringify( current ) === JSON.stringify( clearProfiles )
-					? emptyClearProfiles()
-					: current
-			);
 			setSaveNotice( {
 				status: 'success',
 				message: __( 'Settings saved.', 'melipayamak-otp' ),
@@ -308,7 +252,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	function resetAll(): void {
 		setSaveNotice( null );
 		setCredentialUpdates( emptyCredentialUpdates() );
-		setClearProfiles( emptyClearProfiles() );
 		dispatch( { type: 'reset-all' } );
 	}
 
@@ -316,7 +259,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		setSaveNotice( null );
 		if ( activeTabId === 'general' ) {
 			setCredentialUpdates( emptyCredentialUpdates() );
-			setClearProfiles( emptyClearProfiles() );
 		}
 		dispatch( { type: 'reset-tab', tabId: activeTabId } );
 	}
@@ -349,13 +291,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			<div className="otp-app__layout">
 				<SectionNavigation
 					activeTabId={ activeTabId }
-					bootstrapAvailable={ bootstrapAvailable }
-					dirty={ dirty }
-					lifecycle={ state.lifecycle }
 					mobilePanelVisible={ mobilePanelVisible }
 					onActivate={ activateTab }
-					onSave={ saveSettings }
-					saveDisabled={ saveDisabled }
 				/>
 
 				<main className="otp-app__main">
@@ -373,6 +310,17 @@ export function AdminShell( { direction }: AdminShellProps ) {
 
 					<header className="otp-app__page-header">
 						<h1>{ activeTabLabel }</h1>
+						<SettingsActionBar
+							activeTabId={ activeTabId }
+							activeTabLabel={ activeTabLabel }
+							dirty={ dirty }
+							lifecycle={ state.lifecycle }
+							saveDisabled={ saveDisabled }
+							saveNotice={ saveNotice }
+							onSave={ saveSettings }
+							onResetAll={ openResetAll }
+							onResetTab={ openResetActiveTab }
+						/>
 					</header>
 
 					{ ! bootstrapAvailable && (
@@ -382,17 +330,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 								'melipayamak-otp'
 							) }
 						</div>
-					) }
-
-					{ saveNotice && (
-						<Notice
-							className="otp-app__save-notice"
-							status={ saveNotice.status }
-							isDismissible
-							onRemove={ () => setSaveNotice( null ) }
-						>
-							{ saveNotice.message }
-						</Notice>
 					) }
 
 					<SectionPanels
@@ -406,21 +343,16 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						) }
 						settings={ state.draft }
 						credentialUpdates={ credentialUpdates }
-						clearProfiles={ clearProfiles }
 						credentialsSaveAllowed={
 							bootstrap?.credentialsSaveAllowed ?? false
 						}
 						credentialSaving={ state.lifecycle === 'saving' }
 						onLegacyCredentialChange={ updateLegacyCredential }
 						onConsoleAuthTokenChange={ updateConsoleAuthToken }
-						onClearProfile={ clearProfile }
-						onCancelClearProfile={ cancelClearProfile }
 						onChange={ ( draft ) => {
 							setSaveNotice( null );
 							dispatch( { type: 'update', draft } );
 						} }
-						onResetAll={ openResetAll }
-						onResetTab={ openResetActiveTab }
 					/>
 				</main>
 			</div>

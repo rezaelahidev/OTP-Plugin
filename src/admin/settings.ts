@@ -7,8 +7,6 @@ export type SenderMode =
 	| 'service'
 	| 'smart';
 
-export type CredentialProfile = 'legacy_webservice' | 'console_rest';
-
 export type AuthModel =
 	| 'unconfigured'
 	| 'legacy_webservice'
@@ -109,11 +107,6 @@ export interface CredentialUpdates {
 	};
 }
 
-export interface ClearCredentialProfiles {
-	legacy_webservice: boolean;
-	console_rest: boolean;
-}
-
 export interface OtpSettings {
 	schema_version: 4;
 	delivery: {
@@ -125,9 +118,12 @@ export interface OtpSettings {
 		legacy_webservice: {
 			username_configured: boolean;
 			password_configured: boolean;
+			username_masked: string;
+			password_masked: string;
 		};
 		console_rest: {
 			auth_token_configured: boolean;
+			auth_token_masked: string;
 		};
 	};
 	provider: {
@@ -236,9 +232,12 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		legacy_webservice: {
 			username_configured: false,
 			password_configured: false,
+			username_masked: '',
+			password_masked: '',
 		},
 		console_rest: {
 			auth_token_configured: false,
+			auth_token_masked: '',
 		},
 	},
 	provider: {
@@ -385,13 +384,6 @@ export function resetSettingsTab(
 
 	switch ( tabId ) {
 		case 'general':
-			next.delivery = {
-				...defaults.delivery,
-				channels: {
-					sms: { ...defaults.delivery.channels.sms },
-					voice: { ...defaults.delivery.channels.voice },
-				},
-			};
 			next.otp.sender_mode = defaults.otp.sender_mode;
 			next.otp.sender_line = defaults.otp.sender_line;
 			next.otp.custom_message = defaults.otp.custom_message;
@@ -417,15 +409,26 @@ export function resetSettingsTab(
 					defaults.login_register.registration_enabled,
 				login_path_enabled: defaults.login_register.login_path_enabled,
 				login_path: defaults.login_register.login_path,
-				default_role: defaults.login_register.default_role,
-				max_failed_attempts:
-					defaults.login_register.max_failed_attempts,
-				lockout_minutes: defaults.login_register.lockout_minutes,
 			};
 			next.advanced.custom_fields = [];
 			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
 			break;
+		case 'security':
+			next.login_register.default_role =
+				defaults.login_register.default_role;
+			next.login_register.max_failed_attempts =
+				defaults.login_register.max_failed_attempts;
+			next.login_register.lockout_minutes =
+				defaults.login_register.lockout_minutes;
+			break;
 		case 'otp-settings':
+			next.delivery = {
+				...defaults.delivery,
+				channels: {
+					sms: { ...defaults.delivery.channels.sms },
+					voice: { ...defaults.delivery.channels.voice },
+				},
+			};
 			next.otp.length = defaults.otp.length;
 			next.otp.expiry_seconds = defaults.otp.expiry_seconds;
 			next.otp.resend_delay_seconds = defaults.otp.resend_delay_seconds;
@@ -498,8 +501,11 @@ export function isOtpSettings( value: unknown ): value is OtpSettings {
 		isBoolean(
 			settings.credentials.legacy_webservice.password_configured
 		) &&
+		isString( settings.credentials.legacy_webservice.username_masked ) &&
+		isString( settings.credentials.legacy_webservice.password_masked ) &&
 		isRecord( settings.credentials.console_rest ) &&
 		isBoolean( settings.credentials.console_rest.auth_token_configured ) &&
+		isString( settings.credentials.console_rest.auth_token_masked ) &&
 		isRecord( settings.provider ) &&
 		isNumber( settings.provider.pattern_body_id ) &&
 		Number.isInteger( settings.provider.pattern_body_id ) &&

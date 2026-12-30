@@ -39,3 +39,10 @@ status: implementation
 - Confirm that the GetUserNumbers list matches the dedicated lines shown in the provider account.
 - Confirm that the Dashboard's GetTodaySent counter matches the provider's GetTodaySentResult value.
 - Complete the Persian RTL/English LTR, responsive, keyboard/focus, loading/error/stale, and manual-refresh acceptance checks on the target WordPress site.
+
+
+## Presentation-only dashboard refactor — 2026-12-30
+
+- Keep the four provider-backed account concepts in four distinct `SettingsCard` elements, with each card's `otp-divider__label` naming its own concept. Do not merge the metrics into a single card merely because they share one normalized snapshot.
+- A divider/card presentation change must not add frontend provider requests, alter the DTO, change unavailable/stale semantics, or introduce a local date/time calculation.
+- Verify the four labels and order in E2E coverage; treat actual RTL/LTR spacing, narrow viewport rendering, and focus/keyboard behavior as separate browser acceptance evidence.
