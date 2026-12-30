@@ -68,7 +68,8 @@ Use the task's checklist names as the source for coverage. A blank optional valu
 |---|---|
 | Dashboard | Non-editable connection state explains that saved credentials remain unverified and integration is inactive. Account lines, SMS counters, and credit/entitlement values show an unavailable/not connected state; no fabricated live metrics. |
 | General | Store sender-mode selection, OTP sender line values, and the MeliPayamak credential profiles specified in the approved addendum. Never claim service availability. |
-| Login/Register | Authentication behavior, verification method, custom login-path toggle and path field, stored-only fallback toggles for Bale Bot and Voice OTP, post-login destination, and registration custom fields. The site-wide authentication template is configured in Styles. |\n| Security | Default registration role selected from installed non-administrator roles; maximum failed-attempt limit and temporary-lockout duration. |
+| Login/Register | Authentication behavior, verification method, custom login-path toggle and path field, stored-only fallback toggles for Bale Bot and Voice OTP, post-login destination, and registration custom fields. The site-wide authentication template is configured in Styles. |
+| Security | Default registration role selected from installed non-administrator roles; maximum failed-attempt limit and temporary-lockout duration. |
 | OTP Settings | OTP length, expiry seconds, resend-delay seconds, sender mode and conditional sender/line inputs, plus the Visitor delivery channels card as the third and final card. All values are configuration only. |
 | Styles | Site-wide authentication template; logo visibility and Media Library attachment; copyright visibility and text; background, text, accent, and border colors; border radius, form width, field spacing, base font size, and alignment. These values are applied by the shared frontend renderer as defaults; explicit block/shortcode values take precedence. |
 | WooCommerce Compatibility | Stored toggles for checkout-system change, billing-phone metadata compatibility, and login-before-checkout. No WooCommerce hooks or behavior are activated. |
@@ -309,7 +310,8 @@ The M15.3 presentation layer keeps the existing ten-tab navigation and the same 
 | Visible panel | Settings ownership |
 |---|---|
 | General | Authentication profiles and credential entry, SMS sender transport mode, approved pattern body and variables |
-| Login/Register | Verification and registration behavior, login path, registration custom fields, post-login destination |\n| Security | Safe registration role and login-attempt/temporary-lockout protection settings |
+| Login/Register | Verification and registration behavior, login path, registration custom fields, post-login destination |
+| Security | Safe registration role and login-attempt/temporary-lockout protection settings |
 | OTP Settings | OTP timing and sender controls, visitor delivery channels (third/final card), SendVoiceLogic/SmartSMSLogic, legacy sender line, Bale Bot fallback. The legacy Voice OTP fallback option remains in storage/schema for compatibility but is not exposed as a control. |
 | Styles | Template selection and all visual customization controls |
 | Advanced | Webhook enablement and URL only |
