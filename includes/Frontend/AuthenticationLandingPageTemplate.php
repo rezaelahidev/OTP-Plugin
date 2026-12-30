@@ -191,7 +191,7 @@ final class AuthenticationLandingPageTemplate {
 			return $template;
 		}
 
-		$registry     = \WP_Block_Templates_Registry::get_instance();
+		$registry      = \WP_Block_Templates_Registry::get_instance();
 		$template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
 
 		if ( ! method_exists( $registry, 'get_registered' ) ) {
