@@ -58,3 +58,5 @@ status: active
 
 - Keep the Visitor delivery channels section as the third and final card in OTP Settings, separate from provider transport controls in General.
 - Align current-tab reset ownership with the visible panel: OTP Settings reset clears visitor channel toggles and default selection; General reset must preserve them.
+
+- When the Config Type selector is hidden, the default `unconfigured` auth model must still render the Legacy WebService credential fields; do not accidentally hide the fields behind a selected-profile-only condition.

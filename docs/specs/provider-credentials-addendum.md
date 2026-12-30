@@ -104,7 +104,7 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 
 This section records the current General-tab presentation and supersedes the earlier UI-only decisions in sections 2, 4, and 6 where they conflict. The persisted credential profiles and REST security contract are unchanged.
 
-- The current branch temporarily renders Legacy WebService fields by default; the Config Type selector is not currently rendered. Preserve both profiles separately in storage and do not restore the selector unless requested.
+- The current branch temporarily renders Legacy WebService fields by default, including when the stored auth model is `unconfigured`; the Config Type selector is not currently rendered. Preserve both profiles separately in storage and do not restore the selector unless requested.
 - Both profiles remain separate in the settings data model and may remain stored at the same time. Do not delete the other profile's saved values or discard its pending edits when changing the active auth model through settings or code.
 - Configured fields display a server-generated preview with the first and last two characters and a fixed eight-asterisk center mask; short values display eight asterisks. This preview is not the credential and does not expose its length. Focusing the field clears the preview for replacement entry; leaving it untouched preserves the saved value. The actual credential is never returned to the browser.
 - The user-facing **Clear credentials** actions have been removed. There is currently no credential-deletion action in the admin UI. Reset General and Reset All return the selected auth model to its default and discard unsaved credential edits; they do not delete already stored credentials.
