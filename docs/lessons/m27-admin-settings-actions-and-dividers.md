@@ -1,0 +1,36 @@
+---
+milestone: 27
+title: M27 Admin Settings Actions and Divider Layout — Implementation Lessons
+status: active
+---
+
+# M27 Admin Settings Actions and Divider Layout — Implementation Lessons
+
+## Shared Save and Reset action bar
+
+- Keep Save and Reset together inside the active page header, aligned with the H1. The bottom-sticky action bar was an intermediate design and is not the final contract.
+- Keep the action bar visually unboxed. Put success, progress, and error feedback below the action controls so the header remains readable and the message does not cover settings.
+- A hover-open menu that also supports click needs to account for event order: pointer entry can open the menu before the click handler runs. The first click after hover must not immediately toggle the menu closed; later clicks can toggle normally.
+- When the menu is visually separated from its trigger, provide a continuous pointer hit area across the gap. An invisible bridge can preserve the visual gap while preventing `mouseleave` from firing during pointer travel.
+- Test the actual interaction sequence: hover trigger, move into a menu item, click trigger after hover, click again to close, keyboard open, Escape/focus restoration, outside dismissal, and reduced-motion behavior.
+- Keep Reset This Tab immediate and draft-only. Reset All remains confirmed and draft-only. Neither action persists settings; the existing Save action owns persistence. Dashboard and Test expose Reset All only.
+
+## Credential profile presentation
+
+- A single profile selector may control conditional credential fields while the persisted profiles remain separate. Switching the selector must not silently erase the other profile's saved values or pending edits.
+- Keep secret inputs blank and preserve saved values when an input is left blank. Never prefill a secret or expose it in browser bootstrap/REST responses.
+- If the user-facing Clear action is removed, update the specification explicitly: Resetting the selected model is not credential deletion, and there is no user-facing deletion path until a separately approved flow is added.
+- Keep tests on synthetic values and verify conditional visibility, password input types, pending-edit preservation, and absence of obsolete Clear controls.
+
+## Card sections and UI Kit boundaries
+
+- Use `SettingsCard` for the card boundary and the local `otp-divider` wrapper for named groups within it. Keep each Dashboard metric in its own card and preserve the provider DTO/request lifecycle.
+- Use logical CSS properties for divider label positioning and spacing. Verify Persian RTL and English LTR independently; source inspection alone is not visual acceptance.
+- The pinned UI Kit does not provide a dashed radius token. Keep it as a plugin-local `--otp-radius-dashed`; do not add a guessed `--mp-*` token to the generated token artifact.
+- Keep generated token CSS reproducible from the pinned upstream source and let the generator reject unknown upstream token references.
+
+## Verification and reporting
+
+- Map each changed interaction or presentation contract to focused E2E assertions, but distinguish tests added/updated from tests actually executed.
+- CI is not a completion criterion for this PR when the user has explicitly deferred it to the base branch and PR #225. Do not claim CI or browser acceptance passed unless it was run.
+- Keep the Save/Reset specification, credential addendum, Dashboard specification, and UI Kit lessons synchronized when these contracts change.
