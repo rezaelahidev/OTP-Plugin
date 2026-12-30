@@ -29,7 +29,7 @@ export default defineConfig( {
 	reporter: 'list',
 	use: {
 		baseURL: baseUrl.href,
-		trace: 'off',
+		trace: 'retain-on-failure',
 		screenshot: 'only-on-failure',
 	},
 	projects: [

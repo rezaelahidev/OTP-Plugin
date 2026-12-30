@@ -81,6 +81,10 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			array( AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG, 'page.php' ),
 			$registrar->normalize_block_template_hierarchy( $templates )
 		);
+		$this->assertSame(
+			array( AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG ),
+			$registrar->normalize_block_template_hierarchy( array() )
+		);
 	}
 
 	public function test_normalizes_only_results_containing_its_registered_block_template(): void {

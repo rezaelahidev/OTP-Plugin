@@ -129,7 +129,7 @@ export function JalaliDatePicker( {
 			) {
 				// Let the first Escape dismiss the picker before the modal.
 				event.preventDefault();
-				event.stopPropagation();
+				event.stopImmediatePropagation();
 				closeCalendar();
 			}
 		};

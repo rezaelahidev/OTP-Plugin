@@ -154,17 +154,35 @@ final class AuthenticationLandingPageTemplate {
 	 * @return array
 	 */
 	public function normalize_block_template_hierarchy( array $templates ): array {
-		if ( ! $this->is_block_theme() || ! $this->is_landing_page() ) {
+		if ( ! $this->is_block_theme() ) {
 			return $templates;
 		}
 
 		$registered_template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
+		$assigned_template        = $this->get_page_template_slug();
 
-		foreach ( $templates as $index => $template ) {
-			if ( $registered_template_name === $template ) {
-				$templates[ $index ] = self::BLOCK_TEMPLATE_SLUG;
+		if ( function_exists( 'get_queried_object_id' ) && function_exists( 'get_page_template_slug' ) ) {
+			$queried_object_id = (int) get_queried_object_id();
+
+			if ( $queried_object_id > 0 ) {
+				$assigned_template = get_page_template_slug( $queried_object_id );
 			}
 		}
+
+		if ( ! in_array( $assigned_template, array( $registered_template_name, self::BLOCK_TEMPLATE_SLUG ), true ) ) {
+			return $templates;
+		}
+
+		$templates = array_values(
+			array_filter(
+				$templates,
+				static function ( $template ) use ( $registered_template_name ): bool {
+					return ! in_array( $template, array( $registered_template_name, self::BLOCK_TEMPLATE_SLUG ), true );
+				}
+			)
+		);
+
+		array_unshift( $templates, self::BLOCK_TEMPLATE_SLUG );
 
 		return array_values( array_unique( $templates ) );
 	}

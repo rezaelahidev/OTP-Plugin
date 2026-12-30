@@ -155,18 +155,91 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 	await expect( dialog ).toHaveCount( 0 );
 } );
 
-test( 'admin panels and log filters fit supported viewports without horizontal overflow', async ( { page } ) => {
-	test.setTimeout( 180_000 );
+test( 'admin panels fit desktop and tablet viewports without horizontal overflow', async ( { page } ) => {
+	test.setTimeout( 90000 );
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 
-	for ( const width of [ 1440, 1280, 768, 390, 360 ] ) {
+	for ( const width of [ 1440, 1280, 768 ] ) {
 		await page.setViewportSize( { width, height: 900 } );
 		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
 			const tab = app.locator( `#otp-tab-${ tabId }` );
-			if ( ! await tab.isVisible() ) {
+			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
 				await app.locator( '.otp-app__mobile-back' ).click();
+				await expect( tab ).toBeInViewport();
 			}
+			await tab.scrollIntoViewIfNeeded();
+			await tab.click();
+			await expect( app.locator( `#otp-panel-${ tabId }` ) ).toBeVisible();
+
+			const mainOverflow = await app.locator( '.otp-app__main' ).evaluate(
+				( element ) => element.scrollWidth - element.clientWidth
+			);
+			expect( mainOverflow ).toBe( 0 );
+			expect(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth - window.innerWidth
+				)
+			).toBe( 0 );
+
+			if ( tabId === 'logs' && width <= 390 ) {
+				await app
+					.locator( '.otp-app__logs-toolbar button[aria-haspopup="dialog"]' )
+					.click();
+				const dialog = page.getByRole( 'dialog' );
+				await expect( dialog ).toBeVisible();
+				await dialog.evaluate( async ( element ) => {
+					const finiteAnimations = element
+						.getAnimations( { subtree: true } )
+						.filter( ( animation ) => {
+							const timing = animation.effect?.getComputedTiming();
+							return timing && timing.iterations !== Infinity;
+						} );
+					await Promise.all(
+						finiteAnimations.map( ( animation ) =>
+							animation.finished.catch( () => undefined )
+						)
+					);
+				} );
+				const bounds = await dialog.evaluate( ( element ) => {
+					const rect = element.getBoundingClientRect();
+					return {
+						left: rect.left,
+						right: rect.right,
+						top: rect.top,
+						bottom: rect.bottom,
+					};
+				} );
+				expect( bounds.left ).toBeGreaterThanOrEqual( 0 );
+				expect( bounds.right ).toBeLessThanOrEqual( width );
+				expect( bounds.top ).toBeGreaterThanOrEqual( 0 );
+				expect( bounds.bottom ).toBeLessThanOrEqual( 900 );
+				expect(
+					await page.evaluate(
+						() => document.documentElement.scrollWidth - window.innerWidth
+					)
+				).toBe( 0 );
+				await page.keyboard.press( 'Escape' );
+				await expect( dialog ).toHaveCount( 0 );
+			}
+		}
+	}
+} );
+
+test( 'admin panels and log filters fit mobile viewports without horizontal overflow', async ( { page } ) => {
+	test.setTimeout( 90000 );
+	await openSettings( page );
+	const app = page.locator( '#otp-plugin-admin-app' );
+
+	for ( const width of [ 390, 360 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
+			const tab = app.locator( `#otp-tab-${ tabId }` );
+			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
+				await app.locator( '.otp-app__mobile-back' ).click();
+				await expect( tab ).toBeInViewport();
+			}
+			await tab.scrollIntoViewIfNeeded();
 			await tab.click();
 			await expect( app.locator( `#otp-panel-${ tabId }` ) ).toBeVisible();
 

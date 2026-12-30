@@ -90,10 +90,8 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	return adminApp;
 }
 
-test( 'selecting each admin tab displays its matching panel', async ( {
-	page,
-} ) => {
-	test.setTimeout( 180_000 );
+test( 'selecting each admin tab displays its matching panel', async ( { page } ) => {
+	test.setTimeout( 60000 );
 	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
@@ -115,7 +113,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			`otp-tab-${ tabId }`
 		);
 	}
+} );
 
+test( 'Styles tab exposes color picker and template controls', async ( { page } ) => {
+	test.setTimeout( 90000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-styles' ).click();
 	const styleControlIds = [
 		'authentication-template',
@@ -207,7 +209,9 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		}
 		await expect( firstSwatch ).toBeFocused();
 		await expect( firstSwatch ).toHaveCSS( 'outline-style', 'solid' );
-		await picker.getByRole( 'button', { name: 'Custom color' } ).click();
+		const customColorButton = picker.getByRole( 'button', { name: 'Custom color' } );
+		await customColorButton.focus();
+		await customColorButton.press( 'Enter' );
 		await expect( picker.locator( '.components-color-picker' ) ).toBeVisible();
 		const customEditor = picker.locator( '.otp-app__color-custom-editor' );
 		await expect( customEditor.locator( '.react-colorful' ) ).toBeVisible();
@@ -337,7 +341,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await rightAlignment.focus();
 	await page.keyboard.press( 'Space' );
 	await expect( rightAlignment ).toBeChecked();
+} );
 
+test( 'Login/Register and OTP settings expose active and gated controls', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-login-register' ).click();
 	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
 	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
@@ -437,8 +445,13 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( baleToggle ).toBeChecked( { checked: initialBaleValue } );
 	await baleToggle.focus();
 	await expect( baleToggle ).not.toBeFocused();
+} );
 
+test( 'Advanced webhook controls remain gated and responsive', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-advanced' ).click();
+	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
 	const webhookCard = advancedPanel
 		.locator( '.otp-app__card' )
@@ -527,7 +540,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	} );
 	await webhookToggle.focus();
 	await expect( webhookToggle ).not.toBeFocused();
+} );
 
+test( 'General sender mode controls preserve layout across viewports', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
 	const generalPanel = adminApp.locator( '#otp-panel-general' );
 	const senderMode = generalPanel.locator( '#general-sender-mode' );
@@ -576,7 +593,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		expect( rows[ 1 ].y ).toBeLessThan( rows[ 2 ].y );
 	}
 	await page.setViewportSize( { width: 1280, height: 900 } );
+} );
 
+test( 'Advanced panel layout and Test tab controls are available', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
@@ -606,6 +627,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect(
 		testPanel.getByRole( 'button', { name: 'Send test code' } )
 	).toBeVisible();
+} );
 } );
 
 test( 'unified sender mode reveals the approved-pattern provider configuration', async ( {
