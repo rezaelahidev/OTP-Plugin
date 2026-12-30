@@ -131,8 +131,10 @@ test( 'default authentication fields remain visible without the temporary profil
 	await expect(
 		panel.getByRole( 'button', { name: /clear/i } )
 	).toHaveCount( 0 );
-	await expect( panel.locator( '#delivery-channel-sms' ) ).toBeEnabled();
-	await expect( panel.locator( '#delivery-channel-voice' ) ).toBeEnabled();
+	await app.locator( '#otp-tab-otp-settings' ).click();
+	const otpSettings = app.locator( '#otp-panel-otp-settings' );
+	await expect( otpSettings.locator( '#delivery-channel-sms' ) ).toBeEnabled();
+	await expect( otpSettings.locator( '#delivery-channel-voice' ) ).toBeEnabled();
 	await expect( app.locator( '.otp-app__save-button' ) ).toBeEnabled();
 } );
 
