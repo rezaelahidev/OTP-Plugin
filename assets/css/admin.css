@@ -506,7 +506,7 @@
 }
 
 #otp-plugin-admin-app .otp-app__field-info {
-	color: var(--mp-orange);
+	color: var(--otp-danger-400);
 }
 
 #otp-plugin-admin-app .otp-app__description-list {
