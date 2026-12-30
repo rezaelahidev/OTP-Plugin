@@ -1175,7 +1175,7 @@ export function SectionPanels( {
 		),
 		general: (
 			<>
-				<SettingsCard>
+				<SettingsCard wide>
 					<SelectControl
 						id="provider-auth-model"
 						label={ __(
@@ -1212,6 +1212,156 @@ export function SectionPanels( {
 						) }
 						onChange={ updateAuthModel }
 					/>
+					{ ( ( authModel ) => {
+						const legacy = (
+							<>
+								<TextControl
+									autoComplete="off"
+									description={ __(
+										'Leave blank to keep the saved username.',
+										'melipayamak-otp'
+									) }
+									disabled={
+										credentialSaving ||
+										! credentialsSaveAllowed
+									}
+									error={ getFieldError(
+										fieldErrors,
+										'credential_updates.legacy_webservice.username'
+									) }
+									id="legacy-webservice-username"
+									label={ __(
+										'Username',
+										'melipayamak-otp'
+									) }
+									value={
+										credentialUpdates.legacy_webservice
+											.username
+									}
+									onChange={ ( value ) =>
+										onLegacyCredentialChange(
+											'username',
+											value
+										)
+									}
+								/>
+								<TextControl
+									autoComplete="new-password"
+									description={ __(
+										'Leave blank to keep the saved password / API key.',
+										'melipayamak-otp'
+									) }
+									disabled={
+										credentialSaving ||
+										! credentialsSaveAllowed
+									}
+									error={ getFieldError(
+										fieldErrors,
+										'credential_updates.legacy_webservice.password'
+									) }
+									id="legacy-webservice-password"
+									label={ __(
+										'Password / API key',
+										'melipayamak-otp'
+									) }
+									type="password"
+									value={
+										credentialUpdates.legacy_webservice
+											.password
+									}
+									onChange={ ( value ) =>
+										onLegacyCredentialChange(
+											'password',
+											value
+										)
+									}
+								/>
+								<CredentialProfileActions
+									hasInput={
+										Boolean(
+											credentialUpdates.legacy_webservice
+												.username
+										) ||
+										Boolean(
+											credentialUpdates.legacy_webservice
+												.password
+										)
+									}
+									hasSavedCredentials={
+										settings.credentials.legacy_webservice
+											.username_configured ||
+										settings.credentials.legacy_webservice
+											.password_configured
+									}
+									profile="legacy_webservice"
+									saveAllowed={ credentialsSaveAllowed }
+									saving={ credentialSaving }
+									stagedClear={
+										clearProfiles.legacy_webservice
+									}
+									onCancel={ onCancelClearProfile }
+									onClear={ onClearProfile }
+								/>
+							</>
+						);
+
+						if ( 'legacy_webservice' === authModel ) {
+							return legacy;
+						}
+
+						const consoleRestAuthToken = (
+							<>
+								<TextControl
+									autoComplete="new-password"
+									description={ __(
+										'Leave blank to keep the saved Auth Token.',
+										'melipayamak-otp'
+									) }
+									disabled={
+										credentialSaving ||
+										! credentialsSaveAllowed
+									}
+									error={ getFieldError(
+										fieldErrors,
+										'credential_updates.console_rest.auth_token'
+									) }
+									id="console-rest-auth-token"
+									label={ __(
+										'Auth Token',
+										'melipayamak-otp'
+									) }
+									type="password"
+									value={
+										credentialUpdates.console_rest
+											.auth_token
+									}
+									onChange={ onConsoleAuthTokenChange }
+								/>
+								<CredentialProfileActions
+									hasInput={ Boolean(
+										credentialUpdates.console_rest
+											.auth_token
+									) }
+									hasSavedCredentials={
+										settings.credentials.console_rest
+											.auth_token_configured
+									}
+									profile="console_rest"
+									saveAllowed={ credentialsSaveAllowed }
+									saving={ credentialSaving }
+									stagedClear={ clearProfiles.console_rest }
+									onCancel={ onCancelClearProfile }
+									onClear={ onClearProfile }
+								/>
+							</>
+						);
+
+						return 'console_rest_auth_token' === authModel ? (
+							consoleRestAuthToken
+						) : (
+							<></>
+						);
+					} )( settings.credentials.auth_model ) }
 					<p className="otp-app__field-description">
 						{ __(
 							'Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted.',
@@ -1259,191 +1409,6 @@ export function SectionPanels( {
 							updateOtp( { smart_backup_lines: lines } );
 						} }
 					/>
-				</SettingsCard>
-				<SettingsCard>
-					<TabPanel
-						className="otp-tab-panel"
-						activeClass="active-tab"
-						initialTabName={
-							settings.credentials.auth_model ===
-							'console_rest_auth_token'
-								? 'console-rest-auth-token'
-								: 'legacy-webservice'
-						}
-						tabs={ [
-							{
-								name: 'legacy-webservice',
-								title: __(
-									'Legacy WebService',
-									'melipayamak-otp'
-								),
-								className: 'tab-one',
-							},
-							{
-								name: 'console-rest-auth-token',
-								title: __(
-									'Console REST Auth Token',
-									'melipayamak-otp'
-								),
-								className: 'tab-two',
-							},
-						] }
-					>
-						{ ( tab ) => {
-							const legacy = (
-								<>
-									<TextControl
-										autoComplete="off"
-										description={ __(
-											'Leave blank to keep the saved username.',
-											'melipayamak-otp'
-										) }
-										disabled={
-											credentialSaving ||
-											! credentialsSaveAllowed
-										}
-										error={ getFieldError(
-											fieldErrors,
-											'credential_updates.legacy_webservice.username'
-										) }
-										id="legacy-webservice-username"
-										label={ __(
-											'Username',
-											'melipayamak-otp'
-										) }
-										value={
-											credentialUpdates.legacy_webservice
-												.username
-										}
-										onChange={ ( value ) =>
-											onLegacyCredentialChange(
-												'username',
-												value
-											)
-										}
-									/>
-									<TextControl
-										autoComplete="new-password"
-										description={ __(
-											'Leave blank to keep the saved password / API key.',
-											'melipayamak-otp'
-										) }
-										disabled={
-											credentialSaving ||
-											! credentialsSaveAllowed
-										}
-										error={ getFieldError(
-											fieldErrors,
-											'credential_updates.legacy_webservice.password'
-										) }
-										id="legacy-webservice-password"
-										label={ __(
-											'Password / API key',
-											'melipayamak-otp'
-										) }
-										type="password"
-										value={
-											credentialUpdates.legacy_webservice
-												.password
-										}
-										onChange={ ( value ) =>
-											onLegacyCredentialChange(
-												'password',
-												value
-											)
-										}
-									/>
-									<CredentialProfileActions
-										hasInput={
-											Boolean(
-												credentialUpdates
-													.legacy_webservice.username
-											) ||
-											Boolean(
-												credentialUpdates
-													.legacy_webservice.password
-											)
-										}
-										hasSavedCredentials={
-											settings.credentials
-												.legacy_webservice
-												.username_configured ||
-											settings.credentials
-												.legacy_webservice
-												.password_configured
-										}
-										profile="legacy_webservice"
-										saveAllowed={ credentialsSaveAllowed }
-										saving={ credentialSaving }
-										stagedClear={
-											clearProfiles.legacy_webservice
-										}
-										onCancel={ onCancelClearProfile }
-										onClear={ onClearProfile }
-									/>
-								</>
-							);
-
-							if ( 'legacy-webservice' === tab.name ) {
-								return legacy;
-							}
-
-							const consoleRestAuthToken = (
-								<>
-									<TextControl
-										autoComplete="new-password"
-										description={ __(
-											'Leave blank to keep the saved Auth Token.',
-											'melipayamak-otp'
-										) }
-										disabled={
-											credentialSaving ||
-											! credentialsSaveAllowed
-										}
-										error={ getFieldError(
-											fieldErrors,
-											'credential_updates.console_rest.auth_token'
-										) }
-										id="console-rest-auth-token"
-										label={ __(
-											'Auth Token',
-											'melipayamak-otp'
-										) }
-										type="password"
-										value={
-											credentialUpdates.console_rest
-												.auth_token
-										}
-										onChange={ onConsoleAuthTokenChange }
-									/>
-									<CredentialProfileActions
-										hasInput={ Boolean(
-											credentialUpdates.console_rest
-												.auth_token
-										) }
-										hasSavedCredentials={
-											settings.credentials.console_rest
-												.auth_token_configured
-										}
-										profile="console_rest"
-										saveAllowed={ credentialsSaveAllowed }
-										saving={ credentialSaving }
-										stagedClear={
-											clearProfiles.console_rest
-										}
-										onCancel={ onCancelClearProfile }
-										onClear={ onClearProfile }
-									/>
-								</>
-							);
-
-							return 'console-rest-auth-token' === tab.name ? (
-								consoleRestAuthToken
-							) : (
-								<></>
-							);
-						} }
-					</TabPanel>
 				</SettingsCard>
 				<SettingsCard
 					title={ __(
