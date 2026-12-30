@@ -374,3 +374,8 @@ The current admin settings presentation uses a consistent card-and-divider struc
 ### Saved credential field presentation
 
 The admin bootstrap and REST DTO expose only per-field configured booleans, never credential contents. When a credential field is configured, the corresponding input shows a fixed generic 12-bullet placeholder while its actual value remains empty. This applies to the Legacy WebService username, password/API key, and Console REST Auth Token. The placeholder is not a hash and must not be derived from the saved value or its length. A blank input preserves the saved credential; entering a new value stages a replacement. Never return credential contents to make the fields appear populated.
+
+
+### Delivery toggle interaction
+
+The SMS and voice delivery toggles remain editable even when their prerequisites are not yet configured. Their adjacent descriptions explain the missing sender mode, authentication profile, or saved credentials. Do not disable the controls solely because prerequisites are missing; server-side settings validation remains authoritative and rejects enabling an unsupported delivery configuration. This keeps the draft editable without weakening the persistence/runtime checks.
