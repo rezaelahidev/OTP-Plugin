@@ -98,3 +98,16 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 - Source implementation, CI workflow updates, test-source changes, credential persistence, and transport checks are authorized within the approved scope.
 - No local test runs, commits, pushes, PR creation, live API calls, SMS/voice messages, or production operations are authorized by this addendum.
 - The parent specification remains the base admin-panel contract; reconcile this approved addendum into it after implementation and review.
+
+
+## 10. Current admin UI follow-up — 2026-12-30
+
+This section records the current General-tab presentation and supersedes the earlier UI-only decisions in sections 2 and 6 where they conflict. The persisted credential profiles and REST security contract are unchanged.
+
+- The two credential-profile tabs are replaced by one **Config Type** selector. The selected value controls which credential inputs are rendered: Legacy WebService shows username and password/API key; Console REST Auth Token shows its Auth Token; Unconfigured shows neither profile's inputs.
+- Both profiles remain separate in the settings data model and may remain stored at the same time. Switching the selector changes the active profile and visible fields; it does not delete the other profile's saved values or discard its pending edits. An administrator switches back to edit the other profile.
+- Credential inputs remain blank when rendered. A blank value preserves the saved secret; entering a value stages a replacement for the existing global Save action. Secret values are never prefilled or returned to the browser.
+- The user-facing **Clear credentials** actions have been removed. There is currently no credential-deletion action in the admin UI. Reset General and Reset All return the selected auth model to its default and discard unsaved credential edits; they do not delete already stored credentials.
+- The server-side save contract still accepts its existing credential-clear field for compatibility, but the current admin interface does not expose a workflow that submits a non-empty clear request. Do not describe the backend capability as an available user-facing feature.
+- If credential deletion is needed in a future release, specify and approve a dedicated user-facing flow, including confirmation, dirty-state behavior, and clear success/failure feedback, before restoring such controls.
+- E2E coverage should verify conditional profile visibility, password input types, preservation of pending edits when switching profiles, absence of Clear actions, and the shared Save/Reset behavior. Use synthetic values only; never use real provider credentials in tests.
