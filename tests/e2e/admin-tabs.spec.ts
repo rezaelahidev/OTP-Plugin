@@ -628,7 +628,6 @@ test( 'Advanced panel layout and Test tab controls are available', async ( { pag
 		testPanel.getByRole( 'button', { name: 'Send test code' } )
 	).toBeVisible();
 } );
-} );
 
 test( 'unified sender mode reveals the approved-pattern provider configuration', async ( {
 	page,
