@@ -161,3 +161,11 @@ Implementation and test results will be appended here as work is completed. No p
 - Pattern argument contents retain their existing ordered part controls, add/reorder/remove actions, validation, and provider serialization. Custom-field values, keys, types, and registration behavior are unchanged.
 - The shared component centralizes presentation and semantics only; it does not change settings keys, defaults, validation contracts, API payloads, or server behavior.
 - Added WordPress E2E coverage to assert that both editors render the same repeatable fieldset structure and corresponding numbered legends.
+
+
+### Follow-up refinement — differentiated reset danger intensity
+
+- **Reset this tab** now uses the soft danger treatment: `--otp-danger-50` surface, `--otp-danger-200` border, and `--otp-danger-800` text. Its hover state advances to the 100/300/900 shades.
+- **Reset all** retains the stronger solid `--otp-danger-500` treatment with white text, reflecting its broader configuration impact and confirmation step.
+- Both actions retain the shared semantic danger class, button geometry, focus treatment, and existing reset behavior. The change is presentation-only.
+- Updated WordPress E2E assertions to verify the two distinct intensity levels and made the UI Kit button check target Reset All explicitly.

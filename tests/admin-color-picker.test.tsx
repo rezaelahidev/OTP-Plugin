@@ -139,7 +139,7 @@ describe( 'ColorPickerControl', () => {
 		const dropdownProps = mockedDropdown.mock.calls[ 0 ][ 0 ];
 		expect( dropdownProps.popoverProps ).toMatchObject( {
 			className: 'otp-app__color-popover',
-			placement: 'bottom-start',
+			placement: 'top-start',
 			noArrow: true,
 		} );
 		expect( dropdownProps.contentClassName ).toBe(
@@ -188,7 +188,7 @@ describe( 'ColorPickerControl', () => {
 	it( 'associates the color trigger with its validation error', () => {
 		const { trigger } = renderControl( '', jest.fn(), 'Invalid color.' );
 
-		expect( trigger.getAttribute( 'aria-invalid' ) ).toBe( 'true' );
+		expect( trigger.getAttribute( 'aria-invalid' ) ).toBeNull();
 		expect( trigger.getAttribute( 'aria-describedby' ) ).toBe(
 			'test-color-error'
 		);

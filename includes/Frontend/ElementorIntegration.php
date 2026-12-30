@@ -14,9 +14,18 @@ namespace Melipayamak\Otp\Frontend;
  */
 final class ElementorIntegration {
 
-	/** @var AuthenticationFormRenderer */
+	/**
+	 * Shared authentication form renderer.
+	 *
+	 * @var AuthenticationFormRenderer
+	 */
 	private $renderer;
 
+	/**
+	 * Creates the optional Elementor integration adapter.
+	 *
+	 * @param AuthenticationFormRenderer $renderer Shared authentication renderer.
+	 */
 	public function __construct( AuthenticationFormRenderer $renderer ) {
 		$this->renderer = $renderer;
 	}
@@ -36,10 +45,10 @@ final class ElementorIntegration {
 	 * Enqueues the scoped token and builder styles in Elementor's editor only.
 	 */
 	public function enqueue_editor_styles(): void {
-		$plugin_file = \MELI_OTP_FILE;
-		$plugin_path = dirname( $plugin_file );
-		$plugin_url  = plugin_dir_url( $plugin_file );
-		$tokens_path = $plugin_path . '/assets/css/ui-kit-tokens.css';
+		$plugin_file  = \MELI_OTP_FILE;
+		$plugin_path  = dirname( $plugin_file );
+		$plugin_url   = plugin_dir_url( $plugin_file );
+		$tokens_path  = $plugin_path . '/assets/css/ui-kit-tokens.css';
 		$builder_path = $plugin_path . '/assets/css/ui-kit-builder.css';
 
 		wp_enqueue_style(

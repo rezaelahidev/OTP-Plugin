@@ -136,6 +136,11 @@
 	border-color: var(--mp-brand-500, var(--mp-otp-accent));
 }
 
+.mp-otp-auth__delivery-option:focus-within {
+	outline: 2px solid var(--mp-otp-accent);
+	outline-offset: 2px;
+}
+
 .mp-otp-auth__delivery-option:has(input:checked) {
 	border-color: var(--mp-brand-500, var(--mp-otp-accent));
 	background: var(--mp-brand-50, var(--mp-otp-field-bg));
@@ -151,11 +156,6 @@
 	accent-color: var(--mp-brand-500, var(--mp-otp-accent));
 }
 
-.mp-otp-auth__delivery-option:focus-within {
-	outline: 2px solid var(--mp-otp-accent);
-	outline-offset: 2px;
-}
-
 .mp-otp-auth__delivery:disabled {
 	opacity: 0.62;
 }
@@ -165,12 +165,14 @@
 }
 
 @media (max-width: 420px) {
+
 	.mp-otp-auth__delivery-options {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.mp-otp-auth__delivery-option {
 		transition: none;
 	}

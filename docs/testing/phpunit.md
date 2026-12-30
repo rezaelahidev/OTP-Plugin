@@ -4,10 +4,11 @@ The PHP test setup separates isolated unit tests from tests that boot the real W
 
 ## Test suites
 
-- `phpunit-unit.xml` runs the existing isolated unit tests. Their test doubles are loaded from `tests/unit/bootstrap.php`.
-- `phpunit.xml` runs WordPress integration tests. Its bootstrap is `tests/phpunit/bootstrap.php`; it does not define or emulate WordPress APIs. It loads the WordPress core test framework through Yoast WP Test Utils and then loads the plugin.
+- `phpunit-unit.xml` runs the isolated unit tests. Their test doubles are loaded from `tests/unit/bootstrap.php`.
+- `phpunit.xml` runs WordPress integration tests. Its bootstrap is `tests/phpunit/bootstrap.php`; it loads the real WordPress core test framework through Yoast WP Test Utils and then loads the plugin.
 - `composer phpunit` runs both suites.
 - `composer phpunit:unit` and `composer phpunit:integration` run an individual suite.
+- The Playwright suite is separate from PHPUnit. `npm run test:wp-env` starts an isolated wp-env site, prepares temporary fixtures, and runs browser-level WordPress E2E tests.
 
 ## Requirements
 
@@ -21,13 +22,13 @@ The WordPress test suite drops and recreates tables using its configured test ta
 
 ## Local setup
 
-Install the plugin dependencies and the WordPress integration-test utility:
+Install the plugin dependencies:
 
 ```bash
-composer update yoast/wp-test-utils --with-dependencies
+composer install
 ```
 
-Clone WordPress core:
+Clone WordPress core and create its test configuration:
 
 ```bash
 git clone --depth 1 https://github.com/WordPress/wordpress-develop.git /path/to/wordpress-develop
@@ -40,7 +41,8 @@ Export the core checkout path and run the suites:
 
 ```bash
 export WP_DEVELOP_DIR=/path/to/wordpress-develop
-composer phpunit
+composer run phpunit:unit
+composer run phpunit:integration
 ```
 
 The integration bootstrap defines these plugin-test constants:
@@ -52,6 +54,12 @@ The integration bootstrap defines these plugin-test constants:
 
 `WP_TESTS_DIR` may also be set directly to the WordPress core `tests/phpunit` directory. When both are available, Yoast WP Test Utils follows its documented path-resolution order.
 
-## CI
+## CI coverage
 
-The PHP workflow starts a dedicated MySQL service, checks out the official WordPress develop repository, creates its test configuration from the upstream sample, and runs both PHPUnit suites on each supported PHP version.
+The GitHub Actions workflow runs the following checks:
+
+- JavaScript legacy and repository-wide linting, CSS linting, TypeScript checking, production asset build, Jest tests, and authentication browser tests.
+- On PHP 8.3 and 8.4: PHP syntax checks across source and test files, isolated PHPUnit tests, real WordPress PHPUnit integration tests against a disposable MySQL database, PHPCS, and WordPress Playwright E2E tests.
+- Localization extraction and validation of the Persian translation catalog.
+
+The integration suite uses a separately checked-out `WordPress/wordpress-develop` tree and a disposable database service. It must not be pointed at a production or shared database.

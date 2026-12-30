@@ -155,6 +155,8 @@ final class LoggingBackendTest extends WP_UnitTestCase {
 		$this->insert_record( 'authentication.request_blocked', 'warning', 'authentication' );
 		$this->insert_record( 'authentication.delivery_failed', 'error', 'delivery' );
 		$this->assertSame( 1, $this->repository->trim_to_limit( 1, 1 ) );
+		$this->assertSame( 2, (int) $GLOBALS['wpdb']->get_var( 'SELECT COUNT(*) FROM ' . $this->repository->get_table_name() ) );
+		$this->assertSame( 1, $this->repository->trim_to_limit( 1, 1 ) );
 		$this->assertSame( 1, (int) $GLOBALS['wpdb']->get_var( 'SELECT COUNT(*) FROM ' . $this->repository->get_table_name() ) );
 	}
 

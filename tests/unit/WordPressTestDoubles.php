@@ -578,7 +578,10 @@ if ( ! function_exists( 'esc_attr_e' ) ) {
 
 if ( ! function_exists( 'is_rtl' ) ) {
 	function is_rtl(): bool {
-		return ! empty( $GLOBALS['otp_test_is_rtl'] );
+		if ( null !== $GLOBALS['otp_test_is_rtl'] ) {
+			return (bool) $GLOBALS['otp_test_is_rtl'];
+		}
+		return (bool) preg_match( '/^(ar|fa|he|ur)(_|$)/i', get_locale() );
 	}
 }
 
@@ -610,6 +613,20 @@ if ( ! function_exists( 'esc_attr' ) ) {
 if ( ! function_exists( 'add_menu_page' ) ) {
 	function add_menu_page( ...$arguments ): void {
 		$GLOBALS['otp_test_menu_pages'][] = $arguments;
+	}
+}
+
+if ( ! function_exists( 'wp_register_script' ) ) {
+	function wp_register_script( ...$arguments ): bool {
+		$GLOBALS['otp_test_registered_scripts'][] = $arguments;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wp_register_style' ) ) {
+	function wp_register_style( ...$arguments ): bool {
+		$GLOBALS['otp_test_registered_styles'][] = $arguments;
+		return true;
 	}
 }
 
@@ -799,6 +816,126 @@ if ( ! function_exists( 'add_shortcode' ) ) {
 	}
 }
 
+
+if ( ! class_exists( 'WP_REST_Response' ) ) {
+	class WP_REST_Response {
+		private $data;
+		private $status;
+
+		public function __construct( $data = null, int $status = 200 ) {
+			$this->data = $data;
+			$this->status = $status;
+		}
+
+		public function get_data() {
+			return $this->data;
+		}
+
+		public function get_status(): int {
+			return $this->status;
+		}
+	}
+}
+
+if ( ! function_exists( 'checked' ) ) {
+	function checked( $checked, $current = true, bool $display = true ): string {
+		$result = (string) $checked === (string) $current ? "checked='checked'" : '';
+		if ( $display ) {
+			echo $result;
+		}
+		return $result;
+	}
+}
+
+if ( ! function_exists( 'delete_option' ) ) {
+	function delete_option( string $option ): bool {
+		$exists = array_key_exists( $option, $GLOBALS['otp_test_options'] );
+		unset( $GLOBALS['otp_test_options'][ $option ] );
+		return $exists;
+	}
+}
+
+if ( ! function_exists( 'get_userdata' ) ) {
+	function get_userdata( int $user_id ) {
+		$user = get_user_by( 'id', $user_id );
+		if ( $user ) {
+			foreach ( array( 'first_name', 'last_name', 'display_name', 'nickname', 'user_email' ) as $property ) {
+				$meta_value = get_user_meta( $user_id, $property, true );
+				if ( '' !== $meta_value ) {
+					$user->{$property} = $meta_value;
+				} elseif ( ! isset( $user->{$property} ) ) {
+					$user->{$property} = '';
+				}
+			}
+		}
+		return $user;
+	}
+}
+
+if ( ! function_exists( 'remove_filter' ) ) {
+	function remove_filter( string $hook, $callback, int $priority = 10 ): bool {
+		$removed = false;
+		$GLOBALS['otp_test_filters'] = array_values(
+			array_filter(
+				$GLOBALS['otp_test_filters'],
+				static function ( array $filter ) use ( $hook, $callback, $priority, &$removed ): bool {
+					$matches = $filter[0] === $hook && $filter[1] === $callback && $filter[2] === $priority;
+					if ( $matches ) {
+						$removed = true;
+					}
+					return ! $matches;
+				}
+			)
+		);
+		return $removed;
+	}
+}
+
+if ( ! function_exists( 'sanitize_textarea_field' ) ) {
+	function sanitize_textarea_field( string $value ): string {
+		$value = str_replace( array( "\r\n", "\r" ), "\n", $value );
+		return trim( preg_replace( '/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/u', '', strip_tags( $value ) ) );
+	}
+}
+
+if ( ! function_exists( 'wp_remote_post' ) ) {
+	function wp_remote_post( string $url, array $arguments = array() ) {
+		$preempt = false;
+		foreach ( $GLOBALS['otp_test_filters'] as $filter ) {
+			if ( 'pre_http_request' !== $filter[0] ) {
+				continue;
+			}
+			$preempt = call_user_func( $filter[1], $preempt, $arguments, $url );
+		}
+		return false !== $preempt
+			? $preempt
+			: new WP_Error( 'http_request_failed', 'No synthetic HTTP response was configured.' );
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_body' ) ) {
+	function wp_remote_retrieve_body( $response ): string {
+		return is_array( $response ) && isset( $response['body'] ) ? (string) $response['body'] : '';
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_response_code' ) ) {
+	function wp_remote_retrieve_response_code( $response ): int {
+		return is_array( $response ) && isset( $response['response']['code'] ) ? (int) $response['response']['code'] : 0;
+	}
+}
+
+if ( ! function_exists( 'wp_remote_retrieve_header' ) ) {
+	function wp_remote_retrieve_header( $response, string $header ) {
+		$headers = is_array( $response ) && isset( $response['headers'] ) ? $response['headers'] : array();
+		return $headers[ strtolower( $header ) ] ?? '';
+	}
+}
+
+if ( ! defined( 'DAY_IN_SECONDS' ) ) {
+	define( 'DAY_IN_SECONDS', 86400 );
+}
+
 function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_actions']      = array();
 	$GLOBALS['otp_test_filters']      = array();
@@ -837,7 +974,7 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_image_attachments'] = array();
 	$GLOBALS['otp_test_media_enqueued'] = false;
 	$GLOBALS['otp_test_unique_id'] = 0;
-	$GLOBALS['otp_test_is_rtl'] = false;
+	$GLOBALS['otp_test_is_rtl'] = null;
 	$GLOBALS['otp_test_user_logged_in'] = false;
 	$GLOBALS['otp_test_current_user_id'] = 0;
 	$GLOBALS['otp_test_is_checkout'] = false;
@@ -848,6 +985,8 @@ function melipayamak_otp_test_reset_state(): void {
 	$GLOBALS['otp_test_registered_blocks'] = array();
 	$GLOBALS['otp_test_shortcodes'] = array();
 	$GLOBALS['otp_test_scripts']      = array();
+	$GLOBALS['otp_test_registered_scripts'] = array();
+	$GLOBALS['otp_test_registered_styles'] = array();
 	$GLOBALS['otp_test_styles']       = array();
 	$GLOBALS['otp_test_style_data']   = array();
 	$GLOBALS['otp_test_translations'] = array();

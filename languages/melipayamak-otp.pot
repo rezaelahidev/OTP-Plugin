@@ -415,8 +415,11 @@ msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:100
 #: includes/Frontend/AuthenticationFormRenderer.php:301
-#: build/index.js:1
 msgid "قدرت‌گرفته از ملی پیامک"
+msgstr ""
+
+#: build/index.js:1
+msgid "Powered by MeliPayamak"
 msgstr ""
 
 #: includes/Frontend/AuthenticationFormRenderer.php:175

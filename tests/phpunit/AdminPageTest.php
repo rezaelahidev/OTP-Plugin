@@ -56,9 +56,7 @@ final class AdminPageTest extends TestCase {
 		$this->assertSame( 'melipayamak-otp', $GLOBALS['otp_test_menu_pages'][0][3] );
 		$this->assertSame( array( $page, 'render' ), $GLOBALS['otp_test_menu_pages'][0][4] );
 		$this->assertSame(
-			'data:image/svg+xml;base64,' . base64_encode(
-				'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 49 55"></svg>'
-			),
+			'dashicons-smartphone',
 			$GLOBALS['otp_test_menu_pages'][0][5]
 		);
 	}
@@ -75,6 +73,8 @@ final class AdminPageTest extends TestCase {
 
 	public function test_render_outputs_rtl_mount_for_persian_locale(): void {
 		$GLOBALS['otp_test_locale'] = 'fa_IR';
+		$GLOBALS['otp_test_user_locale'] = 'fa_IR';
+		$GLOBALS['otp_test_is_rtl'] = true;
 		$page                       = new AdminPage( $this->plugin_directory );
 
 		ob_start();

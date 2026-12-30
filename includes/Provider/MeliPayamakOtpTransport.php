@@ -30,8 +30,8 @@ interface MeliPayamakOtpTransport {
 	 * Send a custom SMS body through REST Send SMS.
 	 *
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
-	 * @param string $destination Provider-compatible recipient.
-	 * @param string $text Complete message with generated OTP substituted.
+	 * @param string                           $destination Provider-compatible recipient.
+	 * @param string                           $text Complete message with generated OTP substituted.
 	 * @return true|MeliPayamakTransportResult|WP_Error Delivery result.
 	 */
 	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text );

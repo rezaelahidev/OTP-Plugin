@@ -17,13 +17,25 @@ use Melipayamak\Otp\Phone\PhoneIdentityService;
  */
 final class WooCommerceBillingPhoneCompatibility {
 
-	/** @var WooCommerceIntegration */
+		/**
+		 * WooCommerce feature configuration.
+		 *
+		 * @var WooCommerceIntegration
+		 */
 	private $integration;
 
-	/** @var PhoneIdentityService */
+		/**
+		 * Authoritative verified phone identity service.
+		 *
+		 * @var PhoneIdentityService
+		 */
 	private $identity_service;
 
-	/** @var bool Whether the current request is a Store API checkout read. */
+		/**
+		 * Whether the current request is a Store API checkout read.
+		 *
+		 * @var bool
+		 */
 	private $store_api_checkout_read = false;
 
 	/**
@@ -106,7 +118,7 @@ final class WooCommerceBillingPhoneCompatibility {
 		}
 
 		$user_id = (int) $customer->get_id();
-		if ( $user_id < 1 || $user_id !== (int) get_current_user_id() ) {
+		if ( 1 > $user_id || (int) get_current_user_id() !== $user_id ) {
 			return $billing_phone;
 		}
 
@@ -115,6 +127,7 @@ final class WooCommerceBillingPhoneCompatibility {
 			return $billing_phone;
 		}
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only detection; WooCommerce validates the checkout nonce.
 		if ( $is_classic_checkout && isset( $_POST['billing_phone'] ) ) {
 			return $billing_phone;
 		}

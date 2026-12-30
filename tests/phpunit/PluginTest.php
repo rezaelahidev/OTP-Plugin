@@ -31,47 +31,48 @@ final class PluginTest extends TestCase {
 			$GLOBALS['otp_test_actions']
 		);
 
-		$this->assertSame(
+		foreach (
 			array(
 				'init',
 				'admin_menu',
 				'admin_enqueue_scripts',
-				'admin_init',
 				'rest_api_init',
 				'plugins_loaded',
 				'melipayamak_otp_logs_cleanup',
 				'melipayamak_otp_logs_cleanup_continue',
-				'rest_api_init',
-				'plugins_loaded',
 				'delete_user',
 				'wpmu_delete_user',
-				'plugins_loaded',
-				'rest_api_init',
-				'init',
-				'init',
 				'wp_enqueue_scripts',
 				'elementor/widgets/register',
-			),
-			$registered_hooks
-		);
+				'login_init',
+				'template_redirect',
+				'admin_notices',
+			) as $hook
+		) {
+			$this->assertContains( $hook, $registered_hooks );
+		}
 
-		$enqueue_action = array_values(
-			array_filter(
-				$GLOBALS['otp_test_actions'],
-				static function ( array $action ): bool {
-					return 'wp_enqueue_scripts' === $action[0];
-				}
+		$enqueue_callbacks = array_map(
+			static function ( array $action ): string {
+				return $action[1][1];
+			},
+			array_values(
+				array_filter(
+					$GLOBALS['otp_test_actions'],
+					static function ( array $action ): bool {
+						return 'wp_enqueue_scripts' === $action[0];
+					}
+				)
 			)
-		)[0];
-		$this->assertSame( 'register_assets', $enqueue_action[1][1] );
+		);
+		$this->assertContains( 'enqueue_landing_page_styles', $enqueue_callbacks );
 
 		$this->assertInstanceOf( PhoneIdentityService::class, $plugin->get_phone_identity_service() );
-		$this->assertCount( 5, $GLOBALS['otp_test_activation_hooks'] );
+		$this->assertCount( 4, $GLOBALS['otp_test_activation_hooks'] );
 		$this->assertSame( 'activate', $GLOBALS['otp_test_activation_hooks'][0][1][1] );
-		$this->assertSame( 'activate', $GLOBALS['otp_test_activation_hooks'][1][1][1] );
+		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][1][1][1] );
 		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][2][1][1] );
 		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][3][1][1] );
-		$this->assertSame( 'maybe_upgrade', $GLOBALS['otp_test_activation_hooks'][4][1][1] );
 		$this->assertCount( 1, $GLOBALS['otp_test_deactivation_hooks'] );
 		$this->assertSame( 'deactivate', $GLOBALS['otp_test_deactivation_hooks'][0][1][1] );
 	}

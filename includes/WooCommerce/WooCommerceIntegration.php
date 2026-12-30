@@ -45,7 +45,7 @@ final class WooCommerceIntegration {
 	 * @param array $settings Persisted WooCommerce settings.
 	 */
 	public function __construct( array $settings ) {
-		$this->checkout_enabled = true === ( $settings['checkout_enabled'] ?? false );
+		$this->checkout_enabled                    = true === ( $settings['checkout_enabled'] ?? false );
 		$this->billing_phone_compatibility_enabled = true === ( $settings['billing_phone_compatibility'] ?? false );
 		$this->force_login_before_checkout_enabled = $this->checkout_enabled
 			&& true === ( $settings['force_login_before_checkout'] ?? false );

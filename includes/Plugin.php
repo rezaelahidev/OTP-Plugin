@@ -177,13 +177,25 @@ final class Plugin {
 	 */
 	private $privacy_safe_logger;
 
-	/** Operational log schema lifecycle. @var LoggingSchema */
+	/**
+	 * Operational log schema lifecycle.
+	 *
+	 * @var LoggingSchema
+	 */
 	private $logging_schema;
 
-	/** Structured operational log repository. @var LoggingRepository */
+	/**
+	 * Structured operational log repository.
+	 *
+	 * @var LoggingRepository
+	 */
 	private $logging_repository;
 
-	/** Administrator-only log REST controller. @var LogsController */
+	/**
+	 * Administrator-only log REST controller.
+	 *
+	 * @var LogsController
+	 */
 	private $logs_controller;
 
 	/**
@@ -193,7 +205,11 @@ final class Plugin {
 	 */
 	private $provider_test_controller;
 
-	/** Administrator-only dashboard account overview endpoint. @var DashboardAccountOverviewController */
+	/**
+	 * Administrator-only dashboard account overview endpoint.
+	 *
+	 * @var DashboardAccountOverviewController
+	 */
 	private $dashboard_account_overview_controller;
 
 	/**
@@ -208,24 +224,24 @@ final class Plugin {
 		$this->admin_page          = new AdminPage( $plugin_directory );
 		$this->assets              = new Assets( $plugin_directory, plugin_dir_url( $plugin_file ) );
 		$this->settings            = new Settings();
-		$this->logging_schema = new LoggingSchema();
-		$this->logging_repository = new LoggingRepository();
+		$this->logging_schema      = new LoggingSchema();
+		$this->logging_repository  = new LoggingRepository();
 		$this->privacy_safe_logger = new PrivacySafeLogger( $this->logging_repository );
-		$this->logs_controller = new LogsController( $this->logging_repository );
+		$this->logs_controller     = new LogsController( $this->logging_repository );
 
-		$this->phone_identity_schema           = new PhoneIdentitySchema();
-		$this->phone_identity_repository       = new PhoneIdentityRepository();
-		$this->phone_identity_service          = new PhoneIdentityService(
+		$this->phone_identity_schema          = new PhoneIdentitySchema();
+		$this->phone_identity_repository      = new PhoneIdentityRepository();
+		$this->phone_identity_service         = new PhoneIdentityService(
 			new PhoneNumberNormalizer(),
 			$this->phone_identity_repository
 		);
-		$this->legacy_phone_metadata_migrator  = new LegacyPhoneMetadataMigrator(
+		$this->legacy_phone_metadata_migrator = new LegacyPhoneMetadataMigrator(
 			$this->phone_identity_service,
 			$this->phone_identity_repository,
 			null,
 			$this->privacy_safe_logger
 		);
-		$this->authentication_schema = new AuthenticationSchema();
+		$this->authentication_schema          = new AuthenticationSchema();
 
 		/*
 		 * Provider configuration is read only from the private server-side option.
@@ -234,19 +250,19 @@ final class Plugin {
 		 * verification enabled.
 		 */
 		Settings::maybe_upgrade();
-		$stored_settings = get_option( 'melipayamak_otp_settings', array() );
-		$stored_settings = is_array( $stored_settings ) ? $stored_settings : array();
-		$delivery_settings = isset( $stored_settings['delivery'] ) && is_array( $stored_settings['delivery'] ) ? $stored_settings['delivery'] : array();
-		$default_channel = isset( $delivery_settings['default_channel'] ) && is_string( $delivery_settings['default_channel'] )
+		$stored_settings        = get_option( 'melipayamak_otp_settings', array() );
+		$stored_settings        = is_array( $stored_settings ) ? $stored_settings : array();
+		$delivery_settings      = isset( $stored_settings['delivery'] ) && is_array( $stored_settings['delivery'] ) ? $stored_settings['delivery'] : array();
+		$default_channel        = isset( $delivery_settings['default_channel'] ) && is_string( $delivery_settings['default_channel'] )
 			? $delivery_settings['default_channel']
 			: null;
-		$sms_configuration = MeliPayamakProviderConfiguration::from_settings( $stored_settings, 'sms' );
-		$voice_configuration = MeliPayamakProviderConfiguration::from_settings( $stored_settings, 'voice' );
+		$sms_configuration      = MeliPayamakProviderConfiguration::from_settings( $stored_settings, 'sms' );
+		$voice_configuration    = MeliPayamakProviderConfiguration::from_settings( $stored_settings, 'voice' );
 		$provider_configuration = 'voice' === $default_channel
 			? $voice_configuration
 			: $sms_configuration;
 		$provider_configuration = $provider_configuration ?? $sms_configuration ?? $voice_configuration;
-		$delivery_gateway = null === $provider_configuration
+		$delivery_gateway       = null === $provider_configuration
 			? new UnavailableOtpDeliveryGateway()
 			: new MeliPayamakOtpDeliveryGateway(
 				$provider_configuration,
@@ -258,20 +274,20 @@ final class Plugin {
 				$voice_configuration
 			);
 
-		$this->provider_test_controller = new MeliPayamakProviderTestController( $delivery_gateway );
+		$this->provider_test_controller              = new MeliPayamakProviderTestController( $delivery_gateway );
 		$this->dashboard_account_overview_controller = new DashboardAccountOverviewController(
 			new MeliPayamakAccountOverviewService()
 		);
 
-		$authentication_service = new AuthenticationService(
+		$authentication_service                     = new AuthenticationService(
 			$this->phone_identity_service,
 			new OtpChallengeRepository(),
 			$delivery_gateway,
 			$this->privacy_safe_logger
 		);
-		$this->authentication_controller       = new AuthenticationController( $authentication_service );
-		$this->authentication_form_renderer    = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
-		$this->authentication_embed_controller = new AuthenticationEmbedController(
+		$this->authentication_controller            = new AuthenticationController( $authentication_service );
+		$this->authentication_form_renderer         = new AuthenticationFormRenderer( plugin_dir_url( $plugin_file ) );
+		$this->authentication_embed_controller      = new AuthenticationEmbedController(
 			$this->authentication_form_renderer,
 			$plugin_directory
 		);
@@ -284,7 +300,7 @@ final class Plugin {
 			plugin_dir_url( $plugin_file )
 		);
 		$this->authentication_login_path_controller = new AuthenticationLoginPathController();
-		$this->elementor_integration = new ElementorIntegration( $this->authentication_form_renderer );
+		$this->elementor_integration                = new ElementorIntegration( $this->authentication_form_renderer );
 	}
 
 	/**
@@ -389,7 +405,7 @@ final class Plugin {
 		}
 
 		$this->woocommerce_integration = new WooCommerceIntegration( $woocommerce_settings );
-		$classic_checkout = new WooCommerceClassicCheckout( $this->woocommerce_integration, $this->authentication_form_renderer );
+		$classic_checkout              = new WooCommerceClassicCheckout( $this->woocommerce_integration, $this->authentication_form_renderer );
 		$classic_checkout->register();
 		$checkout_block = new WooCommerceCheckoutBlock( $this->woocommerce_integration );
 		$checkout_block->register();

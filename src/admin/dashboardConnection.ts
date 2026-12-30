@@ -73,14 +73,23 @@ function isCountMetric( value: unknown ): value is DashboardCountMetric {
 	}
 
 	const metric = value as Partial< DashboardCountMetric >;
-	return (
-		[ 'available', 'unavailable', 'error' ].includes(
+	if (
+		! [ 'available', 'unavailable', 'error' ].includes(
 			metric.status as string
-		) &&
-		( metric.count === null ||
-			( Number.isSafeInteger( metric.count ) && metric.count >= 0 ) ) &&
-		( metric.status === 'available' ? metric.count !== null : metric.count === null )
-	);
+		)
+	) {
+		return false;
+	}
+
+	if ( metric.status === 'available' ) {
+		return (
+			typeof metric.count === 'number' &&
+			Number.isSafeInteger( metric.count ) &&
+			metric.count >= 0
+		);
+	}
+
+	return metric.count === null;
 }
 
 function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
@@ -89,13 +98,17 @@ function isCreditMetric( value: unknown ): value is DashboardCreditMetric {
 	}
 	const metric = value as Partial< DashboardCreditMetric >;
 	return (
-		[ 'available', 'unavailable', 'error' ].includes( metric.status as string ) &&
+		[ 'available', 'unavailable', 'error' ].includes(
+			metric.status as string
+		) &&
 		( metric.amount === null ||
 			( typeof metric.amount === 'string' &&
 				/^\d+(?:\.\d+)?$/.test( metric.amount ) ) ) &&
 		( metric.unit === null || metric.unit === 'rial' ) &&
 		( metric.status === 'available'
-			? typeof metric.amount === 'string' && metric.amount.length > 0 && metric.unit === 'rial'
+			? typeof metric.amount === 'string' &&
+			  metric.amount.length > 0 &&
+			  metric.unit === 'rial'
 			: metric.amount === null && metric.unit === null )
 	);
 }
@@ -131,7 +144,10 @@ export function isDashboardAccountOverviewSnapshot(
 		isDedicatedLinesMetric( snapshot.dedicated_lines ) &&
 		isCountMetric( snapshot.today_sent ) &&
 		! Object.prototype.hasOwnProperty.call( snapshot.today_sent, 'date' ) &&
-		! Object.prototype.hasOwnProperty.call( snapshot.today_sent, 'timezone' ) &&
+		! Object.prototype.hasOwnProperty.call(
+			snapshot.today_sent,
+			'timezone'
+		) &&
 		isCreditMetric( snapshot.credits )
 	);
 }
@@ -150,7 +166,10 @@ export function getDashboardConnectionCopy(
 			};
 		case 'disconnected':
 			return {
-				label: __( 'Login details were not accepted', 'melipayamak-otp' ),
+				label: __(
+					'Login details were not accepted',
+					'melipayamak-otp'
+				),
 				description: __(
 					'MeliPayamak did not accept the saved login details. Check your username and web-service password in General settings.',
 					'melipayamak-otp'
@@ -166,7 +185,10 @@ export function getDashboardConnectionCopy(
 			};
 		case 'error':
 			return {
-				label: __( 'Connection could not be checked', 'melipayamak-otp' ),
+				label: __(
+					'Connection could not be checked',
+					'melipayamak-otp'
+				),
 				description: __(
 					'MeliPayamak returned an unexpected response, so we could not check the connection. Please try again later.',
 					'melipayamak-otp'

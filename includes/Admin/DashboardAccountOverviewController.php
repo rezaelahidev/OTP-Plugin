@@ -21,10 +21,16 @@ final class DashboardAccountOverviewController {
 
 	private const REST_NAMESPACE = 'melipayamak-otp/v1';
 
-	/** @var MeliPayamakAccountOverviewService */
+	/**
+	 * Provider account overview service.
+	 *
+	 * @var MeliPayamakAccountOverviewService
+	 */
 	private $service;
 
 	/**
+	 * Creates the dashboard account overview controller.
+	 *
 	 * @param MeliPayamakAccountOverviewService $service Account overview service.
 	 */
 	public function __construct( MeliPayamakAccountOverviewService $service ) {

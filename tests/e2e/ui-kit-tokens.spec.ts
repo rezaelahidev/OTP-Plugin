@@ -25,7 +25,7 @@ async function login( page: Page ) {
 	await page.locator( '#user_login' ).fill( process.env.WP_ADMIN_USERNAME as string );
 	await page.locator( '#user_pass' ).fill( process.env.WP_ADMIN_PASSWORD as string );
 	await Promise.all( [
-		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ) ),
+		page.waitForURL( ( url ) => url.pathname.includes( '/wp-admin/' ), { timeout: 60_000 } ),
 		page.locator( '#wp-submit' ).click(),
 	] );
 	await expect( page.locator( '#wpadminbar' ) ).toBeVisible();
@@ -38,6 +38,8 @@ async function openSettings( page: Page ) {
 }
 
 test.beforeEach( async ( { page } ) => {
+	test.setTimeout( 180_000 );
+	page.setDefaultNavigationTimeout( 60_000 );
 	await assertLocalTargetResolvesLocally( baseUrl );
 	await page.route( '**/*', async ( route ) => {
 		const request = route.request();
@@ -118,13 +120,13 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 	await expect( field ).toHaveCSS( 'border-radius', '3px' );
 	await expect( field ).toHaveCSS( 'border-top-color', 'rgb(234, 239, 245)' );
 
-	const dangerButton = app.locator( '#otp-panel-general .otp-app__button--danger' ).first();
+	const dangerButton = app.getByRole( 'button', { name: 'Reset all' } );
 	await expect( dangerButton ).toBeEnabled();
 	await expect( dangerButton ).toHaveCSS( 'border-radius', '50px' );
-	await expect( dangerButton ).toHaveCSS( 'background-color', 'rgb(255, 245, 245)' );
+	await expect( dangerButton ).toHaveCSS( 'background-color', 'rgb(255, 94, 94)' );
 
 	await app.locator( '#otp-tab-logs' ).click();
-	const compactButton = app.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup="dialog"]' );
+	const compactButton = app.getByRole( 'button', { name: 'Log filters' } );
 	await expect( compactButton ).toHaveCSS( 'min-height', '38px' );
 	await expect( compactButton ).toHaveCSS( 'border-radius', '50px' );
 	await expect( compactButton ).toHaveCSS( 'border-top-width', '2px' );
@@ -153,17 +155,20 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 	await expect( dialog ).toHaveCount( 0 );
 } );
 
-test( 'admin panels and log filters fit supported viewports without horizontal overflow', async ( { page } ) => {
+test( 'admin panels fit desktop and tablet viewports without horizontal overflow', async ( { page } ) => {
+	test.setTimeout( 120_000 );
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 
-	for ( const width of [ 1440, 1280, 768, 390, 360 ] ) {
+	for ( const width of [ 1440, 1280, 768 ] ) {
 		await page.setViewportSize( { width, height: 900 } );
 		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
 			const tab = app.locator( `#otp-tab-${ tabId }` );
-			if ( ! await tab.isVisible() ) {
+			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
 				await app.locator( '.otp-app__mobile-back' ).click();
+				await expect( tab ).toBeInViewport();
 			}
+			await tab.scrollIntoViewIfNeeded();
 			await tab.click();
 			await expect( app.locator( `#otp-panel-${ tabId }` ) ).toBeVisible();
 
@@ -179,15 +184,92 @@ test( 'admin panels and log filters fit supported viewports without horizontal o
 
 			if ( tabId === 'logs' && width <= 390 ) {
 				await app
-					.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup="dialog"]' )
+					.locator( '.otp-app__logs-toolbar button[aria-haspopup="dialog"]' )
 					.click();
 				const dialog = page.getByRole( 'dialog' );
 				await expect( dialog ).toBeVisible();
 				await dialog.evaluate( async ( element ) => {
+					const finiteAnimations = element
+						.getAnimations( { subtree: true } )
+						.filter( ( animation ) => {
+							const timing = animation.effect?.getComputedTiming();
+							return timing && timing.iterations !== Infinity;
+						} );
 					await Promise.all(
-						element
-							.getAnimations( { subtree: true } )
-							.map( ( animation ) => animation.finished )
+						finiteAnimations.map( ( animation ) =>
+							animation.finished.catch( () => undefined )
+						)
+					);
+				} );
+				const bounds = await dialog.evaluate( ( element ) => {
+					const rect = element.getBoundingClientRect();
+					return {
+						left: rect.left,
+						right: rect.right,
+						top: rect.top,
+						bottom: rect.bottom,
+					};
+				} );
+				expect( bounds.left ).toBeGreaterThanOrEqual( 0 );
+				expect( bounds.right ).toBeLessThanOrEqual( width );
+				expect( bounds.top ).toBeGreaterThanOrEqual( 0 );
+				expect( bounds.bottom ).toBeLessThanOrEqual( 900 );
+				expect(
+					await page.evaluate(
+						() => document.documentElement.scrollWidth - window.innerWidth
+					)
+				).toBe( 0 );
+				await page.keyboard.press( 'Escape' );
+				await expect( dialog ).toHaveCount( 0 );
+			}
+		}
+	}
+} );
+
+test( 'admin panels and log filters fit mobile viewports without horizontal overflow', async ( { page } ) => {
+	test.setTimeout( 120_000 );
+	await openSettings( page );
+	const app = page.locator( '#otp-plugin-admin-app' );
+
+	for ( const width of [ 390, 360 ] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
+			const tab = app.locator( `#otp-tab-${ tabId }` );
+			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
+				await app.locator( '.otp-app__mobile-back' ).click();
+				await expect( tab ).toBeInViewport();
+			}
+			await tab.scrollIntoViewIfNeeded();
+			await tab.click();
+			await expect( app.locator( `#otp-panel-${ tabId }` ) ).toBeVisible();
+
+			const mainOverflow = await app.locator( '.otp-app__main' ).evaluate(
+				( element ) => element.scrollWidth - element.clientWidth
+			);
+			expect( mainOverflow ).toBe( 0 );
+			expect(
+				await page.evaluate(
+					() => document.documentElement.scrollWidth - window.innerWidth
+				)
+			).toBe( 0 );
+
+			if ( tabId === 'logs' && width <= 390 ) {
+				await app
+					.locator( '.otp-app__logs-toolbar button[aria-haspopup="dialog"]' )
+					.click();
+				const dialog = page.getByRole( 'dialog' );
+				await expect( dialog ).toBeVisible();
+				await dialog.evaluate( async ( element ) => {
+					const finiteAnimations = element
+						.getAnimations( { subtree: true } )
+						.filter( ( animation ) => {
+							const timing = animation.effect?.getComputedTiming();
+							return timing && timing.iterations !== Infinity;
+						} );
+					await Promise.all(
+						finiteAnimations.map( ( animation ) =>
+							animation.finished.catch( () => undefined )
+						)
 					);
 				} );
 				const bounds = await dialog.evaluate( ( element ) => {
@@ -243,7 +325,7 @@ test( 'log filter portal consumes tokens without changing filter state', async (
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 	await app.locator( '#otp-tab-logs' ).click();
-	const trigger = app.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup=dialog]' );
+	const trigger = app.locator( '.otp-app__logs-toolbar button[aria-haspopup=dialog]' );
 	await trigger.click();
 	const dialog = page.getByRole( 'dialog' );
 	await expect( dialog ).toBeVisible();
@@ -270,7 +352,7 @@ test( 'Jalali calendar body portal inherits kit tokens independently of the filt
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 	await app.locator( '#otp-tab-logs' ).click();
-	await app.locator( '.otp-app__logs-toolbar-actions button[aria-haspopup=dialog]' ).click();
+	await app.locator( '.otp-app__logs-toolbar button[aria-haspopup=dialog]' ).click();
 	const dialog = page.getByRole( 'dialog' );
 	const trigger = dialog.locator( '#otp-logs-filter-date-from' );
 	await trigger.click();

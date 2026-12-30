@@ -4,6 +4,7 @@
  *
  * @package MelipayamakOTP
  */
+
 declare(strict_types=1);
 
 namespace Melipayamak\Otp\Logging;
@@ -12,10 +13,10 @@ namespace Melipayamak\Otp\Logging;
  * Owns the versioned schema lifecycle for operational logs.
  */
 final class LoggingSchema {
-	public const VERSION = '1.0.0';
-	public const OPTION_NAME = 'melipayamak_otp_logs_schema_version';
-	public const TABLE_SUFFIX = 'melipayamak_otp_logs';
-	public const CLEANUP_HOOK = 'melipayamak_otp_logs_cleanup';
+	public const VERSION               = '1.0.0';
+	public const OPTION_NAME           = 'melipayamak_otp_logs_schema_version';
+	public const TABLE_SUFFIX          = 'melipayamak_otp_logs';
+	public const CLEANUP_HOOK          = 'melipayamak_otp_logs_cleanup';
 	public const CLEANUP_CONTINUE_HOOK = 'melipayamak_otp_logs_cleanup_continue';
 
 	/** Registers per-site schema and cleanup hooks. */
@@ -44,9 +45,9 @@ final class LoggingSchema {
 			return false;
 		}
 
-		$table = $this->get_table_name();
+		$table           = $this->get_table_name();
 		$charset_collate = $wpdb->get_charset_collate();
-		$sql = "CREATE TABLE {$table} (
+		$sql             = "CREATE TABLE {$table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			created_at datetime NOT NULL,
 			severity varchar(10) NOT NULL,
@@ -68,8 +69,8 @@ final class LoggingSchema {
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
-		$columns = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table ), 0 );
-		$indexes = $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i', $table ) );
+		$columns      = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table ), 0 );
+		$indexes      = $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i', $table ) );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		$required_columns = array( 'id', 'created_at', 'severity', 'category', 'event', 'component', 'reason', 'status_code', 'status_label', 'count', 'batch' );
@@ -77,8 +78,14 @@ final class LoggingSchema {
 			return false;
 		}
 
-		$required_indexes = array( 'PRIMARY' => 'id', 'created_at' => 'created_at', 'severity_id' => 'severity', 'category_id' => 'category', 'event_id' => 'event' );
-		$found = array_fill_keys( array_keys( $required_indexes ), false );
+		$required_indexes = array(
+			'PRIMARY'     => 'id',
+			'created_at'  => 'created_at',
+			'severity_id' => 'severity',
+			'category_id' => 'category',
+			'event_id'    => 'event',
+		);
+		$found            = array_fill_keys( array_keys( $required_indexes ), false );
 		foreach ( is_array( $indexes ) ? $indexes : array() as $index ) {
 			$data = is_object( $index ) ? get_object_vars( $index ) : (array) $index;
 			if ( isset( $data['Key_name'], $data['Column_name'] ) && isset( $required_indexes[ $data['Key_name'] ] ) && $required_indexes[ $data['Key_name'] ] === $data['Column_name'] ) {
@@ -105,7 +112,7 @@ final class LoggingSchema {
 		if ( ! function_exists( 'wp_next_scheduled' ) || ! function_exists( 'wp_schedule_event' ) ) {
 			return;
 		}
-		$settings = \Melipayamak\Otp\Admin\Settings::get_settings();
+		$settings    = \Melipayamak\Otp\Admin\Settings::get_settings();
 		$has_records = $this->has_records();
 		if ( ! empty( $settings['logs']['error_reports_enabled'] ) || $has_records ) {
 			if ( ! wp_next_scheduled( self::CLEANUP_HOOK ) ) {
@@ -120,7 +127,7 @@ final class LoggingSchema {
 	/** Runs one bounded retention/capacity cleanup pass. */
 	public function run_cleanup(): void {
 		$repository = new LoggingRepository();
-		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) );
+		$cutoff     = gmdate( 'Y-m-d H:i:s', time() - ( 30 * DAY_IN_SECONDS ) );
 		$repository->cleanup( $cutoff, 10000, 500 );
 		if ( $repository->has_cleanup_work( $cutoff, 10000 ) && function_exists( 'wp_schedule_single_event' ) && ! wp_next_scheduled( self::CLEANUP_CONTINUE_HOOK ) ) {
 			wp_schedule_single_event( time() + 60, self::CLEANUP_CONTINUE_HOOK );
@@ -142,8 +149,8 @@ final class LoggingSchema {
 	private function has_records(): bool {
 		global $wpdb;
 		$table = $this->get_table_name();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- The table name is derived from the trusted wpdb prefix and fixed suffix.
-		$count = $wpdb->get_var( "SELECT id FROM {$table} LIMIT 1" );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The table name is derived from the trusted wpdb prefix and fixed suffix.
+		$count = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i LIMIT 1', $table ) );
 		return null !== $count;
 	}
 }

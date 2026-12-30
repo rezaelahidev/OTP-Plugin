@@ -42,10 +42,7 @@ import {
 	TextControl,
 	ToggleControl,
 } from './SettingsControls';
-import {
-	CredentialStatusLine,
-	CredentialProfileActions,
-} from './CredentialProfileActions';
+import { CredentialProfileActions } from './CredentialProfileActions';
 import { getFieldError } from './helpers';
 import { LogsPanel } from './LogsPanel';
 
@@ -69,6 +66,56 @@ function ProviderDescriptionList( {
 				<li key={ index }>{ item }</li>
 			) ) }
 		</ul>
+	);
+}
+
+function getSmsDeliveryDescription( settings: OtpSettings ): string {
+	if ( settings.otp.sender_mode === 'unconfigured' ) {
+		return __(
+			'First configure an SMS sender method above.',
+			'melipayamak-otp'
+		);
+	}
+	if ( settings.credentials.auth_model !== 'legacy_webservice' ) {
+		return __(
+			'Select the Legacy WebService profile above before enabling SMS delivery.',
+			'melipayamak-otp'
+		);
+	}
+	if (
+		! settings.credentials.legacy_webservice.username_configured ||
+		! settings.credentials.legacy_webservice.password_configured
+	) {
+		return __(
+			'Save both Legacy WebService username and password before enabling SMS delivery.',
+			'melipayamak-otp'
+		);
+	}
+	return __(
+		'Visitors can request their code by text message.',
+		'melipayamak-otp'
+	);
+}
+
+function getVoiceDeliveryDescription( settings: OtpSettings ): string {
+	if ( settings.credentials.auth_model !== 'legacy_webservice' ) {
+		return __(
+			'Select the Legacy WebService profile above to enable voice calls.',
+			'melipayamak-otp'
+		);
+	}
+	if (
+		! settings.credentials.legacy_webservice.username_configured ||
+		! settings.credentials.legacy_webservice.password_configured
+	) {
+		return __(
+			'Save both Legacy WebService username and password before enabling voice delivery.',
+			'melipayamak-otp'
+		);
+	}
+	return __(
+		'Visitors can receive their code in an automated voice call.',
+		'melipayamak-otp'
 	);
 }
 
@@ -413,7 +460,7 @@ function DashboardAccountOverviewCards( {
 	function getMetricDescription(
 		status: DashboardMetricStatus | undefined,
 		unavailableMessage: string,
-		availableMessage = __(
+		availableMessage: string = __(
 			'The count below is reported by the provider.',
 			'melipayamak-otp'
 		)
@@ -630,14 +677,17 @@ function DashboardAccountOverviewCards( {
 					role="status"
 					aria-live="polite"
 				>
-					{ loading
-						? __( 'Loading…', 'melipayamak-otp' )
-						: loadError || ! snapshot
-						? __( 'Unavailable', 'melipayamak-otp' )
-						: renderMetricValue(
-								snapshot.today_sent.status,
-								snapshot.today_sent.count
-						  ) }
+					{ loading && __( 'Loading…', 'melipayamak-otp' ) }
+					{ ! loading &&
+						( loadError || ! snapshot ) &&
+						__( 'Unavailable', 'melipayamak-otp' ) }
+					{ ! loading &&
+						! loadError &&
+						snapshot &&
+						renderMetricValue(
+							snapshot.today_sent.status,
+							snapshot.today_sent.count
+						) }
 				</p>
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
@@ -667,25 +717,35 @@ function DashboardAccountOverviewCards( {
 					role="status"
 					aria-live="polite"
 				>
-					{ loading ? (
-						__( 'Loading…', 'melipayamak-otp' )
-					) : loadError || ! snapshot ? (
-						__( 'Unavailable', 'melipayamak-otp' )
-					) : snapshot.credits.status === 'available' &&
-					  snapshot.credits.amount !== null ? (
-						<>
-							<bdi dir="ltr">
-								{ formatCreditAmount(
-									snapshot.credits.amount
-								) }
-							</bdi>{ ' ' }
-							{ __( 'Rials', 'melipayamak-otp' ) }
-						</>
-					) : snapshot.credits.status === 'error' ? (
-						__( 'Could not verify', 'melipayamak-otp' )
-					) : (
-						__( 'Unavailable', 'melipayamak-otp' )
-					) }
+					{ loading && __( 'Loading…', 'melipayamak-otp' ) }
+					{ ! loading &&
+						( loadError || ! snapshot ) &&
+						__( 'Unavailable', 'melipayamak-otp' ) }
+					{ ! loading &&
+						! loadError &&
+						snapshot &&
+						snapshot.credits.status === 'available' &&
+						snapshot.credits.amount !== null && (
+							<>
+								<bdi dir="ltr">
+									{ formatCreditAmount(
+										snapshot.credits.amount
+									) }
+								</bdi>{ ' ' }
+								{ __( 'Rials', 'melipayamak-otp' ) }
+							</>
+						) }
+					{ ! loading &&
+						! loadError &&
+						snapshot &&
+						snapshot.credits.status === 'error' &&
+						__( 'Could not verify', 'melipayamak-otp' ) }
+					{ ! loading &&
+						! loadError &&
+						snapshot &&
+						snapshot.credits.status !== 'available' &&
+						snapshot.credits.status !== 'error' &&
+						__( 'Unavailable', 'melipayamak-otp' ) }
 				</p>
 				<p className="otp-app__field-description">
 					{ getMetricDescription(
@@ -1025,11 +1085,13 @@ export function SectionPanels( {
 		if ( enabled && ! defaultChannel ) {
 			defaultChannel = channel;
 		} else if ( ! enabled && defaultChannel === channel ) {
-			defaultChannel = channels.sms.enabled
-				? 'sms'
-				: channels.voice.enabled
-				? 'voice'
-				: '';
+			if ( channels.sms.enabled ) {
+				defaultChannel = 'sms';
+			} else if ( channels.voice.enabled ) {
+				defaultChannel = 'voice';
+			} else {
+				defaultChannel = '';
+			}
 		}
 		onChange( {
 			...settings,
@@ -1410,31 +1472,7 @@ export function SectionPanels( {
 									.password_configured ) &&
 							! settings.delivery.channels.sms.enabled
 						}
-						description={
-							settings.otp.sender_mode === 'unconfigured'
-								? __(
-										'First configure an SMS sender method above.',
-										'melipayamak-otp'
-								  )
-								: settings.credentials.auth_model !==
-								  'legacy_webservice'
-								? __(
-										'Select the Legacy WebService profile above before enabling SMS delivery.',
-										'melipayamak-otp'
-								  )
-								: ! settings.credentials.legacy_webservice
-										.username_configured ||
-								  ! settings.credentials.legacy_webservice
-										.password_configured
-								? __(
-										'Save both Legacy WebService username and password before enabling SMS delivery.',
-										'melipayamak-otp'
-								  )
-								: __(
-										'Visitors can request their code by text message.',
-										'melipayamak-otp'
-								  )
-						}
+						description={ getSmsDeliveryDescription( settings ) }
 						onChange={ ( enabled ) =>
 							updateDeliveryChannel( 'sms', enabled )
 						}
@@ -1452,26 +1490,7 @@ export function SectionPanels( {
 									.password_configured ) &&
 							! settings.delivery.channels.voice.enabled
 						}
-						description={
-							settings.credentials.auth_model !==
-							'legacy_webservice'
-								? __(
-										'Select the Legacy WebService profile above to enable voice calls.',
-										'melipayamak-otp'
-								  )
-								: ! settings.credentials.legacy_webservice
-										.username_configured ||
-								  ! settings.credentials.legacy_webservice
-										.password_configured
-								? __(
-										'Save both Legacy WebService username and password before enabling voice delivery.',
-										'melipayamak-otp'
-								  )
-								: __(
-										'Visitors can receive their code in an automated voice call.',
-										'melipayamak-otp'
-								  )
-						}
+						description={ getVoiceDeliveryDescription( settings ) }
 						onChange={ ( enabled ) =>
 							updateDeliveryChannel( 'voice', enabled )
 						}
@@ -3045,7 +3064,7 @@ export function SectionPanels( {
 						<div className="otp-app__panel-actions">
 							{ ! [ 'dashboard', 'test' ].includes( tab.id ) && (
 								<button
-									className="button otp-app__button--danger warning"
+									className="button otp-app__button--danger otp-app__button--danger-soft"
 									onClick={ onResetTab }
 									type="button"
 								>

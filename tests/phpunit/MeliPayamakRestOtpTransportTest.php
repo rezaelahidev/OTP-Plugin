@@ -20,16 +20,21 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 
 	private $request_url = '';
 	private $request_args = array();
-	private $response_body = '{"Value":"1234567890123456","RetStatus":1,"StrRetStatus":"Ok"}';
-	private $response_code = 200;
-	private $http_error = false;
 
 	protected function setUp(): void {
+		melipayamak_otp_test_reset_state();
+		$this->request_url  = '';
+		$this->request_args = array();
+		$GLOBALS['otp_test_http_response_body'] = '{"Value":"1234567890123456","RetStatus":1,"StrRetStatus":"Ok"}';
+		$GLOBALS['otp_test_http_response_code'] = 200;
+		$GLOBALS['otp_test_http_error']         = false;
+
 		add_filter( 'pre_http_request', array( $this, 'intercept_http_request' ), 10, 3 );
 	}
 
 	protected function tearDown(): void {
 		remove_filter( 'pre_http_request', array( $this, 'intercept_http_request' ), 10 );
+		unset( $GLOBALS['otp_test_http_response_body'], $GLOBALS['otp_test_http_response_code'], $GLOBALS['otp_test_http_error'] );
 	}
 
 	/**
@@ -44,15 +49,15 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 		$this->request_url  = $url;
 		$this->request_args = $args;
 
-		if ( $this->http_error ) {
+		if ( ! empty( $GLOBALS['otp_test_http_error'] ) ) {
 			return new WP_Error( 'http_request_failed', 'Simulated network failure.' );
 		}
 
 		return array(
 			'headers'  => array(),
-			'body'     => $this->response_body,
+			'body'     => $GLOBALS['otp_test_http_response_body'],
 			'response' => array(
-				'code'    => $this->response_code,
+				'code'    => $GLOBALS['otp_test_http_response_code'],
 				'message' => 'OK',
 			),
 			'cookies'  => array(),
@@ -140,7 +145,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_smart_sms_provider_rejection_is_normalized_without_exposing_response(): void {
-		$this->response_body = '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}';
+		$this->set_response_body( '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
 
@@ -153,7 +158,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_smart_sms_malformed_response_is_rejected_as_indeterminate(): void {
-		$this->response_body = 'not-json';
+		$this->set_response_body( 'not-json' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
 
@@ -164,7 +169,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_smart_sms_transport_failure_is_normalized_without_provider_details(): void {
-		$this->http_error = true;
+		$this->set_http_error( true );
 		$transport        = new MeliPayamakRestOtpTransport();
 		$configuration    = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'smart' ) );
 
@@ -198,7 +203,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_provider_error_code_is_normalized_without_exposing_response(): void {
-		$this->response_body = '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}';
+		$this->set_response_body( '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -210,7 +215,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_direct_otp_accepts_a_short_numeric_record_id_with_documented_success_status(): void {
-		$this->response_body = '{"Value":"123456","RetStatus":1,"StrRetStatus":"Ok"}';
+		$this->set_response_body( '{"Value":"123456","RetStatus":1,"StrRetStatus":"Ok"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -221,7 +226,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_pattern_operation_rejects_receipts_shorter_than_sixteen_digits(): void {
-		$this->response_body = '{"Value":"123456","RetStatus":1,"StrRetStatus":"Ok"}';
+		$this->set_response_body( '{"Value":"123456","RetStatus":1,"StrRetStatus":"Ok"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
 
@@ -232,7 +237,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_pattern_error_codes_use_the_pattern_specific_mapping(): void {
-		$this->response_body = '{"Value":"-5","RetStatus":35,"StrRetStatus":"InvalidData"}';
+		$this->set_response_body( '{"Value":"-5","RetStatus":35,"StrRetStatus":"InvalidData"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
 
@@ -243,7 +248,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_official_json_response_envelope_is_accepted(): void {
-		$this->response_body = '{"Value":"5084123456789012345","RetStatus":1,"StrRetStatus":"Ok"}';
+		$this->set_response_body( '{"Value":"5084123456789012345","RetStatus":1,"StrRetStatus":"Ok"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -253,7 +258,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_json_status_error_is_mapped_before_receipt_validation(): void {
-		$this->response_body = '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}';
+		$this->set_response_body( '{"Value":"2","RetStatus":2,"StrRetStatus":"Insufficient credit"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -265,7 +270,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_direct_code_six_uses_direct_method_error_mapping(): void {
-		$this->response_body = '{"Value":"6","RetStatus":35,"StrRetStatus":"InvalidData"}';
+		$this->set_response_body( '{"Value":"6","RetStatus":35,"StrRetStatus":"InvalidData"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -276,7 +281,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_pattern_code_six_uses_pattern_method_error_mapping(): void {
-		$this->response_body = '{"Value":"6","RetStatus":35,"StrRetStatus":"InvalidData"}';
+		$this->set_response_body( '{"Value":"6","RetStatus":35,"StrRetStatus":"InvalidData"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'pattern' ) );
 
@@ -287,7 +292,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_missing_ret_status_is_rejected_even_when_value_looks_like_a_receipt(): void {
-		$this->response_body = '{"Value":"1234567890123456"}';
+		$this->set_response_body( '{"Value":"1234567890123456"}' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -298,7 +303,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_network_failure_is_normalized_without_provider_details(): void {
-		$this->http_error = true;
+		$this->set_http_error( true );
 		$transport       = new MeliPayamakRestOtpTransport();
 		$configuration   = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -310,7 +315,7 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_malformed_provider_response_is_rejected(): void {
-		$this->response_body = 'not-a-receipt';
+		$this->set_response_body( 'not-a-receipt' );
 		$transport            = new MeliPayamakRestOtpTransport();
 		$configuration        = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
@@ -321,15 +326,29 @@ final class MeliPayamakRestOtpTransportTest extends TestCase {
 	}
 
 	public function test_non_success_http_status_is_rejected(): void {
-		$this->response_code = 500;
+		$this->set_response_code( 500 );
 		$transport           = new MeliPayamakRestOtpTransport();
 		$configuration       = MeliPayamakProviderConfiguration::from_settings( $this->settings( 'direct_otp' ) );
 
 		$this->assertInstanceOf( WP_Error::class, $transport->send_direct_otp( $configuration, '09121234567', '654321' ) );
 	}
 
+	private function set_response_body( string $body ): void {
+		$GLOBALS['otp_test_http_response_body'] = $body;
+	}
+
+	private function set_response_code( int $code ): void {
+		$GLOBALS['otp_test_http_response_code'] = $code;
+	}
+
+	private function set_http_error( bool $enabled ): void {
+		$GLOBALS['otp_test_http_error'] = $enabled;
+	}
+
 	private function settings( string $delivery_method ): array {
 		$settings = Settings::defaults();
+		$settings['delivery']['channels']['sms']['enabled'] = true;
+		$settings['delivery']['default_channel'] = 'sms';
 		$settings['credentials'] = array(
 			'auth_model'        => 'legacy_webservice',
 			'legacy_webservice' => array(

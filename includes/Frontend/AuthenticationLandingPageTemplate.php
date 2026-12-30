@@ -21,7 +21,7 @@ final class AuthenticationLandingPageTemplate {
 
 	public const CLASSIC_TEMPLATE = 'melipayamak-otp-authentication-landing-page.php';
 
-	public const BLOCK_TEMPLATE_SLUG = 'authentication-landing-page';
+	public const BLOCK_TEMPLATE_SLUG = 'melipayamak-otp-authentication-landing-page';
 
 	private const STYLE_HANDLE = 'melipayamak-otp-authentication-landing-page';
 
@@ -47,6 +47,8 @@ final class AuthenticationLandingPageTemplate {
 	private $environment;
 
 	/**
+	 * Creates the plugin-owned landing-page template adapter.
+	 *
 	 * @param string        $plugin_directory Absolute plugin directory.
 	 * @param callable|null $is_block_theme Optional block-theme detector.
 	 * @param callable|null $is_page Optional queried-page detector.
@@ -80,6 +82,8 @@ final class AuthenticationLandingPageTemplate {
 		add_filter( 'template_include', array( $this, 'load_classic_template' ), 99 );
 		add_filter( 'body_class', array( $this, 'add_landing_page_body_class' ) );
 		add_filter( 'get_block_templates', array( $this, 'normalize_registered_block_template_indexes' ), PHP_INT_MAX, 3 );
+		add_filter( 'pre_get_block_template', array( $this, 'resolve_registered_block_template' ), 10, 3 );
+		add_filter( 'page_template_hierarchy', array( $this, 'normalize_block_template_hierarchy' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_landing_page_styles' ), 20 );
 		add_action( 'init', array( $this, 'register_block_template' ), 20 );
 	}
@@ -122,9 +126,9 @@ final class AuthenticationLandingPageTemplate {
 			return;
 		}
 
-		$plugin_slug    = $this->plugin_slug();
+		$plugin_slug   = $this->plugin_slug();
 		$template_name = $plugin_slug . '//' . self::BLOCK_TEMPLATE_SLUG;
-		$args           = array(
+		$args          = array(
 			'title'      => __( 'Login/Register', 'melipayamak-otp' ),
 			'content'    => '<!-- wp:group {"tagName":"main","className":"mp-otp-authentication-page__main"} --><!-- wp:group {"className":"mp-otp-authentication-page__content"} --><!-- wp:post-content /--><!-- /wp:group --><!-- /wp:group -->',
 			'post_types' => array( 'page' ),
@@ -137,6 +141,84 @@ final class AuthenticationLandingPageTemplate {
 		}
 
 		register_block_template( $template_name, $args );
+	}
+
+	/**
+	 * Normalizes a namespaced plugin template assignment for WordPress's block hierarchy.
+	 *
+	 * The page-template hierarchy resolves registered block templates by their bare
+	 * slug. A stored plugin namespace is valid metadata, but must be removed before
+	 * core queries the registered template collection.
+	 *
+	 * @param array $templates Candidate page templates.
+	 * @return array
+	 */
+	public function normalize_block_template_hierarchy( array $templates ): array {
+		if ( ! $this->is_block_theme() ) {
+			return $templates;
+		}
+
+		$registered_template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
+		$assigned_template        = $this->get_page_template_slug();
+
+		if ( function_exists( 'get_queried_object_id' ) && function_exists( 'get_page_template_slug' ) ) {
+			$queried_object_id = (int) get_queried_object_id();
+
+			if ( $queried_object_id > 0 ) {
+				$assigned_template = get_page_template_slug( $queried_object_id );
+			}
+		}
+
+		if ( ! in_array( $assigned_template, array( $registered_template_name, self::BLOCK_TEMPLATE_SLUG ), true ) ) {
+			return $templates;
+		}
+
+		$templates = array_values(
+			array_filter(
+				$templates,
+				static function ( $template ) use ( $registered_template_name ): bool {
+					return ! in_array( $template, array( $registered_template_name, self::BLOCK_TEMPLATE_SLUG ), true );
+				}
+			)
+		);
+
+		array_unshift( $templates, self::BLOCK_TEMPLATE_SLUG );
+
+		return array_values( array_unique( $templates ) );
+	}
+
+	/**
+	 * Resolves the plugin-owned landing template before a same-slug theme template.
+	 *
+	 * Block themes resolve page-template metadata through the active theme namespace.
+	 * Intercept that lookup so a theme database template cannot replace this plugin's
+	 * theme-independent shell with the theme's generic page layout.
+	 *
+	 * @param mixed  $template Existing template result, when one was resolved earlier.
+	 * @param string $template_id Requested template identifier.
+	 * @param string $template_type Requested template type.
+	 * @return mixed
+	 */
+	public function resolve_registered_block_template( $template, string $template_id, string $template_type ) {
+		if ( 'wp_template' !== $template_type || ! class_exists( '\WP_Block_Templates_Registry' ) ) {
+			return $template;
+		}
+
+		$template_parts = explode( '//', $template_id, 2 );
+		if ( 2 !== count( $template_parts ) || self::BLOCK_TEMPLATE_SLUG !== $template_parts[1] ) {
+			return $template;
+		}
+
+		$registry      = \WP_Block_Templates_Registry::get_instance();
+		$template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
+
+		if ( ! method_exists( $registry, 'get_registered' ) ) {
+			return $template;
+		}
+
+		$registered_template = $registry->get_registered( $template_name );
+
+		return is_object( $registered_template ) ? $registered_template : $template;
 	}
 
 	/**
@@ -165,6 +247,12 @@ final class AuthenticationLandingPageTemplate {
 		if ( ! array_key_exists( $registered_template_name, $templates ) ) {
 			return $templates;
 		}
+
+		// Core sorts matching templates by slug; same-slug entries retain their input order.
+		// Put the plugin-owned template first so a theme's generic template cannot win.
+		$registered_template = $templates[ $registered_template_name ];
+		unset( $templates[ $registered_template_name ] );
+		array_unshift( $templates, $registered_template );
 
 		return array_values( $templates );
 	}

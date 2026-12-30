@@ -1,3 +1,16 @@
+jest.mock( '@wordpress/i18n', () => ( {
+	__: ( message: string ) => message,
+} ) );
+
+jest.mock( '@wordpress/components', () => {
+	return {
+		ColorPicker: jest.fn( () => null ),
+		Dropdown: jest.fn( () => null ),
+		RadioControl: jest.fn( () => null ),
+		RangeControl: jest.fn( () => null ),
+	};
+} );
+
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ToggleControl } from '../src/admin/components/SettingsControls';

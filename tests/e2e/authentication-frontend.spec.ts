@@ -46,7 +46,7 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 	const forms = page.locator( '.mp-otp-auth' );
 	await expect( forms ).toHaveCount( 3 );
 	await expect( forms.nth( 0 ).locator( '[data-otp-auth-form]' ) ).toHaveCount( 1 );
-	await expect( forms.nth( 0 ).locator( 'input[type="tel"]' ) ).toBeVisible();
+	await expect( forms.nth( 0 ).locator( 'input[type="tel"]:visible' ) ).toBeVisible();
 
 	const customizedForm = forms.nth( 1 );
 	await expect( customizedForm ).toHaveClass( /mp-otp-auth--template-snapp/ );
@@ -78,10 +78,10 @@ test( 'renders shortcode instances through the real WordPress frontend', async (
 			fontSize: styles.getPropertyValue( '--mp-otp-font-size' ).trim(),
 		};
 	} );
-	const occasionFieldBorder = await occasionForm.locator( '[name="phone"]' ).evaluate(
+	const occasionFieldBorder = await occasionForm.locator( 'input[id^="mp-otp-phone-login-"]' ).evaluate(
 		( element ) => getComputedStyle( element ).borderTopColor
 	);
-	const occasionActionBackground = await occasionForm.locator( '.mp-otp-auth__submit' ).evaluate(
+	const occasionActionBackground = await occasionForm.locator( 'button.mp-otp-auth__submit:not([data-recovery-submit])' ).evaluate(
 		( element ) => getComputedStyle( element ).backgroundColor
 	);
 	expect( occasionFieldBorder ).toBe( 'rgb(68, 85, 102)' );
@@ -123,7 +123,15 @@ test( 'landing page shell preserves saved Styles width against block-theme const
 	).toBeTruthy();
 
 	await expect( page.locator( 'body' ) ).toHaveClass( /mp-otp-authentication-page/ );
-	await expect( page.locator( '.mp-otp-authentication-page__main' ) ).toBeVisible();
+	const landingMain = page.locator( '.mp-otp-authentication-page__main' );
+	if ( 0 === await landingMain.count() ) {
+		const diagnostic = await page.locator( 'body' ).evaluate( ( body ) => ( {
+			className: body.className,
+			markup: body.innerHTML.slice( 0, 5000 ),
+		} ) );
+		console.log( '[landing-page-render-diagnostic]', JSON.stringify( diagnostic ) );
+	}
+	await expect( landingMain ).toBeVisible();
 	await expect( page.locator( '.mp-otp-authentication-page__content .wp-block-post-content' ) ).toBeVisible();
 
 	// Simulate common block-theme constraints and broad theme layout rules.

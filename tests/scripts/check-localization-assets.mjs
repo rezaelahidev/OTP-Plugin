@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const root = process.cwd();
@@ -66,7 +67,12 @@ function parsePo( source ) {
 	return catalog;
 }
 
-const poEntries = parsePo( read( 'languages/melipayamak-otp-fa_IR.po' ) );
+// Use the active, msgmerge-updated catalog for both Jed generation and validation.
+const canonicalPoPath = path.join( tmpdir(), 'melipayamak-otp-current.po' );
+const canonicalPo = existsSync( canonicalPoPath )
+	? readFileSync( canonicalPoPath, 'utf8' )
+	: read( 'languages/melipayamak-otp-fa_IR.po' );
+const poEntries = parsePo( canonicalPo );
 const po = new Map(
 	[ ...poEntries ].map( ( [ key, entry ] ) => [ key, entry.translation ] )
 );

@@ -70,9 +70,11 @@ final class AuthenticationService {
 	 * Registration ownership checks may use OTP even when password is the selected
 	 * login method. OTP-based login itself is still controlled by verification_mode.
 	 *
-	 * @param mixed  $phone User-supplied phone number.
-	 * @param string $ip_address Remote address used only for a keyed rate-limit hash.
-	 * @param string $purpose login, registration, or password_reset.
+	 * @param mixed       $phone User-supplied phone number.
+	 * @param string      $ip_address Remote address used only for a keyed rate-limit hash.
+	 * @param string      $purpose login, registration, or password_reset.
+	 * @param string|null $channel Requested delivery channel.
+	 * @param string|null $resend_challenge_id Existing challenge identifier for a resend.
 	 * @return array|WP_Error
 	 */
 	public function request_otp( $phone, string $ip_address, string $purpose = 'login', $channel = null, $resend_challenge_id = null ) {
@@ -110,9 +112,9 @@ final class AuthenticationService {
 			return $this->generic_failure();
 		}
 
-		$phone_hash = $this->keyed_hash( $phone_e164 );
-		$ip_hash    = $this->keyed_hash( $ip_address );
-		$cooldown   = (int) $settings['otp']['resend_delay_seconds'];
+		$phone_hash         = $this->keyed_hash( $phone_e164 );
+		$ip_hash            = $this->keyed_hash( $ip_address );
+		$cooldown           = (int) $settings['otp']['resend_delay_seconds'];
 		$previous_challenge = null;
 
 		if ( null !== $resend_challenge_id ) {
@@ -129,13 +131,13 @@ final class AuthenticationService {
 				return $this->generic_failure();
 			}
 			$delivery_channel = $previous_challenge->delivery_channel;
-			$resend_after = strtotime( (string) $previous_challenge->resend_after . ' UTC' );
+			$resend_after     = strtotime( (string) $previous_challenge->resend_after . ' UTC' );
 			if ( false === $resend_after || time() < $resend_after ) {
 				return new WP_Error( 'otp_rate_limited', __( 'Please wait before requesting another code.', 'melipayamak-otp' ), array( 'status' => 429 ) );
 			}
 		} else {
 			$delivery_settings = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
-			$delivery_channel = null === $channel
+			$delivery_channel  = null === $channel
 				? ( isset( $delivery_settings['default_channel'] ) ? $delivery_settings['default_channel'] : null )
 				: $channel;
 			if ( ! is_string( $delivery_channel ) || ! in_array( $delivery_channel, array( 'sms', 'voice' ), true ) ) {
@@ -186,18 +188,18 @@ final class AuthenticationService {
 
 		$created = $this->challenges->create(
 			array(
-				'id'           => $id,
-				'phone_hash'   => $phone_hash,
-				'code_hash'    => $this->code_hash( $id, $code ),
-				'purpose'      => $purpose,
-				'ip_hash'      => $ip_hash,
-				'attempts'     => 0,
-				'expires_at'   => gmdate( 'Y-m-d H:i:s', $now + $expires ),
-				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
-				'consumed_at'  => null,
-				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+				'id'                  => $id,
+				'phone_hash'          => $phone_hash,
+				'code_hash'           => $this->code_hash( $id, $code ),
+				'purpose'             => $purpose,
+				'ip_hash'             => $ip_hash,
+				'attempts'            => 0,
+				'expires_at'          => gmdate( 'Y-m-d H:i:s', $now + $expires ),
+				'resend_after'        => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
+				'consumed_at'         => null,
+				'created_at'          => gmdate( 'Y-m-d H:i:s', $now ),
 				'provider_receipt_id' => null,
-				'delivery_channel' => $delivery_channel,
+				'delivery_channel'    => $delivery_channel,
 			)
 		);
 
@@ -215,7 +217,7 @@ final class AuthenticationService {
 
 		try {
 			$delivery_user_id = ! is_wp_error( $identity ) && is_object( $identity ) && isset( $identity->user_id ) ? (int) $identity->user_id : null;
-			$sent = $this->delivery->deliver( $phone_e164, $code, false, $delivery_user_id, $delivery_channel );
+			$sent             = $this->delivery->deliver( $phone_e164, $code, false, $delivery_user_id, $delivery_channel );
 		} catch ( Throwable $exception ) {
 			$sent = OtpDeliveryResult::indeterminate( 'transport_exception' );
 		}
@@ -428,7 +430,7 @@ final class AuthenticationService {
 
 		$settings   = $this->authentication_settings();
 		$phone_hash = $this->keyed_hash( $phone_e164 );
-		$challenge = $this->challenges->find_active( $challenge_id, $phone_hash );
+		$challenge  = $this->challenges->find_active( $challenge_id, $phone_hash );
 
 		if (
 			null === $challenge ||
@@ -767,6 +769,7 @@ final class AuthenticationService {
 	 * @param string $purpose Challenge purpose.
 	 * @param int    $expires Challenge lifetime.
 	 * @param int    $cooldown Resend delay.
+	 * @param string $delivery_channel Requested delivery channel.
 	 * @return array|WP_Error
 	 */
 	private function create_silent_challenge( string $phone_hash, string $ip_hash, string $purpose, int $expires, int $cooldown, string $delivery_channel ) {
@@ -776,18 +779,18 @@ final class AuthenticationService {
 
 		$created = $this->challenges->create(
 			array(
-				'id'           => $id,
-				'phone_hash'   => $phone_hash,
-				'code_hash'    => $this->code_hash( $id, $code ),
-				'purpose'      => $purpose,
-				'ip_hash'      => $ip_hash,
-				'attempts'     => 0,
-				'expires_at'   => gmdate( 'Y-m-d H:i:s', $now + $expires ),
-				'resend_after' => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
-				'consumed_at'  => null,
-				'created_at'   => gmdate( 'Y-m-d H:i:s', $now ),
+				'id'                  => $id,
+				'phone_hash'          => $phone_hash,
+				'code_hash'           => $this->code_hash( $id, $code ),
+				'purpose'             => $purpose,
+				'ip_hash'             => $ip_hash,
+				'attempts'            => 0,
+				'expires_at'          => gmdate( 'Y-m-d H:i:s', $now + $expires ),
+				'resend_after'        => gmdate( 'Y-m-d H:i:s', $now + $cooldown ),
+				'consumed_at'         => null,
+				'created_at'          => gmdate( 'Y-m-d H:i:s', $now ),
 				'provider_receipt_id' => null,
-				'delivery_channel' => $delivery_channel,
+				'delivery_channel'    => $delivery_channel,
 			)
 		);
 

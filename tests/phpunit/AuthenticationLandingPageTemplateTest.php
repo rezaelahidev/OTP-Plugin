@@ -63,10 +63,28 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 		$this->assertContains( 'theme_page_templates', $filters );
 		$this->assertContains( 'template_include', $filters );
 		$this->assertContains( 'get_block_templates', $filters );
+		$this->assertContains( 'pre_get_block_template', $filters );
+		$this->assertContains( 'page_template_hierarchy', $filters );
 		$this->assertContains( 'init', $actions );
 		$this->assertSame( array(), $GLOBALS['otp_test_options'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_activation_hooks'] );
 		$this->assertSame( array(), $GLOBALS['otp_test_deactivation_hooks'] );
+	}
+
+	public function test_normalizes_namespaced_block_template_assignments_for_core_page_hierarchy(): void {
+		$plugin_slug = sanitize_key( basename( dirname( __DIR__, 2 ) ) );
+		$registered_name = $plugin_slug . '//' . AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG;
+		$registrar = $this->create_registrar( true, true, $registered_name );
+		$templates = array( $registered_name, 'page.php' );
+
+		$this->assertSame(
+			array( AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG, 'page.php' ),
+			$registrar->normalize_block_template_hierarchy( $templates )
+		);
+		$this->assertSame(
+			array( AuthenticationLandingPageTemplate::BLOCK_TEMPLATE_SLUG ),
+			$registrar->normalize_block_template_hierarchy( array() )
+		);
 	}
 
 	public function test_normalizes_only_results_containing_its_registered_block_template(): void {
@@ -90,7 +108,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			$template_name => $registered_template,
 		);
 		$this->assertSame(
-			array_values( $mixed_result ),
+			array( $registered_template, $mixed_result[0] ),
 			$registrar->normalize_registered_block_template_indexes( $mixed_result, array(), 'wp_template' )
 		);
 

@@ -25,6 +25,7 @@ final class MeliPayamakProviderConfiguration {
 	 * @param array  $variables Ordered pattern variables.
 	 * @param array  $custom_fields Allowlisted registration custom-field keys.
 	 * @param array  $smart_senders Primary and fallback SmartSMS sender lines.
+	 * @param string $custom_message Custom SMS body containing the OTP token.
 	 */
 	private function __construct(
 		private string $mode,
@@ -44,24 +45,25 @@ final class MeliPayamakProviderConfiguration {
 	 * Expected input is the private, server-side settings structure. It must
 	 * never be serialized into a REST response or frontend bootstrap payload.
 	 *
-	 * @param array $settings Persisted plugin settings.
+	 * @param array       $settings Persisted plugin settings.
+	 * @param string|null $channel Required delivery channel.
 	 * @return self|null Valid configuration, or null when delivery is disabled.
 	 */
 	public static function from_settings( array $settings, ?string $channel = null ): ?self {
-		$otp = isset( $settings['otp'] ) && is_array( $settings['otp'] )
+		$otp               = isset( $settings['otp'] ) && is_array( $settings['otp'] )
 			? $settings['otp']
 			: array();
-		$credentials = isset( $settings['credentials'] ) && is_array( $settings['credentials'] )
+		$credentials       = isset( $settings['credentials'] ) && is_array( $settings['credentials'] )
 			? $settings['credentials']
 			: array();
-		$legacy = isset( $credentials['legacy_webservice'] ) && is_array( $credentials['legacy_webservice'] )
+		$legacy            = isset( $credentials['legacy_webservice'] ) && is_array( $credentials['legacy_webservice'] )
 			? $credentials['legacy_webservice']
 			: array();
-		$provider = isset( $settings['provider'] ) && is_array( $settings['provider'] )
+		$provider          = isset( $settings['provider'] ) && is_array( $settings['provider'] )
 			? $settings['provider']
 			: array();
-		$advanced = isset( $settings['advanced'] ) && is_array( $settings['advanced'] ) ? $settings['advanced'] : array();
-		$custom_fields = isset( $advanced['custom_fields'] ) && is_array( $advanced['custom_fields'] ) ? $advanced['custom_fields'] : array();
+		$advanced          = isset( $settings['advanced'] ) && is_array( $settings['advanced'] ) ? $settings['advanced'] : array();
+		$custom_fields     = isset( $advanced['custom_fields'] ) && is_array( $advanced['custom_fields'] ) ? $advanced['custom_fields'] : array();
 		$custom_field_keys = array();
 		foreach ( $custom_fields as $custom_field ) {
 			if ( is_array( $custom_field ) && isset( $custom_field['key'] ) && is_string( $custom_field['key'] ) ) {
@@ -76,10 +78,10 @@ final class MeliPayamakProviderConfiguration {
 		$sender_mode = isset( $otp['sender_mode'] ) && is_string( $otp['sender_mode'] )
 			? $otp['sender_mode']
 			: 'unconfigured';
-		$delivery = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
+		$delivery    = isset( $settings['delivery'] ) && is_array( $settings['delivery'] ) ? $settings['delivery'] : array();
 		if ( isset( $delivery['channels'] ) && is_array( $delivery['channels'] ) ) {
-			$legacy_implicit_channel = null === $channel && empty( $delivery['default_channel'] );
-			$channel = null === $channel && isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
+			$legacy_implicit_channel = null === $channel && ! array_key_exists( 'default_channel', $delivery );
+			$channel                 = null === $channel && isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
 				? $delivery['default_channel']
 				: $channel;
 			if ( $legacy_implicit_channel ) {
@@ -103,7 +105,7 @@ final class MeliPayamakProviderConfiguration {
 			'smart'    => 'smart',
 			'voice'    => 'voice',
 		);
-		$mode = isset( $mode_map[ $sender_mode ] ) ? $mode_map[ $sender_mode ] : 'unconfigured';
+		$mode     = isset( $mode_map[ $sender_mode ] ) ? $mode_map[ $sender_mode ] : 'unconfigured';
 
 		if ( ! in_array( $sender_mode, array( 'default', 'specific', 'service', 'smart', 'voice' ), true ) ) {
 			return null;
@@ -115,7 +117,7 @@ final class MeliPayamakProviderConfiguration {
 		$password = isset( $legacy['password'] ) && is_string( $legacy['password'] )
 			? $legacy['password']
 			: '';
-		$sender = isset( $otp['sender_line'] ) && is_string( $otp['sender_line'] )
+		$sender   = isset( $otp['sender_line'] ) && is_string( $otp['sender_line'] )
 			? trim( $otp['sender_line'] )
 			: '';
 
@@ -207,7 +209,7 @@ final class MeliPayamakProviderConfiguration {
 			return new self( $mode, $username, $password, $sender, 0, array(), array(), array(), $message );
 		}
 
-		$body_id = isset( $provider['pattern_body_id'] ) && is_int( $provider['pattern_body_id'] )
+		$body_id   = isset( $provider['pattern_body_id'] ) && is_int( $provider['pattern_body_id'] )
 			? $provider['pattern_body_id']
 			: 0;
 		$variables = isset( $provider['pattern_variables'] ) && is_array( $provider['pattern_variables'] )
@@ -225,12 +227,22 @@ final class MeliPayamakProviderConfiguration {
 			return null;
 		}
 
-		$otp_placeholders = 0;
-		$allowed_types = array(
-			'otp', 'text', 'user_login', 'user_display_name', 'user_first_name',
-			'user_last_name', 'user_nickname', 'user_role', 'user_custom_field',
-			'user_billing_first_name', 'user_billing_last_name', 'user_billing_company',
-			'site_name', 'site_description',
+		$otp_placeholders     = 0;
+		$allowed_types        = array(
+			'otp',
+			'text',
+			'user_login',
+			'user_display_name',
+			'user_first_name',
+			'user_last_name',
+			'user_nickname',
+			'user_role',
+			'user_custom_field',
+			'user_billing_first_name',
+			'user_billing_last_name',
+			'user_billing_company',
+			'site_name',
+			'site_description',
 		);
 		$normalized_variables = array();
 		foreach ( $variables as $variable_index => $variable ) {
@@ -249,19 +261,25 @@ final class MeliPayamakProviderConfiguration {
 					! is_string( $part['value'] ) ) {
 					return null;
 				}
-				$type = $part['type'];
+				$type  = $part['type'];
 				$value = $part['value'];
 				if ( 'otp' === $type ) {
-					if ( '' !== $value ) { return null; }
+					if ( '' !== $value ) {
+						return null; }
 					++$otp_placeholders;
 				} elseif ( 'text' === $type ) {
-					if ( ! MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) { return null; }
+					if ( ! MeliPayamakPatternVariableResolver::is_valid_fixed_text( $value ) ) {
+						return null; }
 				} elseif ( 'user_custom_field' === $type ) {
-					if ( ! in_array( $value, $custom_field_keys, true ) ) { return null; }
+					if ( ! in_array( $value, $custom_field_keys, true ) ) {
+						return null; }
 				} elseif ( '' !== $value ) {
 					return null;
 				}
-				$normalized_parts[] = array( 'type' => $type, 'value' => $value );
+				$normalized_parts[] = array(
+					'type'  => $type,
+					'value' => $value,
+				);
 			}
 			$normalized_variables[] = array( 'parts' => $normalized_parts );
 		}

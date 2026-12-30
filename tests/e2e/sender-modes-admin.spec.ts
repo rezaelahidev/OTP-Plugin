@@ -40,7 +40,7 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	return app;
 }
 
-test( 'five sender modes expose only their own controls and insert OTP at the caret or selection', async ( {
+test( 'supported sender modes expose only their own controls and insert OTP at the caret or selection', async ( {
 	page,
 } ) => {
 	const app = await openAdminSettings( page );
@@ -102,7 +102,7 @@ test( 'five sender modes expose only their own controls and insert OTP at the ca
 	await expect( panel.locator( '#general-pattern-body-id' ) ).toHaveCount( 0 );
 	await expect( message ).toHaveCount( 0 );
 
-	await mode.selectOption( 'voice' );
+	await mode.selectOption( 'unconfigured' );
 	await expect( panel.locator( '#general-sender-line' ) ).toHaveCount( 0 );
 	await expect( panel.locator( '#general-pattern-body-id' ) ).toHaveCount( 0 );
 	await expect( panel.locator( '#general-smart-backup-line-1' ) ).toHaveCount( 0 );

@@ -22,16 +22,24 @@ final class WooCommerceClassicCheckout {
 
 	private const LOGIN_QUERY_ARG = 'mp_otp_checkout_login';
 
-	/** @var WooCommerceIntegration */
+		/**
+		 * Checkout feature configuration.
+		 *
+		 * @var WooCommerceIntegration
+		 */
 	private $integration;
 
-	/** @var AuthenticationFormRenderer */
+		/**
+		 * Shared authentication form renderer.
+		 *
+		 * @var AuthenticationFormRenderer
+		 */
 	private $renderer;
 
 	/**
 	 * Creates the classic checkout adapter.
 	 *
-	 * @param WooCommerceIntegration       $integration Feature configuration.
+	 * @param WooCommerceIntegration     $integration Feature configuration.
 	 * @param AuthenticationFormRenderer $renderer Shared authentication UI.
 	 */
 	public function __construct( WooCommerceIntegration $integration, AuthenticationFormRenderer $renderer ) {
@@ -61,7 +69,7 @@ final class WooCommerceClassicCheckout {
 	 *
 	 * @since 0.1.0
 	 */
-	public function remove_default_checkout_form () {
+	public function remove_default_checkout_form() {
 		ob_get_clean();
 	}
 
@@ -75,7 +83,7 @@ final class WooCommerceClassicCheckout {
 			return;
 		}
 
-		$account_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '';
+		$account_url  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '';
 		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';
 		if ( ! is_string( $account_url ) || '' === $account_url || ! is_string( $checkout_url ) || '' === $checkout_url ) {
 			return;
@@ -90,6 +98,8 @@ final class WooCommerceClassicCheckout {
 	 * Renders the shared OTP form only on the My Account login page reached from checkout.
 	 */
 	public function render_checkout_authentication_form(): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// Read-only query marker; this path does not process or mutate submitted form data.
 		if (
 			is_user_logged_in()
 			|| ! isset( $_GET[ self::LOGIN_QUERY_ARG ] )
@@ -98,6 +108,7 @@ final class WooCommerceClassicCheckout {
 		) {
 			return;
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';
 		if ( ! is_string( $checkout_url ) || '' === $checkout_url ) {
@@ -105,7 +116,7 @@ final class WooCommerceClassicCheckout {
 		}
 
 		$registration_allowed = 'yes' === get_option( 'woocommerce_enable_myaccount_registration', 'no' );
-		$attributes = array(
+		$attributes           = array(
 			'redirect_url' => $checkout_url,
 		);
 		if ( ! $registration_allowed ) {
@@ -123,6 +134,8 @@ final class WooCommerceClassicCheckout {
 	 * @return void
 	 */
 	public function render_checkout_login_redirect_field(): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// Read-only query marker; this path does not process or mutate submitted form data.
 		if (
 			! isset( $_GET[ self::LOGIN_QUERY_ARG ] )
 			|| ! is_string( $_GET[ self::LOGIN_QUERY_ARG ] )
@@ -130,6 +143,7 @@ final class WooCommerceClassicCheckout {
 		) {
 			return;
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$checkout_url = function_exists( 'wc_get_checkout_url' ) ? wc_get_checkout_url() : '';
 		if ( is_string( $checkout_url ) && '' !== $checkout_url ) {
@@ -143,7 +157,7 @@ final class WooCommerceClassicCheckout {
 	 * This protects direct POST requests even if the visitor bypasses the page
 	 * redirect or disables browser-side navigation.
 	 *
-	 * @param array    $data   Validated checkout data.
+	 * @param array     $data   Validated checkout data.
 	 * @param WC_Errors $errors Checkout validation errors.
 	 */
 	public function validate_classic_checkout_customer( $data, $errors ): void {

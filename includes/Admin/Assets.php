@@ -92,21 +92,21 @@ final class Assets {
 			'melipayamakOtpAdmin',
 			array(
 				'bootstrap' => array(
-					'settings'               => Settings::get_settings(),
-					'saveUrl'                => rest_url( 'melipayamak-otp/v1/settings' ),
-					'testUrl'                => rest_url( 'melipayamak-otp/v1/provider/test' ),
-					'logsUrl'                => rest_url( 'melipayamak-otp/v1/logs' ),
-					'accountOverviewUrl'     => rest_url( 'melipayamak-otp/v1/dashboard/account' ),
-					'accountOverviewRefreshUrl' => rest_url( 'melipayamak-otp/v1/dashboard/account/refresh' ),
-					'timezone'               => wp_timezone_string(),
-					'siteLocale'             => str_replace( '_', '-', get_locale() ),
-					'locale'                 => str_replace( '_', '-', get_user_locale() ),
-					'nonce'                  => wp_create_nonce( 'wp_rest' ),
-					'credentialsSaveAllowed' => Settings::credentials_may_be_saved_over_current_transport(),
-					'roleOptions'            => Settings::get_allowed_role_options(),
-					'pageOptions'            => $this->get_page_options(),
-					'comingSoonLabel'        => __( 'Coming soon', 'melipayamak-otp' ),
-					'experimentalProviderCard' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' ),
+					'settings'                     => Settings::get_settings(),
+					'saveUrl'                      => rest_url( 'melipayamak-otp/v1/settings' ),
+					'testUrl'                      => rest_url( 'melipayamak-otp/v1/provider/test' ),
+					'logsUrl'                      => rest_url( 'melipayamak-otp/v1/logs' ),
+					'accountOverviewUrl'           => rest_url( 'melipayamak-otp/v1/dashboard/account' ),
+					'accountOverviewRefreshUrl'    => rest_url( 'melipayamak-otp/v1/dashboard/account/refresh' ),
+					'timezone'                     => wp_timezone_string(),
+					'siteLocale'                   => str_replace( '_', '-', get_locale() ),
+					'locale'                       => str_replace( '_', '-', get_user_locale() ),
+					'nonce'                        => wp_create_nonce( 'wp_rest' ),
+					'credentialsSaveAllowed'       => Settings::credentials_may_be_saved_over_current_transport(),
+					'roleOptions'                  => Settings::get_allowed_role_options(),
+					'pageOptions'                  => $this->get_page_options(),
+					'comingSoonLabel'              => __( 'Coming soon', 'melipayamak-otp' ),
+					'experimentalProviderCard'     => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PROVIDER_CARD' ),
 					'experimentalPatternVariables' => $this->experimental_flag( 'MELIPAYAMAK_OTP_EXPERIMENTAL_PATTERN_VARIABLES' ),
 				),
 			)
@@ -177,7 +177,7 @@ final class Assets {
 		}
 		foreach ( $lines as $line ) {
 			$parts = explode( '=', $line, 2 );
-			if ( 2 !== count( $parts ) || $name !== trim( $parts[0] ) ) {
+			if ( 2 !== count( $parts ) || trim( $parts[0] ) !== $name ) {
 				continue;
 			}
 			$flag = trim( $parts[1] );
@@ -193,7 +193,7 @@ final class Assets {
 	 * @param string $name Environment variable name.
 	 * @return bool
 	 */
-	
+
 	/**
 	 * Returns published local pages for the admin destination selector.
 	 *

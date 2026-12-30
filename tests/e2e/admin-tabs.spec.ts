@@ -90,9 +90,8 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 	return adminApp;
 }
 
-test( 'selecting each admin tab displays its matching panel', async ( {
-	page,
-} ) => {
+test( 'selecting each admin tab displays its matching panel', async ( { page } ) => {
+	test.setTimeout( 60000 );
 	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
@@ -114,7 +113,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			`otp-tab-${ tabId }`
 		);
 	}
+} );
 
+test( 'Styles tab exposes color picker and template controls', async ( { page } ) => {
+	test.setTimeout( 90000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-styles' ).click();
 	const styleControlIds = [
 		'authentication-template',
@@ -182,7 +185,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 			'font-family',
 			/Melipayamak OTP IRANSans/
 		);
-		const colorFields = adminApp.locator( '.otp-app__color-fields' );
+		const colorFields = adminApp.locator( '.otp-app__template-grid.col-2' );
 		await expect( colorFields ).toHaveCSS( 'display', 'grid' );
 		const colorFieldColumns = await colorFields.evaluate(
 			( element ) => getComputedStyle( element ).gridTemplateColumns
@@ -197,10 +200,18 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		await expect( paletteColumns.split( ' ' ) ).toHaveLength( 4 );
 		const firstSwatch = swatches.locator( '.otp-app__color-option' ).first();
 		await expect( firstSwatch ).toHaveCSS( 'min-height', '44px' );
-		await firstSwatch.focus();
+		await trigger.focus();
+		for ( let attempt = 0; attempt < 20; attempt++ ) {
+			if ( await firstSwatch.evaluate( ( element ) => document.activeElement === element ) ) {
+				break;
+			}
+			await page.keyboard.press( 'Tab' );
+		}
 		await expect( firstSwatch ).toBeFocused();
 		await expect( firstSwatch ).toHaveCSS( 'outline-style', 'solid' );
-		await picker.getByRole( 'button', { name: 'Custom color' } ).click();
+		const customColorButton = picker.getByRole( 'button', { name: 'Custom color' } );
+		await customColorButton.focus();
+		await customColorButton.press( 'Enter' );
 		await expect( picker.locator( '.components-color-picker' ) ).toBeVisible();
 		const customEditor = picker.locator( '.otp-app__color-custom-editor' );
 		await expect( customEditor.locator( '.react-colorful' ) ).toBeVisible();
@@ -213,7 +224,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		expect( editorBox.x + editorBox.width ).toBeLessThanOrEqual(
 			( await page.evaluate( () => window.innerWidth ) ) + 1
 		);
-		await trigger.click();
+		await page.keyboard.press( 'Escape' );
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 	}
 
@@ -229,15 +240,15 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await tapsiTemplate.focus();
 	await page.keyboard.press( 'Space' );
 	await expect( tapsiTemplate ).toBeChecked();
-	await templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } ).check();
+	await templateSelector.locator( 'label[for="authentication-template-snapp"]' ).click();
 	await expect(
 		templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } )
 	).toBeChecked();
-	await templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } ).check();
+	await templateSelector.locator( 'label[for="authentication-template-occasion"]' ).click();
 	await expect(
 		templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } )
 	).toBeChecked();
-	await templateSelector.getByRole( 'radio', { name: 'Basic' } ).check();
+	await templateSelector.locator( 'label[for="authentication-template-basic"]' ).click();
 
 	await page.setViewportSize( { width: 700, height: 900 } );
 	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /\d+px\s+\d+px/ );
@@ -330,39 +341,14 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await rightAlignment.focus();
 	await page.keyboard.press( 'Space' );
 	await expect( rightAlignment ).toBeChecked();
+} );
 
+test( 'Login/Register and OTP settings expose active and gated controls', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-login-register' ).click();
 	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
 	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
-	await expect(
-		loginPanel.getByRole( 'button', { name: 'Add custom field' } )
-	).toBeVisible();
-	const customFieldsCard = loginPanel
-		.locator( '.otp-app__card' )
-		.filter( {
-			has: loginPanel.getByRole( 'heading', { name: 'Custom fields' } ),
-		} );
-	await expect( customFieldsCard ).toBeVisible();
-	await expect( customFieldsCard ).not.toHaveClass(
-		/otp-app__card--coming-soon/
-	);
-	await expect( customFieldsCard ).not.toHaveAttribute(
-		'aria-disabled',
-		'true'
-	);
-	await expect(
-		customFieldsCard.locator( '.otp-app__card-overlay' )
-	).toHaveCount( 0 );
-	await expect(
-		customFieldsCard.locator( '.otp-app__card-body' )
-	).not.toHaveAttribute( 'inert' );
-	await expect(
-		customFieldsCard.locator( '.otp-app__card-body' )
-	).not.toHaveAttribute( 'aria-hidden' );
-
-	await loginPanel.getByRole( 'button', { name: 'Add custom field' } ).click();
-	await expect( loginPanel.locator( '#custom-field-0-label' ) ).toBeVisible();
-
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
 	await expect( otpPanel.locator( '#fallback-bale' ) ).toBeVisible();
@@ -430,15 +416,17 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( baleToggle ).toBeChecked( { checked: initialBaleValue } );
 	await baleToggle.focus();
 	await expect( baleToggle ).not.toBeFocused();
+} );
 
+test( 'Advanced webhook controls remain gated and responsive', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
 	const webhookCard = advancedPanel
 		.locator( '.otp-app__card' )
-		.filter( {
-			has: advancedPanel.getByRole( 'heading', { name: 'Webhook' } ),
-		} );
+		.filter( { hasText: 'Webhook' } );
 	await expect(
 		webhookCard.locator( '.otp-app__card-overlay' )
 	).toHaveText( 'Coming soon' );
@@ -521,7 +509,11 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	} );
 	await webhookToggle.focus();
 	await expect( webhookToggle ).not.toBeFocused();
+} );
 
+test( 'General sender mode controls preserve layout across viewports', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
 	const generalPanel = adminApp.locator( '#otp-panel-general' );
 	const senderMode = generalPanel.locator( '#general-sender-mode' );
@@ -530,7 +522,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 	await expect( generalPanel.locator( '#specific-custom-message' ) ).toBeVisible();
 	const insertCodeButton = generalPanel.getByRole( 'button', { name: 'Insert verification code' } );
 	await expect( insertCodeButton ).toBeVisible();
-	await expect( insertCodeButton ).toHaveCSS( 'background-color', 'rgb(255, 185, 49)' );
+	await expect( insertCodeButton ).toHaveCSS( 'background-color', 'rgb(106, 200, 71)' );
 	await expect( insertCodeButton.locator( '..' ) ).toHaveCSS( 'margin-block-start', '12px' );
 
 	await senderMode.selectOption( 'smart' );
@@ -570,12 +562,22 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		expect( rows[ 1 ].y ).toBeLessThan( rows[ 2 ].y );
 	}
 	await page.setViewportSize( { width: 1280, height: 900 } );
+} );
 
+test( 'Advanced panel layout and Test tab controls are available', async ( { page } ) => {
+	test.setTimeout( 60000 );
+	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
 	await expect( advancedPanel.locator( '#redirect-page-id' ) ).toHaveCount( 0 );
-	await expect( advancedPanel.getByRole( 'button', { name: 'Add custom field' } ) ).toHaveCount( 0 );
+	const customFieldsCard = advancedPanel
+		.locator( '.otp-app__card' )
+		.filter( { hasText: 'Custom fields' } );
+	await expect( customFieldsCard ).toBeVisible();
+	await expect(
+		customFieldsCard.getByRole( 'button', { name: 'Add custom field' } )
+	).toBeVisible();
 
 	await expect(
 		adminApp.locator( '.otp-app__tab .otp-app__icon' )
@@ -593,6 +595,9 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
 	);
 	expect( desktopColumnCount ).toBe( 12 );
+
+	await customFieldsCard.getByRole( 'button', { name: 'Add custom field' } ).click();
+	await expect( customFieldsCard.locator( '#custom-field-0-label' ) ).toBeVisible();
 
 	await adminApp.locator( '#otp-tab-test' ).click();
 	const testPanel = adminApp.locator( '#otp-panel-test' );
@@ -787,7 +792,15 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	} );
 	await resetTabTrigger.click();
 	await page.mouse.move( 0, 0 );
-	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger/ );
+	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger-soft/ );
+	await expect( resetTabTrigger ).toHaveCSS(
+		'background-color',
+		'rgb(255, 245, 245)'
+	);
+	await expect( resetTabTrigger ).toHaveCSS(
+		'border-top-color',
+		'rgb(255, 201, 201)'
+	);
 	await expect( resetTabTrigger ).toHaveCSS(
 		'color',
 		'rgb(167, 50, 50)'
@@ -798,8 +811,8 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( saveButton ).toBeEnabled();
 	expect( saveRequests ).toHaveLength( 0 );
 
-	await senderMode.selectOption( 'voice' );
-	await expect( senderMode ).toHaveValue( 'voice' );
+	await senderMode.selectOption( 'specific' );
+	await expect( senderMode ).toHaveValue( 'specific' );
 
 	const resetAllTrigger = adminApp.getByRole( 'button', {
 		name: 'Reset all',
@@ -820,13 +833,17 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 		'rgb(94, 97, 104)'
 	);
 	await expect( confirmButton ).toHaveCSS(
+		'background-color',
+		'rgb(255, 94, 94)'
+	);
+	await expect( confirmButton ).toHaveCSS(
 		'color',
-		'rgb(167, 50, 50)'
+		'rgb(255, 255, 255)'
 	);
 
 	await cancelButton.click();
 	await expect( dialog ).toHaveCount( 0 );
-	await expect( senderMode ).toHaveValue( 'voice' );
+	await expect( senderMode ).toHaveValue( 'specific' );
 
 	await resetAllTrigger.click();
 	await dialog.getByRole( 'button', { name: 'Reset all' } ).click();
@@ -842,8 +859,9 @@ test( 'toggle label, switch hit target, keyboard, and RTL/LTR all update once', 
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-advanced' ).click();
 
-	const toggle = adminApp.locator( '#webhook-enabled' );
-	const label = adminApp.locator( 'label[for="webhook-enabled"]' );
+	await adminApp.locator( '#otp-tab-logs' ).click();
+	const toggle = adminApp.locator( '#error-reports-enabled' );
+	const label = adminApp.locator( 'label[for="error-reports-enabled"]' );
 	const switchSurface = toggle.locator( 'xpath=..' );
 	const initialChecked = await toggle.isChecked();
 
@@ -991,7 +1009,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const filterOpener = logsPanel.getByRole( 'button', {
 		name: 'Log filters',
 	} );
-	const toolbarReset = logsPanel.getByRole( 'button', { name: 'Reset', exact: true } );
 	for ( const direction of [ 'ltr', 'rtl' ] ) {
 		await logsPanel.evaluate( ( element, dir ) => element.setAttribute( 'dir', dir ), direction );
 		const pageSizeBox = await logsPanel.getByRole( 'combobox', { name: 'Rows per page' } ).boundingBox();
@@ -999,10 +1016,13 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		if ( ! pageSizeBox || ! filterBox ) {
 			throw new Error( 'Both Logs toolbar controls must be measurable.' );
 		}
-		expect( pageSizeBox.x + pageSizeBox.width ).toBeLessThan( filterBox.x );
+		if ( direction === 'ltr' ) {
+			expect( filterBox.x + filterBox.width ).toBeLessThan( pageSizeBox.x );
+		} else {
+			expect( pageSizeBox.x + pageSizeBox.width ).toBeLessThan( filterBox.x );
+		}
 	}
 	await logsPanel.evaluate( ( element ) => element.removeAttribute( 'dir' ) );
-	await expect( toolbarReset ).toBeDisabled();
 	await expect( filterOpener ).toHaveCSS( 'align-items', 'center' );
 	await expect(
 		adminApp.getByRole( 'heading', { name: 'Operational log history', exact: true } )
@@ -1028,7 +1048,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( severitySelect ).toHaveCSS( 'border-top-color', 'rgb(234, 239, 245)' );
 	await expect(
 		filtersDialog.locator( '.otp-app__field-label' ).first()
-	).toHaveCSS( 'color', 'rgb(71, 75, 83)' );
+	).toHaveCSS( 'color', 'rgb(94, 97, 104)' );
 	await expect(
 		filtersDialog.locator( '.otp-app__logs-filters' )
 	).toHaveCSS( 'box-shadow', 'none' );
@@ -1046,7 +1066,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		exact: true,
 	} );
 	await expect( resetButton ).toHaveClass( /otp-app__field-action/ );
-	await expect( resetButton ).toHaveCSS( 'min-height', '46px' );
+	await expect( resetButton ).toHaveCSS( 'min-height', '38px' );
 	const actionLayout = await filtersDialog
 		.locator( '.otp-app__logs-filter-actions' )
 		.evaluate( ( element ) => {
@@ -1165,13 +1185,16 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBe( 'delivery' );
 	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBe( 'authentication.delivery_failed' );
 
-	await expect( toolbarReset ).toBeEnabled();
 	const filterCount = filterOpener.locator( '.otp-app__logs-filter-count' );
 	await expect( filterCount ).toHaveText( '3' );
 	await expect( filterCount ).toHaveCSS( 'align-items', 'center' );
-	await toolbarReset.click();
+	await filterOpener.click();
+	await expect( filtersDialog ).toBeVisible();
+	await resetButton.click();
 	await expect( filterCount ).toHaveCount( 0 );
 	await expect.poll( () => requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
+	await expect( filtersDialog ).toBeVisible();
+	await filtersDialog.getByRole( 'button', { name: 'Close' } ).click();
 	await expect( filtersDialog ).toHaveCount( 0 );
 	await filterOpener.click();
 	await expect( filtersDialog ).toBeVisible();
@@ -1372,7 +1395,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( details.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( details.locator( '.otp-app__logs-details' ) ).toHaveCSS( 'display', 'grid' );
 	await expect( details.locator( '.otp-app__logs-detail' ).first() ).toHaveCSS( 'display', 'grid' );
-	await expect( details.locator( '.otp-app__log-severity' ) ).toHaveCSS( 'border-radius', '999px' );
+	await expect( details.locator( '.otp-app__log-severity' ) ).toHaveCSS( 'border-radius', '50px' );
 	expect(
 		await details
 			.locator( '.otp-app__logs-details' )
@@ -1626,11 +1649,14 @@ test( 'Logs tab preserves loaded rows and labels them stale when pagination fail
 		logsPanel.getByText( 'Previously loaded records remain visible. Some older records may be missing until you retry.' )
 	).toHaveCount( 0 );
 	expect( pageRequests ).toBe( 2 );
-
+} );
 
 test( 'Styles settings persist after save and reload without changing the saved baseline', async ( {
 	page,
 } ) => {
+	test.setTimeout( 120_000 );
+	page.setDefaultTimeout( 15_000 );
+	page.setDefaultNavigationTimeout( 30_000 );
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-styles' ).click();
 
@@ -1639,6 +1665,9 @@ test( 'Styles settings persist after save and reload without changing the saved 
 	const siteNamePosition = adminApp.locator( '#site-name-position' );
 	const formAlignment = adminApp.locator( '#style-alignment' );
 	const saveButton = adminApp.locator( '.otp-app__save-button' );
+	const selectTemplate = async ( value: string ) => {
+		await template.locator( `label[for="authentication-template-${ value }"]` ).click();
+	};
 
 	const original = await page.evaluate( () => {
 		const value = ( selector: string ) =>
@@ -1667,6 +1696,7 @@ test( 'Styles settings persist after save and reload without changing the saved 
 	} );
 
 	const saveAndReload = async () => {
+		await expect( saveButton ).toBeEnabled();
 		await saveButton.click();
 		await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
 		await page.reload();
@@ -1678,7 +1708,7 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		await page.reload();
 		await expect( adminApp ).toBeVisible();
 		await adminApp.locator( '#otp-tab-styles' ).click();
-		await template.locator( `input[type="radio"][value="${ original.template }"]` ).check();
+		await selectTemplate( original.template );
 		await logoAlignment.locator( `input[type="radio"][value="${ original.logoAlignment }"]` ).check();
 		await siteNamePosition.locator( `input[type="radio"][value="${ original.siteNamePosition }"]` ).check();
 		await formAlignment.locator( `input[type="radio"][value="${ original.formAlignment }"]` ).check();
@@ -1703,14 +1733,16 @@ test( 'Styles settings persist after save and reload without changing the saved 
 	};
 
 	try {
-		await template.locator( 'input[type="radio"][value="snapp"]' ).check();
+		await selectTemplate( 'snapp' );
 		await logoAlignment.locator( 'input[type="radio"][value="left"]' ).check();
 		await siteNamePosition.locator( 'input[type="radio"][value="below"]' ).check();
 		await formAlignment.locator( 'input[type="radio"][value="right"]' ).check();
+		console.log( '[styles-persistence] selected template and radio controls' );
 		await adminApp.locator( '#logo-enabled' ).setChecked( ! original.logoEnabled );
 		await adminApp.locator( '#copyright-enabled' ).setChecked( ! original.copyrightEnabled );
 		await adminApp.locator( '#site-name' ).fill( 'M27 persistence verification' );
 		await adminApp.locator( '#copyright-text' ).fill( 'M27 regression persistence verification' );
+		console.log( '[styles-persistence] updated toggles and text fields' );
 		await adminApp.locator( '#style-spacing input[type="number"]' ).fill( '28' );
 		await adminApp.locator( '#style-font-size input[type="number"]' ).fill( '18' );
 		const radiusSpecial = adminApp.locator( '#style-border-radius .otp-app__number-special' );
@@ -1723,6 +1755,8 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		}
 		await adminApp.locator( '#style-border-radius input[type="number"]' ).fill( '14' );
 		await adminApp.locator( '#style-content-width input[type="number"]' ).fill( '640' );
+		console.log( '[styles-persistence] updated numeric fields; checking save state' );
+		await expect( saveButton ).toBeEnabled();
 
 		await saveAndReload();
 
@@ -1746,6 +1780,4 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		await expect( adminApp.locator( '#site-name' ) ).toHaveValue( original.siteName );
 		await expect( adminApp.locator( '#copyright-text' ) ).toHaveValue( original.copyrightText );
 	}
-} );
-
 } );

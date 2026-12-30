@@ -45,8 +45,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * Send the complete administrator-defined message through REST Send SMS.
 	 *
 	 * @param MeliPayamakProviderConfiguration $configuration Provider configuration.
-	 * @param string $destination National-format recipient.
-	 * @param string $text Message after OTP substitution.
+	 * @param string                           $destination National-format recipient.
+	 * @param string                           $text Message after OTP substitution.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	public function send_custom_sms( MeliPayamakProviderConfiguration $configuration, string $destination, string $text ) {
@@ -90,13 +90,13 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	) {
 		$body = http_build_query(
 			array(
-				'username'        => $configuration->username(),
-				'password'        => $configuration->password(),
-				'to'              => $destination,
-				'text'            => $text,
-				'from'            => $from,
-				'fromSupportOne'  => $from_support_one,
-				'fromSupportTwo'  => $from_support_two,
+				'username'       => $configuration->username(),
+				'password'       => $configuration->password(),
+				'to'             => $destination,
+				'text'           => $text,
+				'from'           => $from,
+				'fromSupportOne' => $from_support_one,
+				'fromSupportTwo' => $from_support_two,
 			),
 			'',
 			'&',
@@ -190,8 +190,8 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 *
 	 * @param string $operation Fixed provider operation name.
 	 * @param array  $body Provider request parameters.
-	 * @param bool   $form_encoded Send form-encoded parameters instead of JSON.
 	 * @param bool   $require_long_receipt Whether this operation requires a 16-digit receipt.
+	 * @param bool   $form_encoded Send form-encoded parameters instead of JSON.
 	 * @return MeliPayamakTransportResult|WP_Error
 	 */
 	private function request( string $operation, array $body, bool $require_long_receipt, bool $form_encoded = false ) {
@@ -306,7 +306,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 	 * @return WP_Error
 	 */
 	private function delivery_error( string $kind, ?string $operation = null, ?string $provider_code = null ): WP_Error {
-		$common = array(
+		$common  = array(
 			'-112' => 'webservice_disabled',
 			'-111' => 'requester_ip_not_allowed',
 			'-110' => 'api_key_required',
@@ -321,7 +321,7 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 			'18'   => 'recipient_invalid',
 			'19'   => 'daily_limit_reached',
 		);
-		$direct = array(
+		$direct  = array(
 			'-100' => 'provider_parameter_invalid',
 			'3'    => 'daily_limit_reached',
 			'4'    => 'volume_limit_reached',
@@ -346,9 +346,9 @@ final class MeliPayamakRestOtpTransport implements MeliPayamakOtpTransport {
 
 		$code_map = $common;
 		if ( in_array( $operation, array( 'SendOTP', 'SendSMS' ), true ) ) {
-			$code_map = array_merge( $code_map, $direct );
+			$code_map += $direct;
 		} elseif ( 'BaseServiceNumber' === $operation ) {
-			$code_map = array_merge( $code_map, $pattern );
+			$code_map += $pattern;
 		}
 
 		$error_code = 'melipayamak_' . ( isset( $code_map[ (string) $provider_code ] ) ? $code_map[ (string) $provider_code ] : $kind );

@@ -4,6 +4,7 @@
  *
  * @package MelipayamakOTP
  */
+
 declare(strict_types=1);
 
 namespace Melipayamak\Otp\Logging;
@@ -14,6 +15,11 @@ use WP_REST_Request;
 /** REST boundary for operational log retrieval and clearing. */
 final class LogsController {
 	private const REST_NAMESPACE = 'melipayamak-otp/v1';
+	/**
+	 * Structured operational log repository.
+	 *
+	 * @var LoggingRepository
+	 */
 	private $repository;
 
 	/**
@@ -37,20 +43,25 @@ final class LogsController {
 			'/logs',
 			array(
 				array(
-					'methods' => 'GET',
-					'callback' => array( $this, 'list_logs' ),
+					'methods'             => 'GET',
+					'callback'            => array( $this, 'list_logs' ),
 					'permission_callback' => array( $this, 'permissions_check' ),
 				),
 				array(
-					'methods' => 'DELETE',
-					'callback' => array( $this, 'clear_logs' ),
+					'methods'             => 'DELETE',
+					'callback'            => array( $this, 'clear_logs' ),
 					'permission_callback' => array( $this, 'permissions_check' ),
 				),
 			)
 		);
 	}
 
-	/** Enforces administrator capability and a valid REST cookie nonce. */
+	/**
+	 * Enforces administrator capability and a valid REST cookie nonce.
+	 *
+	 * @param WP_REST_Request $request Current REST request.
+	 * @return true|WP_Error Permission result.
+	 */
 	public function permissions_check( WP_REST_Request $request ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error( 'rest_forbidden', __( 'You are not allowed to manage operational logs.', 'melipayamak-otp' ), array( 'status' => 403 ) );
@@ -61,9 +72,14 @@ final class LogsController {
 		return true;
 	}
 
-	/** Returns a validated, bounded page of structured records. */
+	/**
+	 * Returns a validated, bounded page of structured records.
+	 *
+	 * @param WP_REST_Request $request Current REST request.
+	 * @return array|WP_Error Page data or a REST error.
+	 */
 	public function list_logs( WP_REST_Request $request ) {
-		$filters = array();
+		$filters  = array();
 		$metadata = PrivacySafeLogger::get_event_metadata();
 		foreach ( array( 'severity', 'category', 'event' ) as $field ) {
 			$value = $request->get_param( $field );
@@ -112,7 +128,7 @@ final class LogsController {
 		}
 		if ( isset( $filters['date_from'], $filters['date_to'] ) ) {
 			$from = new \DateTimeImmutable( $filters['date_from'], new \DateTimeZone( 'UTC' ) );
-			$to = new \DateTimeImmutable( $filters['date_to'], new \DateTimeZone( 'UTC' ) );
+			$to   = new \DateTimeImmutable( $filters['date_to'], new \DateTimeZone( 'UTC' ) );
 			if ( $from > $to || $from->diff( $to )->days > 31 ) {
 				return $this->invalid_filter( 'date_range' );
 			}
@@ -127,8 +143,12 @@ final class LogsController {
 		return is_wp_error( $result ) ? $this->storage_error() : $result;
 	}
 
-	/** Clears records that existed when the operation began. */
-	public function clear_logs( WP_REST_Request $request ) {
+	/**
+	 * Clears records that existed when the operation began.
+	 *
+	 * @return array|WP_Error Clear result or a REST error.
+	 */
+	public function clear_logs() {
 		try {
 			$result = $this->repository->clear_all();
 		} catch ( \Throwable $exception ) {
@@ -138,22 +158,46 @@ final class LogsController {
 			$code = isset( $result['error'] ) && 'clear_in_progress' === $result['error'] ? 'logs_clear_in_progress' : 'logs_clear_failed';
 			return new WP_Error( $code, __( 'Operational logs could not be cleared. Please try again.', 'melipayamak-otp' ), array( 'status' => 500 ) );
 		}
-		return array( 'success' => true, 'cleared' => (int) $result['cleared'] );
+		return array(
+			'success' => true,
+			'cleared' => (int) $result['cleared'],
+		);
 	}
 
-	/** Creates a generic validation error without echoing submitted values. */
+	/**
+	 * Creates a generic validation error without echoing submitted values.
+	 *
+	 * @param string $field Invalid filter field.
+	 * @return WP_Error Validation error.
+	 */
 	private function invalid_filter( string $field ): WP_Error {
-		return new WP_Error( 'invalid_log_filter', __( 'One or more log filters are invalid.', 'melipayamak-otp' ), array( 'status' => 400, 'field' => $field ) );
+		return new WP_Error(
+			'invalid_log_filter',
+			__( 'One or more log filters are invalid.', 'melipayamak-otp' ),
+			array(
+				'status' => 400,
+				'field'  => $field,
+			)
+		);
 	}
 
-	/** Creates a generic storage error without exposing database details. */
+	/**
+	 * Creates a generic storage error without exposing database details.
+	 *
+	 * @return WP_Error Safe storage error.
+	 */
 	private function storage_error(): WP_Error {
 		return new WP_Error( 'logs_storage_unavailable', __( 'Operational logs are temporarily unavailable.', 'melipayamak-otp' ), array( 'status' => 500 ) );
 	}
 
-	/** Validates a strict UTC calendar date. */
+	/**
+	 * Validates a strict UTC calendar date.
+	 *
+	 * @param string $value Date value to validate.
+	 * @return bool Whether the value is a real UTC calendar date.
+	 */
 	private function is_valid_date( string $value ): bool {
-		$date = \DateTimeImmutable::createFromFormat( '!Y-m-d', $value, new \DateTimeZone( 'UTC' ) );
+		$date   = \DateTimeImmutable::createFromFormat( '!Y-m-d', $value, new \DateTimeZone( 'UTC' ) );
 		$errors = \DateTimeImmutable::getLastErrors();
 		return false !== $date && ( false === $errors || ( 0 === $errors['warning_count'] && 0 === $errors['error_count'] ) ) && $date->format( 'Y-m-d' ) === $value;
 	}

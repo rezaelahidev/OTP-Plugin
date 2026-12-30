@@ -99,7 +99,7 @@ final class AuthenticationFormModel {
 		$channels = isset( $delivery['channels'] ) && is_array( $delivery['channels'] )
 			? $delivery['channels']
 			: array();
-		$enabled = array();
+		$enabled  = array();
 		foreach ( array( 'sms', 'voice' ) as $channel ) {
 			if ( ! empty( $channels[ $channel ]['enabled'] ) ) {
 				$enabled[] = $channel;
@@ -119,7 +119,7 @@ final class AuthenticationFormModel {
 		$delivery = isset( $this->settings['delivery'] ) && is_array( $this->settings['delivery'] )
 			? $this->settings['delivery']
 			: array();
-		$default = isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
+		$default  = isset( $delivery['default_channel'] ) && is_string( $delivery['default_channel'] )
 			? $delivery['default_channel']
 			: '';
 
