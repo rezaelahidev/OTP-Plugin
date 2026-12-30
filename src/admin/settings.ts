@@ -118,9 +118,12 @@ export interface OtpSettings {
 		legacy_webservice: {
 			username_configured: boolean;
 			password_configured: boolean;
+			username_masked: string;
+			password_masked: string;
 		};
 		console_rest: {
 			auth_token_configured: boolean;
+			auth_token_masked: string;
 		};
 	};
 	provider: {
@@ -229,9 +232,12 @@ export const DEFAULT_SETTINGS: OtpSettings = {
 		legacy_webservice: {
 			username_configured: false,
 			password_configured: false,
+			username_masked: '',
+			password_masked: '',
 		},
 		console_rest: {
 			auth_token_configured: false,
+			auth_token_masked: '',
 		},
 	},
 	provider: {
