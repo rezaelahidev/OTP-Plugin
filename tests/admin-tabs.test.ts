@@ -13,11 +13,12 @@ import {
 } from '../src/admin/tabs';
 
 describe( 'admin shell tab state', () => {
-	it( 'contains the nine tabs in the approved order', () => {
+	it( 'contains the ten tabs in the approved order', () => {
 		expect( TAB_IDS ).toEqual( [
 			'dashboard',
 			'general',
 			'login-register',
+			'security',
 			'otp-settings',
 			'styles',
 			'woocommerce',

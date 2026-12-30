@@ -409,13 +409,17 @@ export function resetSettingsTab(
 					defaults.login_register.registration_enabled,
 				login_path_enabled: defaults.login_register.login_path_enabled,
 				login_path: defaults.login_register.login_path,
-				default_role: defaults.login_register.default_role,
-				max_failed_attempts:
-					defaults.login_register.max_failed_attempts,
-				lockout_minutes: defaults.login_register.lockout_minutes,
 			};
 			next.advanced.custom_fields = [];
 			next.advanced.redirect_page_id = defaults.advanced.redirect_page_id;
+			break;
+		case 'security':
+			next.login_register.default_role =
+				defaults.login_register.default_role;
+			next.login_register.max_failed_attempts =
+				defaults.login_register.max_failed_attempts;
+			next.login_register.lockout_minutes =
+				defaults.login_register.lockout_minutes;
 			break;
 		case 'otp-settings':
 			next.delivery = {

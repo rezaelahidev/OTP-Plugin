@@ -1894,112 +1894,7 @@ export function SectionPanels( {
 						) }
 					</div>
 				</SettingsCard>
-				<SettingsCard>
-					<div className="otp-divider">
-						<span className="otp-divider__label">
-							{ __(
-								'Registration and security',
-								'melipayamak-otp'
-							) }
-						</span>
-						<SelectControl
-							description={ __(
-								'Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server.',
-								'melipayamak-otp'
-							) }
-							id="default-role"
-							error={ getFieldError(
-								fieldErrors,
-								'login_register.default_role'
-							) }
-							label={ __(
-								'Default registration role',
-								'melipayamak-otp'
-							) }
-							options={ [
-								{
-									value: '',
-									label: roleOptions.length
-										? __(
-												'Choose an eligible role',
-												'melipayamak-otp'
-										  )
-										: __(
-												'No safe roles were provided.',
-												'melipayamak-otp'
-										  ),
-								},
-								...roleOptions,
-							] }
-							disabled={ roleOptions.length === 0 }
-							value={ selectedRole }
-							onChange={ ( defaultRole ) =>
-								updateLogin( { default_role: defaultRole } )
-							}
-						/>
-						{ ! currentRoleIsAvailable && (
-							<p
-								className="otp-app__field-description"
-								role="status"
-							>
-								{ roleOptions.length
-									? __(
-											'The saved role is not in the current safe role list. Choose an available role to replace it.',
-											'melipayamak-otp'
-									  )
-									: __(
-											'Role choices are unavailable until the server supplies safe role options.',
-											'melipayamak-otp'
-									  ) }
-							</p>
-						) }
-						<div className="otp-app__field-grid">
-							<NumberControl
-								error={ getFieldError(
-									fieldErrors,
-									'login_register.max_failed_attempts'
-								) }
-								id="max-failed-attempts"
-								label={ __(
-									'Maximum failed attempts',
-									'melipayamak-otp'
-								) }
-								max={ 20 }
-								min={ 1 }
-								value={
-									settings.login_register.max_failed_attempts
-								}
-								onChange={ ( maxFailedAttempts ) =>
-									updateLogin( {
-										max_failed_attempts: maxFailedAttempts,
-									} )
-								}
-							/>
-							<NumberControl
-								error={ getFieldError(
-									fieldErrors,
-									'login_register.lockout_minutes'
-								) }
-								id="lockout-minutes"
-								label={ __(
-									'Temporary lockout duration',
-									'melipayamak-otp'
-								) }
-								max={ 1440 }
-								min={ 1 }
-								unit={ __( 'minutes', 'melipayamak-otp' ) }
-								value={
-									settings.login_register.lockout_minutes
-								}
-								onChange={ ( lockoutMinutes ) =>
-									updateLogin( {
-										lockout_minutes: lockoutMinutes,
-									} )
-								}
-							/>
-						</div>
-					</div>
-				</SettingsCard>
+
 				<SettingsCard>
 					<div className="otp-divider">
 						<span className="otp-divider__label">
@@ -2337,6 +2232,116 @@ export function SectionPanels( {
 									{ fieldErrors[ 'advanced.custom_fields' ] }
 								</p>
 							) }
+						</div>
+					</div>
+				</SettingsCard>
+			</>
+		),
+		security: (
+			<>
+				<SettingsCard>
+					<div className="otp-divider">
+						<span className="otp-divider__label">
+							{ __(
+								'Registration and security',
+								'melipayamak-otp'
+							) }
+						</span>
+						<SelectControl
+							description={ __(
+								'Only roles provided by the server are available. Administrator and other unsafe roles are excluded by the server.',
+								'melipayamak-otp'
+							) }
+							id="default-role"
+							error={ getFieldError(
+								fieldErrors,
+								'login_register.default_role'
+							) }
+							label={ __(
+								'Default registration role',
+								'melipayamak-otp'
+							) }
+							options={ [
+								{
+									value: '',
+									label: roleOptions.length
+										? __(
+												'Choose an eligible role',
+												'melipayamak-otp'
+										  )
+										: __(
+												'No safe roles were provided.',
+												'melipayamak-otp'
+										  ),
+								},
+								...roleOptions,
+							] }
+							disabled={ roleOptions.length === 0 }
+							value={ selectedRole }
+							onChange={ ( defaultRole ) =>
+								updateLogin( { default_role: defaultRole } )
+							}
+						/>
+						{ ! currentRoleIsAvailable && (
+							<p
+								className="otp-app__field-description"
+								role="status"
+							>
+								{ roleOptions.length
+									? __(
+											'The saved role is not in the current safe role list. Choose an available role to replace it.',
+											'melipayamak-otp'
+									  )
+									: __(
+											'Role choices are unavailable until the server supplies safe role options.',
+											'melipayamak-otp'
+									  ) }
+							</p>
+						) }
+						<div className="otp-app__field-grid">
+							<NumberControl
+								error={ getFieldError(
+									fieldErrors,
+									'login_register.max_failed_attempts'
+								) }
+								id="max-failed-attempts"
+								label={ __(
+									'Maximum failed attempts',
+									'melipayamak-otp'
+								) }
+								max={ 20 }
+								min={ 1 }
+								value={
+									settings.login_register.max_failed_attempts
+								}
+								onChange={ ( maxFailedAttempts ) =>
+									updateLogin( {
+										max_failed_attempts: maxFailedAttempts,
+									} )
+								}
+							/>
+							<NumberControl
+								error={ getFieldError(
+									fieldErrors,
+									'login_register.lockout_minutes'
+								) }
+								id="lockout-minutes"
+								label={ __(
+									'Temporary lockout duration',
+									'melipayamak-otp'
+								) }
+								max={ 1440 }
+								min={ 1 }
+								unit={ __( 'minutes', 'melipayamak-otp' ) }
+								value={
+									settings.login_register.lockout_minutes
+								}
+								onChange={ ( lockoutMinutes ) =>
+									updateLogin( {
+										lockout_minutes: lockoutMinutes,
+									} )
+								}
+							/>
 						</div>
 					</div>
 				</SettingsCard>

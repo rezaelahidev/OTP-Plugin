@@ -10,7 +10,7 @@ The icons listed below are copied from the official [Tabler Icons repository](ht
 | layout-dashboard.svg | Dashboard navigation tab and Gutenberg Layout and shape inspector |
 | settings.svg | General navigation tab |
 | users.svg | Login/Register navigation tab |
-| shield-check.svg | OTP Settings navigation tab |
+| shield-check.svg | OTP Settings navigation tab |\n| shield-lock.svg | Security navigation tab |
 | palette.svg | Styles navigation tab and Gutenberg Colors inspector |
 | shopping-bag.svg | WooCommerce Compatibility navigation tab |
 | file-text.svg | Logs navigation tab and Gutenberg Copyright and attribution inspector |

@@ -248,6 +248,25 @@ describe( 'OTP admin settings draft state', () => {
 		expect( advanced.advanced.redirect_page_id ).toBe( 42 );
 	} );
 
+	it( 'resets security controls only from the Security tab', () => {
+		const initial = cloneSettings( DEFAULT_SETTINGS );
+		initial.login_register.default_role = 'editor';
+		initial.login_register.max_failed_attempts = 12;
+		initial.login_register.lockout_minutes = 45;
+
+		const login = resetSettingsTab( initial, 'login-register' );
+		expect( login.login_register.default_role ).toBe( 'editor' );
+		expect( login.login_register.max_failed_attempts ).toBe( 12 );
+		expect( login.login_register.lockout_minutes ).toBe( 45 );
+
+		const security = resetSettingsTab( initial, 'security' );
+		expect( security.login_register.default_role ).toBe( DEFAULT_SETTINGS.login_register.default_role );
+		expect( security.login_register.max_failed_attempts ).toBe( DEFAULT_SETTINGS.login_register.max_failed_attempts );
+		expect( security.login_register.lockout_minutes ).toBe( DEFAULT_SETTINGS.login_register.lockout_minutes );
+		expect( security.login_register.registration_enabled ).toBe( initial.login_register.registration_enabled );
+		expect( security.login_register.login_path_enabled ).toBe( initial.login_register.login_path_enabled );
+	} );
+
 	it( 'stages Reset All as a draft change only', () => {
 		const initial = cloneSettings( DEFAULT_SETTINGS );
 		initial.otp.sender_mode = 'smart';

@@ -9,6 +9,7 @@ const tabIds = [
 	'dashboard',
 	'general',
 	'login-register',
+	'security',
 	'otp-settings',
 	'styles',
 	'woocommerce',
@@ -113,6 +114,23 @@ test( 'selecting each admin tab displays its matching panel', async ( { page } )
 			`otp-tab-${ tabId }`
 		);
 	}
+} );
+
+test( 'Registration and security controls live in the Security tab', async ( { page } ) => {
+	const adminApp = await openAdminSettings( page );
+	const login = adminApp.locator( '#otp-panel-login-register' );
+	const security = adminApp.locator( '#otp-panel-security' );
+
+	await adminApp.locator( '#otp-tab-login-register' ).click();
+	await expect( login.locator( '#default-role' ) ).toHaveCount( 0 );
+	await expect( login.locator( '#max-failed-attempts' ) ).toHaveCount( 0 );
+	await expect( login.locator( '#lockout-minutes' ) ).toHaveCount( 0 );
+
+	await adminApp.locator( '#otp-tab-security' ).click();
+	await expect( security.locator( '#default-role' ) ).toBeVisible();
+	await expect( security.locator( '#max-failed-attempts' ) ).toBeVisible();
+	await expect( security.locator( '#lockout-minutes' ) ).toBeVisible();
+	await expect( security.locator( '.otp-divider__label' ) ).toContainText( 'Registration and security' );
 } );
 
 test( 'Dashboard keeps its four account metrics in individually labelled divider cards', async ( {

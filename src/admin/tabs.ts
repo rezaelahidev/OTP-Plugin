@@ -92,6 +92,25 @@ export const TAB_DEFINITIONS: readonly TabDefinition[] = [
 		],
 	},
 	{
+		id: 'security',
+		icon: 'shield-lock',
+		label: __( 'Security', 'melipayamak-otp' ),
+		description: __(
+			'Account registration roles and login protection settings.',
+			'melipayamak-otp'
+		),
+		sections: [
+			{
+				heading: __( 'Security checklist', 'melipayamak-otp' ),
+				items: [
+					__( 'Default registration role', 'melipayamak-otp' ),
+					__( 'Maximum failed attempts', 'melipayamak-otp' ),
+					__( 'Temporary lockout duration', 'melipayamak-otp' ),
+				],
+			},
+		],
+	},
+	{
 		id: 'otp-settings',
 		icon: 'shield-check',
 		label: __( 'OTP Settings', 'melipayamak-otp' ),
