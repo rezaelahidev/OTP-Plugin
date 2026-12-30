@@ -1305,18 +1305,6 @@ msgid "Remove image"
 msgstr ""
 
 #: build/index.js:1
-msgid "This profile will be cleared when you save settings."
-msgstr ""
-
-#: build/index.js:1
-msgid "Undo staged clear"
-msgstr ""
-
-#: build/index.js:1
-msgid "Clear profile credentials"
-msgstr ""
-
-#: build/index.js:1
 msgid "Authentication"
 msgstr ""
 
@@ -2657,10 +2645,6 @@ msgstr ""
 msgid "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator."
 msgstr ""
 
-#: build/index.js:1
-msgid "Clear this credential profile? The change will remain unsaved until you choose Save settings."
-msgstr ""
-
 #: blocks/authentication/block.json
 msgctxt "block title"
 msgid "ورود و ثبت‌نام ملی پیامک"
@@ -2683,11 +2667,9 @@ msgstr ""
 msgid "دریافت کد با تماس صوتی"
 msgstr ""
 
-
 #: build/index.js:1
 msgid "Enter the full URL on this site, for example https://example.com/login/."
 msgstr ""
-
 
 #: includes/Frontend/AuthenticationLoginPathController.php
 msgid "MeliPayamak OTP: The custom login path is inactive. Check that the path is valid and does not conflict with another route, and that only one page uses the Authentication Landing Page template and that page is published."
