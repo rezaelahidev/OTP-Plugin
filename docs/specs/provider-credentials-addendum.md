@@ -102,7 +102,7 @@ Do not add a configurable endpoint URL, credential test, or third provider. A fu
 
 ## 10. Current admin UI follow-up — 2026-12-30
 
-This section records the current General-tab presentation and supersedes the earlier UI-only decisions in sections 2 and 6 where they conflict. The persisted credential profiles and REST security contract are unchanged.
+This section records the current General-tab presentation and supersedes the earlier UI-only decisions in sections 2, 4, and 6 where they conflict. The persisted credential profiles and REST security contract are unchanged.
 
 - The two credential-profile tabs are replaced by one **Config Type** selector. The selected value controls which credential inputs are rendered: Legacy WebService shows username and password/API key; Console REST Auth Token shows its Auth Token; Unconfigured shows neither profile's inputs.
 - Both profiles remain separate in the settings data model and may remain stored at the same time. Switching the selector changes the active profile and visible fields; it does not delete the other profile's saved values or discard its pending edits. An administrator switches back to edit the other profile.
