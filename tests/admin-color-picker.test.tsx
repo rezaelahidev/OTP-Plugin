@@ -139,7 +139,7 @@ describe( 'ColorPickerControl', () => {
 		const dropdownProps = mockedDropdown.mock.calls[ 0 ][ 0 ];
 		expect( dropdownProps.popoverProps ).toMatchObject( {
 			className: 'otp-app__color-popover',
-			placement: 'bottom-start',
+			placement: 'top-start',
 			noArrow: true,
 		} );
 		expect( dropdownProps.contentClassName ).toBe(

@@ -220,7 +220,7 @@ test( 'selecting each admin tab displays its matching panel', async ( {
 		expect( editorBox.x + editorBox.width ).toBeLessThanOrEqual(
 			( await page.evaluate( () => window.innerWidth ) ) + 1
 		);
-		await trigger.click();
+		await page.keyboard.press( 'Escape' );
 		await expect( trigger ).toHaveAttribute( 'aria-expanded', 'false' );
 	}
 
@@ -998,7 +998,6 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	const filterOpener = logsPanel.getByRole( 'button', {
 		name: 'Log filters',
 	} );
-	const toolbarReset = logsPanel.getByRole( 'button', { name: 'Reset', exact: true } );
 	for ( const direction of [ 'ltr', 'rtl' ] ) {
 		await logsPanel.evaluate( ( element, dir ) => element.setAttribute( 'dir', dir ), direction );
 		const pageSizeBox = await logsPanel.getByRole( 'combobox', { name: 'Rows per page' } ).boundingBox();
@@ -1056,7 +1055,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 		exact: true,
 	} );
 	await expect( resetButton ).toHaveClass( /otp-app__field-action/ );
-	await expect( resetButton ).toHaveCSS( 'min-height', '46px' );
+	await expect( resetButton ).toHaveCSS( 'min-height', '38px' );
 	const actionLayout = await filtersDialog
 		.locator( '.otp-app__logs-filter-actions' )
 		.evaluate( ( element ) => {
@@ -1175,13 +1174,16 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	expect( requests.at( -1 )?.url.searchParams.get( 'category' ) ).toBe( 'delivery' );
 	expect( requests.at( -1 )?.url.searchParams.get( 'event' ) ).toBe( 'authentication.delivery_failed' );
 
-	await expect( toolbarReset ).toBeEnabled();
 	const filterCount = filterOpener.locator( '.otp-app__logs-filter-count' );
 	await expect( filterCount ).toHaveText( '3' );
 	await expect( filterCount ).toHaveCSS( 'align-items', 'center' );
-	await toolbarReset.click();
+	await filterOpener.click();
+	await expect( filtersDialog ).toBeVisible();
+	await resetButton.click();
 	await expect( filterCount ).toHaveCount( 0 );
 	await expect.poll( () => requests.at( -1 )?.url.searchParams.get( 'severity' ) ).toBeNull();
+	await expect( filtersDialog ).toBeVisible();
+	await filtersDialog.getByRole( 'button', { name: 'Close' } ).click();
 	await expect( filtersDialog ).toHaveCount( 0 );
 	await filterOpener.click();
 	await expect( filtersDialog ).toBeVisible();
@@ -1652,6 +1654,9 @@ test( 'Styles settings persist after save and reload without changing the saved 
 	const siteNamePosition = adminApp.locator( '#site-name-position' );
 	const formAlignment = adminApp.locator( '#style-alignment' );
 	const saveButton = adminApp.locator( '.otp-app__save-button' );
+	const selectTemplate = async ( value: string ) => {
+		await template.locator( `label[for="authentication-template-${ value }"]` ).click();
+	};
 
 	const original = await page.evaluate( () => {
 		const value = ( selector: string ) =>
@@ -1692,7 +1697,7 @@ test( 'Styles settings persist after save and reload without changing the saved 
 		await page.reload();
 		await expect( adminApp ).toBeVisible();
 		await adminApp.locator( '#otp-tab-styles' ).click();
-		await template.locator( `input[type="radio"][value="${ original.template }"]` ).check();
+		await selectTemplate( original.template );
 		await logoAlignment.locator( `input[type="radio"][value="${ original.logoAlignment }"]` ).check();
 		await siteNamePosition.locator( `input[type="radio"][value="${ original.siteNamePosition }"]` ).check();
 		await formAlignment.locator( `input[type="radio"][value="${ original.formAlignment }"]` ).check();
@@ -1717,7 +1722,7 @@ test( 'Styles settings persist after save and reload without changing the saved 
 	};
 
 	try {
-		await template.locator( 'input[type="radio"][value="snapp"]' ).check();
+		await selectTemplate( 'snapp' );
 		await logoAlignment.locator( 'input[type="radio"][value="left"]' ).check();
 		await siteNamePosition.locator( 'input[type="radio"][value="below"]' ).check();
 		await formAlignment.locator( 'input[type="radio"][value="right"]' ).check();

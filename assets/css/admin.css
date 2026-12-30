@@ -2372,6 +2372,10 @@
 	min-height: 38px !important;
 }
 
+:is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .components-button.button.otp-app__field-action.otp-app__button--compact-secondary {
+	min-height: 38px !important;
+}
+
 :is(#otp-plugin-admin-app, .otp-app__modal, .otp-app__logs-filter-modal) .button.otp-app__logs-icon-button {
 	display: inline-flex;
 	min-height: 38px;

@@ -155,7 +155,7 @@ final class AuthenticationLandingPageTemplate {
 	 * @return mixed
 	 */
 	public function resolve_registered_block_template( $template, string $template_id, string $template_type ) {
-		if ( 'wp_template' !== $template_type || ! class_exists( '\\WP_Block_Templates_Registry' ) ) {
+		if ( 'wp_template' !== $template_type || ! class_exists( '\WP_Block_Templates_Registry' ) ) {
 			return $template;
 		}
 
@@ -164,7 +164,7 @@ final class AuthenticationLandingPageTemplate {
 			return $template;
 		}
 
-		$registry       = \WP_Block_Templates_Registry::get_instance();
+		$registry     = \WP_Block_Templates_Registry::get_instance();
 		$template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
 
 		if ( ! method_exists( $registry, 'get_registered' ) ) {
