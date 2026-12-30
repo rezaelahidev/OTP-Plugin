@@ -108,7 +108,7 @@ final class AuthenticationLandingPageTemplateTest extends TestCase {
 			$template_name => $registered_template,
 		);
 		$this->assertSame(
-			array_values( $mixed_result ),
+			array( $registered_template, $mixed_result[0] ),
 			$registrar->normalize_registered_block_template_indexes( $mixed_result, array(), 'wp_template' )
 		);
 

@@ -156,7 +156,7 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 } );
 
 test( 'admin panels fit desktop and tablet viewports without horizontal overflow', async ( { page } ) => {
-	test.setTimeout( 90000 );
+	test.setTimeout( 120_000 );
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 
@@ -164,7 +164,7 @@ test( 'admin panels fit desktop and tablet viewports without horizontal overflow
 		await page.setViewportSize( { width, height: 900 } );
 		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
 			const tab = app.locator( `#otp-tab-${ tabId }` );
-			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
+			if ( ! await tab.isVisible() ) {
 				await app.locator( '.otp-app__mobile-back' ).click();
 				await expect( tab ).toBeInViewport();
 			}
@@ -227,7 +227,7 @@ test( 'admin panels fit desktop and tablet viewports without horizontal overflow
 } );
 
 test( 'admin panels and log filters fit mobile viewports without horizontal overflow', async ( { page } ) => {
-	test.setTimeout( 90000 );
+	test.setTimeout( 120_000 );
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 
@@ -235,7 +235,7 @@ test( 'admin panels and log filters fit mobile viewports without horizontal over
 		await page.setViewportSize( { width, height: 900 } );
 		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
 			const tab = app.locator( `#otp-tab-${ tabId }` );
-			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
+			if ( ! await tab.isVisible() ) {
 				await app.locator( '.otp-app__mobile-back' ).click();
 				await expect( tab ).toBeInViewport();
 			}

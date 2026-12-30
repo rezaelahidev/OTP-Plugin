@@ -248,6 +248,12 @@ final class AuthenticationLandingPageTemplate {
 			return $templates;
 		}
 
+		// Core sorts matching templates by slug; same-slug entries retain their input order.
+		// Put the plugin-owned template first so a theme's generic template cannot win.
+		$registered_template = $templates[ $registered_template_name ];
+		unset( $templates[ $registered_template_name ] );
+		array_unshift( $templates, $registered_template );
+
 		return array_values( $templates );
 	}
 
