@@ -120,9 +120,6 @@ test( 'authentication profile selector shows only the selected credentials and p
 	const legacyUsername = panel.locator( '#legacy-webservice-username' );
 	const legacyPassword = panel.locator( '#legacy-webservice-password' );
 	const consoleAuthToken = panel.locator( '#console-rest-auth-token' );
-	const credentialCard = panel
-		.locator( '.otp-app__card' )
-		.filter( { has: authModel } );
 
 	await authModel.selectOption( 'unconfigured' );
 	await expect( legacyUsername ).toHaveCount( 0 );
@@ -151,7 +148,7 @@ test( 'authentication profile selector shows only the selected credentials and p
 	await authModel.selectOption( 'console_rest_auth_token' );
 	await expect( consoleAuthToken ).toHaveValue( 'fixture-auth-token' );
 	await expect(
-		credentialCard.getByRole( 'button', { name: /clear/i } )
+		panel.getByRole( 'button', { name: /clear/i } )
 	).toHaveCount( 0 );
 
 	await authModel.selectOption( 'unconfigured' );
