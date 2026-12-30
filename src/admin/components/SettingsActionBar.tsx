@@ -148,7 +148,7 @@ export function SettingsActionBar( {
 			: __( 'Save settings', 'melipayamak-otp' );
 
 	return (
-		<footer className="otp-app__action-bar">
+		<div className="otp-app__action-bar">
 			<div className="otp-app__action-controls">
 				<Button
 					className={
@@ -261,6 +261,6 @@ export function SettingsActionBar( {
 					</p>
 				) }
 			</div>
-		</footer>
+		</div>
 	);
 }
