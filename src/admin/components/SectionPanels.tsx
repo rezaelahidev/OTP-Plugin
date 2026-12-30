@@ -1196,7 +1196,7 @@ export function SectionPanels( {
 								'melipayamak-otp'
 							) }
 						</span>
-						<SelectControl
+						{ /* <SelectControl
 							id="provider-auth-model"
 							label={ __( 'Config Type', 'melipayamak-otp' ) }
 							value={ settings.credentials.auth_model }
@@ -1228,7 +1228,7 @@ export function SectionPanels( {
 								'melipayamak-otp'
 							) }
 							onChange={ updateAuthModel }
-						/>
+						/> */ }
 						{ ( ( authModel ) => {
 							const legacy = (
 								<>
@@ -1252,7 +1252,8 @@ export function SectionPanels( {
 											'melipayamak-otp'
 										) }
 										placeholder={
-											settings.credentials.legacy_webservice
+											settings.credentials
+												.legacy_webservice
 												.username_configured
 												? '••••••••••••'
 												: ''
@@ -1288,7 +1289,8 @@ export function SectionPanels( {
 											'melipayamak-otp'
 										) }
 										placeholder={
-											settings.credentials.legacy_webservice
+											settings.credentials
+												.legacy_webservice
 												.password_configured
 												? '••••••••••••'
 												: ''
@@ -1308,7 +1310,11 @@ export function SectionPanels( {
 								</>
 							);
 
-							if ( 'legacy_webservice' === authModel ) {
+							// Temporary remove the auth model selectbox, and render legacy webservice fields by default.
+							if (
+								'legacy_webservice' === authModel ||
+								! authModel
+							) {
 								return legacy;
 							}
 
