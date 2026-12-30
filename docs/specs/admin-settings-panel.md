@@ -304,7 +304,7 @@ Regression coverage must verify label activation and switch-surface activation i
 
 ## M15.3 — Admin settings presentation and visible ownership
 
-The M15.3 presentation layer keeps the existing nine-tab navigation and the same persisted settings schema. Fields may be presented under a more useful tab, but their existing option keys, defaults, validation, and server-side behavior remain unchanged.
+The M15.3 presentation layer keeps the existing ten-tab navigation and the same persisted settings schema. Fields may be presented under a more useful tab, but their existing option keys, defaults, validation, and server-side behavior remain unchanged.
 
 | Visible panel | Settings ownership |
 |---|---|

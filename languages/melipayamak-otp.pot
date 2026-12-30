@@ -2720,3 +2720,27 @@ msgstr ""
 #: src/admin/components/SettingsControls.tsx
 msgid "Custom color"
 msgstr ""
+
+#: build/index.js:1
+msgid "Security"
+msgstr ""
+
+#: build/index.js:1
+msgid "Account registration roles and login protection settings."
+msgstr ""
+
+#: build/index.js:1
+msgid "Security checklist"
+msgstr ""
+
+#: build/index.js:1
+msgid "Default registration role"
+msgstr ""
+
+#: build/index.js:1
+msgid "Maximum failed attempts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Temporary lockout duration"
+msgstr ""
