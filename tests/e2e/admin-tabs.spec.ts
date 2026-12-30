@@ -763,6 +763,10 @@ test( 'Reset dropdown supports keyboard use and respects tab reset ownership', a
 	await resetTrigger.hover();
 	await expect( menu ).toBeVisible();
 	await expect( menu ).toHaveCSS( 'min-width', '250px' );
+	const resetAllItem = menu.getByRole( 'menuitem', { name: 'Reset all' } );
+	await resetAllItem.hover();
+	await expect( menu ).toBeVisible();
+	await expect( resetAllItem ).toBeVisible();
 	const triggerBox = await resetTrigger.boundingBox();
 	const menuBox = await menu.boundingBox();
 	expect( triggerBox ).not.toBeNull();
