@@ -58,8 +58,14 @@ export function SettingsActionBar( {
 		document.addEventListener( 'pointerdown', closeOnOutsideInteraction );
 		document.addEventListener( 'focusin', closeOnOutsideInteraction );
 		return () => {
-			document.removeEventListener( 'pointerdown', closeOnOutsideInteraction );
-			document.removeEventListener( 'focusin', closeOnOutsideInteraction );
+			document.removeEventListener(
+				'pointerdown',
+				closeOnOutsideInteraction
+			);
+			document.removeEventListener(
+				'focusin',
+				closeOnOutsideInteraction
+			);
 		};
 	}, [ menuOpen ] );
 
@@ -91,16 +97,16 @@ export function SettingsActionBar( {
 		}
 	}
 
-	function handleMenuKeyDown(
-		event: KeyboardEvent< HTMLDivElement >
-	): void {
+	function handleMenuKeyDown( event: KeyboardEvent< HTMLDivElement > ): void {
 		if ( event.key === 'Escape' ) {
 			event.preventDefault();
 			closeMenu( true );
 			return;
 		}
 
-		if ( ! [ 'ArrowDown', 'ArrowUp', 'Home', 'End' ].includes( event.key ) ) {
+		if (
+			! [ 'ArrowDown', 'ArrowUp', 'Home', 'End' ].includes( event.key )
+		) {
 			return;
 		}
 
@@ -150,27 +156,16 @@ export function SettingsActionBar( {
 	return (
 		<div className="otp-app__action-bar">
 			<div className="otp-app__action-controls">
-				<Button
-					className={
-						`button button-primary otp-app__save-button ${
-							dirty ? 'is-dirty' : 'is-clean'
-						}`
-					}
-					variant="primary"
-					isBusy={ lifecycle === 'saving' }
-					disabled={ saveDisabled }
-					onClick={ onSave }
-					type="button"
-				>
-					{ saveButtonLabel }
-				</Button>
-
 				<div
 					className="otp-app__reset-menu"
 					ref={ menuRootRef }
 					onMouseEnter={ () => setMenuOpen( true ) }
 					onMouseLeave={ () => {
-						if ( ! menuRootRef.current?.contains( document.activeElement ) ) {
+						if (
+							! menuRootRef.current?.contains(
+								document.activeElement
+							)
+						) {
 							setMenuOpen( false );
 						}
 					} }
@@ -213,7 +208,8 @@ export function SettingsActionBar( {
 										className="otp-app__action-icon otp-app__action-icon--refresh"
 									/>
 									<span>
-										{ __( 'Reset', 'melipayamak-otp' ) } { activeTabLabel }
+										{ __( 'Reset', 'melipayamak-otp' ) }{ ' ' }
+										{ activeTabLabel }
 									</span>
 								</button>
 							) }
@@ -228,20 +224,38 @@ export function SettingsActionBar( {
 									aria-hidden="true"
 									className="otp-app__action-icon otp-app__action-icon--refresh-alert"
 								/>
-								<span>{ __( 'Reset all', 'melipayamak-otp' ) }</span>
+								<span>
+									{ __( 'Reset all', 'melipayamak-otp' ) }
+								</span>
 							</button>
 						</div>
 					) }
 				</div>
+				<Button
+					className={ `button button-primary otp-app__save-button ${
+						dirty ? 'is-dirty' : 'is-clean'
+					}` }
+					variant="primary"
+					isBusy={ lifecycle === 'saving' }
+					disabled={ saveDisabled }
+					onClick={ onSave }
+					type="button"
+				>
+					{ saveButtonLabel }
+				</Button>
 			</div>
 
 			<div className="otp-app__action-feedback">
 				{ saveNotice && (
 					<div
 						className={ `otp-app__save-feedback is-${ saveNotice.status }` }
-						role={ saveNotice.status === 'error' ? 'alert' : 'status' }
+						role={
+							saveNotice.status === 'error' ? 'alert' : 'status'
+						}
 						aria-live={
-							saveNotice.status === 'error' ? 'assertive' : 'polite'
+							saveNotice.status === 'error'
+								? 'assertive'
+								: 'polite'
 						}
 					>
 						<span
