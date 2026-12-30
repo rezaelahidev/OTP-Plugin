@@ -772,6 +772,7 @@ test( 'Reset dropdown supports keyboard use and respects tab reset ownership', a
 		adminApp.locator( '.otp-app__page-header' ).locator( '.otp-app__action-bar' )
 	).toBeVisible();
 	await expect( adminApp.locator( '.otp-app__action-bar' ) ).toHaveCSS( 'background-color', 'rgba(0, 0, 0, 0)' );
+	await expect( adminApp.locator( '.otp-app__action-bar' ) ).toHaveCSS( 'border-top-width', '0px' );
 	await expect( adminApp.locator( '.otp-app__action-bar' ) ).toHaveCSS( 'backdrop-filter', 'none' );
 	await expect( adminApp.locator( '.otp-app__action-bar' ) ).toHaveCSS( 'box-shadow', 'none' );
 	await page.mouse.move( 0, 0 );
