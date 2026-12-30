@@ -112,8 +112,8 @@
 	width: fit-content;
 	padding: var(--mp-space-2) var(--mp-space-3);
 	background-color: var(--otp-neutral-0);
-	color: var(--otp-brand-500);
 	font-weight: 600;
+	font-size: var(--mp-fs-lg);
 }
 
 .col-2 {
