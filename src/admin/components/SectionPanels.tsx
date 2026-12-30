@@ -1337,12 +1337,6 @@ export function SectionPanels( {
 								<></>
 							);
 						} )( settings.credentials.auth_model ) }
-						<p className="otp-app__field-description">
-							{ __(
-								'Credential values are stored in the WordPress database without encryption at rest. Saved values are never returned to the browser. No connection is attempted.',
-								'melipayamak-otp'
-							) }
-						</p>
 						{ ! credentialsSaveAllowed && (
 							<div className="otp-app__error-notice" role="alert">
 								{ __(
@@ -1405,16 +1399,6 @@ export function SectionPanels( {
 								'melipayamak-otp'
 							) }
 							checked={ settings.delivery.channels.sms.enabled }
-							disabled={
-								( settings.otp.sender_mode === 'unconfigured' ||
-									settings.credentials.auth_model !==
-										'legacy_webservice' ||
-									! settings.credentials.legacy_webservice
-										.username_configured ||
-									! settings.credentials.legacy_webservice
-										.password_configured ) &&
-								! settings.delivery.channels.sms.enabled
-							}
 							description={ getSmsDeliveryDescription(
 								settings
 							) }
@@ -1426,15 +1410,6 @@ export function SectionPanels( {
 							id="delivery-channel-voice"
 							label={ __( 'Voice call', 'melipayamak-otp' ) }
 							checked={ settings.delivery.channels.voice.enabled }
-							disabled={
-								( settings.credentials.auth_model !==
-									'legacy_webservice' ||
-									! settings.credentials.legacy_webservice
-										.username_configured ||
-									! settings.credentials.legacy_webservice
-										.password_configured ) &&
-								! settings.delivery.channels.voice.enabled
-							}
 							description={ getVoiceDeliveryDescription(
 								settings
 							) }
