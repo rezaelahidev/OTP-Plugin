@@ -1405,13 +1405,38 @@ final class Settings {
 					'legacy_webservice' => array(
 						'username_configured' => isset( $legacy['username'] ) && is_string( $legacy['username'] ) && '' !== $legacy['username'],
 						'password_configured' => isset( $legacy['password'] ) && is_string( $legacy['password'] ) && '' !== $legacy['password'],
+						'username_masked'     => self::masked_credential_preview( $legacy['username'] ?? '' ),
+						'password_masked'     => self::masked_credential_preview( $legacy['password'] ?? '' ),
 					),
 					'console_rest'      => array(
 						'auth_token_configured' => isset( $console['auth_token'] ) && is_string( $console['auth_token'] ) && '' !== $console['auth_token'],
+						'auth_token_masked'     => self::masked_credential_preview( $console['auth_token'] ?? '' ),
 					),
 				),
 			)
 		);
+	}
+
+	/**
+	 * Builds a display-only credential preview without returning the stored secret.
+	 *
+	 * The first and last two characters are retained for recognition; the middle
+	 * is replaced with a fixed mask so the original value and its length are not
+	 * exposed to the browser.
+	 *
+	 * @param mixed $value Stored credential value.
+	 * @return string Masked display value, or an empty string when not configured.
+	 */
+	private static function masked_credential_preview( $value ): string {
+		if ( ! is_string( $value ) || '' === $value ) {
+			return '';
+		}
+
+		if ( strlen( $value ) <= 4 ) {
+			return '********';
+		}
+
+		return substr( $value, 0, 2 ) . '********' . substr( $value, -2 );
 	}
 
 	/**
