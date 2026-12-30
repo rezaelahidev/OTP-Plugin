@@ -358,3 +358,14 @@ The source of truth for the new settings shape, validation and migration behavio
 
 
 M23.2 also requires the Legacy WebService profile and both saved server-side credentials before either visitor channel can be enabled. SMS additionally requires a configured SMS transport mode. Redacted credential-state flags guide the admin UI only; server-side validation checks actual persisted credential values after applying credential updates, so submitted status booleans cannot authorize delivery.
+
+
+## M27 — Admin settings presentation reconciliation (2026-12-30)
+
+The current admin settings presentation uses a consistent card-and-divider structure without changing the underlying settings schema or save contract:
+
+- Related controls are grouped within their existing `SettingsCard`; the local `otp-divider` wrapper provides a dashed section boundary and a localized label. Use semantic headings/labels and logical CSS properties so the same structure follows RTL and LTR direction.
+- The Dashboard retains four independent provider-backed account cards. Their labels and provider data contract are specified in [M22 Dashboard Account Data](./m22-dashboard-account-data.md).
+- General settings use one authentication **Config Type** selector with conditional credential fields. The selected profile determines which inputs are visible; switching profiles does not delete the other profile's saved values or pending edits. The current UI does not expose credential-clear actions; see [Credential Profiles](./provider-credentials-addendum.md).
+- Save and Reset are presented in the active page header beside the tab title. The shared action bar is transparent and unboxed; save feedback sits below its controls. The Reset dropdown contains Reset All and, where applicable, Reset {active tab}; reset actions remain draft-only and do not persist automatically. See [M15.4 Save Interaction](./m15-4-wordpress-native-save-interaction.md) for the full interaction contract.
+- Keep provider requests, REST authorization, validation, settings ownership, persistence, and default values independent of these presentation wrappers. A visual regrouping must not silently change a field's settings key, default, conditional behavior, or save lifecycle.
