@@ -83,6 +83,7 @@ final class AuthenticationLandingPageTemplate {
 		add_filter( 'body_class', array( $this, 'add_landing_page_body_class' ) );
 		add_filter( 'get_block_templates', array( $this, 'normalize_registered_block_template_indexes' ), PHP_INT_MAX, 3 );
 		add_filter( 'pre_get_block_template', array( $this, 'resolve_registered_block_template' ), 10, 3 );
+		add_filter( 'page_template_hierarchy', array( $this, 'normalize_block_template_hierarchy' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_landing_page_styles' ), 20 );
 		add_action( 'init', array( $this, 'register_block_template' ), 20 );
 	}
@@ -140,6 +141,32 @@ final class AuthenticationLandingPageTemplate {
 		}
 
 		register_block_template( $template_name, $args );
+	}
+
+	/**
+	 * Normalizes a namespaced plugin template assignment for WordPress's block hierarchy.
+	 *
+	 * The page-template hierarchy resolves registered block templates by their bare
+	 * slug. A stored plugin namespace is valid metadata, but must be removed before
+	 * core queries the registered template collection.
+	 *
+	 * @param array $templates Candidate page templates.
+	 * @return array
+	 */
+	public function normalize_block_template_hierarchy( array $templates ): array {
+		if ( ! $this->is_block_theme() || ! $this->is_landing_page() ) {
+			return $templates;
+		}
+
+		$registered_template_name = $this->plugin_slug() . '//' . self::BLOCK_TEMPLATE_SLUG;
+
+		foreach ( $templates as $index => $template ) {
+			if ( $registered_template_name === $template ) {
+				$templates[ $index ] = self::BLOCK_TEMPLATE_SLUG;
+			}
+		}
+
+		return array_values( array_unique( $templates ) );
 	}
 
 	/**

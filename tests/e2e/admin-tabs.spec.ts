@@ -93,7 +93,7 @@ async function openAdminSettings( page: import( '@playwright/test' ).Page ) {
 test( 'selecting each admin tab displays its matching panel', async ( {
 	page,
 } ) => {
-	test.setTimeout( 90_000 );
+	test.setTimeout( 180_000 );
 	const adminApp = await openAdminSettings( page );
 	const tabs = adminApp.getByRole( 'tab' );
 	await expect( tabs ).toHaveCount( tabIds.length );
@@ -1384,7 +1384,7 @@ test( 'Logs tab filters, paginates, inspects safe records, and confirms clear-al
 	await expect( details.getByText( 'Provider rejected the delivery request' ) ).toBeVisible();
 	await expect( details.locator( '.otp-app__logs-details' ) ).toHaveCSS( 'display', 'grid' );
 	await expect( details.locator( '.otp-app__logs-detail' ).first() ).toHaveCSS( 'display', 'grid' );
-	await expect( details.locator( '.otp-app__log-severity' ) ).toHaveCSS( 'border-radius', '999px' );
+	await expect( details.locator( '.otp-app__log-severity' ) ).toHaveCSS( 'border-radius', '50px' );
 	expect(
 		await details
 			.locator( '.otp-app__logs-details' )

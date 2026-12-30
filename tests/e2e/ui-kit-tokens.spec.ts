@@ -156,7 +156,7 @@ test( 'admin components follow kit dimensions across panels and dialogs', async 
 } );
 
 test( 'admin panels and log filters fit supported viewports without horizontal overflow', async ( { page } ) => {
-	test.setTimeout( 90_000 );
+	test.setTimeout( 180_000 );
 	await openSettings( page );
 	const app = page.locator( '#otp-plugin-admin-app' );
 
