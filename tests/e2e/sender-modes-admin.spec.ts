@@ -180,6 +180,18 @@ test( 'saved credential fields show fixed masks without exposing stored values',
 				.replace(
 					/"auth_token_configured"\s*:\s*false/g,
 					'"auth_token_configured":true'
+				)
+				.replace(
+					/"username_masked"\s*:\s*""/g,
+					'"username_masked":"us********er"'
+				)
+				.replace(
+					/"password_masked"\s*:\s*""/g,
+					'"password_masked":"pa********rd"'
+				)
+				.replace(
+					/"auth_token_masked"\s*:\s*""/g,
+					'"auth_token_masked":"to********en"'
 				);
 			expect( html ).toMatch( /"username_configured"\s*:\s*true/ );
 			expect( html ).toMatch( /"password_configured"\s*:\s*true/ );
@@ -197,19 +209,17 @@ test( 'saved credential fields show fixed masks without exposing stored values',
 	const authToken = panel.locator( '#console-rest-auth-token' );
 
 	await authModel.selectOption( 'legacy_webservice' );
-	await expect( username ).toHaveAttribute( 'placeholder', '••••••••••••' );
-	await expect( password ).toHaveAttribute( 'placeholder', '••••••••••••' );
-	await expect( password ).toHaveAttribute( 'type', 'password' );
-	await expect( username ).toHaveValue( '' );
-	await expect( password ).toHaveValue( '' );
+	await expect( username ).toHaveValue( 'us********er' );
+	await expect( password ).toHaveValue( 'pa********rd' );
+	await expect( username ).toHaveAttribute( 'type', 'text' );
+	await expect( password ).toHaveAttribute( 'type', 'text' );
 
 	await password.fill( 'replacement-password' );
 	await expect( password ).toHaveValue( 'replacement-password' );
 
 	await authModel.selectOption( 'console_rest_auth_token' );
-	await expect( authToken ).toHaveAttribute( 'placeholder', '••••••••••••' );
-	await expect( authToken ).toHaveAttribute( 'type', 'password' );
-	await expect( authToken ).toHaveValue( '' );
+	await expect( authToken ).toHaveValue( 'to********en' );
+	await expect( authToken ).toHaveAttribute( 'type', 'text' );
 } );
 
 test( 'experimental provider controls are gated, sender settings persist, and the panel follows locale direction', async ( {
