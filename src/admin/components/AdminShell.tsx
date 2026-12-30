@@ -13,7 +13,6 @@ import {
 	DEFAULT_SETTINGS,
 	isOtpSettings,
 	validateSettings,
-	type ClearCredentialProfiles,
 	type CredentialUpdates,
 } from '../settings';
 import {
@@ -24,7 +23,6 @@ import {
 } from '../settingsState';
 import {
 	getErrorDetails,
-	emptyClearProfiles,
 	getLocalizedOptions,
 	emptyCredentialUpdates,
 	getLocalizedPageOptions,
@@ -71,8 +69,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	);
 	const [ credentialUpdates, setCredentialUpdates ] =
 		useState< CredentialUpdates >( emptyCredentialUpdates );
-	const [ clearProfiles, setClearProfiles ] =
-		useState< ClearCredentialProfiles >( emptyClearProfiles );
 	const [ activeTabId, setActiveTabId ] = useState( () =>
 		resolveActiveTabId( window.location.hash.slice( 1 ) )
 	);
@@ -85,10 +81,7 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	const saveInFlightRef = useRef( false );
 	const backButtonRef = useRef< HTMLButtonElement | null >( null );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
-	const credentialsDirty = hasCredentialChanges(
-		credentialUpdates,
-		clearProfiles
-	);
+	const credentialsDirty = hasCredentialChanges( credentialUpdates );
 	const dirty = isSettingsDirty( state ) || credentialsDirty;
 
 	useEffect( () => {
@@ -145,12 +138,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 				[ field ]: value,
 			},
 		} ) );
-		if ( value ) {
-			setClearProfiles( ( current ) => ( {
-				...current,
-				legacy_webservice: false,
-			} ) );
-		}
 		markDraftEdited();
 	}
 
@@ -159,12 +146,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			...current,
 			console_rest: { auth_token: value },
 		} ) );
-		if ( value ) {
-			setClearProfiles( ( current ) => ( {
-				...current,
-				console_rest: false,
-			} ) );
-		}
 		markDraftEdited();
 	}
 
@@ -196,7 +177,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		const payload = {
 			...submitted,
 			credential_updates: credentialUpdates,
-			clear_profiles: clearProfiles,
 		};
 		saveInFlightRef.current = true;
 		setSaveNotice( null );
@@ -253,11 +233,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 					? emptyCredentialUpdates()
 					: current
 			);
-			setClearProfiles( ( current ) =>
-				JSON.stringify( current ) === JSON.stringify( clearProfiles )
-					? emptyClearProfiles()
-					: current
-			);
 			setSaveNotice( {
 				status: 'success',
 				message: __( 'Settings saved.', 'melipayamak-otp' ),
@@ -277,7 +252,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 	function resetAll(): void {
 		setSaveNotice( null );
 		setCredentialUpdates( emptyCredentialUpdates() );
-		setClearProfiles( emptyClearProfiles() );
 		dispatch( { type: 'reset-all' } );
 	}
 
@@ -285,7 +259,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 		setSaveNotice( null );
 		if ( activeTabId === 'general' ) {
 			setCredentialUpdates( emptyCredentialUpdates() );
-			setClearProfiles( emptyClearProfiles() );
 		}
 		dispatch( { type: 'reset-tab', tabId: activeTabId } );
 	}
