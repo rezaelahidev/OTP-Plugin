@@ -496,7 +496,7 @@
 #otp-plugin-admin-app .otp-app__toggle-label,
 #otp-plugin-admin-app fieldset legend {
 	display: block;
-	margin-block-end: var(--mp-space-1);
+	margin-block-end: var(--mp-space-2);
 	color: var(--mp-neutral-700);
 	font-size: var(--mp-fs-sm);
 	font-weight: 500;
@@ -512,7 +512,7 @@
 #otp-plugin-admin-app .otp-app__field,
 #otp-plugin-admin-app fieldset {
 	min-width: 0;
-	margin-block-end: var(--otp-space-4);
+	margin-block-end: var(--otp-space-5);
 }
 
 #otp-plugin-admin-app .otp-app__card-body > .otp-app__field {
