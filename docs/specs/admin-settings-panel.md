@@ -379,3 +379,6 @@ The admin bootstrap and REST DTO expose only configured booleans plus a server-g
 ### Delivery toggle interaction
 
 The SMS and voice delivery toggles remain editable even when their prerequisites are not yet configured. Their adjacent descriptions explain the missing sender mode, authentication profile, or saved credentials. Do not disable the controls solely because prerequisites are missing; server-side settings validation remains authoritative and rejects enabling an unsupported delivery configuration. This keeps the draft editable without weakening the persistence/runtime checks.
+
+
+The **Visitor delivery channels** card also contains the sender-mode setup guidance: “Choose a sender mode when you are ready to configure a line. No provider connection is attempted.” Keep this guidance with the visitor delivery card rather than displaying it conditionally in the sender-mode controls in General.

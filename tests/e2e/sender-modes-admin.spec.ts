@@ -210,6 +210,12 @@ test( 'Visitor delivery channels are the final card in OTP Settings', async ( {
 	await expect(
 		general.getByText( 'Visitor delivery channels', { exact: true } )
 	).toHaveCount( 0 );
+	await expect(
+		general.getByText(
+			'Choose a sender mode when you are ready to configure a line. No provider connection is attempted.',
+			{ exact: true }
+		)
+	).toHaveCount( 0 );
 	await app.locator( '#otp-tab-otp-settings' ).click();
 
 	const cards = otpSettings.locator( '.otp-app__card' );
@@ -218,6 +224,12 @@ test( 'Visitor delivery channels are the final card in OTP Settings', async ( {
 	await expect(
 		deliveryCard.locator( '.otp-divider__label' )
 	).toHaveText( 'Visitor delivery channels' );
+	await expect(
+		deliveryCard.getByText(
+			'Choose a sender mode when you are ready to configure a line. No provider connection is attempted.',
+			{ exact: true }
+		)
+	).toBeVisible();
 	await expect( deliveryCard.locator( '#delivery-channel-sms' ) ).toBeVisible();
 	await expect( deliveryCard.locator( '#delivery-channel-voice' ) ).toBeVisible();
 	await expect( deliveryCard.locator( '#delivery-default-channel' ) ).toBeVisible();
