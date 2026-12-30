@@ -378,6 +378,17 @@ export function AdminShell( { direction }: AdminShellProps ) {
 
 					<header className="otp-app__page-header">
 						<h1>{ activeTabLabel }</h1>
+						<SettingsActionBar
+							activeTabId={ activeTabId }
+							activeTabLabel={ activeTabLabel }
+							dirty={ dirty }
+							lifecycle={ state.lifecycle }
+							saveDisabled={ saveDisabled }
+						saveNotice={ saveNotice }
+							onSave={ saveSettings }
+							onResetAll={ openResetAll }
+							onResetTab={ openResetActiveTab }
+						/>
 					</header>
 
 					{ ! bootstrapAvailable && (
@@ -415,17 +426,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						} }
 					/>
 
-					<SettingsActionBar
-						activeTabId={ activeTabId }
-						activeTabLabel={ activeTabLabel }
-						dirty={ dirty }
-						lifecycle={ state.lifecycle }
-						saveDisabled={ saveDisabled }
-						saveNotice={ saveNotice }
-						onSave={ saveSettings }
-						onResetAll={ openResetAll }
-						onResetTab={ openResetActiveTab }
-					/>
 				</main>
 			</div>
 			{ resetIntent && (
