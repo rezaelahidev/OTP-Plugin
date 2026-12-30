@@ -74,7 +74,7 @@ Reset This Tab is intentionally immediate and does not require confirmation. It 
 | Save state | Accurate dirty tracking across settings and credential changes; preserve edits on failure |
 | REST contract | Verify route, capability, nonce, response, and error semantics; change only when evidence requires |
 | Notifications | Accessible WordPress-native success/error notice with appropriate dismissal |
-| Reset UI | Shared or focused WordPress Modal implementation for Reset This Tab and Reset All |
+| Reset UI | Shared accessible Reset dropdown; Reset This Tab is immediate/draft-only, while Reset All uses the confirmation modal |
 | Icons | Local official Tabler outline SVG assets and inventory/license record |
 | Localization | Add English source strings and update Persian translation/catalog artifacts using project conventions |
 | Tests | Reducer/component tests, save request tests, reset modal behavior, and WordPress Playwright E2E |
