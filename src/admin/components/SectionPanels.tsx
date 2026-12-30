@@ -3064,7 +3064,7 @@ export function SectionPanels( {
 						<div className="otp-app__panel-actions">
 							{ ! [ 'dashboard', 'test' ].includes( tab.id ) && (
 								<button
-									className="button otp-app__button--danger warning"
+									className="button otp-app__button--danger otp-app__button--danger-soft"
 									onClick={ onResetTab }
 									type="button"
 								>
