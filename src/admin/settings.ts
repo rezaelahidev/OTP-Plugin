@@ -7,8 +7,6 @@ export type SenderMode =
 	| 'service'
 	| 'smart';
 
-export type CredentialProfile = 'legacy_webservice' | 'console_rest';
-
 export type AuthModel =
 	| 'unconfigured'
 	| 'legacy_webservice'
@@ -107,11 +105,6 @@ export interface CredentialUpdates {
 	console_rest: {
 		auth_token: string;
 	};
-}
-
-export interface ClearCredentialProfiles {
-	legacy_webservice: boolean;
-	console_rest: boolean;
 }
 
 export interface OtpSettings {
