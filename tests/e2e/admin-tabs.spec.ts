@@ -692,9 +692,9 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 				string,
 				unknown
 			>;
+			expect( payload ).not.toHaveProperty( 'clear_profiles' );
 			const normalized = { ...payload };
 			delete normalized.credential_updates;
-			delete normalized.clear_profiles;
 			await route.fulfill( {
 				status: 200,
 				contentType: 'application/json',
@@ -853,9 +853,9 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 				string,
 				unknown
 			>;
+			expect( payload ).not.toHaveProperty( 'clear_profiles' );
 			const normalized = { ...payload };
 			delete normalized.credential_updates;
-			delete normalized.clear_profiles;
 			await route.fulfill( {
 				status: 200,
 				contentType: 'application/json',
