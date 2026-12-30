@@ -1251,7 +1251,11 @@ export function SectionPanels( {
 											'Username',
 											'melipayamak-otp'
 										) }
-										maskedValue={ settings.credentials.legacy_webservice.username_masked }
+										maskedValue={
+											settings.credentials
+												.legacy_webservice
+												.username_masked
+										}
 										value={
 											credentialUpdates.legacy_webservice
 												.username
@@ -1282,7 +1286,11 @@ export function SectionPanels( {
 											'Password / API key',
 											'melipayamak-otp'
 										) }
-										maskedValue={ settings.credentials.legacy_webservice.password_masked }
+										maskedValue={
+											settings.credentials
+												.legacy_webservice
+												.password_masked
+										}
 										type="password"
 										value={
 											credentialUpdates.legacy_webservice
@@ -1326,7 +1334,10 @@ export function SectionPanels( {
 											'Auth Token',
 											'melipayamak-otp'
 										) }
-										maskedValue={ settings.credentials.console_rest.auth_token_masked }
+										maskedValue={
+											settings.credentials.console_rest
+												.auth_token_masked
+										}
 										type="password"
 										value={
 											credentialUpdates.console_rest
@@ -1385,7 +1396,6 @@ export function SectionPanels( {
 							} }
 						/>
 					</div>
-
 				</SettingsCard>
 				{ experimentalProviderCard && (
 					<SettingsCard
@@ -3255,7 +3265,6 @@ function SenderControls( {
 						/>
 				  ) )
 				: null }
-
 		</>
 	);
 }
