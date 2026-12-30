@@ -482,286 +482,312 @@ function DashboardAccountOverviewCards( {
 
 	return (
 		<>
-			<SettingsCard
-				title={ __( 'MeliPayamak connection', 'melipayamak-otp' ) }
-			>
-				{ loading && (
-					<p
-						className="otp-app__status-value"
-						role="status"
-						aria-live="polite"
-					>
-						{ __(
-							'Loading connection status…',
-							'melipayamak-otp'
-						) }
-					</p>
-				) }
-				{ ! loading && loadError && (
-					<div
-						role="alert"
-						className="otp-app__connection-message is-error"
-					>
-						<strong>
-							{ __( 'Could not load status', 'melipayamak-otp' ) }
-						</strong>
-						<p>
-							{ __(
-								'We could not load your account information. Please try again.',
-								'melipayamak-otp'
-							) }
-						</p>
-						<button
-							className="button button-secondary"
-							type="button"
-							onClick={ () =>
-								setRetryCount( ( count ) => count + 1 )
-							}
-						>
-							{ __( 'Try again', 'melipayamak-otp' ) }
-						</button>
-					</div>
-				) }
-				{ ! loading && ! loadError && snapshot && statusCopy && (
-					<div
-						className={
-							'otp-app__connection-message is-' +
-							snapshot.connection.status
-						}
-					>
+			<SettingsCard>
+				<div className="otp-divider">
+					<span className="otp-divider__label">
+						{ __( 'MeliPayamak connection', 'melipayamak-otp' ) }
+					</span>
+					{ loading && (
 						<p
 							className="otp-app__status-value"
 							role="status"
 							aria-live="polite"
 						>
-							{ statusCopy.label }
+							{ __(
+								'Loading connection status…',
+								'melipayamak-otp'
+							) }
 						</p>
-						<p className="otp-app__field-description">
-							{ statusCopy.description }
-						</p>
-						{ snapshot.stale && (
-							<p
-								className="otp-app__connection-stale"
-								role="status"
-							>
+					) }
+					{ ! loading && loadError && (
+						<div
+							role="alert"
+							className="otp-app__connection-message is-error"
+						>
+							<strong>
 								{ __(
-									'The latest update was not successful. The last saved account information is shown instead.',
+									'Could not load status',
+									'melipayamak-otp'
+								) }
+							</strong>
+							<p>
+								{ __(
+									'We could not load your account information. Please try again.',
 									'melipayamak-otp'
 								) }
 							</p>
-						) }
-					</div>
-				) }
-				{ ! loading && ! loadError && ! snapshot && (
-					<p
-						className="otp-app__status-value"
-						role="status"
-						aria-live="polite"
-					>
-						{ __(
-							'Connection status has not been loaded.',
-							'melipayamak-otp'
-						) }
-					</p>
-				) }
-				<div>
-					<a
-						className="button button-secondary otp-app__connection-settings warning"
-						href="#general"
-					>
-						{ __( 'Open MeliPayamak settings', 'melipayamak-otp' ) }
-					</a>
-					<button
-						className="button button-secondary"
-						disabled={ loading || refreshing }
-						onClick={ () => void refreshOverview() }
-						type="button"
-					>
-						{ refreshing
-							? __(
-									'Updating account information…',
-									'melipayamak-otp'
-							  )
-							: __(
-									'Update account information',
-									'melipayamak-otp'
-							  ) }
-					</button>
-				</div>
-			</SettingsCard>
-			<SettingsCard
-				title={ __( 'Dedicated sender numbers', 'melipayamak-otp' ) }
-			>
-				{ loading && (
-					<p
-						className="otp-app__status-value"
-						role="status"
-						aria-live="polite"
-					>
-						{ __( 'Loading…', 'melipayamak-otp' ) }
-					</p>
-				) }
-				{ ! loading &&
-					( loadError ||
-						! snapshot ||
-						snapshot.dedicated_lines.status !== 'available' ) && (
+							<button
+								className="button button-secondary"
+								type="button"
+								onClick={ () =>
+									setRetryCount( ( count ) => count + 1 )
+								}
+							>
+								{ __( 'Try again', 'melipayamak-otp' ) }
+							</button>
+						</div>
+					) }
+					{ ! loading && ! loadError && snapshot && statusCopy && (
+						<div
+							className={
+								'otp-app__connection-message is-' +
+								snapshot.connection.status
+							}
+						>
+							<p
+								className="otp-app__status-value"
+								role="status"
+								aria-live="polite"
+							>
+								{ statusCopy.label }
+							</p>
+							<p className="otp-app__field-description">
+								{ statusCopy.description }
+							</p>
+							{ snapshot.stale && (
+								<p
+									className="otp-app__connection-stale"
+									role="status"
+								>
+									{ __(
+										'The latest update was not successful. The last saved account information is shown instead.',
+										'melipayamak-otp'
+									) }
+								</p>
+							) }
+						</div>
+					) }
+					{ ! loading && ! loadError && ! snapshot && (
 						<p
 							className="otp-app__status-value"
 							role="status"
 							aria-live="polite"
 						>
-							{ snapshot?.dedicated_lines.status === 'error'
-								? __( 'Could not verify', 'melipayamak-otp' )
-								: __( 'Unavailable', 'melipayamak-otp' ) }
-						</p>
-					) }
-				{ ! loading &&
-					snapshot?.dedicated_lines.status === 'available' &&
-					( snapshot.dedicated_lines.items.length > 0 ? (
-						<ul
-							className="otp-app__description-list"
-							role="status"
-							aria-live="polite"
-						>
-							{ snapshot.dedicated_lines.items.map( ( line ) => (
-								<li key={ line }>
-									<bdi dir="ltr">{ line }</bdi>
-								</li>
-							) ) }
-						</ul>
-					) : (
-						<p
-							className="otp-app__field-description"
-							role="status"
-							aria-live="polite"
-						>
 							{ __(
-								'No dedicated sender numbers are registered for this account.',
+								'Connection status has not been loaded.',
 								'melipayamak-otp'
 							) }
 						</p>
-					) ) }
-				<p className="otp-app__field-description">
-					{ getMetricDescription(
-						snapshot?.dedicated_lines.status,
-						__(
-							'The list of dedicated sender numbers is not available right now.',
-							'melipayamak-otp'
-						),
-						__(
-							'Dedicated sender numbers registered for your MeliPayamak account are shown here.',
-							'melipayamak-otp'
-						)
 					) }
-				</p>
-				{ snapshot?.stale && ! loading && (
-					<p className="otp-app__connection-stale" role="status">
-						{ __(
-							'The latest update was not successful. The last saved account information is shown instead.',
-							'melipayamak-otp'
-						) }
-					</p>
-				) }
+					<div>
+						<a
+							className="button button-secondary otp-app__connection-settings warning"
+							href="#general"
+						>
+							{ __(
+								'Open MeliPayamak settings',
+								'melipayamak-otp'
+							) }
+						</a>
+						<button
+							className="button button-secondary"
+							disabled={ loading || refreshing }
+							onClick={ () => void refreshOverview() }
+							type="button"
+						>
+							{ refreshing
+								? __(
+										'Updating account information…',
+										'melipayamak-otp'
+								  )
+								: __(
+										'Update account information',
+										'melipayamak-otp'
+								  ) }
+						</button>
+					</div>
+				</div>
 			</SettingsCard>
-			<SettingsCard
-				title={ __( 'SMS messages sent today', 'melipayamak-otp' ) }
-			>
-				<p
-					className="otp-app__status-value"
-					role="status"
-					aria-live="polite"
-				>
-					{ loading && __( 'Loading…', 'melipayamak-otp' ) }
-					{ ! loading &&
-						( loadError || ! snapshot ) &&
-						__( 'Unavailable', 'melipayamak-otp' ) }
-					{ ! loading &&
-						! loadError &&
-						snapshot &&
-						renderMetricValue(
-							snapshot.today_sent.status,
-							snapshot.today_sent.count
-						) }
-				</p>
-				<p className="otp-app__field-description">
-					{ getMetricDescription(
-						snapshot?.today_sent.status,
-						__(
-							"Today's sent-message count is not available right now.",
-							'melipayamak-otp'
-						),
-						__(
-							'The number of SMS messages sent today from your MeliPayamak account.',
-							'melipayamak-otp'
-						)
+			<SettingsCard>
+				<div className="otp-divider">
+					<span className="otp-divider__label">
+						{ __( 'Dedicated sender numbers', 'melipayamak-otp' ) }
+					</span>
+					{ loading && (
+						<p
+							className="otp-app__status-value"
+							role="status"
+							aria-live="polite"
+						>
+							{ __( 'Loading…', 'melipayamak-otp' ) }
+						</p>
 					) }
-				</p>
-				{ snapshot?.stale && ! loading && (
-					<p className="otp-app__connection-stale" role="status">
-						{ __(
-							'The latest update was not successful. The last saved account information is shown instead.',
-							'melipayamak-otp'
+					{ ! loading &&
+						( loadError ||
+							! snapshot ||
+							snapshot.dedicated_lines.status !==
+								'available' ) && (
+							<p
+								className="otp-app__status-value"
+								role="status"
+								aria-live="polite"
+							>
+								{ snapshot?.dedicated_lines.status === 'error'
+									? __(
+											'Could not verify',
+											'melipayamak-otp'
+									  )
+									: __( 'Unavailable', 'melipayamak-otp' ) }
+							</p>
+						) }
+					{ ! loading &&
+						snapshot?.dedicated_lines.status === 'available' &&
+						( snapshot.dedicated_lines.items.length > 0 ? (
+							<ul
+								className="otp-app__description-list"
+								role="status"
+								aria-live="polite"
+							>
+								{ snapshot.dedicated_lines.items.map(
+									( line ) => (
+										<li key={ line }>
+											<bdi dir="ltr">{ line }</bdi>
+										</li>
+									)
+								) }
+							</ul>
+						) : (
+							<p
+								className="otp-app__field-description"
+								role="status"
+								aria-live="polite"
+							>
+								{ __(
+									'No dedicated sender numbers are registered for this account.',
+									'melipayamak-otp'
+								) }
+							</p>
+						) ) }
+					<p className="otp-app__field-description">
+						{ getMetricDescription(
+							snapshot?.dedicated_lines.status,
+							__(
+								'The list of dedicated sender numbers is not available right now.',
+								'melipayamak-otp'
+							),
+							__(
+								'Dedicated sender numbers registered for your MeliPayamak account are shown here.',
+								'melipayamak-otp'
+							)
 						) }
 					</p>
-				) }
+					{ snapshot?.stale && ! loading && (
+						<p className="otp-app__connection-stale" role="status">
+							{ __(
+								'The latest update was not successful. The last saved account information is shown instead.',
+								'melipayamak-otp'
+							) }
+						</p>
+					) }
+				</div>
 			</SettingsCard>
-			<SettingsCard title={ __( 'Account balance', 'melipayamak-otp' ) }>
-				<p
-					className="otp-app__status-value"
-					role="status"
-					aria-live="polite"
-				>
-					{ loading && __( 'Loading…', 'melipayamak-otp' ) }
-					{ ! loading &&
-						( loadError || ! snapshot ) &&
-						__( 'Unavailable', 'melipayamak-otp' ) }
-					{ ! loading &&
-						! loadError &&
-						snapshot &&
-						snapshot.credits.status === 'available' &&
-						snapshot.credits.amount !== null && (
-							<>
-								<bdi dir="ltr">
-									{ formatCreditAmount(
-										snapshot.credits.amount
-									) }
-								</bdi>{ ' ' }
-								{ __( 'Rials', 'melipayamak-otp' ) }
-							</>
-						) }
-					{ ! loading &&
-						! loadError &&
-						snapshot &&
-						snapshot.credits.status === 'error' &&
-						__( 'Could not verify', 'melipayamak-otp' ) }
-					{ ! loading &&
-						! loadError &&
-						snapshot &&
-						snapshot.credits.status !== 'available' &&
-						snapshot.credits.status !== 'error' &&
-						__( 'Unavailable', 'melipayamak-otp' ) }
-				</p>
-				<p className="otp-app__field-description">
-					{ getMetricDescription(
-						snapshot?.credits.status,
-						__(
-							'Your account balance is not available right now.',
-							'melipayamak-otp'
-						),
-						__(
-							'This is the remaining balance in your MeliPayamak account.',
-							'melipayamak-otp'
-						)
-					) }
-				</p>
-				{ snapshot?.stale && ! loading && (
-					<p className="otp-app__connection-stale" role="status">
-						{ __(
-							'The latest update was not successful. The last saved account information is shown instead.',
-							'melipayamak-otp'
+			<SettingsCard>
+				<div className="otp-divider">
+					<span className="otp-divider__label">
+						{ __( 'SMS messages sent today', 'melipayamak-otp' ) }
+					</span>
+					<p
+						className="otp-app__status-value"
+						role="status"
+						aria-live="polite"
+					>
+						{ loading && __( 'Loading…', 'melipayamak-otp' ) }
+						{ ! loading &&
+							( loadError || ! snapshot ) &&
+							__( 'Unavailable', 'melipayamak-otp' ) }
+						{ ! loading &&
+							! loadError &&
+							snapshot &&
+							renderMetricValue(
+								snapshot.today_sent.status,
+								snapshot.today_sent.count
+							) }
+					</p>
+					<p className="otp-app__field-description">
+						{ getMetricDescription(
+							snapshot?.today_sent.status,
+							__(
+								"Today's sent-message count is not available right now.",
+								'melipayamak-otp'
+							),
+							__(
+								'The number of SMS messages sent today from your MeliPayamak account.',
+								'melipayamak-otp'
+							)
 						) }
 					</p>
-				) }
+					{ snapshot?.stale && ! loading && (
+						<p className="otp-app__connection-stale" role="status">
+							{ __(
+								'The latest update was not successful. The last saved account information is shown instead.',
+								'melipayamak-otp'
+							) }
+						</p>
+					) }
+				</div>
+			</SettingsCard>
+			<SettingsCard>
+				<div className="otp-divider">
+					<span className="otp-divider__label">
+						{ __( 'Account balance', 'melipayamak-otp' ) }
+					</span>
+					<p
+						className="otp-app__status-value"
+						role="status"
+						aria-live="polite"
+					>
+						{ loading && __( 'Loading…', 'melipayamak-otp' ) }
+						{ ! loading &&
+							( loadError || ! snapshot ) &&
+							__( 'Unavailable', 'melipayamak-otp' ) }
+						{ ! loading &&
+							! loadError &&
+							snapshot &&
+							snapshot.credits.status === 'available' &&
+							snapshot.credits.amount !== null && (
+								<>
+									<bdi dir="ltr">
+										{ formatCreditAmount(
+											snapshot.credits.amount
+										) }
+									</bdi>{ ' ' }
+									{ __( 'Rials', 'melipayamak-otp' ) }
+								</>
+							) }
+						{ ! loading &&
+							! loadError &&
+							snapshot &&
+							snapshot.credits.status === 'error' &&
+							__( 'Could not verify', 'melipayamak-otp' ) }
+						{ ! loading &&
+							! loadError &&
+							snapshot &&
+							snapshot.credits.status !== 'available' &&
+							snapshot.credits.status !== 'error' &&
+							__( 'Unavailable', 'melipayamak-otp' ) }
+					</p>
+					<p className="otp-app__field-description">
+						{ getMetricDescription(
+							snapshot?.credits.status,
+							__(
+								'Your account balance is not available right now.',
+								'melipayamak-otp'
+							),
+							__(
+								'This is the remaining balance in your MeliPayamak account.',
+								'melipayamak-otp'
+							)
+						) }
+					</p>
+					{ snapshot?.stale && ! loading && (
+						<p className="otp-app__connection-stale" role="status">
+							{ __(
+								'The latest update was not successful. The last saved account information is shown instead.',
+								'melipayamak-otp'
+							) }
+						</p>
+					) }
+				</div>
 			</SettingsCard>
 		</>
 	);
