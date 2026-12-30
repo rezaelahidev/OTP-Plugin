@@ -41,3 +41,14 @@ status: active
 - A configured boolean is sufficient to show a fixed masked placeholder without exposing any secret. Keep the controlled input value empty so the save API continues to interpret blank as “preserve the stored value.”
 - Do not send a reversible mask, hash, suffix, secret length, or any part of a saved credential to the browser. A constant placeholder is a visual configured-state cue only, not a credential representation.
 - Test the configured state by stubbing only the redacted configured booleans in the localized bootstrap response; assert the placeholder is present and the input value is empty. Keep the test fixture independent of real provider credentials.
+
+
+## Delivery toggle prerequisites
+
+- Delivery toggles can remain interactive before sender/credential prerequisites are satisfied. Use contextual helper text to explain the missing prerequisite and rely on server-side validation to reject invalid persisted combinations.
+- Removing a disabled prop is not permission to relax backend validation. Keep tests aligned with the intended draft interaction and keep the server-side validation tests as the enforcement boundary.
+
+## Bundled authentication logo
+
+- When moving the fallback brand mark, update the renderer path, both relevant authentication-template specifications, and test fixtures together.
+- PHPUnit fixtures must create the exact nested directory used by the renderer and remove that same directory tree during teardown. A stale assets/img fixture directory can hide a broken setup and leave the new nested path missing.
