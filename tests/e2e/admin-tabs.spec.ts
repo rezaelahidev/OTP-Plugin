@@ -115,6 +115,21 @@ test( 'selecting each admin tab displays its matching panel', async ( { page } )
 	}
 } );
 
+test( 'Dashboard keeps its four account metrics in individually labelled divider cards', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	const dashboard = adminApp.locator( '#otp-panel-dashboard' );
+
+	await expect( dashboard.locator( '.otp-app__card' ) ).toHaveCount( 4 );
+	await expect( dashboard.locator( '.otp-divider__label' ) ).toHaveText( [
+		'MeliPayamak connection',
+		'Dedicated sender numbers',
+		'SMS messages sent today',
+		'Account balance',
+	] );
+} );
+
 test( 'Styles tab exposes color picker and template controls', async ( { page } ) => {
 	test.setTimeout( 90000 );
 	const adminApp = await openAdminSettings( page );
@@ -793,6 +808,10 @@ test( 'Reset dropdown supports keyboard use and respects tab reset ownership', a
 	await expect( menu ).toHaveCount( 0 );
 	await expect( resetTrigger ).toBeFocused();
 
+	await resetTrigger.click();
+	await expect( menu ).toBeVisible();
+	await resetTrigger.click();
+	await expect( menu ).toHaveCount( 0 );
 	await resetTrigger.click();
 	await expect( menu ).toBeVisible();
 	await page.keyboard.press( 'Escape' );
