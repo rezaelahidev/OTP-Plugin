@@ -109,6 +109,58 @@ test( 'supported sender modes expose only their own controls and insert OTP at t
 	await expect( message ).toHaveCount( 0 );
 } );
 
+test( 'authentication profile selector shows only the selected credentials and preserves pending edits', async ( {
+	page,
+} ) => {
+	const app = await openAdminSettings( page );
+	await app.locator( '#otp-tab-general' ).click();
+
+	const panel = app.locator( '#otp-panel-general' );
+	const authModel = panel.locator( '#provider-auth-model' );
+	const legacyUsername = panel.locator( '#legacy-webservice-username' );
+	const legacyPassword = panel.locator( '#legacy-webservice-password' );
+	const consoleAuthToken = panel.locator( '#console-rest-auth-token' );
+	const credentialCard = panel
+		.locator( '.otp-app__card' )
+		.filter( { has: authModel } );
+
+	await authModel.selectOption( 'unconfigured' );
+	await expect( legacyUsername ).toHaveCount( 0 );
+	await expect( legacyPassword ).toHaveCount( 0 );
+	await expect( consoleAuthToken ).toHaveCount( 0 );
+
+	await authModel.selectOption( 'legacy_webservice' );
+	await expect( legacyUsername ).toBeVisible();
+	await expect( legacyPassword ).toBeVisible();
+	await expect( legacyPassword ).toHaveAttribute( 'type', 'password' );
+	await expect( consoleAuthToken ).toHaveCount( 0 );
+	await legacyUsername.fill( 'fixture-user' );
+	await legacyPassword.fill( 'fixture-password' );
+
+	await authModel.selectOption( 'console_rest_auth_token' );
+	await expect( legacyUsername ).toHaveCount( 0 );
+	await expect( legacyPassword ).toHaveCount( 0 );
+	await expect( consoleAuthToken ).toBeVisible();
+	await expect( consoleAuthToken ).toHaveAttribute( 'type', 'password' );
+	await consoleAuthToken.fill( 'fixture-auth-token' );
+
+	await authModel.selectOption( 'legacy_webservice' );
+	await expect( legacyUsername ).toHaveValue( 'fixture-user' );
+	await expect( legacyPassword ).toHaveValue( 'fixture-password' );
+
+	await authModel.selectOption( 'console_rest_auth_token' );
+	await expect( consoleAuthToken ).toHaveValue( 'fixture-auth-token' );
+	await expect(
+		credentialCard.getByRole( 'button', { name: /clear/i } )
+	).toHaveCount( 0 );
+
+	await authModel.selectOption( 'unconfigured' );
+	await expect( legacyUsername ).toHaveCount( 0 );
+	await expect( legacyPassword ).toHaveCount( 0 );
+	await expect( consoleAuthToken ).toHaveCount( 0 );
+	await expect( app.locator( '.otp-app__save-button' ) ).toBeEnabled();
+} );
+
 test( 'experimental provider controls are gated, sender settings persist, and the panel follows locale direction', async ( {
 	page,
 } ) => {
@@ -157,7 +209,7 @@ test( 'experimental provider controls are gated, sender settings persist, and th
 	);
 	const saveButton = app.locator( '.otp-app__save-button' );
 	await saveButton.click();
-	await expect( app.locator( '.otp-app__save-notice' ) ).toContainText(
+	await expect( app.locator( '.otp-app__save-feedback' ) ).toContainText(
 		'Settings saved.'
 	);
 
@@ -171,10 +223,12 @@ test( 'experimental provider controls are gated, sender settings persist, and th
 	);
 
 	// Restore the General tab defaults so this test does not affect later tests.
-	await app.getByRole( 'button', { name: 'Reset this tab' } ).click();
+	const resetMenuTrigger = app.getByRole( 'button', { name: 'Reset' } );
+	await resetMenuTrigger.click();
+	await app.getByRole( 'menuitem', { name: 'Reset General' } ).click();
 	await expect( app.locator( '#general-sender-mode' ) ).toHaveValue( 'unconfigured' );
 	await saveButton.click();
-	await expect( app.locator( '.otp-app__save-notice' ) ).toContainText(
+	await expect( app.locator( '.otp-app__save-feedback' ) ).toContainText(
 		'Settings saved.'
 	);
 
