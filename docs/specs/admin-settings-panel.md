@@ -162,7 +162,7 @@ The option is versioned and has one owner. Test-tab recipient/message fields are
 }
 ```
 
-This is the internal persisted shape. The localized and REST response DTO replaces each credential value with a configured boolean and never returns credential contents. Server-side validation must enforce the contract for every nested group and reject unknown keys. The administrator role is not permitted as the automatic registration role. Line values remain strings to preserve leading zeroes. Bound custom-field collections to 20 entries and select choices to 50 entries; require unique sanitized machine keys and non-empty labels. Numeric values must stay within the user-approved bounds listed above.
+This is the internal persisted shape. The localized and REST response DTO exposes configured booleans and server-generated masked display previews; it never returns credential contents. Server-side validation must enforce the contract for every nested group and reject unknown keys. The administrator role is not permitted as the automatic registration role. Line values remain strings to preserve leading zeroes. Bound custom-field collections to 20 entries and select choices to 50 entries; require unique sanitized machine keys and non-empty labels. Numeric values must stay within the user-approved bounds listed above.
 
 ## 5. Contracts and quality requirements
 
@@ -366,7 +366,7 @@ The current admin settings presentation uses a consistent card-and-divider struc
 
 - Related controls are grouped within their existing `SettingsCard`; the local `otp-divider` wrapper provides a dashed section boundary and a localized label. Use semantic headings/labels and logical CSS properties so the same structure follows RTL and LTR direction.
 - The Dashboard retains four independent provider-backed account cards. Their labels and provider data contract are specified in [M22 Dashboard Account Data](./m22-dashboard-account-data.md).
-- General settings use one authentication **Config Type** selector with conditional credential fields. The selected profile determines which inputs are visible; switching profiles does not delete the other profile's saved values or pending edits. The current UI does not expose credential-clear actions; see [Credential Profiles](./provider-credentials-addendum.md).
+- The current branch renders Legacy WebService credential fields by default; the Config Type selector is temporarily not rendered. Keep credential profiles separate in storage and do not expose credential-clear actions; see [Credential Profiles](./provider-credentials-addendum.md).
 - Save and Reset are presented in the active page header beside the tab title. The shared action bar is transparent and unboxed; save feedback sits below its controls. The Reset dropdown contains Reset All and, where applicable, Reset {active tab}; reset actions remain draft-only and do not persist automatically. See [M15.4 Save Interaction](./m15-4-wordpress-native-save-interaction.md) for the full interaction contract.
 - Keep provider requests, REST authorization, validation, settings ownership, persistence, and default values independent of these presentation wrappers. A visual regrouping must not silently change a field's settings key, default, conditional behavior, or save lifecycle.
 
