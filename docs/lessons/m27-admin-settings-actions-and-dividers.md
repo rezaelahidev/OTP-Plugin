@@ -17,7 +17,7 @@ status: active
 
 ## Credential profile presentation
 
-- A single profile selector may control conditional credential fields while the persisted profiles remain separate. Switching the selector must not silently erase the other profile's saved values or pending edits.
+- If a profile selector is temporarily removed, keep the Legacy WebService field presentation explicit and preserve both credential profiles independently in storage. Do not reintroduce the selector unless requested.
 - Never return a saved credential to the browser. Return a server-generated preview that retains at most two leading and trailing characters with a fixed eight-asterisk center mask (short values use eight asterisks). The preview is display-only; focus clears it for replacement entry, while leaving the field untouched preserves the saved credential. Apply the same rule to usernames.
 - If the user-facing Clear action is removed, update the specification explicitly: Resetting the selected model is not credential deletion, and there is no user-facing deletion path until a separately approved flow is added.
 - Keep tests on synthetic values and verify conditional visibility, password input types, pending-edit preservation, and absence of obsolete Clear controls.
