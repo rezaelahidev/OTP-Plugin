@@ -179,6 +179,12 @@ test( 'saved credential fields show server-masked previews without exposing stor
 	await expect( username ).toHaveAttribute( 'type', 'text' );
 	await expect( password ).toHaveAttribute( 'type', 'text' );
 
+	await password.focus();
+	await expect( password ).toHaveValue( '' );
+	await expect( password ).toHaveAttribute( 'type', 'password' );
+	await password.blur();
+	await expect( password ).toHaveValue( 'pa********rd' );
+
 	await password.fill( 'replacement-password' );
 	await expect( password ).toHaveValue( 'replacement-password' );
 	await expect( password ).toHaveAttribute( 'type', 'password' );
