@@ -2444,6 +2444,12 @@ export function SectionPanels( {
 								'melipayamak-otp'
 							) }
 						</p>
+						<p className="otp-app__field-description">
+							{ __(
+								'Choose a sender mode when you are ready to configure a line. No provider connection is attempted.',
+								'melipayamak-otp'
+							) }
+						</p>
 						<ToggleControl
 							id="delivery-channel-sms"
 							label={ __(
@@ -3250,14 +3256,6 @@ function SenderControls( {
 				  ) )
 				: null }
 
-			{ senderMode === 'unconfigured' && (
-				<p className="otp-app__field-description">
-					{ __(
-						'Choose a sender mode when you are ready to configure a line. No provider connection is attempted.',
-						'melipayamak-otp'
-					) }
-				</p>
-			) }
 		</>
 	);
 }
