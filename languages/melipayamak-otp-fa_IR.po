@@ -1180,18 +1180,6 @@ msgid "Remove image"
 msgstr "حذف تصویر"
 
 #: build/index.js:1
-msgid "This profile will be cleared when you save settings."
-msgstr "این نمایه هنگام ذخیره تنظیمات پاک خواهد شد."
-
-#: build/index.js:1
-msgid "Undo staged clear"
-msgstr "لغو پاک‌سازی در انتظار ذخیره"
-
-#: build/index.js:1
-msgid "Clear profile credentials"
-msgstr "پاک‌کردن اطلاعات ورود نمایه"
-
-#: build/index.js:1
 msgid "Not configured"
 msgstr "پیکربندی نشده"
 
@@ -1943,10 +1931,6 @@ msgstr "بازگشت به بخش‌ها"
 #: build/index.js:1
 msgid "Settings could not be loaded because the admin bootstrap is unavailable or invalid. Contact a site administrator."
 msgstr "تنظیمات بارگیری نشدند؛ داده‌های اولیه مدیریت در دسترس نیستند یا معتبر نیستند. با مدیر سایت تماس بگیرید."
-
-#: build/index.js:1
-msgid "Clear this credential profile? The change will remain unsaved until you choose Save settings."
-msgstr "اطلاعات ورود این نمایه پاک شود؟ این تغییر تا زمانی که «ذخیره تنظیمات» را انتخاب نکنید ذخیره نمی‌شود."
 
 #: build/index.js:1
 msgid "Reset all settings to plugin defaults? Your changes will remain unsaved until you choose Save settings."
