@@ -146,23 +146,23 @@ test( 'saved credential fields show server-masked previews without exposing stor
 			let html = await response.text();
 			html = html
 				.replace(
-					/"username_configured"\\s*:\\s*false/g,
+					/"username_configured"\s*:\s*false/g,
 					'"username_configured":true'
 				)
 				.replace(
-					/"password_configured"\\s*:\\s*false/g,
+					/"password_configured"\s*:\s*false/g,
 					'"password_configured":true'
 				)
 				.replace(
-					/"username_masked"\\s*:\\s*""/g,
+					/"username_masked"\s*:\s*""/g,
 					'"username_masked":"us********er"'
 				)
 				.replace(
-					/"password_masked"\\s*:\\s*""/g,
+					/"password_masked"\s*:\s*""/g,
 					'"password_masked":"pa********rd"'
 				);
-			expect( html ).toMatch( /"username_configured"\\s*:\\s*true/ );
-			expect( html ).toMatch( /"password_configured"\\s*:\\s*true/ );
+			expect( html ).toMatch( /"username_configured"\s*:\s*true/ );
+			expect( html ).toMatch( /"password_configured"\s*:\s*true/ );
 			expect( html ).not.toContain( 'synthetic-secret-fixture' );
 			await route.fulfill( { response, body: html } );
 		}
