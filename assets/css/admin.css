@@ -2836,6 +2836,7 @@
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: var(--otp-space-4);
+	z-index: 3;
 }
 
 #otp-plugin-admin-app .otp-app__page-header h1 {
