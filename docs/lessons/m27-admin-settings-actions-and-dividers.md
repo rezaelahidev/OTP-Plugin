@@ -18,7 +18,7 @@ status: active
 ## Credential profile presentation
 
 - A single profile selector may control conditional credential fields while the persisted profiles remain separate. Switching the selector must not silently erase the other profile's saved values or pending edits.
-- Keep actual credential input values blank and preserve saved values when an input is left blank. Use a fixed generic bullet placeholder when the configured boolean is true; never return or prefill the secret, and never derive the placeholder from its value or length. Apply the same configured-state cue to the username because it is also redacted.
+- Never return a saved credential to the browser. Return a server-generated preview that retains at most two leading and trailing characters with a fixed eight-asterisk center mask (short values use eight asterisks). The preview is display-only; focus clears it for replacement entry, while leaving the field untouched preserves the saved credential. Apply the same rule to usernames.
 - If the user-facing Clear action is removed, update the specification explicitly: Resetting the selected model is not credential deletion, and there is no user-facing deletion path until a separately approved flow is added.
 - Keep tests on synthetic values and verify conditional visibility, password input types, pending-edit preservation, and absence of obsolete Clear controls.
 
@@ -38,9 +38,9 @@ status: active
 
 ## Saved credential placeholders
 
-- A configured boolean is sufficient to show a fixed masked placeholder without exposing any secret. Keep the controlled input value empty so the save API continues to interpret blank as “preserve the stored value.”
-- Do not send a reversible mask, hash, suffix, secret length, or any part of a saved credential to the browser. A constant placeholder is a visual configured-state cue only, not a credential representation.
-- Test the configured state by stubbing only the redacted configured booleans in the localized bootstrap response; assert the placeholder is present and the input value is empty. Keep the test fixture independent of real provider credentials.
+- Render the server-generated masked preview as the field's display value, not as a placeholder. Focusing clears the preview without creating a credential update; only actual user input stages a replacement.
+- Never send the full credential or a reversible mask to the browser. The intentionally partial preview exposes only the first/last two characters and a fixed-length center mask; do not expose the original length.
+- Test the preview using synthetic fixtures, assert that it appears as the field value, clears on focus for replacement, and that an untouched field does not submit a credential update. Never use real provider credentials in tests.
 
 
 ## Delivery toggle prerequisites
