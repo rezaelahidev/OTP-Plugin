@@ -25,7 +25,7 @@ final class AdminPageTest extends TestCase {
 		unlink( $temporary_directory );
 		$this->plugin_directory = $temporary_directory . DIRECTORY_SEPARATOR;
 		mkdir( $this->plugin_directory . 'build', 0777, true );
-		mkdir( $this->plugin_directory . 'assets/img', 0777, true );
+		mkdir( $this->plugin_directory . 'assets/icons/creator', 0777, true );
 		file_put_contents(
 			$this->plugin_directory . 'assets/icons/creator/melipayamak-mark-color.svg',
 			'<svg xmlns="http://www.w3.org/2000/svg" width="49" height="55" viewBox="0 0 49 55"></svg>'
@@ -42,7 +42,8 @@ final class AdminPageTest extends TestCase {
 
 		rmdir( $this->plugin_directory . 'build' );
 		unlink( $this->plugin_directory . 'assets/icons/creator/melipayamak-mark-color.svg' );
-		rmdir( $this->plugin_directory . 'assets/img' );
+		rmdir( $this->plugin_directory . 'assets/icons/creator' );
+		rmdir( $this->plugin_directory . 'assets/icons' );
 		rmdir( $this->plugin_directory . 'assets' );
 		rmdir( $this->plugin_directory );
 	}
