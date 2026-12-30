@@ -24,8 +24,6 @@ import {
 import { TAB_DEFINITIONS } from '../tabs';
 import type {
 	AdminOption,
-	ClearCredentialProfiles,
-	CredentialProfile,
 	CredentialUpdates,
 	OtpSettings,
 	PatternVariableType,
