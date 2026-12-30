@@ -762,6 +762,18 @@ test( 'Reset dropdown supports keyboard use and respects tab reset ownership', a
 
 	await resetTrigger.hover();
 	await expect( menu ).toBeVisible();
+	await expect( menu ).toHaveCSS( 'min-width', '250px' );
+	const triggerBox = await resetTrigger.boundingBox();
+	const menuBox = await menu.boundingBox();
+	expect( triggerBox ).not.toBeNull();
+	expect( menuBox ).not.toBeNull();
+	expect( menuBox!.y ).toBeGreaterThan( triggerBox!.y + triggerBox!.height );
+	await expect(
+		adminApp.locator( '.otp-app__page-header' ).locator( '.otp-app__action-bar' )
+	).toBeVisible();
+	await expect( adminApp.locator( '.otp-app__action-bar' ) ).toHaveCSS( 'background-color', 'rgba(0, 0, 0, 0)' );
+	await expect( adminApp.locator( '.otp-app__action-bar' ) ).toHaveCSS( 'backdrop-filter', 'none' );
+	await expect( adminApp.locator( '.otp-app__action-bar' ) ).toHaveCSS( 'box-shadow', 'none' );
 	await page.mouse.move( 0, 0 );
 	await expect( menu ).toHaveCount( 0 );
 
