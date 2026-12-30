@@ -76,6 +76,7 @@ type TextControlProps = {
 	autoComplete?: string;
 	disabled?: boolean;
 	maxLength?: number;
+	maskedValue?: string;
 };
 
 export function TextControl( {
@@ -89,7 +90,11 @@ export function TextControl( {
 	autoComplete,
 	disabled = false,
 	maxLength,
+	maskedValue,
 }: TextControlProps ) {
+	const [ editing, setEditing ] = useState( false );
+	const showingMask = Boolean( maskedValue ) && ! editing && value === '';
+
 	return (
 		<SettingsField
 			description={ description }
@@ -105,11 +110,13 @@ export function TextControl( {
 				disabled={ disabled }
 				id={ id }
 				maxLength={ maxLength }
+				onBlur={ () => setEditing( false ) }
 				onChange={ ( event: ChangeEvent< HTMLInputElement > ) =>
 					onChange( event.currentTarget.value )
 				}
-				type={ type }
-				value={ value }
+				onFocus={ () => setEditing( true ) }
+				type={ showingMask ? 'text' : type }
+				value={ showingMask ? maskedValue : value }
 			/>
 		</SettingsField>
 	);
