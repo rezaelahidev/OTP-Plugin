@@ -199,7 +199,7 @@ try {
 		'update',
 		landingFixtureId,
 		'_wp_page_template',
-		'otp-plugin//melipayamak-otp-authentication-landing-page',
+		'melipayamak-otp-authentication-landing-page',
 	] );
 	await wpEnv( [
 		'run',

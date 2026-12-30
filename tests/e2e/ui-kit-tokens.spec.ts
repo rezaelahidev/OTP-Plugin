@@ -164,7 +164,7 @@ test( 'admin panels fit desktop and tablet viewports without horizontal overflow
 		await page.setViewportSize( { width, height: 900 } );
 		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
 			const tab = app.locator( `#otp-tab-${ tabId }` );
-			if ( ! await tab.isVisible() ) {
+			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
 				await app.locator( '.otp-app__mobile-back' ).click();
 				await expect( tab ).toBeInViewport();
 			}
@@ -235,7 +235,7 @@ test( 'admin panels and log filters fit mobile viewports without horizontal over
 		await page.setViewportSize( { width, height: 900 } );
 		for ( const tabId of [ 'general', 'logs', 'advanced' ] ) {
 			const tab = app.locator( `#otp-tab-${ tabId }` );
-			if ( ! await tab.isVisible() ) {
+			if ( ! await tab.isVisible() || ! await tab.isInViewport() ) {
 				await app.locator( '.otp-app__mobile-back' ).click();
 				await expect( tab ).toBeInViewport();
 			}

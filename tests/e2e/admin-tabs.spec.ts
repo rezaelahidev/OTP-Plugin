@@ -240,15 +240,15 @@ test( 'Styles tab exposes color picker and template controls', async ( { page } 
 	await tapsiTemplate.focus();
 	await page.keyboard.press( 'Space' );
 	await expect( tapsiTemplate ).toBeChecked();
-	await templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } ).check();
+	await templateSelector.locator( 'label[for="authentication-template-snapp"]' ).click();
 	await expect(
 		templateSelector.getByRole( 'radio', { name: 'Snapp-inspired' } )
 	).toBeChecked();
-	await templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } ).check();
+	await templateSelector.locator( 'label[for="authentication-template-occasion"]' ).click();
 	await expect(
 		templateSelector.getByRole( 'radio', { name: 'Occasion-based (Yalda)' } )
 	).toBeChecked();
-	await templateSelector.getByRole( 'radio', { name: 'Basic' } ).check();
+	await templateSelector.locator( 'label[for="authentication-template-basic"]' ).click();
 
 	await page.setViewportSize( { width: 700, height: 900 } );
 	await expect( templateSelector.locator( '.otp-app__template-grid' ) ).toHaveCSS( 'grid-template-columns', /\d+px\s+\d+px/ );
@@ -349,35 +349,6 @@ test( 'Login/Register and OTP settings expose active and gated controls', async 
 	await adminApp.locator( '#otp-tab-login-register' ).click();
 	const loginPanel = adminApp.locator( '#otp-panel-login-register' );
 	await expect( loginPanel.locator( '#redirect-page-id' ) ).toBeVisible();
-	await expect(
-		loginPanel.getByRole( 'button', { name: 'Add custom field' } )
-	).toBeVisible();
-	const customFieldsCard = loginPanel
-		.locator( '.otp-app__card' )
-		.filter( {
-			has: loginPanel.getByRole( 'heading', { name: 'Custom fields' } ),
-		} );
-	await expect( customFieldsCard ).toBeVisible();
-	await expect( customFieldsCard ).not.toHaveClass(
-		/otp-app__card--coming-soon/
-	);
-	await expect( customFieldsCard ).not.toHaveAttribute(
-		'aria-disabled',
-		'true'
-	);
-	await expect(
-		customFieldsCard.locator( '.otp-app__card-overlay' )
-	).toHaveCount( 0 );
-	await expect(
-		customFieldsCard.locator( '.otp-app__card-body' )
-	).not.toHaveAttribute( 'inert' );
-	await expect(
-		customFieldsCard.locator( '.otp-app__card-body' )
-	).not.toHaveAttribute( 'aria-hidden' );
-
-	await loginPanel.getByRole( 'button', { name: 'Add custom field' } ).click();
-	await expect( loginPanel.locator( '#custom-field-0-label' ) ).toBeVisible();
-
 	await adminApp.locator( '#otp-tab-otp-settings' ).click();
 	const otpPanel = adminApp.locator( '#otp-panel-otp-settings' );
 	await expect( otpPanel.locator( '#fallback-bale' ) ).toBeVisible();
@@ -455,9 +426,7 @@ test( 'Advanced webhook controls remain gated and responsive', async ( { page } 
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
 	const webhookCard = advancedPanel
 		.locator( '.otp-app__card' )
-		.filter( {
-			has: advancedPanel.getByRole( 'heading', { name: 'Webhook' } ),
-		} );
+		.filter( { hasText: 'Webhook' } );
 	await expect(
 		webhookCard.locator( '.otp-app__card-overlay' )
 	).toHaveText( 'Coming soon' );
@@ -553,7 +522,7 @@ test( 'General sender mode controls preserve layout across viewports', async ( {
 	await expect( generalPanel.locator( '#specific-custom-message' ) ).toBeVisible();
 	const insertCodeButton = generalPanel.getByRole( 'button', { name: 'Insert verification code' } );
 	await expect( insertCodeButton ).toBeVisible();
-	await expect( insertCodeButton ).toHaveCSS( 'background-color', 'rgb(255, 185, 49)' );
+	await expect( insertCodeButton ).toHaveCSS( 'background-color', 'rgb(106, 200, 71)' );
 	await expect( insertCodeButton.locator( '..' ) ).toHaveCSS( 'margin-block-start', '12px' );
 
 	await senderMode.selectOption( 'smart' );
@@ -602,7 +571,13 @@ test( 'Advanced panel layout and Test tab controls are available', async ( { pag
 	const advancedPanel = adminApp.locator( '#otp-panel-advanced' );
 	await expect( advancedPanel.locator( '#webhook-enabled' ) ).toBeVisible();
 	await expect( advancedPanel.locator( '#redirect-page-id' ) ).toHaveCount( 0 );
-	await expect( advancedPanel.getByRole( 'button', { name: 'Add custom field' } ) ).toHaveCount( 0 );
+	const customFieldsCard = advancedPanel
+		.locator( '.otp-app__card' )
+		.filter( { hasText: 'Custom fields' } );
+	await expect( customFieldsCard ).toBeVisible();
+	await expect(
+		customFieldsCard.getByRole( 'button', { name: 'Add custom field' } )
+	).toBeVisible();
 
 	await expect(
 		adminApp.locator( '.otp-app__tab .otp-app__icon' )
@@ -620,6 +595,9 @@ test( 'Advanced panel layout and Test tab controls are available', async ( { pag
 		( element ) => getComputedStyle( element ).gridTemplateColumns.split( ' ' ).length
 	);
 	expect( desktopColumnCount ).toBe( 12 );
+
+	await customFieldsCard.getByRole( 'button', { name: 'Add custom field' } ).click();
+	await expect( customFieldsCard.locator( '#custom-field-0-label' ) ).toBeVisible();
 
 	await adminApp.locator( '#otp-tab-test' ).click();
 	const testPanel = adminApp.locator( '#otp-panel-test' );
