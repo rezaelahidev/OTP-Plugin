@@ -155,6 +155,8 @@ test( 'authentication profile selector shows only the selected credentials and p
 	await expect( legacyUsername ).toHaveCount( 0 );
 	await expect( legacyPassword ).toHaveCount( 0 );
 	await expect( consoleAuthToken ).toHaveCount( 0 );
+	await expect( panel.locator( '#delivery-channel-sms' ) ).toBeEnabled();
+	await expect( panel.locator( '#delivery-channel-voice' ) ).toBeEnabled();
 	await expect( app.locator( '.otp-app__save-button' ) ).toBeEnabled();
 } );
 
