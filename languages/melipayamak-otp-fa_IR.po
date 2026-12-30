@@ -1285,11 +1285,11 @@ msgstr "نوع پیکربندی"
 
 #: build/index.js:1
 msgid "Legacy WebService"
-msgstr "وب‌سرویس قدیمی"
+msgstr "نام کاربری و API Key"
 
 #: build/index.js:1
 msgid "Console REST Auth Token"
-msgstr "توکن احراز هویت REST کنسول"
+msgstr "از طریق API Key"
 
 #: build/index.js:1
 msgid "MeliPayamak OTP WebService delivery uses the Legacy WebService profile. The Console REST Auth Token remains a separate credential profile."

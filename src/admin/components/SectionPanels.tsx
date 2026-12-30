@@ -2368,7 +2368,7 @@ export function SectionPanels( {
 												</p>
 											) }
 											<button
-												className="button"
+												className="button otp-app__button--compact-secondary add-custom-field"
 												disabled={
 													field.options.length >= 50
 												}
@@ -2593,7 +2593,7 @@ export function SectionPanels( {
 							}
 						/>
 						<RadioControl
-							className="otp-app__branding-radio"
+							className="otp-app__branding-radio spacer"
 							id="logo-alignment"
 							label={ __( 'Logo alignment', 'melipayamak-otp' ) }
 							selected={ settings.styles.logo_alignment }
@@ -2635,7 +2635,7 @@ export function SectionPanels( {
 							}
 						/>
 						<RadioControl
-							className="otp-app__branding-radio"
+							className="otp-app__branding-radio spacer"
 							id="site-name-position"
 							label={ __(
 								'Site-name position',
