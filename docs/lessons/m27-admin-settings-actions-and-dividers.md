@@ -18,7 +18,7 @@ status: active
 ## Credential profile presentation
 
 - A single profile selector may control conditional credential fields while the persisted profiles remain separate. Switching the selector must not silently erase the other profile's saved values or pending edits.
-- Keep secret inputs blank and preserve saved values when an input is left blank. Never prefill a secret or expose it in browser bootstrap/REST responses.
+- Keep actual credential input values blank and preserve saved values when an input is left blank. Use a fixed generic bullet placeholder when the configured boolean is true; never return or prefill the secret, and never derive the placeholder from its value or length. Apply the same configured-state cue to the username because it is also redacted.
 - If the user-facing Clear action is removed, update the specification explicitly: Resetting the selected model is not credential deletion, and there is no user-facing deletion path until a separately approved flow is added.
 - Keep tests on synthetic values and verify conditional visibility, password input types, pending-edit preservation, and absence of obsolete Clear controls.
 
@@ -34,3 +34,10 @@ status: active
 - Map each changed interaction or presentation contract to focused E2E assertions, but distinguish tests added/updated from tests actually executed.
 - CI is not a completion criterion for this PR when the user has explicitly deferred it to the base branch and PR #225. Do not claim CI or browser acceptance passed unless it was run.
 - Keep the Save/Reset specification, credential addendum, Dashboard specification, and UI Kit lessons synchronized when these contracts change.
+
+
+## Saved credential placeholders
+
+- A configured boolean is sufficient to show a fixed masked placeholder without exposing any secret. Keep the controlled input value empty so the save API continues to interpret blank as “preserve the stored value.”
+- Do not send a reversible mask, hash, suffix, secret length, or any part of a saved credential to the browser. A constant placeholder is a visual configured-state cue only, not a credential representation.
+- Test the configured state by stubbing only the redacted configured booleans in the localized bootstrap response; assert the placeholder is present and the input value is empty. Keep the test fixture independent of real provider credentials.
