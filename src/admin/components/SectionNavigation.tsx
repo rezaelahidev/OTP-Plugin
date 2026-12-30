@@ -1,30 +1,18 @@
-import { Button } from '@wordpress/components';
 import { useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import type { KeyboardEvent } from 'react';
-import type { SaveLifecycle } from '../settingsState';
 import { getNextTabId, TAB_DEFINITIONS } from '../tabs';
 
 type SectionNavigationProps = {
 	activeTabId: string;
 	mobilePanelVisible: boolean;
-	bootstrapAvailable: boolean;
-	dirty: boolean;
-	lifecycle: SaveLifecycle;
-	saveDisabled: boolean;
 	onActivate: ( tabId: string ) => void;
-	onSave: () => void;
 };
 
 export function SectionNavigation( {
 	activeTabId,
 	mobilePanelVisible,
-	bootstrapAvailable,
-	dirty,
-	lifecycle,
-	saveDisabled,
 	onActivate,
-	onSave,
 }: SectionNavigationProps ) {
 	const tabRefs = useRef< Record< string, HTMLButtonElement | null > >( {} );
 	const previousMobilePanelVisible = useRef( mobilePanelVisible );
@@ -50,26 +38,6 @@ export function SectionNavigation( {
 		event.preventDefault();
 		onActivate( nextTabId );
 		tabRefs.current[ nextTabId ]?.focus();
-	}
-
-	let saveStatus: string;
-	if ( lifecycle === 'saving' ) {
-		saveStatus = __( 'Saving settings…', 'melipayamak-otp' );
-	} else if ( lifecycle === 'error' ) {
-		saveStatus = __( 'Settings were not saved.', 'melipayamak-otp' );
-	} else if ( dirty ) {
-		saveStatus = __( 'You have unsaved changes.', 'melipayamak-otp' );
-	} else if ( lifecycle === 'saved' ) {
-		saveStatus = __( 'Settings saved.', 'melipayamak-otp' );
-	} else {
-		saveStatus = __( 'No unsaved changes.', 'melipayamak-otp' );
-	}
-
-	let saveButtonLabel: string = __( 'Save settings', 'melipayamak-otp' );
-	if ( lifecycle === 'saving' ) {
-		saveButtonLabel = __( 'Saving…', 'melipayamak-otp' );
-	} else if ( lifecycle === 'saved' && ! dirty ) {
-		saveButtonLabel = __( 'Saved', 'melipayamak-otp' );
 	}
 
 	return (
@@ -121,29 +89,6 @@ export function SectionNavigation( {
 				</div>
 			</nav>
 
-			<footer className="otp-app__sidebar-footer">
-				<Button
-					className="button button-primary otp-app__save-button"
-					variant="primary"
-					isBusy={ lifecycle === 'saving' }
-					disabled={ saveDisabled }
-					onClick={ onSave }
-					type="button"
-				>
-					{ saveButtonLabel }
-				</Button>
-				<p
-					className={ `otp-app__save-status ${
-						lifecycle === 'saving' ? 'is-saving' : ''
-					}` }
-					role="status"
-					aria-live="polite"
-				>
-					{ ! bootstrapAvailable
-						? __( 'Settings are unavailable.', 'melipayamak-otp' )
-						: saveStatus }
-				</p>
-			</footer>
 		</aside>
 	);
 }

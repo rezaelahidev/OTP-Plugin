@@ -137,8 +137,6 @@ type SectionPanelsProps = {
 	onConsoleAuthTokenChange: ( value: string ) => void;
 	onClearProfile: ( profile: CredentialProfile ) => void;
 	onCancelClearProfile: ( profile: CredentialProfile ) => void;
-	onResetTab: () => void;
-	onResetAll: () => void;
 };
 
 type TemplatePreviewOption = {
@@ -788,8 +786,6 @@ export function SectionPanels( {
 	onConsoleAuthTokenChange,
 	onClearProfile,
 	onCancelClearProfile,
-	onResetTab,
-	onResetAll,
 }: SectionPanelsProps ) {
 	const [ testRecipient, setTestRecipient ] = useState( '' );
 	const adminBootstrap = window.melipayamakOtpAdmin?.bootstrap;
@@ -3060,29 +3056,6 @@ export function SectionPanels( {
 					role="tabpanel"
 					tabIndex={ 0 }
 				>
-					<div className="otp-app__panel-heading">
-						<div className="otp-app__panel-actions">
-							{ ! [ 'dashboard', 'test' ].includes( tab.id ) && (
-								<button
-									className="button otp-app__button--danger otp-app__button--danger-soft"
-									onClick={ onResetTab }
-									type="button"
-								>
-									{ __(
-										'Reset this tab',
-										'melipayamak-otp'
-									) }
-								</button>
-							) }
-							<button
-								className="button otp-app__button--danger"
-								onClick={ onResetAll }
-								type="button"
-							>
-								{ __( 'Reset all', 'melipayamak-otp' ) }
-							</button>
-						</div>
-					</div>
 					<div className="otp-app__panel-content">
 						{ panels[ tab.id ] }
 					</div>

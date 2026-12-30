@@ -56,6 +56,15 @@ Reset This Tab is intentionally immediate and does not require confirmation. It 
 - Keep visible text labels; icons are supportive and must not replace action text.
 - Preserve Persian translations, RTL/LTR layout, and keyboard accessibility.
 
+### Approved settings action bar refinement
+
+- Move the Save settings action out of the navigation sidebar and place it beside a single secondary **Reset** dropdown in a shared action bar at the bottom of the main settings scroll area.
+- Keep the action bar sticky while scrolling, with sufficient content clearance so it never obscures the final settings controls. It must remain usable on narrow screens and in both RTL/LTR layouts.
+- The Reset trigger uses a trailing local Tabler `chevron-down` icon. Its keyboard-, pointer-, and touch-operable menu contains **Reset all** and, except on Dashboard and Test, **Reset {active tab label}**. Reset This Tab remains immediate and draft-only; Reset All retains the existing confirmation modal and draft-only behavior.
+- Redesign the disabled Save state to be intentionally neutral and legible rather than a faded primary button. The primary brand treatment is reserved for dirty/enabled state. Saving shows a busy state; failures retain dirty state and keep Save available for retry.
+- Replace the legacy WordPress Notice banner above the panels with compact feedback inside the action bar. Confirmed success is announced politely and auto-dismisses; saving uses concise progress feedback; errors use accessible alert semantics and remain visible until edited or superseded. Feedback must not shift panel layout or cover controls.
+- Preserve the existing REST request, validation, credential handling, reset ownership, settings schema, and persistence semantics. No new runtime dependency is introduced.
+
 ## Affected boundaries
 
 | Boundary | Expected work |
@@ -169,3 +178,11 @@ Implementation and test results will be appended here as work is completed. No p
 - **Reset all** retains the stronger solid `--otp-danger-500` treatment with white text, reflecting its broader configuration impact and confirmation step.
 - Both actions retain the shared semantic danger class, button geometry, focus treatment, and existing reset behavior. The change is presentation-only.
 - Updated WordPress E2E assertions to verify the two distinct intensity levels and made the UI Kit button check target Reset All explicitly.
+
+
+### Follow-up refinement — unified save/reset action bar
+
+- Save and Reset now share a sticky action bar at the bottom of the main settings scroll area; the sidebar is reserved for navigation.
+- Reset This Tab and Reset All are consolidated under one accessible dropdown, with the current tab label resolved dynamically and no tab-reset item on Dashboard or Test.
+- The previous panel-top WordPress Notice is replaced with compact action-bar feedback. Success is transient, saving is announced as progress, and errors remain visible while the draft is retryable.
+- Clean Save is visually neutral; dirty Save uses the brand primary treatment. Reset All continues to use its confirmation modal, and neither reset action saves automatically.

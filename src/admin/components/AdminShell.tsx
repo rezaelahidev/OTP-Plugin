@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { Button, Modal, Notice } from '@wordpress/components';
+import { Button, Modal } from '@wordpress/components';
 import { useEffect, useReducer, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
@@ -33,6 +33,7 @@ import {
 import { resolveActiveTabId, TAB_DEFINITIONS } from '../tabs';
 import { SectionPanels } from './SectionPanels';
 import { SectionNavigation } from './SectionNavigation';
+import { SettingsActionBar } from './SettingsActionBar';
 
 type TextDirection = 'ltr' | 'rtl';
 
@@ -112,6 +113,15 @@ export function AdminShell( { direction }: AdminShellProps ) {
 
 		previousMobilePanelVisible.current = mobilePanelVisible;
 	}, [ mobilePanelVisible ] );
+
+	useEffect( () => {
+		if ( saveNotice?.status !== 'success' ) {
+			return undefined;
+		}
+
+		const timeout = window.setTimeout( () => setSaveNotice( null ), 4000 );
+		return () => window.clearTimeout( timeout );
+	}, [ saveNotice ] );
 
 	function activateTab( tabId: string ): void {
 		const safeTabId = resolveActiveTabId( tabId );
@@ -349,13 +359,8 @@ export function AdminShell( { direction }: AdminShellProps ) {
 			<div className="otp-app__layout">
 				<SectionNavigation
 					activeTabId={ activeTabId }
-					bootstrapAvailable={ bootstrapAvailable }
-					dirty={ dirty }
-					lifecycle={ state.lifecycle }
 					mobilePanelVisible={ mobilePanelVisible }
 					onActivate={ activateTab }
-					onSave={ saveSettings }
-					saveDisabled={ saveDisabled }
 				/>
 
 				<main className="otp-app__main">
@@ -384,17 +389,6 @@ export function AdminShell( { direction }: AdminShellProps ) {
 						</div>
 					) }
 
-					{ saveNotice && (
-						<Notice
-							className="otp-app__save-notice"
-							status={ saveNotice.status }
-							isDismissible
-							onRemove={ () => setSaveNotice( null ) }
-						>
-							{ saveNotice.message }
-						</Notice>
-					) }
-
 					<SectionPanels
 						activeTabId={ activeTabId }
 						fieldErrors={ state.fieldErrors }
@@ -419,6 +413,16 @@ export function AdminShell( { direction }: AdminShellProps ) {
 							setSaveNotice( null );
 							dispatch( { type: 'update', draft } );
 						} }
+					/>
+
+					<SettingsActionBar
+						activeTabId={ activeTabId }
+						activeTabLabel={ activeTabLabel }
+						dirty={ dirty }
+						lifecycle={ state.lifecycle }
+						saveDisabled={ saveDisabled }
+						saveNotice={ saveNotice }
+						onSave={ saveSettings }
 						onResetAll={ openResetAll }
 						onResetTab={ openResetActiveTab }
 					/>

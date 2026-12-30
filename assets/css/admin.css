@@ -1416,11 +1416,6 @@
 	margin-block-start: 8px;
 }
 
-#otp-plugin-admin-app .otp-app__save-notice {
-	max-width: 1240px;
-	margin: 0 auto var(--otp-space-4);
-	font-family: var(--otp-font-sans);
-}
 
 .otp-app__modal {
 	border-radius: var(--mp-radius-card);
@@ -2828,3 +2823,253 @@
 	}
 }
 
+
+/* M27 — shared settings action bar and accessible reset menu. */
+#otp-plugin-admin-app .otp-app__main {
+	display: flex;
+	min-height: 0;
+	flex-direction: column;
+}
+
+#otp-plugin-admin-app .otp-app__action-bar {
+	position: sticky;
+	z-index: 20;
+	bottom: 0;
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--otp-space-4);
+	margin: auto calc(-4vh) -32px;
+	border-block-start: 1px solid var(--otp-neutral-200);
+	padding: var(--otp-space-3) 4vh;
+	background: var(--mp-neutral-75);
+	box-shadow: 0 -8px 24px rgb(22 34 51 / 6%);
+	backdrop-filter: blur(12px);
+}
+
+#otp-plugin-admin-app .otp-app__action-feedback {
+	min-width: 0;
+	min-height: 22px;
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+}
+
+#otp-plugin-admin-app .otp-app__save-feedback {
+	display: flex;
+	align-items: center;
+	gap: var(--otp-space-2);
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+#otp-plugin-admin-app .otp-app__save-feedback.is-success {
+	color: var(--otp-brand-600);
+}
+
+#otp-plugin-admin-app .otp-app__save-feedback.is-error {
+	color: var(--otp-danger-700);
+}
+
+#otp-plugin-admin-app .otp-app__save-feedback.is-saving {
+	color: var(--otp-neutral-500);
+}
+
+#otp-plugin-admin-app .otp-app__action-controls {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: var(--otp-space-2);
+}
+
+#otp-plugin-admin-app button.components-button.otp-app__save-button {
+	width: auto;
+	min-width: 148px;
+	min-height: 46px !important;
+	border: 1px solid transparent;
+	border-radius: var(--mp-radius-pill);
+	padding-inline: 28px;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		color 150ms ease,
+		box-shadow 150ms ease;
+}
+
+#otp-plugin-admin-app button.components-button.otp-app__save-button.is-dirty:not(:disabled) {
+	border-color: var(--mp-brand-600);
+	background: var(--mp-brand-600);
+	color: #fff;
+}
+
+#otp-plugin-admin-app button.components-button.otp-app__save-button.is-dirty:not(:disabled):hover {
+	border-color: var(--otp-brand-600);
+	background: var(--otp-brand-600);
+}
+
+#otp-plugin-admin-app button.components-button.otp-app__save-button.is-clean:disabled,
+#otp-plugin-admin-app button.components-button.otp-app__save-button:disabled {
+	border-color: var(--otp-neutral-200);
+	background: var(--mp-neutral-100);
+	box-shadow: none;
+	color: var(--otp-neutral-500);
+	cursor: not-allowed;
+	opacity: 1;
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu {
+	position: relative;
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu-trigger {
+	display: inline-flex;
+	min-height: 46px;
+	align-items: center;
+	justify-content: center;
+	gap: var(--otp-space-2);
+	border: 1px solid var(--otp-neutral-300);
+	border-radius: var(--mp-radius-pill);
+	padding-inline: 18px;
+	background: var(--otp-neutral-75);
+	color: var(--otp-neutral-700);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		color 150ms ease;
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu-trigger:hover {
+	border-color: var(--otp-neutral-400);
+	background: var(--mp-neutral-100);
+	color: var(--otp-neutral-900);
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu-list {
+	position: absolute;
+	z-index: 30;
+	inset-block-end: calc(100% + 8px);
+	inset-inline-end: 0;
+	display: grid;
+	min-width: 210px;
+	gap: 4px;
+	border: 1px solid var(--otp-neutral-200);
+	border-radius: var(--mp-radius-card);
+	padding: 6px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgb(22 34 51 / 14%);
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu-item {
+	display: flex;
+	width: 100%;
+	min-height: 42px;
+	align-items: center;
+	gap: 10px;
+	border: 0;
+	border-radius: var(--mp-radius-input);
+	padding: 8px 10px;
+	background: transparent;
+	color: var(--otp-neutral-700);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu-item:hover,
+#otp-plugin-admin-app .otp-app__reset-menu-item:focus-visible {
+	background: var(--mp-neutral-100);
+	color: var(--otp-neutral-900);
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu-item--all {
+	color: var(--otp-danger-700);
+}
+
+#otp-plugin-admin-app .otp-app__reset-menu-item--all:hover,
+#otp-plugin-admin-app .otp-app__reset-menu-item--all:focus-visible {
+	background: var(--otp-danger-50);
+	color: var(--otp-danger-800);
+}
+
+#otp-plugin-admin-app .otp-app__action-icon {
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	flex: 0 0 18px;
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+}
+
+#otp-plugin-admin-app .otp-app__action-icon--chevron-down {
+	width: 16px;
+	height: 16px;
+	flex-basis: 16px;
+	mask-image: url(../icons/tabler/chevron-down.svg);
+	-webkit-mask-image: url(../icons/tabler/chevron-down.svg);
+}
+
+#otp-plugin-admin-app .otp-app__action-icon--refresh {
+	mask-image: url(../icons/tabler/refresh.svg);
+	-webkit-mask-image: url(../icons/tabler/refresh.svg);
+}
+
+#otp-plugin-admin-app .otp-app__action-icon--refresh-alert,
+#otp-plugin-admin-app .otp-app__action-icon--error {
+	color: var(--otp-danger-600);
+	mask-image: url(../icons/tabler/refresh-alert.svg);
+	-webkit-mask-image: url(../icons/tabler/refresh-alert.svg);
+}
+
+#otp-plugin-admin-app .otp-app__action-icon--success {
+	color: var(--otp-brand-600);
+	mask-image: url(../icons/tabler/check.svg);
+	-webkit-mask-image: url(../icons/tabler/check.svg);
+}
+
+#otp-plugin-admin-app .otp-app__action-icon--success,
+#otp-plugin-admin-app .otp-app__action-icon--error {
+	width: 17px;
+	height: 17px;
+	flex-basis: 17px;
+}
+
+#otp-plugin-admin-app .otp-app__action-bar :focus-visible {
+	outline: 2px solid var(--mp-brand-500);
+	outline-offset: 3px;
+}
+
+@media (max-width: 782px) {
+	#otp-plugin-admin-app .otp-app__action-bar {
+		align-items: stretch;
+		flex-direction: column;
+		gap: var(--otp-space-2);
+		margin-inline: calc(-4vh);
+		padding-inline: 4vh;
+	}
+
+	#otp-plugin-admin-app .otp-app__action-controls {
+		justify-content: flex-end;
+	}
+
+	#otp-plugin-admin-app button.components-button.otp-app__save-button {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#otp-plugin-admin-app .otp-app__save-button,
+	#otp-plugin-admin-app .otp-app__reset-menu-trigger {
+		transition: none;
+	}
+}

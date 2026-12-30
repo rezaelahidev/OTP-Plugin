@@ -656,10 +656,16 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 } ) => {
 	const adminApp = await openAdminSettings( page );
 	await adminApp.locator( '#otp-tab-general' ).click();
+	const saveButton = adminApp.locator( '.otp-app__save-button' );
+	await expect( saveButton ).toBeDisabled();
+	await expect( saveButton ).toHaveClass( /is-clean/ );
+
 	const senderMode = adminApp.locator( '#general-sender-mode' );
 	await senderMode.selectOption( 'specific' );
 	await adminApp.locator( '#general-sender-line' ).fill( '50004001' );
 	await expect( senderMode ).toHaveValue( 'specific' );
+	await expect( saveButton ).toBeEnabled();
+	await expect( saveButton ).toHaveClass( /is-dirty/ );
 
 	let successfulRequests = 0;
 	await page.route(
@@ -682,7 +688,6 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 		}
 	);
 
-	const saveButton = adminApp.locator( '.otp-app__save-button' );
 	await page.evaluate( () => {
 		const button = document.querySelector(
 			'.otp-app__save-button'
@@ -707,14 +712,15 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 	await expect.poll( () => successfulRequests ).toBe( 1 );
 	await expect(
 		adminApp
-			.locator( '.otp-app__save-notice' )
+			.locator( '.otp-app__save-feedback' )
 			.filter( { hasText: 'Settings saved.' } )
 	).toBeVisible();
 	await expect( saveButton ).toBeDisabled();
+	await expect( saveButton ).toHaveClass( /is-clean/ );
 
 	await senderMode.selectOption( 'unconfigured' );
 	await expect( senderMode ).toHaveValue( 'unconfigured' );
-	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toHaveCount( 0 );
+	await expect( adminApp.locator( '.otp-app__save-feedback' ) ).toHaveCount( 0 );
 	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
 	await page.route(
 		'**/wp-json/melipayamak-otp/v1/settings',
@@ -734,11 +740,62 @@ test( 'save prevents duplicate requests and retains the draft after failure', as
 	await saveButton.click();
 	await expect(
 		adminApp
-			.locator( '.otp-app__save-notice' )
+			.locator( '.otp-app__save-feedback' )
 			.filter( { hasText: 'Simulated persistence failure.' } )
 	).toBeVisible();
+	await expect(
+		adminApp.locator( '.otp-app__save-feedback' ).filter( {
+			hasText: 'Simulated persistence failure.',
+		} )
+	).toHaveAttribute( 'role', 'alert' );
+	await expect( saveButton ).toHaveClass( /is-dirty/ );
 	await expect( senderMode ).toHaveValue( 'unconfigured' );
 	await expect( saveButton ).toBeEnabled();
+} );
+
+test( 'Reset dropdown supports keyboard use and respects tab reset ownership', async ( {
+	page,
+} ) => {
+	const adminApp = await openAdminSettings( page );
+	const resetTrigger = adminApp.getByRole( 'button', { name: 'Reset' } );
+	const menu = adminApp.getByRole( 'menu', { name: 'Reset' } );
+
+	await resetTrigger.hover();
+	await expect( menu ).toBeVisible();
+	await page.mouse.move( 0, 0 );
+	await expect( menu ).toHaveCount( 0 );
+
+	await resetTrigger.focus();
+	await page.keyboard.press( 'ArrowDown' );
+	await expect( menu.getByRole( 'menuitem' ) ).toHaveCount( 1 );
+	await expect(
+		menu.getByRole( 'menuitem', { name: 'Reset all' } )
+	).toBeVisible();
+
+	await page.keyboard.press( 'Escape' );
+	await expect( menu ).toHaveCount( 0 );
+	await expect( resetTrigger ).toBeFocused();
+
+	await resetTrigger.click();
+	await expect( menu ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+	await expect( menu ).toHaveCount( 0 );
+	await expect( resetTrigger ).toBeFocused();
+
+	await adminApp.locator( '#otp-tab-general' ).click();
+	await resetTrigger.click();
+	await expect(
+		menu.getByRole( 'menuitem', { name: 'Reset General' } )
+	).toBeVisible();
+	await adminApp.locator( '.otp-app__page-header h1' ).click();
+	await expect( menu ).toHaveCount( 0 );
+
+	await adminApp.locator( '#otp-tab-test' ).click();
+	await resetTrigger.click();
+	await expect( menu.getByRole( 'menuitem' ) ).toHaveCount( 1 );
+	await expect(
+		menu.getByRole( 'menuitem', { name: 'Reset all' } )
+	).toBeVisible();
 } );
 
 test( 'reset this tab immediately and confirm reset all without saving', async ( {
@@ -773,7 +830,7 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	const saveButton = adminApp.locator( '.otp-app__save-button' );
 	await saveButton.click();
 	await expect( saveButton ).toBeDisabled();
-	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toBeVisible();
+	await expect( adminApp.locator( '.otp-app__save-feedback' ) ).toBeVisible();
 	await page.unroute( '**/wp-json/melipayamak-otp/v1/settings' );
 	const saveRequests: string[] = [];	page.on( 'request', ( request ) => {
 		if (
@@ -787,24 +844,13 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	} );
 
 	// Reset This Tab is an immediate, draft-only action; it must not open a modal.
-	const resetTabTrigger = adminApp.getByRole( 'button', {
-		name: 'Reset this tab',
+	const resetMenuTrigger = adminApp.getByRole( 'button', { name: 'Reset' } );
+	await resetMenuTrigger.click();
+	const resetTabTrigger = adminApp.getByRole( 'menuitem', {
+		name: 'Reset General',
 	} );
+	await expect( resetTabTrigger ).toBeVisible();
 	await resetTabTrigger.click();
-	await page.mouse.move( 0, 0 );
-	await expect( resetTabTrigger ).toHaveClass( /otp-app__button--danger-soft/ );
-	await expect( resetTabTrigger ).toHaveCSS(
-		'background-color',
-		'rgb(255, 245, 245)'
-	);
-	await expect( resetTabTrigger ).toHaveCSS(
-		'border-top-color',
-		'rgb(255, 201, 201)'
-	);
-	await expect( resetTabTrigger ).toHaveCSS(
-		'color',
-		'rgb(167, 50, 50)'
-	);
 	await expect( page.getByRole( 'dialog' ) ).toHaveCount( 0 );
 
 	await expect( senderMode ).toHaveValue( 'unconfigured' );
@@ -814,7 +860,8 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await senderMode.selectOption( 'specific' );
 	await expect( senderMode ).toHaveValue( 'specific' );
 
-	const resetAllTrigger = adminApp.getByRole( 'button', {
+	await resetMenuTrigger.click();
+	const resetAllTrigger = adminApp.getByRole( 'menuitem', {
 		name: 'Reset all',
 	} );
 	const dialog = page.getByRole( 'dialog' );
@@ -845,7 +892,8 @@ test( 'reset this tab immediately and confirm reset all without saving', async (
 	await expect( dialog ).toHaveCount( 0 );
 	await expect( senderMode ).toHaveValue( 'specific' );
 
-	await resetAllTrigger.click();
+	await resetMenuTrigger.click();
+	await adminApp.getByRole( 'menuitem', { name: 'Reset all' } ).click();
 	await dialog.getByRole( 'button', { name: 'Reset all' } ).click();
 	await expect( dialog ).toHaveCount( 0 );
 	await expect( senderMode ).toHaveValue( 'unconfigured' );
@@ -918,7 +966,7 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 	).toBeVisible();
 
 	await adminApp.locator( '.otp-app__save-button' ).click();
-	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
+	await expect( adminApp.locator( '.otp-app__save-feedback' ) ).toContainText( 'Settings saved.' );
 
 	await page.reload();
 	await expect( adminApp ).toBeVisible();
@@ -930,7 +978,7 @@ test( 'Logs opt-in preference persists and explains its local-only behavior', as
 
 	await toggleLabel.click();
 	await adminApp.locator( '.otp-app__save-button' ).click();
-	await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
+	await expect( adminApp.locator( '.otp-app__save-feedback' ) ).toContainText( 'Settings saved.' );
 	await expect( toggle ).toBeChecked( { checked: initialEnabled } );
 } );
 
@@ -1698,7 +1746,7 @@ test( 'Styles settings persist after save and reload without changing the saved 
 	const saveAndReload = async () => {
 		await expect( saveButton ).toBeEnabled();
 		await saveButton.click();
-		await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
+		await expect( adminApp.locator( '.otp-app__save-feedback' ) ).toContainText( 'Settings saved.' );
 		await page.reload();
 		await expect( adminApp ).toBeVisible();
 		await adminApp.locator( '#otp-tab-styles' ).click();
@@ -1729,7 +1777,7 @@ test( 'Styles settings persist after save and reload without changing the saved 
 			await adminApp.locator( '#style-content-width input[type="number"]' ).fill( original.contentWidth );
 		}
 		await saveButton.click();
-		await expect( adminApp.locator( '.otp-app__save-notice' ) ).toContainText( 'Settings saved.' );
+		await expect( adminApp.locator( '.otp-app__save-feedback' ) ).toContainText( 'Settings saved.' );
 	};
 
 	try {
