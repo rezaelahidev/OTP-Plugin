@@ -373,7 +373,7 @@ The current admin settings presentation uses a consistent card-and-divider struc
 
 ### Saved credential field presentation
 
-The admin bootstrap and REST DTO expose only per-field configured booleans, never credential contents. When a credential field is configured, the corresponding input shows a server-generated masked credential preview while its actual value remains empty. This applies to the Legacy WebService username, password/API key, and Console REST Auth Token. The placeholder is not a hash and must not be derived from the saved value or its length. A blank input preserves the saved credential; entering a new value stages a replacement. Never return credential contents to make the fields appear populated.
+The admin bootstrap and REST DTO expose only configured booleans plus a server-generated display preview, never the stored credential. The preview retains at most the first and last two characters and replaces the center with eight asterisks; values of four characters or fewer display eight asterisks. It is not the credential and does not expose its length. Focusing the field clears the preview for replacement entry; if the field is left untouched, the saved value is preserved. Password/API key and Auth Token fields use password input while editing.
 
 
 ### Delivery toggle interaction
