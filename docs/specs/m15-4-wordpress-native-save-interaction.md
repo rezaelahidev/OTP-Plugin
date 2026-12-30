@@ -186,3 +186,12 @@ Implementation and test results will be appended here as work is completed. No p
 - Reset This Tab and Reset All are consolidated under one accessible dropdown, with the current tab label resolved dynamically and no tab-reset item on Dashboard or Test.
 - The previous panel-top WordPress Notice is replaced with compact action-bar feedback. Success is transient, saving is announced as progress, and errors remain visible while the draft is retryable.
 - Clean Save is visually neutral; dirty Save uses the brand primary treatment. Reset All continues to use its confirmation modal, and neither reset action saves automatically.
+
+
+### Follow-up refinement — header-aligned actions
+
+- Place the shared Save/Reset action bar inside the active page header, aligned with the tab H1 rather than fixed to the bottom of the settings panel.
+- The action bar itself must remain visually unboxed: transparent background, no backdrop filter, border, or shadow.
+- Render save feedback beneath the Save and Reset controls.
+- Open the Reset menu below its trigger with a soft entrance animation and a minimum width of 250px; disable the animation when reduced motion is requested.
+- Keep the header responsive so the title and actions stack cleanly on narrow screens.
