@@ -48,6 +48,7 @@
 	--otp-space-7: var(--mp-space-7);
 	--otp-radius-card: var(--mp-radius-input);
 	--otp-radius-pill: var(--mp-radius-pill);
+	--otp-radius-dashed: var(--mp-radius-dashed);
 	--otp-shadow-card: var(--mp-shadow-card);
 	--otp-shadow-button: var(--mp-shadow-button);
 }
@@ -84,6 +85,30 @@
 #otp-plugin-admin-app *::before,
 #otp-plugin-admin-app *::after {
 	box-sizing: border-box;
+}
+
+#otp-plugin-admin-app .otp-divider {
+	position: relative;
+	padding: var(--otp-space-5);
+	margin-bottom: var(--otp-space-7);
+	border-radius: var(--otp-radius-dashed);
+	border: dashed 1px var(--otp-neutral-300);
+}
+
+#otp-plugin-admin-app .otp-divider:last-child {
+	margin-bottom: 0;
+}
+
+#otp-plugin-admin-app .otp-divider .otp-divider__label {
+    right: 0;
+    left: var(--otp-space-2);
+    top: -22px;
+    font-weight: 600;
+	position: absolute;
+    width: fit-content;
+	color: var(--otp-brand-500);
+    background-color: var(--otp-neutral-0);
+    padding: var(--mp-space-2) var(--mp-space-3);
 }
 
 .col-2 {
@@ -386,6 +411,7 @@
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	align-items: stretch;
 	gap: var(--otp-space-7);
+	padding-bottom: 50px;
 }
 
 .otp-app__panel-content .components-radio-control__input[type="radio"]:checked {
@@ -507,6 +533,10 @@
 
 #otp-plugin-admin-app .otp-app__field-info {
 	color: var(--otp-danger-400);
+}
+
+#otp-plugin-admin-app .otp-app__field-info.enabled {
+	color: var(--otp-brand-500);
 }
 
 #otp-plugin-admin-app .otp-app__description-list {
@@ -2633,14 +2663,16 @@
 
 #otp-plugin-admin-app .otp-app__template-grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: var(--mp-space-3);
 	min-width: 0;
+	margin-bottom: var(--otp-space-5);
 }
 
 #otp-plugin-admin-app .otp-app__template-choice {
 	position: relative;
 	min-width: 0;
+	max-width: 200px;
 }
 
 #otp-plugin-admin-app .otp-app__template-radio {
@@ -2804,8 +2836,7 @@
 	text-align: center;
 }
 
-
-@media (max-width: 782px) {
+@media screen and (max-width: 992px) {
 
 	#otp-plugin-admin-app .otp-app__template-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
